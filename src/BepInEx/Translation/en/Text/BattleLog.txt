@@ -13,6 +13,7 @@
 氷の壁=Ice Wall
 凍結=Freeze
 魅了=Charm
+[FFBB00,CE4F00]アーモンドアイ[-]の行動速度アップ=[FFBB00,CE4F00] Almond Eye [-] increases the speed of action
 
 [4CD964,228B22]increased[-] [8FBC8F,556B2F]decreased[-]
 
@@ -56,8 +57,10 @@ r:"^(?:\[3D404D\])?\[FFBB00,CE4F00\]味方\[-\](\d+)体の行動速度\n?アッ�
 r:"^(?:\[3D404D\])?\[FFBB00,CE4F00\]味方\[-\](\d+)体の行動速度\n?ダウン\[-\]$"=[3D404D]$1 [4CD964,228B22]allied[-] units' [64C9FD,0060BA]action speed[-] decreased![-]
 r:"^(?:\[3D404D\])?\[64C9FD,0060BA\]敵\[-\](\d+)体の行動速度\n?アップ\[-\]$"=[3D404D]$1 [FF80DF,FF1A1A]enemy[-] units' [64C9FD,0060BA]action speed[-] increased![-]
 r:"^(?:\[3D404D\])?\[64C9FD,0060BA\]敵\[-\](\d+)体の行動速度\n?ダウン\[-\]$"=[3D404D]$1 [FF80DF,FF1A1A]enemy[-] units' [64C9FD,0060BA]action speed[-] decreased![-]
-sr:"^(?:\[3D404D\])?\[64C9FD,0060BA\](.+)(（.+）)?\[-\]の行動速度\n?アップ?$"=[3D404D][4CD964,228B22]$1$2[-][-]'s [64C9FD,0060BA]action speed[-] increased![-]
-sr:"^(?:\[3D404D\])?\[FFBB00,CE4F00\](.+)(（.+）)?\[-\]の行動速度\n?ダウン?$"=[3D404D][FF80DF,FF1A1A]$1$2[-][-]'s [64C9FD,0060BA]action speed[-] decreased![-]
+sr:"^(?:\[3D404D\])?\[FFBB00,CE4F00\](.+)(（.+）)?\[-\]の行動速度\n?アップ?$"=[3D404D][4CD964,228B22]$1$2[-][-]'s [64C9FD,0060BA]action speed[-] increased![-]
+sr:"^(?:\[3D404D\])?\[FFBB00,CE4F00\](.+)(（.+）)?\[-\]の行動速度\n?ダウン?$"=[3D404D][4CD964,228B22]$1$2[-][-]'s [64C9FD,0060BA]action speed[-] decreased![-]
+sr:"^(?:\[3D404D\])?\[64C9FD,0060BA\](.+)(（.+）)?\[-\]の行動速度\n?アップ?$"=[3D404D][FF80DF,FF1A1A]$1$2[-][-]'s [64C9FD,0060BA]action speed[-] increased![-]
+sr:"^(?:\[3D404D\])?\[64C9FD,0060BA\](.+)(（.+）)?\[-\]の行動速度\n?ダウン?$"=[3D404D][FF80DF,FF1A1A]$1$2[-][-]'s [64C9FD,0060BA]action speed[-] decreased![-]
 
 
 
