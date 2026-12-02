@@ -85,9 +85,200 @@ internal static class XuatTextScanner
             }
         }
 
+        ScanAuxiliaryAndPluginAssets(files, config, inventory, regexTimeoutMs);
+
         timer.Stop();
         inventory.ReadParseCompileMs = timer.Elapsed.TotalMilliseconds;
         return inventory;
+    }
+
+    private static void ScanAuxiliaryAndPluginAssets(
+        string[] files,
+        XuatConfig config,
+        TextInventory inventory,
+        int regexTimeoutMs)
+    {
+        ScanSettingsSidecar(config.SubstitutionFile, "Substitution", inventory);
+        ScanSettingsSidecar(config.PreprocessorsFile, "Preprocessor", inventory);
+        ScanSettingsSidecar(config.PostprocessorsFile, "Postprocessor", inventory);
+
+        foreach (string resizeFile in files
+                     .Where(path => Path.GetFileName(path).EndsWith("resizer.txt", StringComparison.OrdinalIgnoreCase))
+                     .OrderBy(path => path, StringComparer.OrdinalIgnoreCase))
+        {
+            ScanAuxiliaryTextFile(resizeFile, "UIResize", inventory);
+        }
+
+        foreach (string zipFile in files
+                     .Where(path => Path.GetExtension(path).Equals(".zip", StringComparison.OrdinalIgnoreCase))
+                     .OrderBy(path => path, StringComparer.OrdinalIgnoreCase))
+        {
+            try
+            {
+                using ZipArchive archive = ZipFile.OpenRead(zipFile);
+                foreach (ZipArchiveEntry entry in archive.Entries
+                             .Where(entry => !string.IsNullOrEmpty(entry.Name))
+                             .Where(entry => entry.Name.EndsWith("resizer.txt", StringComparison.OrdinalIgnoreCase))
+                             .OrderBy(entry => entry.FullName, StringComparer.OrdinalIgnoreCase))
+                {
+                    using Stream stream = entry.Open();
+                    using var reader = new StreamReader(stream, new UTF8Encoding(false, false), true);
+                    ScanAuxiliaryReader(
+                        reader,
+                        "UIResize",
+                        zipFile,
+                        entry.FullName,
+                        true,
+                        entry.Length,
+                        inventory);
+                }
+            }
+            catch (Exception exception)
+            {
+                inventory.Issues.Add(new LintIssue
+                {
+                    Severity = "ERROR",
+                    Code = "RESIZER_ZIP_READ_ERROR",
+                    File = zipFile,
+                    Message = exception.Message,
+                    SuggestedFix = "Validate the ZIP archive and verify that its resizer.txt entry is readable."
+                });
+            }
+        }
+
+        string pluginDirectory = Path.Combine(config.TextDirectory, "plugins");
+        if (!Directory.Exists(pluginDirectory))
+            return;
+
+        var pluginFiles = files
+            .Where(path => IsWithinDirectory(path, pluginDirectory))
+            .Where(path =>
+            {
+                string extension = Path.GetExtension(path);
+                return extension.Equals(".txt", StringComparison.OrdinalIgnoreCase) ||
+                       extension.Equals(".zip", StringComparison.OrdinalIgnoreCase);
+            })
+            .Where(path => !Path.GetFileName(path).EndsWith("resizer.txt", StringComparison.OrdinalIgnoreCase))
+            .GroupBy(path => GetPluginCacheName(pluginDirectory, path), StringComparer.OrdinalIgnoreCase);
+
+        foreach (var pluginGroup in pluginFiles.OrderBy(group => group.Key, StringComparer.OrdinalIgnoreCase))
+        {
+            var pluginInventory = new TextInventory();
+            var pluginSeenRegexes = new HashSet<string>(StringComparer.Ordinal);
+
+            var orderedFiles = pluginGroup
+                .Select(path => new FileInfo(path))
+                .OrderByDescending(info => info.Extension.Equals(".zip", StringComparison.OrdinalIgnoreCase))
+                .ThenByDescending(info => info.FullName, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+            foreach (FileInfo info in orderedFiles)
+            {
+                pluginInventory.TotalSourceBytes += info.Length;
+                if (info.Extension.Equals(".zip", StringComparison.OrdinalIgnoreCase))
+                {
+                    pluginInventory.ZipFiles.Add(info.FullName);
+                    ScanZipFile(info.FullName, config, pluginInventory, pluginSeenRegexes, regexTimeoutMs);
+                }
+                else
+                {
+                    pluginInventory.TextFiles.Add(info.FullName);
+                    ScanTextFile(info.FullName, false, config, pluginInventory, pluginSeenRegexes, regexTimeoutMs);
+                }
+            }
+
+            inventory.PluginCaches.Add(new PluginCacheSummary
+            {
+                Name = pluginGroup.Key,
+                TextFiles = pluginInventory.TextFiles.Count,
+                ZipFiles = pluginInventory.ZipFiles.Count,
+                TranslationEntries = pluginInventory.Sources.Count,
+                RawLines = pluginInventory.RawLines,
+                StaticEntries = pluginInventory.StaticEntriesTotal,
+                RegularRegexRules = pluginInventory.RegularRules.Count,
+                SplitRegexRules = pluginInventory.SplitRules.Count,
+                DuplicateRegexRules = pluginInventory.DuplicateRegexRules,
+                TotalBytes = pluginInventory.TotalSourceBytes,
+                ErrorCount = pluginInventory.Issues.Count(issue => issue.Severity == "ERROR")
+            });
+
+            inventory.Issues.AddRange(pluginInventory.Issues);
+        }
+    }
+
+    private static string GetPluginCacheName(string pluginDirectory, string path)
+    {
+        string relative = Path.GetRelativePath(pluginDirectory, path);
+        string[] parts = relative.Split(
+            new[] { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar },
+            StringSplitOptions.RemoveEmptyEntries);
+
+        return parts.Length > 1 ? parts[0] : "(plugin root)";
+    }
+
+    private static void ScanSettingsSidecar(string path, string kind, TextInventory inventory)
+    {
+        if (!File.Exists(path))
+        {
+            inventory.AuxiliarySources.Add(new AuxiliaryTextSource
+            {
+                Kind = kind,
+                FilePath = path,
+                Exists = false
+            });
+            return;
+        }
+
+        ScanAuxiliaryTextFile(path, kind, inventory);
+    }
+
+    private static void ScanAuxiliaryTextFile(string path, string kind, TextInventory inventory)
+    {
+        try
+        {
+            var info = new FileInfo(path);
+            using var reader = new StreamReader(path, new UTF8Encoding(false, false), true);
+            ScanAuxiliaryReader(reader, kind, path, "", false, info.Length, inventory);
+        }
+        catch (Exception exception)
+        {
+            inventory.Issues.Add(new LintIssue
+            {
+                Severity = "ERROR",
+                Code = "AUXILIARY_TEXT_READ_ERROR",
+                File = path,
+                Message = exception.Message,
+                SuggestedFix = "Check the file path, encoding, and read permissions. The benchmark does not modify auxiliary files."
+            });
+        }
+    }
+
+    private static void ScanAuxiliaryReader(
+        TextReader reader,
+        string kind,
+        string filePath,
+        string entryName,
+        bool isZipEntry,
+        long sizeBytes,
+        TextInventory inventory)
+    {
+        long lines = 0;
+        while (reader.ReadLine() is not null)
+            lines++;
+
+        inventory.AuxiliarySources.Add(new AuxiliaryTextSource
+        {
+            Kind = kind,
+            FilePath = filePath,
+            EntryName = entryName,
+            IsZipEntry = isZipEntry,
+            LineCount = lines,
+            SizeBytes = sizeBytes,
+            Exists = true
+        });
+
+        inventory.AuxiliaryLines += lines;
+        inventory.AuxiliaryBytes += sizeBytes;
     }
 
     private static bool IsWithinDirectory(string path, string directory)
