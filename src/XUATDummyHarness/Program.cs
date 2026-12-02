@@ -203,6 +203,11 @@ internal static class Program
         }
 
         estimatedHeapBytes += (inventory.RegularRules.Count + inventory.SplitRules.Count) * 4096L;
+        estimatedHeapBytes += inventory.PluginCaches.Sum(cache => cache.EstimatedManagedHeapBytes);
+        estimatedHeapBytes += inventory.AuxiliaryBytes * 2L + inventory.AuxiliarySources.Count(source => source.Exists) * 128L;
+
+        long pluginCacheBytes = inventory.PluginCaches.Sum(cache => cache.TotalBytes);
+        double pluginRegexCompileMs = inventory.PluginCaches.Sum(cache => cache.RegexCompileMs);
 
         return new TextLoadReport
         {
@@ -215,14 +220,18 @@ internal static class Program
             DuplicateStaticEntries = inventory.StaticDuplicates,
             RegularRegexRules = inventory.RegularRules.Count,
             SplitRegexRules = inventory.SplitRules.Count,
-            TotalTextBytes = inventory.TotalSourceBytes,
+            CoreTextBytes = inventory.TotalSourceBytes,
+            PluginCacheBytes = pluginCacheBytes,
+            TotalTextBytes = inventory.TotalSourceBytes + inventory.AuxiliaryBytes + pluginCacheBytes,
             AuxiliarySourceCount = inventory.AuxiliarySources.Count(source => source.Exists),
             AuxiliaryLines = inventory.AuxiliaryLines,
             AuxiliaryBytes = inventory.AuxiliaryBytes,
             PluginCacheCount = inventory.PluginCaches.Count,
             PluginCacheLines = inventory.PluginCaches.Sum(cache => cache.RawLines),
             PluginCacheRegexRules = inventory.PluginCaches.Sum(cache => cache.RegularRegexRules + cache.SplitRegexRules),
-            DiskReadAndParseMs = Math.Max(0, inventory.ReadParseCompileMs - inventory.RegexCompileMs),
+            PluginRegexCompileMs = pluginRegexCompileMs,
+            TotalRegexCompileMs = inventory.RegexCompileMs + pluginRegexCompileMs,
+            DiskReadAndParseMs = Math.Max(0, inventory.ReadParseCompileMs - inventory.RegexCompileMs - pluginRegexCompileMs),
             RegexCompileMs = inventory.RegexCompileMs,
             TotalTextStartupMs = inventory.ReadParseCompileMs,
             ActualManagedHeapDeltaMb = Math.Max(0, heapAfter - heapBefore) / (1024.0 * 1024.0),
@@ -263,7 +272,9 @@ internal static class Program
         PrintRow("TXT files", FormatNumber(text.TextFiles.Count));
         PrintRow("ZIP files", FormatNumber(text.ZipFiles.Count));
         PrintRow("Text entries inside ZIP", FormatNumber(text.Sources.Count(source => source.IsZipEntry)));
-        PrintRow("TXT and ZIP source bytes", FormatBytes(text.TotalSourceBytes));
+        PrintRow("Core TXT and ZIP source bytes", FormatBytes(text.TotalSourceBytes));
+        PrintRow("Auxiliary sidecar source bytes", FormatBytes(text.AuxiliaryBytes));
+        PrintRow("Plugin cache source bytes", FormatBytes(text.PluginCaches.Sum(cache => cache.TotalBytes)));
         PrintRow("Raw text lines", FormatNumber(text.RawLines));
         PrintRow("Blank / comment / directive lines",
             $"{FormatNumber(text.BlankLines)} / {FormatNumber(text.CommentLines)} / {FormatNumber(text.DirectiveLines)}");
@@ -424,12 +435,15 @@ internal static class Program
     {
         PrintHeader("5. TEXT STARTUP AND IN-MEMORY ESTIMATE");
         PrintRow("Read + parse time", $"{report.DiskReadAndParseMs:F2} ms");
-        PrintRow("Regex compilation time", $"{report.RegexCompileMs:F2} ms");
+        PrintRow("Core regex compilation time", $"{report.RegexCompileMs:F2} ms");
+        PrintRow("Plugin regex compilation time", $"{report.PluginRegexCompileMs:F2} ms");
+        PrintRow("All regex compilation time", $"{report.TotalRegexCompileMs:F2} ms");
         PrintRow("Total text scan + compile", $"{report.TotalTextStartupMs:F2} ms");
         PrintRow("Estimated managed heap retained", $"{report.EstimatedManagedHeapMb:F2} MiB");
         PrintRow("Harness managed heap delta", $"{report.ActualManagedHeapDeltaMb:F2} MiB");
         PrintRow("Harness working-set delta", $"{report.ActualWorkingSetDeltaMb:F2} MiB");
         PrintRow("Loaded text sources", FormatNumber(report.TranslationSourceEntries));
+        PrintRow("Total text + sidecar + plugin bytes", FormatBytes(report.TotalTextBytes));
         PrintRow("Settings + UI resize auxiliary sources", FormatNumber(report.AuxiliarySourceCount));
         PrintRow("Settings + UI resize auxiliary lines", FormatNumber(report.AuxiliaryLines));
         PrintRow("Plugin translation caches", FormatNumber(report.PluginCacheCount));
