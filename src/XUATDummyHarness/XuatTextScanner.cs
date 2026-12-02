@@ -188,9 +188,11 @@ internal static class XuatTextScanner
     {
         string currentScope = "";
         string? raw;
+        int lineNumber = 0;
 
         while ((raw = reader.ReadLine()) is not null)
         {
+            lineNumber++;
             inventory.RawLines++;
             string line = raw.TrimEnd('\r', '\n');
 
@@ -229,7 +231,7 @@ internal static class XuatTextScanner
                     Severity = "ERROR",
                     Code = "INVALID_REGEX_PREFIX",
                     File = sourceName,
-                    Line = (int)inventory.RawLines,
+                    Line = lineNumber,
                     Message = "XUAT regex prefixes are case-sensitive and must be exactly 'r:' or 'sr:'.",
                     Snippet = line.Length > 180 ? line[..180] : line,
                     SuggestedFix = "Change the prefix to 'r:' or 'sr:' and remove any whitespace after the prefix."
@@ -249,7 +251,7 @@ internal static class XuatTextScanner
                             ? "REGEX_COMMENT_BEFORE_SEPARATOR"
                             : "MALFORMED_REGEX_LINE",
                         File = sourceName,
-                        Line = (int)inventory.RawLines,
+                        Line = lineNumber,
                         Message = parseError == "INLINE_COMMENT_BEFORE_SEPARATOR"
                             ? "An unescaped '//' comment begins before the key/value separator."
                             : "The regex translation line has no valid unescaped '=' key/value separator.",
@@ -264,7 +266,7 @@ internal static class XuatTextScanner
                         Severity = "ERROR",
                         Code = "INVALID_UNICODE_ESCAPE",
                         File = sourceName,
-                        Line = (int)inventory.RawLines,
+                        Line = lineNumber,
                         Message = "The line contains an incomplete or invalid \\uXXXX escape.",
                         Snippet = line.Length > 180 ? line[..180] : line,
                         SuggestedFix = "Use exactly four hexadecimal digits after \\u, or remove the malformed escape."
@@ -294,7 +296,7 @@ internal static class XuatTextScanner
                         Severity = "ERROR",
                         Code = !quoteValid ? "UNCLOSED_REGEX_QUOTE" : "UNCLOSED_REPLACEMENT_QUOTE",
                         File = sourceName,
-                        Line = (int)inventory.RawLines,
+                        Line = lineNumber,
                         Message = !quoteValid
                             ? "The regex key opens a quote but has no matching closing quote."
                             : "The regex replacement opens a quote but has no matching closing quote.",
@@ -311,7 +313,7 @@ internal static class XuatTextScanner
                     Pattern = pattern,
                     Replacement = replacement,
                     SourceFile = sourceName,
-                    LineNumber = (int)inventory.RawLines,
+                    LineNumber = lineNumber,
                     Scope = scope,
                     WasQuoted = wasQuoted,
                     NormalizedPattern = RegexAnalyzer.NormalizePattern(kind, pattern)
