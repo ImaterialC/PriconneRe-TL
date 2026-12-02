@@ -180,7 +180,7 @@ internal static class Program
         if (!File.Exists(configPath))
         {
             Console.Error.WriteLine($"[ERROR] XUAT config not found: {configPath}");
-            Console.Error.WriteLine("Run the game once only if you need XUAT to generate its config; this tool will not launch it.");
+            Console.Error.WriteLine("This scanner requires an existing config file and will not create one or launch the game.");
             return 2;
         }
 
