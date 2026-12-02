@@ -90,7 +90,7 @@ internal static class Program
         Console.WriteLine("[4/6] Benchmarking text parsing, regex compilation, and retained data...");
         PrintTextLoadReport(textLoad);
 
-        Console.WriteLine("[5/6] Benchmarking texture enumeration, SHA1, IHDR CRC32, and memory retention...");
+        Console.WriteLine("[5/6] Benchmarking texture enumeration, SHA1, whole-file CRC32, IHDR CRC32, and memory retention...");
         var textureReports = new Dictionary<string, TextureBenchmarkReport>(StringComparer.OrdinalIgnoreCase);
 
         if (options.Mode is "both" or "client")
@@ -162,8 +162,8 @@ internal static class Program
                 "Regular and split regex matching occurs during runtime lookups when static translation lookup does not resolve a text. Split regex captures can be sent through recursive parsing until MaxTextParserRecursion is reached.",
                 "The theoretical recursion table is an upper-bound model. Actual branch counts depend on which split regex matches and which captured fragments are already translated.",
                 "Client profile excludes PNG files directly under the Texture root. Master profile includes those root datamine PNGs. ZIP-contained PNGs are reported separately and included when XUAT can discover the archive.",
-                "XUAT checks the SHA1 digest truncated to 10 hexadecimal characters. The benchmark also verifies the PNG signature and IHDR CRC32, and records actual file sizes.",
-                "XUAT itself does not compare image file size against a CDN manifest. File size and IHDR CRC are recorded as diagnostics; matching the filename original hash is what identifies an unmodified datamine image.",
+                "XUAT checks the SHA1 digest truncated to 10 hexadecimal characters. The benchmark also verifies the PNG signature, calculates whole-file CRC32, checks IHDR CRC32, and records actual file sizes.",
+                "XUAT itself does not compare image file size against a CDN manifest. File size, whole-file CRC32 and IHDR CRC32 are recorded as diagnostics; matching the filename original hash is what identifies an unmodified datamine image.",
                 "Memory retention is estimated from XUAT CacheTexturesInMemory and LoadUnmodifiedTextures settings. It is not the Unity native texture/GPU allocation size.",
                 "This offline benchmark cannot measure Unity texture decoding, IL2CPP interop, GPU upload, Unity main-thread scheduling, or the live game's first-frame stall."
             }
@@ -733,7 +733,7 @@ internal static class Program
 
             PrintTest("Regex resolver checks", regexPass);
             PrintTest("Client/Master profile separation", profilePass);
-            PrintTest("PNG hash and IHDR CRC verification", hashPass);
+            PrintTest("PNG hash and full-file CRC verification", hashPass);
             PrintTest("Recursion model", recursionPass);
             PrintTest("Runtime regex simulation", runtimePass);
 
