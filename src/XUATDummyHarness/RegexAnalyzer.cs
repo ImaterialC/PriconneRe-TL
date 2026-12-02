@@ -72,7 +72,7 @@ internal static class RegexAnalyzer
             return false;
 
         string remaining = line[(firstSeparator + 1)..];
-        return remaining.Contains('>', StringComparison.Ordinal) &&
+        return remaining.IndexOf('>') >= 0 &&
                ContainsUnescapedEquals(remaining);
     }
 
