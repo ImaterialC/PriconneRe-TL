@@ -112,6 +112,8 @@ internal sealed class PluginCacheSummary
     public long SplitRegexRules { get; set; }
     public long DuplicateRegexRules { get; set; }
     public long TotalBytes { get; set; }
+    public double RegexCompileMs { get; set; }
+    public long EstimatedManagedHeapBytes { get; set; }
     public long ErrorCount { get; set; }
 }
 
@@ -319,6 +321,8 @@ internal sealed class TextLoadReport
     public long DuplicateStaticEntries { get; set; }
     public long RegularRegexRules { get; set; }
     public long SplitRegexRules { get; set; }
+    public long CoreTextBytes { get; set; }
+    public long PluginCacheBytes { get; set; }
     public long TotalTextBytes { get; set; }
     public long AuxiliarySourceCount { get; set; }
     public long AuxiliaryLines { get; set; }
@@ -326,6 +330,8 @@ internal sealed class TextLoadReport
     public long PluginCacheCount { get; set; }
     public long PluginCacheLines { get; set; }
     public long PluginCacheRegexRules { get; set; }
+    public double PluginRegexCompileMs { get; set; }
+    public double TotalRegexCompileMs { get; set; }
     public double DiskReadAndParseMs { get; set; }
     public double RegexCompileMs { get; set; }
     public double TotalTextStartupMs { get; set; }
