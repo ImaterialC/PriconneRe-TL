@@ -1,25 +1,29 @@
-name: XUAT Offline Benchmark Build and Self-Test
+name: XUAT Startup Profiler and Offline Benchmark
 
 on:
   pull_request:
     paths:
+      - "src/XUATStartupProfiler/**"
       - "src/XUATDummyHarness/**"
       - "src/XUATBenchmarkLoad.bat"
+      - "src/XUATOfflineBenchmark.bat"
       - ".github/workflows/xuat-startup-profiler.yml"
   push:
     branches:
       - master
       - "validate/**"
     paths:
+      - "src/XUATStartupProfiler/**"
       - "src/XUATDummyHarness/**"
       - "src/XUATBenchmarkLoad.bat"
+      - "src/XUATOfflineBenchmark.bat"
       - ".github/workflows/xuat-startup-profiler.yml"
 
 permissions:
   contents: read
 
 jobs:
-  build-and-self-test:
+  build-and-test:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -30,8 +34,11 @@ jobs:
         with:
           dotnet-version: "6.0.x"
 
-      - name: Build offline harness
+      - name: Build in-game IL2CPP profiler
+        run: dotnet build src/XUATStartupProfiler/XUATStartupProfiler.csproj --configuration Release
+
+      - name: Build offline benchmark
         run: dotnet build src/XUATDummyHarness/XUATDummyHarness.csproj --configuration Release
 
-      - name: Run synthetic dummy tests
+      - name: Run offline benchmark self-test
         run: dotnet run --project src/XUATDummyHarness/XUATDummyHarness.csproj --configuration Release -- --self-test
