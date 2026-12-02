@@ -401,6 +401,16 @@ internal static class TextureScanner
 
         report.EstimatedStartupMs = report.EnumerationMs + report.FilenameIndexMs + report.EstimatedDiskReadCrcSha1Ms;
 
+        List<(long Size, uint Crc, string File)> allOneHashValues = oneHashObservations.Values
+            .SelectMany(values => values)
+            .ToList();
+        if (allOneHashValues.Count > 0)
+        {
+            report.OneHashMinSizeBytes = allOneHashValues.Min(value => value.Size);
+            report.OneHashMaxSizeBytes = allOneHashValues.Max(value => value.Size);
+            report.OneHashAverageSizeBytes = allOneHashValues.Average(value => value.Size);
+        }
+
         foreach (var pair in oneHashObservations)
         {
             var values = pair.Value;
