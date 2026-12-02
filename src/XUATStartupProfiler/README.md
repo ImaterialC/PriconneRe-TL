@@ -8,6 +8,8 @@ An external script can measure how quickly another process reads files, but it c
 
 The profiler has a soft dependency on XUAT. XUAT's IL2CPP plugin Load() creates its Unity proxy; its Start() callback calls the core plugin's Awake() and Initialize(). The profiler patches the managed XUAT core before Unity runs that first Start() callback.
 
+The existing `XUATBenchmarkLoad.py` is retained unchanged as a legacy/standalone tool. The default `XUATBenchmarkLoad.bat` launcher now builds and installs the in-game C# profiler and does not invoke Python.
+
 ## What it measures
 
 - Time from this profiler's BepInEx Load() until the first Unity Update(). This is the startup-to-first-frame gap and includes synchronous plugin Start()/Awake() work that blocks the first frame.
