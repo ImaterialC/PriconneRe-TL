@@ -482,9 +482,13 @@ internal static class Program
             PrintRow("IO mode", report.IoMode);
             PrintRow("Sampled files / bytes", $"{report.SampledFiles:N0} / {FormatBytes(report.SampledBytes)}");
             PrintRow("Unmodified (original hash matches)",
-                $"{report.EstimatedUnmodifiedFiles:N0} files / {FormatBytes(report.EstimatedUnmodifiedBytes)}");
+                report.HashClassificationAvailable
+                    ? $"{report.EstimatedUnmodifiedFiles:N0} files / {FormatBytes(report.EstimatedUnmodifiedBytes)}"
+                    : "Not measured (SHA1 verification skipped)");
             PrintRow("Modified (original hash differs)",
-                $"{report.EstimatedModifiedFiles:N0} files / {FormatBytes(report.EstimatedModifiedBytes)}");
+                report.HashClassificationAvailable
+                    ? $"{report.EstimatedModifiedFiles:N0} files / {FormatBytes(report.EstimatedModifiedBytes)}"
+                    : "Not measured (SHA1 verification skipped)");
             PrintRow("PNG signature / IHDR CRC failures", FormatNumber(report.SampledCorruptPngs));
             PrintRow("SHA1 mismatch sample count", FormatNumber(report.SampledHashMismatches));
             PrintRow("1-hash size records checked", FormatNumber(report.OneHashFilesChecked));
@@ -492,9 +496,11 @@ internal static class Program
                 $"{FormatBytes(report.OneHashMinSizeBytes)} / {FormatBytes((long)report.OneHashAverageSizeBytes)} / {FormatBytes(report.OneHashMaxSizeBytes)}");
             PrintRow("Per-file full CRC32 validations", FormatNumber(report.HashValidations.Count));
             PrintRow("Estimated retained memory",
-                config.CacheTexturesInMemory
-                    ? FormatBytes(report.EstimatedRetainedMemoryBytes)
-                    : "0 bytes (CacheTexturesInMemory=False; lazy source retention)");
+                !report.HashClassificationAvailable
+                    ? "Not measurable without image hash verification"
+                    : config.CacheTexturesInMemory
+                        ? FormatBytes(report.EstimatedRetainedMemoryBytes)
+                        : "0 bytes (CacheTexturesInMemory=False; lazy source retention)");
             PrintRow("Largest temporary image sample", FormatBytes(report.PeakTemporaryFileBytes));
             PrintRow("Sample read throughput", $"{report.SampledReadThroughputMbPerSec:F2} MiB/s");
             PrintRow("Harness working-set delta", $"{report.ActualProcessWorkingSetDeltaMb:F2} MiB");
