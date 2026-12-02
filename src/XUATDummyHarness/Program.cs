@@ -432,6 +432,7 @@ internal static class Program
             PrintRow("1-hash size records checked", FormatNumber(report.OneHashFilesChecked));
             PrintRow("1-hash file size min / avg / max",
                 $"{FormatBytes(report.OneHashMinSizeBytes)} / {FormatBytes((long)report.OneHashAverageSizeBytes)} / {FormatBytes(report.OneHashMaxSizeBytes)}");
+            PrintRow("Per-file full CRC32 validations", FormatNumber(report.HashValidations.Count));
             PrintRow("Estimated retained memory",
                 config.CacheTexturesInMemory
                     ? FormatBytes(report.EstimatedRetainedMemoryBytes)
@@ -458,7 +459,7 @@ internal static class Program
             double combined = textScanMs + pair.Value.EstimatedStartupMs;
             Console.WriteLine($"    {pair.Key,-8}: {combined:F2} ms (text {textScanMs:F2} + texture {pair.Value.EstimatedStartupMs:F2})");
         }
-        Console.WriteLine("  Notes: IHDR CRC32 validates the PNG header chunk, not every image chunk. File size is recorded; XUAT's unmodified-image decision is based on its original-hash comparison, not a CDN size lookup.");
+        Console.WriteLine("  Notes: CRC32 is recorded for the whole PNG file and for the IHDR chunk. IHDR CRC validates the header chunk only, not every PNG chunk. File size is recorded; XUAT's unmodified-image decision is based on its original-hash comparison, not a CDN size lookup.");
     }
 
     private static void PrintRuntimeReport(RuntimeRegexReport report)
@@ -705,7 +706,10 @@ internal static class Program
             bool hashPass = clientReport.SampledFiles == 2 &&
                             clientReport.SampledModifiedFiles == 2 &&
                             masterReport.SampledUnmodifiedFiles == 1 &&
-                            masterReport.SampledCorruptPngs == 0;
+                            masterReport.SampledCorruptPngs == 0 &&
+                            masterReport.OneHashFilesChecked == 1 &&
+                            masterReport.HashValidations.Count == 3 &&
+                            masterReport.HashValidations.All(item => item.FileCrc32.Length == 8);
 
             bool recursionPass = recursion.MaxTextParserRecursion == 3 &&
                                  recursion.TheoreticalLevels.Count == 4;
