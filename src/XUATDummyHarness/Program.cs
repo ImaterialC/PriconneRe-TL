@@ -111,7 +111,7 @@ internal static class Program
             textureReports["master"] = masterReport;
         }
 
-        PrintTextureReports(textureReports, config, options);
+        PrintTextureReports(textureReports, config, options, textLoad.TotalTextStartupMs);
 
         Console.WriteLine("[6/6] Simulating runtime cache misses and profiling the slowest rules...");
         RuntimeRegexReport runtime = RuntimeRegexSimulator.Benchmark(
@@ -400,7 +400,8 @@ internal static class Program
     private static void PrintTextureReports(
         Dictionary<string, TextureBenchmarkReport> reports,
         XuatConfig config,
-        BenchmarkOptions options)
+        BenchmarkOptions options,
+        double textScanMs)
     {
         PrintHeader("6. TEXTURE LOAD, HASH VALIDATION, AND MEMORY RETENTION");
         Console.WriteLine("  Mode   | PNG count | Total size | Enum ms | Index ms | CRC+SHA1 ms | Est. load ms");
@@ -454,8 +455,8 @@ internal static class Program
         Console.WriteLine("  [Combined offline asset-processing estimates]");
         foreach (var pair in reports.OrderBy(pair => pair.Key, StringComparer.OrdinalIgnoreCase))
         {
-            double combined = pair.Value.EstimatedStartupMs;
-            Console.WriteLine($"    {pair.Key,-8}: {(combined + (reports.Count > 0 ? 0 : 0)):F2} ms (see combined estimate in JSON)");
+            double combined = textScanMs + pair.Value.EstimatedStartupMs;
+            Console.WriteLine($"    {pair.Key,-8}: {combined:F2} ms (text {textScanMs:F2} + texture {pair.Value.EstimatedStartupMs:F2})");
         }
         Console.WriteLine("  Notes: IHDR CRC32 validates the PNG header chunk, not every image chunk. File size is recorded; XUAT's unmodified-image decision is based on its original-hash comparison, not a CDN size lookup.");
     }
