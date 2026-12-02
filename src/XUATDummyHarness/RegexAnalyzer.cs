@@ -97,7 +97,7 @@ internal static class RegexAnalyzer
             inventory.RegexCompileMs += RegexTextScannerTimer.ElapsedMilliseconds(compileStart);
         }
 
-        rule.RiskFlags = AnalyzeRisks(rule.Pattern);
+        rule.RiskFlags = AnalyzeRisks(rule.NormalizedPattern);
 
         try
         {
