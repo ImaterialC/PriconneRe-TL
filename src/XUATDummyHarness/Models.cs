@@ -216,6 +216,7 @@ internal sealed class TextureBenchmarkReport
     public long NoHashCount { get; set; }
     public long InvalidHashFormatCount { get; set; }
     public long DuplicateLookupKeys { get; set; }
+    public bool HashClassificationAvailable { get; set; }
     public long SampledFiles { get; set; }
     public long SampledBytes { get; set; }
     public long SampledCorruptPngs { get; set; }
