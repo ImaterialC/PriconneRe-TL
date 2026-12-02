@@ -165,6 +165,7 @@ internal static class Program
                 "XUAT checks the SHA1 digest truncated to 10 hexadecimal characters. The benchmark also verifies the PNG signature, calculates whole-file CRC32, checks IHDR CRC32, and records actual file sizes.",
                 "XUAT itself does not compare image file size against a CDN manifest. File size, whole-file CRC32 and IHDR CRC32 are recorded as diagnostics; matching the filename original hash is what identifies an unmodified datamine image.",
                 "Memory retention is estimated from XUAT CacheTexturesInMemory and LoadUnmodifiedTextures settings. It is not the Unity native texture/GPU allocation size.",
+                "Settings sidecars, UI resize commands, and plugin-specific translation caches are inventoried separately. Plugin regex counts are not merged into the core cache recursion simulation because XUAT maintains separate plugin caches.",
                 "This offline benchmark cannot measure Unity texture decoding, IL2CPP interop, GPU upload, Unity main-thread scheduling, or the live game's first-frame stall."
             }
         };
@@ -215,6 +216,12 @@ internal static class Program
             RegularRegexRules = inventory.RegularRules.Count,
             SplitRegexRules = inventory.SplitRules.Count,
             TotalTextBytes = inventory.TotalSourceBytes,
+            AuxiliarySourceCount = inventory.AuxiliarySources.Count(source => source.Exists),
+            AuxiliaryLines = inventory.AuxiliaryLines,
+            AuxiliaryBytes = inventory.AuxiliaryBytes,
+            PluginCacheCount = inventory.PluginCaches.Count,
+            PluginCacheLines = inventory.PluginCaches.Sum(cache => cache.RawLines),
+            PluginCacheRegexRules = inventory.PluginCaches.Sum(cache => cache.RegularRegexRules + cache.SplitRegexRules),
             DiskReadAndParseMs = Math.Max(0, inventory.ReadParseCompileMs - inventory.RegexCompileMs),
             RegexCompileMs = inventory.RegexCompileMs,
             TotalTextStartupMs = inventory.ReadParseCompileMs,
@@ -266,6 +273,34 @@ internal static class Program
         PrintRow("Split regex (sr:)", FormatNumber(text.SplitRules.Count));
         PrintRow("Regex rules before deduplication", FormatNumber(text.RegexRulesFound));
         PrintRow("Duplicate regex rules", FormatNumber(text.DuplicateRegexRules));
+
+        Console.WriteLine();
+        Console.WriteLine("  [AUXILIARY XUAT TEXT LOADERS]");
+        var settingSources = text.AuxiliarySources
+            .Where(source => source.Kind is "Substitution" or "Preprocessor" or "Postprocessor")
+            .ToArray();
+        PrintRow("Settings sidecars (existing / missing)",
+            $"{settingSources.Count(source => source.Exists)} / {settingSources.Count(source => !source.Exists)}");
+        PrintRow("Settings sidecar lines",
+            FormatNumber(settingSources.Sum(source => source.LineCount)));
+        var resizeSources = text.AuxiliarySources
+            .Where(source => source.Kind == "UIResize")
+            .ToArray();
+        PrintRow("UI resize sources (loose / ZIP entries)",
+            $"{resizeSources.Count(source => !source.IsZipEntry)} / {resizeSources.Count(source => source.IsZipEntry)}");
+        PrintRow("UI resize lines", FormatNumber(resizeSources.Sum(source => source.LineCount)));
+        PrintRow("Plugin translation caches", FormatNumber(text.PluginCaches.Count));
+        PrintRow("Plugin cache lines", FormatNumber(text.PluginCaches.Sum(cache => cache.RawLines)));
+        PrintRow("Plugin cache regex rules",
+            $"{FormatNumber(text.PluginCaches.Sum(cache => cache.RegularRegexRules))} r: / " +
+            $"{FormatNumber(text.PluginCaches.Sum(cache => cache.SplitRegexRules))} sr:");
+        foreach (PluginCacheSummary plugin in text.PluginCaches.OrderBy(item => item.Name, StringComparer.OrdinalIgnoreCase))
+        {
+            Console.WriteLine(
+                $"    {plugin.Name}: {plugin.TextFiles:N0} TXT / {plugin.ZipFiles:N0} ZIP, " +
+                $"{plugin.RawLines:N0} lines, {plugin.RegularRegexRules:N0} r:, " +
+                $"{plugin.SplitRegexRules:N0} sr:, {FormatBytes(plugin.TotalBytes)}");
+        }
 
         Console.WriteLine();
         Console.WriteLine("  [TEXTURE - Texture directory layout]");
@@ -395,6 +430,11 @@ internal static class Program
         PrintRow("Harness managed heap delta", $"{report.ActualManagedHeapDeltaMb:F2} MiB");
         PrintRow("Harness working-set delta", $"{report.ActualWorkingSetDeltaMb:F2} MiB");
         PrintRow("Loaded text sources", FormatNumber(report.TranslationSourceEntries));
+        PrintRow("Settings + UI resize auxiliary sources", FormatNumber(report.AuxiliarySourceCount));
+        PrintRow("Settings + UI resize auxiliary lines", FormatNumber(report.AuxiliaryLines));
+        PrintRow("Plugin translation caches", FormatNumber(report.PluginCacheCount));
+        PrintRow("Plugin cache lines / regex rules",
+            $"{FormatNumber(report.PluginCacheLines)} / {FormatNumber(report.PluginCacheRegexRules)}");
     }
 
     private static void PrintTextureReports(
