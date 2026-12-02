@@ -88,6 +88,32 @@ internal sealed class TextSource
     public string DisplayName => IsZipEntry ? $"{FilePath}!{EntryName}" : FilePath;
 }
 
+internal sealed class AuxiliaryTextSource
+{
+    public string Kind { get; set; } = "";
+    public string FilePath { get; set; } = "";
+    public string EntryName { get; set; } = "";
+    public bool IsZipEntry { get; set; }
+    public long LineCount { get; set; }
+    public long SizeBytes { get; set; }
+    public string DisplayPath => IsZipEntry ? $"{FilePath}!{EntryName}" : FilePath;
+}
+
+internal sealed class PluginCacheSummary
+{
+    public string Name { get; set; } = "";
+    public long TextFiles { get; set; }
+    public long ZipFiles { get; set; }
+    public long TranslationEntries { get; set; }
+    public long RawLines { get; set; }
+    public long StaticEntries { get; set; }
+    public long RegularRegexRules { get; set; }
+    public long SplitRegexRules { get; set; }
+    public long DuplicateRegexRules { get; set; }
+    public long TotalBytes { get; set; }
+    public long ErrorCount { get; set; }
+}
+
 internal sealed class TextInventory
 {
     public List<TextSource> Sources { get; set; } = new();
@@ -97,6 +123,10 @@ internal sealed class TextInventory
     public List<RegexRule> RegularRules { get; set; } = new();
     public List<RegexRule> SplitRules { get; set; } = new();
     public List<LintIssue> Issues { get; set; } = new();
+    public List<AuxiliaryTextSource> AuxiliarySources { get; set; } = new();
+    public List<PluginCacheSummary> PluginCaches { get; set; } = new();
+    public long AuxiliaryLines { get; set; }
+    public long AuxiliaryBytes { get; set; }
     public long TotalSourceBytes { get; set; }
     public long RawLines { get; set; }
     public long BlankLines { get; set; }
@@ -289,6 +319,12 @@ internal sealed class TextLoadReport
     public long RegularRegexRules { get; set; }
     public long SplitRegexRules { get; set; }
     public long TotalTextBytes { get; set; }
+    public long AuxiliarySourceCount { get; set; }
+    public long AuxiliaryLines { get; set; }
+    public long AuxiliaryBytes { get; set; }
+    public long PluginCacheCount { get; set; }
+    public long PluginCacheLines { get; set; }
+    public long PluginCacheRegexRules { get; set; }
     public double DiskReadAndParseMs { get; set; }
     public double RegexCompileMs { get; set; }
     public double TotalTextStartupMs { get; set; }
