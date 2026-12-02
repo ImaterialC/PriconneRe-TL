@@ -280,7 +280,12 @@ internal static class XuatTextScanner
                 string kind = isSplit ? "sr" : "r";
                 string rawPattern = key[(isSplit ? 3 : 2)..];
                 var (pattern, wasQuoted, quoteValid) = StripOptionalQuotes(rawPattern);
-                var (replacement, _, replacementQuoteValid) = StripOptionalQuotes(value);
+                string rawReplacement = value;
+                if (isSplit && rawReplacement.StartsWith("sr:", StringComparison.Ordinal))
+                    rawReplacement = rawReplacement[3..];
+                else if (!isSplit && rawReplacement.StartsWith("r:", StringComparison.Ordinal))
+                    rawReplacement = rawReplacement[2..];
+                var (replacement, _, replacementQuoteValid) = StripOptionalQuotes(rawReplacement);
 
                 if (!quoteValid || !replacementQuoteValid)
                 {
@@ -452,9 +457,6 @@ internal static class XuatTextScanner
                 builder.Append(current);
             }
         }
-
-        if (escapeNext)
-            builder.Append('\\');
 
         if (partIndex != 1)
             return false;
