@@ -21,8 +21,7 @@ internal static class MethodTimerPatch
 internal static class ProfilerState
 {
     private static readonly object Sync = new();
-    private static readonly Dictionary<string, MutableMethodMetric> MethodMetrics =
-        new(StringComparer.Ordinal);
+    private static readonly Dictionary<MethodBase, MutableMethodMetric> MethodMetrics = new();
     private static readonly List<double> FrameSamplesMs = new();
 
     private static int _mainThreadId;
@@ -74,14 +73,12 @@ internal static class ProfilerState
 
     internal static void RecordMethod(MethodBase method, double elapsedMs, int threadId)
     {
-        string name = $"{method.DeclaringType?.FullName ?? "(unknown)"}.{method.Name}";
-
         lock (Sync)
         {
-            if (!MethodMetrics.TryGetValue(name, out MutableMethodMetric? metric))
+            if (!MethodMetrics.TryGetValue(method, out MutableMethodMetric? metric))
             {
                 metric = new MutableMethodMetric();
-                MethodMetrics[name] = metric;
+                MethodMetrics[method] = metric;
             }
 
             metric.Count++;
@@ -122,7 +119,7 @@ internal static class ProfilerState
             var methods = MethodMetrics
                 .OrderByDescending(pair => pair.Value.TotalMs)
                 .ToDictionary(
-                    pair => pair.Key,
+                    pair => FormatMethodName(pair.Key),
                     pair => pair.Value.ToSnapshot(),
                     StringComparer.Ordinal);
 
@@ -156,6 +153,16 @@ internal static class ProfilerState
                 }
             };
         }
+    }
+
+    private static string FormatMethodName(MethodBase method)
+    {
+        string declaringType = method.DeclaringType?.FullName ?? "(unknown)";
+        string parameters = string.Join(
+            ", ",
+            method.GetParameters().Select(parameter =>
+                parameter.ParameterType.FullName ?? parameter.ParameterType.Name));
+        return $"{declaringType}.{method.Name}({parameters})";
     }
 
     private static double Percentile(double[] sorted, double percentile)
