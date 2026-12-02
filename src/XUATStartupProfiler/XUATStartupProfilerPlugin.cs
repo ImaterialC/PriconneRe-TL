@@ -308,6 +308,7 @@ public sealed class StartupFrameMonitor : MonoBehaviour
                 now - ProfilerState.PluginLoadTicks);
 
             ProfilerState.RecordFirstUnityUpdate(startupGapMs);
+            ProfilerState.EndStartupCapture();
             XUATStartupProfilerPlugin.Instance?.OnFirstUnityUpdate();
             return;
         }
