@@ -187,6 +187,10 @@ internal static class XuatTextScanner
                 }
             }
 
+            long pluginHeapBytes = pluginInventory.StaticEntries.Sum(pair =>
+                (pair.Key.Length + pair.Value.Length) * 2L + 112L) +
+                (pluginInventory.RegularRules.Count + pluginInventory.SplitRules.Count) * 4096L;
+
             inventory.PluginCaches.Add(new PluginCacheSummary
             {
                 Name = pluginGroup.Key,
@@ -199,6 +203,8 @@ internal static class XuatTextScanner
                 SplitRegexRules = pluginInventory.SplitRules.Count,
                 DuplicateRegexRules = pluginInventory.DuplicateRegexRules,
                 TotalBytes = pluginInventory.TotalSourceBytes,
+                RegexCompileMs = pluginInventory.RegexCompileMs,
+                EstimatedManagedHeapBytes = pluginHeapBytes,
                 ErrorCount = pluginInventory.Issues.Count(issue => issue.Severity == "ERROR")
             });
 
