@@ -781,7 +781,7 @@ internal static class Program
 
             bool hashPass = clientReport.SampledFiles == 2 &&
                             clientReport.SampledModifiedFiles == 2 &&
-                            masterReport.SampledUnmodifiedFiles == 1 &&
+                            masterReport.SampledUnmodifiedFiles == 2 &&
                             masterReport.SampledCorruptPngs == 0 &&
                             masterReport.OneHashFilesChecked == 2 &&
                             masterReport.HashValidations.Count == 4 &&
