@@ -31,7 +31,7 @@ internal static class TextureScanner
                     }
                     else if (name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
                     {
-                        ScanZip(inventory, entry, "(root archive)", false, false);
+                        ScanZip(inventory, entry, "(root archive)", false, true);
                     }
                     else
                     {
@@ -167,18 +167,13 @@ internal static class TextureScanner
         string suffix = stem.Substring(open + 1, close - open - 1);
         string[] parts = suffix.Split('-');
 
-        if (parts.Length == 1 && IsHex(parts[0]))
+        if (parts.Length == 1 && parts[0].Length > 0)
             return ("1-hash", parts[0].ToUpperInvariant(), parts[0].ToUpperInvariant());
 
-        if (parts.Length == 2 && IsHex(parts[0]) && IsHex(parts[1]))
+        if (parts.Length == 2 && parts[0].Length > 0 && parts[1].Length > 0)
             return ("2-hash", parts[0].ToUpperInvariant(), parts[1].ToUpperInvariant());
 
         return ("invalid-hash", suffix, null);
-    }
-
-    private static bool IsHex(string value)
-    {
-        return value.Length >= 6 && value.All(Uri.IsHexDigit);
     }
 
     public static TextureProfile BuildProfile(TextureInventory inventory, string mode, bool includeDump)
