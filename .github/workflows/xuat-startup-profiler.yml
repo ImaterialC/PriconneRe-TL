@@ -1,4 +1,4 @@
-name: XUAT Startup Profiler and Offline Benchmark
+name: XUAT Startup Profiler and Offline Asset Benchmark
 
 on:
   pull_request:
@@ -40,5 +40,5 @@ jobs:
       - name: Build offline benchmark
         run: dotnet build src/XUATDummyHarness/XUATDummyHarness.csproj --configuration Release
 
-      - name: Run offline benchmark self-test
+      - name: Run offline benchmark self-test (regex, recursion, Client/Master, CRC, sidecars)
         run: dotnet run --project src/XUATDummyHarness/XUATDummyHarness.csproj --configuration Release -- --self-test
