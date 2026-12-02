@@ -1,16 +1,16 @@
-name: XUAT Startup Profiler Build
+name: XUAT Offline Dummy Harness
 
 on:
   pull_request:
     paths:
-      - "src/XUATStartupProfiler/**"
+      - "src/XUATDummyHarness/**"
       - "src/XUATBenchmarkLoad.bat"
       - ".github/workflows/xuat-startup-profiler.yml"
   push:
     branches:
       - master
     paths:
-      - "src/XUATStartupProfiler/**"
+      - "src/XUATDummyHarness/**"
       - "src/XUATBenchmarkLoad.bat"
       - ".github/workflows/xuat-startup-profiler.yml"
 
@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 jobs:
-  build-il2cpp-profiler:
+  build-and-self-test:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -29,5 +29,8 @@ jobs:
         with:
           dotnet-version: "6.0.x"
 
-      - name: Build profiler against bundled BepInEx IL2CPP references
-        run: dotnet build src/XUATStartupProfiler/XUATStartupProfiler.csproj --configuration Release
+      - name: Build offline harness
+        run: dotnet build src/XUATDummyHarness/XUATDummyHarness.csproj --configuration Release
+
+      - name: Run synthetic dummy tests
+        run: dotnet run --project src/XUATDummyHarness/XUATDummyHarness.csproj --configuration Release -- --self-test
