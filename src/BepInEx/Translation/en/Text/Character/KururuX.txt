@@ -1,0 +1,21 @@
+##Profile##
+【魔法】中衛で、夢のひと時をお届けするサンタバニー。ステータスアップ効果により集まったサンタさんモードのかばばん君達と一緒に風属性の味方を全力で応援する。=[Magic] A Santa Bunny in the middle position who delivers a dreamy moment. Together with the Santa Mode Kababan-kuns gathered through stat boost effects, she cheers on Wind-element allies with all her might.
+
+##UB##
+クリスマスレイルドリーム=Christmas Rail Dream
+自分を一定時間無敵状態にする。前方の敵に魔法大ダメージを与え、魔法防御力を小ダウン、物理・魔法攻撃力を大ダウンさせる。味方全体に継続ＨＰ回復状態を付与する。このスキルのクリティカルダメージは３倍になる。【かばばん君サンタさんモード】が１体以上の場合、このスキルは必ずクリティカルする。=Makes self invincible for a set period. Deals major M.DMG to enemies in front, slightly lowers their M.DEF, and greatly lowers their P.ATK and M.ATK. Grants continuous HP recovery to all allies. This skill's critical damage is tripled. If there is 1 or more [Kababan-kun Santa Mode], this skill always critically hits.
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の物理・魔法攻撃力を(\d+)ダウン一定時間無敵状態になる毎秒ＨＰを(\d+)回復する$"=►Deals $1 M.DMG to enemies within range.\n►Lowers M.DEF of enemies within range by $2.\n►Lowers P.ATK and M.ATK of enemies within range by $3.\n►Becomes invincible for a set period.\n►Recovers $4 HP every second.
+
+##S1##
+プレゼントどうぞどうぞ♪=Here's a Present, Go Ahead♪
+目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。このスキルのクリティカルダメージは３倍になる。自分のＨＰとＴＰを小回復する。【かばばん君サンタさんモード】が最大の場合、さらに行動パターンが変化する。初回発動時、自分がステータスアップ効果を受けるたびに、【かばばん君サンタさんモード】（上限60）を１体追加する状態にする。=Deals major M.DMG to enemies within range centered on an enemy in front and slightly lowers their M.DEF. This skill's critical damage is tripled. Slightly recovers own HP and TP. If [Kababan-kun Santa Mode] is at maximum, additionally changes action pattern. Upon first activation, enters a state where 1 [Kababan-kun Santa Mode] (max 60) is added each time self receives a stat boost effect.
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン自分のＨＰを(\d+)回復自分のＴＰを100回復初回発動時、ステータスアップ効果を受けるたびに自分にかばばん君サンタさんモードを追加する状態になる$"=►Deals $1 M.DMG to enemies within range.\n►Lowers M.DEF of enemies within range by $2.\n►Recovers $3 own HP.\n►Recovers 100 own TP.\n\nUpon first activation:\n►Enters a state where [Kababan-kun Santa Mode] is added to self each time a stat boost effect is received.
+
+##S2##
+かばばん君応援モード=Kababan-kun Cheer Mode
+【かばばん君サンタさんモード】をすべて消費し、行動パターン変化を解除する。自分以外の味方の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせる。これを４回行う。バトル中４回まで自分以外の風属性の味方のＨＰを大回復、ＴＰを特大回復させる。=Consumes all [Kababan-kun Santa Mode] and cancels the action pattern change. Massively boosts M.ATK, greatly boosts M.CRIT RATE, and slightly boosts M.CRIT DMG of allies other than self. Repeats this 4 times. Up to 4 times per battle, greatly recovers HP and massively recovers TP of Wind-element allies other than self.
+r:"^かばばん君サンタさんモードをすべて消費する自分以外の味方の魔法攻撃力を４回(\d+)アップ自分以外の味方の魔法クリティカルを４回100アップ自分以外の味方の魔法クリダメを４回3％アップ以下の効果はバトル中４回まで発動する自分以外の風属性の味方のＨＰを(\d+)回復自分以外の風属性の味方のＴＰを500回復$"=►Consumes all [Kababan-kun Santa Mode].\n►Boosts M.ATK of allies other than self by $1, 4 times.\n►Boosts M.CRIT RATE of allies other than self by 100, 4 times.\n►Boosts M.CRIT DMG of allies other than self by 3%, 4 times.\n\nThe following effects activate up to 4 times per battle:\n►Recovers $2 HP for Wind-element allies other than self.\n►Recovers 500 TP for Wind-element allies other than self.
+
+##EX##
+ホーリーナイトジュエル=Holy Night Jewel
+ホーリーナイトジュエル+=Holy Night Jewel+
