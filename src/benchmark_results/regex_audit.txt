@@ -1,0 +1,173 @@
+=== ERROR (8) ===
+[UNCLOSED_QUOTE_IN_REGEX] Login stamp.txt:7
+  Opening quote '"' after r:/sr: was never closed before '='.
+  Snippet: sr:"^
+[BACKREF_OUT_OF_BOUNDS] SeasonPass.txt:68
+  Replacement references '$1', but pattern only defines 0 capture group(s).
+  Snippet: r:^スペシャルダンジョンのバトルを20回クリアしよう$=Clear the Special Dungeon battles $1 tim
+[MALFORMED_REGEX_LINE] Shop Menu.txt:127
+  Regex line r:/sr: has no '=' key-value delimiter.
+  Snippet: sr:"^\[FF7C4E,D62146\]([べ-・ー＆]{2,11})(\（.{2,10}\）)?の専用装備２を\n作成するのに必要な数を所持しています。\[-\]$"
+[BACKREF_OUT_OF_BOUNDS] Shop Menu.txt:147
+  Replacement references '$4', but pattern only defines 3 capture group(s).
+  Snippet: sr:^([べ-ヺー＆＝]+)(（.+）)?のメモリーピースの購入数が(\d)になりました。$=The number of purchases of $1$2 now $4.
+[BACKREF_OUT_OF_BOUNDS] Character\AkinoX.txt:11
+  Replacement references '$5', but pattern only defines 3 capture group(s).
+  Snippet: r:^ステータスアップ効果を受けるたびに聖夜の煌きを付与する状態になる自分の物理攻撃力を(\d+)アップ自分の物理クリティカ=Cast time: 0.4s.\n►Gains 1 [Christmas Sp
+[BACKREF_OUT_OF_BOUNDS] Character\Io.txt:35
+  Replacement references '$3', but pattern only defines 2 capture group(s).
+  Snippet: r:^範囲内の敵に(\d+)の魔法ダメージ敵が誘惑状態の場合、対象の敵のＴＰを560失わせる敵が誘惑状態でない場合、対象の敵=Cast time: 1.66s.\n►Deals $1 M.DMG to en
+[BACKREF_OUT_OF_BOUNDS] Mission\Special.txt:7
+  Replacement references '$300000', but pattern only defines 4 capture group(s).
+  Snippet: sr:^(\[[0-9A-F]{6}\])?(.+)に累積(\d+)万ダメージ与えよう(\[-\])?$=$1Cumulative $300000 damage to $2[-]
+[BACKREF_OUT_OF_BOUNDS] Mission\Special.txt:8
+  Replacement references '$300000', but pattern only defines 4 capture group(s).
+  Snippet: sr:^(\[[0-9A-F]{6}\])?(.+)に1度のバトルで(\d+)万ダメージ与えよう(\[-\])?$=$1Deal $300000 damage to $2 in one battl
+
+=== WARNING (48) ===
+[DUPLICATE_REGEX_PATTERN] Profile.txt:15
+  Duplicate sr: pattern already defined at Jewel Shop.txt:196 (wastes linear scan slot).
+  Snippet: sr:^(\d{4})年(\d+月)$
+[DUPLICATE_REGEX_PATTERN] Status.txt:149
+  Duplicate r: pattern already defined at Status.txt:98 (wastes linear scan slot).
+  Snippet: r:^HP吸収([\[\]A-F,ＬｖLv＋+－\-0-9０-９.%％]+)$
+[DUPLICATE_REGEX_PATTERN] Status.txt:150
+  Duplicate r: pattern already defined at Status.txt:97 (wastes linear scan slot).
+  Snippet: r:^HP自動回復([\[\]A-F,ＬｖLv＋+－\-0-9０-９.%％]+)$
+[DUPLICATE_REGEX_PATTERN] Status.txt:151
+  Duplicate r: pattern already defined at Status.txt:103 (wastes linear scan slot).
+  Snippet: r:^回復量上昇([\[\]A-F,ＬｖLv＋+－\-0-9０-９.%％]+)$
+[DUPLICATE_REGEX_PATTERN] Status.txt:154
+  Duplicate r: pattern already defined at Status.txt:100 (wastes linear scan slot).
+  Snippet: r:^TP自動回復([\[\]A-F,ＬｖLv＋+－\-0-9０-９.%％]+)$
+[DUPLICATE_REGEX_PATTERN] Status.txt:164
+  Duplicate r: pattern already defined at Status.txt:106 (wastes linear scan slot).
+  Snippet: r:^命中([\[\]A-F,ＬｖLv＋+－\-0-9０-９.%％]+)$
+[DUPLICATE_REGEX_PATTERN] Status.txt:165
+  Duplicate r: pattern already defined at Status.txt:105 (wastes linear scan slot).
+  Snippet: r:^回避([\[\]A-F,ＬｖLv＋+－\-0-9０-９.%％]+)$
+[DUPLICATE_REGEX_PATTERN] Character\Aoi.txt:47
+  Duplicate r: pattern already defined at Character\Aoi.txt:31 (wastes linear scan slot).
+  Snippet: r:^範囲内の敵に(\d+)の物理ダメージ(\d+)ダメージを与える毒状態にする敵が毒状態の場合、対象の敵に以下の効果が発動する(\d
+[DUPLICATE_REGEX_PATTERN] Character\IoNoir.txt:17
+  Duplicate r: pattern already defined at Character\IoNoir.txt:12 (wastes linear scan slot).
+  Snippet: r:^敵単体のＴＰを(\d+)失わせる味方単体のＴＰを(\d+)回復$
+[DUPLICATE_REGEX_PATTERN] Character\Kanon.txt:39
+  Duplicate r: pattern already defined at Character\Kanon.txt:14 (wastes linear scan slot).
+  Snippet: r:^敵単体に(\d+)の物理ダメージ敵単体の魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウンお堪忍袋がない場合、以下
+[DUPLICATE_REGEX_PATTERN] Character\KasumiMG.txt:20
+  Duplicate r: pattern already defined at Character\Kasumi.txt:15 (wastes linear scan slot).
+  Snippet: r:^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする$
+[DUPLICATE_REGEX_PATTERN] Character\Kuuka.txt:29
+  Duplicate r: pattern already defined at Character\Kuuka.txt:22 (wastes linear scan slot).
+  Snippet: r:^自分の魔法防御力を(\d+)アップ$
+[DUPLICATE_REGEX_PATTERN] Character\LyraelP.txt:22
+  Duplicate r: pattern already defined at Character\LyraelP.txt:7 (wastes linear scan slot).
+  Snippet: r:^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン$
+[DUPLICATE_REGEX_PATTERN] Character\MisogiMimiKyouka.txt:16
+  Duplicate r: pattern already defined at Character\MisogiMimiKyouka.txt:11 (wastes linear scan slot).
+  Snippet: r:^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の低い側の防御力で防御する物理ダメージ$
+[DUPLICATE_REGEX_PATTERN] Character\MonikaMG.txt:7
+  Duplicate r: pattern already defined at Character\MatsuriH.txt:7 (wastes linear scan slot).
+  Snippet: r:^敵単体に(\d+)の物理ダメージ自分の行動速度アップ$
+[DUPLICATE_REGEX_PATTERN] Character\MuimiNY.txt:12
+  Duplicate r: pattern already defined at Character\Christina.txt:25 (wastes linear scan slot).
+  Snippet: r:^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$
+[DUPLICATE_REGEX_PATTERN] Character\NeaS.txt:22
+  Duplicate r: pattern already defined at Character\NeaS.txt:20 (wastes linear scan slot).
+  Snippet: r:^自分を攻撃した敵にネバネバを１つ付与する敵単体の物理・魔法攻撃力を(\d+)ダウン自分を攻撃した敵のネバネバが６つの場合、以下の
+[DUPLICATE_REGEX_PATTERN] Character\Ram.txt:32
+  Duplicate r: pattern already defined at Character\Ram.txt:14 (wastes linear scan slot).
+  Snippet: r:^敵単体に、行動不能の時(\d+)の魔法ダメージ敵単体に、行動不能でない時(\d+)の魔法ダメージ$
+[DUPLICATE_REGEX_PATTERN] Character\RanphaS.txt:7
+  Duplicate r: pattern already defined at Character\NanakaS.txt:11 (wastes linear scan slot).
+  Snippet: r:^範囲内の敵に(\d+)の魔法ダメージ範囲内の味方の魔法攻撃力を(\d+)アップ$
+[DUPLICATE_REGEX_PATTERN] Character\Rei.txt:44
+  Duplicate r: pattern already defined at Character\Christina.txt:25 (wastes linear scan slot).
+  Snippet: r:^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$
+[DUPLICATE_REGEX_PATTERN] Character\Ruka.txt:25
+  Duplicate r: pattern already defined at Character\Kuuka.txt:22 (wastes linear scan slot).
+  Snippet: r:^自分の魔法防御力を(\d+)アップ$
+[DUPLICATE_REGEX_PATTERN] Character\Ruka.txt:36
+  Duplicate r: pattern already defined at Character\ReiNY.txt:12 (wastes linear scan slot).
+  Snippet: r:^敵全体を挑発する範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン$
+[DUPLICATE_REGEX_PATTERN] Character\RukaS.txt:16
+  Duplicate r: pattern already defined at Character\AyumiW.txt:16 (wastes linear scan slot).
+  Snippet: r:^敵単体を一定時間行動不能にする$
+[DUPLICATE_REGEX_PATTERN] Character\Suzume.txt:32
+  Duplicate r: pattern already defined at Character\Suzume.txt:27 (wastes linear scan slot).
+  Snippet: r:^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン$
+[DUPLICATE_REGEX_PATTERN] Character\SuzumeS.txt:24
+  Duplicate r: pattern already defined at Character\Rin.txt:14 (wastes linear scan slot).
+  Snippet: r:^範囲内の味方の魔法防御力を(\d+)アップ$
+[DUPLICATE_REGEX_PATTERN] Character\SuzumeS.txt:29
+  Duplicate r: pattern already defined at Character\Kuuka.txt:22 (wastes linear scan slot).
+  Snippet: r:^自分の魔法防御力を(\d+)アップ$
+[DUPLICATE_REGEX_PATTERN] Character\TamakiS.txt:42
+  Duplicate r: pattern already defined at Character\TamakiS.txt:25 (wastes linear scan slot).
+  Snippet: r:^自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを10％アップ自分の行動速度100％アップ$
+[DUPLICATE_REGEX_PATTERN] Character\Tsumugi.txt:10
+  Duplicate r: pattern already defined at Character\Ayane.txt:21 (wastes linear scan slot).
+  Snippet: r:^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする$
+[DUPLICATE_REGEX_PATTERN] DawnLabyrinth\LabyrinthRelics.txt:156
+  Duplicate r: pattern already defined at DawnLabyrinth\LabyrinthRelics.txt:153 (wastes linear scan slot).
+  Snippet: r:^継続ＨＰ回復（毎秒【守備】数×(\d+)回復）$
+[DUPLICATE_REGEX_PATTERN] DawnLabyrinth\LabyrinthRelics.txt:157
+  Duplicate r: pattern already defined at DawnLabyrinth\LabyrinthRelics.txt:154 (wastes linear scan slot).
+  Snippet: r:^継続ＨＰ回復（毎秒【守備】数×(\d+)回復）（現在(\d+)個）$
+[DUPLICATE_REGEX_PATTERN] DawnLabyrinth\LabyrinthRelics.txt:159
+  Duplicate r: pattern already defined at DawnLabyrinth\LabyrinthRelics.txt:153 (wastes linear scan slot).
+  Snippet: r:^継続ＨＰ回復（毎秒【守備】数×(\d+)回復）$
+[DUPLICATE_REGEX_PATTERN] DawnLabyrinth\LabyrinthRelics.txt:160
+  Duplicate r: pattern already defined at DawnLabyrinth\LabyrinthRelics.txt:154 (wastes linear scan slot).
+  Snippet: r:^継続ＨＰ回復（毎秒【守備】数×(\d+)回復）（現在(\d+)個）$
+[DUPLICATE_REGEX_PATTERN] Event\77\Bewitching Fairy - The Shadow dancing in the Midsummer Garden.txt:2
+  Duplicate r: pattern already defined at Event\77\77_Event.txt:1 (wastes linear scan slot).
+  Snippet: r:^水都ランドソル([0-9\-\(\)\w （）]*)$
+[DUPLICATE_REGEX_PATTERN] GuildHouse\Guildhouse.txt:199
+  Duplicate r: pattern already defined at GuildHouse\Guildhouse.txt:184 (wastes linear scan slot).
+  Snippet: r:^(\d+)秒$
+[DUPLICATE_REGEX_PATTERN] GuildHouse\Guildhouse.txt:200
+  Duplicate r: pattern already defined at GuildHouse\Guildhouse.txt:183 (wastes linear scan slot).
+  Snippet: r:^(\d+)分$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:1
+  Duplicate sr: pattern already defined at Calendar.txt:24 (wastes linear scan slot).
+  Snippet: sr:^1月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:2
+  Duplicate sr: pattern already defined at Calendar.txt:25 (wastes linear scan slot).
+  Snippet: sr:^2月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:3
+  Duplicate sr: pattern already defined at Calendar.txt:26 (wastes linear scan slot).
+  Snippet: sr:^3月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:4
+  Duplicate sr: pattern already defined at Calendar.txt:27 (wastes linear scan slot).
+  Snippet: sr:^4月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:5
+  Duplicate sr: pattern already defined at Calendar.txt:28 (wastes linear scan slot).
+  Snippet: sr:^5月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:6
+  Duplicate sr: pattern already defined at Calendar.txt:29 (wastes linear scan slot).
+  Snippet: sr:^6月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:7
+  Duplicate sr: pattern already defined at Calendar.txt:30 (wastes linear scan slot).
+  Snippet: sr:^7月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:8
+  Duplicate sr: pattern already defined at Calendar.txt:31 (wastes linear scan slot).
+  Snippet: sr:^8月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:9
+  Duplicate sr: pattern already defined at Calendar.txt:32 (wastes linear scan slot).
+  Snippet: sr:^9月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:10
+  Duplicate sr: pattern already defined at Calendar.txt:33 (wastes linear scan slot).
+  Snippet: sr:^10月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:11
+  Duplicate sr: pattern already defined at Calendar.txt:34 (wastes linear scan slot).
+  Snippet: sr:^11月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Birthday.txt:12
+  Duplicate sr: pattern already defined at Calendar.txt:35 (wastes linear scan slot).
+  Snippet: sr:^12月(\d+日)のストーリー(\d)?$
+[DUPLICATE_REGEX_PATTERN] Story\Seasonal\202604GnPCollab.txt:7
+  Duplicate r: pattern already defined at Event\98\98_GnPEvent.txt:9 (wastes linear scan slot).
+  Snippet: r:^イベントに([0-9]+)日ログインしよう$
+
+=== INFO (0) ===
