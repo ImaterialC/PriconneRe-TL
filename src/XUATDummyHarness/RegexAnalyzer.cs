@@ -31,6 +31,75 @@ internal static class RegexAnalyzer
 
     public static bool IsMalformedRegexPrefix(string line) => TypoPrefix.IsMatch(line);
 
+    public static bool LooksLikeUnescapedEqualsSplit(string line)
+    {
+        int prefixLength = line.StartsWith("sr:", StringComparison.Ordinal) ? 3 :
+            line.StartsWith("r:", StringComparison.Ordinal) ? 2 : 0;
+        if (prefixLength == 0 || (prefixLength < line.Length && line[prefixLength] == '"'))
+            return false;
+
+        bool escaped = false;
+        int firstSeparator = -1;
+        for (int index = prefixLength; index < line.Length; index++)
+        {
+            char current = line[index];
+            if (escaped)
+            {
+                escaped = false;
+                continue;
+            }
+
+            if (current == '\\')
+            {
+                escaped = true;
+                continue;
+            }
+
+            if (current == '=')
+            {
+                firstSeparator = index;
+                break;
+            }
+        }
+
+        if (firstSeparator < 0)
+            return false;
+
+        string apparentPattern = line.Substring(prefixLength, firstSeparator - prefixLength);
+        int lastOpenAngle = apparentPattern.LastIndexOf('<');
+        if (lastOpenAngle < 0 ||
+            apparentPattern.IndexOf('>', lastOpenAngle) >= 0)
+            return false;
+
+        string remaining = line[(firstSeparator + 1)..];
+        return remaining.Contains('>', StringComparison.Ordinal) &&
+               ContainsUnescapedEquals(remaining);
+    }
+
+    private static bool ContainsUnescapedEquals(string value)
+    {
+        bool escaped = false;
+        foreach (char current in value)
+        {
+            if (escaped)
+            {
+                escaped = false;
+                continue;
+            }
+
+            if (current == '\\')
+            {
+                escaped = true;
+                continue;
+            }
+
+            if (current == '=')
+                return true;
+        }
+
+        return false;
+    }
+
     public static string NormalizePattern(string kind, string pattern)
     {
         if (!kind.Equals("sr", StringComparison.Ordinal))
