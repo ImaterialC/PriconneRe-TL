@@ -8,7 +8,7 @@ An external script can measure how quickly another process reads files, but it c
 
 The profiler has a soft dependency on XUAT. XUAT's IL2CPP plugin Load() creates its Unity proxy; its Start() callback calls the core plugin's Awake() and Initialize(). The profiler patches the managed XUAT core before Unity runs that first Start() callback.
 
-The existing `XUATBenchmarkLoad.py` is retained unchanged as a legacy/standalone tool. The default `XUATBenchmarkLoad.bat` launcher now builds and installs the in-game C# profiler and does not invoke Python.
+The existing `XUATBenchmarkLoad.py` is retained unchanged as a legacy/standalone tool. The `XUATBenchmarkLoad.bat` launcher builds and installs this in-game C# profiler and does not invoke Python. A separate offline C# companion is available under `src/XUATDummyHarness` and is launched with `XUATOfflineBenchmark.bat`; it inventories assets and audits regex patterns without launching Unity. The offline benchmark complements this plugin and does not replace it.
 
 ## What it measures
 
