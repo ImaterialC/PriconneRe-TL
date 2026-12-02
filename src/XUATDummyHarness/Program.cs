@@ -755,6 +755,7 @@ internal static class Program
             TextureProfile master = TextureScanner.BuildProfile(textureInventory, "Master", false);
             TextureBenchmarkReport clientReport = TextureScanner.Benchmark(client, config, "full", 10);
             TextureBenchmarkReport masterReport = TextureScanner.Benchmark(master, config, "full", 10);
+            TextureBenchmarkReport metaReport = TextureScanner.Benchmark(master, config, "meta", 10);
             RegexRecursionReport recursion = RuntimeRegexSimulator.BuildTheoreticalReport(
                 textInventory,
                 config.MaxTextParserRecursion);
@@ -793,6 +794,9 @@ internal static class Program
                             masterReport.HashValidations.Count == 4 &&
                             masterReport.HashValidations.All(item => item.FileCrc32.Length == 8);
 
+            bool metaModePass = !metaReport.HashClassificationAvailable &&
+                                metaReport.EstimatedRetainedMemoryBytes == -1;
+
             bool recursionPass = recursion.MaxTextParserRecursion == 3 &&
                                  recursion.TheoreticalLevels.Count == 4;
 
@@ -825,11 +829,12 @@ internal static class Program
             PrintTest("Regex resolver checks", regexPass);
             PrintTest("Client/Master profile separation", profilePass);
             PrintTest("PNG hash and full-file CRC verification", hashPass);
+            PrintTest("Meta-only hash status remains unmeasured", metaModePass);
             PrintTest("Recursion model", recursionPass);
             PrintTest("Runtime regex simulation", runtimePass);
             PrintTest("Sidecar, resizer, and plugin-cache inventory", auxiliaryPass);
 
-            return regexPass && profilePass && hashPass && recursionPass && runtimePass && auxiliaryPass ? 0 : 1;
+            return regexPass && profilePass && hashPass && metaModePass && recursionPass && runtimePass && auxiliaryPass ? 0 : 1;
         }
         finally
         {
