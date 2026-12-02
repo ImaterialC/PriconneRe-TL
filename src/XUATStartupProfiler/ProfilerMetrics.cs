@@ -28,6 +28,7 @@ internal static class ProfilerState
     private static double? _startupToFirstUpdateMs;
     private static string _xuatCoreVersion = "not detected";
     private static bool _xuatCorePatched;
+    private static bool _startupCaptureActive;
     private static int _patchedMethodCount;
     private static string[] _patchFailures = Array.Empty<string>();
 
@@ -40,6 +41,7 @@ internal static class ProfilerState
             PluginLoadTicks = loadTicks;
             _mainThreadId = mainThreadId;
             _startupToFirstUpdateMs = null;
+            _startupCaptureActive = true;
             MethodMetrics.Clear();
             FrameSamplesMs.Clear();
         }
@@ -71,10 +73,19 @@ internal static class ProfilerState
             _startupToFirstUpdateMs = startupGapMs;
     }
 
+    internal static void EndStartupCapture()
+    {
+        lock (Sync)
+            _startupCaptureActive = false;
+    }
+
     internal static void RecordMethod(MethodBase method, double elapsedMs, int threadId)
     {
         lock (Sync)
         {
+            if (!_startupCaptureActive)
+                return;
+
             if (!MethodMetrics.TryGetValue(method, out MutableMethodMetric? metric))
             {
                 metric = new MutableMethodMetric();
