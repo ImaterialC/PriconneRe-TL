@@ -435,6 +435,20 @@ internal static class XuatTextScanner
                 });
             }
 
+            if (RegexAnalyzer.LooksLikeUnescapedEqualsSplit(line))
+            {
+                inventory.Issues.Add(new LintIssue
+                {
+                    Severity = "ERROR",
+                    Code = "UNESCAPED_EQUALS_SPLIT",
+                    File = sourceName,
+                    Line = lineNumber,
+                    Message = "An unescaped '=' inside a rich-text-style pattern appears before the real key/value separator.",
+                    Snippet = line.Length > 180 ? line[..180] : line,
+                    SuggestedFix = "Escape the equals sign inside the regex key as '\\='. XUAT treats the first unescaped '=' as the key/value separator."
+                });
+            }
+
             if (!TryReadTranslationLineAndDecode(line, out string key, out string value, out string? parseError))
             {
                 inventory.MalformedLines++;
