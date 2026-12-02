@@ -94,6 +94,7 @@ internal sealed class AuxiliaryTextSource
     public string FilePath { get; set; } = "";
     public string EntryName { get; set; } = "";
     public bool IsZipEntry { get; set; }
+    public bool Exists { get; set; } = true;
     public long LineCount { get; set; }
     public long SizeBytes { get; set; }
     public string DisplayPath => IsZipEntry ? $"{FilePath}!{EntryName}" : FilePath;
