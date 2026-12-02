@@ -176,6 +176,9 @@ internal sealed class TextureBenchmarkReport
     public long SampledUnmodifiedBytes { get; set; }
     public long SampledModifiedBytes { get; set; }
     public long OneHashFilesChecked { get; set; }
+    public long OneHashMinSizeBytes { get; set; }
+    public long OneHashMaxSizeBytes { get; set; }
+    public double OneHashAverageSizeBytes { get; set; }
     public long EstimatedModifiedFiles { get; set; }
     public long EstimatedUnmodifiedFiles { get; set; }
     public long EstimatedModifiedBytes { get; set; }
@@ -292,6 +295,7 @@ internal sealed class BenchmarkReport
     public TextLoadReport TextStartup { get; set; } = new();
     public TextureInventory TextureInventory { get; set; } = new();
     public Dictionary<string, TextureBenchmarkReport> TextureStartup { get; set; } = new();
+    public Dictionary<string, double> CombinedEstimatedAssetProcessingMs { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public RegexRecursionReport RecursionTheory { get; set; } = new();
     public RuntimeRegexReport RuntimeRegex { get; set; } = new();
     public List<LintIssue> RegexIssues { get; set; } = new();
