@@ -76,7 +76,7 @@ internal static class RuntimeRegexSimulator
 
             totalChecks = SafeAdd(totalChecks, checks);
             if (splitAllowed)
-                partsAtDepth = SafeMultiply(partsAtDepth, Math.Max(1, maxGroups));
+                partsAtDepth = maxGroups == 0 ? 0 : SafeMultiply(partsAtDepth, maxGroups);
         }
 
         return new RegexRecursionReport
@@ -190,6 +190,9 @@ internal static class RuntimeRegexSimulator
         if (profileSlowestRules)
         {
             List<string> probes = missSamples.Take(Math.Min(40, missSamples.Count)).ToList();
+            int totalRules = validRegular.Count + validSplit.Count;
+            result.RulesProfiled = Math.Min(totalRules, 1000);
+            result.RulesSkipped = Math.Max(0, totalRules - result.RulesProfiled);
             result.SlowestRules = ProfileRules(validRegular, validSplit, probes, regexTimeoutMs);
         }
 
