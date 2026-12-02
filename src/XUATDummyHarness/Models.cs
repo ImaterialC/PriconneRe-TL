@@ -155,6 +155,22 @@ internal sealed class TextureProfile
     public long RootDatamineExcludedBytes { get; set; }
 }
 
+internal sealed class TextureHashValidation
+{
+    public string File { get; set; } = "";
+    public string HashMode { get; set; } = "";
+    public string LookupKey { get; set; } = "";
+    public string? OriginalHash { get; set; }
+    public string ComputedXuatHash { get; set; } = "";
+    public long FileSizeBytes { get; set; }
+    public string FileCrc32 { get; set; } = "";
+    public string IhdrCrc32 { get; set; } = "";
+    public int Width { get; set; }
+    public int Height { get; set; }
+    public bool IsUnmodified { get; set; }
+    public bool IsPngValid { get; set; }
+}
+
 internal sealed class TextureBenchmarkReport
 {
     public string Mode { get; set; } = "";
@@ -176,6 +192,7 @@ internal sealed class TextureBenchmarkReport
     public long SampledUnmodifiedBytes { get; set; }
     public long SampledModifiedBytes { get; set; }
     public long OneHashFilesChecked { get; set; }
+    public List<TextureHashValidation> HashValidations { get; set; } = new();
     public long OneHashMinSizeBytes { get; set; }
     public long OneHashMaxSizeBytes { get; set; }
     public double OneHashAverageSizeBytes { get; set; }
