@@ -100,7 +100,7 @@ internal static class ProfilerState
         }
     }
 
-    internal static void RecordFrame(double frameMs, double hitchThresholdMs)
+    internal static void RecordFrame(double frameMs)
     {
         lock (Sync)
         {
