@@ -1,91 +1,620 @@
 using System.Diagnostics;
-using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using ImaterialC.XUATStartupProfiler;
+using System.Text.Json.Serialization;
 
 namespace ImaterialC.XUATDummyHarness;
 
 internal static class Program
 {
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        WriteIndented = true,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
+
     private static int Main(string[] args)
     {
         try
         {
-            if (args.Length == 0 || args[0].Equals("--self-test", StringComparison.OrdinalIgnoreCase))
-                return RunSelfTest();
-
-            if (args[0].Equals("--scan", StringComparison.OrdinalIgnoreCase))
-            {
-                if (args.Length < 2)
-                {
-                    PrintUsage();
-                    return 2;
-                }
-
-                string bepinexRoot = Path.GetFullPath(args[1]);
-                string? outputPath = args.Length >= 3 ? Path.GetFullPath(args[2]) : null;
-                return RunOfflineScan(bepinexRoot, outputPath);
-            }
-
+            BenchmarkOptions options = ParseArguments(args);
+            return options.SelfTest ? RunSelfTest() : RunBenchmark(options);
+        }
+        catch (ArgumentException exception)
+        {
+            Console.Error.WriteLine("[ERROR] " + exception.Message);
             PrintUsage();
             return 2;
         }
         catch (Exception exception)
         {
-            Console.Error.WriteLine($"[FATAL] {exception}");
+            Console.Error.WriteLine("[FATAL] " + exception);
             return 1;
         }
     }
 
+    private static int RunBenchmark(BenchmarkOptions options)
+    {
+        string? bepinexRoot = XuatConfigurationReader.DiscoverBepInExRoot(options.StartPath);
+        if (bepinexRoot is null)
+        {
+            Console.Error.WriteLine("BepInEx could not be located from: " + Path.GetFullPath(options.StartPath));
+            Console.Error.WriteLine("Pass --scan <BepInEx-root> or --repo <PriconneRe-TL-root-or-src>.");
+            return 2;
+        }
+
+        XuatConfig config = XuatConfigurationReader.Load(bepinexRoot, options.Language);
+        if (!Directory.Exists(config.TextDirectory))
+        {
+            Console.Error.WriteLine("Expected XUAT text directory was not found: " + config.TextDirectory);
+            return 2;
+        }
+
+        Console.WriteLine("===============================================================");
+        Console.WriteLine(" PriconneRe-TL - XUAT Offline Load & Runtime Benchmark");
+        Console.WriteLine("===============================================================");
+        Console.WriteLine("This tool does not launch the game, load Unity, or install a plugin.");
+        Console.WriteLine("It measures file/regex workloads in a separate .NET 6 process.");
+        Console.WriteLine();
+
+        Console.WriteLine("[1/6] Reading XUAT configuration and scanning text assets...");
+        long workingSetBefore = Process.GetCurrentProcess().WorkingSet64;
+        long heapBefore = GC.GetTotalMemory(true);
+        TextInventory textInventory = XuatTextScanner.Scan(config, options.RegexTimeoutMs);
+        long heapAfter = GC.GetTotalMemory(false);
+        long workingSetAfter = Process.GetCurrentProcess().WorkingSet64;
+
+        Console.WriteLine("[2/6] Enumerating texture assets and archive entries...");
+        TextureInventory textureInventory = TextureScanner.Scan(config.TextureDirectory);
+
+        PrintConfiguration(config, options);
+        PrintInventory(config, textInventory, textureInventory, options.IncludeDump);
+
+        TextLoadReport textLoad = BuildTextLoadReport(
+            textInventory,
+            workingSetBefore,
+            workingSetAfter,
+            heapBefore,
+            heapAfter);
+
+        RegexRecursionReport recursion = RuntimeRegexSimulator.BuildTheoreticalReport(
+            textInventory,
+            config.MaxTextParserRecursion);
+
+        Console.WriteLine("[3/6] Building regex recursion and lookup-cost model...");
+        PrintRegexAudit(textInventory.Issues, options.ShowAllLint);
+        PrintRecursionReport(recursion);
+
+        Console.WriteLine("[4/6] Benchmarking text parsing, regex compilation, and retained data...");
+        PrintTextLoadReport(textLoad);
+
+        Console.WriteLine("[5/6] Benchmarking texture enumeration, SHA1, IHDR CRC32, and memory retention...");
+        var textureReports = new Dictionary<string, TextureBenchmarkReport>(StringComparer.OrdinalIgnoreCase);
+
+        if (options.Mode is "both" or "client")
+        {
+            TextureProfile client = TextureScanner.BuildProfile(textureInventory, "Client", options.IncludeDump);
+            TextureBenchmarkReport clientReport = TextureScanner.Benchmark(
+                client, config, options.TextureIo, options.TextureSamples);
+            clientReport.EnumerationMs = textureInventory.EnumerationMs;
+            textureReports["client"] = clientReport;
+        }
+
+        if (options.Mode is "both" or "master")
+        {
+            TextureProfile master = TextureScanner.BuildProfile(textureInventory, "Master", options.IncludeDump);
+            TextureBenchmarkReport masterReport = TextureScanner.Benchmark(
+                master, config, options.TextureIo, options.TextureSamples);
+            masterReport.EnumerationMs = textureInventory.EnumerationMs;
+            textureReports["master"] = masterReport;
+        }
+
+        PrintTextureReports(textureReports, config, options);
+
+        Console.WriteLine("[6/6] Simulating runtime cache misses and profiling the slowest rules...");
+        RuntimeRegexReport runtime = RuntimeRegexSimulator.Benchmark(
+            textInventory,
+            config,
+            options.RuntimeSamples,
+            options.ProfileRules,
+            options.RegexTimeoutMs);
+        PrintRuntimeReport(runtime);
+
+        List<LintIssue> textureIssues = textureReports.Values
+            .SelectMany(report => report.Findings.Select(finding => new LintIssue
+            {
+                Severity = finding.Severity,
+                Code = finding.Code,
+                File = finding.File,
+                Line = 0,
+                Message = finding.Message,
+                SuggestedFix = "Check the filename hash suffix and PNG data. No source image was modified."
+            }))
+            .ToList();
+
+        var report = new BenchmarkReport
+        {
+            CapturedAt = DateTimeOffset.Now,
+            Runtime = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
+            RuntimeVersion = Environment.Version.ToString(),
+            ProcessArchitecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString(),
+            OperatingSystem = System.Runtime.InteropServices.RuntimeInformation.OSDescription,
+            BepInExRoot = bepinexRoot,
+            TextDirectory = config.TextDirectory,
+            TextureDirectory = config.TextureDirectory,
+            Config = config,
+            TextStartup = textLoad,
+            TextureInventory = textureInventory,
+            TextureStartup = textureReports,
+            RecursionTheory = recursion,
+            RuntimeRegex = runtime,
+            RegexIssues = textInventory.Issues,
+            TextureIssues = textureIssues,
+            Notes = new[]
+            {
+                "The source text is loaded into static dictionaries and regex rules are compiled during XUAT startup. The raw line count is not multiplied by every regex rule at startup.",
+                "Regular and split regex matching occurs during runtime lookups when static translation lookup does not resolve a text. Split regex captures can be sent through recursive parsing until MaxTextParserRecursion is reached.",
+                "The theoretical recursion table is an upper-bound model. Actual branch counts depend on which split regex matches and which captured fragments are already translated.",
+                "Client profile excludes PNG files directly under the Texture root. Master profile includes those root datamine PNGs. ZIP-contained PNGs are reported separately and included when XUAT can discover the archive.",
+                "XUAT checks the SHA1 digest truncated to 10 hexadecimal characters. The benchmark also verifies the PNG signature and IHDR CRC32, and records actual file sizes.",
+                "XUAT itself does not compare image file size against a CDN manifest. File size and IHDR CRC are recorded as diagnostics; matching the filename original hash is what identifies an unmodified datamine image.",
+                "Memory retention is estimated from XUAT CacheTexturesInMemory and LoadUnmodifiedTextures settings. It is not the Unity native texture/GPU allocation size.",
+                "This offline benchmark cannot measure Unity texture decoding, IL2CPP interop, GPU upload, Unity main-thread scheduling, or the live game's first-frame stall."
+            }
+        };
+
+        string timestamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        string exportPath = options.ExportPath ??
+            Path.Combine(Environment.CurrentDirectory, "benchmark_results", "xuat-benchmark-" + timestamp + ".json");
+        string resolverPath = options.ResolverPath ??
+            Path.Combine(Environment.CurrentDirectory, "benchmark_results", "regex-resolver-latest.txt");
+
+        WriteReport(report, exportPath);
+        WriteResolver(textInventory.Issues, resolverPath);
+        Console.WriteLine();
+        Console.WriteLine("[OK] Benchmark JSON saved: " + Path.GetFullPath(exportPath));
+        Console.WriteLine("[OK] Regex resolver saved: " + Path.GetFullPath(resolverPath));
+        Console.WriteLine("[OK] Regex resolver JSON saved: " + Path.GetFullPath(Path.ChangeExtension(resolverPath, ".json")));
+
+        if (!string.IsNullOrWhiteSpace(options.ComparePath))
+            CompareAgainstBaseline(report, options.ComparePath);
+
+        return 0;
+    }
+
+    private static TextLoadReport BuildTextLoadReport(
+        TextInventory inventory,
+        long workingSetBefore,
+        long workingSetAfter,
+        long heapBefore,
+        long heapAfter)
+    {
+        long estimatedHeapBytes = 0;
+        foreach (var pair in inventory.StaticEntries)
+        {
+            estimatedHeapBytes += (pair.Key.Length + pair.Value.Length) * 2L + 112L;
+        }
+
+        estimatedHeapBytes += (inventory.RegularRules.Count + inventory.SplitRules.Count) * 4096L;
+
+        return new TextLoadReport
+        {
+            TextFilesLoaded = inventory.TextFiles.Count,
+            ZipFilesLoaded = inventory.ZipFiles.Count,
+            TranslationSourceEntries = inventory.Sources.Count,
+            LinesRead = inventory.RawLines,
+            StaticEntries = inventory.StaticEntriesTotal,
+            UniqueStaticEntries = inventory.StaticEntries.Count,
+            DuplicateStaticEntries = inventory.StaticDuplicates,
+            RegularRegexRules = inventory.RegularRules.Count,
+            SplitRegexRules = inventory.SplitRules.Count,
+            TotalTextBytes = inventory.TotalSourceBytes,
+            DiskReadAndParseMs = Math.Max(0, inventory.ReadParseCompileMs - inventory.RegexCompileMs),
+            RegexCompileMs = inventory.RegexCompileMs,
+            TotalTextStartupMs = inventory.ReadParseCompileMs,
+            ActualManagedHeapDeltaMb = Math.Max(0, heapAfter - heapBefore) / (1024.0 * 1024.0),
+            ActualWorkingSetDeltaMb = Math.Max(0, workingSetAfter - workingSetBefore) / (1024.0 * 1024.0),
+            EstimatedManagedHeapMb = estimatedHeapBytes / (1024.0 * 1024.0)
+        };
+    }
+
+    private static void PrintConfiguration(XuatConfig config, BenchmarkOptions options)
+    {
+        PrintHeader("1. BEPINEX AND XUAT CONFIGURATION");
+        PrintRow("BepInEx root", config.BepInExRoot);
+        PrintRow("XUAT config", config.IniPath ?? "(not found; defaults are in effect)");
+        PrintRow("Text directory", config.TextDirectory);
+        PrintRow("Texture directory", config.TextureDirectory);
+        PrintRow("Language", config.Language);
+        PrintRow("MaxTextParserRecursion", config.MaxTextParserRecursion.ToString());
+        PrintRow("EnableTranslationScoping", config.EnableTranslationScoping.ToString());
+        PrintRow("CacheRegexLookups", config.CacheRegexLookups.ToString());
+        PrintRow("CacheRegexPatternResults", config.CacheRegexPatternResults.ToString());
+        PrintRow("CacheTexturesInMemory", config.CacheTexturesInMemory.ToString());
+        PrintRow("LoadUnmodifiedTextures", config.LoadUnmodifiedTextures.ToString());
+        PrintRow("TextureHashGenerationStrategy", config.TextureHashGenerationStrategy);
+        PrintRow("TextureHashDataPattern", config.TextureHashDataPattern);
+        PrintRow("Texture mode / IO", options.Mode + " / " + options.TextureIo);
+        PrintRow("Regex timeout", options.RegexTimeoutMs + " ms");
+    }
+
+    private static void PrintInventory(
+        XuatConfig config,
+        TextInventory text,
+        TextureInventory texture,
+        bool includeDump)
+    {
+        PrintHeader("2. ASSET INVENTORY - TEXT AND TEXTURES");
+
+        Console.WriteLine("  [TEXT - XUAT translation files]");
+        PrintRow("TXT files", FormatNumber(text.TextFiles.Count));
+        PrintRow("ZIP files", FormatNumber(text.ZipFiles.Count));
+        PrintRow("TXT and ZIP source bytes", FormatBytes(text.TotalSourceBytes));
+        PrintRow("Raw text lines", FormatNumber(text.RawLines));
+        PrintRow("Blank / comment / directive lines",
+            $"{FormatNumber(text.BlankLines)} / {FormatNumber(text.CommentLines)} / {FormatNumber(text.DirectiveLines)}");
+        PrintRow("Static entries", $"{FormatNumber(text.StaticEntries.Count)} unique / {FormatNumber(text.StaticEntriesTotal)} total");
+        PrintRow("Duplicate static keys", FormatNumber(text.StaticDuplicates));
+        PrintRow("Regular regex (r:)", FormatNumber(text.RegularRules.Count));
+        PrintRow("Split regex (sr:)", FormatNumber(text.SplitRules.Count));
+        PrintRow("Regex rules before deduplication", FormatNumber(text.RegexRulesFound));
+        PrintRow("Duplicate regex rules", FormatNumber(text.DuplicateRegexRules));
+
+        Console.WriteLine();
+        Console.WriteLine("  [TEXTURE - Texture directory layout]");
+        PrintRow("Root PNGs (Master datamine)", $"{FormatNumber(texture.RootPngs.Count)} files / {FormatBytes(texture.RootPngs.Sum(item => item.SizeBytes))}");
+        PrintRow("Subfolder PNGs (Client active)", $"{FormatNumber(texture.SubfolderPngs.Count(item => !item.Location.Contains("archive", StringComparison.OrdinalIgnoreCase)))} files / {FormatBytes(texture.SubfolderPngs.Where(item => !item.Location.Contains("archive", StringComparison.OrdinalIgnoreCase)).Sum(item => item.SizeBytes))}");
+        PrintRow("PNG entries inside ZIP files", $"{FormatNumber(texture.ArchivePngEntries)} entries / {FormatBytes(texture.ArchivePngBytes)}");
+        PrintRow("[Dump] PNGs", $"{FormatNumber(texture.DumpPngs.Count)} files / {FormatBytes(texture.DumpPngs.Sum(item => item.SizeBytes))}");
+        PrintRow("ZIP archives", FormatNumber(texture.ZipFiles.Count));
+        PrintRow("Other files (root / subfolders)",
+            $"{FormatNumber(texture.OtherFilesRoot)} / {FormatNumber(texture.OtherFilesSubfolders)}");
+        PrintRow("Metadata enumeration", $"{texture.EnumerationMs:F2} ms");
+
+        TextureProfile client = TextureScanner.BuildProfile(texture, "Client", includeDump);
+        TextureProfile master = TextureScanner.BuildProfile(texture, "Master", includeDump);
+        Console.WriteLine();
+        Console.WriteLine("  [CLIENT VS MASTER - PROFILE COUNTS]");
+        PrintRow("Client active profile",
+            $"{FormatNumber(client.Entries.Count)} PNG / {FormatBytes(client.Entries.Sum(item => item.SizeBytes))}");
+        PrintRow("Client excluded root datamine",
+            $"{FormatNumber(client.RootDatamineExcludedCount)} PNG / {FormatBytes(client.RootDatamineExcludedBytes)}");
+        PrintRow("Master active profile",
+            $"{FormatNumber(master.Entries.Count)} PNG / {FormatBytes(master.Entries.Sum(item => item.SizeBytes))}");
+        PrintRow("Dump folders included", includeDump ? "Yes" : "No (use --include-dump to include)");
+        if (texture.Errors.Count > 0)
+        {
+            Console.WriteLine();
+            Console.WriteLine("  [Texture enumeration errors]");
+            foreach (string error in texture.Errors.Take(10))
+                Console.WriteLine("    - " + error);
+            if (texture.Errors.Count > 10)
+                Console.WriteLine("    ... and " + (texture.Errors.Count - 10) + " more.");
+        }
+    }
+
+    private static void PrintRegexAudit(List<LintIssue> issues, bool showAll)
+    {
+        PrintHeader("3. REGEX SYNTAX AUDIT AND RESOLVER");
+        int errors = issues.Count(issue => issue.Severity == "ERROR");
+        int warnings = issues.Count(issue => issue.Severity == "WARNING");
+        int info = issues.Count(issue => issue.Severity == "INFO");
+        Console.WriteLine($"  Findings: {errors} ERROR | {warnings} WARNING | {info} INFO");
+
+        foreach (var group in issues.GroupBy(issue => (issue.Severity, issue.Code))
+                     .OrderBy(group => SeverityOrder(group.Key.Severity))
+                     .ThenByDescending(group => group.Count()))
+        {
+            Console.WriteLine($"    [{group.Key.Severity,-7}] {group.Key.Code,-38} {group.Count(),6:N0}");
+        }
+
+        int errorLimit = showAll ? errors : Math.Min(20, errors);
+        int warningLimit = showAll ? warnings : Math.Min(15, warnings);
+        foreach (string severity in new[] { "ERROR", "WARNING" })
+        {
+            List<LintIssue> selected = issues
+                .Where(issue => issue.Severity == severity)
+                .OrderBy(issue => issue.File, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(issue => issue.Line)
+                .Take(severity == "ERROR" ? errorLimit : warningLimit)
+                .ToList();
+
+            if (selected.Count == 0)
+                continue;
+
+            Console.WriteLine();
+            Console.WriteLine("  [" + severity + "]");
+            foreach (LintIssue issue in selected)
+            {
+                Console.WriteLine($"    [{issue.Code}] {issue.File}:{issue.Line}");
+                Console.WriteLine("      " + issue.Message);
+                if (!string.IsNullOrWhiteSpace(issue.Snippet))
+                    Console.WriteLine("      Pattern: " + issue.Snippet);
+                if (!string.IsNullOrWhiteSpace(issue.SuggestedFix))
+                    Console.WriteLine("      Suggested fix: " + issue.SuggestedFix);
+                if (issue.PatternOffset.HasValue)
+                    Console.WriteLine("      Pattern offset: " + issue.PatternOffset.Value);
+            }
+
+            int total = issues.Count(issue => issue.Severity == severity);
+            if (selected.Count < total)
+                Console.WriteLine("    ... " + (total - selected.Count) + " more. Use --show-all-lint or open the resolver report.");
+        }
+    }
+
+    private static void PrintRecursionReport(RegexRecursionReport report)
+    {
+        PrintHeader("4. REGEX RECURSION AND THEORETICAL EVALUATION MODEL");
+        PrintRow("Regular regex rules (r:)", FormatNumber(report.RegularRuleCount));
+        PrintRow("Split regex rules (sr:)", FormatNumber(report.SplitRuleCount));
+        PrintRow("Regex evaluations per unresolved pass",
+            FormatNumber(report.RegexEvaluationsPerUnresolvedPassUpperBound));
+        PrintRow("MaxTextParserRecursion", report.MaxTextParserRecursion.ToString());
+        PrintRow("Average translatable sr: groups", report.AverageTranslatableCaptureGroups.ToString());
+        PrintRow("Maximum translatable sr: groups", report.MaximumTranslatableCaptureGroups.ToString());
+        PrintRow("Capture group distribution",
+            report.SplitCaptureGroupDistribution.Count == 0
+                ? "(none)"
+                : string.Join(", ", report.SplitCaptureGroupDistribution.Select(pair => pair.Key + " groups: " + pair.Value + " rule(s)")));
+
+        Console.WriteLine();
+        Console.WriteLine("  Depth | Text parts (upper bound) | r: evaluations | sr: evaluations | Total evaluations");
+        Console.WriteLine("  ------+--------------------------+----------------+-----------------+------------------");
+        foreach (RecursionLevelEstimate level in report.TheoreticalLevels)
+        {
+            Console.WriteLine(
+                $"  {level.ParserDepth,5} | {level.TextPartsAtDepth,24:N0} | " +
+                $"{level.RegularRegexEvaluations,14:N0} | {level.SplitRegexEvaluationsUpperBound,15:N0} | " +
+                $"{level.TotalRegexEvaluationsUpperBound,16:N0}");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("  " + report.ModelNote);
+    }
+
+    private static void PrintTextLoadReport(TextLoadReport report)
+    {
+        PrintHeader("5. TEXT STARTUP AND IN-MEMORY ESTIMATE");
+        PrintRow("Read + parse time", $"{report.DiskReadAndParseMs:F2} ms");
+        PrintRow("Regex compilation time", $"{report.RegexCompileMs:F2} ms");
+        PrintRow("Total text scan + compile", $"{report.TotalTextStartupMs:F2} ms");
+        PrintRow("Estimated managed heap retained", $"{report.EstimatedManagedHeapMb:F2} MiB");
+        PrintRow("Harness managed heap delta", $"{report.ActualManagedHeapDeltaMb:F2} MiB");
+        PrintRow("Harness working-set delta", $"{report.ActualWorkingSetDeltaMb:F2} MiB");
+        PrintRow("Loaded text sources", FormatNumber(report.TranslationSourceEntries));
+    }
+
+    private static void PrintTextureReports(
+        Dictionary<string, TextureBenchmarkReport> reports,
+        XuatConfig config,
+        BenchmarkOptions options)
+    {
+        PrintHeader("6. TEXTURE LOAD, HASH VALIDATION, AND MEMORY RETENTION");
+        Console.WriteLine("  Mode   | PNG count | Total size | Enum ms | Index ms | CRC+SHA1 ms | Est. load ms");
+        Console.WriteLine("  -------+-----------+------------+---------+----------+-------------+-------------");
+        foreach (TextureBenchmarkReport report in reports.Values.OrderBy(item => item.Mode, StringComparer.OrdinalIgnoreCase))
+        {
+            Console.WriteLine(
+                $"  {report.Mode,-6} | {report.PngCount,9:N0} | {FormatBytes(report.TotalBytes),10} | " +
+                $"{report.EnumerationMs,7:F2} | {report.FilenameIndexMs,8:F2} | " +
+                $"{report.EstimatedDiskReadCrcSha1Ms,11:F2} | {report.EstimatedStartupMs,11:F2}");
+        }
+
+        foreach (TextureBenchmarkReport report in reports.Values.OrderBy(item => item.Mode, StringComparer.OrdinalIgnoreCase))
+        {
+            Console.WriteLine();
+            Console.WriteLine("  [" + report.Mode + " texture details]");
+            PrintRow("Hash format 1 / 2 / no-hash / invalid",
+                $"{report.OneHashCount:N0} / {report.TwoHashCount:N0} / {report.NoHashCount:N0} / {report.InvalidHashFormatCount:N0}");
+            PrintRow("Duplicate lookup keys", FormatNumber(report.DuplicateLookupKeys));
+            PrintRow("IO mode", report.IoMode);
+            PrintRow("Sampled files / bytes", $"{report.SampledFiles:N0} / {FormatBytes(report.SampledBytes)}");
+            PrintRow("Unmodified (original hash matches)",
+                $"{report.EstimatedUnmodifiedFiles:N0} files / {FormatBytes(report.EstimatedUnmodifiedBytes)}");
+            PrintRow("Modified (original hash differs)",
+                $"{report.EstimatedModifiedFiles:N0} files / {FormatBytes(report.EstimatedModifiedBytes)}");
+            PrintRow("PNG signature / IHDR CRC failures", FormatNumber(report.SampledCorruptPngs));
+            PrintRow("SHA1 mismatch sample count", FormatNumber(report.SampledHashMismatches));
+            PrintRow("1-hash size records checked", FormatNumber(report.OneHashFilesChecked));
+            PrintRow("Estimated retained memory",
+                config.CacheTexturesInMemory
+                    ? FormatBytes(report.EstimatedRetainedMemoryBytes)
+                    : "0 bytes (CacheTexturesInMemory=False; lazy source retention)");
+            PrintRow("Largest temporary image sample", FormatBytes(report.PeakTemporaryFileBytes));
+            PrintRow("Sample read throughput", $"{report.SampledReadThroughputMbPerSec:F2} MiB/s");
+            PrintRow("Harness working-set delta", $"{report.ActualProcessWorkingSetDeltaMb:F2} MiB");
+
+            if (report.Errors.Count > 0)
+            {
+                Console.WriteLine("  Read errors:");
+                foreach (string error in report.Errors.Take(5))
+                    Console.WriteLine("    - " + error);
+            }
+
+            foreach (TextureSampleFinding finding in report.Findings.Take(10))
+                Console.WriteLine($"    [{finding.Severity}] {finding.Code}: {finding.File} - {finding.Message}");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("  Notes: IHDR CRC32 validates the PNG header chunk, not every image chunk. File size is recorded; XUAT's unmodified-image decision is based on its original-hash comparison, not a CDN size lookup.");
+    }
+
+    private static void PrintRuntimeReport(RuntimeRegexReport report)
+    {
+        PrintHeader("7. RUNTIME LOOKUP MISS SIMULATION");
+        PrintRow("Cache-miss samples", FormatNumber(report.SamplesTested));
+        PrintRow("Repository JP samples (root static bypass)", FormatNumber(report.RealRepositorySamplesTested));
+        PrintRow("Average / p95 / max miss time",
+            $"{report.AverageMissMs:F4} / {report.P95MissMs:F4} / {report.MaxMissMs:F4} ms");
+        PrintRow("Average regex evaluations per miss", report.AverageRegexEvaluationsPerMiss.ToString("F2"));
+        PrintRow("Average r: checks per miss", report.AverageRChecksPerMiss.ToString("F2"));
+        PrintRow("Average sr: checks per miss", report.AverageSrChecksPerMiss.ToString("F2"));
+        PrintRow("Average recursive passes per miss", report.AveragePassesPerMiss.ToString("F2"));
+        PrintRow("Samples reaching recursion limit", FormatNumber(report.MaxRecursionGuardHits));
+        PrintRow("Regex timeout events", FormatNumber(report.RegexTimeoutCount));
+
+        if (report.MissDepthHistogram.Count > 0)
+            PrintRow("Cache miss depth histogram", FormatHistogram(report.MissDepthHistogram));
+        if (report.RepositoryDepthHistogram.Count > 0)
+            PrintRow("JP text depth histogram", FormatHistogram(report.RepositoryDepthHistogram));
+
+        if (report.SampleRecursionChains.Count > 0)
+        {
+            Console.WriteLine("  Split chains:");
+            foreach (string chain in report.SampleRecursionChains.Take(5))
+                Console.WriteLine("    " + chain);
+        }
+
+        if (report.SlowestRules.Count > 0)
+        {
+            Console.WriteLine();
+            Console.WriteLine("  [Top 10 slowest regex rules - milliseconds per 1,000 samples]");
+            foreach (SlowRegexRule rule in report.SlowestRules)
+            {
+                Console.WriteLine(
+                    $"    [{rule.Kind}:] {rule.MsPerThousandSamples,9:F3} ms | " +
+                    $"{rule.File}:{rule.Line} | timeouts={rule.TimeoutCount}");
+                Console.WriteLine("      " + rule.PatternPreview);
+                if (rule.Risks.Count > 0)
+                    Console.WriteLine("      Risks: " + string.Join(", ", rule.Risks));
+            }
+        }
+    }
+
+    private static void WriteResolver(List<LintIssue> issues, string requestedPath)
+    {
+        string txtPath = Path.GetExtension(requestedPath).Equals(".json", StringComparison.OrdinalIgnoreCase)
+            ? Path.ChangeExtension(requestedPath, ".txt")
+            : requestedPath;
+        string jsonPath = Path.ChangeExtension(txtPath, ".json");
+
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(txtPath))!);
+        List<LintIssue> ordered = issues
+            .OrderBy(issue => SeverityOrder(issue.Severity))
+            .ThenBy(issue => issue.File, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(issue => issue.Line)
+            .ToList();
+
+        var lines = new List<string>
+        {
+            "XUAT REGEX RESOLVER",
+            "==================",
+            "This report is diagnostic only. It never edits translation source files.",
+            $"Generated: {DateTimeOffset.Now:O}",
+            $"Findings: {ordered.Count} total | {ordered.Count(issue => issue.Severity == "ERROR")} errors | " +
+            $"{ordered.Count(issue => issue.Severity == "WARNING")} warnings | " +
+            $"{ordered.Count(issue => issue.Severity == "INFO")} info",
+            ""
+        };
+
+        foreach (LintIssue issue in ordered)
+        {
+            lines.Add($"[{issue.Severity}] [{issue.Code}] {issue.File}:{issue.Line}");
+            lines.Add("  " + issue.Message);
+            if (!string.IsNullOrWhiteSpace(issue.Snippet))
+                lines.Add("  Source: " + issue.Snippet);
+            if (!string.IsNullOrWhiteSpace(issue.SuggestedFix))
+                lines.Add("  Suggested fix: " + issue.SuggestedFix);
+            if (issue.PatternOffset.HasValue)
+                lines.Add("  Pattern offset: " + issue.PatternOffset.Value);
+            lines.Add("");
+        }
+
+        File.WriteAllLines(txtPath, lines, new UTF8Encoding(false));
+        File.WriteAllText(jsonPath, JsonSerializer.Serialize(ordered, JsonOptions), new UTF8Encoding(false));
+    }
+
+    private static void WriteReport(BenchmarkReport report, string path)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+        File.WriteAllText(path, JsonSerializer.Serialize(report, JsonOptions), new UTF8Encoding(false));
+    }
+
+    private static void CompareAgainstBaseline(BenchmarkReport report, string baselinePath)
+    {
+        if (!File.Exists(baselinePath))
+        {
+            Console.WriteLine("[WARNING] Baseline JSON not found: " + baselinePath);
+            return;
+        }
+
+        BenchmarkReport? baseline = JsonSerializer.Deserialize<BenchmarkReport>(
+            File.ReadAllText(baselinePath),
+            JsonOptions);
+
+        if (baseline is null)
+        {
+            Console.WriteLine("[WARNING] Baseline JSON could not be parsed.");
+            return;
+        }
+
+        PrintHeader("8. COMPARISON AGAINST BASELINE");
+        PrintDelta("Text scan + compile", report.TextStartup.TotalTextStartupMs, baseline.TextStartup.TotalTextStartupMs, "ms");
+
+        foreach (string mode in report.TextureStartup.Keys)
+        {
+            if (baseline.TextureStartup.TryGetValue(mode, out TextureBenchmarkReport? previous))
+                PrintDelta(mode + " texture estimate", report.TextureStartup[mode].EstimatedStartupMs, previous.EstimatedStartupMs, "ms");
+        }
+    }
+
+    private static void PrintDelta(string label, double current, double previous, string unit)
+    {
+        double delta = current - previous;
+        double percent = previous == 0 ? 0 : delta / previous * 100.0;
+        string sign = delta >= 0 ? "+" : "";
+        Console.WriteLine($"  {label,-28}: {previous,10:F2} -> {current,10:F2} {unit} ({sign}{delta:F2}, {sign}{percent:F1}%)");
+    }
+
     private static int RunSelfTest()
     {
-        string fixtureRoot = Path.Combine(
-            Path.GetTempPath(),
-            $"XUAT-Dummy-Fixture-{Guid.NewGuid():N}");
+        string temporaryRoot = Path.Combine(Path.GetTempPath(), "XUAT-Dummy-" + Guid.NewGuid().ToString("N"));
+        string bepinexRoot = Path.Combine(temporaryRoot, "BepInEx");
+        string textDir = Path.Combine(bepinexRoot, "Translation", "en", "Text");
+        string textureDir = Path.Combine(bepinexRoot, "Translation", "en", "Texture");
 
         try
         {
-            string bepinexRoot = Path.Combine(fixtureRoot, "BepInEx");
-            string textDirectory = Path.Combine(bepinexRoot, "Translation", "en", "Text");
-            string textureDirectory = Path.Combine(bepinexRoot, "Translation", "en", "Texture");
-
             Directory.CreateDirectory(Path.Combine(bepinexRoot, "config"));
-            Directory.CreateDirectory(textDirectory);
-            Directory.CreateDirectory(textureDirectory);
+            Directory.CreateDirectory(textDir);
+            Directory.CreateDirectory(Path.Combine(textureDir, "Client"));
+            Directory.CreateDirectory(Path.Combine(textureDir, "[Dump]"));
 
-            File.WriteAllText(
-                Path.Combine(bepinexRoot, "config", "AutoTranslatorConfig.ini"),
-                string.Join(Environment.NewLine, new[]
-                {
-                    "[General]",
-                    "Language=en",
-                    "",
-                    "[Files]",
-                    @"Directory=Translation\{Lang}\Text",
-                    @"OutputFile=Translation\{Lang}\Text\_AutoGeneratedTranslations.txt",
-                    "",
-                    "[Texture]",
-                    @"TextureDirectory=Translation\{Lang}\Texture"
-                }));
+            string ini = string.Join(Environment.NewLine, new[]
+            {
+                "[General]",
+                "Language=en",
+                "",
+                "[Files]",
+                @"Directory=Translation\{Lang}\Text",
+                @"OutputFile=Translation\{Lang}\Text\_AutoGeneratedTranslations.txt",
+                "",
+                "[Behaviour]",
+                "MaxTextParserRecursion=3",
+                "",
+                "[Texture]",
+                @"TextureDirectory=Translation\{Lang}\Texture",
+                "EnableTextureTranslation=True",
+                "LoadUnmodifiedTextures=False",
+                "CacheTexturesInMemory=True"
+            });
+            File.WriteAllText(Path.Combine(bepinexRoot, "config", "AutoTranslatorConfig.ini"), ini);
 
-            File.WriteAllText(
-                Path.Combine(textDirectory, "_AutoGeneratedTranslations.txt"),
-                string.Join(Environment.NewLine, new[]
-                {
-                    "r:(a+)+$=nested-quantifier",
-                    "sr:plain-splitter=value",
-                    "r:[a-z=invalid-regex",
-                    "r:^$=empty-match",
-                    "r:duplicate=value"
-                }));
+            string mainText = string.Join(Environment.NewLine, new[]
+            {
+                "r:(a+)+$=nested",
+                "sr:(left)(right)=$1$2",
+                "sr:plain=value",
+                "r:[a-z=invalid",
+                "r:^$=empty",
+                "r:duplicate=first",
+                "r:duplicate=second"
+            });
+            File.WriteAllText(Path.Combine(textDir, "_AutoGeneratedTranslations.txt"), mainText);
+            File.WriteAllText(Path.Combine(textDir, "extra.txt"), "r:extra=value");
 
-            File.WriteAllText(
-                Path.Combine(textDirectory, "additional.txt"),
-                "r:duplicate=second-occurrence");
-
-            string textZip = Path.Combine(textDirectory, "fixture.zip");
+            string textZip = Path.Combine(textDir, "rules.zip");
             using (ZipArchive archive = ZipFile.Open(textZip, ZipArchiveMode.Create))
             {
                 ZipArchiveEntry entry = archive.CreateEntry("nested/zip-rules.txt");
@@ -93,350 +622,297 @@ internal static class Program
                 writer.WriteLine("r:zip-pattern=value");
             }
 
-            File.WriteAllBytes(
-                Path.Combine(textureDirectory, "dummy.png"),
-                CreateDeterministicBytes(4096, 17));
+            byte[] rootPng = CreateMinimalPng(64, 64);
+            string rootHash = ComputeXuatHash(rootPng);
+            File.WriteAllBytes(Path.Combine(textureDir, "datamine [" + rootHash + "].png"), rootPng);
 
-            string textureZip = Path.Combine(textureDirectory, "dummy-textures.zip");
-            using (ZipArchive archive = ZipFile.Open(textureZip, ZipArchiveMode.Create))
+            byte[] activePng = CreateMinimalPng(96, 64);
+            File.WriteAllBytes(
+                Path.Combine(textureDir, "Client", "portrait [123456789A-0000000000].png"),
+                activePng);
+
+            byte[] dumpPng = CreateMinimalPng(32, 32);
+            string dumpHash = ComputeXuatHash(dumpPng);
+            File.WriteAllBytes(Path.Combine(textureDir, "[Dump]", "dumped [" + dumpHash + "].png"), dumpPng);
+
+            string pngZip = Path.Combine(textureDir, "bundle.zip");
+            using (ZipArchive archive = ZipFile.Open(pngZip, ZipArchiveMode.Create))
             {
-                ZipArchiveEntry entry = archive.CreateEntry("subfolder/dummy-in-zip.png");
+                ZipArchiveEntry entry = archive.CreateEntry("bundle [ABCDEF1234-0000000000].png");
                 using Stream stream = entry.Open();
-                byte[] bytes = CreateDeterministicBytes(2048, 29);
-                stream.Write(bytes, 0, bytes.Length);
+                stream.Write(activePng, 0, activePng.Length);
             }
 
-            Console.WriteLine("XUAT offline dummy self-test");
-            Console.WriteLine("No game process, Unity runtime, or BepInEx chainloader is started.");
-            Console.WriteLine();
+            XuatConfig config = XuatConfigurationReader.Load(bepinexRoot, "en");
+            TextInventory textInventory = XuatTextScanner.Scan(config, 50);
+            TextureInventory textureInventory = TextureScanner.Scan(textureDir);
+            TextureProfile client = TextureScanner.BuildProfile(textureInventory, "Client", false);
+            TextureProfile master = TextureScanner.BuildProfile(textureInventory, "Master", false);
+            TextureBenchmarkReport clientReport = TextureScanner.Benchmark(client, config, "full", 10);
+            TextureBenchmarkReport masterReport = TextureScanner.Benchmark(master, config, "full", 10);
+            RegexRecursionReport recursion = RuntimeRegexSimulator.BuildTheoreticalReport(
+                textInventory,
+                config.MaxTextParserRecursion);
+            RuntimeRegexReport runtime = RuntimeRegexSimulator.Benchmark(textInventory, config, 25, true, 50);
 
-            var auditTimer = Stopwatch.StartNew();
-            RegexAuditReport audit = XuatRegexAuditor.Run(bepinexRoot);
-            auditTimer.Stop();
-
-            TextureBenchmarkReport texture = BenchmarkTextureDirectory(textureDirectory);
-
-            string[] expectedCodes =
+            string[] requiredIssues =
             {
-                "INVALID_REGEX",
+                "INVALID_REGEX_SYNTAX",
                 "SR_REGEX_WITHOUT_CAPTURE_GROUP",
                 "NESTED_QUANTIFIER_BACKTRACKING_RISK",
                 "REGEX_MATCHES_EMPTY_STRING",
                 "DUPLICATE_REGEX_PATTERN"
             };
 
-            var missingCodes = expectedCodes
-                .Where(code => !audit.Issues.Any(issue => issue.Code == code))
+            var missingIssues = requiredIssues
+                .Where(code => !textInventory.Issues.Any(issue => issue.Code == code))
                 .ToArray();
 
-            bool texturePass =
-                texture.RawPngFilesHashed == 1 &&
-                texture.ZipPngEntriesHashed == 1 &&
-                texture.BytesHashed == 6144;
+            bool regexPass = missingIssues.Length == 0 &&
+                             textInventory.RegularRules.Count >= 4 &&
+                             textInventory.SplitRules.Count >= 1;
 
-            bool regexPass = audit.RegexRulesFound >= 6 && missingCodes.Length == 0;
+            bool profilePass = textureInventory.RootPngs.Count == 1 &&
+                               textureInventory.DumpPngs.Count == 1 &&
+                               textureInventory.ArchivePngEntries == 1 &&
+                               client.Entries.Count == 2 &&
+                               client.RootDatamineExcludedCount == 1 &&
+                               master.Entries.Count == 3;
 
-            Console.WriteLine($"Regex rules scanned : {audit.RegexRulesFound}");
-            Console.WriteLine($"Regex errors        : {audit.ErrorCount}");
-            Console.WriteLine($"Regex warnings      : {audit.WarningCount}");
-            Console.WriteLine($"Regex audit time    : {auditTimer.Elapsed.TotalMilliseconds:F2} ms");
-            Console.WriteLine($"Texture PNG files   : {texture.RawPngFilesHashed}");
-            Console.WriteLine($"ZIP PNG entries     : {texture.ZipPngEntriesHashed}");
-            Console.WriteLine($"Bytes hashed        : {texture.BytesHashed:N0}");
+            bool hashPass = clientReport.SampledFiles == 2 &&
+                            clientReport.SampledModifiedFiles == 2 &&
+                            masterReport.SampledUnmodifiedFiles == 1 &&
+                            masterReport.SampledCorruptPngs == 0;
+
+            bool recursionPass = recursion.MaxTextParserRecursion == 3 &&
+                                 recursion.TheoreticalLevels.Count == 4;
+
+            bool runtimePass = runtime.SamplesTested == 25;
+
+            Console.WriteLine("XUAT comprehensive offline self-test");
+            Console.WriteLine("No game process, Unity runtime, or BepInEx chainloader is started.");
             Console.WriteLine();
+            Console.WriteLine("Regex rules scanned : " + textInventory.RegexRulesFound);
+            Console.WriteLine("Regex errors        : " + textInventory.Issues.Count(issue => issue.Severity == "ERROR"));
+            Console.WriteLine("Regex warnings      : " + textInventory.Issues.Count(issue => issue.Severity == "WARNING"));
+            Console.WriteLine("Root datamine PNGs  : " + textureInventory.RootPngs.Count);
+            Console.WriteLine("Client PNG profile  : " + client.Entries.Count);
+            Console.WriteLine("Master PNG profile  : " + master.Entries.Count);
+            Console.WriteLine("ZIP PNG entries     : " + textureInventory.ArchivePngEntries);
+            Console.WriteLine("Runtime samples     : " + runtime.SamplesTested);
+            Console.WriteLine();
+            if (missingIssues.Length > 0)
+                Console.WriteLine("Missing regex findings: " + string.Join(", ", missingIssues));
 
-            if (missingCodes.Length > 0)
-                Console.WriteLine("Missing audit checks: " + string.Join(", ", missingCodes));
+            PrintTest("Regex resolver checks", regexPass);
+            PrintTest("Client/Master profile separation", profilePass);
+            PrintTest("PNG hash and IHDR CRC verification", hashPass);
+            PrintTest("Recursion model", recursionPass);
+            PrintTest("Runtime regex simulation", runtimePass);
 
-            Console.WriteLine($"Regex fixture test  : {(regexPass ? "PASS" : "FAIL")}");
-            Console.WriteLine($"Texture fixture test: {(texturePass ? "PASS" : "FAIL")}");
-
-            return regexPass && texturePass ? 0 : 1;
+            return regexPass && profilePass && hashPass && recursionPass && runtimePass ? 0 : 1;
         }
         finally
         {
             try
             {
-                if (Directory.Exists(fixtureRoot))
-                    Directory.Delete(fixtureRoot, recursive: true);
+                if (Directory.Exists(temporaryRoot))
+                    Directory.Delete(temporaryRoot, true);
             }
             catch
             {
-                // The self-test uses only a temporary directory. A cleanup failure
-                // must not hide the actual test result.
+                // Fixture cleanup errors must not mask the test result.
             }
         }
     }
 
-    private static int RunOfflineScan(string bepinexRoot, string? outputPath)
+    private static byte[] CreateMinimalPng(int width, int height)
     {
-        if (!Directory.Exists(bepinexRoot))
+        byte[] png = new byte[33];
+        byte[] signature = { 137, 80, 78, 71, 13, 10, 26, 10 };
+        Buffer.BlockCopy(signature, 0, png, 0, signature.Length);
+        WriteUInt32(png, 8, 13);
+        png[12] = (byte)'I';
+        png[13] = (byte)'H';
+        png[14] = (byte)'D';
+        png[15] = (byte)'R';
+        WriteUInt32(png, 16, (uint)width);
+        WriteUInt32(png, 20, (uint)height);
+        png[24] = 8;
+        png[25] = 6;
+        png[26] = 0;
+        png[27] = 0;
+        png[28] = 0;
+        WriteUInt32(png, 29, ComputeCrc32(png.AsSpan(12, 17)));
+        return png;
+    }
+
+    private static void WriteUInt32(byte[] target, int offset, uint value)
+    {
+        target[offset] = (byte)(value >> 24);
+        target[offset + 1] = (byte)(value >> 16);
+        target[offset + 2] = (byte)(value >> 8);
+        target[offset + 3] = (byte)value;
+    }
+
+    private static uint ComputeCrc32(ReadOnlySpan<byte> data)
+    {
+        uint crc = 0xFFFFFFFF;
+        foreach (byte value in data)
         {
-            Console.Error.WriteLine($"[ERROR] BepInEx folder not found: {bepinexRoot}");
-            return 2;
+            crc ^= value;
+            for (int bit = 0; bit < 8; bit++)
+            {
+                uint mask = (uint)-(int)(crc & 1);
+                crc = (crc >> 1) ^ (0xEDB88320 & mask);
+            }
+        }
+        return ~crc;
+    }
+
+    private static string ComputeXuatHash(byte[] bytes)
+    {
+        return Convert.ToHexString(SHA1.HashData(bytes).AsSpan(0, 5));
+    }
+
+    private static BenchmarkOptions ParseArguments(string[] args)
+    {
+        var options = new BenchmarkOptions();
+        for (int index = 0; index < args.Length; index++)
+        {
+            string argument = args[index];
+            string NextValue()
+            {
+                if (index + 1 >= args.Length)
+                    throw new ArgumentException("Missing value after " + argument);
+                return args[++index];
+            }
+
+            switch (argument.ToLowerInvariant())
+            {
+                case "--self-test":
+                    options.SelfTest = true;
+                    break;
+                case "--scan":
+                case "--repo":
+                case "--bepinex":
+                    options.StartPath = NextValue();
+                    break;
+                case "--lang":
+                    options.Language = NextValue();
+                    break;
+                case "--mode":
+                    options.Mode = NextValue().ToLowerInvariant();
+                    break;
+                case "--texture-io":
+                    options.TextureIo = NextValue().ToLowerInvariant();
+                    break;
+                case "--texture-samples":
+                    options.TextureSamples = ParsePositiveInt(NextValue(), argument);
+                    break;
+                case "--runtime-samples":
+                    options.RuntimeSamples = ParsePositiveInt(NextValue(), argument);
+                    break;
+                case "--regex-timeout-ms":
+                    options.RegexTimeoutMs = ParsePositiveInt(NextValue(), argument);
+                    break;
+                case "--include-dump":
+                    options.IncludeDump = true;
+                    break;
+                case "--show-all-lint":
+                    options.ShowAllLint = true;
+                    break;
+                case "--no-profile-rules":
+                    options.ProfileRules = false;
+                    break;
+                case "--export":
+                    options.ExportPath = NextValue();
+                    break;
+                case "--resolver":
+                case "--lint-export":
+                    options.ResolverPath = NextValue();
+                    break;
+                case "--compare":
+                    options.ComparePath = NextValue();
+                    break;
+                case "--help":
+                case "-h":
+                case "/?":
+                    PrintUsage();
+                    Environment.Exit(0);
+                    break;
+                default:
+                    throw new ArgumentException("Unknown argument: " + argument);
+            }
         }
 
-        string configPath = Path.Combine(bepinexRoot, "config", "AutoTranslatorConfig.ini");
-        if (!File.Exists(configPath))
-        {
-            Console.Error.WriteLine($"[ERROR] XUAT config not found: {configPath}");
-            Console.Error.WriteLine("This scanner requires an existing config file and will not create one or launch the game.");
-            return 2;
-        }
+        if (options.Mode is not ("both" or "client" or "master"))
+            throw new ArgumentException("--mode must be both, client, or master.");
+        if (options.TextureIo is not ("meta" or "sample" or "full"))
+            throw new ArgumentException("--texture-io must be meta, sample, or full.");
 
-        Dictionary<string, string> settings = ReadIni(configPath);
-        string language = GetSetting(settings, "General.Language", "en");
-        string configuredTexturePath = GetSetting(
-            settings,
-            "Texture.TextureDirectory",
-            @"Translation\{Lang}\Texture");
-        string textureDirectory = ResolvePath(bepinexRoot, configuredTexturePath, language);
+        return options;
+    }
 
-        Console.WriteLine("XUAT offline scan");
-        Console.WriteLine($"BepInEx data root : {bepinexRoot}");
-        Console.WriteLine($"Texture directory: {textureDirectory}");
-        Console.WriteLine("Mode              : read-only; no game or plugin loader is started");
+    private static int ParsePositiveInt(string value, string argument)
+    {
+        if (!int.TryParse(value, out int parsed) || parsed < 1)
+            throw new ArgumentException(argument + " requires a positive integer.");
+        return parsed;
+    }
+
+    private static void PrintTest(string name, bool passed)
+    {
+        Console.WriteLine($"{name,-39}: {(passed ? "PASS" : "FAIL")}");
+    }
+
+    private static void PrintHeader(string title)
+    {
         Console.WriteLine();
-
-        var totalTimer = Stopwatch.StartNew();
-
-        var auditTimer = Stopwatch.StartNew();
-        RegexAuditReport audit = XuatRegexAuditor.Run(bepinexRoot);
-        auditTimer.Stop();
-
-        TextureBenchmarkReport texture = BenchmarkTextureDirectory(textureDirectory);
-
-        totalTimer.Stop();
-
-        var report = new OfflineBenchmarkReport
-        {
-            CapturedAt = DateTimeOffset.Now,
-            Runtime = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
-            RuntimeVersion = Environment.Version.ToString(),
-            ProcessArchitecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString(),
-            OperatingSystem = System.Runtime.InteropServices.RuntimeInformation.OSDescription,
-            BepInExAssembliesLoaded = AppDomain.CurrentDomain.GetAssemblies()
-                .Any(assembly => assembly.GetName().Name?.StartsWith("BepInEx", StringComparison.OrdinalIgnoreCase) == true),
-            GameProcessLaunched = false,
-            TotalElapsedMs = Math.Round(totalTimer.Elapsed.TotalMilliseconds, 3),
-            RegexAuditElapsedMs = Math.Round(auditTimer.Elapsed.TotalMilliseconds, 3),
-            RegexAudit = audit,
-            TextureScan = texture,
-            Notes = new[]
-            {
-                "This tool runs as a standalone .NET 6 process. It does not launch the game or the BepInEx IL2CPP chainloader.",
-                "BepInEx IL2CPP chainloader startup cannot be reproduced by loading its managed DLLs alone: it requires the target game's native IL2CPP GameAssembly and Unity runtime.",
-                "The regex audit uses System.Text.RegularExpressions from this .NET runtime. It validates rule syntax and common risks, but does not invoke XUAT's runtime translation caches.",
-                "Texture timings cover recursive file enumeration and SHA1 hashing of loose PNG files and PNG entries in ZIP archives. They do not include Unity image decoding, texture allocation, IL2CPP interop, or GPU upload.",
-                "All source files are read-only. Only the JSON report is written."
-            }
-        };
-
-        outputPath ??= Path.Combine(
-            AppContext.BaseDirectory,
-            "benchmark_results",
-            "offline-benchmark-latest.json");
-
-        Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
-        File.WriteAllText(
-            outputPath,
-            JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
-
-        Console.WriteLine($"Regex rules       : {audit.RegexRulesFound}");
-        Console.WriteLine($"Regex errors      : {audit.ErrorCount}");
-        Console.WriteLine($"Regex warnings    : {audit.WarningCount}");
-        Console.WriteLine($"Regex audit       : {auditTimer.Elapsed.TotalMilliseconds:F2} ms");
-        Console.WriteLine($"Texture PNG       : {texture.RawPngFilesHashed}");
-        Console.WriteLine($"ZIP archives      : {texture.ZipArchivesFound}");
-        Console.WriteLine($"ZIP PNG entries   : {texture.ZipPngEntriesHashed}");
-        Console.WriteLine($"Bytes SHA1 hashed : {texture.BytesHashed:N0}");
-        Console.WriteLine($"Texture hash time : {texture.HashElapsedMs:F2} ms");
-        Console.WriteLine($"Total scan time   : {totalTimer.Elapsed.TotalMilliseconds:F2} ms");
-        Console.WriteLine($"Report            : {outputPath}");
-
-        return 0;
+        Console.WriteLine("================================================================");
+        Console.WriteLine(" " + title);
+        Console.WriteLine("================================================================");
     }
 
-    private static TextureBenchmarkReport BenchmarkTextureDirectory(string textureDirectory)
+    private static void PrintRow(string label, string value)
     {
-        var report = new TextureBenchmarkReport { Directory = textureDirectory };
-
-        if (!Directory.Exists(textureDirectory))
-        {
-            report.DirectoryExists = false;
-            report.Errors.Add($"Texture directory not found: {textureDirectory}");
-            return report;
-        }
-
-        report.DirectoryExists = true;
-
-        string[] files;
-        var enumerationTimer = Stopwatch.StartNew();
-        try
-        {
-            files = Directory.GetFiles(textureDirectory, "*", SearchOption.AllDirectories);
-        }
-        catch (Exception exception)
-        {
-            enumerationTimer.Stop();
-            report.Errors.Add($"Directory enumeration failed: {exception.Message}");
-            report.EnumerationElapsedMs = Math.Round(enumerationTimer.Elapsed.TotalMilliseconds, 3);
-            return report;
-        }
-
-        enumerationTimer.Stop();
-        report.FilesEnumerated = files.Length;
-        report.EnumerationElapsedMs = Math.Round(enumerationTimer.Elapsed.TotalMilliseconds, 3);
-
-        using SHA1 sha1 = SHA1.Create();
-        var hashTimer = Stopwatch.StartNew();
-
-        foreach (string file in files)
-        {
-            string extension = Path.GetExtension(file);
-
-            if (extension.Equals(".png", StringComparison.OrdinalIgnoreCase))
-            {
-                try
-                {
-                    using FileStream stream = File.OpenRead(file);
-                    _ = sha1.ComputeHash(stream);
-                    report.RawPngFilesHashed++;
-                    report.BytesHashed += new FileInfo(file).Length;
-                }
-                catch (Exception exception)
-                {
-                    report.Errors.Add($"PNG read failed ({file}): {exception.Message}");
-                }
-            }
-            else if (extension.Equals(".zip", StringComparison.OrdinalIgnoreCase))
-            {
-                report.ZipArchivesFound++;
-                try
-                {
-                    using ZipArchive archive = ZipFile.OpenRead(file);
-                    foreach (ZipArchiveEntry entry in archive.Entries)
-                    {
-                        if (string.IsNullOrEmpty(entry.Name) ||
-                            !entry.FullName.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
-                            continue;
-
-                        try
-                        {
-                            using Stream stream = entry.Open();
-                            _ = sha1.ComputeHash(stream);
-                            report.ZipPngEntriesHashed++;
-                            report.BytesHashed += entry.Length;
-                        }
-                        catch (Exception exception)
-                        {
-                            report.Errors.Add($"ZIP PNG read failed ({file}!{entry.FullName}): {exception.Message}");
-                        }
-                    }
-                }
-                catch (Exception exception)
-                {
-                    report.Errors.Add($"ZIP archive read failed ({file}): {exception.Message}");
-                }
-            }
-        }
-
-        hashTimer.Stop();
-        report.HashElapsedMs = Math.Round(hashTimer.Elapsed.TotalMilliseconds, 3);
-        return report;
+        Console.WriteLine($"  {label,-34}: {value}");
     }
 
-    private static Dictionary<string, string> ReadIni(string path)
+    private static string FormatNumber(long value) => value.ToString("N0");
+    private static string FormatBytes(long value) => value.ToString("N0") + " bytes (" + (value / (1024.0 * 1024.0)).ToString("F2") + " MiB)";
+    private static int SeverityOrder(string severity) => severity switch { "ERROR" => 0, "WARNING" => 1, _ => 2 };
+
+    private static string FormatHistogram(Dictionary<int, int> histogram)
     {
-        var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        string section = string.Empty;
-
-        foreach (string raw in File.ReadLines(path))
-        {
-            string line = raw.Trim();
-            if (line.Length == 0 || line.StartsWith(';') || line.StartsWith('#'))
-                continue;
-
-            if (line.StartsWith('[') && line.EndsWith(']'))
-            {
-                section = line[1..^1].Trim();
-                continue;
-            }
-
-            int equals = line.IndexOf('=');
-            if (equals <= 0)
-                continue;
-
-            values[$"{section}.{line[..equals].Trim()}"] = line[(equals + 1)..].Trim();
-        }
-
-        return values;
-    }
-
-    private static string GetSetting(Dictionary<string, string> settings, string key, string fallback)
-    {
-        return settings.TryGetValue(key, out string? value) && !string.IsNullOrWhiteSpace(value)
-            ? value
-            : fallback;
-    }
-
-    private static string ResolvePath(string root, string configuredPath, string language)
-    {
-        string expanded = configuredPath
-            .Replace("{Lang}", language, StringComparison.OrdinalIgnoreCase)
-            .Replace('\\', Path.DirectorySeparatorChar);
-
-        string combined = Path.IsPathRooted(expanded) ? expanded : Path.Combine(root, expanded);
-        return Path.GetFullPath(combined);
-    }
-
-    private static byte[] CreateDeterministicBytes(int length, int seed)
-    {
-        var bytes = new byte[length];
-        for (int index = 0; index < bytes.Length; index++)
-            bytes[index] = (byte)((index * 31 + seed) & 0xFF);
-        return bytes;
+        return string.Join(" | ", histogram.OrderBy(pair => pair.Key)
+            .Select(pair => pair.Key + " split(s): " + pair.Value + " sample(s)"));
     }
 
     private static void PrintUsage()
     {
-        Console.WriteLine("XUAT Dummy Harness (.NET 6, offline)");
+        Console.WriteLine("XUAT Offline Benchmark (.NET 6)");
         Console.WriteLine();
         Console.WriteLine("Usage:");
-        Console.WriteLine("  XUATDummyHarness.exe --self-test");
-        Console.WriteLine("  XUATDummyHarness.exe --scan <BepInEx-root> [report.json]");
+        Console.WriteLine("  XUATBenchmarkLoad.bat [options]");
         Console.WriteLine();
-        Console.WriteLine("No arguments runs the synthetic self-test. --scan reads XUAT config and");
-        Console.WriteLine("translation assets without launching the game or installing a plugin.");
+        Console.WriteLine("Options:");
+        Console.WriteLine("  --repo <path>             PriconneRe-TL root or src directory.");
+        Console.WriteLine("  --scan <path>             BepInEx root or parent directory (read-only).");
+        Console.WriteLine("  --lang <language>         Translation language folder (default: en).");
+        Console.WriteLine("  --mode both|client|master Texture comparison profile (default: both).");
+        Console.WriteLine("  --texture-io meta|sample|full  Hash mode (default: sample).");
+        Console.WriteLine("  --texture-samples <count> Number of PNGs to sample per profile (default: 400).");
+        Console.WriteLine("  --runtime-samples <count> Number of synthetic cache misses (default: 250).");
+        Console.WriteLine("  --regex-timeout-ms <ms>   Per-pattern safety timeout (default: 50).");
+        Console.WriteLine("  --include-dump            Include the [Dump] folder in Client and Master profiles.");
+        Console.WriteLine("  --show-all-lint           Print every regex finding to the console.");
+        Console.WriteLine("  --no-profile-rules        Skip per-rule runtime timing.");
+        Console.WriteLine("  --export <path>           Benchmark JSON output path.");
+        Console.WriteLine("  --resolver <path>         Regex resolver text report path.");
+        Console.WriteLine("  --compare <path>          Compare against a previous benchmark JSON.");
+        Console.WriteLine("  --self-test               Run synthetic tests without scanning repository assets.");
+        Console.WriteLine();
+        Console.WriteLine("The benchmark never launches the game, loads Unity, or installs a BepInEx plugin.");
     }
-}
-
-internal sealed class OfflineBenchmarkReport
-{
-    public DateTimeOffset CapturedAt { get; set; }
-    public string Runtime { get; set; } = "";
-    public string RuntimeVersion { get; set; } = "";
-    public string ProcessArchitecture { get; set; } = "";
-    public string OperatingSystem { get; set; } = "";
-    public bool BepInExAssembliesLoaded { get; set; }
-    public bool GameProcessLaunched { get; set; }
-    public double TotalElapsedMs { get; set; }
-    public double RegexAuditElapsedMs { get; set; }
-    public RegexAuditReport RegexAudit { get; set; } = new();
-    public TextureBenchmarkReport TextureScan { get; set; } = new();
-    public string[] Notes { get; set; } = Array.Empty<string>();
-}
-
-internal sealed class TextureBenchmarkReport
-{
-    public string Directory { get; set; } = "";
-    public bool DirectoryExists { get; set; }
-    public int FilesEnumerated { get; set; }
-    public int RawPngFilesHashed { get; set; }
-    public int ZipArchivesFound { get; set; }
-    public int ZipPngEntriesHashed { get; set; }
-    public long BytesHashed { get; set; }
-    public double EnumerationElapsedMs { get; set; }
-    public double HashElapsedMs { get; set; }
-    public List<string> Errors { get; set; } = new();
 }
