@@ -1,134 +1,85 @@
 @echo off
-setlocal EnableDelayedExpansion
+setlocal
 chcp 65001 >nul
-set "PYTHONIOENCODING=utf-8"
 
-title PriconneRe-TL - XUAT Load & Regex Benchmark
+title PriconneRe-TL - XUAT Startup Profiler Builder
 
 set "SCRIPT_DIR=%~dp0"
-set "PY_SCRIPT=%SCRIPT_DIR%XUATBenchmarkLoad.py"
-set "OUT_DIR=%SCRIPT_DIR%benchmark_results"
-set "BASELINE_JSON=%OUT_DIR%\baseline.json"
-set "LINT_REPORT=%OUT_DIR%\regex_audit.txt"
+set "PROJECT=%SCRIPT_DIR%XUATStartupProfiler\XUATStartupProfiler.csproj"
+set "DLL_SOURCE=%SCRIPT_DIR%XUATStartupProfiler\bin\Release\net6.0\XUATStartupProfiler.dll"
+set "PLUGIN_DIR=%SCRIPT_DIR%BepInEx\plugins"
+set "DLL_DEST=%PLUGIN_DIR%\XUATStartupProfiler.dll"
 
-:: ============================================================================
-:: 1. DETECT PYTHON & BENCHMARK SCRIPT
-:: ============================================================================
-if not exist "%PY_SCRIPT%" (
-    echo [ERROR] XUATBenchmarkLoad.py was not found in:
-    echo         %SCRIPT_DIR%
-    echo         Make sure XUATBenchmarkLoad.bat and XUATBenchmarkLoad.py are in the same folder.
+echo ================================================================
+echo  PriconneRe-TL - XUAT Startup Profiler (C# / BepInEx IL2CPP)
+echo ================================================================
+echo.
+
+if not exist "%PROJECT%" (
+    echo [ERROR] Profiler project not found:
+    echo         %PROJECT%
     pause
     exit /b 1
 )
 
-set "PY_CMD="
-where python >nul 2>&1
-if %errorlevel%==0 (
-    set "PY_CMD=python"
-) else (
-    where py >nul 2>&1
-    if %errorlevel%==0 set "PY_CMD=py -3"
-)
-
-if "%PY_CMD%"=="" (
-    echo [ERROR] Python 3 was not found in Windows PATH.
+where dotnet >nul 2>&1
+if errorlevel 1 (
+    echo [ERROR] .NET 6 SDK or a newer SDK with the .NET 6 targeting pack is required.
+    echo         Install the .NET SDK, then run this script again.
     pause
     exit /b 1
 )
 
-:: ============================================================================
-:: 2. AUTO-DETECT BEPINEX / PRICONNERE-TL TARGET PATH
-:: ============================================================================
-set "TARGET_PATH="
-if exist "%SCRIPT_DIR%BepInEx" set "TARGET_PATH=%SCRIPT_DIR%."
-if "%TARGET_PATH%"=="" if exist "%SCRIPT_DIR%src\BepInEx" set "TARGET_PATH=%SCRIPT_DIR%."
-if "%TARGET_PATH%"=="" if exist "%SCRIPT_DIR%..\BepInEx" set "TARGET_PATH=%SCRIPT_DIR%.."
-if "%TARGET_PATH%"=="" if exist "%SCRIPT_DIR%..\src\BepInEx" set "TARGET_PATH=%SCRIPT_DIR%.."
-if "%TARGET_PATH%"=="" if exist "%SCRIPT_DIR%..\PriconneRe-TL\src\BepInEx" set "TARGET_PATH=%SCRIPT_DIR%..\PriconneRe-TL"
-
-if "%TARGET_PATH%"=="" (
-    echo [INFO] BepInEx directory was not detected automatically.
-    set /p "TARGET_PATH=Enter or drag-and-drop the PriconneRe-TL or src folder path: "
-    set "TARGET_PATH=!TARGET_PATH:"=!"
+if not exist "%SCRIPT_DIR%BepInEx\core\BepInEx.Unity.IL2CPP.dll" (
+    echo [ERROR] BepInEx IL2CPP reference assemblies were not found in:
+    echo         %SCRIPT_DIR%BepInEx\core
+    pause
+    exit /b 1
 )
 
-if not exist "%OUT_DIR%" mkdir "%OUT_DIR%"
-
-:: Pass-through direct CLI arguments if supplied
-if not "%~1"=="" (
-    %PY_CMD% "%PY_SCRIPT%" --repo "%TARGET_PATH%" %*
-    exit /b %errorlevel%
+if not exist "%SCRIPT_DIR%BepInEx\interop\UnityEngine.CoreModule.dll" (
+    echo [ERROR] Unity IL2CPP interop assemblies were not found in:
+    echo         %SCRIPT_DIR%BepInEx\interop
+    pause
+    exit /b 1
 )
 
-:: ============================================================================
-:: 3. INTERACTIVE BENCHMARK MENU
-:: ============================================================================
-:MENU
-cls
-echo ============================================================================
-echo  PriconneRe-TL - XUAT Load ^& Regex Benchmark Runner
-echo ============================================================================
-echo  Target Path : %TARGET_PATH%
-echo  Output Dir  : %OUT_DIR%
-if exist "%BASELINE_JSON%" (
-    echo  Baseline    : AVAILABLE ^(automatic delta comparison enabled^)
-) else (
-    echo  Baseline    : Not set ^(select [4] to save initial baseline^)
+echo [1/2] Building C# profiler...
+dotnet build "%PROJECT%" --configuration Release
+if errorlevel 1 (
+    echo.
+    echo [ERROR] Build failed. See the compiler output above.
+    pause
+    exit /b 1
 )
-echo ============================================================================
-echo.
-echo   [1] Standard XUAT Benchmark ^(recursive PNG/ZIP scan - sampled I/O + Regex Audit^)
-echo   [2] XUAT Full I/O Benchmark ^(read and SHA1-hash every hashed PNG/ZIP entry^)
-echo   [3] Regex Syntax ^& Loop Audit Only ^(fast scan, display all errors^)
-echo   [4] Save Current Standard Run as Baseline ^(baseline.json^)
-echo   [0] Exit
-echo.
-set "CHOICE="
-set /p "CHOICE=Select mode [1-4, default=1]: "
-if "%CHOICE%"=="" set "CHOICE=1"
 
-for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format 'yyyyMMdd_HHmmss'"') do set "TS=%%i"
-set "RUN_JSON=%OUT_DIR%\bench_%TS%.json"
+if not exist "%DLL_SOURCE%" (
+    echo [ERROR] Build succeeded but the profiler DLL was not produced:
+    echo         %DLL_SOURCE%
+    pause
+    exit /b 1
+)
 
-set "COMPARE_ARG="
-if exist "%BASELINE_JSON%" set "COMPARE_ARG=--compare "%BASELINE_JSON%""
+if not exist "%PLUGIN_DIR%" mkdir "%PLUGIN_DIR%"
 
-if "%CHOICE%"=="1" goto RUN_STANDARD
-if "%CHOICE%"=="2" goto RUN_FULL_IO
-if "%CHOICE%"=="3" goto RUN_LINT_ONLY
-if "%CHOICE%"=="4" goto SET_BASELINE
-if "%CHOICE%"=="0" exit /b 0
-goto MENU
-
-:RUN_STANDARD
 echo.
-%PY_CMD% "%PY_SCRIPT%" --repo "%TARGET_PATH%" --mode xuat --texture-io sample --lint-export "%LINT_REPORT%" --export "%RUN_JSON%" %COMPARE_ARG%
-goto DONE
+echo [2/2] Installing profiler...
+copy /Y "%DLL_SOURCE%" "%DLL_DEST%" >nul
+if errorlevel 1 (
+    echo [ERROR] Could not copy the profiler to:
+    echo         %DLL_DEST%
+    pause
+    exit /b 1
+)
 
-:RUN_FULL_IO
 echo.
-echo [WARNING] Full I/O reads every hashable PNG, including PNG entries stored in ZIP archives.
-%PY_CMD% "%PY_SCRIPT%" --repo "%TARGET_PATH%" --mode xuat --texture-io full --lint-export "%LINT_REPORT%" --export "%RUN_JSON%" %COMPARE_ARG%
-goto DONE
-
-:RUN_LINT_ONLY
+echo [OK] Profiler installed:
+echo      %DLL_DEST%
 echo.
-%PY_CMD% "%PY_SCRIPT%" --repo "%TARGET_PATH%" --mode xuat --texture-io meta --no-profile-rules --show-all-lint --lint-export "%LINT_REPORT%"
-goto DONE
-
-:SET_BASELINE
+echo Launch the game normally. Reports will be written to:
+echo      %SCRIPT_DIR%BepInEx\XUATStartupProfiler
 echo.
-echo Running standard benchmark to establish baseline.json...
-%PY_CMD% "%PY_SCRIPT%" --repo "%TARGET_PATH%" --mode xuat --texture-io sample --lint-export "%LINT_REPORT%" --export "%BASELINE_JSON%"
-echo.
-echo [OK] Baseline saved: %BASELINE_JSON%
-goto DONE
-
-:DONE
-echo.
-echo ============================================================================
-echo  Completed. Full regex audit report: %LINT_REPORT%
-echo ============================================================================
+echo The profiler does not inject artificial delays. It times the real XUAT
+echo startup calls and the gap before Unity's first Update.
 pause
-goto MENU
+exit /b 0
