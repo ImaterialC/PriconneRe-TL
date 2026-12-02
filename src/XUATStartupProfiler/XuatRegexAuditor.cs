@@ -259,6 +259,16 @@ internal static class XuatRegexAuditor
                     AddIssue(report, "ERROR", "INVALID_REGEX_PREFIX", source, lineNumber,
                         "XUAT regex prefixes are case-sensitive; use exactly r: or sr:.");
                 }
+                else if (line.StartsWith("r:", StringComparison.Ordinal) ||
+                         line.StartsWith("sr:", StringComparison.Ordinal))
+                {
+                    string code = line.StartsWith("r:\"", StringComparison.Ordinal) ||
+                                  line.StartsWith("sr:\"", StringComparison.Ordinal)
+                        ? "UNCLOSED_REGEX_QUOTE"
+                        : "MALFORMED_REGEX_LINE";
+                    AddIssue(report, "ERROR", code, source, lineNumber,
+                        "The regex key has no valid key/value delimiter or its quoted pattern is not closed.");
+                }
                 continue;
             }
 
@@ -320,11 +330,19 @@ internal static class XuatRegexAuditor
                         "The empty-string safety probe exceeded 250 ms.", pattern);
                 }
 
-                if (NestedQuantifierPattern.IsMatch(pattern))
+                try
                 {
-                    AddIssue(report, "WARNING", "NESTED_QUANTIFIER_BACKTRACKING_RISK", source, lineNumber,
-                        "Nested quantified groups can cause expensive backtracking on long cache-miss strings.",
-                        pattern);
+                    if (NestedQuantifierPattern.IsMatch(pattern))
+                    {
+                        AddIssue(report, "WARNING", "NESTED_QUANTIFIER_BACKTRACKING_RISK", source, lineNumber,
+                            "Nested quantified groups can cause expensive backtracking on long cache-miss strings.",
+                            pattern);
+                    }
+                }
+                catch (RegexMatchTimeoutException)
+                {
+                    AddIssue(report, "WARNING", "REGEX_RISK_CHECK_TIMEOUT", source, lineNumber,
+                        "The nested-quantifier heuristic exceeded its time limit.", pattern);
                 }
             }
             catch (ArgumentException exception)
@@ -348,8 +366,9 @@ internal static class XuatRegexAuditor
         int quoteStart = line.StartsWith("sr:", StringComparison.Ordinal) ? 3 : 2;
         bool inQuotedRegex = isRegex && line.Length > quoteStart && line[quoteStart] == '"';
         bool inQuotes = inQuotedRegex;
+        int startIndex = inQuotedRegex ? quoteStart + 1 : 0;
 
-        for (int index = 0; index < line.Length; index++)
+        for (int index = startIndex; index < line.Length; index++)
         {
             char current = line[index];
 
