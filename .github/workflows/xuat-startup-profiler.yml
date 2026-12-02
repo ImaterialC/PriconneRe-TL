@@ -1,0 +1,33 @@
+name: XUAT Startup Profiler Build
+
+on:
+  pull_request:
+    paths:
+      - "src/XUATStartupProfiler/**"
+      - "src/XUATBenchmarkLoad.bat"
+      - ".github/workflows/xuat-startup-profiler.yml"
+  push:
+    branches:
+      - master
+    paths:
+      - "src/XUATStartupProfiler/**"
+      - "src/XUATBenchmarkLoad.bat"
+      - ".github/workflows/xuat-startup-profiler.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-il2cpp-profiler:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET 6 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "6.0.x"
+
+      - name: Build profiler against bundled BepInEx IL2CPP references
+        run: dotnet build src/XUATStartupProfiler/XUATStartupProfiler.csproj --configuration Release
