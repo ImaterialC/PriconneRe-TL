@@ -3,6 +3,32 @@ using System.Text.RegularExpressions;
 
 namespace ImaterialC.XUATDummyHarness;
 
+internal sealed class SimulationBudget
+{
+    private int _nodes;
+    private int _regexChecks;
+    private readonly int _maxNodes;
+    private readonly int _maxRegexChecks;
+
+    public SimulationBudget(int maxNodes, int maxRegexChecks)
+    {
+        _maxNodes = maxNodes;
+        _maxRegexChecks = maxRegexChecks;
+    }
+
+    public bool TryEnterNode()
+    {
+        _nodes++;
+        return _nodes <= _maxNodes;
+    }
+
+    public bool TryConsumeRegex()
+    {
+        _regexChecks++;
+        return _regexChecks <= _maxRegexChecks;
+    }
+}
+
 internal static class RuntimeRegexSimulator
 {
     public static RegexRecursionReport BuildTheoreticalReport(
@@ -103,23 +129,14 @@ internal static class RuntimeRegexSimulator
                 .ToList();
 
         var missTimes = new List<double>(missSamples.Count);
+        long totalMissChecks = 0;
+        long totalMissR = 0;
+        long totalMissSr = 0;
+        long totalMissPasses = 0;
         foreach (string sample in missSamples)
         {
             long start = Stopwatch.GetTimestamp();
-            RuntimeSampleResult measured = Translate(
-                sample,
-                0,
-                inventory.StaticEntries,
-                validRegular,
-                validSplit,
-                config.MaxTextParserRecursion);
-            missTimes.Add(ElapsedMilliseconds(start));
-
-            AddResult(result, measured, false);
-        }
-
-        foreach (string sample in repositorySamples)
-        {
+            var budget = new SimulationBudget(maxNodes: 4096, maxRegexChecks: 100000);
             RuntimeSampleResult measured = Translate(
                 sample,
                 0,
@@ -127,6 +144,27 @@ internal static class RuntimeRegexSimulator
                 validRegular,
                 validSplit,
                 config.MaxTextParserRecursion,
+                budget);
+            missTimes.Add(ElapsedMilliseconds(start));
+
+            totalMissChecks += measured.RegexChecks;
+            totalMissR += measured.RegularChecks;
+            totalMissSr += measured.SplitChecks;
+            totalMissPasses += measured.Passes;
+            AddResult(result, measured, false);
+        }
+
+        foreach (string sample in repositorySamples)
+        {
+            var budget = new SimulationBudget(maxNodes: 4096, maxRegexChecks: 100000);
+            RuntimeSampleResult measured = Translate(
+                sample,
+                0,
+                inventory.StaticEntries,
+                validRegular,
+                validSplit,
+                config.MaxTextParserRecursion,
+                budget,
                 bypassRootStatic: true);
             AddResult(result, measured, true);
         }
@@ -139,26 +177,6 @@ internal static class RuntimeRegexSimulator
             result.AverageMissMs = missTimes.Average();
             result.P95MissMs = Percentile(missTimes, 0.95);
             result.MaxMissMs = missTimes[^1];
-        }
-
-        int totalMissChecks = 0;
-        int totalMissR = 0;
-        int totalMissSr = 0;
-        int totalMissPasses = 0;
-        foreach (string sample in missSamples)
-        {
-            RuntimeSampleResult measured = Translate(
-                sample,
-                0,
-                inventory.StaticEntries,
-                validRegular,
-                validSplit,
-                config.MaxTextParserRecursion);
-
-            totalMissChecks += (int)measured.RegexChecks;
-            totalMissR += (int)measured.RegularChecks;
-            totalMissSr += (int)measured.SplitChecks;
-            totalMissPasses += (int)measured.Passes;
         }
 
         if (missSamples.Count > 0)
@@ -192,6 +210,8 @@ internal static class RuntimeRegexSimulator
             report.MaxRecursionGuardHits++;
         if (measured.TimedOut)
             report.RegexTimeoutCount++;
+        if (measured.SimulationTruncated)
+            report.SimulationTruncatedCount++;
 
         foreach (string chain in measured.SplitChain)
         {
@@ -208,6 +228,7 @@ internal static class RuntimeRegexSimulator
         List<RegexRule> regularRules,
         List<RegexRule> splitRules,
         int maxRecursion,
+        SimulationBudget budget,
         bool bypassRootStatic = false,
         List<string>? chain = null)
     {
@@ -218,6 +239,12 @@ internal static class RuntimeRegexSimulator
             MaxDepth = depth
         };
 
+        if (!budget.TryEnterNode())
+        {
+            stats.SimulationTruncated = true;
+            return stats;
+        }
+
         if (string.IsNullOrEmpty(text))
             return stats;
 
@@ -226,6 +253,11 @@ internal static class RuntimeRegexSimulator
 
         foreach (RegexRule rule in regularRules)
         {
+            if (!budget.TryConsumeRegex())
+            {
+                stats.SimulationTruncated = true;
+                return stats;
+            }
             stats.RegexChecks++;
             stats.RegularChecks++;
             try
@@ -241,10 +273,18 @@ internal static class RuntimeRegexSimulator
         }
 
         if (depth >= maxRecursion)
+        {
+            stats.HitRecursionGuard = chain.Count > 0;
             return stats;
+        }
 
         foreach (RegexRule rule in splitRules)
         {
+            if (!budget.TryConsumeRegex())
+            {
+                stats.SimulationTruncated = true;
+                return stats;
+            }
             stats.RegexChecks++;
             stats.SplitChecks++;
 
@@ -283,6 +323,7 @@ internal static class RuntimeRegexSimulator
                     regularRules,
                     splitRules,
                     maxRecursion,
+                    budget,
                     false,
                     nextChain);
 
@@ -293,6 +334,7 @@ internal static class RuntimeRegexSimulator
                 stats.MaxDepth = Math.Max(stats.MaxDepth, child.MaxDepth);
                 stats.HitRecursionGuard |= child.HitRecursionGuard;
                 stats.TimedOut |= child.TimedOut;
+                stats.SimulationTruncated |= child.SimulationTruncated;
                 stats.SplitChain.AddRange(child.SplitChain);
             }
 
@@ -309,19 +351,35 @@ internal static class RuntimeRegexSimulator
         List<string> probes,
         int regexTimeoutMs)
     {
+        const int maximumRulesToProfile = 1000;
+        const int maximumProbesPerRule = 5;
+        int timeout = Math.Clamp(regexTimeoutMs, 1, 10);
+        List<RegexRule> allRules = regularRules.Concat(splitRules).ToList();
         var timings = new List<SlowRegexRule>();
-        foreach (RegexRule rule in regularRules.Concat(splitRules))
-        {
-            if (rule.Compiled is null)
-                continue;
 
+        foreach (RegexRule rule in allRules.Take(maximumRulesToProfile))
+        {
             int timeouts = 0;
+            Regex measurementRegex;
+            try
+            {
+                measurementRegex = new Regex(
+                    rule.NormalizedPattern,
+                    RegexOptions.None,
+                    TimeSpan.FromMilliseconds(timeout));
+            }
+            catch (ArgumentException)
+            {
+                continue;
+            }
+
+            List<string> selectedProbes = probes.Take(maximumProbesPerRule).ToList();
             long start = Stopwatch.GetTimestamp();
-            foreach (string probe in probes)
+            foreach (string probe in selectedProbes)
             {
                 try
                 {
-                    _ = rule.Compiled.IsMatch(probe);
+                    _ = measurementRegex.IsMatch(probe);
                 }
                 catch (RegexMatchTimeoutException)
                 {
@@ -335,7 +393,7 @@ internal static class RuntimeRegexSimulator
                 Kind = rule.Kind,
                 File = rule.SourceFile,
                 Line = rule.LineNumber,
-                MsPerThousandSamples = probes.Count == 0 ? 0 : elapsed * 1000.0 / probes.Count,
+                MsPerThousandSamples = selectedProbes.Count == 0 ? 0 : elapsed * 1000.0 / selectedProbes.Count,
                 Risks = rule.RiskFlags,
                 PatternPreview = rule.Pattern.Length > 100 ? rule.Pattern[..100] + "..." : rule.Pattern,
                 TimeoutCount = timeouts
