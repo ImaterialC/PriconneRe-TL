@@ -239,6 +239,9 @@ internal sealed class RuntimeRegexReport
     public Dictionary<int, int> RepositoryDepthHistogram { get; set; } = new();
     public int MaxRecursionGuardHits { get; set; }
     public int RegexTimeoutCount { get; set; }
+    public int SimulationTruncatedCount { get; set; }
+    public int RulesProfiled { get; set; }
+    public int RulesSkipped { get; set; }
     public List<string> SampleRecursionChains { get; set; } = new();
     public List<SlowRegexRule> SlowestRules { get; set; } = new();
 }
@@ -305,5 +308,6 @@ internal sealed class RuntimeSampleResult
     public int MaxDepth { get; set; }
     public bool HitRecursionGuard { get; set; }
     public bool TimedOut { get; set; }
+    public bool SimulationTruncated { get; set; }
     public List<string> SplitChain { get; set; } = new();
 }
