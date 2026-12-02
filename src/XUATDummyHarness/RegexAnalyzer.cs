@@ -128,7 +128,7 @@ internal static class RegexAnalyzer
             if (rule.CaptureGroupCount == 0)
             {
                 AddIssue(inventory.Issues, "ERROR", "SR_REGEX_WITHOUT_CAPTURE_GROUP", rule,
-                    "The split regex has no capture groups. XUAT cannot extract translatable fragments from this match.",
+                    "The split regex has no capture groups. XUAT cannot extract separate translatable fragments from this match.",
                     "Add one or more capturing groups around the text fragments that should be translated, or change the prefix to r: if this is a replacement regex.");
             }
             else if (!ReplacementUsesCapture(rule.Replacement))
