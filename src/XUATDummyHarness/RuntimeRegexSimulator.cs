@@ -55,8 +55,6 @@ internal static class RuntimeRegexSimulator
 
         var table = new List<RecursionLevelEstimate>();
         long partsAtDepth = 1;
-        long totalChecks = 0;
-
         for (int depth = 0; depth <= maxRecursion; depth++)
         {
             bool splitAllowed = depth < maxRecursion;
@@ -74,7 +72,6 @@ internal static class RuntimeRegexSimulator
                 SplitterLookupAllowed = splitAllowed
             });
 
-            totalChecks = SafeAdd(totalChecks, checks);
             if (splitAllowed)
                 partsAtDepth = maxGroups == 0 ? 0 : SafeMultiply(partsAtDepth, maxGroups);
         }
