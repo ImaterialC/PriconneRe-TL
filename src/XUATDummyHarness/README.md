@@ -1,6 +1,6 @@
 # PriconneRe-TL XUAT Offline Load Benchmark
 
-A standalone .NET 6 benchmark for the XUnity.AutoTranslator text and texture assets used by PriconneRe-TL. It does not launch the game, initialize Unity, load the BepInEx IL2CPP chainloader, or install any plugin.
+A standalone .NET 6 companion benchmark for the XUnity.AutoTranslator text and texture assets used by PriconneRe-TL. It does not launch the game, initialize Unity, load the BepInEx IL2CPP chainloader, or install any plugin. The existing in-game IL2CPP profiler remains available through `XUATBenchmarkLoad.bat`; use this offline tool to inventory assets, profile regex rules, and estimate file/hash workloads before an actual game run.
 
 All program output, diagnostics, comments, and generated reports are in English.
 
@@ -20,18 +20,18 @@ It does not claim to measure Unity texture decoding, native IL2CPP allocations, 
 
 Requirements: Windows and the .NET 6 SDK, or a newer SDK with the .NET 6 targeting pack.
 
-Run `XUATBenchmarkLoad.bat` from this folder (the `src` directory). With no arguments, it discovers the local `BepInEx` folder, reads the configured XUAT paths, and benchmarks both Client and Master texture profiles.
+Run `XUATOfflineBenchmark.bat` from this folder (the `src` directory). With no arguments, it discovers the local `BepInEx` folder, reads the configured XUAT paths, and benchmarks both Client and Master texture profiles. Keep using `XUATBenchmarkLoad.bat` to build and install the existing in-game profiler when you need actual Unity startup and first-frame timings.
 
 To run the synthetic self-test:
 
 ```powershell
-XUATBenchmarkLoad.bat --self-test
+XUATOfflineBenchmark.bat --self-test
 ```
 
 To scan an explicit BepInEx data directory:
 
 ```powershell
-XUATBenchmarkLoad.bat --scan ".\BepInEx"
+XUATOfflineBenchmark.bat --scan ".\BepInEx"
 ```
 
 Useful options:
@@ -57,7 +57,7 @@ Useful options:
 Example full texture hash run:
 
 ```powershell
-XUATBenchmarkLoad.bat --mode both --texture-io full --show-all-lint
+XUATOfflineBenchmark.bat --mode both --texture-io full --show-all-lint
 ```
 
 For repeated comparisons, keep the same mode, IO type, sample count, and machine state.
