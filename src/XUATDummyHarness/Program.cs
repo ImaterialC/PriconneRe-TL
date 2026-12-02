@@ -453,6 +453,8 @@ internal static class Program
         PrintRow("Average recursive passes per miss", report.AveragePassesPerMiss.ToString("F2"));
         PrintRow("Samples reaching recursion limit", FormatNumber(report.MaxRecursionGuardHits));
         PrintRow("Regex timeout events", FormatNumber(report.RegexTimeoutCount));
+        PrintRow("Simulation-truncated samples", FormatNumber(report.SimulationTruncatedCount));
+        PrintRow("Slow rules profiled / skipped", FormatNumber(report.RulesProfiled) + " / " + FormatNumber(report.RulesSkipped));
 
         if (report.MissDepthHistogram.Count > 0)
             PrintRow("Cache miss depth histogram", FormatHistogram(report.MissDepthHistogram));
