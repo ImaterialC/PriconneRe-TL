@@ -417,7 +417,7 @@ internal static class TextureScanner
 
         report.EstimatedStartupMs = report.EnumerationMs + report.FilenameIndexMs + report.EstimatedDiskReadCrcSha1Ms;
 
-        List<(long Size, uint Crc, string File)> allOneHashValues = oneHashObservations.Values
+        List<(long Size, uint FileCrc, string File)> allOneHashValues = oneHashObservations.Values
             .SelectMany(values => values)
             .ToList();
         if (allOneHashValues.Count > 0)
