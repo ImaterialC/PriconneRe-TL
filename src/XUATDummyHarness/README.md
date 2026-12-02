@@ -1,49 +1,137 @@
-# XUAT Dummy Harness (.NET 6, offline)
+# PriconneRe-TL XUAT Offline Load Benchmark
 
-This replaces the in-game profiler as the default benchmark path. It never injects a plugin, launches the game, or starts the BepInEx IL2CPP chainloader.
+A standalone .NET 6 benchmark for the XUnity.AutoTranslator text and texture assets used by PriconneRe-TL. It does not launch the game, initialize Unity, load the BepInEx IL2CPP chainloader, or install any plugin.
 
-## Why it is not a standalone BepInEx IL2CPP host
+All program output, diagnostics, comments, and generated reports are in English.
 
-BepInEx IL2CPP is not just a set of managed DLLs. Its chainloader resolves the game's native IL2CPP `GameAssembly`, hooks IL2CPP runtime invocation, and registers Unity components. A plain .NET console process cannot reproduce that lifecycle by loading `BepInEx.Unity.IL2CPP.dll` alone.
+## Why this is an offline benchmark
 
-The dummy harness therefore uses the same .NET 6 runtime family targeted by this repository's BepInEx IL2CPP setup, but it deliberately does **not** load BepInEx or Unity assemblies. It tests the file and regex work that can be measured safely outside the game.
+BepInEx IL2CPP is not a normal managed plugin loader. A standalone .NET process cannot recreate the game's IL2CPP runtime or Unity lifecycle by loading a few managed DLLs. This tool measures the workloads that can safely be tested out of process:
 
-## Safe modes
+- Translation file enumeration, file and ZIP reading, key/value parsing, static dictionary construction, and .NET regex compilation.
+- Regular XUAT regex (`r:`) and split regex (`sr:`) counts, validation, duplicate detection, and risk analysis.
+- Theoretical recursive regex evaluations and runtime cache-miss simulations.
+- Texture inventory, filename hash parsing, file size, PNG signature and IHDR CRC32 validation, and XUAT's 10-character SHA1 hash.
+- Estimated texture memory retention based on `CacheTexturesInMemory` and `LoadUnmodifiedTextures`.
 
-Requirements: Windows, .NET 6 SDK (or a newer SDK with the .NET 6 targeting pack).
+It does not claim to measure Unity texture decoding, native IL2CPP allocations, GPU uploads, Unity's main thread, or the actual first-frame stall.
 
-Run `XUATBenchmarkLoad.bat` with no arguments, or run:
+## Run the benchmark
+
+Requirements: Windows and the .NET 6 SDK, or a newer SDK with the .NET 6 targeting pack.
+
+Run `XUATBenchmarkLoad.bat` from this folder (the `src` directory). With no arguments, it discovers the local `BepInEx` folder, reads the configured XUAT paths, and benchmarks both Client and Master texture profiles.
+
+To run the synthetic self-test:
 
 ```powershell
-dotnet run --project XUATDummyHarness/XUATDummyHarness.csproj -- --self-test
+XUATBenchmarkLoad.bat --self-test
 ```
 
-This creates a temporary synthetic BepInEx-like folder with dummy translation text, a ZIP archive, and fake PNG byte files. It checks that the regex auditor reports invalid regex syntax, a splitter without a capture group, duplicate rules, empty-string matches, and a nested-quantifier heuristic. It hashes the dummy PNGs, then deletes the temporary fixture.
-
-To scan an existing BepInEx data folder while the game is **closed**:
+To scan an explicit BepInEx data directory:
 
 ```powershell
-dotnet run --project XUATDummyHarness/XUATDummyHarness.csproj -- --scan ".\\BepInEx"
+XUATBenchmarkLoad.bat --scan ".\BepInEx"
 ```
 
-You may pass an optional output JSON path as the third argument. The scanner reads `BepInEx/config/AutoTranslatorConfig.ini`, the configured text files and ZIPs, and the configured texture directory. It does not change those files. The JSON report is written separately under `benchmark_results/offline-benchmark-latest.json` by default.
+Useful options:
 
-## What the report measures
+| Option | Description |
+|---|---|
+| `--mode both` | Compare Client and Master profiles (default). |
+| `--mode client` | Benchmark only Client texture assets. |
+| `--mode master` | Benchmark only Master texture assets. |
+| `--texture-io sample` | Hash a deterministic sample of 400 PNGs per profile (default). |
+| `--texture-io full` | Read and hash every selected PNG. |
+| `--texture-io meta` | Inventory only; skips image reads and hash verification. |
+| `--texture-samples 800` | Change the per-profile sample count. |
+| `--runtime-samples 500` | Change the synthetic cache-miss sample count. |
+| `--include-dump` | Include the `[Dump]` directory in both profiles. |
+| `--show-all-lint` | Print every regex finding to the console. |
+| `--no-profile-rules` | Skip per-rule timing against cache-miss probes. |
+| `--export report.json` | Choose the benchmark JSON output path. |
+| `--resolver regex-issues.txt` | Choose the regex resolver text output path. |
+| `--compare previous.json` | Compare with a previous benchmark report. |
+| `--self-test` | Run synthetic tests in a temporary directory. |
 
-- .NET regex rule validation on the configured XUAT translation files, including TXT entries inside ZIP archives.
-- Recursive texture-directory enumeration.
-- SHA1 hashing of loose PNG files and PNG entries inside ZIP archives.
-- Runtime version, elapsed time, file counts, bytes hashed, and read errors.
+Example full texture hash run:
 
-## What it does not measure
+```powershell
+XUATBenchmarkLoad.bat --mode both --texture-io full --show-all-lint
+```
 
-- The real BepInEx plugin-load lifecycle.
-- Unity's first-frame stall or main-thread scheduling.
-- IL2CPP interop, Unity texture decoding/allocation, or GPU upload.
-- XUAT's actual live cache objects or Harmony hooks.
+For repeated comparisons, keep the same mode, IO type, sample count, and machine state.
 
-Those measurements cannot be truthfully obtained by a dummy process without a compatible Unity IL2CPP host. The harness is intended to identify expensive disk scanning, hashing, and risky regex rules without risking a game freeze.
+## Client and Master texture rules
 
-## If the old profiler DLL was already installed
+The benchmark distinguishes the repository's layout:
 
-Close the game first. If `BepInEx/plugins/XUATStartupProfiler.dll` exists from the earlier in-game profiler, remove that one profiler DLL manually before the next game launch. The offline harness does not install or delete files in the BepInEx plugin folder.
+- **Client:** PNGs inside texture subfolders. PNGs directly under `Translation\en\Texture\` are excluded from the Client profile and reported separately as root datamine assets.
+- **Master:** root datamine PNGs plus active subfolder PNGs.
+- **ZIP archives:** PNG entries are included in the profiles because XUAT recursively discovers ZIP files and registers PNG entries inside them.
+- **[Dump]:** shown separately and excluded from both profiles by default. Use `--include-dump` to include them.
+
+The Client root exclusion is a PriconneRe-TL packaging rule. XUAT's own texture file enumerator is recursive and does not intrinsically skip root-level PNGs.
+
+## Text loading and regex semantics
+
+XUAT loads the configured main output file separately, then recursively enumerates text and ZIP sources. It parses translation entries, builds static translation dictionaries, and compiles regex rules during startup.
+
+The benchmark counts:
+
+- Static key/value entries.
+- Regular regex rules (`r:`).
+- Split regex rules (`sr:`).
+- Duplicate rules removed by XUAT's per-scope registration.
+- Lines ignored as blank, comments, directives, or malformed entries.
+
+The raw text line count must not be multiplied by the regex count and reported as startup work. XUAT first checks static translation dictionaries. Regex matching happens on runtime lookups when text is not resolved by a direct translation. It tries regular regex rules in reverse registration order, then split regex rules. Splitter matches expose capture groups; groups not ending in `_i` can be translated recursively. The recursion depth is limited by `MaxTextParserRecursion`.
+
+The report shows both a theoretical upper-bound model and an empirical offline cache-miss simulation. The theoretical model assumes every split rule matches and every non-ignored capture group branches into another unresolved text. The empirical result depends on the tested sample strings and is not a trace of live game text events.
+
+## Regex resolver
+
+The resolver reports the exact source path and line number for every finding. Each finding includes:
+
+- Severity and diagnostic code.
+- The source line or regex snippet.
+- The .NET regex parser error when compilation fails.
+- Pattern offset when the runtime exposes one.
+- A suggested correction.
+
+Checks include invalid .NET regex syntax, malformed prefixes, unclosed quotes, duplicate rules, empty patterns, empty-string matches, nested quantifier risks, missing `sr:` capture groups, replacement references to missing groups, Python-style replacement backreferences, and likely split self-loops.
+
+The resolver is diagnostic only. It never rewrites translation files automatically. Review the suggested fix before changing any source line.
+
+Reports are written under `benchmark_results\` by default:
+
+- `xuat-benchmark-<timestamp>.json`
+- `regex-resolver-latest.txt`
+- `regex-resolver-latest.json`
+
+## Texture hashing, CRC, and memory
+
+XUAT computes SHA1 and uses the first 10 hexadecimal characters as its texture hash. The benchmark replicates that comparison:
+
+- `[HASH].png`: the key and original hash are the same.
+- `[KEY-ORIGINAL_HASH].png`: the lookup key and original image hash are separate.
+- PNGs in ZIP archives are inspected in the same way as loose PNG files.
+
+For sampled or full IO mode, the benchmark reads the image bytes, checks the PNG signature and IHDR chunk CRC32, records file size and dimensions, and compares the computed XUAT hash to the original hash in the filename.
+
+An image whose current hash equals its original hash is classified as unmodified. With `LoadUnmodifiedTextures=False`, XUAT can skip retaining that image as a translated texture. Modified images are retained when `CacheTexturesInMemory=True`. If `CacheTexturesInMemory=False`, XUAT can keep the file/ZIP source and load data on demand instead.
+
+The game does not provide a CDN manifest to this offline tool. Therefore, file size and IHDR CRC are recorded as metadata and duplicate-key diagnostics; the tool does not claim to verify CDN size equivalence. XUAT's unmodified test is based on its filename original-hash comparison.
+
+Memory estimates represent image byte payload retention and do not include Unity Texture2D overhead, native allocator fragmentation, decoded pixel format conversion, mipmaps, or GPU memory.
+
+## Safety and repeatability
+
+- The scan is read-only with respect to translation and texture files.
+- Only benchmark JSON and resolver reports are written.
+- No BepInEx plugin is copied or loaded.
+- The default texture mode samples a bounded number of assets. Use `full` only when a complete disk/hash benchmark is needed.
+- Runtime regex simulation has per-regex timeouts and per-sample work limits to prevent problematic patterns or high branching factors from running indefinitely.
+- The synthetic self-test uses temporary data and deletes its fixture after completion.
+
+If `BepInEx/plugins/XUATStartupProfiler.dll` remains from the earlier in-game profiler, close the game and remove that one DLL manually before the next launch. The offline benchmark does not modify the plugin directory.
