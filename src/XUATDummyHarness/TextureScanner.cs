@@ -284,7 +284,7 @@ internal static class TextureScanner
         long workingSetBefore = Process.GetCurrentProcess().WorkingSet64;
         var timer = Stopwatch.StartNew();
 
-        var oneHashObservations = new Dictionary<string, List<(long Size, uint Crc, string File)>>(StringComparer.Ordinal);
+        var oneHashObservations = new Dictionary<string, List<(long Size, uint FileCrc, string File)>>(StringComparer.Ordinal);
 
         foreach (TextureFileMeta item in targets)
         {
@@ -304,7 +304,7 @@ internal static class TextureScanner
 
             try
             {
-                (string currentHash, bool validPng, int width, int height, uint ihdrCrc) = ReadAndHash(item);
+                (string currentHash, bool validPng, int width, int height, uint ihdrCrc, uint fileCrc) = ReadAndHash(item);
                 report.SampledFiles++;
                 report.SampledBytes += item.SizeBytes;
 
@@ -334,18 +334,34 @@ internal static class TextureScanner
                 if (item.HashMode == "1-hash")
                 {
                     report.OneHashFilesChecked++;
-                    if (!oneHashObservations.TryGetValue(item.LookupKey, out List<(long Size, uint Crc, string File)>? observations))
+                    if (!oneHashObservations.TryGetValue(item.LookupKey, out List<(long Size, uint FileCrc, string File)>? observations))
                     {
-                        observations = new List<(long Size, uint Crc, string File)>();
+                        observations = new List<(long Size, uint FileCrc, string File)>();
                         oneHashObservations[item.LookupKey] = observations;
                     }
-                    observations.Add((item.SizeBytes, ihdrCrc, item.DisplayPath));
+                    observations.Add((item.SizeBytes, fileCrc, item.DisplayPath));
                 }
 
                 bool isModified = !string.Equals(
                     item.OriginalHash,
                     currentHash,
                     StringComparison.OrdinalIgnoreCase);
+
+                report.HashValidations.Add(new TextureHashValidation
+                {
+                    File = item.DisplayPath,
+                    HashMode = item.HashMode,
+                    LookupKey = item.LookupKey,
+                    OriginalHash = item.OriginalHash,
+                    ComputedXuatHash = currentHash,
+                    FileSizeBytes = item.SizeBytes,
+                    FileCrc32 = fileCrc.ToString("X8", System.Globalization.CultureInfo.InvariantCulture),
+                    IhdrCrc32 = ihdrCrc.ToString("X8", System.Globalization.CultureInfo.InvariantCulture),
+                    Width = width,
+                    Height = height,
+                    IsUnmodified = !isModified,
+                    IsPngValid = validPng
+                });
 
                 if (isModified)
                 {
@@ -414,14 +430,14 @@ internal static class TextureScanner
         foreach (var pair in oneHashObservations)
         {
             var values = pair.Value;
-            if (values.Count > 1 && values.Select(value => (value.Size, value.Crc)).Distinct().Count() > 1)
+            if (values.Count > 1 && values.Select(value => (value.Size, value.FileCrc)).Distinct().Count() > 1)
             {
                 report.Findings.Add(new TextureSampleFinding
                 {
                     File = string.Join(" | ", values.Select(value => value.File)),
                     Severity = "WARNING",
                     Code = "DUPLICATE_ONE_HASH_METADATA_MISMATCH",
-                    Message = "Files share the same one-hash lookup key but have different sizes or IHDR CRC values."
+                    Message = "Files share the same one-hash lookup key but have different file sizes or whole-file CRC32 values."
                 });
             }
         }
@@ -430,7 +446,7 @@ internal static class TextureScanner
         return report;
     }
 
-    private static (string Hash, bool ValidPng, int Width, int Height, uint Crc) ReadAndHash(TextureFileMeta item)
+    private static (string Hash, bool ValidPng, int Width, int Height, uint IhdrCrc, uint FileCrc) ReadAndHash(TextureFileMeta item)
     {
         byte[] bytes;
         if (item.IsZipEntry)
@@ -453,7 +469,8 @@ internal static class TextureScanner
         bool validPng = TryReadPngIhdr(bytes, out int width, out int height, out uint crc);
         byte[] digest = SHA1.HashData(bytes);
         string hash = Convert.ToHexString(digest.AsSpan(0, 5));
-        return (hash, validPng, width, height, crc);
+        uint fileCrc = ComputeCrc32(bytes);
+        return (hash, validPng, width, height, crc, fileCrc);
     }
 
     private static bool TryReadPngIhdr(byte[] bytes, out int width, out int height, out uint crc)
