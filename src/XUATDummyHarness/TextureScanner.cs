@@ -284,7 +284,7 @@ internal static class TextureScanner
         long workingSetBefore = Process.GetCurrentProcess().WorkingSet64;
         var timer = Stopwatch.StartNew();
 
-        var oneHashObservations = new Dictionary<string, (long Size, uint Crc, string File)>(StringComparer.Ordinal);
+        var oneHashObservations = new Dictionary<string, List<(long Size, uint Crc, string File)>>(StringComparer.Ordinal);
 
         foreach (TextureFileMeta item in targets)
         {
@@ -334,7 +334,12 @@ internal static class TextureScanner
                 if (item.HashMode == "1-hash")
                 {
                     report.OneHashFilesChecked++;
-                    oneHashObservations[item.LookupKey] = (item.SizeBytes, ihdrCrc, item.DisplayPath);
+                    if (!oneHashObservations.TryGetValue(item.LookupKey, out List<(long Size, uint Crc, string File)>? observations))
+                    {
+                        observations = new List<(long Size, uint Crc, string File)>();
+                        oneHashObservations[item.LookupKey] = observations;
+                    }
+                    observations.Add((item.SizeBytes, ihdrCrc, item.DisplayPath));
                 }
 
                 bool isModified = !string.Equals(
@@ -396,10 +401,10 @@ internal static class TextureScanner
 
         report.EstimatedStartupMs = report.EnumerationMs + report.FilenameIndexMs + report.EstimatedDiskReadCrcSha1Ms;
 
-        foreach (var duplicateGroup in oneHashObservations.GroupBy(pair => pair.Key, StringComparer.Ordinal))
+        foreach (var pair in oneHashObservations)
         {
-            var values = duplicateGroup.Select(pair => pair.Value).ToArray();
-            if (values.Length > 1 && values.Select(value => (value.Size, value.Crc)).Distinct().Count() > 1)
+            var values = pair.Value;
+            if (values.Count > 1 && values.Select(value => (value.Size, value.Crc)).Distinct().Count() > 1)
             {
                 report.Findings.Add(new TextureSampleFinding
                 {
