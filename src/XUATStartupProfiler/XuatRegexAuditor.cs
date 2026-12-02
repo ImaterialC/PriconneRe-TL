@@ -21,7 +21,7 @@ internal static class XuatRegexAuditor
         {
             AddIssue(report, "ERROR", "CONFIG_NOT_FOUND", configPath, 0,
                 "AutoTranslatorConfig.ini was not found; regex files could not be resolved.");
-            return report;
+            return Finalize(report);
         }
 
         Dictionary<string, string> settings = ReadIni(configPath);
@@ -49,7 +49,7 @@ internal static class XuatRegexAuditor
         {
             AddIssue(report, "ERROR", "TEXT_DIRECTORY_NOT_FOUND", textDirectory, 0,
                 "The configured XUAT text translation directory does not exist.");
-            return report;
+            return Finalize(report);
         }
 
         var seenPatterns = new HashSet<string>(StringComparer.Ordinal);
@@ -68,7 +68,7 @@ internal static class XuatRegexAuditor
         catch (Exception exception)
         {
             AddIssue(report, "ERROR", "DIRECTORY_ENUMERATION_FAILED", textDirectory, 0, exception.Message);
-            return report;
+            return Finalize(report);
         }
 
         var excluded = new HashSet<string>(
@@ -95,6 +95,11 @@ internal static class XuatRegexAuditor
         foreach (string textFile in textFiles)
             ScanTextFile(textFile, report, seenPatterns, xuatOptions);
 
+        return Finalize(report);
+    }
+
+    private static RegexAuditReport Finalize(RegexAuditReport report)
+    {
         report.ErrorCount = report.Issues.Count(issue => issue.Severity == "ERROR");
         report.WarningCount = report.Issues.Count(issue => issue.Severity == "WARNING");
         return report;
