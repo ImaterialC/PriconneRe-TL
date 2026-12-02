@@ -148,6 +148,10 @@ internal static class Program
             TextStartup = textLoad,
             TextureInventory = textureInventory,
             TextureStartup = textureReports,
+            CombinedEstimatedAssetProcessingMs = textureReports.ToDictionary(
+                pair => pair.Key,
+                pair => textLoad.TotalTextStartupMs + pair.Value.EstimatedStartupMs,
+                StringComparer.OrdinalIgnoreCase),
             RecursionTheory = recursion,
             RuntimeRegex = runtime,
             RegexIssues = textInventory.Issues,
@@ -251,6 +255,7 @@ internal static class Program
         Console.WriteLine("  [TEXT - XUAT translation files]");
         PrintRow("TXT files", FormatNumber(text.TextFiles.Count));
         PrintRow("ZIP files", FormatNumber(text.ZipFiles.Count));
+        PrintRow("Text entries inside ZIP", FormatNumber(text.Sources.Count(source => source.IsZipEntry)));
         PrintRow("TXT and ZIP source bytes", FormatBytes(text.TotalSourceBytes));
         PrintRow("Raw text lines", FormatNumber(text.RawLines));
         PrintRow("Blank / comment / directive lines",
@@ -360,6 +365,12 @@ internal static class Program
                 : string.Join(", ", report.SplitCaptureGroupDistribution.Select(pair => pair.Key + " groups: " + pair.Value + " rule(s)")));
 
         Console.WriteLine();
+        long totalUpperBound = report.TheoreticalLevels.Aggregate(0L, (sum, level) =>
+            sum > long.MaxValue - level.TotalRegexEvaluationsUpperBound
+                ? long.MaxValue
+                : sum + level.TotalRegexEvaluationsUpperBound);
+        PrintRow("Total theoretical regex evaluations (upper bound)", FormatNumber(totalUpperBound));
+        Console.WriteLine();
         Console.WriteLine("  Depth | Text parts (upper bound) | r: evaluations | sr: evaluations | Total evaluations");
         Console.WriteLine("  ------+--------------------------+----------------+-----------------+------------------");
         foreach (RecursionLevelEstimate level in report.TheoreticalLevels)
@@ -418,6 +429,8 @@ internal static class Program
             PrintRow("PNG signature / IHDR CRC failures", FormatNumber(report.SampledCorruptPngs));
             PrintRow("SHA1 mismatch sample count", FormatNumber(report.SampledHashMismatches));
             PrintRow("1-hash size records checked", FormatNumber(report.OneHashFilesChecked));
+            PrintRow("1-hash file size min / avg / max",
+                $"{FormatBytes(report.OneHashMinSizeBytes)} / {FormatBytes((long)report.OneHashAverageSizeBytes)} / {FormatBytes(report.OneHashMaxSizeBytes)}");
             PrintRow("Estimated retained memory",
                 config.CacheTexturesInMemory
                     ? FormatBytes(report.EstimatedRetainedMemoryBytes)
@@ -438,6 +451,12 @@ internal static class Program
         }
 
         Console.WriteLine();
+        Console.WriteLine("  [Combined offline asset-processing estimates]");
+        foreach (var pair in reports.OrderBy(pair => pair.Key, StringComparer.OrdinalIgnoreCase))
+        {
+            double combined = pair.Value.EstimatedStartupMs;
+            Console.WriteLine($"    {pair.Key,-8}: {(combined + (reports.Count > 0 ? 0 : 0)):F2} ms (see combined estimate in JSON)");
+        }
         Console.WriteLine("  Notes: IHDR CRC32 validates the PNG header chunk, not every image chunk. File size is recorded; XUAT's unmodified-image decision is based on its original-hash comparison, not a CDN size lookup.");
     }
 
