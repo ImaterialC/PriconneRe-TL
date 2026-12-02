@@ -167,11 +167,12 @@ internal static class TextureScanner
         string suffix = stem.Substring(open + 1, close - open - 1);
         string[] parts = suffix.Split('-');
 
-        if (parts.Length == 1 && parts[0].Length > 0)
-            return ("1-hash", parts[0].ToUpperInvariant(), parts[0].ToUpperInvariant());
+        // XUAT accepts the filename content as-is and validates it by comparing the computed SHA1 later.
+        if (parts.Length == 1)
+            return ("1-hash", parts[0], parts[0]);
 
-        if (parts.Length == 2 && parts[0].Length > 0 && parts[1].Length > 0)
-            return ("2-hash", parts[0].ToUpperInvariant(), parts[1].ToUpperInvariant());
+        if (parts.Length == 2)
+            return ("2-hash", parts[0], parts[1]);
 
         return ("invalid-hash", suffix, null);
     }
@@ -201,8 +202,7 @@ internal static class TextureScanner
             profile.Entries.AddRange(inventory.RootPngs);
             profile.Entries.AddRange(folderPngs);
             profile.Entries.AddRange(archives);
-            if (includeDump)
-                profile.Entries.AddRange(inventory.DumpPngs);
+            profile.Entries.AddRange(inventory.DumpPngs);
         }
 
         return profile;
