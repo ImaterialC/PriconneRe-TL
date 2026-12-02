@@ -11,7 +11,7 @@ BepInEx IL2CPP is not a normal managed plugin loader. A standalone .NET process 
 - Translation file enumeration, file and ZIP reading, key/value parsing, static dictionary construction, and .NET regex compilation.
 - Regular XUAT regex (`r:`) and split regex (`sr:`) counts, validation, duplicate detection, and risk analysis.
 - Theoretical recursive regex evaluations and runtime cache-miss simulations.
-- Texture inventory, filename hash parsing, file size, PNG signature and IHDR CRC32 validation, and XUAT's 10-character SHA1 hash.
+- Texture inventory, filename hash parsing, file size, PNG signature, whole-file CRC32 and IHDR CRC32 validation, and XUAT's 10-character SHA1 hash.
 - Estimated texture memory retention based on `CacheTexturesInMemory` and `LoadUnmodifiedTextures`.
 
 It does not claim to measure Unity texture decoding, native IL2CPP allocations, GPU uploads, Unity's main thread, or the actual first-frame stall.
@@ -117,11 +117,11 @@ XUAT computes SHA1 and uses the first 10 hexadecimal characters as its texture h
 - `[KEY-ORIGINAL_HASH].png`: the lookup key and original image hash are separate.
 - PNGs in ZIP archives are inspected in the same way as loose PNG files.
 
-For sampled or full IO mode, the benchmark reads the image bytes, checks the PNG signature and IHDR chunk CRC32, records file size and dimensions, and compares the computed XUAT hash to the original hash in the filename.
+For sampled or full IO mode, the benchmark reads the image bytes, checks the PNG signature, whole-file CRC32 and IHDR chunk CRC32, records file size and dimensions, and compares the computed XUAT hash to the original hash in the filename.
 
 An image whose current hash equals its original hash is classified as unmodified. With `LoadUnmodifiedTextures=False`, XUAT can skip retaining that image as a translated texture. Modified images are retained when `CacheTexturesInMemory=True`. If `CacheTexturesInMemory=False`, XUAT can keep the file/ZIP source and load data on demand instead.
 
-The game does not provide a CDN manifest to this offline tool. Therefore, file size and IHDR CRC are recorded as metadata and duplicate-key diagnostics; the tool does not claim to verify CDN size equivalence. XUAT's unmodified test is based on its filename original-hash comparison.
+The game does not provide a CDN manifest to this offline tool. Therefore, file size, whole-file CRC32 and IHDR CRC32 are recorded as metadata and duplicate-key diagnostics; the tool does not claim to verify CDN size equivalence. XUAT's unmodified test is based on its filename original-hash comparison.
 
 Memory estimates represent image byte payload retention and do not include Unity Texture2D overhead, native allocator fragmentation, decoded pixel format conversion, mipmaps, or GPU memory.
 
