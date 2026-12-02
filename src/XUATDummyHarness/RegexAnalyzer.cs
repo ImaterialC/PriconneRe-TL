@@ -63,6 +63,17 @@ internal static class RegexAnalyzer
                 "Set an intentional replacement. An empty value is valid only when deleting matched text is intended.");
         }
 
+        int lastOpenAngle = rule.Pattern.LastIndexOf('<');
+        if (!rule.WasQuoted &&
+            lastOpenAngle >= 0 &&
+            rule.Pattern.IndexOf('>', lastOpenAngle) < 0 &&
+            rule.Replacement.IndexOf('=') >= 0)
+        {
+            AddIssue(issues, "ERROR", "UNESCAPED_EQUALS_SPLIT", rule,
+                "An unescaped '=' appears to have split an intended regex key early, for example inside a rich-text tag such as <color=#fff>.",
+                "Escape the equals sign as '\\=' in the source line. XUAT uses the first unescaped '=' as the key/value separator.");
+        }
+
         long compileStart = System.Diagnostics.Stopwatch.GetTimestamp();
         try
         {
