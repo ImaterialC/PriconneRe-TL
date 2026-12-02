@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - master
+      - "validate/**"
     paths:
       - "src/XUATDummyHarness/**"
       - "src/XUATBenchmarkLoad.bat"
