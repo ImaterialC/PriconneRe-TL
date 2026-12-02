@@ -334,7 +334,7 @@ internal static class Program
             $"{FormatNumber(client.RootDatamineExcludedCount)} PNG / {FormatBytes(client.RootDatamineExcludedBytes)}");
         PrintRow("Master active profile",
             $"{FormatNumber(master.Entries.Count)} PNG / {FormatBytes(master.Entries.Sum(item => item.SizeBytes))}");
-        PrintRow("Dump folders included", includeDump ? "Yes" : "No (use --include-dump to include)");
+        PrintRow("Dump folders in Client", includeDump ? "Yes" : "No (Master always includes [Dump])");
         if (texture.Errors.Count > 0)
         {
             Console.WriteLine();
@@ -513,7 +513,7 @@ internal static class Program
             double combined = textScanMs + pair.Value.EstimatedStartupMs;
             Console.WriteLine($"    {pair.Key,-8}: {combined:F2} ms (text {textScanMs:F2} + texture {pair.Value.EstimatedStartupMs:F2})");
         }
-        Console.WriteLine("  Notes: CRC32 is recorded for the whole PNG file and for the IHDR chunk. IHDR CRC validates the header chunk only, not every PNG chunk. File size is recorded; XUAT's unmodified-image decision is based on its original-hash comparison, not a CDN size lookup.");
+        Console.WriteLine("  Notes: Master always includes [Dump]; Client excludes it unless --include-dump is used. CRC32 is recorded for the whole PNG file and for the IHDR chunk. File size is recorded; XUAT's unmodified-image decision is based on its original-hash comparison, not a CDN size lookup.");
     }
 
     private static void PrintRuntimeReport(RuntimeRegexReport report)
@@ -772,14 +772,14 @@ internal static class Program
                                textureInventory.ArchivePngEntries == 1 &&
                                client.Entries.Count == 2 &&
                                client.RootDatamineExcludedCount == 1 &&
-                               master.Entries.Count == 3;
+                               master.Entries.Count == 4;
 
             bool hashPass = clientReport.SampledFiles == 2 &&
                             clientReport.SampledModifiedFiles == 2 &&
                             masterReport.SampledUnmodifiedFiles == 1 &&
                             masterReport.SampledCorruptPngs == 0 &&
-                            masterReport.OneHashFilesChecked == 1 &&
-                            masterReport.HashValidations.Count == 3 &&
+                            masterReport.OneHashFilesChecked == 2 &&
+                            masterReport.HashValidations.Count == 4 &&
                             masterReport.HashValidations.All(item => item.FileCrc32.Length == 8);
 
             bool recursionPass = recursion.MaxTextParserRecursion == 3 &&
