@@ -330,7 +330,7 @@ internal static class XuatTextScanner
                     continue;
                 }
 
-                RegexAnalyzer.CompileAndLintRule(rule, inventory.Issues, regexTimeoutMs);
+                RegexAnalyzer.CompileAndLintRule(rule, inventory, regexTimeoutMs);
                 if (isSplit)
                     inventory.SplitRules.Add(rule);
                 else
