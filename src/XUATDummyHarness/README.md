@@ -43,7 +43,7 @@ Useful options:
 | `--mode master` | Benchmark only Master texture assets. |
 | `--texture-io sample` | Hash a deterministic sample of 400 PNGs per profile (default). |
 | `--texture-io full` | Read and hash every selected PNG. |
-| `--texture-io meta` | Inventory only; skips image reads and hash verification. |
+`--texture-io meta` | Inventory only; skips image reads and hash verification. Modified/unmodified and retained-memory results are shown as not measured. |
 | `--texture-samples 800` | Change the per-profile sample count. |
 | `--runtime-samples 500` | Change the synthetic cache-miss sample count. |
 | `--include-dump` | Include the `[Dump]` directory in the Client profile (Master always includes it). |
