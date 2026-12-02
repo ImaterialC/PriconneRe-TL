@@ -23,6 +23,7 @@ public sealed class XUATStartupProfilerPlugin : BasePlugin
     private string _reportDirectory = string.Empty;
     private string _reportTimestamp = string.Empty;
     private bool _corePatched;
+    private Assembly? _coreAssemblySeen;
     private int _patchedMethodCount;
     private string _xuatCoreVersion = "not detected";
     private ConfigEntry<float>? _captureSeconds;
@@ -102,9 +103,10 @@ public sealed class XUATStartupProfilerPlugin : BasePlugin
 
         lock (PatchLock)
         {
-            if (_corePatched || _harmony is null)
+            if (_coreAssemblySeen == assembly || _harmony is null)
                 return;
 
+            _coreAssemblySeen = assembly;
             _xuatCoreVersion = assembly.GetName().Version?.ToString() ?? "unknown";
 
             var targets = new (string TypeName, string MethodName)[]
@@ -314,7 +316,7 @@ public sealed class StartupFrameMonitor : MonoBehaviour
         _lastFrameTicks = now;
 
         XUATStartupProfilerPlugin? plugin = XUATStartupProfilerPlugin.Instance;
-        ProfilerState.RecordFrame(frameMs, plugin?.HitchThresholdMs ?? 33.3);
+        ProfilerState.RecordFrame(frameMs);
 
         if (_captureCompleted || plugin is null)
             return;
