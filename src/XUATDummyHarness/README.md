@@ -46,7 +46,7 @@ Useful options:
 | `--texture-io meta` | Inventory only; skips image reads and hash verification. |
 | `--texture-samples 800` | Change the per-profile sample count. |
 | `--runtime-samples 500` | Change the synthetic cache-miss sample count. |
-| `--include-dump` | Include the `[Dump]` directory in both profiles. |
+| `--include-dump` | Include the `[Dump]` directory in the Client profile (Master always includes it). |
 | `--show-all-lint` | Print every regex finding to the console. |
 | `--no-profile-rules` | Skip per-rule timing against cache-miss probes. |
 | `--export report.json` | Choose the benchmark JSON output path. |
@@ -69,13 +69,13 @@ The benchmark distinguishes the repository's layout:
 - **Client:** PNGs inside texture subfolders. PNGs directly under `Translation\en\Texture\` are excluded from the Client profile and reported separately as root datamine assets.
 - **Master:** root datamine PNGs plus active subfolder PNGs.
 - **ZIP archives:** PNG entries are included in the profiles because XUAT recursively discovers ZIP files and registers PNG entries inside them.
-- **[Dump]:** shown separately and excluded from both profiles by default. Use `--include-dump` to include them.
+- **[Dump]:** shown separately; Master includes these PNGs, while Client excludes them by default. Use `--include-dump` to include them in Client.
 
 The Client root exclusion is a PriconneRe-TL packaging rule. XUAT's own texture file enumerator is recursive and does not intrinsically skip root-level PNGs.
 
 ## Text loading and regex semantics
 
-XUAT loads the configured main output file separately, then recursively enumerates text and ZIP sources. It parses translation entries, builds static translation dictionaries, and compiles regex rules during startup.
+XUAT loads the configured main output file separately, then recursively enumerates text and ZIP sources. It parses translation entries, builds static translation dictionaries, and compiles regex rules during startup. The benchmark also inventories the three settings sidecars (substitution, preprocessor, and postprocessor), loose and ZIP-contained `resizer.txt` commands, and each separate plugin translation cache. Plugin cache line/rule counts, compile time, source bytes, and approximate dictionary memory are reported independently from the main cache.
 
 The benchmark counts:
 
@@ -123,7 +123,7 @@ An image whose current hash equals its original hash is classified as unmodified
 
 The game does not provide a CDN manifest to this offline tool. Therefore, file size, whole-file CRC32 and IHDR CRC32 are recorded as metadata and duplicate-key diagnostics; the tool does not claim to verify CDN size equivalence. XUAT's unmodified test is based on its filename original-hash comparison.
 
-Memory estimates represent image byte payload retention and do not include Unity Texture2D overhead, native allocator fragmentation, decoded pixel format conversion, mipmaps, or GPU memory.
+Memory estimates include an approximate managed-memory model for the main translation dictionary, plugin dictionaries, settings sidecars, and modified image byte payloads. They do not include Unity Texture2D overhead, native allocator fragmentation, decoded pixel format conversion, mipmaps, or GPU memory.
 
 ## Safety and repeatability
 
@@ -131,6 +131,7 @@ Memory estimates represent image byte payload retention and do not include Unity
 - Only benchmark JSON and resolver reports are written.
 - No BepInEx plugin is copied or loaded.
 - The default texture mode samples a bounded number of assets. Use `full` only when a complete disk/hash benchmark is needed.
+- Hash suffix parsing follows XUAT's actual bracket parser: the content between the final `[` and `]` is split on hyphens; SHA1 comparison determines whether a hash is original.
 - Runtime regex simulation has per-regex timeouts and per-sample work limits to prevent problematic patterns or high branching factors from running indefinitely.
 - The synthetic self-test uses temporary data and deletes its fixture after completion.
 
