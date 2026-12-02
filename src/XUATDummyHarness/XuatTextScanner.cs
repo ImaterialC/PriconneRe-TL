@@ -468,10 +468,14 @@ internal static class XuatTextScanner
         if (input.Length == 0 || input[0] != '"')
             return (input, false, true);
 
+        int startQuote = input.IndexOf('"');
+        if (startQuote < 0)
+            return (input, false, true);
+
         int endQuote = input.LastIndexOf('"');
-        if (endQuote != input.Length - 1 || endQuote <= 0)
+        if (endQuote == startQuote)
             return (input, true, false);
 
-        return (input.Substring(1, endQuote - 1), true, true);
+        return (input.Substring(startQuote + 1, endQuote - startQuote - 1), true, true);
     }
 }
