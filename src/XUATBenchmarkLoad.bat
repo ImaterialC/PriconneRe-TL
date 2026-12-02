@@ -16,8 +16,8 @@ echo With no arguments it runs a synthetic self-test in a temporary folder.
 echo Use --scan "path-to-BepInEx" to inspect real files read-only while the
 echo game is closed.
 echo.
-if exist "%SCRIPT_DIR%BepInEx\\plugins\\XUATStartupProfiler.dll" (
-    echo [WARNING] An old in-game profiler DLL is still present in BepInEx\\plugins.
+if exist "%SCRIPT_DIR%BepInEx\plugins\XUATStartupProfiler.dll" (
+    echo [WARNING] An old in-game profiler DLL is still present in BepInEx\plugins.
     echo          Close the game and remove XUATStartupProfiler.dll manually before launching.
     echo          This offline tool does not remove files from the game folder.
     echo.
