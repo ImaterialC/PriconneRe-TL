@@ -258,6 +258,7 @@ internal static class TextureScanner
 
         if (ioMode.Equals("meta", StringComparison.OrdinalIgnoreCase))
         {
+            report.EstimatedRetainedMemoryBytes = -1;
             report.EstimatedStartupMs = report.EnumerationMs + report.FilenameIndexMs;
             report.IoMode = "meta-only; no image bytes were read, so hash verification and memory classification are unavailable";
             return report;
@@ -382,6 +383,7 @@ internal static class TextureScanner
         }
 
         timer.Stop();
+        report.HashClassificationAvailable = true;
         report.DiskReadCrcSha1SampleMs = timer.Elapsed.TotalMilliseconds;
         long workingSetAfter = Process.GetCurrentProcess().WorkingSet64;
         report.ActualProcessWorkingSetDeltaMb = Math.Max(0, workingSetAfter - workingSetBefore) / (1024.0 * 1024.0);
