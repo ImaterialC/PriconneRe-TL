@@ -222,7 +222,10 @@ internal static class Program
             SplitRegexRules = inventory.SplitRules.Count,
             CoreTextBytes = inventory.TotalSourceBytes,
             PluginCacheBytes = pluginCacheBytes,
-            TotalTextBytes = inventory.TotalSourceBytes + inventory.AuxiliaryBytes + pluginCacheBytes,
+            AuxiliaryDiskSourceBytes = inventory.AuxiliarySources.Where(source => source.Exists && !source.IsZipEntry).Sum(source => source.SizeBytes),
+            TotalTextBytes = inventory.TotalSourceBytes +
+                inventory.AuxiliarySources.Where(source => source.Exists && !source.IsZipEntry).Sum(source => source.SizeBytes) +
+                pluginCacheBytes,
             AuxiliarySourceCount = inventory.AuxiliarySources.Count(source => source.Exists),
             AuxiliaryLines = inventory.AuxiliaryLines,
             AuxiliaryBytes = inventory.AuxiliaryBytes,
@@ -273,7 +276,8 @@ internal static class Program
         PrintRow("ZIP files", FormatNumber(text.ZipFiles.Count));
         PrintRow("Text entries inside ZIP", FormatNumber(text.Sources.Count(source => source.IsZipEntry)));
         PrintRow("Core TXT and ZIP source bytes", FormatBytes(text.TotalSourceBytes));
-        PrintRow("Auxiliary sidecar source bytes", FormatBytes(text.AuxiliaryBytes));
+        PrintRow("Auxiliary decoded bytes (ZIP entries included)", FormatBytes(text.AuxiliaryBytes));
+        PrintRow("Auxiliary loose source bytes", FormatBytes(text.AuxiliarySources.Where(source => source.Exists && !source.IsZipEntry).Sum(source => source.SizeBytes)));
         PrintRow("Plugin cache source bytes", FormatBytes(text.PluginCaches.Sum(cache => cache.TotalBytes)));
         PrintRow("Raw text lines", FormatNumber(text.RawLines));
         PrintRow("Blank / comment / directive lines",
@@ -756,7 +760,8 @@ internal static class Program
                 "SR_REGEX_WITHOUT_CAPTURE_GROUP",
                 "NESTED_QUANTIFIER_BACKTRACKING_RISK",
                 "REGEX_MATCHES_EMPTY_STRING",
-                "DUPLICATE_REGEX_PATTERN"
+                "DUPLICATE_REGEX_PATTERN",
+                "UNESCAPED_EQUALS_SPLIT"
             };
 
             var missingIssues = requiredIssues
