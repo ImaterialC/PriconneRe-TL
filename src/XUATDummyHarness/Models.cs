@@ -327,6 +327,7 @@ internal sealed class TextLoadReport
     public long AuxiliarySourceCount { get; set; }
     public long AuxiliaryLines { get; set; }
     public long AuxiliaryBytes { get; set; }
+    public long AuxiliaryDiskSourceBytes { get; set; }
     public long PluginCacheCount { get; set; }
     public long PluginCacheLines { get; set; }
     public long PluginCacheRegexRules { get; set; }
