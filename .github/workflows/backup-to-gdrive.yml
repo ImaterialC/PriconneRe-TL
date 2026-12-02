@@ -1,0 +1,102 @@
+name: Backup Repository to Google Drive (Uncompressed)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    # Tambahkan nama branch lain di atas jika perlu,
+    # atau hapus blok "branches:" untuk sync semua branch.
+  workflow_dispatch: # Memungkinkan uji coba manual dengan 1 klik di tab Actions
+
+# Mencegah 2 proses sync berjalan bersamaan pada repo & branch yang sama
+concurrency:
+  group: gdrive-sync-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Nama folder induk di Google Drive (otomatis dibuat jika belum ada)
+  # Hasil akhir di Google Drive: My Drive / GitHub-Backup / <Nama-Repository>
+  GDRIVE_ROOT_FOLDER: "GitHub-Backup"
+
+  # Set "true" untuk otomatis membuat folder _GEMINI_INDEX berisi peta folder &
+  # gabungan kode (.txt) agar Gemini mudah membaca konteks proyek secara menyeluruh.
+  # Set "false" jika hanya ingin menyalin file asli saja.
+  GENERATE_GEMINI_INDEX: "true"
+
+jobs:
+  sync-to-gdrive:
+    name: Sync Uncompressed Files to Google Drive
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Generate Gemini Context Index (Optional)
+        if: env.GENERATE_GEMINI_INDEX == 'true'
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          BRANCH_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -f ".github/scripts/build_gemini_index.py" ]; then
+            python3 .github/scripts/build_gemini_index.py
+          else
+            echo "Script build_gemini_index.py tidak ditemukan, melewati pembuatan index."
+          fi
+
+      - name: Install rclone
+        run: |
+          if ! command -v rclone >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq rclone || (curl -fsSL https://rclone.org/install.sh | sudo bash)
+          fi
+          rclone version
+
+      - name: Configure rclone from GitHub Secret
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          if [ -z "$RCLONE_CONF" ]; then
+            echo "::error::Secret RCLONE_CONF belum diisi! Tambahkan di GitHub Repo -> Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          mkdir -p ~/.config/rclone
+          printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          chmod 600 ~/.config/rclone/rclone.conf
+
+          if ! grep -q '^\[gdrive\]' ~/.config/rclone/rclone.conf; then
+            echo "::error::Format RCLONE_CONF tidak valid: wajib diawali header [gdrive]."
+            exit 1
+          fi
+
+      - name: Sync Files to Google Drive (Uncompressed)
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          DEST="gdrive:${GDRIVE_ROOT_FOLDER}/${REPO_NAME}"
+          echo "Target Google Drive: ${DEST}"
+
+          if [ -f ".gdrive-sync-filter" ]; then
+            rclone sync . "${DEST}" \
+              --filter-from ".gdrive-sync-filter" \
+              --delete-excluded \
+              --fast-list \
+              --transfers 8 \
+              --checkers 16 \
+              --stats-one-line \
+              --verbose
+          else
+            rclone sync . "${DEST}" \
+              --exclude ".git/**" \
+              --fast-list \
+              --transfers 8 \
+              --checkers 16 \
+              --stats-one-line \
+              --verbose
+          fi
+
+      - name: Cleanup Sensitive Config
+        if: always()
+        run: rm -rf ~/.config/rclone

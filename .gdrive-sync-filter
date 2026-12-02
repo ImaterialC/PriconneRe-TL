@@ -1,0 +1,47 @@
+# ==============================================================================
+# Filter rclone untuk backup repository tanpa kompresi ke Google Drive
+# Aturan dibaca dari atas ke bawah:
+#   + = paksa sertakan (include)
+#   - = kecualikan (exclude)
+# File lain yang tidak cocok aturan di bawah otomatis DISERTAKAN.
+# ==============================================================================
+
+# Selalu sertakan folder index untuk Gemini (jika fitur aktif)
++ _GEMINI_INDEX/**
+
+# WAJIB kecualikan folder internal Git (mencegah ribuan file objek masuk Drive)
+- .git/**
+- .git
+
+# Kecualikan cache, virtual environment, dan folder build sementara
+- __pycache__/**
+- *.pyc
+- *.pyo
+- *.pyd
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- .venv/**
+- venv/**
+- env/**
+- node_modules/**
+- dist/**
+- build/**
+- *.egg-info/**
+
+# Kecualikan file sistem & IDE lokal
+- .DS_Store
+- Thumbs.db
+- desktop.ini
+- .idea/**
+- .vscode/**
+
+# Opsional: Hapus tanda "#" di bawah jika ingin mengecualikan file biner besar
+# - *.exe
+# - *.dll
+# - *.zip
+# - *.7z
+# - *.rar
+# - *.db
+# - *.sqlite
+# - *.unity3d
