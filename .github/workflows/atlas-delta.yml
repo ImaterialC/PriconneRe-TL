@@ -23,12 +23,12 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install -r AtlasToolsDelta/requirements.txt pyinstaller
-      - name: Extract Python source package
+      - name: Extract source and tests
         working-directory: AtlasToolsDelta
-        run: python -m zipfile -e AtlasDelta.pyz source
-      - name: Run tests
+        run: python -m zipfile -e AtlasDeltaSource.zip source
+      - name: Run unit tests
         working-directory: AtlasToolsDelta
-        run: python -m unittest discover -s source -p test_atlas_delta.py -v
+        run: python -m unittest -v source/test_atlas_delta.py
       - name: Build standalone Windows executable
         working-directory: AtlasToolsDelta
         run: pyinstaller --noconfirm --clean --onefile --windowed --name AtlasDelta source/atlas_delta.py
