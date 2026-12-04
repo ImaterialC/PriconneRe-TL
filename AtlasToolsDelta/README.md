@@ -58,7 +58,7 @@ For the most reliable first scan, provide a copy of the **previous raw atlas dum
 
 If no previous raw dump is available and no manifest exists yet, differences are marked `UNCLASSIFIED DIFF`. This is intentional: the tool cannot safely infer whether a changed crop is a translation or a new/updated game asset.
 
-After generation, `.atlas_delta_manifest.json` records the selected sprite names, dimensions, and current raw-source pixel hashes. On the next update, unchanged source sprites can be marked `AUTO SAFE`. A changed source is marked `SOURCE CHANGED` for manual review. Entries awaiting review are retained in the manifest so the tool does not forget translations that have not yet been migrated.
+After generation, `.atlas_delta_manifest.json` records the selected sprite names, dimensions, and current raw-source pixel hashes. On the next update, unchanged source sprites can be marked `AUTO SAFE`. A changed source is marked `SOURCE CHANGED` for manual review. Manifest entries awaiting review are retained so translations are not forgotten before migration.
 
 ## Safety behavior
 
@@ -78,7 +78,7 @@ The English-language application source and unit tests are bundled in `AtlasDelt
 ```powershell
 py -3 -m zipfile -e AtlasDeltaSource.zip source
 py -3 -m pip install -r requirements.txt
-py -3 -m unittest -v source/test_atlas_delta.py
+py -3 -m unittest discover -s source -p test_atlas_delta.py -v
 ```
 
 GitHub Actions runs the test suite on Windows and builds a standalone `AtlasDelta.exe` with PyInstaller. The executable is published as the `AtlasDelta-Windows` workflow artifact.

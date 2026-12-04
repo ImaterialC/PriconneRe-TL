@@ -28,7 +28,7 @@ jobs:
         run: python -m zipfile -e AtlasDeltaSource.zip source
       - name: Run unit tests
         working-directory: AtlasToolsDelta
-        run: python -m unittest -v source/test_atlas_delta.py
+        run: python -m unittest discover -s source -p test_atlas_delta.py -v
       - name: Build standalone Windows executable
         working-directory: AtlasToolsDelta
         run: pyinstaller --noconfirm --clean --onefile --windowed --name AtlasDelta source/atlas_delta.py
