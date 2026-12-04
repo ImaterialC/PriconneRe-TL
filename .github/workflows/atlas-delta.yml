@@ -1,0 +1,40 @@
+name: Atlas Delta
+
+on:
+  push:
+    paths:
+      - "AtlasToolsDelta/**"
+      - ".github/workflows/atlas-delta.yml"
+  pull_request:
+    paths:
+      - "AtlasToolsDelta/**"
+      - ".github/workflows/atlas-delta.yml"
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r AtlasToolsDelta/requirements.txt pyinstaller
+      - name: Extract Python source package
+        working-directory: AtlasToolsDelta
+        run: python -m zipfile -e AtlasDelta.pyz source
+      - name: Run tests
+        working-directory: AtlasToolsDelta
+        run: python -m unittest discover -s source -p test_atlas_delta.py -v
+      - name: Build standalone Windows executable
+        working-directory: AtlasToolsDelta
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name AtlasDelta source/atlas_delta.py
+      - name: Upload Atlas Delta executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: AtlasDelta-Windows
+          path: AtlasToolsDelta/dist/AtlasDelta.exe
+          if-no-files-found: error
