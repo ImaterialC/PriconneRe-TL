@@ -1,68 +1,91 @@
 # Atlas Delta — PriconneRe-TL
 
-**Atlas Delta** adalah companion tool untuk `AtlasTools` lama. Fungsinya memindahkan hanya sprite yang sudah diterjemahkan dari atlas lama ke atlas dump terbaru, menggunakan metadata terbaru. Tool ini tidak menggantikan atau mengubah `AtlasTools.exe` yang lama.
+Atlas Delta is an English-language companion utility for the existing AtlasTools workflow. It carries translated sprites from an older atlas into a newly dumped atlas while keeping the latest Unity sprite metadata. It does not replace or modify the legacy `AtlasTools.exe`.
 
-Source Python dan pengujiannya dibundel di `AtlasDelta.pyz` (zipapp). Anda dapat mengekstraknya dengan 7-Zip atau perintah `python -m zipfile -e AtlasDelta.pyz source`. GitHub Actions juga mengekstrak paket ini, menjalankan tes, lalu membangun executable Windows `AtlasDelta.exe`.
+## Why Atlas Delta?
 
-## Mengapa menggunakan delta
+A Unity atlas is a packed texture plus JSON metadata (`mSprites`). After a game update, sprite positions and packing order can change. Reusing an older atlas image with older coordinates can therefore produce broken or misplaced graphics.
 
-Unity atlas terdiri dari satu gambar besar dan metadata JSON (`mSprites`). Setelah game update, posisi dan susunan sprite dapat berubah. Karena itu, memakai PNG atlas lama bersama koordinat lama dapat membuat gambar kecil tampil salah.
+Atlas Delta always starts with the **new raw atlas PNG**. It copies only explicitly selected translated sprite crops from the old translated atlas into their locations defined by the new metadata. Every other sprite—including newly inserted game assets—remains from the latest raw dump. The latest JSON metadata is copied to the output folder.
 
-Atlas Delta selalu memulai dari **PNG atlas mentah terbaru**, lalu menempelkan crop dari atlas terjemahan lama hanya untuk sprite yang dipilih. Sprite lain—termasuk sprite baru yang disisipkan oleh update game—tetap berasal dari dump terbaru. Setelah itu, metadata JSON terbaru disalin ke folder output.
+## Repository paths
 
-## Folder yang digunakan
+The defaults follow this repository layout:
 
-Default mengikuti struktur repository:
+- Old translated atlases: `src/BepInEx/Translation/en/Other/atlases`
+- New raw atlas dump: `src/BepInEx/Translation/en/Texture/Atlas`
+- Output / plugin folder: `src/BepInEx/Translation/en/Other/atlases`
+- Previous raw atlas dump: optional; use a backup of `Texture/Atlas` from before the game update when available
 
-- Atlas terjemahan lama: `src/BepInEx/Translation/en/Other/atlases`
-- Dump atlas terbaru: `src/BepInEx/Translation/en/Texture/Atlas`
-- Output/plugin atlas: `src/BepInEx/Translation/en/Other/atlases`
-- Dump atlas mentah versi sebelumnya: opsional, bila Anda menyimpan backup folder `Texture/Atlas` sebelum update
-
-Setiap atlas memerlukan pasangan file seperti berikut:
+Each atlas needs a matching PNG/JSON pair. For example:
 
 ```text
-AtlasCommon [OLDHASH].png   # atlas lama yang sudah berisi terjemahan
-AtlasCommon.json            # metadata atlas lama
+Old translated folder:
+  AtlasCommon [OLDHASH].png
+  AtlasCommon.json
 
-AtlasCommon [NEWHASH].png   # dump mentah terbaru
-AtlasCommon.json            # metadata atlas terbaru (di folder dump baru)
+New raw dump folder:
+  AtlasCommon [NEWHASH].png
+  AtlasCommon.json
 ```
 
-PNG dan JSON harus berasal dari generasi dump yang sama. Koordinat sprite dibaca sebagai koordinat Unity dengan origin di kiri-bawah.
+The PNG and JSON in each folder must belong to the same dump generation. Sprite rectangles are read using Unity coordinates, whose origin is at the bottom-left.
 
-## Cara menjalankan
+## Run on Windows
 
-1. Install Python 3.10 atau lebih baru untuk Windows.
-2. Jalankan `run_atlas_delta.bat`. Launcher akan memasang Pillow jika belum tersedia.
-3. Periksa folder sumber dan output. Folder dump atlas lama bersifat opsional, tetapi sangat membantu untuk identifikasi terjemahan pada pemakaian pertama.
-4. Klik **Scan / Compare**. Atlas dicocokkan berdasarkan nama atlas, sprite dicocokkan berdasarkan nama dalam metadata, bukan berdasarkan posisi packing.
-5. Periksa baris `SOURCE CHANGED` dan `UNCLASSIFIED DIFF` memakai preview tiga panel. Pilih hanya sprite yang memang berisi teks/gambar yang sudah Anda terjemahkan. Jangan memilih semua sprite yang berbeda.
-6. Sprite `AUTO SAFE` otomatis dipilih berdasarkan manifest. Tombol **Select AUTO SAFE** dapat digunakan untuk memilih ulang seluruh sprite aman.
-7. Klik **Generate selected**. Output PNG akan menggunakan nama/hash dari dump terbaru dan JSON akan disalin dari dump terbaru.
+1. Install Python 3.10 or newer. The Windows Python Launcher (`py`) must be available.
+2. Run `run_atlas_delta.bat`. The launcher installs the Pillow dependency if it is missing, extracts `AtlasDeltaSource.zip`, and starts the GUI.
+3. Confirm the translated, new raw dump, optional previous raw dump, and output folders.
+4. Click **Scan / Compare**. Atlases are matched by atlas name (the PNG hash suffix is ignored); sprites are matched by metadata name and duplicate occurrence, not by their packed coordinates.
+5. Inspect `SOURCE CHANGED` and `UNCLASSIFIED DIFF` entries using the three-panel preview. Select only sprites that contain artwork you actually translated. Do not select every changed sprite.
+6. `AUTO SAFE` entries are selected automatically from the manifest. Use **Select AUTO SAFE** to reset the selection to that safe set.
+7. Click **Generate Selected**. The output PNG uses the new dump's filename/hash, and the JSON metadata is copied from the new dump.
 
-## Arti status
+## Sprite status
 
-| Status | Arti | Default |
+| Status | Meaning | Default action |
 |---|---|---|
-| `AUTO SAFE` | Terdaftar sebagai sprite terjemahan dan pixel sumber serta dimensinya tidak berubah sejak baseline terakhir | Dipilih |
-| `SOURCE CHANGED` | Sprite yang pernah diterjemahkan mengalami perubahan pixel sumber | Perlu inspeksi, tidak dipilih |
-| `UNCLASSIFIED DIFF` | Crop lama berbeda dari dump terbaru, tetapi belum diketahui apakah perbedaan itu terjemahan atau perubahan game | Perlu inspeksi, tidak dipilih |
-| `SIZE CHANGED` | Lebar/tinggi sprite berubah | Diblokir; tidak di-copy atau di-resize otomatis |
-| `UNCHANGED` | Tidak ditemukan perubahan terjemahan | Tidak dipilih |
-| `NEW SPRITE` | Sprite hanya ditemukan pada metadata terbaru | Otomatis tetap menggunakan gambar dump terbaru |
+| `AUTO SAFE` | Previously selected as translated; the source pixel hash and dimensions still match the saved manifest or previous raw baseline | Selected |
+| `SOURCE CHANGED` | A previously translated sprite's source pixels changed in the new game dump | Inspect; not selected |
+| `UNCLASSIFIED DIFF` | The old translated crop differs from the new raw crop, but the tool cannot determine whether this is a translation or a game-side change | Inspect; not selected |
+| `SIZE CHANGED` | The sprite width or height changed | Blocked; never copied or resized automatically |
+| `UNCHANGED` | No visual difference was found | Not selected |
+| `NEW SPRITE` | The sprite exists only in the latest metadata | Kept from the new raw atlas |
 
-## Manifest dan keamanan
+## First migration and future updates
 
-Setelah generate, file `.atlas_delta_manifest.json` menyimpan nama sprite yang dipilih, dimensi, dan hash pixel dari gambar sumber. Pada update berikutnya, data ini memungkinkan sprite terjemahan yang sumbernya tidak berubah untuk dipindahkan secara otomatis. Sprite yang sumbernya berubah akan ditandai untuk inspeksi lagi.
+For the most reliable first scan, provide a copy of the **previous raw atlas dump** as the optional baseline folder. The tool compares that baseline with the old translated atlas to identify which sprites were actually edited, then compares the baseline with the new dump to detect game-side source changes.
 
-Tool tidak me-resize sprite yang dimensinya berubah. Perbedaan yang belum terklasifikasi tidak pernah otomatis diperlakukan sebagai terjemahan. Sprite yang sumbernya berubah juga tidak otomatis dibawa; periksa preview dan pilih secara eksplisit hanya jika terjemahan lama masih cocok.
+If no previous raw dump is available and no manifest exists yet, differences are marked `UNCLASSIFIED DIFF`. This is intentional: the tool cannot safely infer whether a changed crop is a translation or a new/updated game asset.
 
-Sebelum mengganti atlas, PNG/JSON lama disalin ke `_AtlasDeltaBackup/<timestamp>/` apabila backup diaktifkan. File PNG dengan hash lama untuk atlas yang sama baru dipensiunkan setelah output baru berhasil ditulis. Sprite baru dan sprite yang tidak dipilih selalu berasal dari dump terbaru. File `AtlasTools` lama tidak disentuh.
+After generation, `.atlas_delta_manifest.json` records the selected sprite names, dimensions, and current raw-source pixel hashes. On the next update, unchanged source sprites can be marked `AUTO SAFE`. A changed source is marked `SOURCE CHANGED` for manual review. Manifest entries awaiting review are retained so translations are not forgotten before migration.
 
-## Batasan
+## Safety behavior
 
-- Pencocokan sprite memakai `(name, occurrence)` dalam `mSprites`. Nama sprite duplikat tetap dipertahankan berdasarkan urutan kemunculan; jika game mengubah urutan nama duplikat, periksa baris tersebut dengan teliti.
-- Tool mengharapkan satu PNG untuk setiap nama atlas pada setiap folder input. Beberapa file PNG dengan nama atlas dasar yang sama dianggap ambigu dan akan menghentikan scan.
-- Pada pemakaian pertama tanpa dump atlas mentah lama, perbedaan yang belum terklasifikasi perlu dipilih manual. Ini disengaja agar aset baru dari game tidak keliru dianggap sebagai terjemahan.
-- Tool hanya mengolah pasangan PNG/JSON atlas. Tool tidak melakukan dump asset dari game atau mengubah Unity bundle.
+- The latest raw dump folder is never used as the output folder.
+- The new raw atlas is always the base image; unselected and new sprites remain untouched.
+- Selected sprite crops replace destination pixels exactly, including transparent pixels.
+- Sprites with changed dimensions are never resized or copied automatically.
+- Unknown differences are never treated as translations automatically.
+- Existing output PNG/JSON files are backed up under `_AtlasDeltaBackup/<timestamp>/` before replacement (enabled by default).
+- Obsolete translated PNG hashes for the same atlas are retired only after the new PNG and metadata have been written successfully.
+- The legacy `AtlasTools` files are not changed.
+
+## Source, tests, and build
+
+The English-language application source and unit tests are bundled in `AtlasDeltaSource.zip`. Extract it with 7-Zip, or run:
+
+```powershell
+py -3 -m zipfile -e AtlasDeltaSource.zip source
+py -3 -m pip install -r requirements.txt
+py -3 -m unittest discover -s source -p test_atlas_delta.py -v
+```
+
+GitHub Actions runs the test suite on Windows and builds a standalone `AtlasDelta.exe` with PyInstaller. The executable is published as the `AtlasDelta-Windows` workflow artifact.
+
+## Known limitations
+
+- Sprite matching uses `(name, occurrence)` within `mSprites`. Duplicate names are retained in their metadata order; inspect duplicates carefully if the game changes their ordering.
+- Each input folder must contain exactly one PNG per atlas name. Multiple PNGs with the same atlas base name are treated as ambiguous and stop the scan.
+- New atlases with no translated predecessor are reported and left untouched.
+- Atlas Delta processes PNG/JSON atlas pairs only. It does not dump game assets or modify Unity bundles.
