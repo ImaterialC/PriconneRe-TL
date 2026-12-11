@@ -1,0 +1,45 @@
+name: Manual Name Replica Tests
+
+on:
+  push:
+    branches:
+      - feat/complete-name-texture-localization
+    paths:
+      - ".github/workflows/manual-replica-tests.yml"
+      - "tools/name_localization/replicate_manual_variants.py"
+      - "tools/name_localization/replicate_manual_exact_pair.py"
+      - "tests/**"
+      - "Name_Workbench/manual_source_equivalence.csv"
+  pull_request:
+    branches:
+      - master
+    paths:
+      - ".github/workflows/manual-replica-tests.yml"
+      - "tools/name_localization/replicate_manual_variants.py"
+      - "tools/name_localization/replicate_manual_exact_pair.py"
+      - "tests/**"
+      - "Name_Workbench/manual_source_equivalence.csv"
+
+permissions:
+  contents: read
+
+jobs:
+  manual-replica-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Compile localization tools
+        run: python -m compileall -q tools/name_localization
+
+      - name: Run manual replica tests
+        run: python -m unittest discover -s tests -v
