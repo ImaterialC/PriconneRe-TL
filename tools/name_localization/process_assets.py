@@ -91,6 +91,19 @@ def open_png(data: bytes) -> Image.Image:
     return image.convert("RGBA")
 
 
+def pad_with_transparent_canvas(image: Image.Image, target_size: tuple[int, int]):
+    """Center an image on a larger transparent canvas without resampling any pixels."""
+    source = image.convert("RGBA")
+    target_width, target_height = target_size
+    source_width, source_height = source.size
+    if source_width > target_width or source_height > target_height:
+        return None, None
+    offset = ((target_width - source_width) // 2, (target_height - source_height) // 2)
+    canvas = Image.new("RGBA", target_size, (0, 0, 0, 0))
+    canvas.paste(source, offset)
+    return canvas, offset
+
+
 def fetch_parallel(urls: dict[str, str], workers: int = 16) -> tuple[dict[str, bytes], dict[str, str]]:
     results: dict[str, bytes] = {}
     errors: dict[str, str] = {}
@@ -251,6 +264,20 @@ def main() -> None:
     repo = Path(args.repository_root).resolve()
     wb = repo / args.workbench
     wb.mkdir(parents=True, exist_ok=True)
+
+    # Remove only stale workbench copies previously classified as dimension mismatches.
+    # The original Japanese datamine remains untouched, and production files are never removed.
+    previous_manifest = wb / "manifest.csv"
+    if previous_manifest.is_file():
+        unresolved_root = (wb / "04_UNRESOLVED").resolve()
+        with previous_manifest.open(newline="", encoding="utf-8-sig") as stream:
+            for old_row in csv.DictReader(stream):
+                if (old_row.get("generation_method") == "UNRESOLVED"
+                        and old_row.get("verification_status") == "DIMENSION_MISMATCH"
+                        and old_row.get("output_path")):
+                    stale_path = (repo / old_row["output_path"]).resolve()
+                    if unresolved_root in stale_path.parents and stale_path.is_file():
+                        stale_path.unlink()
 
     # Download and open the real database read-only. The schema is inspected before selecting columns.
     db_bytes = get_bytes(DB_URL)
@@ -575,65 +602,98 @@ def main() -> None:
         candidates.sort(key=lambda r: (r["texture_id"], r["path"]))
         if candidates:
             source = candidates[0]
+            generated = source["image"].copy()
+            padding_offset = (0, 0)
+            generation_method = "COPY"
+            verification = "PASS_PIXEL_IDENTICAL"
+            notes = "Copied from same canonical character and matching palette; byte-for-byte identical."
             if source["image"].size != jp_image.size:
-                status = "UNRESOLVED"
-                verification = "DIMENSION_MISMATCH"
-                output = wb / "04_UNRESOLVED" / "Crunchyroll" / folder / filename
-                output.parent.mkdir(parents=True, exist_ok=True)
-                output.write_bytes(jp_bytes[filename])
-                row = {
-                    "unit_id": texture_id, "filename": filename, "character_name": character,
-                    "rarity": rarity, "target_style": style, "existing_translation": "NO",
-                    "source_texture": source["path"], "generation_method": "UNRESOLVED",
-                    "output_path": str(output.relative_to(repo)), "work_status": status,
-                    "verification_status": verification,
-                    "variant_unit_ids": ";".join(map(str, info["unit_ids"])),
-                    "existing_translation_path": "", "source_sha256": source["sha256"],
-                    "output_sha256": sha256(jp_bytes[filename]), "profile_status": info["profile_status"],
-                    "notes": f"English reference dimensions {source['image'].size} differ from Japanese source {jp_image.size}."
-                }
-                manifest_rows.append(row)
-                summary[status] += 1
-                character_status[character][status] += 1
-                unresolved_rows.append(row)
-                continue
+                generated, padding_offset = pad_with_transparent_canvas(source["image"], jp_image.size)
+                if generated is None:
+                    status = "UNRESOLVED"
+                    output = wb / "04_UNRESOLVED" / "Crunchyroll" / folder / filename
+                    output.parent.mkdir(parents=True, exist_ok=True)
+                    output.write_bytes(jp_bytes[filename])
+                    row = {
+                        "unit_id": texture_id, "filename": filename, "character_name": character,
+                        "rarity": rarity, "target_style": style, "existing_translation": "NO",
+                        "source_texture": source["path"], "generation_method": "UNRESOLVED",
+                        "output_path": str(output.relative_to(repo)), "work_status": status,
+                        "verification_status": "DIMENSION_MISMATCH",
+                        "variant_unit_ids": ";".join(map(str, info["unit_ids"])),
+                        "existing_translation_path": "", "source_sha256": source["sha256"],
+                        "output_sha256": sha256(jp_bytes[filename]), "profile_status": info["profile_status"],
+                        "notes": f"Cannot fit English reference {source['image'].size} onto smaller Japanese canvas {jp_image.size} without resizing."
+                    }
+                    manifest_rows.append(row)
+                    summary[status] += 1
+                    character_status[character][status] += 1
+                    unresolved_rows.append(row)
+                    continue
+                generation_method = "COPY_PAD"
+                verification = "PASS_CENTERED_TRANSPARENT_PADDING"
+                notes = (
+                    f"Same-character, same-style Global English source ({source['image'].width}x{source['image'].height}) "
+                    f"centered at offset {padding_offset} on a transparent Japanese-sized canvas ({jp_image.width}x{jp_image.height}). "
+                    "The source pixels were not resized or resampled."
+                )
+
+            if generation_method == "COPY":
+                data = source["bytes"]
+            else:
+                buffer = io.BytesIO()
+                generated.save(buffer, format="PNG", optimize=True)
+                data = buffer.getvalue()
+
+            # Validate the entire output against an exact transparent canvas + original source pixels.
+            expected = Image.new("RGBA", jp_image.size, (0, 0, 0, 0))
+            expected.paste(source["image"].convert("RGBA"), padding_offset)
+            if generated.size != jp_image.size or generated.tobytes() != expected.tobytes():
+                raise RuntimeError(f"Canvas-padding pixel validation failed for {filename}")
+            digest = sha256(data)
+            if generation_method == "COPY" and digest != source["sha256"]:
+                raise RuntimeError(f"Direct-copy SHA mismatch for {filename}")
 
             stage = wb / "01_AUTO_GENERATED" / "Crunchyroll" / folder / filename
             integration = integration_root / folder / filename
-            if integration.exists():
-                # Never overwrite: exact target IDs were inventoried globally before this point.
-                raise RuntimeError(f"Refusing to overwrite existing target asset: {integration}")
             stage.parent.mkdir(parents=True, exist_ok=True)
             integration.parent.mkdir(parents=True, exist_ok=True)
-            stage.write_bytes(source["bytes"])
-            integration.write_bytes(source["bytes"])
-            digest = sha256(source["bytes"])
+            if integration.exists() and integration.read_bytes() != data:
+                raise RuntimeError(f"Refusing to overwrite a different existing target asset: {integration}")
+            stage.write_bytes(data)
+            if not integration.exists():
+                integration.write_bytes(data)
+            staged_image = open_png(stage.read_bytes())
+            if staged_image.size != jp_image.size or staged_image.tobytes() != expected.tobytes():
+                raise RuntimeError(f"Generated image validation failed for {filename}")
+
             output_hashes[texture_id] = digest
-            if digest != source["sha256"]:
-                raise RuntimeError(f"Direct-copy SHA mismatch for {filename}")
-            if open_png(stage.read_bytes()).size != source["image"].size:
-                raise RuntimeError(f"Direct-copy image validation failed for {filename}")
             direct_asset_outputs.append(str(integration.relative_to(repo)))
             auto_previews.append({
-                "label": f"{character} | {texture_id:04d} from {source['texture_id']:04d}",
-                "image": source["image"]
+                "label": f"{character} | {texture_id:04d} from {source['texture_id']:04d} ({generation_method})",
+                "image": generated
             })
             row = {
                 "unit_id": texture_id, "filename": filename, "character_name": character,
                 "rarity": rarity, "target_style": style, "existing_translation": "NO",
-                "source_texture": source["path"], "generation_method": "COPY",
+                "source_texture": source["path"], "generation_method": generation_method,
                 "output_path": str(integration.relative_to(repo)), "work_status": "AUTO_GENERATED",
-                "verification_status": "PASS_PIXEL_IDENTICAL",
+                "verification_status": verification,
                 "variant_unit_ids": ";".join(map(str, info["unit_ids"])),
                 "existing_translation_path": "", "source_sha256": source["sha256"],
                 "output_sha256": digest, "profile_status": info["profile_status"],
-                "notes": "Copied from same canonical character and matching palette; byte-for-byte identical."
+                "notes": notes
             }
             manifest_rows.append(row)
             summary["AUTO_GENERATED"] += 1
             character_status[character]["AUTO_GENERATED"] += 1
-            validation_checks["COPY_HASH_IDENTICAL"] += 1
-            validation_checks["COPY_DIMENSIONS_MATCH"] += 1
+            if generation_method == "COPY":
+                validation_checks["COPY_HASH_IDENTICAL"] += 1
+                validation_checks["COPY_DIMENSIONS_MATCH"] += 1
+            else:
+                validation_checks["PADDED_COPY_DIMENSIONS_MATCH"] += 1
+                validation_checks["PADDED_COPY_SOURCE_PIXELS_PRESERVED"] += 1
+                validation_checks["PADDED_COPY_OUTSIDE_ALPHA_TRANSPARENT"] += 1
             continue
 
         opposite = "GOLDEN" if style == "PINK" else "PINK"
@@ -753,6 +813,78 @@ def main() -> None:
         character_status[character]["MANUAL_REQUIRED"] += 1
         validation_checks["MANUAL_SOURCE_COPIED_IDENTICALLY"] += 1
 
+    # Audit which manual character groups can be translated once and safely replicated.
+    manual_groups = defaultdict(list)
+    for row in manifest_rows:
+        if row["work_status"] == "MANUAL_REQUIRED":
+            manual_groups[row["character_name"]].append(row)
+
+    manual_replica_plan = []
+    for character, group_rows in sorted(manual_groups.items()):
+        group_rows = sorted(group_rows, key=lambda row: int(row["unit_id"]))
+        texture_ids = [int(row["unit_id"]) for row in group_rows]
+        dimensions = [jp_images[texture_id].size for texture_id in texture_ids]
+        common_size = (max(size[0] for size in dimensions), max(size[1] for size in dimensions))
+        normalized_images = []
+        all_fit = True
+        for texture_id in texture_ids:
+            normalized, _ = pad_with_transparent_canvas(jp_images[texture_id], common_size)
+            if normalized is None:
+                all_fit = False
+                break
+            normalized_images.append(normalized)
+        if all_fit and normalized_images and all(
+            item.tobytes() == normalized_images[0].tobytes() for item in normalized_images[1:]
+        ):
+            source_equivalence = (
+                "PIXEL_IDENTICAL" if len(set(dimensions)) == 1
+                else "IDENTICAL_AFTER_CENTER_PADDING"
+            )
+        else:
+            source_equivalence = "VISUAL_REVIEW_REQUIRED"
+        styles = sorted({row["target_style"] for row in group_rows})
+        if len(texture_ids) == 1:
+            readiness = "NO_DUPLICATES_NEEDED"
+        elif source_equivalence in {"PIXEL_IDENTICAL", "IDENTICAL_AFTER_CENTER_PADDING"} and len(styles) == 1:
+            readiness = "SAFE_AFTER_SINGLE_MASTER_TRANSLATION"
+        else:
+            readiness = "REVIEW_BEFORE_REPLICATING"
+        manual_replica_plan.append({
+            "character_name": character,
+            "master_texture_id": texture_ids[0],
+            "replica_texture_ids": ";".join(map(str, texture_ids[1:])),
+            "all_texture_ids": ";".join(map(str, texture_ids)),
+            "variant_count": len(texture_ids),
+            "additional_replica_count": max(0, len(texture_ids) - 1),
+            "target_styles": ";".join(styles),
+            "source_dimensions": ";".join(
+                f"{texture_id}:{image_size[0]}x{image_size[1]}"
+                for texture_id, image_size in zip(texture_ids, dimensions)
+            ),
+            "source_equivalence": source_equivalence,
+            "replica_readiness": readiness,
+            "notes": (
+                "Translate the master texture once, then create unit-ID replicas at each Japanese canvas size."
+                if readiness == "SAFE_AFTER_SINGLE_MASTER_TRANSLATION"
+                else "Do not bulk-replicate until this source group has been visually reviewed."
+            )
+        })
+    with (wb / "manual_replica_plan.csv").open("w", newline="", encoding="utf-8-sig") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(manual_replica_plan[0].keys()) if manual_replica_plan else [
+            "character_name", "master_texture_id", "replica_texture_ids", "all_texture_ids",
+            "variant_count", "additional_replica_count", "target_styles", "source_dimensions",
+            "source_equivalence", "replica_readiness", "notes"
+        ])
+        writer.writeheader()
+        writer.writerows(manual_replica_plan)
+    safe_replica_groups = sum(
+        1 for row in manual_replica_plan if row["replica_readiness"] == "SAFE_AFTER_SINGLE_MASTER_TRANSLATION"
+    )
+    safe_replica_ids = sum(
+        int(row["additional_replica_count"]) for row in manual_replica_plan
+        if row["replica_readiness"] == "SAFE_AFTER_SINGLE_MASTER_TRANSLATION"
+    )
+
     # Every source ID must appear exactly once in the manifest.
     ids_in_manifest = [int(row["unit_id"]) for row in manifest_rows]
     if len(ids_in_manifest) != len(jp_items) or len(set(ids_in_manifest)) != len(jp_items):
@@ -814,22 +946,24 @@ def main() -> None:
         "## Processing totals", "",
         f"- Japanese source IDs: {len(jp_items)}",
         f"- Already translated IDs preserved: {existing_count}",
-        f"- New direct copies generated and integrated: {copy_count}",
+        f"- New direct copies and transparent-canvas copies generated and integrated: {copy_count}",
         f"- Recolors generated for visual review only: {recolor_count}",
         f"- Genuine manual localization tasks: {manual_count}",
         f"- Unresolved IDs: {unresolved_count}",
         f"- Canonical character folders requiring manual work: {len(manual_characters)}",
         "",
         "## Folder guide", "",
-        "- 01_AUTO_GENERATED: exact Global English image copies from the same canonical character and the required Pink/Golden palette. These were also added to the game's existing Crunchyroll character-folder convention.",
+        "- 01_AUTO_GENERATED: same-character, matching-style Global English copies. When the Japanese canvas is larger, the original English pixels are centered on an exact-size transparent canvas without resizing; accepted outputs are also integrated into the game's Crunchyroll character folders.",
         "- 02_RECOLOR_REVIEW: deterministic palette transfers based on measured same-character Global Pink/Golden reference pairs. These are staging outputs only and were not integrated into the game directory.",
-        "- 03_YOUR_CHORES: only characters with no usable Global English template in either supported style. Original Japanese source textures are preserved here unchanged.",
+        "- 03_YOUR_CHORES: only characters with no usable Global English template in either supported style. Original Japanese source textures are preserved here unchanged. See manual_replica_plan.csv to identify groups that can be covered by one manually translated master plus safe unit-ID replicas.",
         "- 04_UNRESOLVED: metadata, source, dimension, or calibration failures. No unsupported mapping is fabricated.",
         "- previews: contact sheets for quick visual review.",
         "",
         "## Character identity handling", "",
         "The metadata records costume variants such as Hiyori (New Year) and Pecorine (Summer), while the actual Name images display only the base character name. A trailing parenthetical qualifier is therefore collapsed for folder grouping; the per-unit starting rarity remains independent and determines the target palette.",
         "",
+        "## Manual variant replication", "",
+        "See manual_replica_plan.csv for per-character source-equivalence checks. Groups marked SAFE_AFTER_SINGLE_MASTER_TRANSLATION can be localized once at the listed master ID, then replicated to the remaining IDs while matching each Japanese canvas with transparent padding. No English lettering is fabricated for these groups; the first translated master must be supplied manually.", "",
         "## Style mapping", "",
         "- Starting rarity 1 or 2: Pink.",
         "- Starting rarity 3: Golden.",
@@ -884,6 +1018,9 @@ def main() -> None:
         f"| Metadata mappings accepted | {sum(1 for r in manifest_rows if r['character_name'] != 'Unresolved_Character' and r['rarity'] != '')} |",
         f"| Direct-copy outputs with identical SHA-256 | {validation_checks['COPY_HASH_IDENTICAL']} |",
         f"| Direct-copy dimension checks passed | {validation_checks['COPY_DIMENSIONS_MATCH']} |",
+        f"| Transparent-padded copy dimension checks passed | {validation_checks['PADDED_COPY_DIMENSIONS_MATCH']} |",
+        f"| Transparent-padded copy source pixels preserved | {validation_checks['PADDED_COPY_SOURCE_PIXELS_PRESERVED']} |",
+        f"| Transparent-padded copy outside alpha fully transparent | {validation_checks['PADDED_COPY_OUTSIDE_ALPHA_TRANSPARENT']} |",
         f"| Recolor dimension checks passed | {validation_checks['RECOLOR_DIMENSIONS_PRESERVED']} |",
         f"| Recolor alpha-preservation checks passed | {validation_checks['RECOLOR_ALPHA_PRESERVED']} |",
         f"| Manual source copies preserved byte-identically | {validation_checks['MANUAL_SOURCE_COPIED_IDENTICALLY']} |",
@@ -915,7 +1052,17 @@ def main() -> None:
             )
     else:
         validation.append("None.")
-    validation.extend(["", "## Failed or uncertain checks", ""])
+    validation.extend([
+        "", "## Manual variant replica audit", "",
+        "| Metric | Result |",
+        "|---|---:|",
+        f"| Manual character groups audited | {len(manual_replica_plan)} |",
+        f"| Groups safe after one master translation | {safe_replica_groups} |",
+        f"| Additional unit-ID replicas covered by safe groups | {safe_replica_ids} |",
+        "- Full per-character details are in manual_replica_plan.csv.",
+        "- A replica is marked safe only when Japanese source pixels are identical, either at the same dimensions or after centered transparent padding, and all target IDs share one style.",
+        "", "## Failed or uncertain checks", ""
+    ])
     if recolor_failures:
         for row in recolor_failures:
             validation.append(
@@ -977,6 +1124,9 @@ def main() -> None:
         "source_ids": len(jp_items), "status": dict(summary),
         "direct_copies": copy_count, "recolors": recolor_count,
         "manual": manual_count, "unresolved": unresolved_count,
+        "padded_copies": validation_checks["PADDED_COPY_DIMENSIONS_MATCH"],
+        "manual_replica_safe_groups": safe_replica_groups,
+        "manual_replica_additional_ids": safe_replica_ids,
         "manual_characters": len(manual_characters),
         "calibration_pairs": len(calibration_pairs),
         "recolor_models": {
