@@ -556,6 +556,7 @@ class TestNameLocalizer(unittest.TestCase):
         cases = [
             ("miho_1392.png", "Miho", 256, 128, nl.STYLE_PINK, "Mai Fuchigami", 14),
             ("misora_1182.png", "Misora", 256, 128, nl.STYLE_GOLDEN, "Akari Kitō", 14),
+            ("nea_1233.png", "Nea", 256, 128, nl.STYLE_GOLDEN, "Azumi Waki", 14),
             ("anemone_1296.png", "Anemone", 256, 128, nl.STYLE_GOLDEN, "Hina Tachibana", 14),
             ("vampy_1223.png", "Vampy", 256, 128, nl.STYLE_GOLDEN, "Rie Kugimiya", 5),
             ("ranpha_1181.png", "Ranpha", 256, 128, nl.STYLE_GOLDEN, "Sayaka Harada", 5),
@@ -618,10 +619,15 @@ class TestNameLocalizer(unittest.TestCase):
                     f"{filename} VA line too tall relative to Line 1 ({l2_fill_h} / {l1_b - l1_t + 1})",
                 )
 
-        # Squeeze-first fitting: Anemone (256w) retains full Line 1 height within 3px of Misora (256w)
+        # Squeeze-first fitting: Anemone (256w) retains commanding Line 1 height close to Nea (both ascender/descender-free)
+        self.assertGreaterEqual(
+            l1_heights["anemone_1296.png"],
+            58,
+            f"Expected Anemone to preserve full-scale Line 1 height via squeeze-first: {l1_heights}",
+        )
         self.assertLessEqual(
-            abs(l1_heights["anemone_1296.png"] - l1_heights["misora_1182.png"]),
-            3,
+            abs(l1_heights["anemone_1296.png"] - l1_heights["nea_1233.png"]),
+            5,
             f"Expected Anemone to squeeze horizontally rather than shrink vertically: {l1_heights}",
         )
 
