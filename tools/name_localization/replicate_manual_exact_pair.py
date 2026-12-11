@@ -34,7 +34,9 @@ LOG_FIELDS = [
 
 
 def safe_folder(name: str) -> str:
-    value = re.sub(r'[<>:"/\\\\|?*\\x00-\\x1f]', "_", name).strip(" .")
+    forbidden = set('<>:"/\\\\|?*')
+    value = "".join("_" if char in forbidden or ord(char) < 32 else char for char in name)
+    value = value.strip(" .")
     return value or "Unresolved_Character"
 
 
