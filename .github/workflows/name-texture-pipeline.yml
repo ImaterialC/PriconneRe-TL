@@ -1,0 +1,132 @@
+name: Name Texture Localization Pipeline
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/name-texture-pipeline
+    paths:
+      - tools/name_localization/**
+      - .github/workflows/name-texture-pipeline.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: name-texture-pipeline-feat-name-texture-pipeline
+  cancel-in-progress: false
+
+jobs:
+  localize:
+    name: Run real-data localization and safety checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout target branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/name-texture-pipeline
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/name_localization/requirements.txt
+
+      - name: Install pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/name_localization/requirements.txt
+
+      - name: Download reference SQLite database
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/Kyouka-Reference/sample
+          curl --fail --location --silent --show-error --retry 5 \
+            https://raw.githubusercontent.com/ImaterialC/Kyouka-Reference/main/sample/master.db \
+            --output /tmp/Kyouka-Reference/sample/master.db
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+
+          path = Path("/tmp/Kyouka-Reference/sample/master.db")
+          if not path.is_file() or path.stat().st_size < 1024:
+              raise SystemExit("The reference master.db download is missing or implausibly small.")
+          connection = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
+          try:
+              tables = {row[0] for row in connection.execute(
+                  "SELECT name FROM sqlite_master WHERE type='table'"
+              )}
+              if "unit_data" not in tables:
+                  raise SystemExit("The reference database does not contain unit_data.")
+          finally:
+              connection.close()
+          print(f"Validated read-only master.db ({path.stat().st_size} bytes).")
+          PY
+
+      - name: Download Japanese name texture references
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse --branch main \
+            https://github.com/ImaterialC/Misora-Reference.git \
+            /tmp/Misora-Reference
+          git -C /tmp/Misora-Reference sparse-checkout set Datamine/name
+          python - <<'PY'
+          from pathlib import Path
+
+          directory = Path("/tmp/Misora-Reference/Datamine/name")
+          files = sorted(directory.glob("chara_name_*.png"))
+          if len(files) != 352:
+              raise SystemExit(f"Expected 352 JP name PNGs, found {len(files)}.")
+          print(f"Validated {len(files)} JP name texture references.")
+          PY
+
+      - name: Compile scripts and run unit tests
+        run: |
+          python -m py_compile \
+            tools/name_localization/name_localizer.py \
+            tools/name_localization/build_previews.py \
+            tools/name_localization/validate_name_localization.py
+          python -m unittest -v tools/name_localization/test_name_localizer.py
+
+      - name: Run localization pipeline on real data
+        run: |
+          python tools/name_localization/name_localizer.py run \
+            --master-db /tmp/Kyouka-Reference/sample/master.db \
+            --jp-dir /tmp/Misora-Reference/Datamine/name \
+            --apply \
+            --recolor
+
+      - name: Build offline gallery and visual contact sheets
+        run: |
+          python tools/name_localization/build_previews.py \
+            --repo-root . \
+            --jp-dir /tmp/Misora-Reference/Datamine/name
+
+      - name: Validate read-only paths, uniqueness, hashes, dimensions, and alpha
+        run: |
+          python tools/name_localization/validate_name_localization.py \
+            --repo-root . \
+            --jp-dir /tmp/Misora-Reference/Datamine/name
+
+      - name: Commit generated assets and self-contained review artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p _work/name_localization/Needs_Review_Recolored
+          if [ -d src/BepInEx/Translation/en/Other/Alpha/Name/Generated ]; then
+            git add -A -- src/BepInEx/Translation/en/Other/Alpha/Name/Generated
+          fi
+          git add -f -A -- \
+            _work/name_localization/Needs_Review_Recolored \
+            _work/name_localization/reports
+          if git diff --cached --quiet; then
+            echo "No generated asset or review artifact changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(name-localization): add generated assets and review artifacts [skip ci]"
+          git push origin HEAD:feat/name-texture-pipeline
