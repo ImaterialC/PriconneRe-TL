@@ -28,6 +28,28 @@ The metadata records costume variants such as Hiyori (New Year) and Pecorine (Su
 
 See manual_replica_plan.csv for per-character source-equivalence checks. Groups marked SAFE_AFTER_SINGLE_MASTER_TRANSLATION can be localized once at the listed master ID, then replicated to the remaining IDs while matching each Japanese canvas with transparent padding. No English lettering is fabricated for these groups; the first translated master must be supplied manually.
 
+## Manual variant replication
+
+The manual workload contains 78 Japanese source textures in 48 character folders. The conservative pixel-equivalence audit found 7 multi-ID groups where one English master can safely supply one additional unit ID. Fourteen other multi-ID groups are flagged for visual source comparison before replication; 27 groups contain a single ID.
+
+For a cleared group, first translate the listed master Japanese texture and save the English PNG at:
+
+`Name_Workbench/manual_masters/Crunchyroll/<CharacterName>/chara_name_<MASTER_ID>.png`
+
+Preview the replica operation:
+
+```bash
+python tools/name_localization/replicate_manual_variants.py --character "Fubuki" --dry-run
+```
+
+Generate the approved replicas:
+
+```bash
+python tools/name_localization/replicate_manual_variants.py --character "Fubuki"
+```
+
+The tool only accepts groups marked `SAFE_AFTER_SINGLE_MASTER_TRANSLATION` in `manual_replica_plan.csv`. It checks the master style against all target IDs, never resizes lettering, and adds transparent padding only when a Japanese target canvas is larger. It writes review copies under `05_MANUAL_REPLICAS/Crunchyroll/<CharacterName>/`, places generated unit-ID replicas in the game's established Crunchyroll character folder, and logs them in `manual_replication_log.csv`. Existing conflicting files are never overwritten. The English master itself remains your translated input; integrate that master file separately into the corresponding game folder.
+
 ## Style mapping
 
 - Starting rarity 1 or 2: Pink.
