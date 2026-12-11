@@ -524,10 +524,9 @@ def detect_known_collab_names(db_path: Path, collab_texture_ids: set[int]) -> se
             tex_id = int(row["unit_id"]) // 100
             if tex_id in collab_texture_ids and row["unit_name"]:
                 raw = str(row["unit_name"]).strip()
+                # Keep the full identity: adding the stripped base would incorrectly
+                # classify the non-collab character (for example, Rin) as a collab.
                 names.add(raw.casefold())
-                stripped = PAREN_SUFFIX_RE.sub("", raw).strip()
-                if stripped:
-                    names.add(stripped.casefold())
     finally:
         conn.close()
     return names
