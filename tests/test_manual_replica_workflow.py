@@ -97,9 +97,9 @@ class ExistingReplicaHelperTests(unittest.TestCase):
         game = self.repo / "src/BepInEx/Translation/en/Other/Alpha/Name/Crunchyroll/Fubuki/chara_name_1401.png"
         with Image.open(stage) as staged, Image.open(game) as integrated:
             self.assertEqual(staged.size, (8, 4))
-            self.assertEqual(list(staged.convert("RGBA").getdata()), list(integrated.convert("RGBA").getdata()))
+            self.assertEqual(list(staged.convert("RGBA").get_flattened_data()), list(integrated.convert("RGBA").get_flattened_data()))
             master = Image.open(self.workbench / "manual_masters/Crunchyroll/Fubuki/chara_name_1302.png").convert("RGBA")
-            self.assertEqual(list(staged.convert("RGBA").getdata()), list(master.getdata()))
+            self.assertEqual(list(staged.convert("RGBA").get_flattened_data()), list(master.get_flattened_data()))
 
 
 class ExactDuplicatePairHelperTests(unittest.TestCase):
