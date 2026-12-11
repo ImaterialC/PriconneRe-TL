@@ -1,0 +1,1 @@
+78 Japanese source textures grouped into 48 character folders. These characters had no usable Global English template in either supported style.

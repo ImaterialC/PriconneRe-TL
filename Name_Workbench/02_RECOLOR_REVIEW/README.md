@@ -1,0 +1,1 @@
+33 deterministic recolors are staged here. Each requires human visual review before integration. Calibration used 18 same-character Pink/Golden pairs with alpha-mask IoU >= 0.92.
