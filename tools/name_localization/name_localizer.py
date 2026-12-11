@@ -48,7 +48,7 @@ except ImportError:
 CHARA_NAME_RE = re.compile(r"^chara_name_(\d+)\.png$", re.IGNORECASE)
 PAREN_SUFFIX_RE = re.compile(r"\s*[\(\uFF08]([^\)\uFF09]+)[\)\uFF09]\s*$")
 GARUPAN_TAG_RE = re.compile(
-    r"\s*[\(\uFF08]\s*(?:garupan|girls\s*(?:und|&)\s*panzer|ガルパン)\s*[\)\uFF09]\s*$",
+    r"\s*[\(\uFF08]\s*(?:garupan|gup|girls\s*(?:und|&)\s*panzer|ガルパン)\s*[\)\uFF09]\s*$",
     re.IGNORECASE,
 )
 INVALID_FS_CHARS_RE = re.compile(r'[<>:"/\\|?*]+')
@@ -170,6 +170,7 @@ class UnitRecord:
     profile_status: str
     profile_mismatches: tuple[str, ...] = ()
     voice_jp: str = ""
+    is_homonym: bool = False
 
 
 @dataclass(frozen=True)
@@ -356,17 +357,21 @@ def _matches_collab_suffix(suffix_lower: str) -> bool:
 
 
 def format_draft_display_name(record: UnitRecord) -> str:
-    """Format Line 1 draft display text, normalizing Garupan collab tags to (GuP).
+    """Format Line 1 draft display text for collab and standard units.
 
-    Preserves franchise tags carried in master.db (e.g. Maho (Garupan) -> Maho (GuP),
-    Rin (IM@S CG) -> Rin (IM@S CG)) and never adds a tag to non-colliding collab units
-    whose master.db name has no franchise tag (e.g. Miho).
+    For Garupan collab units, preserves the normalized `(GuP)` suffix ONLY on
+    homonym collisions (e.g. `1393 Maho (Garupan)` colliding with `1010 Maho` ->
+    `Maho (GuP)`), and strips `(Garupan)` / `(GuP)` from non-colliding collab
+    units (`1392 Miho (Garupan)` -> `Miho`, `1394 Erika (Garupan)` -> `Erika`).
+    Non-Garupan collab tags (e.g. `Rin (IM@S CG)`) remain unchanged.
     """
     text = (record.base_character or record.unit_name).strip()
     if not text:
         return "Unknown"
     if record.is_collab and GARUPAN_TAG_RE.search(text):
-        return GARUPAN_TAG_RE.sub(" (GuP)", text).strip()
+        if record.is_homonym:
+            return GARUPAN_TAG_RE.sub(" (GuP)", text).strip()
+        return GARUPAN_TAG_RE.sub("", text).strip()
     return text
 
 
@@ -662,6 +667,7 @@ def load_master_db(
             profile_status=item["profile_status"],
             profile_mismatches=item["profile_mismatches"],
             voice_jp=item["voice_jp"],
+            is_homonym=force_homonym,
         )
 
     return records, all_profile_mismatches
@@ -1626,6 +1632,59 @@ def _render_mask_styled_line(
     return layer
 
 
+# Empirically sampled official Crunchyroll GOLDEN & PINK vertical gradient stops
+DRAFT_GOLDEN_FILL_STOPS: list[tuple[float, tuple[int, int, int]]] = [
+    (0.00, (255, 255, 255)),
+    (0.20, (252, 240, 204)),
+    (0.50, (248, 218, 142)),
+    (0.85, (251, 195, 108)),
+    (1.00, (236, 178, 90)),
+]
+DRAFT_GOLDEN_STROKE_L1_STOPS: list[tuple[float, tuple[int, int, int]]] = [
+    (0.00, (201, 134, 32)),
+    (0.35, (194, 134, 29)),
+    (0.65, (154, 108, 26)),
+    (1.00, (110, 77, 25)),
+]
+DRAFT_GOLDEN_STROKE_L2_STOPS: list[tuple[float, tuple[int, int, int]]] = [
+    (0.00, (201, 133, 38)),
+    (0.45, (148, 102, 34)),
+    (1.00, (110, 76, 25)),
+]
+DRAFT_PINK_FILL_STOPS: list[tuple[float, tuple[int, int, int]]] = [
+    (0.00, (255, 255, 255)),
+    (0.25, (255, 241, 249)),
+    (0.55, (255, 212, 230)),
+    (0.85, (255, 184, 215)),
+    (1.00, (249, 152, 195)),
+]
+DRAFT_PINK_STROKE_L1_STOPS: list[tuple[float, tuple[int, int, int]]] = [
+    (0.00, (236, 94, 154)),
+    (0.45, (226, 108, 157)),
+    (0.75, (212, 103, 151)),
+    (1.00, (201, 99, 146)),
+]
+DRAFT_PINK_STROKE_L2_STOPS: list[tuple[float, tuple[int, int, int]]] = [
+    (0.00, (234, 106, 157)),
+    (0.50, (204, 85, 136)),
+    (1.00, (187, 68, 119)),
+]
+
+
+def _solve_font_size_for_cap_height(
+    draw: Any,
+    font_path: Path,
+    target_cap_h: float,
+    min_size: int = 14,
+) -> int:
+    """Return an even font point size whose rendered 'H' cap-height matches target_cap_h."""
+    probe_font = ImageFont.truetype(str(font_path), 100)
+    b_cap = draw.textbbox((0, 0), "H", font=probe_font, stroke_width=0, anchor="ls")
+    cap_ratio = max(0.35, (b_cap[3] - b_cap[1]) / 100.0)
+    size = max(min_size, int(round(target_cap_h / cap_ratio)))
+    return max(min_size, size - (size % 2))
+
+
 def _measure_line1(
     draw: Any,
     main_part: str,
@@ -1633,23 +1692,32 @@ def _measure_line1(
     font_path: Path,
     size1: int,
 ) -> dict[str, Any]:
-    """Measure Line 1 (with optional ~0.82x inline parenthetical collab tag)."""
+    """Measure Line 1 anchored on baseline ('ls'), with baseline-aligned inline collab tag."""
     font_main = ImageFont.truetype(str(font_path), size1)
-    stroke_main = max(5, int(round(size1 * 0.085)))
-    b_main = draw.textbbox((0, 0), main_part, font=font_main, stroke_width=stroke_main)
+    b_cap = draw.textbbox((0, 0), "H", font=font_main, stroke_width=0, anchor="ls")
+    cap_h = b_cap[3] - b_cap[1]
+    stroke_main = max(5, int(round(cap_h * 0.105)))
+    b_main = draw.textbbox((0, 0), main_part, font=font_main, stroke_width=stroke_main, anchor="ls")
     w_main = b_main[2] - b_main[0]
     h_main = b_main[3] - b_main[1]
 
     if tag_part:
-        size_tag = max(14, int(round(size1 * 0.82)))
+        size_tag = max(14, int(round(size1 * 0.76)))
         font_tag = ImageFont.truetype(str(font_path), size_tag)
-        stroke_tag = max(4, int(round(size_tag * 0.085)))
-        b_tag = draw.textbbox((0, 0), tag_part, font=font_tag, stroke_width=stroke_tag)
+        b_tag_cap = draw.textbbox((0, 0), "H", font=font_tag, stroke_width=0, anchor="ls")
+        tag_cap_h = b_tag_cap[3] - b_tag_cap[1]
+        stroke_tag = max(4, int(round(tag_cap_h * 0.105)))
+        b_tag = draw.textbbox((0, 0), tag_part, font=font_tag, stroke_width=stroke_tag, anchor="ls")
         w_tag = b_tag[2] - b_tag[0]
         h_tag = b_tag[3] - b_tag[1]
-        inline_gap = max(6, int(round(size1 * 0.10)))
+        inline_gap = max(6, int(round(size1 * 0.085)))
         total_w = w_main + inline_gap + w_tag
-        total_h = max(h_main, h_tag)
+        # Center inline collab tag inside Line 1 cap box, clamped so parentheses never dip below baseline stroke
+        cap_mid = (-cap_h) / 2.0
+        tag_mid_dy = cap_mid - (b_tag[1] + b_tag[3]) / 2.0
+        tag_dy = min(float(stroke_main - b_tag[3]), tag_mid_dy)
+        top_rel = min(float(b_main[1]), b_tag[1] + tag_dy)
+        bot_rel = max(float(b_main[3]), b_tag[3] + tag_dy)
     else:
         font_tag = None
         stroke_tag = 0
@@ -1657,8 +1725,10 @@ def _measure_line1(
         w_tag = 0
         h_tag = 0
         inline_gap = 0
+        tag_dy = 0.0
         total_w = w_main
-        total_h = h_main
+        top_rel = float(b_main[1])
+        bot_rel = float(b_main[3])
 
     return {
         "font_main": font_main,
@@ -1666,14 +1736,40 @@ def _measure_line1(
         "b_main": b_main,
         "w_main": w_main,
         "h_main": h_main,
+        "cap_h": cap_h,
         "font_tag": font_tag,
         "stroke_tag": stroke_tag,
         "b_tag": b_tag,
         "w_tag": w_tag,
         "h_tag": h_tag,
         "inline_gap": inline_gap,
+        "tag_dy": tag_dy,
         "total_w": total_w,
-        "total_h": total_h,
+        "top_rel": top_rel,
+        "bot_rel": bot_rel,
+        "total_h": int(round(bot_rel - top_rel)),
+    }
+
+
+def _measure_line2(
+    draw: Any,
+    line2: str,
+    font_path: Path,
+    size2: int,
+) -> dict[str, Any]:
+    """Measure Line 2 ('VA: ...') anchored on baseline ('ls') with cap-height-scaled stroke."""
+    font2 = ImageFont.truetype(str(font_path), size2)
+    b_cap = draw.textbbox((0, 0), "H", font=font2, stroke_width=0, anchor="ls")
+    cap_h = b_cap[3] - b_cap[1]
+    stroke2 = max(4, int(round(cap_h * 0.165)))
+    b2 = draw.textbbox((0, 0), line2, font=font2, stroke_width=stroke2, anchor="ls")
+    return {
+        "font": font2,
+        "stroke": stroke2,
+        "bbox": b2,
+        "w": b2[2] - b2[0],
+        "h": b2[3] - b2[1],
+        "cap_h": cap_h,
     }
 
 
@@ -1695,7 +1791,7 @@ def render_draft_png(
     scale = 2
     hi_w = width * scale
     hi_h = height * scale
-    horiz_scale = 1.0 if _is_narrow_font(font_path) else 0.86
+    base_horiz_scale = 1.0 if _is_narrow_font(font_path) else 0.86
 
     canvas = Image.new("RGBA", (hi_w, hi_h), (0, 0, 0, 0))
     measure = ImageDraw.Draw(canvas)
@@ -1713,75 +1809,87 @@ def render_draft_png(
         tag_part = ""
 
     if style == STYLE_PINK:
-        fill_stops = [
-            (0.00, (255, 255, 255)),
-            (0.26, (255, 232, 244)),
-            (0.62, (255, 190, 220)),
-            (1.00, (250, 148, 196)),
-        ]
-        stroke_stops = [
-            (0.00, (232, 104, 162)),
-            (0.55, (196, 62, 124)),
-            (1.00, (156, 38, 94)),
-        ]
+        fill_stops = DRAFT_PINK_FILL_STOPS
+        stroke_l1_stops = DRAFT_PINK_STROKE_L1_STOPS
+        stroke_l2_stops = DRAFT_PINK_STROKE_L2_STOPS
     else:
-        fill_stops = [
-            (0.00, (255, 255, 250)),
-            (0.24, (255, 250, 218)),
-            (0.55, (255, 222, 114)),
-            (1.00, (245, 182, 56)),
-        ]
-        stroke_stops = [
-            (0.00, (218, 154, 38)),
-            (0.55, (172, 110, 20)),
-            (1.00, (126, 72, 12)),
-        ]
+        fill_stops = DRAFT_GOLDEN_FILL_STOPS
+        stroke_l1_stops = DRAFT_GOLDEN_STROKE_L1_STOPS
+        stroke_l2_stops = DRAFT_GOLDEN_STROKE_L2_STOPS
 
-    # Fit Line 1 at official Crunchyroll vertical scale (0.54 * hi_h, max_h1 = 0.56 * hi_h)
-    max_w1 = int(hi_w * 0.90)
-    max_h1 = int(hi_h * 0.56)
-    size1 = max(28, int(hi_h * 0.54))
+    # Round 5 Candidate B: lock Line 1 inner cap-height (~52px at 1x) across fonts and squeeze width first
+    max_w1 = int(hi_w * (0.91 if width <= 256 else 0.94))
+    min_squeeze1 = 0.80
+    size1 = _solve_font_size_for_cap_height(measure, font_path, hi_h * 0.40625, min_size=28)
     m1 = _measure_line1(measure, main_part, tag_part, font_path, size1)
-    while size1 > 22:
-        scaled_w1 = int(round(m1["total_w"] * horiz_scale))
-        if scaled_w1 <= max_w1 and m1["total_h"] <= max_h1:
+    while size1 > 24:
+        if m1["total_w"] * base_horiz_scale * min_squeeze1 <= max_w1:
             break
         size1 -= 2
         m1 = _measure_line1(measure, main_part, tag_part, font_path, size1)
+    eff_w1 = m1["total_w"] * base_horiz_scale
+    horiz_scale1 = base_horiz_scale * min(1.0, max_w1 / max(1.0, eff_w1))
 
-    h1 = m1["total_h"]
+    min_top1 = max(8.0, hi_h * 0.032)
 
     if line2:
-        max_w2 = int(hi_w * 0.92)
-        max_h2 = int(hi_h * 0.27)
-        size2 = max(18, int(hi_h * 0.24))
-        font2 = ImageFont.truetype(str(font_path), size2)
-        stroke2 = max(4, int(round(size2 * 0.12)))
-        b2 = measure.textbbox((0, 0), line2, font=font2, stroke_width=stroke2)
-        while size2 > 14:
-            stroke2 = max(4, int(round(size2 * 0.12)))
-            b2 = measure.textbbox((0, 0), line2, font=font2, stroke_width=stroke2)
-            scaled_w2 = int(round((b2[2] - b2[0]) * horiz_scale))
-            if scaled_w2 <= max_w2 and (b2[3] - b2[1]) <= max_h2:
+        max_w2 = int(hi_w * (0.91 if width <= 256 else 0.94))
+        min_squeeze2 = 0.82
+        target_cap2 = min(hi_h * 0.133, m1["cap_h"] * 0.33)
+        size2 = _solve_font_size_for_cap_height(measure, font_path, target_cap2, min_size=18)
+        m2 = _measure_line2(measure, line2, font_path, size2)
+        while size2 > 16:
+            if m2["w"] * base_horiz_scale * min_squeeze2 <= max_w2:
                 break
             size2 -= 2
-            font2 = ImageFont.truetype(str(font_path), size2)
-        w2, h2 = b2[2] - b2[0], b2[3] - b2[1]
+            m2 = _measure_line2(measure, line2, font_path, size2)
 
-        gap = max(4, int(hi_h * 0.025))
-        total_h = h1 + gap + h2
-        top_y = (hi_h - total_h) / 2.0 - hi_h * 0.01
+        # Baseline-anchored Crunchyroll vertical grid with collision and zero-clipping guards
+        baseline_y1 = float(int(round(hi_h * 0.48)))
+        if baseline_y1 + m1["top_rel"] < min_top1:
+            baseline_y1 = min_top1 - m1["top_rel"]
 
-        # Build Line 1 masks on a wide-enough buffer so 0.86x scaling never clips
-        buf_w1 = max(hi_w, m1["total_w"] + 80)
+        min_gap = max(11.0, hi_h * 0.044)
+        max_bot2 = hi_h - max(21.0, hi_h * 0.082)
+
+        def _place_line2(cur_m2: dict[str, Any]) -> tuple[float, float]:
+            b2_cur = cur_m2["bbox"]
+            y1 = baseline_y1
+            y2 = hi_h * 0.692 + cur_m2["stroke"] + cur_m2["cap_h"]
+            if y2 + b2_cur[3] > max_bot2:
+                y2 = max_bot2 - b2_cur[3]
+            l1_bot = y1 + m1["bot_rel"]
+            l2_top = y2 + b2_cur[1]
+            if l2_top - l1_bot < min_gap:
+                deficit = min_gap - (l2_top - l1_bot)
+                push_down = min(deficit, max(0.0, max_bot2 - (y2 + b2_cur[3])))
+                y2 += push_down
+                deficit -= push_down
+                if deficit > 0:
+                    push_up = min(deficit, max(0.0, (y1 + m1["top_rel"]) - min_top1))
+                    y1 -= push_up
+            return y1, y2
+
+        baseline_y1_adj, baseline_y2 = _place_line2(m2)
+        # Cross-font safety net: if an ultra-tall diacritic font still falls below min_gap, gently step down size2
+        while (baseline_y2 + m2["bbox"][1]) - (baseline_y1_adj + m1["bot_rel"]) < min_gap and size2 > 18:
+            size2 -= 2
+            m2 = _measure_line2(measure, line2, font_path, size2)
+            baseline_y1_adj, baseline_y2 = _place_line2(m2)
+        baseline_y1 = baseline_y1_adj
+
+        eff_w2 = m2["w"] * base_horiz_scale
+        horiz_scale2 = base_horiz_scale * min(1.0, max_w2 / max(1.0, eff_w2))
+
+        # Build Line 1 masks on a wide-enough buffer so horizontal scaling never clips
+        buf_w1 = max(hi_w, int(m1["total_w"]) + 80)
         mask1_outer = Image.new("L", (buf_w1, hi_h), 0)
         mask1_inner = Image.new("L", (buf_w1, hi_h), 0)
         d1_out = ImageDraw.Draw(mask1_outer)
         d1_in = ImageDraw.Draw(mask1_inner)
 
         start_x1 = (buf_w1 - m1["total_w"]) / 2.0
-        center_y1 = top_y + h1 / 2.0
-        main_pos = (start_x1 - m1["b_main"][0], center_y1 - m1["h_main"] / 2.0 - m1["b_main"][1])
+        main_pos = (start_x1 - m1["b_main"][0], baseline_y1)
         d1_out.text(
             main_pos,
             main_part,
@@ -1789,12 +1897,13 @@ def render_draft_png(
             fill=255,
             stroke_width=m1["stroke_main"],
             stroke_fill=255,
+            anchor="ls",
         )
-        d1_in.text(main_pos, main_part, font=m1["font_main"], fill=255, stroke_width=0)
+        d1_in.text(main_pos, main_part, font=m1["font_main"], fill=255, stroke_width=0, anchor="ls")
 
         if tag_part and m1["font_tag"] is not None:
             tag_x = start_x1 + m1["w_main"] + m1["inline_gap"] - m1["b_tag"][0]
-            tag_y = center_y1 - m1["h_tag"] / 2.0 - m1["b_tag"][1]
+            tag_y = baseline_y1 + m1["tag_dy"]
             d1_out.text(
                 (tag_x, tag_y),
                 tag_part,
@@ -1802,8 +1911,9 @@ def render_draft_png(
                 fill=255,
                 stroke_width=m1["stroke_tag"],
                 stroke_fill=255,
+                anchor="ls",
             )
-            d1_in.text((tag_x, tag_y), tag_part, font=m1["font_tag"], fill=255, stroke_width=0)
+            d1_in.text((tag_x, tag_y), tag_part, font=m1["font_tag"], fill=255, stroke_width=0, anchor="ls")
 
         line1_layer = _render_mask_styled_line(
             buf_size=(buf_w1, hi_h),
@@ -1811,24 +1921,34 @@ def render_draft_png(
             mask_inner=mask1_inner,
             fill_stops=fill_stops,
             solid_fill_rgb=None,
-            stroke_stops=stroke_stops,
+            stroke_stops=stroke_l1_stops,
             shadow_offset=(3, 5),
             shadow_blur=3.6,
             shadow_opacity=0.48,
             white_outer_glow=False,
-            horiz_scale=horiz_scale,
+            horiz_scale=horiz_scale1,
         )
         _composite_centered_x(canvas, line1_layer)
 
-        # Build Line 2 masks (pure white fill + matching gradient stroke + soft white outer glow)
+        # Build Line 2 masks (pure white fill + Crunchyroll-matched gradient stroke + soft white outer glow)
+        w2 = m2["w"]
+        b2 = m2["bbox"]
         buf_w2 = max(hi_w, w2 + 80)
         mask2_outer = Image.new("L", (buf_w2, hi_h), 0)
         mask2_inner = Image.new("L", (buf_w2, hi_h), 0)
         d2_out = ImageDraw.Draw(mask2_outer)
         d2_in = ImageDraw.Draw(mask2_inner)
-        pos2 = ((buf_w2 - w2) / 2.0 - b2[0], top_y + h1 + gap - b2[1])
-        d2_out.text(pos2, line2, font=font2, fill=255, stroke_width=stroke2, stroke_fill=255)
-        d2_in.text(pos2, line2, font=font2, fill=255, stroke_width=0)
+        pos2 = ((buf_w2 - w2) / 2.0 - b2[0], baseline_y2)
+        d2_out.text(
+            pos2,
+            line2,
+            font=m2["font"],
+            fill=255,
+            stroke_width=m2["stroke"],
+            stroke_fill=255,
+            anchor="ls",
+        )
+        d2_in.text(pos2, line2, font=m2["font"], fill=255, stroke_width=0, anchor="ls")
 
         line2_layer = _render_mask_styled_line(
             buf_size=(buf_w2, hi_h),
@@ -1836,24 +1956,25 @@ def render_draft_png(
             mask_inner=mask2_inner,
             fill_stops=None,
             solid_fill_rgb=(255, 255, 255),
-            stroke_stops=stroke_stops,
+            stroke_stops=stroke_l2_stops,
             shadow_offset=(0, 0),
             shadow_blur=0.0,
             shadow_opacity=0.0,
             white_outer_glow=True,
-            horiz_scale=horiz_scale,
+            horiz_scale=horiz_scale2,
         )
         _composite_centered_x(canvas, line2_layer)
     else:
-        buf_w1 = max(hi_w, m1["total_w"] + 80)
+        buf_w1 = max(hi_w, int(m1["total_w"]) + 80)
         mask1_outer = Image.new("L", (buf_w1, hi_h), 0)
         mask1_inner = Image.new("L", (buf_w1, hi_h), 0)
         d1_out = ImageDraw.Draw(mask1_outer)
         d1_in = ImageDraw.Draw(mask1_inner)
 
         start_x1 = (buf_w1 - m1["total_w"]) / 2.0
-        center_y1 = hi_h / 2.0 - hi_h * 0.01
-        main_pos = (start_x1 - m1["b_main"][0], center_y1 - m1["h_main"] / 2.0 - m1["b_main"][1])
+        baseline_y1 = (hi_h - (m1["top_rel"] + m1["bot_rel"])) / 2.0 - hi_h * 0.01
+        baseline_y1 = max(min_top1 - m1["top_rel"], min(hi_h - min_top1 - m1["bot_rel"], baseline_y1))
+        main_pos = (start_x1 - m1["b_main"][0], baseline_y1)
         d1_out.text(
             main_pos,
             main_part,
@@ -1861,12 +1982,13 @@ def render_draft_png(
             fill=255,
             stroke_width=m1["stroke_main"],
             stroke_fill=255,
+            anchor="ls",
         )
-        d1_in.text(main_pos, main_part, font=m1["font_main"], fill=255, stroke_width=0)
+        d1_in.text(main_pos, main_part, font=m1["font_main"], fill=255, stroke_width=0, anchor="ls")
 
         if tag_part and m1["font_tag"] is not None:
             tag_x = start_x1 + m1["w_main"] + m1["inline_gap"] - m1["b_tag"][0]
-            tag_y = center_y1 - m1["h_tag"] / 2.0 - m1["b_tag"][1]
+            tag_y = baseline_y1 + m1["tag_dy"]
             d1_out.text(
                 (tag_x, tag_y),
                 tag_part,
@@ -1874,8 +1996,9 @@ def render_draft_png(
                 fill=255,
                 stroke_width=m1["stroke_tag"],
                 stroke_fill=255,
+                anchor="ls",
             )
-            d1_in.text((tag_x, tag_y), tag_part, font=m1["font_tag"], fill=255, stroke_width=0)
+            d1_in.text((tag_x, tag_y), tag_part, font=m1["font_tag"], fill=255, stroke_width=0, anchor="ls")
 
         line1_layer = _render_mask_styled_line(
             buf_size=(buf_w1, hi_h),
@@ -1883,12 +2006,12 @@ def render_draft_png(
             mask_inner=mask1_inner,
             fill_stops=fill_stops,
             solid_fill_rgb=None,
-            stroke_stops=stroke_stops,
+            stroke_stops=stroke_l1_stops,
             shadow_offset=(3, 5),
             shadow_blur=3.6,
             shadow_opacity=0.48,
             white_outer_glow=False,
-            horiz_scale=horiz_scale,
+            horiz_scale=horiz_scale1,
         )
         _composite_centered_x(canvas, line1_layer)
 

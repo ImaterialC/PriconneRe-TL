@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline unit tests for tools/name_localization/ Round 4 pipeline."""
+"""Offline unit tests for tools/name_localization/ Round 5 pipeline."""
 
 from __future__ import annotations
 
@@ -106,9 +106,11 @@ def create_fixture_db(db_path: Path) -> None:
         (124001, 3, "Akari (Christmas)", "AkariXmasJP", 100601, "浅倉杏美"),
         # Generic homonym with unknown suffix and different VA (must isolate to [Colab] and reject Akari template)
         (139501, 3, "Akari (OtherWorld)", "AkariOtherJP", 139501, "早見沙織"),
-        # Maho vs Maho (Garupan) collab homonym isolation + (GuP) normalization test
+        # Maho vs Maho (Garupan) collab homonym isolation + homonym-only (GuP) tagging test
         (101001, 3, "Maho", "マホ", 101001, "内田真礼"),
+        (139201, 2, "Miho (Garupan)", "ミホ（ガルパン）", 139201, "渕上舞"),
         (139301, 3, "Maho (Garupan)", "マホ（ガルパン）", 139301, "田中理恵"),
+        (139401, 3, "Erika (Garupan)", "エリカ（ガルパン）", 139401, "生天目仁美"),
         # Rin vs Rin (IM@S CG) collab isolation test
         (101101, 2, "Rin", "RinJP", 101101, "小岩井ことり"),
         (114001, 2, "Rin (Ranger)", "RinRangerJP", 101101, "小岩井ことり"),
@@ -320,35 +322,50 @@ class TestNameLocalizer(unittest.TestCase):
     def test_maho_garupan_isolates_to_colab_and_normalizes_to_gup(self) -> None:
         db_records, _ = nl.load_master_db(self.db_path, set(), {"maho": "Maho"})
         maho_base = db_records[1010]
+        miho_gup = db_records[1392]
         maho_gup = db_records[1393]
+        erika_gup = db_records[1394]
 
         self.assertFalse(maho_base.is_collab)
         self.assertEqual(maho_base.folder_name, "Maho")
-        self.assertTrue(maho_gup.is_collab)
-        self.assertEqual(maho_gup.folder_name, "[Colab]")
+
+        # All three Garupan units stay routed to [Colab]
+        for rec in (miho_gup, maho_gup, erika_gup):
+            self.assertTrue(rec.is_collab)
+            self.assertEqual(rec.folder_name, "[Colab]")
+
+        # Homonym collision (1393 Maho vs 1010 Maho) keeps normalized (GuP) tag
         self.assertNotEqual(maho_base.character_key, maho_gup.character_key)
+        self.assertTrue(maho_gup.is_homonym)
         self.assertEqual(maho_gup.base_character, "Maho (Garupan)")
         self.assertEqual(nl.format_draft_display_name(maho_gup), "Maho (GuP)")
 
-        # Non-colliding collab unit with no franchise tag in master.db must NOT get a tag added.
-        untagged_collab = nl.UnitRecord(
+        # Non-colliding Garupan units (1392 Miho, 1394 Erika) strip (Garupan)/(GuP) on Line 1
+        self.assertFalse(miho_gup.is_homonym)
+        self.assertFalse(erika_gup.is_homonym)
+        self.assertEqual(nl.format_draft_display_name(miho_gup), "Miho")
+        self.assertEqual(nl.format_draft_display_name(erika_gup), "Erika")
+
+        # Already-shortened (GuP) tag on a non-homonym unit is also stripped
+        gup_short_non_homonym = nl.UnitRecord(
             texture_id=1392,
             unit_ids=(139201,),
             original_unit_ids=(139201,),
-            unit_name="Miho",
+            unit_name="Miho (GuP)",
             unit_name_jp="ミホ",
             rarity=2,
             target_style=nl.STYLE_PINK,
-            base_character="Miho",
-            character_key="collab::miho",
+            base_character="Miho (GuP)",
+            character_key="collab::miho (gup)",
             folder_name="[Colab]",
             is_collab=True,
             is_duo=False,
             mapping_status="MAPPED",
             profile_status="PROFILE_MATCHED",
             voice_jp="渕上舞",
+            is_homonym=False,
         )
-        self.assertEqual(nl.format_draft_display_name(untagged_collab), "Miho")
+        self.assertEqual(nl.format_draft_display_name(gup_short_non_homonym), "Miho")
 
         decisions, _ = nl.run_pipeline(
             repo_root=self.root,
@@ -515,6 +532,123 @@ class TestNameLocalizer(unittest.TestCase):
             self.assertGreater(top, 0)
             self.assertLess(right, img.width)
             self.assertLess(bottom, img.height)
+
+    @unittest.skipUnless(nl.PIL_AVAILABLE, "Pillow is not installed")
+    def test_render_draft_round5_layout_proportions_and_colors(self) -> None:
+        font_path = nl.resolve_draft_font()
+        if font_path is None:
+            self.skipTest("No TrueType font available on this system")
+
+        def measure_solid_bands(png_path: Path) -> tuple[tuple[int, int, int, int], int, int, int, int, int]:
+            with nl.Image.open(png_path) as img:
+                rgba = img.convert("RGBA")
+                w, h = rgba.size
+                bounds = rgba.getchannel("A").getbbox()
+                assert bounds is not None
+                pix = rgba.load()
+                row_solid = [sum(1 for x in range(w) if pix[x, y][3] >= 140) for y in range(h)]
+                mid = min(range(int(h * 0.50), int(h * 0.78)), key=lambda y: row_solid[y])
+                l1_ys = [y for y in range(0, mid + 1) if row_solid[y] > 2]
+                l2_ys = [y for y in range(mid, h) if row_solid[y] > 2]
+                assert l1_ys and l2_ys
+                return bounds, l1_ys[0], l1_ys[-1], l2_ys[0], l2_ys[-1], l2_ys[0] - l1_ys[-1] - 1
+
+        cases = [
+            ("miho_1392.png", "Miho", 256, 128, nl.STYLE_PINK, "Mai Fuchigami", 14),
+            ("misora_1182.png", "Misora", 256, 128, nl.STYLE_GOLDEN, "Akari Kitō", 14),
+            ("anemone_1296.png", "Anemone", 256, 128, nl.STYLE_GOLDEN, "Hina Tachibana", 14),
+            ("vampy_1223.png", "Vampy", 256, 128, nl.STYLE_GOLDEN, "Rie Kugimiya", 5),
+            ("ranpha_1181.png", "Ranpha", 256, 128, nl.STYLE_GOLDEN, "Sayaka Harada", 5),
+            ("lyrael_1265.png", "Lyrael", 512, 128, nl.STYLE_GOLDEN, "Maki Kawase", 5),
+            ("nephi_1297.png", "Nephi Nela", 512, 128, nl.STYLE_GOLDEN, "Rumi Ōkubo", 5),
+            ("maho_1393.png", "Maho (GuP)", 512, 128, nl.STYLE_GOLDEN, "Rie Tanaka", 14),
+            ("erika_1394.png", "Erika", 512, 128, nl.STYLE_GOLDEN, "Hitomi Nabatame", 14),
+            (
+                "trio_1808.png",
+                "Misogi & Mimi & Kyouka",
+                512,
+                128,
+                nl.STYLE_GOLDEN,
+                "Sumire Morohoshi, Rina Hidaka & Yui Ogura",
+                5,
+            ),
+        ]
+
+        l1_heights: dict[str, int] = {}
+        for filename, text, w, h, style, va, min_gap_px in cases:
+            out_path = self.work_dir / "round5_test" / filename
+            nl.render_draft_png(
+                text=text,
+                width=w,
+                height=h,
+                style=style,
+                font_path=font_path,
+                dst_path=out_path,
+                va_text=va,
+            )
+            bounds, l1_t, l1_b, l2_t, l2_b, gap_px = measure_solid_bands(out_path)
+            left, top, right, bottom = bounds
+            self.assertGreater(left, 0, f"{filename} clipped left edge: {bounds}")
+            self.assertGreater(top, 0, f"{filename} clipped top edge: {bounds}")
+            self.assertLess(right, w, f"{filename} clipped right edge: {bounds}")
+            self.assertLess(bottom, h, f"{filename} clipped bottom edge: {bounds}")
+            self.assertGreaterEqual(
+                gap_px,
+                min_gap_px,
+                f"{filename} inter-line solid gap too tight ({gap_px}px < {min_gap_px}px)",
+            )
+            l1_heights[filename] = l1_b - l1_t + 1
+            # Verify dominant Line 1 hierarchy over Line 2 white fill
+            with nl.Image.open(out_path) as img:
+                rgba = img.convert("RGBA")
+                pix = rgba.load()
+                l2_white_ys = [
+                    y
+                    for y in range(l2_t, l2_b + 1)
+                    if any(
+                        pix[x, y][0] >= 240 and pix[x, y][1] >= 240 and pix[x, y][2] >= 240 and pix[x, y][3] >= 220
+                        for x in range(w)
+                    )
+                ]
+                self.assertTrue(l2_white_ys, f"{filename} missing crisp white VA fill")
+                l2_fill_h = l2_white_ys[-1] - l2_white_ys[0] + 1
+                self.assertLessEqual(
+                    l2_fill_h / (l1_b - l1_t + 1),
+                    0.42,
+                    f"{filename} VA line too tall relative to Line 1 ({l2_fill_h} / {l1_b - l1_t + 1})",
+                )
+
+        # Squeeze-first fitting: Anemone (256w) retains full Line 1 height within 3px of Misora (256w)
+        self.assertLessEqual(
+            abs(l1_heights["anemone_1296.png"] - l1_heights["misora_1182.png"]),
+            3,
+            f"Expected Anemone to squeeze horizontally rather than shrink vertically: {l1_heights}",
+        )
+
+        # Verify empirically calibrated Crunchyroll PINK & GOLDEN palette stops
+        self.assertGreaterEqual(nl.DRAFT_PINK_STROKE_L1_STOPS[-1][0], 1.0)
+        self.assertGreaterEqual(nl.DRAFT_PINK_STROKE_L1_STOPS[-1][1][0], 195)
+        self.assertGreaterEqual(nl.DRAFT_PINK_STROKE_L1_STOPS[-1][1][1], 90)
+        self.assertGreaterEqual(nl.DRAFT_GOLDEN_FILL_STOPS[2][1][2], 135)
+
+        # Single-line (no VA) path also renders cleanly without clipping
+        single_path = self.work_dir / "round5_test/single_line.png"
+        nl.render_draft_png(
+            text="Miho",
+            width=256,
+            height=128,
+            style=nl.STYLE_PINK,
+            font_path=font_path,
+            dst_path=single_path,
+            va_text="",
+        )
+        with nl.Image.open(single_path) as img:
+            bounds = img.convert("RGBA").getchannel("A").getbbox()
+            self.assertIsNotNone(bounds)
+            self.assertGreater(bounds[0], 0)
+            self.assertGreater(bounds[1], 0)
+            self.assertLess(bounds[2], 256)
+            self.assertLess(bounds[3], 128)
 
     @unittest.skipUnless(nl.PIL_AVAILABLE, "Pillow is not installed")
     def test_idempotent_regeneration_and_validation(self) -> None:
