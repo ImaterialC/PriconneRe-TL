@@ -62,3 +62,28 @@ Seven duplicate pairs are the previously approved whole-character groups support
 ## Character-name localization review
 
 Before generating final English masters, review [`manual_character_name_audit.csv`](../manual_character_name_audit.csv). It records source-Japanese spellings and possible English-name discrepancies. In particular, the official Nippon Columbia audio title maps `リリ` to **Lily** and `クリア` to **Clear**; other entries are marked provisional. No folder or manifest name has been changed automatically. Do not render final artwork for flagged names until their canonical English spelling is settled.
+
+
+## Exact duplicate subgroups
+
+Seven byte-identical pairs were found inside character groups that the original character-level helper marks for review. These pairs are listed with their source hashes in `../manual_source_equivalence.csv`. They must be handled with the subgroup helper, not with the original `--character` mode.
+
+After the translated master has been created at `Name_Workbench/manual_masters/Crunchyroll/<CharacterName>/chara_name_<MASTER_ID>.png`, preview one pair first:
+
+```powershell
+python tools/name_localization/replicate_manual_exact_pair.py --master-id 1317 --replica-id 1408 --dry-run
+```
+
+Stage the exact translated master bytes under `05_MANUAL_REPLICAS` (does not touch the game folder):
+
+```powershell
+python tools/name_localization/replicate_manual_exact_pair.py --master-id 1317 --replica-id 1408
+```
+
+Only after visual approval, explicitly integrate the replica into the game folder:
+
+```powershell
+python tools/name_localization/replicate_manual_exact_pair.py --master-id 1317 --replica-id 1408 --integrate
+```
+
+The subgroup helper verifies the registered pair, manifest SHA-256 values, Git blob identity, source dimensions, target style/rarity, and master canvas size. It refuses conflicting destination files. Its CI coverage currently uses synthetic PNG fixtures; it has not yet been exercised with a real translated master.
