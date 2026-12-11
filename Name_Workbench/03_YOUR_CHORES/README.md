@@ -50,3 +50,10 @@ The complete ID list, source dimensions, master IDs, and replication decisions a
 Generated replicas are staged in `Name_Workbench/05_MANUAL_REPLICAS/Crunchyroll/<CharacterName>/` and written to the game's corresponding `Crunchyroll/<CharacterName>/` folder. The script preserves the English master pixels, only adds transparent padding to a larger Japanese canvas, refuses unsafe groups and style mismatches, and refuses to overwrite a different existing file. The master PNG itself is the manually translated input and must also be integrated into the game folder.
 
 Do not run the command for a character unless its row in `manual_replica_plan.csv` says `SAFE_AFTER_SINGLE_MASTER_TRANSLATION`.
+
+
+## Source-equivalence audit (2026-12-11)
+
+A follow-up byte-level audit checked all 78 PNGs in this folder. The set contains **64 unique Git blobs** and **14 exact duplicate pairs**. The duplicate pairs are recorded in [`../manual_source_equivalence.csv`](../manual_source_equivalence.csv); the 64 unique candidate master artworks are listed in [`../manual_master_inventory.csv`](../manual_master_inventory.csv).
+
+Seven duplicate pairs are the previously approved whole-character groups supported by the current replica helper. Seven additional exact duplicate pairs occur inside character groups that are still marked `REVIEW_BEFORE_REPLICATING`. Those seven pairs are safe at the source-file level, but the current helper rejects the entire mixed group; do not use it for those pairs until subgroup-aware checks are implemented. The inventory is a work queue, not an approval of any English artwork. Name/VA transcription, Latin spelling verification, and visual asset creation remain pending for every master.
