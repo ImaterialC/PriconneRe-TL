@@ -1,12 +1,12 @@
 # Name Texture Localization Coverage Report
 
-- Generated: `2026-12-11 20:34:07 UTC`
+- Generated: `2026-12-11 20:59:52 UTC`
 - Mode: `APPLY`
 - Pillow available: `True`
 - Total JP datamined textures scanned: **352**
 - Recolor 2D `(V, S)` LUT (`20x16`): **18/18** pixel-aligned Crunchyroll pairs (populated bins: P->G `110`, G->P `203`)
 - Canvas padding (`256x128 -> 512x128` at `(128, 0)`): **30** total (26 same-style in `Generated/`, 4 recolored in `Needs_Review_Recolored/`)
-- Draft renderer: **78** rendered into `reports/Draft_Rendered/` (excluded IDs: `1185`; font: `DejaVuSansCondensed-Bold.ttf`)
+- Draft renderer: **78** rendered into `reports/Draft_Rendered/` (excluded IDs: `1185`; font: `DejaVuSans-Bold.ttf`)
 
 ## Triage Summary
 
