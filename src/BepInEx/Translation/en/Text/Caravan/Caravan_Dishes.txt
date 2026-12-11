@@ -151,7 +151,7 @@ r:"^このターンに振るダイスの目を必ず「(\d)」に、次のター
 ---Effects---
 【料理】=[Cooking] 
 【イベント】=[Event] 
-【仲間】=[Friend] 
+【仲間】=[Companion] 
 
 発動中の効果一覧=List of Active Effects
 ダイス 残り3回=3 More Rolls
@@ -320,10 +320,10 @@ sr:"^(.+)を([0-9,.]+)個獲得…$"=Obtain $2 x $1.
 
 
 出たダイスの目が奇数だった場合、\nライバルを1ターン休みにできる=If the die has an odd number of eyes, you can take a turn off your rival
-【仲間】出たダイスの目が奇数だった場合、ライバルを1ターン休みにできる=[Friend] If the dice roll is an odd number, you can give your rival one turn off.
+【仲間】出たダイスの目が奇数だった場合、ライバルを1ターン休みにできる=[Companion] If the dice roll is an odd number, you can give your rival one turn off.
 
 出たダイスの目が偶数だった場合、\n+1進める=If the dice roll is an even number, move forward +1.
-【仲間】出たダイスの目が偶数だった場合、1マス分多く進める=[Friend] If the dice roll is an even number, move forward one tile.
+【仲間】出たダイスの目が偶数だった場合、1マス分多く進める=[Companion] If the dice roll is an even number, move forward one tile.
 \n「まとめて３個」モードでダイスを振ると、\n出現中の仲間効果は消失します。\nダイスを振ってもよろしいですか？=\nIf you roll the dice in "Three at once" mode,\nany active companion effects will disappear. \nAre you sure you want to roll the dice?
 
 
