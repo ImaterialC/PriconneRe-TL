@@ -56,10 +56,6 @@ tools\name_localization\run_name_localizer.bat test
 
 ### 2. Dry-Run Audit + Calibrated Recolor Staging + Visual Gallery
 
-```powershell
-tools\name_localizer.bat
-```
-
 Run from the repository root:
 
 ```powershell
