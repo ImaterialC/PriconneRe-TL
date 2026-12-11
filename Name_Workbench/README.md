@@ -7,9 +7,9 @@ This workbench is generated from the Japanese Name texture datamine, the current
 - Japanese source IDs: 352
 - Already translated IDs preserved: 126
 - New direct copies and transparent-canvas copies generated and integrated: 111
-- Recolors generated for visual review only: 33
+- Recolors generated for visual review only: 37
 - Genuine manual localization tasks: 78
-- Unresolved IDs: 4
+- Unresolved IDs: 0
 - Canonical character folders requiring manual work: 48
 
 ## Folder guide

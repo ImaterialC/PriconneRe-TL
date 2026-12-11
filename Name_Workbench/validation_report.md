@@ -6,9 +6,9 @@
 |---|---:|
 | EXISTING | 126 |
 | AUTO_GENERATED | 111 |
-| RECOLOR_REVIEW | 33 |
+| RECOLOR_REVIEW | 37 |
 | MANUAL_REQUIRED | 78 |
-| UNRESOLVED | 4 |
+| UNRESOLVED | 0 |
 | TOTAL | 352 |
 
 ## Automated checks
@@ -23,8 +23,11 @@
 | Transparent-padded copy dimension checks passed | 27 |
 | Transparent-padded copy source pixels preserved | 27 |
 | Transparent-padded copy outside alpha fully transparent | 27 |
-| Recolor dimension checks passed | 33 |
-| Recolor alpha-preservation checks passed | 33 |
+| Recolor source-dimension checks passed | 37 |
+| Recolor alpha-preservation checks passed | 37 |
+| Recolor transparent-padded target dimension checks passed | 4 |
+| Recolor transparent-padded source-pixel checks passed | 4 |
+| Recolor transparent-padded outside-alpha checks passed | 4 |
 | Manual source copies preserved byte-identically | 78 |
 | Existing files overwritten | 0 |
 
@@ -55,7 +58,7 @@
 | Tamaki | 1046 | 1079 | 256x128 | 0.9531 |
 | Yui | 1002 | 1088 | 256x128 | 0.9993 |
 
-All recolors preserve the source alpha channel and dimensions. They are deliberately not integrated into the production translation folder. The palette classifier is heuristic; visual review is still required.
+All recolors preserve the source alpha channel and original source dimensions. When a JP target canvas is larger, the recolored pixels are centered on an exact-size transparent canvas without resizing. All recolors remain in 02_RECOLOR_REVIEW until human visual review.
 
 ## Profile cross-reference differences
 
@@ -76,10 +79,6 @@ All recolors preserve the source alpha channel and dimensions. They are delibera
 ## Failed or uncertain checks
 
 No structural recolor failures or uncertain palette-classifier outcomes.
-- Unit 1212 (Labyrista): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1348 (Tsumugi): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1388 (Shiori): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1803 (Rei): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
 
 ## Preserved existing assets outside the datamine list
 
@@ -139,7 +138,7 @@ The following English unit IDs were found in the target Name tree but not in the
 ## Preview sheets
 
 - Auto-generated: 10 sheet(s)
-- Recolor review: 3 sheet(s)
+- Recolor review: 4 sheet(s)
 - Manual chores: 7 sheet(s)
 
 ## Scope and limitations

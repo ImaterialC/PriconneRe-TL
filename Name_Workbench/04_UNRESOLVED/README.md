@@ -1,1 +1,1 @@
-4 items require investigation. See manifest.csv and validation_report.md.
+No unresolved items were generated.
