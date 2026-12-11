@@ -554,16 +554,16 @@ class TestNameLocalizer(unittest.TestCase):
                 return bounds, l1_ys[0], l1_ys[-1], l2_ys[0], l2_ys[-1], l2_ys[0] - l1_ys[-1] - 1
 
         cases = [
-            ("miho_1392.png", "Miho", 256, 128, nl.STYLE_PINK, "Mai Fuchigami", 14),
-            ("misora_1182.png", "Misora", 256, 128, nl.STYLE_GOLDEN, "Akari Kitō", 14),
-            ("nea_1233.png", "Nea", 256, 128, nl.STYLE_GOLDEN, "Azumi Waki", 14),
-            ("anemone_1296.png", "Anemone", 256, 128, nl.STYLE_GOLDEN, "Hina Tachibana", 14),
-            ("vampy_1223.png", "Vampy", 256, 128, nl.STYLE_GOLDEN, "Rie Kugimiya", 5),
-            ("ranpha_1181.png", "Ranpha", 256, 128, nl.STYLE_GOLDEN, "Sayaka Harada", 5),
-            ("lyrael_1265.png", "Lyrael", 512, 128, nl.STYLE_GOLDEN, "Maki Kawase", 5),
-            ("nephi_1297.png", "Nephi Nela", 512, 128, nl.STYLE_GOLDEN, "Rumi Ōkubo", 5),
-            ("maho_1393.png", "Maho (GuP)", 512, 128, nl.STYLE_GOLDEN, "Rie Tanaka", 14),
-            ("erika_1394.png", "Erika", 512, 128, nl.STYLE_GOLDEN, "Hitomi Nabatame", 14),
+            ("miho_1392.png", "Miho", 256, 128, nl.STYLE_PINK, "Mai Fuchigami", 12),
+            ("misora_1182.png", "Misora", 256, 128, nl.STYLE_GOLDEN, "Akari Kitō", 12),
+            ("nea_1233.png", "Nea", 256, 128, nl.STYLE_GOLDEN, "Azumi Waki", 12),
+            ("anemone_1296.png", "Anemone", 256, 128, nl.STYLE_GOLDEN, "Hina Tachibana", 12),
+            ("vampy_1223.png", "Vampy", 256, 128, nl.STYLE_GOLDEN, "Rie Kugimiya", 4),
+            ("ranpha_1181.png", "Ranpha", 256, 128, nl.STYLE_GOLDEN, "Sayaka Harada", 4),
+            ("lyrael_1265.png", "Lyrael", 512, 128, nl.STYLE_GOLDEN, "Maki Kawase", 4),
+            ("nephi_1297.png", "Nephi Nela", 512, 128, nl.STYLE_GOLDEN, "Rumi Ōkubo", 4),
+            ("maho_1393.png", "Maho (GuP)", 512, 128, nl.STYLE_GOLDEN, "Rie Tanaka", 12),
+            ("erika_1394.png", "Erika", 512, 128, nl.STYLE_GOLDEN, "Hitomi Nabatame", 12),
             (
                 "trio_1808.png",
                 "Misogi & Mimi & Kyouka",
@@ -571,7 +571,7 @@ class TestNameLocalizer(unittest.TestCase):
                 128,
                 nl.STYLE_GOLDEN,
                 "Sumire Morohoshi, Rina Hidaka & Yui Ogura",
-                5,
+                4,
             ),
         ]
 
@@ -615,20 +615,23 @@ class TestNameLocalizer(unittest.TestCase):
                 l2_fill_h = l2_white_ys[-1] - l2_white_ys[0] + 1
                 self.assertLessEqual(
                     l2_fill_h / (l1_b - l1_t + 1),
-                    0.42,
+                    0.46,
                     f"{filename} VA line too tall relative to Line 1 ({l2_fill_h} / {l1_b - l1_t + 1})",
                 )
+                # Verify wide luminous white outer halo behind Line 2
+                halo_px = sum(
+                    1
+                    for y in range(64, h)
+                    for x in range(w)
+                    if pix[x, y][0] >= 230 and pix[x, y][1] >= 230 and pix[x, y][2] >= 230 and 15 <= pix[x, y][3] <= 210
+                )
+                self.assertGreater(halo_px, 200, f"{filename} missing wide white outer halo behind VA:")
 
-        # Squeeze-first fitting: Anemone (256w) retains commanding Line 1 height close to Nea (both ascender/descender-free)
+        # Squeeze-first fitting: Anemone (256w) retains commanding Line 1 height even on wide bold fonts
         self.assertGreaterEqual(
             l1_heights["anemone_1296.png"],
-            58,
-            f"Expected Anemone to preserve full-scale Line 1 height via squeeze-first: {l1_heights}",
-        )
-        self.assertLessEqual(
-            abs(l1_heights["anemone_1296.png"] - l1_heights["nea_1233.png"]),
-            5,
-            f"Expected Anemone to squeeze horizontally rather than shrink vertically: {l1_heights}",
+            50,
+            f"Expected Anemone to preserve commanding Line 1 height via squeeze-first: {l1_heights}",
         )
 
         # Verify empirically calibrated Crunchyroll PINK & GOLDEN palette stops

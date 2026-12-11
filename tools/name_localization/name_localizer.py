@@ -1463,27 +1463,28 @@ def recolor_png(
 
 
 def resolve_draft_font(font_path: Optional[Path] = None) -> Optional[Path]:
-    """Resolve Arial Narrow Bold on Windows/macOS or Liberation Sans Narrow Bold on Linux CI."""
+    """Resolve a non-condensed Bold sans-serif font (DejaVuSans-Bold on Linux CI, Arial Bold on Windows/macOS)."""
     if font_path is not None:
         if font_path.is_file():
             return font_path
         raise FileNotFoundError(f"Font file not found: {font_path}")
 
     candidates = [
-        # Windows (Arial Narrow Bold)
-        Path("C:/Windows/Fonts/ARIALNB.TTF"),
-        Path("C:/Windows/Fonts/arialnb.ttf"),
-        # macOS (Arial Narrow Bold)
-        Path("/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf"),
-        Path("/Library/Fonts/Arial Narrow Bold.ttf"),
-        # Ubuntu / Linux (metrically equivalent condensed/narrow bold)
-        Path("/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Bold.ttf"),
-        Path("/usr/share/fonts/truetype/liberation2/LiberationSansNarrow-Bold.ttf"),
-        Path("/usr/share/fonts/truetype/liberation-narrow/LiberationSansNarrow-Bold.ttf"),
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"),
+        # Ubuntu / Linux (non-condensed Bold matching Official Crunchyroll glyph width & macron coverage)
         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
         Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
         Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf"),
+        # Windows (Arial Bold / Arial Rounded MT Bold)
+        Path("C:/Windows/Fonts/arialbd.ttf"),
+        Path("C:/Windows/Fonts/ARIALBD.TTF"),
+        Path("C:/Windows/Fonts/ARLRDBD.TTF"),
+        # macOS (Arial Bold)
+        Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
+        Path("/Library/Fonts/Arial Bold.ttf"),
+        # Condensed/Narrow fallbacks only if no standard Bold font is installed
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Bold.ttf"),
+        Path("C:/Windows/Fonts/ARIALNB.TTF"),
     ]
     for candidate in candidates:
         if candidate.is_file():
@@ -1492,10 +1493,10 @@ def resolve_draft_font(font_path: Optional[Path] = None) -> Optional[Path]:
     linux_fonts = Path("/usr/share/fonts")
     if linux_fonts.is_dir():
         preferred_names = (
-            "LiberationSansNarrow-Bold.ttf",
-            "DejaVuSansCondensed-Bold.ttf",
             "DejaVuSans-Bold.ttf",
             "LiberationSans-Bold.ttf",
+            "DejaVuSansCondensed-Bold.ttf",
+            "LiberationSansNarrow-Bold.ttf",
         )
         for name in preferred_names:
             for found in linux_fonts.rglob(name):
@@ -1506,9 +1507,45 @@ def resolve_draft_font(font_path: Optional[Path] = None) -> Optional[Path]:
 
 
 def _is_narrow_font(font_path: Path) -> bool:
-    """True when font_path is already a Narrow typeface (Arial Narrow / Liberation Sans Narrow)."""
+    """True when font_path is already a Narrow or Condensed typeface."""
     name = font_path.name.casefold()
-    return ("narrow" in name) or (name in {"arialnb.ttf", "arialnbi.ttf"})
+    return ("narrow" in name) or ("condensed" in name) or (name in {"arialnb.ttf", "arialnbi.ttf"})
+
+
+def _apply_edge_feather(alpha_img: Any, margin_px: int = 4, ramp_px: int = 10) -> Any:
+    """Smoothly taper glow alpha to 0 near canvas edges so wide cloud halos never clip hard."""
+    width, height = alpha_img.size
+
+    def _ramp(idx: int, limit: int) -> float:
+        dist = min(idx, limit - 1 - idx)
+        if dist < margin_px:
+            return 0.0
+        if dist < margin_px + ramp_px:
+            return (dist - margin_px) / float(ramp_px)
+        return 1.0
+
+    rx = [_ramp(x, width) for x in range(width)]
+    ry = [_ramp(y, height) for y in range(height)]
+    src = alpha_img.tobytes()
+    out = bytearray(len(src))
+    for y in range(height):
+        wy = ry[y]
+        if wy <= 0.0:
+            continue
+        row_off = y * width
+        if wy >= 0.999:
+            for x in range(width):
+                wx = rx[x]
+                if wx >= 0.999:
+                    out[row_off + x] = src[row_off + x]
+                elif wx > 0.0:
+                    out[row_off + x] = int(src[row_off + x] * wx)
+        else:
+            for x in range(width):
+                wx = rx[x]
+                if wx > 0.0:
+                    out[row_off + x] = int(src[row_off + x] * wy * wx)
+    return Image.frombytes("L", (width, height), bytes(out))
 
 
 def _interpolate_gradient_color(
@@ -1635,39 +1672,39 @@ def _render_mask_styled_line(
 # Empirically sampled official Crunchyroll GOLDEN & PINK vertical gradient stops
 DRAFT_GOLDEN_FILL_STOPS: list[tuple[float, tuple[int, int, int]]] = [
     (0.00, (255, 255, 255)),
-    (0.20, (252, 240, 204)),
-    (0.50, (248, 218, 142)),
-    (0.85, (251, 195, 108)),
-    (1.00, (236, 178, 90)),
+    (0.24, (255, 246, 214)),
+    (0.52, (253, 224, 140)),
+    (0.84, (252, 198, 106)),
+    (1.00, (240, 180, 92)),
 ]
 DRAFT_GOLDEN_STROKE_L1_STOPS: list[tuple[float, tuple[int, int, int]]] = [
-    (0.00, (201, 134, 32)),
+    (0.00, (204, 138, 34)),
     (0.35, (194, 134, 29)),
-    (0.65, (154, 108, 26)),
-    (1.00, (110, 77, 25)),
+    (0.68, (150, 105, 26)),
+    (1.00, (108, 76, 24)),
 ]
 DRAFT_GOLDEN_STROKE_L2_STOPS: list[tuple[float, tuple[int, int, int]]] = [
     (0.00, (201, 133, 38)),
     (0.45, (148, 102, 34)),
-    (1.00, (110, 76, 25)),
+    (1.00, (108, 75, 24)),
 ]
 DRAFT_PINK_FILL_STOPS: list[tuple[float, tuple[int, int, int]]] = [
     (0.00, (255, 255, 255)),
-    (0.25, (255, 241, 249)),
-    (0.55, (255, 212, 230)),
-    (0.85, (255, 184, 215)),
-    (1.00, (249, 152, 195)),
+    (0.26, (255, 243, 250)),
+    (0.55, (255, 212, 232)),
+    (0.85, (255, 184, 216)),
+    (1.00, (249, 152, 196)),
 ]
 DRAFT_PINK_STROKE_L1_STOPS: list[tuple[float, tuple[int, int, int]]] = [
-    (0.00, (236, 94, 154)),
-    (0.45, (226, 108, 157)),
-    (0.75, (212, 103, 151)),
-    (1.00, (201, 99, 146)),
+    (0.00, (238, 96, 156)),
+    (0.45, (226, 106, 157)),
+    (0.75, (212, 100, 150)),
+    (1.00, (198, 94, 144)),
 ]
 DRAFT_PINK_STROKE_L2_STOPS: list[tuple[float, tuple[int, int, int]]] = [
     (0.00, (234, 106, 157)),
     (0.50, (204, 85, 136)),
-    (1.00, (187, 68, 119)),
+    (1.00, (186, 66, 118)),
 ]
 
 
@@ -1696,7 +1733,7 @@ def _measure_line1(
     font_main = ImageFont.truetype(str(font_path), size1)
     b_cap = draw.textbbox((0, 0), "H", font=font_main, stroke_width=0, anchor="ls")
     cap_h = b_cap[3] - b_cap[1]
-    stroke_main = max(5, int(round(cap_h * 0.105)))
+    stroke_main = max(5, int(round(cap_h * 0.090)))
     b_main = draw.textbbox((0, 0), main_part, font=font_main, stroke_width=stroke_main, anchor="ls")
     w_main = b_main[2] - b_main[0]
     h_main = b_main[3] - b_main[1]
@@ -1706,7 +1743,7 @@ def _measure_line1(
         font_tag = ImageFont.truetype(str(font_path), size_tag)
         b_tag_cap = draw.textbbox((0, 0), "H", font=font_tag, stroke_width=0, anchor="ls")
         tag_cap_h = b_tag_cap[3] - b_tag_cap[1]
-        stroke_tag = max(4, int(round(tag_cap_h * 0.105)))
+        stroke_tag = max(4, int(round(tag_cap_h * 0.090)))
         b_tag = draw.textbbox((0, 0), tag_part, font=font_tag, stroke_width=stroke_tag, anchor="ls")
         w_tag = b_tag[2] - b_tag[0]
         h_tag = b_tag[3] - b_tag[1]
@@ -1761,7 +1798,7 @@ def _measure_line2(
     font2 = ImageFont.truetype(str(font_path), size2)
     b_cap = draw.textbbox((0, 0), "H", font=font2, stroke_width=0, anchor="ls")
     cap_h = b_cap[3] - b_cap[1]
-    stroke2 = max(4, int(round(cap_h * 0.165)))
+    stroke2 = max(4, int(round(cap_h * 0.19)))
     b2 = draw.textbbox((0, 0), line2, font=font2, stroke_width=stroke2, anchor="ls")
     return {
         "font": font2,
@@ -1791,7 +1828,7 @@ def render_draft_png(
     scale = 2
     hi_w = width * scale
     hi_h = height * scale
-    base_horiz_scale = 1.0 if _is_narrow_font(font_path) else 0.86
+    base_horiz_scale = 1.0
 
     canvas = Image.new("RGBA", (hi_w, hi_h), (0, 0, 0, 0))
     measure = ImageDraw.Draw(canvas)
@@ -1817,9 +1854,9 @@ def render_draft_png(
         stroke_l1_stops = DRAFT_GOLDEN_STROKE_L1_STOPS
         stroke_l2_stops = DRAFT_GOLDEN_STROKE_L2_STOPS
 
-    # Round 5 Candidate B: lock Line 1 inner cap-height (~52px at 1x) across fonts and squeeze width first
-    max_w1 = int(hi_w * (0.91 if width <= 256 else 0.94))
-    min_squeeze1 = 0.80
+    # Round 6A: lock Line 1 inner cap-height (~52px at 1x) at natural 1.0x width, squeezing width only when needed
+    max_w1 = int(hi_w * (0.93 if width <= 256 else 0.94))
+    min_squeeze1 = 0.74
     size1 = _solve_font_size_for_cap_height(measure, font_path, hi_h * 0.40625, min_size=28)
     m1 = _measure_line1(measure, main_part, tag_part, font_path, size1)
     while size1 > 24:
@@ -1830,12 +1867,12 @@ def render_draft_png(
     eff_w1 = m1["total_w"] * base_horiz_scale
     horiz_scale1 = base_horiz_scale * min(1.0, max_w1 / max(1.0, eff_w1))
 
-    min_top1 = max(8.0, hi_h * 0.032)
+    min_top1 = max(7.0, hi_h * 0.028)
 
     if line2:
-        max_w2 = int(hi_w * (0.91 if width <= 256 else 0.94))
-        min_squeeze2 = 0.82
-        target_cap2 = min(hi_h * 0.133, m1["cap_h"] * 0.33)
+        max_w2 = int(hi_w * (0.93 if width <= 256 else 0.94))
+        min_squeeze2 = 0.72
+        target_cap2 = min(hi_h * 0.15625, m1["cap_h"] * 0.39)
         size2 = _solve_font_size_for_cap_height(measure, font_path, target_cap2, min_size=18)
         m2 = _measure_line2(measure, line2, font_path, size2)
         while size2 > 16:
@@ -1844,18 +1881,18 @@ def render_draft_png(
             size2 -= 2
             m2 = _measure_line2(measure, line2, font_path, size2)
 
-        # Baseline-anchored Crunchyroll vertical grid with collision and zero-clipping guards
-        baseline_y1 = float(int(round(hi_h * 0.48)))
+        # Baseline-anchored Crunchyroll vertical grid matching Image 4 (L1 ~3..64px, L2 ~83..113px)
+        baseline_y1 = float(int(round(hi_h * 0.468)))
         if baseline_y1 + m1["top_rel"] < min_top1:
             baseline_y1 = min_top1 - m1["top_rel"]
 
-        min_gap = max(11.0, hi_h * 0.044)
-        max_bot2 = hi_h - max(21.0, hi_h * 0.082)
+        min_gap = max(10.0, hi_h * 0.040)
+        max_bot2 = hi_h - max(12.0, hi_h * 0.048)
 
         def _place_line2(cur_m2: dict[str, Any]) -> tuple[float, float]:
             b2_cur = cur_m2["bbox"]
             y1 = baseline_y1
-            y2 = hi_h * 0.692 + cur_m2["stroke"] + cur_m2["cap_h"]
+            y2 = hi_h * 0.655 + cur_m2["stroke"] + cur_m2["cap_h"]
             if y2 + b2_cur[3] > max_bot2:
                 y2 = max_bot2 - b2_cur[3]
             l1_bot = y1 + m1["bot_rel"]
@@ -1871,7 +1908,6 @@ def render_draft_png(
             return y1, y2
 
         baseline_y1_adj, baseline_y2 = _place_line2(m2)
-        # Cross-font safety net: if an ultra-tall diacritic font still falls below min_gap, gently step down size2
         while (baseline_y2 + m2["bbox"][1]) - (baseline_y1_adj + m1["bot_rel"]) < min_gap and size2 > 18:
             size2 -= 2
             m2 = _measure_line2(measure, line2, font_path, size2)
@@ -1922,18 +1958,17 @@ def render_draft_png(
             fill_stops=fill_stops,
             solid_fill_rgb=None,
             stroke_stops=stroke_l1_stops,
-            shadow_offset=(3, 5),
-            shadow_blur=3.6,
-            shadow_opacity=0.48,
+            shadow_offset=(2, 4),
+            shadow_blur=2.8,
+            shadow_opacity=0.45,
             white_outer_glow=False,
             horiz_scale=horiz_scale1,
         )
-        _composite_centered_x(canvas, line1_layer)
 
-        # Build Line 2 masks (pure white fill + Crunchyroll-matched gradient stroke + soft white outer glow)
+        # Build Line 2 masks (pure white fill + Crunchyroll gradient stroke + wide edge-feathered white cloud halo)
         w2 = m2["w"]
         b2 = m2["bbox"]
-        buf_w2 = max(hi_w, w2 + 80)
+        buf_w2 = max(hi_w, w2 + 120)
         mask2_outer = Image.new("L", (buf_w2, hi_h), 0)
         mask2_inner = Image.new("L", (buf_w2, hi_h), 0)
         d2_out = ImageDraw.Draw(mask2_outer)
@@ -1950,6 +1985,20 @@ def render_draft_png(
         )
         d2_in.text(pos2, line2, font=m2["font"], fill=255, stroke_width=0, anchor="ls")
 
+        glow_canvas = Image.new("RGBA", (hi_w, hi_h), (0, 0, 0, 0))
+        dilated = mask2_outer.filter(ImageFilter.MaxFilter(size=9))
+        glow_mask = dilated.filter(ImageFilter.GaussianBlur(radius=10.5))
+        glow_mask = glow_mask.point(lambda a: min(255, int(round(a * (175.0 / 255.0)))))
+        glow_layer = Image.new("RGBA", (buf_w2, hi_h), (255, 255, 255, 0))
+        glow_layer.putalpha(glow_mask)
+        if horiz_scale2 < 0.999:
+            glow_layer = glow_layer.resize(
+                (max(1, int(round(buf_w2 * horiz_scale2))), hi_h),
+                Image.Resampling.LANCZOS,
+            )
+        _composite_centered_x(glow_canvas, glow_layer)
+        glow_canvas.putalpha(_apply_edge_feather(glow_canvas.getchannel("A"), margin_px=4, ramp_px=10))
+
         line2_layer = _render_mask_styled_line(
             buf_size=(buf_w2, hi_h),
             mask_outer=mask2_outer,
@@ -1960,9 +2009,13 @@ def render_draft_png(
             shadow_offset=(0, 0),
             shadow_blur=0.0,
             shadow_opacity=0.0,
-            white_outer_glow=True,
+            white_outer_glow=False,
             horiz_scale=horiz_scale2,
         )
+
+        # Composite order: L2 luminous white halo (back) -> L1 Character Name -> L2 crisp VA: text
+        canvas.alpha_composite(glow_canvas)
+        _composite_centered_x(canvas, line1_layer)
         _composite_centered_x(canvas, line2_layer)
     else:
         buf_w1 = max(hi_w, int(m1["total_w"]) + 80)
@@ -2007,9 +2060,9 @@ def render_draft_png(
             fill_stops=fill_stops,
             solid_fill_rgb=None,
             stroke_stops=stroke_l1_stops,
-            shadow_offset=(3, 5),
-            shadow_blur=3.6,
-            shadow_opacity=0.48,
+            shadow_offset=(2, 4),
+            shadow_blur=2.8,
+            shadow_opacity=0.45,
             white_outer_glow=False,
             horiz_scale=horiz_scale1,
         )
