@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline unit tests for tools/name_localization/ Round 3 pipeline."""
+"""Offline unit tests for tools/name_localization/ Round 4 pipeline."""
 
 from __future__ import annotations
 
@@ -114,9 +114,25 @@ def create_fixture_db(db_path: Path) -> None:
         (114001, 2, "Rin (Ranger)", "RinRangerJP", 101101, "小岩井ことり"),
         (112501, 3, "Rin (IM@S CG)", "RinImasJP", 112501, "福原綾香"),
         (129901, 3, "Uzuki (IM@S CG)", "UzukiImasJP", 129901, "大橋彩香"),
-        # Duo 18xx isolation + M・A・O protection test
-        (180101, 3, "Pecorine & Kokkoro", "PecoKokkoroJP", 180101, "M・A・O・伊藤美来"),
+        # Duo detection follows explicit names, not Princess Form ID ranges.
+        (180101, 3, "Hiyori", "ヒヨリ", 180101, "東山奈央"),
+        (180201, 3, "Yui", "ユイ", 180201, "種田梨沙"),
+        (180301, 3, "Rei", "レイ", 180301, "早見沙織"),
         (180401, 3, "Pecorine (Princess)", "ペコリーヌ（プリンセス）", 180401, "M・A・O"),
+        (180501, 3, "Kokkoro", "コッコロ", 180501, "伊藤美来"),
+        (180601, 3, "Kyaru", "キャル", 180601, "立花理香"),
+        (180701, 3, "Anne & Grea", "アン＆グレア", 180701, "日笠陽子、福原綾香"),
+        (170101, 3, "Anne and Grea", "アン＆グレア", 170101, "日笠陽子、福原綾香"),
+        (181201, 3, "Sheffy", "シェフィ", 181201, ""),
+        # Locked names are base-name overrides and carry through alt suffixes.
+        (136901, 3, "Rurui", "ルルィ", 136901, ""),
+        (134701, 3, "Ho-oh", "ホウオウ", 134701, ""),
+        (180801, 3, "Misogi & Mimi & Kyoka", "ミソギ＆ミミ＆キョウカ", 180801, ""),
+        (126001, 3, "Qulia", "クリア", 126001, ""),
+        (135301, 3, "Qulia (Summer)", "クリア（サマー）", 126001, ""),
+        (132301, 3, "Louise-Marie", "ルイズマリー", 132301, ""),
+        (139901, 3, "Louise-Marie (Summer)", "ルイズマリー（サマー）", 132301, ""),
+        (145001, 3, "Kyoka (Summer)", "キョウカ（サマー）", 145001, ""),
         # JP-only missing character with 2 alts (master-once grouping test + FALLBACK_VA_MAP test)
         (140101, 3, "Lyrael", "LyraelJP", 140101, "河瀬茉希"),
         (140201, 3, "Lyrael (Summer)", "LyraelSummerJP", 140101, "河瀬茉希"),
@@ -228,8 +244,9 @@ class TestNameLocalizer(unittest.TestCase):
             (1140, 256, 128, pink_rgba),  # Rin (Ranger) exact match Rin Pink
             (1125, 256, 128, gold_rgba),  # Rin (IM@S CG) existing in [Colab]
             (1299, 256, 128, gold_rgba),  # Uzuki (IM@S CG) missing master in [Colab]
-            (1801, 512, 128, gold_rgba),  # Duo missing master in [Duo]
-            (1804, 512, 128, gold_rgba),  # Pecorine (Princess) Duo slot with VA M・A・O
+            (1801, 512, 128, gold_rgba),  # Solo Hiyori Princess Form
+            (1804, 512, 128, gold_rgba),  # Solo Pecorine Princess Form
+            (1807, 512, 128, gold_rgba),  # Genuine name-marked duo
             (1401, 256, 128, gold_rgba),  # Lyrael missing master #1
             (1402, 256, 128, gold_rgba),  # Lyrael missing master #2
             (1185, 256, 128, gold_rgba),  # Karin missing master (excluded from draft render)
@@ -272,7 +289,10 @@ class TestNameLocalizer(unittest.TestCase):
         self.assertEqual(by_id[1299].bucket, nl.BUCKET_MISSING_MASTER)
         self.assertEqual(by_id[1299].folder_name, "[Colab]")
         self.assertEqual(by_id[1801].bucket, nl.BUCKET_MISSING_MASTER)
-        self.assertEqual(by_id[1801].folder_name, "[Duo]")
+        self.assertEqual(by_id[1801].folder_name, "Hiyori")
+        self.assertEqual(by_id[1804].bucket, nl.BUCKET_EXACT_MATCH)
+        self.assertEqual(by_id[1804].folder_name, "Pecorine")
+        self.assertEqual(by_id[1807].folder_name, "[Duo]")
         self.assertEqual(by_id[1804].voice_en, "M・A・O")
         self.assertEqual(by_id[1401].bucket, nl.BUCKET_MISSING_MASTER)
         self.assertEqual(by_id[1401].voice_en, "Maki Kawase")
@@ -411,6 +431,34 @@ class TestNameLocalizer(unittest.TestCase):
         self.assertEqual(nl.translate_va_name("ファイルーズあい", va_map), "Fairouz Ai")
         self.assertEqual(nl.translate_va_name("伊藤美来/市ノ瀬加那", va_map), "Miku Ito & Kana Ichinose")
         self.assertEqual(nl.translate_va_name("伊藤美来、大橋彩香、洲崎綾", va_map), "Miku Ito, Ayaka Ohashi & Aya Suzaki")
+        self.assertEqual(
+            nl.translate_va_name(
+                "日笠陽子、福原綾香",
+                {"日笠陽子、福原綾香": "Yōko Hikasa, Ayaka Fukuhara"},
+            ),
+            "Yōko Hikasa & Ayaka Fukuhara",
+        )
+        self.assertEqual(nl.FALLBACK_VA_MAP["大久保瑠美"], "Rumi Ōkubo")
+        self.assertEqual(nl.FALLBACK_VA_MAP["桑島法子"], "Hōko Kuwashima")
+        self.assertEqual(nl.translate_va_name("大久保瑠美", nl.FALLBACK_VA_MAP), "Rumi Ōkubo")
+        self.assertEqual(nl.translate_va_name("桑島法子", nl.FALLBACK_VA_MAP), "Hōko Kuwashima")
+
+    def test_duo_detection_and_locked_character_name_overrides(self) -> None:
+        records, _ = nl.load_master_db(self.db_path, set(), {})
+        for texture_id in (1801, 1802, 1803, 1804, 1805, 1806, 1812):
+            self.assertFalse(records[texture_id].is_duo, f"{texture_id} should be a solo Princess Form")
+        self.assertTrue(records[1807].is_duo)
+        self.assertTrue(records[1701].is_duo)  # JP ＆ marker outside the 18xx range
+
+        self.assertEqual(records[1369].base_character, "Lului")
+        self.assertEqual(records[1369].folder_name, "Lului")
+        self.assertEqual(records[1347].base_character, "Ho-oh")
+        self.assertEqual(records[1808].unit_name, "Misogi & Mimi & Kyouka")
+        self.assertEqual(records[1260].base_character, "Quria")
+        self.assertEqual(records[1353].base_character, "Quria")
+        self.assertEqual(records[1323].base_character, "Louise Marie")
+        self.assertEqual(records[1399].base_character, "Louise Marie")
+        self.assertEqual(records[1450].base_character, "Kyouka")
 
     @unittest.skipUnless(nl.PIL_AVAILABLE, "Pillow is not installed")
     def test_render_draft_line2_white_outer_glow_and_inline_tag(self) -> None:
@@ -439,6 +487,34 @@ class TestNameLocalizer(unittest.TestCase):
                     if r >= 235 and g >= 235 and b >= 235 and 10 <= a <= 230:
                         glow_pixels += 1
             self.assertGreater(glow_pixels, 20, "Expected soft white outer glow pixels behind Line 2 VA:")
+
+    @unittest.skipUnless(nl.PIL_AVAILABLE, "Pillow is not installed")
+    def test_draft_font_renders_macrons_without_clipping(self) -> None:
+        font_path = nl.resolve_draft_font()
+        if font_path is None:
+            self.skipTest("No TrueType font available on this system")
+        font = nl.ImageFont.truetype(str(font_path), 36)
+        for macron, plain in (("Ō", "O"), ("ō", "o"), ("Ū", "U"), ("ū", "u")):
+            self.assertNotEqual(tuple(font.getmask(macron)), tuple(font.getmask(plain)))
+
+        out_path = self.work_dir / "macron_test/chara_name_1393.png"
+        nl.render_draft_png(
+            text="Ōō Ūū",
+            width=512,
+            height=128,
+            style=nl.STYLE_GOLDEN,
+            font_path=font_path,
+            dst_path=out_path,
+            va_text="Rumi Ōkubo & Hōko Kuwashima",
+        )
+        with nl.Image.open(out_path) as img:
+            bounds = img.convert("RGBA").getchannel("A").getbbox()
+            self.assertIsNotNone(bounds)
+            left, top, right, bottom = bounds
+            self.assertGreater(left, 0)
+            self.assertGreater(top, 0)
+            self.assertLess(right, img.width)
+            self.assertLess(bottom, img.height)
 
     @unittest.skipUnless(nl.PIL_AVAILABLE, "Pillow is not installed")
     def test_idempotent_regeneration_and_validation(self) -> None:
@@ -494,12 +570,12 @@ class TestNameLocalizer(unittest.TestCase):
         miss_count = val.verify_missing_masters(self.root, self.work_dir, self.jp_dir, manifest_rows)
         draft_count = val.verify_draft_rendered(self.root, self.work_dir, self.jp_dir, manifest_rows)
 
-        self.assertEqual(va_checked, 6)  # 4 EXACT_MATCH + 2 NEEDS_RECOLOR
-        self.assertEqual(gen_count, 4)
-        self.assertEqual(padded_gen_count, 1)
+        self.assertEqual(va_checked, 7)  # 5 EXACT_MATCH + 2 NEEDS_RECOLOR
+        self.assertEqual(gen_count, 5)
+        self.assertEqual(padded_gen_count, 2)
         self.assertEqual(rec_count, 2)
         self.assertEqual(padded_rec_count, 1)
-        self.assertEqual(miss_count, 9)  # 1395, 1393, 1299, 1801, 1804, 1401, 1402, 1185, 1129
+        self.assertEqual(miss_count, 9)  # 1395, 1393, 1299, 1801, 1807, 1401, 1402, 1185, 1129
         self.assertEqual(draft_count, 8)  # 9 missing masters minus Karin (1185)
 
         previews_dir = self.work_dir / "reports/previews"

@@ -121,13 +121,13 @@ FALLBACK_VA_MAP: dict[str, str] = {
     "河瀬茉希": "Maki Kawase",
     "花井美春": "Miharu Hanai",
     "富田美憂": "Miyu Tomita",
-    "大久保瑠美": "Rumi Okubo",
+    "大久保瑠美": "Rumi Ōkubo",
     "長縄まりあ": "Maria Naganawa",
     "石見舞菜香": "Manaka Iwami",
     "関根明良": "Akira Sekine",
     "立花日菜": "Hina Tachibana",
     "坂本真綾": "Maaya Sakamoto",
-    "桑島法子": "Houko Kuwashima",
+    "桑島法子": "Hōko Kuwashima",
     "篠田みなみ": "Minami Shinoda",
     "豊田萌絵": "Moe Toyota",
     "若山詩音": "Shion Wakayama",
@@ -136,6 +136,17 @@ FALLBACK_VA_MAP: dict[str, str] = {
     "釘宮理恵": "Rie Kugimiya",
     "ファイルーズあい": "Fairouz Ai",
     "田中理恵": "Rie Tanaka",
+}
+
+# Canonical fan spellings keyed by normalized base character name so seasonal
+# and future alt units inherit the same spelling without relying on texture IDs.
+CHARACTER_NAME_OVERRIDES: dict[str, str] = {
+    "rurui": "Lului",
+    "ho-oh": "Ho-oh",
+    "misogi & mimi & kyoka": "Misogi & Mimi & Kyouka",
+    "qulia": "Quria",
+    "louise-marie": "Louise Marie",
+    "kyoka": "Kyouka",
 }
 
 
@@ -365,18 +376,19 @@ def resolve_character_identity(
     known_collab_names: set[str],
     preferred_folder_map: dict[str, str],
     force_collab_homonym: bool = False,
+    unit_name_jp: str = "",
 ) -> tuple[str, str, str, bool, bool]:
     """Return (base_character, character_key, folder_name, is_collab, is_duo).
 
     Strips seasonal/costume parentheticals while protecting collab characters
     (for example Rin vs. Rin (IM@S CG), Maho vs. Maho (Garupan)), voice-split
-    homonyms, and multi-character duo units (18xx or '&').
+    homonyms, and multi-character duo units identified by name delimiters.
     """
-    raw = unit_name.strip()
+    raw = canonicalize_character_name(unit_name.strip())
     if not raw:
         return "", f"unknown::{texture_id}", "Unknown", False, False
 
-    is_duo = (1800 <= texture_id < 1900) or ("&" in raw) or ("\uFF06" in raw)
+    is_duo = has_duo_marker(raw) or has_duo_marker(unit_name_jp)
     if is_duo:
         norm = raw.casefold()
         return raw, f"duo::{norm}", "[Duo]", False, True
@@ -397,6 +409,27 @@ def resolve_character_identity(
 
     folder = preferred_folder_map.get(base_lower, sanitize_folder_name(base))
     return base, f"chara::{base_lower}", folder, False, False
+
+
+def has_duo_marker(name: str) -> bool:
+    """Return whether a unit name explicitly joins multiple characters."""
+    return "&" in name or "\uFF06" in name
+
+
+def canonicalize_character_name(name: str) -> str:
+    """Apply locked fan spellings to a character base while retaining alt tags."""
+    text = name.strip()
+    if not text:
+        return text
+    # Master databases can join ambiguous values with this delimiter.
+    if " | " in text:
+        return " | ".join(canonicalize_character_name(part) for part in text.split(" | "))
+    match = PAREN_SUFFIX_RE.search(text)
+    base = text[: match.start()].strip() if match else text
+    canonical = CHARACTER_NAME_OVERRIDES.get(base.casefold())
+    if canonical is None:
+        return text
+    return f"{canonical} {match.group(0)}" if match else canonical
 
 
 def open_sqlite_readonly(db_path: Path) -> sqlite3.Connection:
@@ -481,7 +514,13 @@ def load_master_db(
         orig_ids = tuple(
             sorted({int(r["original_unit_id"]) for r in candidates if r["original_unit_id"]})
         )
-        names = sorted({str(r["unit_name"] or "").strip() for r in candidates if r["unit_name"]})
+        names = sorted(
+            {
+                canonicalize_character_name(str(r["unit_name"] or "").strip())
+                for r in candidates
+                if r["unit_name"]
+            }
+        )
         jp_names = sorted(
             {str(r["unit_name_jp"] or "").strip() for r in candidates if r["unit_name_jp"]}
         )
@@ -550,7 +589,7 @@ def load_master_db(
 
         voice_jp = voices[0] if voices else ""
         norm_voice = normalize_voice_jp(voice_jp)
-        is_duo = (1800 <= texture_id < 1900) or ("&" in unit_name) or ("\uFF06" in unit_name)
+        is_duo = has_duo_marker(unit_name) or any(has_duo_marker(name) for name in jp_names)
         has_paren = bool(PAREN_SUFFIX_RE.search(unit_name))
         stripped_key = PAREN_SUFFIX_RE.sub("", unit_name).strip().casefold()
 
@@ -603,6 +642,7 @@ def load_master_db(
             known_collab_names=known_collab_names,
             preferred_folder_map=preferred_folder_map,
             force_collab_homonym=force_homonym,
+            unit_name_jp=item["unit_name_jp"],
         )
 
         records[texture_id] = UnitRecord(
@@ -806,10 +846,10 @@ def translate_va_name(voice_jp: str, va_map: dict[str, str]) -> str:
         return "M・A・O"
 
     if raw in va_map:
-        return va_map[raw]
+        return normalize_va_delimiters(va_map[raw])
     compact_full = re.sub(r"[\s\u3000]+", "", raw)
     if compact_full in va_map:
-        return va_map[compact_full]
+        return normalize_va_delimiters(va_map[compact_full])
 
     parts = [p.strip() for p in VA_SPLIT_RE.split(protected) if p.strip()]
     if not parts:
@@ -835,6 +875,18 @@ def translate_va_name(voice_jp: str, va_map: dict[str, str]) -> str:
     if len(translated) == 2:
         return f"{translated[0]} & {translated[1]}"
     return ", ".join(translated[:-1]) + f" & {translated[-1]}"
+
+
+def normalize_va_delimiters(voice_en: str) -> str:
+    """Format a translated multi-VA list consistently as A & B / A, B & C."""
+    protected = MAO_RE.sub(MAO_SENTINEL, (voice_en or "").strip())
+    parts = [part.strip() for part in re.split(r"\s*(?:,|&)\s*", protected) if part.strip()]
+    parts = [part.replace(MAO_SENTINEL, "M・A・O") for part in parts]
+    if len(parts) < 2:
+        return parts[0] if parts else ""
+    if len(parts) == 2:
+        return f"{parts[0]} & {parts[1]}"
+    return ", ".join(parts[:-1]) + f" & {parts[-1]}"
 
 
 def _circular_mean_deg(angles_deg: Iterable[float]) -> float:
