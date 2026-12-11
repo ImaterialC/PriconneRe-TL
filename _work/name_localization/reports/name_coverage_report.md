@@ -1,6 +1,6 @@
 # Name Texture Localization Coverage Report
 
-- Generated: `2026-12-11 19:31:59 UTC`
+- Generated: `2026-12-11 20:34:07 UTC`
 - Mode: `APPLY`
 - Pillow available: `True`
 - Total JP datamined textures scanned: **352**
