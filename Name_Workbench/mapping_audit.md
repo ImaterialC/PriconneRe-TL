@@ -25,9 +25,8 @@ Hue-band counts include sufficiently saturated, non-transparent pixels. This is 
 
 | Palette classification | Files |
 |---|---:|
-| DOWNLOAD_ERROR | 5 |
-| GOLDEN | 71 |
-| PINK | 52 |
+| GOLDEN | 75 |
+| PINK | 53 |
 
 ## Character Coverage Matrix
 
@@ -65,7 +64,7 @@ Hue-band counts include sufficiently saturated, non-transparent pixels. This is 
 | Ayane (Explorer) | 0 | 1 | 0 | 0 | 0 |
 | Ayumi | 1 | 0 | 1 | 0 | 0 |
 | Ayumi (Phantom Thief) | 0 | 1 | 0 | 0 | 0 |
-| Ayumi (Wonderland) | 1 | 0 | 0 | 0 | 1 |
+| Ayumi (Wonderland) | 1 | 0 | 1 | 0 | 0 |
 | Chieru | 0 | 1 | 0 | 1 | 0 |
 | Chieru (School Festival) | 0 | 1 | 0 | 0 | 0 |
 | Chieru (Winter) | 0 | 1 | 0 | 0 | 0 |
@@ -264,8 +263,8 @@ Hue-band counts include sufficiently saturated, non-transparent pixels. This is 
 | Nozomi (Liberator) | 0 | 1 | 0 | 0 | 0 |
 | Nozomi (Summer) | 0 | 1 | 0 | 0 | 0 |
 | Pecorine | 1 | 0 | 1 | 0 | 0 |
-| Pecorine (Astraea) | 0 | 1 | 0 | 0 | 1 |
-| Pecorine (Christmas) | 0 | 1 | 0 | 0 | 1 |
+| Pecorine (Astraea) | 0 | 1 | 0 | 1 | 0 |
+| Pecorine (Christmas) | 0 | 1 | 0 | 1 | 0 |
 | Pecorine (New Year) | 0 | 1 | 0 | 1 | 0 |
 | Pecorine (Overload) | 0 | 1 | 0 | 0 | 0 |
 | Pecorine (Princess) | 0 | 1 | 0 | 0 | 0 |
@@ -295,7 +294,7 @@ Hue-band counts include sufficiently saturated, non-transparent pixels. This is 
 | Rino | 0 | 1 | 0 | 1 | 0 |
 | Rino (Christmas) | 0 | 1 | 0 | 0 | 0 |
 | Rino (New Year) | 0 | 1 | 0 | 0 | 0 |
-| Rino (Wonderland) | 0 | 1 | 0 | 0 | 1 |
+| Rino (Wonderland) | 0 | 1 | 0 | 1 | 0 |
 | Riri (Fallen) | 0 | 1 | 0 | 0 | 0 |
 | Riri (Summer) | 0 | 1 | 0 | 0 | 0 |
 | Riri (Valkyria) | 0 | 1 | 0 | 0 | 0 |
@@ -306,7 +305,7 @@ Hue-band counts include sufficiently saturated, non-transparent pixels. This is 
 | Rurui | 0 | 1 | 0 | 0 | 0 |
 | Sakura | 0 | 1 | 0 | 0 | 0 |
 | Saren | 0 | 1 | 0 | 1 | 0 |
-| Saren (Christmas) | 0 | 1 | 0 | 0 | 1 |
+| Saren (Christmas) | 0 | 1 | 0 | 1 | 0 |
 | Saren (Gunner) | 0 | 1 | 0 | 0 | 0 |
 | Saren (New Year) | 0 | 1 | 0 | 0 | 0 |
 | Saren (Salasaria) | 0 | 1 | 0 | 0 | 0 |
