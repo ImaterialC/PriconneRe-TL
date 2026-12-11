@@ -47,9 +47,15 @@ except ImportError:
 
 CHARA_NAME_RE = re.compile(r"^chara_name_(\d+)\.png$", re.IGNORECASE)
 PAREN_SUFFIX_RE = re.compile(r"\s*[\(\uFF08]([^\)\uFF09]+)[\)\uFF09]\s*$")
+GARUPAN_TAG_RE = re.compile(
+    r"\s*[\(\uFF08]\s*(?:garupan|girls\s*(?:und|&)\s*panzer|ガルパン)\s*[\)\uFF09]\s*$",
+    re.IGNORECASE,
+)
 INVALID_FS_CHARS_RE = re.compile(r'[<>:"/\\|?*]+')
 VA_SPLIT_RE = re.compile(r"\s*[・/／、,&＆]\s*")
 VA_PREFIX_RE = re.compile(r"^(?:CV|VA)\s*[:：]\s*", re.IGNORECASE)
+MAO_RE = re.compile(r"[MＭ]\s*[・･]\s*[AＡ]\s*[・･]\s*[OＯ]")
+MAO_SENTINEL = "__PROTECTED_MAO_TOKEN__"
 
 # Parenthetical tags that denote a distinct collaboration character rather than
 # a seasonal/costume variant of an existing Princess Connect character.
@@ -66,9 +72,20 @@ COLLAB_SUFFIX_MARKERS = (
     "love live",
     "konosuba",
     "danmachi",
+    "garupan",
+    "gup",
+    "girls und panzer",
+    "girls & panzer",
+    "ガルパン",
+    "uma",
+    "umamusume",
+    "ウマ娘",
     "collab",
     "colab",
 )
+
+# Short ASCII markers that must match whole words to avoid false positives (e.g., "human").
+WORD_BOUNDARY_COLLAB_MARKERS = frozenset({"gup", "uma"})
 
 # Directories inside src/.../Name/ excluded from active release builds in
 # .github/workflows/release.yml (-xr!New folder, [Dump], Template).
@@ -91,12 +108,35 @@ LUT_S_BINS = 16
 ALIGN_MAX_SHIFT = 2
 ALIGN_MIN_ALPHA_IOU = 0.80
 
-# Round 2 draft rendering defaults
+# Round 2/3 draft rendering defaults
 DEFAULT_EXCLUDED_DRAFT_IDS: frozenset[int] = frozenset({1185})
 VA_LOCAL_REL_PATH = Path("src/BepInEx/Translation/en/Text/Character/2_Voice Actress.txt")
 VA_REMOTE_HOST = "raw.githubusercontent.com"
 VA_REMOTE_REPO = "ImaterialC/PriconneRe-TL"
 VA_REMOTE_REF = "master"
+
+# Fallback English romanizations for JP voice actresses not yet present in
+# 2_Voice Actress.txt so Draft_Rendered/ contains zero untranslated kanji/kana.
+FALLBACK_VA_MAP: dict[str, str] = {
+    "河瀬茉希": "Maki Kawase",
+    "花井美春": "Miharu Hanai",
+    "富田美憂": "Miyu Tomita",
+    "大久保瑠美": "Rumi Okubo",
+    "長縄まりあ": "Maria Naganawa",
+    "石見舞菜香": "Manaka Iwami",
+    "関根明良": "Akira Sekine",
+    "立花日菜": "Hina Tachibana",
+    "坂本真綾": "Maaya Sakamoto",
+    "桑島法子": "Houko Kuwashima",
+    "篠田みなみ": "Minami Shinoda",
+    "豊田萌絵": "Moe Toyota",
+    "若山詩音": "Shion Wakayama",
+    "水橋かおり": "Kaori Mizuhashi",
+    "皆川純子": "Junko Minagawa",
+    "釘宮理恵": "Rie Kugimiya",
+    "ファイルーズあい": "Fairouz Ai",
+    "田中理恵": "Rie Tanaka",
+}
 
 
 @dataclass(frozen=True)
@@ -182,6 +222,7 @@ class TriageDecision:
     reason: str
     source_en_path: Optional[Path] = None
     source_en_style: str = ""
+    source_en_voice_jp: str = ""
     output_path: Optional[Path] = None
     applied: bool = False
     recolored: bool = False
@@ -267,6 +308,19 @@ def parse_id_list(values: Optional[Iterable[str]]) -> set[int]:
     return result
 
 
+def normalize_voice_jp(voice: str) -> str:
+    """Normalize Japanese VA string for deterministic parity comparisons."""
+    cleaned = VA_PREFIX_RE.sub("", (voice or "").strip())
+    return re.sub(r"[\s\u3000]+", "", cleaned).casefold()
+
+
+def voices_conflict(voice_a: str, voice_b: str) -> bool:
+    """Return True when two non-empty voice_jp strings disagree."""
+    norm_a = normalize_voice_jp(voice_a)
+    norm_b = normalize_voice_jp(voice_b)
+    return bool(norm_a and norm_b and norm_a != norm_b)
+
+
 def sanitize_folder_name(name: str) -> str:
     """Produce a safe, normalized cross-platform folder name."""
     cleaned = INVALID_FS_CHARS_RE.sub("_", name).strip().strip(".")
@@ -277,16 +331,46 @@ def sanitize_folder_name(name: str) -> str:
     return cleaned
 
 
+def _matches_collab_suffix(suffix_lower: str) -> bool:
+    """Check whether a parenthetical suffix denotes a collaboration franchise."""
+    if not suffix_lower:
+        return False
+    for marker in COLLAB_SUFFIX_MARKERS:
+        if marker in WORD_BOUNDARY_COLLAB_MARKERS:
+            if re.search(rf"(?<![a-z0-9]){re.escape(marker)}(?![a-z0-9])", suffix_lower):
+                return True
+        elif marker in suffix_lower:
+            return True
+    return False
+
+
+def format_draft_display_name(record: UnitRecord) -> str:
+    """Format Line 1 draft display text, normalizing Garupan collab tags to (GuP).
+
+    Preserves franchise tags carried in master.db (e.g. Maho (Garupan) -> Maho (GuP),
+    Rin (IM@S CG) -> Rin (IM@S CG)) and never adds a tag to non-colliding collab units
+    whose master.db name has no franchise tag (e.g. Miho).
+    """
+    text = (record.base_character or record.unit_name).strip()
+    if not text:
+        return "Unknown"
+    if record.is_collab and GARUPAN_TAG_RE.search(text):
+        return GARUPAN_TAG_RE.sub(" (GuP)", text).strip()
+    return text
+
+
 def resolve_character_identity(
     unit_name: str,
     texture_id: int,
     known_collab_names: set[str],
     preferred_folder_map: dict[str, str],
+    force_collab_homonym: bool = False,
 ) -> tuple[str, str, str, bool, bool]:
     """Return (base_character, character_key, folder_name, is_collab, is_duo).
 
     Strips seasonal/costume parentheticals while protecting collab characters
-    (for example Rin vs. Rin (IM@S CG)) and multi-character duo units (18xx or '&').
+    (for example Rin vs. Rin (IM@S CG), Maho vs. Maho (Garupan)), voice-split
+    homonyms, and multi-character duo units (18xx or '&').
     """
     raw = unit_name.strip()
     if not raw:
@@ -301,8 +385,7 @@ def resolve_character_identity(
     suffix = match.group(1).strip() if match else ""
     suffix_lower = suffix.casefold()
 
-    is_collab_suffix = any(marker in suffix_lower for marker in COLLAB_SUFFIX_MARKERS)
-    if is_collab_suffix:
+    if force_collab_homonym or _matches_collab_suffix(suffix_lower):
         base = raw
         return base, f"collab::{base.casefold()}", "[Colab]", True, False
 
@@ -335,7 +418,13 @@ def load_master_db(
     known_collab_names: set[str],
     preferred_folder_map: dict[str, str],
 ) -> tuple[dict[int, UnitRecord], list[dict[str, Any]]]:
-    """Load and validate unit_data and unit_profile metadata (including voice) from master.db."""
+    """Load and validate unit_data and unit_profile metadata (including voice) from master.db.
+
+    Performs automatic voice-driven homonym isolation: if a parenthetical unit
+    shares its stripped base name with another unit carrying a different non-empty
+    voice_jp (e.g., 1393 Maho (Garupan) vs. 1010 Maho), it is classified as a
+    distinct [Colab] character preserving its parenthetical tag in base_character.
+    """
     conn = open_sqlite_readonly(db_path)
     try:
         tables = {
@@ -382,8 +471,10 @@ def load_master_db(
         uid = int(row["unit_id"])
         by_texture[uid // 100].append(row)
 
-    records: dict[int, UnitRecord] = {}
+    prelim: list[dict[str, Any]] = []
     all_profile_mismatches: list[dict[str, Any]] = []
+    base_voices_by_stripped: dict[str, set[str]] = defaultdict(set)
+    all_voices_by_stripped: dict[str, set[str]] = defaultdict(set)
 
     for texture_id, candidates in sorted(by_texture.items()):
         unit_ids = tuple(sorted({int(r["unit_id"]) for r in candidates}))
@@ -457,30 +548,80 @@ def load_master_db(
         else:
             profile_status = "PROFILE_MISSING"
 
+        voice_jp = voices[0] if voices else ""
+        norm_voice = normalize_voice_jp(voice_jp)
+        is_duo = (1800 <= texture_id < 1900) or ("&" in unit_name) or ("\uFF06" in unit_name)
+        has_paren = bool(PAREN_SUFFIX_RE.search(unit_name))
+        stripped_key = PAREN_SUFFIX_RE.sub("", unit_name).strip().casefold()
+
+        if not is_duo and stripped_key and norm_voice:
+            all_voices_by_stripped[stripped_key].add(norm_voice)
+            if not has_paren:
+                base_voices_by_stripped[stripped_key].add(norm_voice)
+
+        prelim.append(
+            {
+                "texture_id": texture_id,
+                "unit_ids": unit_ids,
+                "orig_ids": orig_ids,
+                "unit_name": unit_name,
+                "unit_name_jp": unit_name_jp,
+                "rarity": rarity,
+                "target_style": target_style,
+                "mapping_status": mapping_status,
+                "profile_status": profile_status,
+                "profile_mismatches": tuple(mismatches_for_tex),
+                "voice_jp": voice_jp,
+                "norm_voice": norm_voice,
+                "is_duo": is_duo,
+                "has_paren": has_paren,
+                "stripped_key": stripped_key,
+            }
+        )
+
+    records: dict[int, UnitRecord] = {}
+    for item in prelim:
+        texture_id = item["texture_id"]
+        stripped_key = item["stripped_key"]
+        norm_voice = item["norm_voice"]
+        force_homonym = False
+
+        if item["has_paren"] and not item["is_duo"] and stripped_key and norm_voice:
+            base_voices = base_voices_by_stripped.get(stripped_key, set())
+            all_voices = all_voices_by_stripped.get(stripped_key, set())
+            if base_voices:
+                # Split parenthetical units whose VA disagrees with the un-parenthesized base character.
+                if norm_voice not in base_voices:
+                    force_homonym = True
+            elif len(all_voices) > 1:
+                # No un-parenthesized base unit exists, but multiple parenthetical units disagree on VA.
+                force_homonym = True
+
         base_char, char_key, folder_name, is_collab, is_duo = resolve_character_identity(
-            unit_name=unit_name,
+            unit_name=item["unit_name"],
             texture_id=texture_id,
             known_collab_names=known_collab_names,
             preferred_folder_map=preferred_folder_map,
+            force_collab_homonym=force_homonym,
         )
 
         records[texture_id] = UnitRecord(
             texture_id=texture_id,
-            unit_ids=unit_ids,
-            original_unit_ids=orig_ids,
-            unit_name=unit_name,
-            unit_name_jp=unit_name_jp,
-            rarity=rarity,
-            target_style=target_style,
+            unit_ids=item["unit_ids"],
+            original_unit_ids=item["orig_ids"],
+            unit_name=item["unit_name"],
+            unit_name_jp=item["unit_name_jp"],
+            rarity=item["rarity"],
+            target_style=item["target_style"],
             base_character=base_char,
             character_key=char_key,
             folder_name=folder_name,
             is_collab=is_collab,
             is_duo=is_duo,
-            mapping_status=mapping_status,
-            profile_status=profile_status,
-            profile_mismatches=tuple(mismatches_for_tex),
-            voice_jp=voices[0] if voices else "",
+            mapping_status=item["mapping_status"],
+            profile_status=item["profile_status"],
+            profile_mismatches=item["profile_mismatches"],
+            voice_jp=item["voice_jp"],
         )
 
     return records, all_profile_mismatches
@@ -624,31 +765,45 @@ def load_va_translation_map(
     va_map_path: Optional[Path] = None,
     allow_remote_fetch: bool = True,
 ) -> dict[str, str]:
-    """Load JP -> EN voice actress table locally, else fetch raw from master."""
+    """Load JP -> EN voice actress table (FALLBACK_VA_MAP overlaid by 2_Voice Actress.txt)."""
+    merged: dict[str, str] = {}
+    for jp_name, en_name in FALLBACK_VA_MAP.items():
+        merged[jp_name] = en_name
+        compact = re.sub(r"[\s\u3000]+", "", jp_name)
+        if compact:
+            merged[compact] = en_name
+
     local_path = va_map_path or (repo_root / VA_LOCAL_REL_PATH)
     if local_path.is_file():
-        return _parse_va_translation_text(local_path.read_text(encoding="utf-8-sig"))
+        merged.update(_parse_va_translation_text(local_path.read_text(encoding="utf-8-sig")))
+        return merged
 
     if not allow_remote_fetch:
-        return {}
+        return merged
 
     try:
         req = urllib.request.Request(
             _build_remote_va_url(),
-            headers={"User-Agent": "PriconneRe-TL-name-localizer/2.0"},
+            headers={"User-Agent": "PriconneRe-TL-name-localizer/3.0"},
         )
         with urllib.request.urlopen(req, timeout=15) as response:
             payload = response.read().decode("utf-8-sig", errors="replace")
-        return _parse_va_translation_text(payload)
+        merged.update(_parse_va_translation_text(payload))
     except Exception:
-        return {}
+        pass
+    return merged
 
 
 def translate_va_name(voice_jp: str, va_map: dict[str, str]) -> str:
-    """Translate single or multi-VA Japanese voice credits using 2_Voice Actress.txt."""
+    """Translate single or multi-VA Japanese voice credits while protecting M・A・O."""
     raw = VA_PREFIX_RE.sub("", (voice_jp or "").strip()).strip()
     if not raw or raw in {"-", "—", "―", "?", "???", "？？？", "なし", "不明"}:
         return ""
+
+    # Protect M・A・O / Ｍ・Ａ・Ｏ before checking maps or splitting on '・'.
+    protected = MAO_RE.sub(MAO_SENTINEL, raw)
+    if protected == MAO_SENTINEL:
+        return "M・A・O"
 
     if raw in va_map:
         return va_map[raw]
@@ -656,20 +811,24 @@ def translate_va_name(voice_jp: str, va_map: dict[str, str]) -> str:
     if compact_full in va_map:
         return va_map[compact_full]
 
-    parts = [p.strip() for p in VA_SPLIT_RE.split(raw) if p.strip()]
+    parts = [p.strip() for p in VA_SPLIT_RE.split(protected) if p.strip()]
     if not parts:
         return ""
 
     translated: list[str] = []
     for part in parts:
-        if part in va_map:
-            translated.append(va_map[part])
+        if part == MAO_SENTINEL:
+            translated.append("M・A・O")
             continue
-        compact = re.sub(r"[\s\u3000]+", "", part)
+        restored = part.replace(MAO_SENTINEL, "M・A・O")
+        if restored in va_map:
+            translated.append(va_map[restored])
+            continue
+        compact = re.sub(r"[\s\u3000]+", "", restored)
         if compact in va_map:
             translated.append(va_map[compact])
             continue
-        translated.append(part)
+        translated.append(restored)
 
     if len(translated) == 1:
         return translated[0]
@@ -1288,6 +1447,12 @@ def resolve_draft_font(font_path: Optional[Path] = None) -> Optional[Path]:
     return None
 
 
+def _is_narrow_font(font_path: Path) -> bool:
+    """True when font_path is already a Narrow typeface (Arial Narrow / Liberation Sans Narrow)."""
+    name = font_path.name.casefold()
+    return ("narrow" in name) or (name in {"arialnb.ttf", "arialnbi.ttf"})
+
+
 def _interpolate_gradient_color(
     t: float,
     stops: list[tuple[float, tuple[int, int, int]]],
@@ -1329,48 +1494,64 @@ def _make_vertical_gradient_rgb(
     return strip.resize((width, height), Image.Resampling.NEAREST)
 
 
-def _draw_styled_text_layer(
-    canvas: Any,
-    text: str,
-    pos: tuple[float, float],
-    font: Any,
-    stroke_width: int,
+def _composite_centered_x(canvas: Any, layer: Any) -> None:
+    """Alpha-composite layer onto canvas horizontally centered without out-of-bounds errors."""
+    cw, ch = canvas.size
+    lw, lh = layer.size
+    if lw <= cw:
+        canvas.alpha_composite(layer, dest=((cw - lw) // 2, 0))
+    else:
+        crop_x = (lw - cw) // 2
+        cropped = layer.crop((crop_x, 0, crop_x + cw, min(ch, lh)))
+        canvas.alpha_composite(cropped, dest=(0, 0))
+
+
+def _render_mask_styled_line(
+    buf_size: tuple[int, int],
+    mask_outer: Any,
+    mask_inner: Any,
     fill_stops: Optional[list[tuple[float, tuple[int, int, int]]]],
     solid_fill_rgb: Optional[tuple[int, int, int]],
     stroke_stops: list[tuple[float, tuple[int, int, int]]],
     shadow_offset: tuple[int, int],
     shadow_blur: float,
-) -> None:
-    """Composite soft neutral gray drop shadow + gradient stroke + fill onto RGBA canvas."""
-    width, height = canvas.size
-    mask_outer = Image.new("L", (width, height), 0)
-    draw_outer = ImageDraw.Draw(mask_outer)
-    draw_outer.text(pos, text, font=font, fill=255, stroke_width=stroke_width, stroke_fill=255)
+    shadow_opacity: float = 0.48,
+    white_outer_glow: bool = False,
+    horiz_scale: float = 1.0,
+) -> Any:
+    """Render shadow/glow + gradient stroke + fill for a single text line and apply horiz_scale."""
+    width, height = buf_size
+    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
 
     bbox = mask_outer.getbbox()
     if bbox is None:
-        return
+        return layer
     y_top, y_bottom = float(bbox[1]), float(bbox[3])
 
-    mask_inner = Image.new("L", (width, height), 0)
-    draw_inner = ImageDraw.Draw(mask_inner)
-    draw_inner.text(pos, text, font=font, fill=255, stroke_width=0)
-
-    # 1. Soft neutral gray drop shadow
-    shadow_mask = Image.new("L", (width, height), 0)
-    shadow_mask.paste(mask_outer, shadow_offset)
-    if shadow_blur > 0.0:
-        shadow_mask = shadow_mask.filter(ImageFilter.GaussianBlur(radius=shadow_blur))
-    shadow_mask = shadow_mask.point(lambda a: int(round(a * 0.50)))
-    shadow_layer = Image.new("RGBA", (width, height), (36, 36, 40, 0))
-    shadow_layer.putalpha(shadow_mask)
-    canvas.alpha_composite(shadow_layer)
+    # 1. Optional soft white outer glow directly behind Line 2 (VA:)
+    if white_outer_glow:
+        dilated = mask_outer.filter(ImageFilter.MaxFilter(size=5))
+        glow_mask = dilated.filter(ImageFilter.GaussianBlur(radius=6.0))
+        glow_mask = glow_mask.point(lambda a: int(round(a * (225.0 / 255.0))))
+        glow_layer = Image.new("RGBA", (width, height), (255, 255, 255, 0))
+        glow_layer.putalpha(glow_mask)
+        layer.alpha_composite(glow_layer)
+    elif shadow_opacity > 0.0:
+        # Soft neutral gray drop shadow for Line 1
+        shadow_mask = Image.new("L", (width, height), 0)
+        shadow_mask.paste(mask_outer, shadow_offset)
+        if shadow_blur > 0.0:
+            shadow_mask = shadow_mask.filter(ImageFilter.GaussianBlur(radius=shadow_blur))
+        shadow_mask = shadow_mask.point(lambda a: int(round(a * shadow_opacity)))
+        shadow_layer = Image.new("RGBA", (width, height), (36, 36, 40, 0))
+        shadow_layer.putalpha(shadow_mask)
+        layer.alpha_composite(shadow_layer)
 
     # 2. Vertical gradient stroke
     stroke_rgb = _make_vertical_gradient_rgb(width, height, y_top, y_bottom, stroke_stops)
     stroke_layer = stroke_rgb.convert("RGBA")
     stroke_layer.putalpha(mask_outer)
-    canvas.alpha_composite(stroke_layer)
+    layer.alpha_composite(stroke_layer)
 
     # 3. Glossy vertical gradient fill (Line 1) or pure white fill (Line 2)
     inner_bbox = mask_inner.getbbox()
@@ -1384,7 +1565,64 @@ def _draw_styled_text_layer(
             rgb = solid_fill_rgb or (255, 255, 255)
             fill_layer = Image.new("RGBA", (width, height), (rgb[0], rgb[1], rgb[2], 0))
         fill_layer.putalpha(mask_inner)
-        canvas.alpha_composite(fill_layer)
+        layer.alpha_composite(fill_layer)
+
+    if horiz_scale < 0.999:
+        scaled_w = max(1, int(round(width * horiz_scale)))
+        layer = layer.resize((scaled_w, height), Image.Resampling.LANCZOS)
+
+    return layer
+
+
+def _measure_line1(
+    draw: Any,
+    main_part: str,
+    tag_part: str,
+    font_path: Path,
+    size1: int,
+) -> dict[str, Any]:
+    """Measure Line 1 (with optional ~0.82x inline parenthetical collab tag)."""
+    font_main = ImageFont.truetype(str(font_path), size1)
+    stroke_main = max(5, int(round(size1 * 0.085)))
+    b_main = draw.textbbox((0, 0), main_part, font=font_main, stroke_width=stroke_main)
+    w_main = b_main[2] - b_main[0]
+    h_main = b_main[3] - b_main[1]
+
+    if tag_part:
+        size_tag = max(14, int(round(size1 * 0.82)))
+        font_tag = ImageFont.truetype(str(font_path), size_tag)
+        stroke_tag = max(4, int(round(size_tag * 0.085)))
+        b_tag = draw.textbbox((0, 0), tag_part, font=font_tag, stroke_width=stroke_tag)
+        w_tag = b_tag[2] - b_tag[0]
+        h_tag = b_tag[3] - b_tag[1]
+        inline_gap = max(6, int(round(size1 * 0.10)))
+        total_w = w_main + inline_gap + w_tag
+        total_h = max(h_main, h_tag)
+    else:
+        font_tag = None
+        stroke_tag = 0
+        b_tag = (0, 0, 0, 0)
+        w_tag = 0
+        h_tag = 0
+        inline_gap = 0
+        total_w = w_main
+        total_h = h_main
+
+    return {
+        "font_main": font_main,
+        "stroke_main": stroke_main,
+        "b_main": b_main,
+        "w_main": w_main,
+        "h_main": h_main,
+        "font_tag": font_tag,
+        "stroke_tag": stroke_tag,
+        "b_tag": b_tag,
+        "w_tag": w_tag,
+        "h_tag": h_tag,
+        "inline_gap": inline_gap,
+        "total_w": total_w,
+        "total_h": total_h,
+    }
 
 
 def render_draft_png(
@@ -1405,118 +1643,222 @@ def render_draft_png(
     scale = 2
     hi_w = width * scale
     hi_h = height * scale
+    horiz_scale = 1.0 if _is_narrow_font(font_path) else 0.86
+
     canvas = Image.new("RGBA", (hi_w, hi_h), (0, 0, 0, 0))
     measure = ImageDraw.Draw(canvas)
 
     line1 = (text or "").strip() or "Unknown"
     line2 = f"VA: {va_text.strip()}" if va_text and va_text.strip() else ""
 
+    # Detect inline parenthetical collab tag (e.g. "Maho (GuP)", "Rin (IM@S CG)")
+    tag_match = PAREN_SUFFIX_RE.search(line1)
+    if tag_match and line1[: tag_match.start()].strip():
+        main_part = line1[: tag_match.start()].strip()
+        tag_part = f"({tag_match.group(1).strip()})"
+    else:
+        main_part = line1
+        tag_part = ""
+
     if style == STYLE_PINK:
         fill_stops = [
-            (0.00, (255, 240, 247)),
-            (0.28, (255, 196, 224)),
-            (0.58, (255, 134, 188)),
-            (1.00, (238, 86, 152)),
+            (0.00, (255, 255, 255)),
+            (0.26, (255, 232, 244)),
+            (0.62, (255, 190, 220)),
+            (1.00, (250, 148, 196)),
         ]
         stroke_stops = [
-            (0.00, (218, 96, 152)),
-            (0.50, (178, 48, 108)),
-            (1.00, (132, 26, 76)),
+            (0.00, (232, 104, 162)),
+            (0.55, (196, 62, 124)),
+            (1.00, (156, 38, 94)),
         ]
     else:
         fill_stops = [
-            (0.00, (255, 251, 228)),
-            (0.28, (255, 232, 146)),
-            (0.58, (250, 194, 58)),
-            (1.00, (226, 148, 24)),
+            (0.00, (255, 255, 250)),
+            (0.24, (255, 250, 218)),
+            (0.55, (255, 222, 114)),
+            (1.00, (245, 182, 56)),
         ]
         stroke_stops = [
-            (0.00, (196, 134, 34)),
-            (0.50, (156, 96, 18)),
-            (1.00, (112, 62, 10)),
+            (0.00, (218, 154, 38)),
+            (0.55, (172, 110, 20)),
+            (1.00, (126, 72, 12)),
         ]
 
-    # Fit Line 1 (Character Name)
-    max_w1 = int(hi_w * 0.88)
-    max_h1 = int(hi_h * (0.40 if line2 else 0.56))
-    size1 = max(28, int(hi_h * (0.35 if line2 else 0.44)))
-    font1 = ImageFont.truetype(str(font_path), size1)
-    stroke1 = max(6, int(round(size1 * 0.115)))
+    # Fit Line 1 at official Crunchyroll vertical scale (0.54 * hi_h, max_h1 = 0.56 * hi_h)
+    max_w1 = int(hi_w * 0.90)
+    max_h1 = int(hi_h * 0.56)
+    size1 = max(28, int(hi_h * 0.54))
+    m1 = _measure_line1(measure, main_part, tag_part, font_path, size1)
     while size1 > 22:
-        stroke1 = max(6, int(round(size1 * 0.115)))
-        b1 = measure.textbbox((0, 0), line1, font=font1, stroke_width=stroke1)
-        if (b1[2] - b1[0]) <= max_w1 and (b1[3] - b1[1]) <= max_h1:
+        scaled_w1 = int(round(m1["total_w"] * horiz_scale))
+        if scaled_w1 <= max_w1 and m1["total_h"] <= max_h1:
             break
         size1 -= 2
-        font1 = ImageFont.truetype(str(font_path), size1)
-    b1 = measure.textbbox((0, 0), line1, font=font1, stroke_width=stroke1)
-    w1, h1 = b1[2] - b1[0], b1[3] - b1[1]
+        m1 = _measure_line1(measure, main_part, tag_part, font_path, size1)
+
+    h1 = m1["total_h"]
 
     if line2:
-        max_w2 = int(hi_w * 0.90)
-        max_h2 = int(hi_h * 0.22)
-        size2 = max(18, int(hi_h * 0.155))
+        max_w2 = int(hi_w * 0.92)
+        max_h2 = int(hi_h * 0.27)
+        size2 = max(18, int(hi_h * 0.24))
         font2 = ImageFont.truetype(str(font_path), size2)
-        stroke2 = max(4, int(round(size2 * 0.14)))
+        stroke2 = max(4, int(round(size2 * 0.12)))
+        b2 = measure.textbbox((0, 0), line2, font=font2, stroke_width=stroke2)
         while size2 > 14:
-            stroke2 = max(4, int(round(size2 * 0.14)))
+            stroke2 = max(4, int(round(size2 * 0.12)))
             b2 = measure.textbbox((0, 0), line2, font=font2, stroke_width=stroke2)
-            if (b2[2] - b2[0]) <= max_w2 and (b2[3] - b2[1]) <= max_h2:
+            scaled_w2 = int(round((b2[2] - b2[0]) * horiz_scale))
+            if scaled_w2 <= max_w2 and (b2[3] - b2[1]) <= max_h2:
                 break
             size2 -= 2
             font2 = ImageFont.truetype(str(font_path), size2)
-        b2 = measure.textbbox((0, 0), line2, font=font2, stroke_width=stroke2)
         w2, h2 = b2[2] - b2[0], b2[3] - b2[1]
 
-        gap = max(8, int(hi_h * 0.055))
+        gap = max(4, int(hi_h * 0.025))
         total_h = h1 + gap + h2
-        top_y = (hi_h - total_h) / 2.0 - hi_h * 0.015
+        top_y = (hi_h - total_h) / 2.0 - hi_h * 0.01
 
-        pos1 = ((hi_w - w1) / 2.0 - b1[0], top_y - b1[1])
-        pos2 = ((hi_w - w2) / 2.0 - b2[0], top_y + h1 + gap - b2[1])
+        # Build Line 1 masks on a wide-enough buffer so 0.86x scaling never clips
+        buf_w1 = max(hi_w, m1["total_w"] + 80)
+        mask1_outer = Image.new("L", (buf_w1, hi_h), 0)
+        mask1_inner = Image.new("L", (buf_w1, hi_h), 0)
+        d1_out = ImageDraw.Draw(mask1_outer)
+        d1_in = ImageDraw.Draw(mask1_inner)
 
-        _draw_styled_text_layer(
-            canvas=canvas,
-            text=line1,
-            pos=pos1,
-            font=font1,
-            stroke_width=stroke1,
+        start_x1 = (buf_w1 - m1["total_w"]) / 2.0
+        center_y1 = top_y + h1 / 2.0
+        main_pos = (start_x1 - m1["b_main"][0], center_y1 - m1["h_main"] / 2.0 - m1["b_main"][1])
+        d1_out.text(
+            main_pos,
+            main_part,
+            font=m1["font_main"],
+            fill=255,
+            stroke_width=m1["stroke_main"],
+            stroke_fill=255,
+        )
+        d1_in.text(main_pos, main_part, font=m1["font_main"], fill=255, stroke_width=0)
+
+        if tag_part and m1["font_tag"] is not None:
+            tag_x = start_x1 + m1["w_main"] + m1["inline_gap"] - m1["b_tag"][0]
+            tag_y = center_y1 - m1["h_tag"] / 2.0 - m1["b_tag"][1]
+            d1_out.text(
+                (tag_x, tag_y),
+                tag_part,
+                font=m1["font_tag"],
+                fill=255,
+                stroke_width=m1["stroke_tag"],
+                stroke_fill=255,
+            )
+            d1_in.text((tag_x, tag_y), tag_part, font=m1["font_tag"], fill=255, stroke_width=0)
+
+        line1_layer = _render_mask_styled_line(
+            buf_size=(buf_w1, hi_h),
+            mask_outer=mask1_outer,
+            mask_inner=mask1_inner,
             fill_stops=fill_stops,
             solid_fill_rgb=None,
             stroke_stops=stroke_stops,
             shadow_offset=(3, 5),
             shadow_blur=3.6,
+            shadow_opacity=0.48,
+            white_outer_glow=False,
+            horiz_scale=horiz_scale,
         )
-        _draw_styled_text_layer(
-            canvas=canvas,
-            text=line2,
-            pos=pos2,
-            font=font2,
-            stroke_width=stroke2,
+        _composite_centered_x(canvas, line1_layer)
+
+        # Build Line 2 masks (pure white fill + matching gradient stroke + soft white outer glow)
+        buf_w2 = max(hi_w, w2 + 80)
+        mask2_outer = Image.new("L", (buf_w2, hi_h), 0)
+        mask2_inner = Image.new("L", (buf_w2, hi_h), 0)
+        d2_out = ImageDraw.Draw(mask2_outer)
+        d2_in = ImageDraw.Draw(mask2_inner)
+        pos2 = ((buf_w2 - w2) / 2.0 - b2[0], top_y + h1 + gap - b2[1])
+        d2_out.text(pos2, line2, font=font2, fill=255, stroke_width=stroke2, stroke_fill=255)
+        d2_in.text(pos2, line2, font=font2, fill=255, stroke_width=0)
+
+        line2_layer = _render_mask_styled_line(
+            buf_size=(buf_w2, hi_h),
+            mask_outer=mask2_outer,
+            mask_inner=mask2_inner,
             fill_stops=None,
             solid_fill_rgb=(255, 255, 255),
             stroke_stops=stroke_stops,
-            shadow_offset=(2, 4),
-            shadow_blur=2.8,
+            shadow_offset=(0, 0),
+            shadow_blur=0.0,
+            shadow_opacity=0.0,
+            white_outer_glow=True,
+            horiz_scale=horiz_scale,
         )
+        _composite_centered_x(canvas, line2_layer)
     else:
-        pos1 = ((hi_w - w1) / 2.0 - b1[0], (hi_h - h1) / 2.0 - b1[1] - hi_h * 0.01)
-        _draw_styled_text_layer(
-            canvas=canvas,
-            text=line1,
-            pos=pos1,
-            font=font1,
-            stroke_width=stroke1,
+        buf_w1 = max(hi_w, m1["total_w"] + 80)
+        mask1_outer = Image.new("L", (buf_w1, hi_h), 0)
+        mask1_inner = Image.new("L", (buf_w1, hi_h), 0)
+        d1_out = ImageDraw.Draw(mask1_outer)
+        d1_in = ImageDraw.Draw(mask1_inner)
+
+        start_x1 = (buf_w1 - m1["total_w"]) / 2.0
+        center_y1 = hi_h / 2.0 - hi_h * 0.01
+        main_pos = (start_x1 - m1["b_main"][0], center_y1 - m1["h_main"] / 2.0 - m1["b_main"][1])
+        d1_out.text(
+            main_pos,
+            main_part,
+            font=m1["font_main"],
+            fill=255,
+            stroke_width=m1["stroke_main"],
+            stroke_fill=255,
+        )
+        d1_in.text(main_pos, main_part, font=m1["font_main"], fill=255, stroke_width=0)
+
+        if tag_part and m1["font_tag"] is not None:
+            tag_x = start_x1 + m1["w_main"] + m1["inline_gap"] - m1["b_tag"][0]
+            tag_y = center_y1 - m1["h_tag"] / 2.0 - m1["b_tag"][1]
+            d1_out.text(
+                (tag_x, tag_y),
+                tag_part,
+                font=m1["font_tag"],
+                fill=255,
+                stroke_width=m1["stroke_tag"],
+                stroke_fill=255,
+            )
+            d1_in.text((tag_x, tag_y), tag_part, font=m1["font_tag"], fill=255, stroke_width=0)
+
+        line1_layer = _render_mask_styled_line(
+            buf_size=(buf_w1, hi_h),
+            mask_outer=mask1_outer,
+            mask_inner=mask1_inner,
             fill_stops=fill_stops,
             solid_fill_rgb=None,
             stroke_stops=stroke_stops,
             shadow_offset=(3, 5),
             shadow_blur=3.6,
+            shadow_opacity=0.48,
+            white_outer_glow=False,
+            horiz_scale=horiz_scale,
         )
+        _composite_centered_x(canvas, line1_layer)
 
     final_img = canvas.resize((width, height), Image.Resampling.LANCZOS)
     dst_path.parent.mkdir(parents=True, exist_ok=True)
     final_img.save(dst_path, format="PNG")
+
+
+def filter_voice_compatible_templates(
+    candidates: list[AssetInfo],
+    target_voice_jp: str,
+    db_records: dict[int, UnitRecord],
+) -> list[AssetInfo]:
+    """Structural VA-parity guardrail: reject EN templates whose non-empty voice_jp differs."""
+    compatible: list[AssetInfo] = []
+    for asset in candidates:
+        src_rec = db_records.get(asset.texture_id)
+        src_voice = src_rec.voice_jp if src_rec is not None else ""
+        if voices_conflict(src_voice, target_voice_jp):
+            continue
+        compatible.append(asset)
+    return compatible
 
 
 def pick_best_template(
@@ -1610,6 +1952,7 @@ def write_reports(
         "profile_status",
         "source_en_path",
         "source_en_style",
+        "source_en_voice_jp",
         "output_path",
         "applied",
         "recolored",
@@ -1646,6 +1989,7 @@ def write_reports(
                     "profile_status": dec.profile_status,
                     "source_en_path": str(dec.source_en_path) if dec.source_en_path else "",
                     "source_en_style": dec.source_en_style,
+                    "source_en_voice_jp": dec.source_en_voice_jp,
                     "output_path": str(dec.output_path) if dec.output_path else "",
                     "applied": dec.applied,
                     "recolored": dec.recolored,
@@ -2106,6 +2450,7 @@ def run_pipeline(
                     reason=f"Already present in active EN tree ({existing_assets[0].relative_path}).",
                     source_en_path=existing_assets[0].path,
                     source_en_style=existing_assets[0].palette,
+                    source_en_voice_jp=voice_jp,
                     voice_jp=voice_jp,
                     voice_en=voice_en,
                     is_collab=record.is_collab,
@@ -2172,12 +2517,27 @@ def run_pipeline(
             continue
 
         char_templates = templates_by_char.get(record.character_key, {})
-        same_style_candidates = char_templates.get(record.target_style, [])
+        same_style_candidates = filter_voice_compatible_templates(
+            char_templates.get(record.target_style, []),
+            voice_jp,
+            db_records,
+        )
         opposite_style = STYLE_GOLDEN if record.target_style == STYLE_PINK else STYLE_PINK
-        opp_style_candidates = char_templates.get(opposite_style, [])
+        opp_style_candidates = filter_voice_compatible_templates(
+            char_templates.get(opposite_style, []),
+            voice_jp,
+            db_records,
+        )
 
         exact_tpl, exact_dim_mismatch = pick_best_template(same_style_candidates, (jp_w, jp_h))
         if exact_tpl is not None:
+            src_rec = db_records.get(exact_tpl.texture_id)
+            src_voice_jp = src_rec.voice_jp if src_rec is not None else ""
+            if voices_conflict(src_voice_jp, voice_jp):
+                raise RuntimeError(
+                    f"VA-parity guardrail violated on EXACT_MATCH {tex_id}: "
+                    f"source {exact_tpl.texture_id} ({src_voice_jp}) != target ({voice_jp})"
+                )
             dest_path = generated_root / record.folder_name / jp_path.name
             applied = False
             if apply_changes:
@@ -2206,6 +2566,7 @@ def run_pipeline(
                     reason=f"Exact ({record.base_character}, {record.target_style}, {jp_dims}) match from {exact_tpl.relative_path}.",
                     source_en_path=exact_tpl.path,
                     source_en_style=record.target_style,
+                    source_en_voice_jp=src_voice_jp,
                     output_path=dest_path,
                     applied=applied,
                     voice_jp=voice_jp,
@@ -2218,12 +2579,19 @@ def run_pipeline(
             continue
 
         if exact_dim_mismatch is not None:
+            src_rec = db_records.get(exact_dim_mismatch.texture_id)
+            src_voice_jp = src_rec.voice_jp if src_rec is not None else ""
             offset = (
                 can_pad_canvas((exact_dim_mismatch.width, exact_dim_mismatch.height), (jp_w, jp_h))
                 if pad_canvas
                 else None
             )
             if offset is not None:
+                if voices_conflict(src_voice_jp, voice_jp):
+                    raise RuntimeError(
+                        f"VA-parity guardrail violated on padded EXACT_MATCH {tex_id}: "
+                        f"source {exact_dim_mismatch.texture_id} ({src_voice_jp}) != target ({voice_jp})"
+                    )
                 dest_path = generated_root / record.folder_name / jp_path.name
                 applied = False
                 if apply_changes:
@@ -2258,6 +2626,7 @@ def run_pipeline(
                         ),
                         source_en_path=exact_dim_mismatch.path,
                         source_en_style=record.target_style,
+                        source_en_voice_jp=src_voice_jp,
                         output_path=dest_path,
                         applied=applied,
                         padded=True,
@@ -2295,6 +2664,7 @@ def run_pipeline(
                     ),
                     source_en_path=exact_dim_mismatch.path,
                     source_en_style=record.target_style,
+                    source_en_voice_jp=src_voice_jp,
                     voice_jp=voice_jp,
                     voice_en=voice_en,
                     is_collab=record.is_collab,
@@ -2306,6 +2676,13 @@ def run_pipeline(
 
         opp_tpl, opp_dim_mismatch = pick_best_template(opp_style_candidates, (jp_w, jp_h))
         if opp_tpl is not None:
+            src_rec = db_records.get(opp_tpl.texture_id)
+            src_voice_jp = src_rec.voice_jp if src_rec is not None else ""
+            if voices_conflict(src_voice_jp, voice_jp):
+                raise RuntimeError(
+                    f"VA-parity guardrail violated on NEEDS_RECOLOR {tex_id}: "
+                    f"source {opp_tpl.texture_id} ({src_voice_jp}) != target ({voice_jp})"
+                )
             staged_path = recolor_root / record.folder_name / jp_path.name
             did_recolor = False
             if recolor:
@@ -2340,6 +2717,7 @@ def run_pipeline(
                     ),
                     source_en_path=opp_tpl.path,
                     source_en_style=opposite_style,
+                    source_en_voice_jp=src_voice_jp,
                     output_path=staged_path,
                     recolored=did_recolor,
                     voice_jp=voice_jp,
@@ -2352,12 +2730,19 @@ def run_pipeline(
             continue
 
         if opp_dim_mismatch is not None:
+            src_rec = db_records.get(opp_dim_mismatch.texture_id)
+            src_voice_jp = src_rec.voice_jp if src_rec is not None else ""
             offset = (
                 can_pad_canvas((opp_dim_mismatch.width, opp_dim_mismatch.height), (jp_w, jp_h))
                 if pad_canvas
                 else None
             )
             if offset is not None:
+                if voices_conflict(src_voice_jp, voice_jp):
+                    raise RuntimeError(
+                        f"VA-parity guardrail violated on padded NEEDS_RECOLOR {tex_id}: "
+                        f"source {opp_dim_mismatch.texture_id} ({src_voice_jp}) != target ({voice_jp})"
+                    )
                 staged_path = recolor_root / record.folder_name / jp_path.name
                 did_recolor = False
                 if recolor:
@@ -2397,6 +2782,7 @@ def run_pipeline(
                         ),
                         source_en_path=opp_dim_mismatch.path,
                         source_en_style=opposite_style,
+                        source_en_voice_jp=src_voice_jp,
                         output_path=staged_path,
                         recolored=did_recolor,
                         padded=True,
@@ -2434,6 +2820,7 @@ def run_pipeline(
                     ),
                     source_en_path=opp_dim_mismatch.path,
                     source_en_style=opposite_style,
+                    source_en_voice_jp=src_voice_jp,
                     voice_jp=voice_jp,
                     voice_en=voice_en,
                     is_collab=record.is_collab,
@@ -2453,7 +2840,7 @@ def run_pipeline(
         draft_excluded = tex_id in excluded_draft_set
         if effective_render_drafts and resolved_font is not None and not draft_excluded:
             render_draft_png(
-                text=record.base_character or record.unit_name,
+                text=format_draft_display_name(record),
                 width=jp_w,
                 height=jp_h,
                 style=record.target_style,
@@ -2580,6 +2967,8 @@ def promote_staged_assets(
                     continue
                 alt_rec = db_records.get(alt_id)
                 if alt_rec is None or alt_rec.mapping_status != "MAPPED":
+                    continue
+                if voices_conflict(master_rec.voice_jp, alt_rec.voice_jp):
                     continue
                 if (
                     alt_rec.character_key == master_rec.character_key
