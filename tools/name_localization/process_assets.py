@@ -342,11 +342,22 @@ def main() -> None:
             name = names[0]
             rarity = rarities[0]
             style = "GOLDEN" if rarity == 3 else ("PINK" if rarity in (1, 2) else "UNSUPPORTED_RARITY")
+            profile_status = "PROFILE_MATCHED"
+            profile_issues = []
+            for candidate in candidates:
+                unit_id = int(candidate["unit_id"])
+                profile = profile_by_id.get(unit_id)
+                if profile is None:
+                    profile_status = "PROFILE_MISSING"
+                elif (str(profile["unit_name"]) != str(candidate["unit_name"])
+                      or str(profile["unit_name_jp"]) != str(candidate["unit_name_jp"])):
+                    profile_status = "PROFILE_MISMATCH"
+                    profile_issues.append(unit_id)
             return {
                 "valid": True, "name": name, "canonical": canonical_name(name),
                 "name_jp": jp_names[0], "rarity": rarity, "style": style,
-                "unit_ids": unit_ids, "profile_status": "PROFILE_MATCHED",
-                "profile_mismatches": []
+                "unit_ids": unit_ids, "profile_status": profile_status,
+                "profile_mismatches": profile_issues
             }
         return {
             "valid": False, "name": " | ".join(names), "canonical": "",
@@ -381,8 +392,6 @@ def main() -> None:
     refs_by_character = defaultdict(list)
     source_info = {}
     source_mapping_errors = []
-    for path in sorted(en_path_by_id_path for en_path_by_id_path in en_path_by_id for _ in en_path_by_id[en_path_by_id_path]):
-        pass
     for path in sorted(en_images):
         texture_id = int(path.rsplit("/", 1)[-1][11:-4])
         info = metadata(texture_id)
