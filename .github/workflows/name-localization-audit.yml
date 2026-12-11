@@ -16,6 +16,8 @@ permissions:
 jobs:
   metadata-and-palette-audit:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - name: Check out localization branch
         uses: actions/checkout@v4

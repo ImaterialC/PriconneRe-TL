@@ -7,6 +7,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import sqlite3
 import urllib.request
@@ -29,7 +30,11 @@ DB_PATH = Path("/tmp/priconne_master.db")
 
 
 def get_bytes(url: str, timeout: int = 180) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "PriconneRe-TL-name-localization/1.0"})
+    headers = {"User-Agent": "PriconneRe-TL-name-localization/1.0"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
     last_error = None
     for attempt in range(3):
         try:

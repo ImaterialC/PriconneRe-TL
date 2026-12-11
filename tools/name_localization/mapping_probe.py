@@ -7,6 +7,7 @@ import argparse
 import csv
 import io
 import json
+import os
 import sqlite3
 import urllib.request
 from urllib.parse import quote
@@ -21,7 +22,11 @@ DB_PATH = Path("/tmp/priconne_master.db")
 
 
 def get_bytes(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "PriconneRe-TL-name-audit/1.0"})
+    headers = {"User-Agent": "PriconneRe-TL-name-audit/1.0"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=180) as response:
         return response.read()
 
