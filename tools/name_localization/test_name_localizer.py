@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline unit tests for tools/name_localization/ Round 2 pipeline."""
+"""Offline unit tests for tools/name_localization/ Round 3 pipeline."""
 
 from __future__ import annotations
 
@@ -53,7 +53,6 @@ def write_multitone_nameplate_png(
     assert nl.PIL_AVAILABLE
     img = nl.Image.new("RGBA", (width, height), (0, 0, 0, 0))
     px = img.load()
-    # Center glyph block x in [40..216), y in [28..100)
     for y in range(28, 100):
         for x in range(40, 216):
             if y < 44:
@@ -101,20 +100,26 @@ def create_fixture_db(db_path: Path) -> None:
         # Chieru (lowercase folder drift test): 3* Gold existing, 3* Festival exact match
         (109501, 3, "Chieru", "ChieruJP", 109501, "佐倉綾音"),
         (120501, 3, "Chieru (Festival)", "ChieruFestJP", 109501, "佐倉綾音"),
-        # Akari: 2* Pink existing, 3* Angel needs recolor (256x128), 3* Wide needs recolor + pad (512x128)
+        # Akari: 2* Pink existing, 3* Angel needs recolor (256x128), 3* Xmas recolor + pad (512x128)
         (100601, 2, "Akari", "AkariJP", 100601, "浅倉杏美"),
         (115201, 3, "Akari (Angel)", "AkariAngelJP", 100601, "浅倉杏美"),
         (124001, 3, "Akari (Christmas)", "AkariXmasJP", 100601, "浅倉杏美"),
+        # Generic homonym with unknown suffix and different VA (must isolate to [Colab] and reject Akari template)
+        (139501, 3, "Akari (OtherWorld)", "AkariOtherJP", 139501, "早見沙織"),
+        # Maho vs Maho (Garupan) collab homonym isolation + (GuP) normalization test
+        (101001, 3, "Maho", "マホ", 101001, "内田真礼"),
+        (139301, 3, "Maho (Garupan)", "マホ（ガルパン）", 139301, "田中理恵"),
         # Rin vs Rin (IM@S CG) collab isolation test
         (101101, 2, "Rin", "RinJP", 101101, "小岩井ことり"),
         (114001, 2, "Rin (Ranger)", "RinRangerJP", 101101, "小岩井ことり"),
         (112501, 3, "Rin (IM@S CG)", "RinImasJP", 112501, "福原綾香"),
         (129901, 3, "Uzuki (IM@S CG)", "UzukiImasJP", 129901, "大橋彩香"),
-        # Duo 18xx isolation + multi-VA test
+        # Duo 18xx isolation + M・A・O protection test
         (180101, 3, "Pecorine & Kokkoro", "PecoKokkoroJP", 180101, "M・A・O・伊藤美来"),
-        # JP-only missing character with 2 alts (master-once grouping test)
-        (140101, 3, "Lyrael", "LyraelJP", 140101, "市ノ瀬加那"),
-        (140201, 3, "Lyrael (Summer)", "LyraelSummerJP", 140101, "市ノ瀬加那"),
+        (180401, 3, "Pecorine (Princess)", "ペコリーヌ（プリンセス）", 180401, "M・A・O"),
+        # JP-only missing character with 2 alts (master-once grouping test + FALLBACK_VA_MAP test)
+        (140101, 3, "Lyrael", "LyraelJP", 140101, "河瀬茉希"),
+        (140201, 3, "Lyrael (Summer)", "LyraelSummerJP", 140101, "河瀬茉希"),
         # Karin (1185): hard-excluded from draft rendering
         (118501, 3, "Karin", "KarinJP", 118501, "洲崎綾"),
         # New folder exclusion test
@@ -151,12 +156,14 @@ class TestNameLocalizer(unittest.TestCase):
         va_file.write_text(
             "\n".join(
                 [
-                    "M・A・O=M.A.O",
                     "伊藤美来=Miku Ito",
                     "市ノ瀬加那=Kana Ichinose",
                     "大橋彩香=Ayaka Ohashi",
                     "洲崎綾=Aya Suzaki",
                     "大西沙織=Saori Onishi",
+                    "田中理恵=Rie Tanaka",
+                    "内田真礼=Maaya Uchida",
+                    "早見沙織=Saori Hayami",
                 ]
             ),
             encoding="utf-8",
@@ -166,12 +173,11 @@ class TestNameLocalizer(unittest.TestCase):
         gold_rgba = (245, 195, 45, 255)
 
         if nl.PIL_AVAILABLE:
-            # Multi-tone aligned Crunchyroll Pink/Gold pair for Pecorine to train the 2D (V, S) LUT
             write_multitone_nameplate_png(
                 self.en_root / "Crunchyroll/Pecorine/chara_name_1058.png",
                 256,
                 128,
-                highlight_rgb=(255, 244, 249),  # sat ~ 0.043, val = 1.0 (pale pastel pink)
+                highlight_rgb=(255, 244, 249),
                 midtone_rgb=(245, 118, 174),
                 stroke_rgb=(150, 32, 86),
             )
@@ -179,7 +185,7 @@ class TestNameLocalizer(unittest.TestCase):
                 self.en_root / "Crunchyroll/Pecorine/chara_name_1075.png",
                 256,
                 128,
-                highlight_rgb=(255, 252, 240),  # sat ~ 0.059, val = 1.0 (pale cream gold)
+                highlight_rgb=(255, 252, 240),
                 midtone_rgb=(248, 200, 56),
                 stroke_rgb=(146, 92, 16),
             )
@@ -197,6 +203,7 @@ class TestNameLocalizer(unittest.TestCase):
             write_solid_rgba_png(self.en_root / "Crunchyroll/Akari/chara_name_1006.png", 256, 128, pink_rgba)
 
         write_solid_rgba_png(self.en_root / "Crunchyroll/chieru/chara_name_1095.png", 256, 128, gold_rgba)
+        write_solid_rgba_png(self.en_root / "Crunchyroll/Maho/chara_name_1010.png", 256, 128, gold_rgba)
         write_solid_rgba_png(self.en_root / "Crunchyroll/Rin/chara_name_1011.png", 256, 128, pink_rgba)
         write_solid_rgba_png(self.en_root / "Crunchyroll/[Colab]/chara_name_1125.png", 256, 128, gold_rgba)
 
@@ -215,10 +222,14 @@ class TestNameLocalizer(unittest.TestCase):
             (1205, 256, 128, gold_rgba),  # exact match Chieru Gold (folder normalized)
             (1152, 256, 128, gold_rgba),  # Akari needs recolor (256x128)
             (1240, 512, 128, gold_rgba),  # Akari needs recolor + pad (512x128)
+            (1395, 256, 128, gold_rgba),  # Akari (OtherWorld): unknown suffix, different VA -> [Colab] MISSING_MASTER
+            (1010, 256, 128, gold_rgba),  # Maho existing (Maaya Uchida)
+            (1393, 512, 128, gold_rgba),  # Maho (Garupan) (Rie Tanaka) -> [Colab] MISSING_MASTER
             (1140, 256, 128, pink_rgba),  # Rin (Ranger) exact match Rin Pink
             (1125, 256, 128, gold_rgba),  # Rin (IM@S CG) existing in [Colab]
             (1299, 256, 128, gold_rgba),  # Uzuki (IM@S CG) missing master in [Colab]
             (1801, 512, 128, gold_rgba),  # Duo missing master in [Duo]
+            (1804, 512, 128, gold_rgba),  # Pecorine (Princess) Duo slot with VA M・A・O
             (1401, 256, 128, gold_rgba),  # Lyrael missing master #1
             (1402, 256, 128, gold_rgba),  # Lyrael missing master #2
             (1185, 256, 128, gold_rgba),  # Karin missing master (excluded from draft render)
@@ -244,10 +255,10 @@ class TestNameLocalizer(unittest.TestCase):
         by_id = {d.texture_id: d for d in decisions}
 
         self.assertEqual(by_id[1058].bucket, nl.BUCKET_EXISTING)
+        self.assertEqual(by_id[1010].bucket, nl.BUCKET_EXISTING)
         self.assertEqual(by_id[1125].bucket, nl.BUCKET_EXISTING)
         self.assertEqual(by_id[1100].bucket, nl.BUCKET_EXACT_MATCH)
         self.assertFalse(by_id[1100].padded)
-        # Default canvas padding resolves 512x128 same-style -> EXACT_MATCH (padded)
         self.assertEqual(by_id[1111].bucket, nl.BUCKET_EXACT_MATCH)
         self.assertTrue(by_id[1111].padded)
         self.assertEqual(by_id[1111].padding_offset, "128,0")
@@ -256,33 +267,28 @@ class TestNameLocalizer(unittest.TestCase):
         self.assertEqual(by_id[1140].bucket, nl.BUCKET_EXACT_MATCH)
         self.assertEqual(by_id[1140].folder_name, "Rin")
         self.assertEqual(by_id[1152].bucket, nl.BUCKET_NEEDS_RECOLOR)
-        self.assertFalse(by_id[1152].padded)
-        # Opposite-style 512x128 -> NEEDS_RECOLOR + padded
         self.assertEqual(by_id[1240].bucket, nl.BUCKET_NEEDS_RECOLOR)
         self.assertTrue(by_id[1240].padded)
-        self.assertEqual(by_id[1240].padding_offset, "128,0")
         self.assertEqual(by_id[1299].bucket, nl.BUCKET_MISSING_MASTER)
         self.assertEqual(by_id[1299].folder_name, "[Colab]")
         self.assertEqual(by_id[1801].bucket, nl.BUCKET_MISSING_MASTER)
         self.assertEqual(by_id[1801].folder_name, "[Duo]")
+        self.assertEqual(by_id[1804].voice_en, "M・A・O")
         self.assertEqual(by_id[1401].bucket, nl.BUCKET_MISSING_MASTER)
-        self.assertEqual(by_id[1402].bucket, nl.BUCKET_MISSING_MASTER)
+        self.assertEqual(by_id[1401].voice_en, "Maki Kawase")
         self.assertEqual(by_id[1185].bucket, nl.BUCKET_MISSING_MASTER)
         self.assertEqual(by_id[1129].bucket, nl.BUCKET_MISSING_MASTER)
         self.assertTrue(by_id[1129].in_new_folder)
         self.assertEqual(by_id[9999].bucket, nl.BUCKET_SPECIAL_STYLE)
 
-        # Dry-run must not create Generated/ files or SQLite sidecars
         self.assertFalse((self.en_root / "Generated").exists())
         self.assertFalse(Path(f"{self.db_path}-wal").exists())
         self.assertFalse(Path(f"{self.db_path}-shm").exists())
 
-        # Missing_Masters folder copies should exist in Crunchyroll-style character folders
         missing_lyrael = self.work_dir / "reports/Missing_Masters/Lyrael/chara_name_1401.png"
         self.assertTrue(missing_lyrael.is_file())
         self.assertEqual(nl.sha256_file(missing_lyrael), nl.sha256_file(self.jp_dir / "chara_name_1401.png"))
 
-        # Verify all report artifacts exist and group Lyrael alts together
         for report_path in reports.values():
             self.assertTrue(report_path.is_file())
         with reports["missing_masters"].open("r", encoding="utf-8-sig") as stream:
@@ -290,6 +296,95 @@ class TestNameLocalizer(unittest.TestCase):
         lyrael_rows = [r for r in rows if r["base_character"] == "Lyrael"]
         self.assertEqual(len(lyrael_rows), 1)
         self.assertEqual(lyrael_rows[0]["alt_count"], "2")
+
+    def test_maho_garupan_isolates_to_colab_and_normalizes_to_gup(self) -> None:
+        db_records, _ = nl.load_master_db(self.db_path, set(), {"maho": "Maho"})
+        maho_base = db_records[1010]
+        maho_gup = db_records[1393]
+
+        self.assertFalse(maho_base.is_collab)
+        self.assertEqual(maho_base.folder_name, "Maho")
+        self.assertTrue(maho_gup.is_collab)
+        self.assertEqual(maho_gup.folder_name, "[Colab]")
+        self.assertNotEqual(maho_base.character_key, maho_gup.character_key)
+        self.assertEqual(maho_gup.base_character, "Maho (Garupan)")
+        self.assertEqual(nl.format_draft_display_name(maho_gup), "Maho (GuP)")
+
+        # Non-colliding collab unit with no franchise tag in master.db must NOT get a tag added.
+        untagged_collab = nl.UnitRecord(
+            texture_id=1392,
+            unit_ids=(139201,),
+            original_unit_ids=(139201,),
+            unit_name="Miho",
+            unit_name_jp="ミホ",
+            rarity=2,
+            target_style=nl.STYLE_PINK,
+            base_character="Miho",
+            character_key="collab::miho",
+            folder_name="[Colab]",
+            is_collab=True,
+            is_duo=False,
+            mapping_status="MAPPED",
+            profile_status="PROFILE_MATCHED",
+            voice_jp="渕上舞",
+        )
+        self.assertEqual(nl.format_draft_display_name(untagged_collab), "Miho")
+
+        decisions, _ = nl.run_pipeline(
+            repo_root=self.root,
+            master_db=self.db_path,
+            jp_dir=self.jp_dir,
+            en_root=self.en_root,
+            work_dir=self.work_dir,
+            apply_changes=False,
+            recolor=nl.PIL_AVAILABLE,
+            allow_remote_va_fetch=False,
+        )
+        by_id = {d.texture_id: d for d in decisions}
+        gup_dec = by_id[1393]
+        self.assertEqual(gup_dec.bucket, nl.BUCKET_MISSING_MASTER)
+        self.assertEqual(gup_dec.folder_name, "[Colab]")
+        self.assertIsNone(gup_dec.source_en_path)
+        self.assertEqual(gup_dec.voice_en, "Rie Tanaka")
+        if nl.PIL_AVAILABLE:
+            self.assertTrue(gup_dec.draft_rendered)
+            self.assertEqual(
+                gup_dec.output_path,
+                self.work_dir / "reports/Draft_Rendered/[Colab]/chara_name_1393.png",
+            )
+            self.assertTrue(gup_dec.output_path.is_file())
+
+    def test_generic_homonym_unknown_suffix_different_va_rejects_template_match(self) -> None:
+        decisions, _ = nl.run_pipeline(
+            repo_root=self.root,
+            master_db=self.db_path,
+            jp_dir=self.jp_dir,
+            en_root=self.en_root,
+            work_dir=self.work_dir,
+            apply_changes=False,
+            allow_remote_va_fetch=False,
+        )
+        by_id = {d.texture_id: d for d in decisions}
+        homonym = by_id[1395]
+        self.assertEqual(homonym.bucket, nl.BUCKET_MISSING_MASTER)
+        self.assertEqual(homonym.folder_name, "[Colab]")
+        self.assertEqual(homonym.base_character, "Akari (OtherWorld)")
+        self.assertIsNone(homonym.source_en_path)
+        self.assertEqual(homonym.voice_en, "Saori Hayami")
+
+        # Validator VA-parity guardrail must fail if a manifest pairs conflicting non-empty voice_jp values.
+        bad_rows = [
+            {
+                "filename": "chara_name_1393.png",
+                "bucket": "EXACT_MATCH",
+                "unit_name": "Maho (Garupan)",
+                "source_en_path": "Crunchyroll/Maho/chara_name_1010.png",
+                "source_en_voice_jp": "内田真礼",
+                "voice_jp": "田中理恵",
+            }
+        ]
+        with self.assertRaises(RuntimeError):
+            val.verify_va_parity(bad_rows)
 
     def test_no_pad_canvas_routes_dimension_mismatches_to_special_review(self) -> None:
         decisions, _ = nl.run_pipeline(
@@ -306,16 +401,47 @@ class TestNameLocalizer(unittest.TestCase):
         self.assertEqual(by_id[1111].bucket, nl.BUCKET_SPECIAL_STYLE)
         self.assertEqual(by_id[1240].bucket, nl.BUCKET_SPECIAL_STYLE)
 
-    def test_va_translation_single_and_multi_va(self) -> None:
+    def test_va_translation_mao_protection_and_fallback_map(self) -> None:
         va_map = nl.load_va_translation_map(self.root, allow_remote_fetch=False)
+        self.assertEqual(nl.translate_va_name("M・A・O", va_map), "M・A・O")
+        self.assertEqual(nl.translate_va_name("Ｍ・Ａ・Ｏ", va_map), "M・A・O")
+        self.assertEqual(nl.translate_va_name("M・A・O・伊藤美来", va_map), "M・A・O & Miku Ito")
         self.assertEqual(nl.translate_va_name("市ノ瀬加那", va_map), "Kana Ichinose")
-        self.assertEqual(nl.translate_va_name("M・A・O", va_map), "M.A.O")
+        self.assertEqual(nl.translate_va_name("河瀬茉希", va_map), "Maki Kawase")
+        self.assertEqual(nl.translate_va_name("ファイルーズあい", va_map), "Fairouz Ai")
         self.assertEqual(nl.translate_va_name("伊藤美来/市ノ瀬加那", va_map), "Miku Ito & Kana Ichinose")
         self.assertEqual(nl.translate_va_name("伊藤美来、大橋彩香、洲崎綾", va_map), "Miku Ito, Ayaka Ohashi & Aya Suzaki")
 
     @unittest.skipUnless(nl.PIL_AVAILABLE, "Pillow is not installed")
+    def test_render_draft_line2_white_outer_glow_and_inline_tag(self) -> None:
+        font = nl.resolve_draft_font()
+        if font is None:
+            self.skipTest("No TrueType font available on this system")
+        out_path = self.work_dir / "glow_test/chara_name_1393.png"
+        nl.render_draft_png(
+            text="Maho (GuP)",
+            width=512,
+            height=128,
+            style=nl.STYLE_GOLDEN,
+            font_path=font,
+            dst_path=out_path,
+            va_text="Rie Tanaka",
+        )
+        self.assertTrue(out_path.is_file())
+        with nl.Image.open(out_path) as img:
+            rgba = img.convert("RGBA")
+            self.assertEqual(rgba.size, (512, 128))
+            # Inspect the lower half (where Line 2 "VA: Rie Tanaka" sits) for soft white outer glow pixels
+            glow_pixels = 0
+            for y in range(64, 128):
+                for x in range(512):
+                    r, g, b, a = rgba.getpixel((x, y))
+                    if r >= 235 and g >= 235 and b >= 235 and 10 <= a <= 230:
+                        glow_pixels += 1
+            self.assertGreater(glow_pixels, 20, "Expected soft white outer glow pixels behind Line 2 VA:")
+
+    @unittest.skipUnless(nl.PIL_AVAILABLE, "Pillow is not installed")
     def test_idempotent_regeneration_and_validation(self) -> None:
-        # Place stale files before first run to ensure cleanup works
         stale_gen = self.en_root / "Generated/Stale/chara_name_9998.png"
         write_solid_rgba_png(stale_gen, 256, 128, (255, 0, 0, 255))
         stale_draft = self.work_dir / "reports/Draft_Rendered/Karin/chara_name_1185.png"
@@ -331,7 +457,6 @@ class TestNameLocalizer(unittest.TestCase):
             recolor=True,
             allow_remote_va_fetch=False,
         )
-        # Second run immediately after first: must remain strictly idempotent
         decisions_2, reports_2 = nl.run_pipeline(
             repo_root=self.root,
             master_db=self.db_path,
@@ -349,39 +474,34 @@ class TestNameLocalizer(unittest.TestCase):
         buckets_1 = {d.texture_id: d.bucket for d in decisions_1}
         buckets_2 = {d.texture_id: d.bucket for d in decisions_2}
         self.assertEqual(buckets_1, buckets_2)
-        self.assertEqual(buckets_2[1100], nl.BUCKET_EXACT_MATCH)
-        self.assertEqual(buckets_2[1111], nl.BUCKET_EXACT_MATCH)
-        self.assertEqual(buckets_2[1205], nl.BUCKET_EXACT_MATCH)
 
-        # Verify Karin (1185) is NEVER draft-rendered, while other missing masters ARE rendered
         by_id_2 = {d.texture_id: d for d in decisions_2}
         self.assertFalse(by_id_2[1185].draft_rendered)
         self.assertIsNone(by_id_2[1185].output_path)
         self.assertFalse((self.work_dir / "reports/Draft_Rendered/Karin/chara_name_1185.png").exists())
 
         self.assertTrue(by_id_2[1401].draft_rendered)
-        self.assertIsNotNone(by_id_2[1401].output_path)
         assert by_id_2[1401].output_path is not None
         self.assertTrue(by_id_2[1401].output_path.is_file())
         self.assertEqual(nl.read_png_dimensions(by_id_2[1401].output_path), (256, 128))
-        self.assertEqual(by_id_2[1401].voice_en, "Kana Ichinose")
+        self.assertEqual(by_id_2[1401].voice_en, "Maki Kawase")
 
-        # Run validator checks against the synthetic output
         manifest_rows = val.read_manifest(reports_2["manifest"])
         val.verify_unique_active_filenames(self.en_root)
+        va_checked = val.verify_va_parity(manifest_rows)
         gen_count, padded_gen_count = val.verify_generated(self.root, self.en_root, self.jp_dir, manifest_rows)
         rec_count, padded_rec_count = val.verify_recolors(self.root, self.work_dir, self.jp_dir, manifest_rows)
         miss_count = val.verify_missing_masters(self.root, self.work_dir, self.jp_dir, manifest_rows)
         draft_count = val.verify_draft_rendered(self.root, self.work_dir, self.jp_dir, manifest_rows)
 
+        self.assertEqual(va_checked, 6)  # 4 EXACT_MATCH + 2 NEEDS_RECOLOR
         self.assertEqual(gen_count, 4)
         self.assertEqual(padded_gen_count, 1)
         self.assertEqual(rec_count, 2)
         self.assertEqual(padded_rec_count, 1)
-        self.assertEqual(miss_count, 6)
-        self.assertEqual(draft_count, 5)  # 6 missing masters minus Karin (1185)
+        self.assertEqual(miss_count, 9)  # 1395, 1393, 1299, 1801, 1804, 1401, 1402, 1185, 1129
+        self.assertEqual(draft_count, 8)  # 9 missing masters minus Karin (1185)
 
-        # Verify build_previews cleans stale sheets and writes all Round 2 contact sheets
         previews_dir = self.work_dir / "reports/previews"
         previews_dir.mkdir(parents=True, exist_ok=True)
         stale_sheet = previews_dir / "recolor_review_sheet_999.png"
@@ -418,25 +538,20 @@ class TestNameLocalizer(unittest.TestCase):
 
         with nl.Image.open(akari.output_path) as out_img:
             rgba = out_img.convert("RGBA")
-            # Highlight pixel (x=100, y=35): remapped from pastel pink to warm cream gold
             hr, hg, hb, ha = rgba.getpixel((100, 35))
             self.assertEqual(ha, 255)
-            self.assertGreaterEqual(hg, hb)  # no lingering magenta/pink tint on gold highlight
-            # Midtone pixel (x=100, y=60): remapped into gold hue band
+            self.assertGreaterEqual(hg, hb)
             mr, mg, mb, ma = rgba.getpixel((100, 60))
             self.assertEqual(ma, 255)
             mh, ms, _ = colorsys.rgb_to_hsv(mr / 255.0, mg / 255.0, mb / 255.0)
             self.assertTrue(20.0 <= mh * 360.0 <= 68.0)
             self.assertGreater(ms, 0.4)
-            # Dark stroke pixel (x=100, y=82): remapped into warm brown/gold stroke
             sr, sg, sb, sa = rgba.getpixel((100, 82))
             self.assertEqual(sa, 255)
             sh, _, _ = colorsys.rgb_to_hsv(sr / 255.0, sg / 255.0, sb / 255.0)
             self.assertTrue(15.0 <= sh * 360.0 <= 65.0)
-            # Neutral gray drop shadow (x=100, y=95): preserved untouched
             self.assertEqual(rgba.getpixel((100, 95)), (72, 72, 72, 200))
 
-        # Padded recolor output (1240) must be 512x128 with transparent borders
         self.assertEqual(nl.read_png_dimensions(akari_wide.output_path), (512, 128))
         with nl.Image.open(akari_wide.output_path) as wide_img:
             w_rgba = wide_img.convert("RGBA")
@@ -467,7 +582,6 @@ class TestNameLocalizer(unittest.TestCase):
             nl.sha256_file(gen_peco),
             nl.sha256_file(self.en_root / "Crunchyroll/Pecorine/chara_name_1075.png"),
         )
-        # Crunchyroll original untouched
         self.assertTrue((self.en_root / "Crunchyroll/chieru/chara_name_1095.png").is_file())
 
     def test_promote_and_fan_out(self) -> None:

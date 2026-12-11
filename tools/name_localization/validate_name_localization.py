@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -14,6 +15,7 @@ from pathlib import Path
 from PIL import Image
 
 HARD_EXCLUDED_DRAFT_IDS: frozenset[int] = frozenset({1185})
+VA_PREFIX_RE = re.compile(r"^(?:CV|VA)\s*[:：]\s*", re.IGNORECASE)
 
 
 def fail(message: str) -> None:
@@ -22,6 +24,11 @@ def fail(message: str) -> None:
 
 def is_truthy(value: str | None) -> bool:
     return (value or "").strip().lower() in {"true", "1", "yes"}
+
+
+def normalize_voice_jp(value: str | None) -> str:
+    cleaned = VA_PREFIX_RE.sub("", (value or "").strip())
+    return re.sub(r"[\s\u3000]+", "", cleaned).casefold()
 
 
 def parse_offset(value: str | None) -> tuple[int, int]:
@@ -99,7 +106,7 @@ def verify_padded_image(
         if box[2] <= box[0] or box[3] <= box[1]:
             continue
         strip = alpha_ch.crop(box)
-        lo, hi = strip.getextrema()
+        _, hi = strip.getextrema()
         if hi != 0:
             fail(f"Non-transparent border pixel (max alpha={hi}) detected in padded canvas: {label}")
 
@@ -141,6 +148,30 @@ def verify_unique_active_filenames(en_root: Path) -> int:
         details = "\n".join(f"  {name}: {', '.join(paths)}" for name, paths in sorted(duplicates.items()))
         fail(f"Duplicate active chara_name PNG filenames detected:\n{details}")
     return len(by_name)
+
+
+def verify_va_parity(rows: list[dict[str, str]]) -> int:
+    """Fail if any EXACT_MATCH or NEEDS_RECOLOR pairs conflicting non-empty voice_jp values."""
+    checked = 0
+    mismatches: list[str] = []
+    for row in rows:
+        bucket = row.get("bucket", "")
+        if bucket not in {"EXACT_MATCH", "NEEDS_RECOLOR"}:
+            continue
+        target_va = normalize_voice_jp(row.get("voice_jp"))
+        source_va = normalize_voice_jp(row.get("source_en_voice_jp"))
+        if target_va and source_va:
+            checked += 1
+            if target_va != source_va:
+                mismatches.append(
+                    f"  {row.get('filename', '')} ({bucket}, {row.get('unit_name', '')}): "
+                    f"source_en_voice_jp={row.get('source_en_voice_jp', '')!r} != "
+                    f"target voice_jp={row.get('voice_jp', '')!r} "
+                    f"(source={row.get('source_en_path', '')})"
+                )
+    if mismatches:
+        fail("VA-parity mismatch detected between source EN template and target JP unit:\n" + "\n".join(mismatches))
+    return checked
 
 
 def verify_generated(
@@ -351,6 +382,7 @@ def main() -> int:
 
     verify_protected_paths(repo_root, en_root)
     unique_count = verify_unique_active_filenames(en_root)
+    va_checked = verify_va_parity(rows)
     generated_count, padded_gen_count = verify_generated(repo_root, en_root, jp_dir, rows)
     recolor_count, padded_rec_count = verify_recolors(repo_root, work_dir, jp_dir, rows)
     missing_master_count = verify_missing_masters(repo_root, work_dir, jp_dir, rows)
@@ -359,6 +391,7 @@ def main() -> int:
     print("[validate_name_localization] All safety checks passed.")
     print("  Protected Crunchyroll and New folder changes: 0")
     print(f"  Duplicate active filenames: 0 ({unique_count} unique filenames checked)")
+    print(f"  VA-parity checks passed: {va_checked} paired EXACT_MATCH/NEEDS_RECOLOR rows")
     print(f"  Generated clones verified: {generated_count} ({padded_gen_count} padded 256x128->512x128)")
     print(f"  Staged recolors verified: {recolor_count} ({padded_rec_count} padded 256x128->512x128)")
     print(f"  Missing-Master JP copies verified: {missing_master_count}")
