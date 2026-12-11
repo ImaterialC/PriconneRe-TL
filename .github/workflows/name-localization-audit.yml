@@ -1,0 +1,42 @@
+name: Name Texture Localization Schema Audit
+
+on:
+  push:
+    branches:
+      - feat/complete-name-texture-localization
+    paths:
+      - ".github/workflows/name-localization-audit.yml"
+      - "tools/name_localization/schema_audit.py"
+
+permissions:
+  contents: write
+
+jobs:
+  schema-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out localization branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Inspect the real SQLite schema
+        run: python tools/name_localization/schema_audit.py --output Name_Workbench/database_schema_audit.md
+
+      - name: Commit schema audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Name_Workbench/database_schema_audit.md
+          if git diff --cached --quiet; then
+            echo "Schema report is unchanged."
+          else
+            git commit -m "docs: record character metadata database schema"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
