@@ -1,1 +1,1 @@
-31 items require investigation. See manifest.csv and validation_report.md.
+4 items require investigation. See manifest.csv and validation_report.md.

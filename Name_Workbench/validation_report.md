@@ -5,10 +5,10 @@
 | Work status | IDs |
 |---|---:|
 | EXISTING | 126 |
-| AUTO_GENERATED | 84 |
+| AUTO_GENERATED | 111 |
 | RECOLOR_REVIEW | 33 |
 | MANUAL_REQUIRED | 78 |
-| UNRESOLVED | 31 |
+| UNRESOLVED | 4 |
 | TOTAL | 352 |
 
 ## Automated checks
@@ -20,6 +20,9 @@
 | Metadata mappings accepted | 352 |
 | Direct-copy outputs with identical SHA-256 | 84 |
 | Direct-copy dimension checks passed | 84 |
+| Transparent-padded copy dimension checks passed | 27 |
+| Transparent-padded copy source pixels preserved | 27 |
+| Transparent-padded copy outside alpha fully transparent | 27 |
 | Recolor dimension checks passed | 33 |
 | Recolor alpha-preservation checks passed | 33 |
 | Manual source copies preserved byte-identically | 78 |
@@ -60,40 +63,23 @@ All recolors preserve the source alpha channel and dimensions. They are delibera
 - Texture 1210 / unit 121001: unit_data ペコリーヌ（オーバーロード） vs unit_profile ぺコリーヌ（オーバーロード）.
 - Texture 1804 / unit 180401: unit_data ペコリーヌ（プリンセス） vs unit_profile ぺコリーヌ（プリンセス）.
 
+## Manual variant replica audit
+
+| Metric | Result |
+|---|---:|
+| Manual character groups audited | 48 |
+| Groups safe after one master translation | 7 |
+| Additional unit-ID replicas covered by safe groups | 7 |
+- Full per-character details are in manual_replica_plan.csv.
+- A replica is marked safe only when Japanese source pixels are identical, either at the same dimensions or after centered transparent padding, and all target IDs share one style.
+
 ## Failed or uncertain checks
 
 No structural recolor failures or uncertain palette-classifier outcomes.
 - Unit 1212 (Labyrista): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1295 (Chieru): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1318 (Homare): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1321 (Rem): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1322 (Nozomi): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1329 (Io): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1335 (Saren): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1337 (Labyrista): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1344 (Chika): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1346 (Aoi): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
 - Unit 1348 (Tsumugi): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1351 (Sheffy): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1357 (Hiyori): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1364 (Yui): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1365 (Shizuru): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1371 (Ninon): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1374 (Kasumi): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1376 (Kokkoro): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1379 (Rino): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
 - Unit 1388 (Shiori): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1390 (Kyouka): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1391 (Kyaru): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1393 (Maho): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1398 (Sheffy): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1407 (Saren): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1801 (Hiyori): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1802 (Yui): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
 - Unit 1803 (Rei): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1805 (Kokkoro): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1806 (Kyaru): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
-- Unit 1812 (Sheffy): DIMENSION_MISMATCH — English reference dimensions (256, 128) differ from Japanese source (512, 128).
 
 ## Preserved existing assets outside the datamine list
 
@@ -152,7 +138,7 @@ The following English unit IDs were found in the target Name tree but not in the
 
 ## Preview sheets
 
-- Auto-generated: 7 sheet(s)
+- Auto-generated: 10 sheet(s)
 - Recolor review: 3 sheet(s)
 - Manual chores: 7 sheet(s)
 
