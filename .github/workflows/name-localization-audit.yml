@@ -1,4 +1,4 @@
-name: Name Texture Localization Schema Audit
+name: Name Texture Localization Mapping Audit
 
 on:
   push:
@@ -7,12 +7,13 @@ on:
     paths:
       - ".github/workflows/name-localization-audit.yml"
       - "tools/name_localization/schema_audit.py"
+      - "tools/name_localization/mapping_probe.py"
 
 permissions:
   contents: write
 
 jobs:
-  schema-audit:
+  metadata-and-palette-audit:
     runs-on: ubuntu-latest
     steps:
       - name: Check out localization branch
@@ -26,17 +27,20 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Inspect the real SQLite schema
-        run: python tools/name_localization/schema_audit.py --output Name_Workbench/database_schema_audit.md
+      - name: Install image inspection dependency
+        run: python -m pip install --disable-pip-version-check Pillow
 
-      - name: Commit schema audit report
+      - name: Validate unit-to-texture mapping and inspect English palettes
+        run: python tools/name_localization/mapping_probe.py --output-dir Name_Workbench
+
+      - name: Commit mapping audit outputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Name_Workbench/database_schema_audit.md
+          git add Name_Workbench/mapping_candidates.csv Name_Workbench/mapping_audit.md
           if git diff --cached --quiet; then
-            echo "Schema report is unchanged."
+            echo "Mapping audit is unchanged."
           else
-            git commit -m "docs: record character metadata database schema"
+            git commit -m "docs: add validated name texture mapping audit"
             git push origin "HEAD:${{ github.ref_name }}"
           fi
