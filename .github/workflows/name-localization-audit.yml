@@ -8,6 +8,7 @@ on:
       - ".github/workflows/name-localization-audit.yml"
       - "tools/name_localization/schema_audit.py"
       - "tools/name_localization/mapping_probe.py"
+      - "tools/name_localization/process_assets.py"
 
 permissions:
   contents: write
@@ -33,15 +34,18 @@ jobs:
       - name: Validate unit-to-texture mapping and inspect English palettes
         run: python tools/name_localization/mapping_probe.py --output-dir Name_Workbench
 
+      - name: Build and validate localized Name texture assets
+        run: python tools/name_localization/process_assets.py --repository-root . --workbench Name_Workbench
+
       - name: Commit mapping audit outputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Name_Workbench/mapping_candidates.csv Name_Workbench/mapping_audit.md
+          git add Name_Workbench src/BepInEx/Translation/en/Other/Alpha/Name/Crunchyroll
           if git diff --cached --quiet; then
             echo "Mapping audit is unchanged."
           else
-            git commit -m "docs: add validated name texture mapping audit"
+            git commit -m "feat: generate Name texture localization workbench and safe assets"
             git pull --rebase origin "${{ github.ref_name }}"
             git push origin "HEAD:${{ github.ref_name }}"
           fi
