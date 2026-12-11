@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: name-texture-pipeline-feat-name-texture-pipeline
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   localize:
@@ -27,7 +27,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: feat/name-texture-pipeline
-          fetch-depth: 0
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/workflows
+            tools/name_localization
+            src/BepInEx/Translation/en/Other/Alpha/Name
+            _work/name_localization
+          sparse-checkout-cone-mode: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
