@@ -9,6 +9,7 @@ import io
 import json
 import sqlite3
 import urllib.request
+from urllib.parse import quote
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -125,7 +126,7 @@ def main() -> None:
 
     style_by_path = {}
     for item in en_entries:
-        raw_url = "https://raw.githubusercontent.com/ImaterialC/PriconneRe-TL/master/" + item["path"]
+        raw_url = "https://raw.githubusercontent.com/ImaterialC/PriconneRe-TL/master/" + quote(item["path"], safe="/")
         try:
             style_by_path[item["path"]] = classify_palette(get_bytes(raw_url))
         except Exception:
