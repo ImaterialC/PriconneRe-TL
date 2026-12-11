@@ -169,13 +169,19 @@ try {
     )
     Assert-True ($r5b.ReleaseNote -match '🏷️ Renamed' -and $r5b.ReleaseNote -notmatch '📦 Moved') 'Renamed column shown while Moved column stays hidden when Moved = 0'
 
-    # 6. Other/Alpha prefix & Japanese filename preserved
+    # 6. Other/Alpha provenance prefixes & Japanese filename preserved
     $r6 = Invoke-PipelineCase -PrevTag '20261124a' -RelTag '20261125' -DiffLines @(
-        "A`tsrc/BepInEx/Translation/en/Other/Alpha/Name/Crunchyroll/Kyaru/chara_name_1060.png",
+        "A`tsrc/BepInEx/Translation/en/Other/Alpha/Name/Global/Kyaru/chara_name_1060.png",
+        "A`tsrc/BepInEx/Translation/en/Other/Alpha/Name/Re_Color/Akari/chara_name_1137.png",
+        "A`tsrc/BepInEx/Translation/en/Other/Alpha/Name/Re_Image/Aira/chara_name_1355.png",
+        "A`tsrc/BepInEx/Translation/en/Other/Alpha/Name/Manual/chara_name_1064.png",
         "M`tsrc/BepInEx/Translation/en/Other/atlases/AtlasCommon [ABCDEF1234].png",
         "A`tsrc/BepInEx/Translation/en/Text/Event/キャルちゃんの冒険.txt"
     )
-    Assert-True ($r6.ReleaseNote -match 'Other/Alpha/Name/Crunchyroll/Kyaru') 'Alpha folder prefix preserved verbatim'
+    Assert-True ($r6.ReleaseNote -match 'Other/Alpha/Name/Global/Kyaru') 'Global folder prefix preserved verbatim'
+    Assert-True ($r6.ReleaseNote -match 'Other/Alpha/Name/Re_Color/Akari') 'Re_Color folder prefix preserved verbatim'
+    Assert-True ($r6.ReleaseNote -match 'Other/Alpha/Name/Re_Image/Aira') 'Re_Image folder prefix preserved verbatim'
+    Assert-True ($r6.ReleaseNote -match 'Other/Alpha/Name/Manual') 'Manual folder prefix preserved verbatim'
     Assert-True ($r6.ReleaseNote -match 'キャルちゃんの冒険') 'Japanese filename preserved'
 
     # 7. Critical config watchlist + secret redaction + birthday never suppressed
