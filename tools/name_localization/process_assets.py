@@ -368,6 +368,10 @@ def main() -> None:
 
     metadata_by_id = {}
     profile_mismatches = []
+
+    def canonical_japanese_name(name: str) -> str:
+        return re.sub(r"\s*[（(][^）)]*[）)]$", "", (name or "").strip()).strip()
+
     for item in jp_items:
         texture_id = int(item["name"][11:-4])
         info = metadata(texture_id)
@@ -388,6 +392,30 @@ def main() -> None:
                         "unit_profile_name_jp": str(prof["unit_name_jp"]),
                     })
 
+    # Existing character folders also resolve exceptional English aliases such as NYKyaru -> Kyaru.
+    folders_by_japanese_base = defaultdict(set)
+    for path in en_images:
+        if "/Crunchyroll/" not in path:
+            continue
+        parent = path.rsplit("/", 2)[-2]
+        if parent == "[Colab]":
+            continue
+        texture_id = int(path.rsplit("/", 1)[-1][11:-4])
+        info = metadata(texture_id)
+        if info["valid"]:
+            folders_by_japanese_base[canonical_japanese_name(info["name_jp"])].add(parent)
+    japanese_folder_alias = {
+        key: next(iter(values))
+        for key, values in folders_by_japanese_base.items()
+        if len(values) == 1
+    }
+    for info in metadata_by_id.values():
+        if not info["valid"]:
+            continue
+        alias = japanese_folder_alias.get(canonical_japanese_name(info["name_jp"]))
+        if alias and alias.casefold() != info["canonical"].casefold():
+            info["canonical"] = alias
+
     # Resolve existing English assets to canonical character identities using the same database key.
     refs_by_character = defaultdict(list)
     source_info = {}
@@ -401,7 +429,7 @@ def main() -> None:
         parent = path.rsplit("/", 2)[-2] if "/Crunchyroll/" in path else ""
         canonical = info["canonical"]
         # A real character folder is corroborating evidence; generic buckets are not character names.
-        if parent and parent not in {"[Colab]", "New folder"} and parent.casefold() == canonical.casefold():
+        if parent and parent not in {"[Colab]", "New folder"} and parent.casefold() != canonical.casefold():
             canonical = parent
         record = {
             "path": path, "texture_id": texture_id, "canonical": canonical,
@@ -883,7 +911,7 @@ def main() -> None:
         for mismatch in profile_mismatches:
             validation.append(
                 f"- Texture {mismatch['texture_id']} / unit {mismatch['unit_id']}: "
-                f"unit_data {mismatch['unit_name_jp']} vs unit_profile {mismatch['profile_unit_name_jp']}."
+                f"unit_data {mismatch['unit_data_name_jp']} vs unit_profile {mismatch['unit_profile_name_jp']}."
             )
     else:
         validation.append("None.")
