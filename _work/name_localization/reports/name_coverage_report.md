@@ -1,25 +1,27 @@
 # Name Texture Localization Coverage Report
 
-- Generated: `2026-12-11 13:41:07 UTC`
+- Generated: `2026-12-11 16:36:28 UTC`
 - Mode: `APPLY`
 - Pillow available: `True`
 - Total JP datamined textures scanned: **352**
-- Recolor calibration pairs (official Crunchyroll Pink/Golden): **18**
+- Recolor 2D `(V, S)` LUT (`20x16`): **18/18** pixel-aligned Crunchyroll pairs (populated bins: P->G `110`, G->P `203`)
+- Canvas padding (`256x128 -> 512x128` at `(128, 0)`): **25** total (22 same-style in `Generated/`, 3 recolored in `Needs_Review_Recolored/`)
+- Draft renderer: **84** rendered into `reports/Draft_Rendered/` (excluded IDs: `1185`; font: `DejaVuSansCondensed-Bold.ttf`)
 
 ## Triage Summary
 
 | Bucket | Count | Action / Destination |
 |---|---:|---|
 | `EXISTING` | 121 | Preserved untouched in active EN Name tree |
-| `EXACT_MATCH` | 88 | Byte-for-byte copy to `Generated/<Character>/` (88 written) |
-| `NEEDS_RECOLOR` | 33 | Staged to `_work/name_localization/Needs_Review_Recolored/` (33 generated) |
-| `MISSING_MASTER` | 85 | Grouped into `missing_masters.csv` (67 unique masters; 0 drafts rendered) |
-| `SPECIAL_STYLE_REVIEW` | 25 | Logged in `special_style_review.csv` (dimension, palette, or metadata review) |
+| `EXACT_MATCH` | 110 | Byte-for-byte copy or transparent pad to `Generated/<Character>/` (110 written; 22 padded) |
+| `NEEDS_RECOLOR` | 36 | 2D LUT recolor to `_work/name_localization/Needs_Review_Recolored/` (36 generated; 3 padded) |
+| `MISSING_MASTER` | 85 | Copied to `reports/Missing_Masters/` (85) & grouped in `missing_masters.csv` (67 unique masters; 84 drafts rendered) |
+| `SPECIAL_STYLE_REVIEW` | 0 | Logged in `special_style_review.csv` (dimension, palette, or metadata review) |
 
 ## Notes
 
 - `New folder/` parity: **5** datamined IDs have files in `Name/New folder/`, which is excluded from release builds by `.github/workflows/release.yml` (`-xr!New folder`).
-- Calibrated HSV centers: PINK=(334.2 deg, S=0.46, V=0.85); GOLDEN=(39.2 deg, S=0.63, V=0.74).
+- Calibrated HSV centers: PINK=(334.2 deg, S=0.47, V=0.86); GOLDEN=(39.4 deg, S=0.63, V=0.75).
 
 ## unit_profile Cross-Check Mismatches
 
@@ -30,14 +32,16 @@
 
 ## Next Steps
 
-1. Open `gallery.html` in a browser to review exact matches, staged recolors, and drafts side by side.
+1. Open `gallery.html` or the PNG contact sheets in `reports/previews/` to review exact matches, padded canvases, 2D-LUT recolors, and two-line rendered drafts.
 2. Run with `--apply` to write verified `EXACT_MATCH` files into `src/BepInEx/Translation/en/Other/Alpha/Name/Generated/`.
-3. Inspect `_work/name_localization/Needs_Review_Recolored/` and remove any file you do not approve, then run `promote --apply` to move approved files into `Custom/` and fan them out to matching alts in `Generated/`.
-4. Use `missing_masters.csv` to create one master PNG per missing character/style, then re-run `promote --apply` or `run --apply`.
+3. Inspect `_work/name_localization/Needs_Review_Recolored/` and `reports/Draft_Rendered/`, remove any rejected files, then run `promote --apply` to move approved files into `Custom/` and fan them out to matching alts in `Generated/`.
+4. Use `reports/Missing_Masters/` and `missing_masters.csv` to craft hand-made masters for remaining missing characters.
 
 ## Offline Visual Review Artifacts
 
-- Self-contained JP references: 352 PNG files in jp_ref/.
-- Recolor comparisons: previews/recolor_review_sheet_001.png, previews/recolor_review_sheet_002.png, previews/recolor_review_sheet_003.png.
-- Exact-match sample: previews/exact_match_sample_sheet.png.
-- Special-style review: previews/special_style_review_sheet_001.png, previews/special_style_review_sheet_002.png.
+- Self-contained JP references: 352 PNG files in `jp_ref/`.
+- Recolor comparisons: `previews/recolor_review_sheet_001.png`, `previews/recolor_review_sheet_002.png`, `previews/recolor_review_sheet_003.png`.
+- Padded canvas review: `previews/padded_canvas_review_sheet_001.png`, `previews/padded_canvas_review_sheet_002.png`, `previews/padded_canvas_review_sheet_003.png`.
+- Draft rendered review: `previews/draft_rendered_sheet_001.png`, `previews/draft_rendered_sheet_002.png`, `previews/draft_rendered_sheet_003.png`, `previews/draft_rendered_sheet_004.png`, `previews/draft_rendered_sheet_005.png`.
+- Exact-match sample: `previews/exact_match_sample_sheet.png`.
+- Special-style review: `previews/special_style_review_sheet_001.png`.
