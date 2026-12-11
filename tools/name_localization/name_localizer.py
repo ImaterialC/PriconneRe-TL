@@ -3,12 +3,12 @@
 
 Implements Option 1 folder layout under src/BepInEx/Translation/en/Other/Alpha/Name:
   - Crunchyroll/<Character>/ : untouched official Global assets (read-only)
-  - Generated/<Character>/   : auto-cloned exact (character, style, dimensions) matches
+  - Generated/<Character>/   : auto-cloned / canvas-padded same-style matches
   - Custom/<Character>/      : user-created and promoted/approved custom assets
 
-Unreviewed recolors, optional rendered drafts, and audit reports are staged
-outside src/ under _work/name_localization/ so unfinished files never leak into
-release archives or cause AlphaSwap.dll filename collisions.
+Unreviewed recolors, missing-master JP references, rendered drafts, and audit
+reports are staged outside src/ under _work/name_localization/ so unfinished
+files never leak into release archives or cause AlphaSwap.dll collisions.
 """
 
 from __future__ import annotations
@@ -25,6 +25,8 @@ import shutil
 import sqlite3
 import struct
 import sys
+import urllib.parse
+import urllib.request
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -32,12 +34,13 @@ from pathlib import Path
 from typing import Any, Iterable, Optional
 
 try:
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
     PIL_AVAILABLE = True
 except ImportError:
     Image = None  # type: ignore[assignment]
     ImageDraw = None  # type: ignore[assignment]
+    ImageFilter = None  # type: ignore[assignment]
     ImageFont = None  # type: ignore[assignment]
     PIL_AVAILABLE = False
 
@@ -45,6 +48,8 @@ except ImportError:
 CHARA_NAME_RE = re.compile(r"^chara_name_(\d+)\.png$", re.IGNORECASE)
 PAREN_SUFFIX_RE = re.compile(r"\s*[\(\uFF08]([^\)\uFF09]+)[\)\uFF09]\s*$")
 INVALID_FS_CHARS_RE = re.compile(r'[<>:"/\\|?*]+')
+VA_SPLIT_RE = re.compile(r"\s*[・/／、,&＆]\s*")
+VA_PREFIX_RE = re.compile(r"^(?:CV|VA)\s*[:：]\s*", re.IGNORECASE)
 
 # Parenthetical tags that denote a distinct collaboration character rather than
 # a seasonal/costume variant of an existing Princess Connect character.
@@ -80,6 +85,19 @@ BUCKET_NEEDS_RECOLOR = "NEEDS_RECOLOR"
 BUCKET_MISSING_MASTER = "MISSING_MASTER"
 BUCKET_SPECIAL_STYLE = "SPECIAL_STYLE_REVIEW"
 
+# Round 2 2D (V, S) LUT constants
+LUT_V_BINS = 20
+LUT_S_BINS = 16
+ALIGN_MAX_SHIFT = 2
+ALIGN_MIN_ALPHA_IOU = 0.80
+
+# Round 2 draft rendering defaults
+DEFAULT_EXCLUDED_DRAFT_IDS: frozenset[int] = frozenset({1185})
+VA_LOCAL_REL_PATH = Path("src/BepInEx/Translation/en/Text/Character/2_Voice Actress.txt")
+VA_REMOTE_HOST = "raw.githubusercontent.com"
+VA_REMOTE_REPO = "ImaterialC/PriconneRe-TL"
+VA_REMOTE_REF = "master"
+
 
 @dataclass(frozen=True)
 class UnitRecord:
@@ -100,6 +118,7 @@ class UnitRecord:
     mapping_status: str
     profile_status: str
     profile_mismatches: tuple[str, ...] = ()
+    voice_jp: str = ""
 
 
 @dataclass(frozen=True)
@@ -122,7 +141,7 @@ class AssetInfo:
 
 @dataclass(frozen=True)
 class PaletteCalibration:
-    """Calibrated HSV band centers for deterministic Pink <-> Golden transfer."""
+    """Calibrated Pink <-> Golden HSV centers and directed 2D (V, S) LUTs."""
 
     pink_hue: float = 340.0
     pink_sat: float = 0.62
@@ -131,6 +150,14 @@ class PaletteCalibration:
     gold_sat: float = 0.72
     gold_val: float = 0.95
     pair_count: int = 0
+    aligned_pair_count: int = 0
+    v_bins: int = LUT_V_BINS
+    s_bins: int = LUT_S_BINS
+    populated_p2g_bins: int = 0
+    populated_g2p_bins: int = 0
+    # Flat (v_bins * s_bins) tables of (cos_h, sin_h, sat, val)
+    pink_to_gold_lut: tuple[tuple[float, float, float, float], ...] = ()
+    gold_to_pink_lut: tuple[tuple[float, float, float, float], ...] = ()
 
 
 @dataclass
@@ -159,6 +186,11 @@ class TriageDecision:
     applied: bool = False
     recolored: bool = False
     draft_rendered: bool = False
+    padded: bool = False
+    padding_offset: str = ""
+    voice_jp: str = ""
+    voice_en: str = ""
+    missing_master_path: Optional[Path] = None
     is_collab: bool = False
     is_duo: bool = False
     in_new_folder: bool = False
@@ -220,6 +252,19 @@ def parse_texture_id(filename: str) -> Optional[int]:
     """Extract numeric texture ID from chara_name_<id>.png."""
     match = CHARA_NAME_RE.match(filename)
     return int(match.group(1)) if match else None
+
+
+def parse_id_list(values: Optional[Iterable[str]]) -> set[int]:
+    """Parse comma- or whitespace-separated texture ID strings into a set of ints."""
+    result: set[int] = set()
+    if not values:
+        return result
+    for raw in values:
+        for token in re.split(r"[\s,;]+", str(raw).strip()):
+            if not token:
+                continue
+            result.add(int(token))
+    return result
 
 
 def sanitize_folder_name(name: str) -> str:
@@ -290,7 +335,7 @@ def load_master_db(
     known_collab_names: set[str],
     preferred_folder_map: dict[str, str],
 ) -> tuple[dict[int, UnitRecord], list[dict[str, Any]]]:
-    """Load and validate unit_data and unit_profile metadata from master.db."""
+    """Load and validate unit_data and unit_profile metadata (including voice) from master.db."""
     conn = open_sqlite_readonly(db_path)
     try:
         tables = {
@@ -324,8 +369,9 @@ def load_master_db(
             prof_cols = {row[1] for row in conn.execute("PRAGMA table_info(unit_profile)")}
             if {"unit_id", "unit_name"}.issubset(prof_cols):
                 prof_jp = "unit_name_jp" if "unit_name_jp" in prof_cols else "'' AS unit_name_jp"
+                prof_voice = "voice" if "voice" in prof_cols else "'' AS voice"
                 for prow in conn.execute(
-                    f"SELECT unit_id, unit_name, {prof_jp} FROM unit_profile"
+                    f"SELECT unit_id, unit_name, {prof_jp}, {prof_voice} FROM unit_profile"
                 ).fetchall():
                     profile_by_unit[int(prow["unit_id"])] = prow
     finally:
@@ -352,11 +398,15 @@ def load_master_db(
 
         mismatches_for_tex: list[str] = []
         matched_profiles = 0
+        voices: list[str] = []
         for row in candidates:
             uid = int(row["unit_id"])
             prof = profile_by_unit.get(uid)
             if prof is not None:
                 matched_profiles += 1
+                voice_val = str(prof["voice"] or "").strip()
+                if voice_val and voice_val not in voices:
+                    voices.append(voice_val)
                 en_diff = str(prof["unit_name"] or "").strip() != str(row["unit_name"] or "").strip()
                 jp_diff = (
                     bool(row["unit_name_jp"])
@@ -430,6 +480,7 @@ def load_master_db(
             mapping_status=mapping_status,
             profile_status=profile_status,
             profile_mismatches=tuple(mismatches_for_tex),
+            voice_jp=voices[0] if voices else "",
         )
 
     return records, all_profile_mismatches
@@ -438,8 +489,12 @@ def load_master_db(
 def scan_en_name_tree(
     en_root: Path,
     include_new_folder: bool = False,
+    ignore_generated: bool = False,
 ) -> tuple[dict[int, list[AssetInfo]], set[int], dict[str, str], set[int]]:
     """Index existing EN Name assets under src/.../Other/Alpha/Name.
+
+    When ignore_generated=True, files inside Generated/ are skipped so repeated
+    pipeline runs remain idempotent and never reclassify Generated/ as EXISTING.
 
     Returns:
       - active_by_id: texture_id -> list[AssetInfo] in live release paths
@@ -468,6 +523,10 @@ def scan_en_name_tree(
             continue
         rel = png_path.relative_to(en_root)
         parts_lower = [p.casefold() for p in rel.parts[:-1]]
+
+        if ignore_generated and parts_lower and parts_lower[0] == "generated":
+            continue
+
         in_excluded = any(part in EXCLUDED_RELEASE_DIRS for part in parts_lower)
 
         if "[colab]" in parts_lower:
@@ -532,6 +591,93 @@ def detect_known_collab_names(db_path: Path, collab_texture_ids: set[int]) -> se
     return names
 
 
+def _parse_va_translation_text(text: str) -> dict[str, str]:
+    """Parse JP=EN voice actress mappings from 2_Voice Actress.txt content."""
+    mapping: dict[str, str] = {}
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("//") or line.startswith("#"):
+            continue
+        if line.startswith("r:") or line.startswith("sr:"):
+            continue
+        if "=" not in line:
+            continue
+        jp_part, en_part = line.split("=", 1)
+        jp_clean = jp_part.strip()
+        en_clean = en_part.strip()
+        if not jp_clean or not en_clean:
+            continue
+        mapping[jp_clean] = en_clean
+        compact = re.sub(r"[\s\u3000]+", "", jp_clean)
+        if compact and compact not in mapping:
+            mapping[compact] = en_clean
+    return mapping
+
+
+def _build_remote_va_url() -> str:
+    encoded_rel = urllib.parse.quote(VA_LOCAL_REL_PATH.as_posix(), safe="/")
+    return f"https://{VA_REMOTE_HOST}/{VA_REMOTE_REPO}/{VA_REMOTE_REF}/{encoded_rel}"
+
+
+def load_va_translation_map(
+    repo_root: Path,
+    va_map_path: Optional[Path] = None,
+    allow_remote_fetch: bool = True,
+) -> dict[str, str]:
+    """Load JP -> EN voice actress table locally, else fetch raw from master."""
+    local_path = va_map_path or (repo_root / VA_LOCAL_REL_PATH)
+    if local_path.is_file():
+        return _parse_va_translation_text(local_path.read_text(encoding="utf-8-sig"))
+
+    if not allow_remote_fetch:
+        return {}
+
+    try:
+        req = urllib.request.Request(
+            _build_remote_va_url(),
+            headers={"User-Agent": "PriconneRe-TL-name-localizer/2.0"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as response:
+            payload = response.read().decode("utf-8-sig", errors="replace")
+        return _parse_va_translation_text(payload)
+    except Exception:
+        return {}
+
+
+def translate_va_name(voice_jp: str, va_map: dict[str, str]) -> str:
+    """Translate single or multi-VA Japanese voice credits using 2_Voice Actress.txt."""
+    raw = VA_PREFIX_RE.sub("", (voice_jp or "").strip()).strip()
+    if not raw or raw in {"-", "—", "―", "?", "???", "？？？", "なし", "不明"}:
+        return ""
+
+    if raw in va_map:
+        return va_map[raw]
+    compact_full = re.sub(r"[\s\u3000]+", "", raw)
+    if compact_full in va_map:
+        return va_map[compact_full]
+
+    parts = [p.strip() for p in VA_SPLIT_RE.split(raw) if p.strip()]
+    if not parts:
+        return ""
+
+    translated: list[str] = []
+    for part in parts:
+        if part in va_map:
+            translated.append(va_map[part])
+            continue
+        compact = re.sub(r"[\s\u3000]+", "", part)
+        if compact in va_map:
+            translated.append(va_map[compact])
+            continue
+        translated.append(part)
+
+    if len(translated) == 1:
+        return translated[0]
+    if len(translated) == 2:
+        return f"{translated[0]} & {translated[1]}"
+    return ", ".join(translated[:-1]) + f" & {translated[-1]}"
+
+
 def _circular_mean_deg(angles_deg: Iterable[float]) -> float:
     sin_sum = 0.0
     cos_sum = 0.0
@@ -551,37 +697,240 @@ def _hue_diff_deg(a: float, b: float) -> float:
     return (a - b + 180.0) % 360.0 - 180.0
 
 
-def _sample_style_hsv(path: Path, style: str) -> tuple[list[float], list[float], list[float]]:
-    """Sample HSV values of chromatic pixels belonging to PINK or GOLDEN."""
-    hues: list[float] = []
-    sats: list[float] = []
-    vals: list[float] = []
-    if not PIL_AVAILABLE:
-        return hues, sats, vals
-    with Image.open(path) as img:
-        rgba = img.convert("RGBA")
-        for red, green, blue, alpha in rgba.getdata():
-            if alpha < 128:
+def _is_neutral_shadow(sat: float, val: float) -> bool:
+    """True for neutral gray drop-shadow pixels that must never be tinted."""
+    return sat < 0.08 and val < 0.72
+
+
+def _in_style_hue_band(deg: float, style: str, sat: float, val: float) -> bool:
+    """Broad hue membership test supporting both saturated strokes and pale highlights."""
+    if sat < 0.12 and val >= 0.72:
+        if style == STYLE_PINK:
+            return deg >= 255.0 or deg <= 55.0
+        return 0.0 <= deg <= 115.0 or deg >= 340.0
+    if style == STYLE_PINK:
+        return deg >= 280.0 or deg <= 30.0
+    return 8.0 <= deg <= 88.0
+
+
+def _alpha_iou_for_shift(
+    pa: bytes,
+    ga: bytes,
+    width: int,
+    height: int,
+    dx: int,
+    dy: int,
+    x0: int,
+    y0: int,
+    x1: int,
+    y1: int,
+    step: int = 1,
+) -> float:
+    """Compute IoU of opaque (alpha >= 128) pixels when gold is shifted by (dx, dy)."""
+    inter = 0
+    union = 0
+    for y in range(y0, y1, step):
+        gy = y + dy
+        row_p = y * width
+        valid_gy = 0 <= gy < height
+        row_g = gy * width if valid_gy else 0
+        for x in range(x0, x1, step):
+            p_on = pa[row_p + x] >= 128
+            gx = x + dx
+            g_on = valid_gy and (0 <= gx < width) and (ga[row_g + gx] >= 128)
+            if p_on or g_on:
+                union += 1
+                if p_on and g_on:
+                    inter += 1
+    return (inter / union) if union > 0 else 0.0
+
+
+def _find_best_alpha_alignment(
+    pink_rgba: Any,
+    gold_rgba: Any,
+    max_shift: int = ALIGN_MAX_SHIFT,
+) -> tuple[float, int, int]:
+    """Find small integer offset (dx, dy) in [-max_shift..max_shift] maximizing alpha IoU."""
+    width, height = pink_rgba.size
+    if gold_rgba.size != (width, height):
+        return 0.0, 0, 0
+
+    pa_img = pink_rgba.getchannel("A")
+    ga_img = gold_rgba.getchannel("A")
+    p_box = pa_img.point(lambda a: 255 if a >= 128 else 0).getbbox()
+    g_box = ga_img.point(lambda a: 255 if a >= 128 else 0).getbbox()
+    if p_box is None or g_box is None:
+        return 0.0, 0, 0
+
+    x0 = max(0, min(p_box[0], g_box[0]) - max_shift)
+    y0 = max(0, min(p_box[1], g_box[1]) - max_shift)
+    x1 = min(width, max(p_box[2], g_box[2]) + max_shift)
+    y1 = min(height, max(p_box[3], g_box[3]) + max_shift)
+
+    pa = pa_img.tobytes()
+    ga = ga_img.tobytes()
+
+    coarse_scores: list[tuple[float, int, int]] = []
+    for dy in range(-max_shift, max_shift + 1):
+        for dx in range(-max_shift, max_shift + 1):
+            score = _alpha_iou_for_shift(pa, ga, width, height, dx, dy, x0, y0, x1, y1, step=2)
+            coarse_scores.append((score, dx, dy))
+
+    coarse_scores.sort(key=lambda item: item[0], reverse=True)
+    best_iou = 0.0
+    best_dx = 0
+    best_dy = 0
+    for _, dx, dy in coarse_scores[:4]:
+        exact_iou = _alpha_iou_for_shift(pa, ga, width, height, dx, dy, x0, y0, x1, y1, step=1)
+        if exact_iou > best_iou:
+            best_iou = exact_iou
+            best_dx = dx
+            best_dy = dy
+
+    return best_iou, best_dx, best_dy
+
+
+def _finalize_2d_lut(
+    accum: list[list[float]],
+    v_bins: int,
+    s_bins: int,
+    fallback_hue: float,
+    fallback_sat_ratio: float,
+    fallback_val_ratio: float,
+) -> tuple[tuple[tuple[float, float, float, float], ...], int]:
+    """Finalize a (v_bins x s_bins) LUT and inverse-distance fill empty cells.
+
+    Each accumulator entry is [sum_cos, sum_sin, sum_s, sum_v, count].
+    Returns (flat_lut_of_(cos_h, sin_h, s, v), populated_bin_count).
+    """
+    total = v_bins * s_bins
+    populated: list[tuple[int, int, float, float, float, float]] = []
+    grid: list[Optional[tuple[float, float, float, float]]] = [None] * total
+
+    for idx in range(total):
+        sum_cos, sum_sin, sum_s, sum_v, count = accum[idx]
+        if count > 0.0:
+            mag = math.hypot(sum_cos, sum_sin)
+            if mag > 1e-9:
+                cos_h = sum_cos / mag
+                sin_h = sum_sin / mag
+            else:
+                rad = math.radians(fallback_hue)
+                cos_h = math.cos(rad)
+                sin_h = math.sin(rad)
+            mean_s = max(0.0, min(1.0, sum_s / count))
+            mean_v = max(0.0, min(1.0, sum_v / count))
+            grid[idx] = (cos_h, sin_h, mean_s, mean_v)
+            iv = idx // s_bins
+            is_ = idx % s_bins
+            populated.append((iv, is_, cos_h, sin_h, mean_s, mean_v))
+
+    if not populated:
+        rad = math.radians(fallback_hue)
+        cos_f = math.cos(rad)
+        sin_f = math.sin(rad)
+        fallback_grid: list[tuple[float, float, float, float]] = []
+        for iv in range(v_bins):
+            vc = (iv + 0.5) / v_bins
+            tv = max(0.0, min(1.0, vc * fallback_val_ratio))
+            for is_ in range(s_bins):
+                sc = (is_ + 0.5) / s_bins
+                ts = max(0.0, min(1.0, sc * fallback_sat_ratio))
+                fallback_grid.append((cos_f, sin_f, ts, tv))
+        return tuple(fallback_grid), 0
+
+    filled: list[tuple[float, float, float, float]] = []
+    for iv in range(v_bins):
+        for is_ in range(s_bins):
+            idx = iv * s_bins + is_
+            existing = grid[idx]
+            if existing is not None:
+                filled.append(existing)
                 continue
-            hue, sat, val = colorsys.rgb_to_hsv(red / 255.0, green / 255.0, blue / 255.0)
-            if sat < 0.22 or val < 0.20:
-                continue
-            deg = hue * 360.0
-            in_pink = deg >= 305.0 or deg <= 18.0
-            in_gold = 18.0 <= deg <= 72.0
-            if (style == STYLE_PINK and in_pink) or (style == STYLE_GOLDEN and in_gold):
-                hues.append(deg)
-                sats.append(sat)
-                vals.append(val)
-    return hues, sats, vals
+            w_sum = 0.0
+            c_sum = 0.0
+            sn_sum = 0.0
+            s_sum = 0.0
+            v_sum = 0.0
+            for pv, ps, pc, psn, p_sat, p_val in populated:
+                dv = (iv - pv) / v_bins
+                ds = (is_ - ps) / s_bins
+                d2 = dv * dv + ds * ds + 1e-6
+                w = 1.0 / (d2 * math.sqrt(d2))
+                w_sum += w
+                c_sum += w * pc
+                sn_sum += w * psn
+                s_sum += w * p_sat
+                v_sum += w * p_val
+            mag = math.hypot(c_sum, sn_sum)
+            if mag > 1e-9:
+                cos_h = c_sum / mag
+                sin_h = sn_sum / mag
+            else:
+                rad = math.radians(fallback_hue)
+                cos_h = math.cos(rad)
+                sin_h = math.sin(rad)
+            filled.append(
+                (
+                    cos_h,
+                    sin_h,
+                    max(0.0, min(1.0, s_sum / w_sum)),
+                    max(0.0, min(1.0, v_sum / w_sum)),
+                )
+            )
+
+    return tuple(filled), len(populated)
+
+
+def _lookup_2d_lut(
+    lut: tuple[tuple[float, float, float, float], ...],
+    v_bins: int,
+    s_bins: int,
+    val: float,
+    sat: float,
+) -> tuple[float, float, float]:
+    """Bilinearly sample (hue_deg, sat, val) from a 2D (V, S) LUT."""
+    fv = max(0.0, min(v_bins - 1.0, val * v_bins - 0.5))
+    fs = max(0.0, min(s_bins - 1.0, sat * s_bins - 0.5))
+    v0 = int(math.floor(fv))
+    s0 = int(math.floor(fs))
+    v1 = min(v_bins - 1, v0 + 1)
+    s1 = min(s_bins - 1, s0 + 1)
+    tv = fv - v0
+    ts = fs - s0
+
+    w00 = (1.0 - tv) * (1.0 - ts)
+    w01 = (1.0 - tv) * ts
+    w10 = tv * (1.0 - ts)
+    w11 = tv * ts
+
+    c00, sn00, s00, v00 = lut[v0 * s_bins + s0]
+    c01, sn01, s01, v01 = lut[v0 * s_bins + s1]
+    c10, sn10, s10, v10 = lut[v1 * s_bins + s0]
+    c11, sn11, s11, v11 = lut[v1 * s_bins + s1]
+
+    cos_h = w00 * c00 + w01 * c01 + w10 * c10 + w11 * c11
+    sin_h = w00 * sn00 + w01 * sn01 + w10 * sn10 + w11 * sn11
+    out_h = math.degrees(math.atan2(sin_h, cos_h)) % 360.0
+    out_s = max(0.0, min(1.0, w00 * s00 + w01 * s01 + w10 * s10 + w11 * s11))
+    out_v = max(0.0, min(1.0, w00 * v00 + w01 * v01 + w10 * v10 + w11 * v11))
+    return out_h, out_s, out_v
 
 
 def calibrate_recolor_profile(
     templates_by_char: dict[str, dict[str, list[AssetInfo]]],
 ) -> PaletteCalibration:
-    """Calibrate Pink <-> Golden HSV centers from official same-character pairs."""
+    """Train directed 2D (V, S) Pink <-> Golden LUTs from pixel-aligned Crunchyroll pairs."""
+    v_bins = LUT_V_BINS
+    s_bins = LUT_S_BINS
+
     if not PIL_AVAILABLE:
-        return PaletteCalibration()
+        p2g, _ = _finalize_2d_lut([[0.0] * 5 for _ in range(v_bins * s_bins)], v_bins, s_bins, 42.0, 1.10, 1.03)
+        g2p, _ = _finalize_2d_lut([[0.0] * 5 for _ in range(v_bins * s_bins)], v_bins, s_bins, 340.0, 0.90, 0.97)
+        return PaletteCalibration(pink_to_gold_lut=p2g, gold_to_pink_lut=g2p)
+
+    p2g_accum: list[list[float]] = [[0.0, 0.0, 0.0, 0.0, 0.0] for _ in range(v_bins * s_bins)]
+    g2p_accum: list[list[float]] = [[0.0, 0.0, 0.0, 0.0, 0.0] for _ in range(v_bins * s_bins)]
 
     pink_hues: list[float] = []
     pink_sats: list[float] = []
@@ -590,6 +939,7 @@ def calibrate_recolor_profile(
     gold_sats: list[float] = []
     gold_vals: list[float] = []
     pair_count = 0
+    aligned_pair_count = 0
 
     for style_map in templates_by_char.values():
         pink_assets = [a for a in style_map.get(STYLE_PINK, []) if a.provenance == "Crunchyroll"]
@@ -597,40 +947,178 @@ def calibrate_recolor_profile(
         if not pink_assets or not gold_assets:
             continue
 
-        matched_pair: Optional[tuple[AssetInfo, AssetInfo]] = None
-        for p_asset in pink_assets:
-            for g_asset in gold_assets:
-                if (p_asset.width, p_asset.height) == (g_asset.width, g_asset.height):
-                    matched_pair = (p_asset, g_asset)
-                    break
-            if matched_pair:
-                break
-        if not matched_pair:
+        same_dim_pairs = [
+            (p_asset, g_asset)
+            for p_asset in pink_assets
+            for g_asset in gold_assets
+            if (p_asset.width, p_asset.height) == (g_asset.width, g_asset.height)
+        ]
+        if not same_dim_pairs:
+            continue
+        pair_count += 1
+
+        best_candidate: Optional[tuple[float, int, int, AssetInfo, AssetInfo]] = None
+        for p_asset, g_asset in same_dim_pairs:
+            with Image.open(p_asset.path) as pi, Image.open(g_asset.path) as gi:
+                p_rgba = pi.convert("RGBA")
+                g_rgba = gi.convert("RGBA")
+                iou, dx, dy = _find_best_alpha_alignment(p_rgba, g_rgba, max_shift=ALIGN_MAX_SHIFT)
+            if best_candidate is None or iou > best_candidate[0]:
+                best_candidate = (iou, dx, dy, p_asset, g_asset)
+
+        if best_candidate is None or best_candidate[0] < ALIGN_MIN_ALPHA_IOU:
             continue
 
-        ph, ps, pv = _sample_style_hsv(matched_pair[0].path, STYLE_PINK)
-        gh, gs, gv = _sample_style_hsv(matched_pair[1].path, STYLE_GOLDEN)
-        if ph and gh:
-            pink_hues.extend(ph)
-            pink_sats.extend(ps)
-            pink_vals.extend(pv)
-            gold_hues.extend(gh)
-            gold_sats.extend(gs)
-            gold_vals.extend(gv)
-            pair_count += 1
+        _, best_dx, best_dy, best_p, best_g = best_candidate
+        aligned_pair_count += 1
 
-    if pair_count == 0 or not pink_hues or not gold_hues:
-        return PaletteCalibration()
+        with Image.open(best_p.path) as pi, Image.open(best_g.path) as gi:
+            p_rgba = pi.convert("RGBA")
+            g_rgba = gi.convert("RGBA")
+            width, height = p_rgba.size
+            p_bytes = p_rgba.tobytes()
+            g_bytes = g_rgba.tobytes()
+
+        for y in range(height):
+            gy = y + best_dy
+            if gy < 0 or gy >= height:
+                continue
+            p_row = y * width * 4
+            g_row = gy * width * 4
+            for x in range(width):
+                gx = x + best_dx
+                if gx < 0 or gx >= width:
+                    continue
+                po = p_row + x * 4
+                pa = p_bytes[po + 3]
+                if pa < 180:
+                    continue
+                go = g_row + gx * 4
+                ga = g_bytes[go + 3]
+                if ga < 180:
+                    continue
+
+                pr, pg, pb = p_bytes[po], p_bytes[po + 1], p_bytes[po + 2]
+                gr, gg, gb = g_bytes[go], g_bytes[go + 1], g_bytes[go + 2]
+
+                ph, ps, pv = colorsys.rgb_to_hsv(pr / 255.0, pg / 255.0, pb / 255.0)
+                gh, gs, gv = colorsys.rgb_to_hsv(gr / 255.0, gg / 255.0, gb / 255.0)
+                p_deg = ph * 360.0
+                g_deg = gh * 360.0
+
+                if ps >= 0.012 and not _is_neutral_shadow(ps, pv):
+                    if _in_style_hue_band(p_deg, STYLE_PINK, ps, pv) and (
+                        gs < 0.05 or _in_style_hue_band(g_deg, STYLE_GOLDEN, gs, gv)
+                    ):
+                        iv = min(v_bins - 1, max(0, int(pv * v_bins)))
+                        is_ = min(s_bins - 1, max(0, int(ps * s_bins)))
+                        cell = p2g_accum[iv * s_bins + is_]
+                        g_rad = math.radians(g_deg)
+                        cell[0] += math.cos(g_rad)
+                        cell[1] += math.sin(g_rad)
+                        cell[2] += gs
+                        cell[3] += gv
+                        cell[4] += 1.0
+                        if ps >= 0.22 and pv >= 0.20:
+                            pink_hues.append(p_deg)
+                            pink_sats.append(ps)
+                            pink_vals.append(pv)
+
+                if gs >= 0.012 and not _is_neutral_shadow(gs, gv):
+                    if _in_style_hue_band(g_deg, STYLE_GOLDEN, gs, gv) and (
+                        ps < 0.05 or _in_style_hue_band(p_deg, STYLE_PINK, ps, pv)
+                    ):
+                        iv = min(v_bins - 1, max(0, int(gv * v_bins)))
+                        is_ = min(s_bins - 1, max(0, int(gs * s_bins)))
+                        cell = g2p_accum[iv * s_bins + is_]
+                        p_rad = math.radians(p_deg)
+                        cell[0] += math.cos(p_rad)
+                        cell[1] += math.sin(p_rad)
+                        cell[2] += ps
+                        cell[3] += pv
+                        cell[4] += 1.0
+                        if gs >= 0.22 and gv >= 0.20:
+                            gold_hues.append(g_deg)
+                            gold_sats.append(gs)
+                            gold_vals.append(gv)
+
+    pink_hue = _circular_mean_deg(pink_hues) if pink_hues else 340.0
+    pink_sat = (sum(pink_sats) / len(pink_sats)) if pink_sats else 0.62
+    pink_val = (sum(pink_vals) / len(pink_vals)) if pink_vals else 0.92
+    gold_hue = _circular_mean_deg(gold_hues) if gold_hues else 42.0
+    gold_sat = (sum(gold_sats) / len(gold_sats)) if gold_sats else 0.72
+    gold_val = (sum(gold_vals) / len(gold_vals)) if gold_vals else 0.95
+
+    p2g_sat_ratio = max(0.75, min(1.35, gold_sat / max(pink_sat, 0.05)))
+    p2g_val_ratio = max(0.85, min(1.15, gold_val / max(pink_val, 0.05)))
+    g2p_sat_ratio = max(0.75, min(1.35, pink_sat / max(gold_sat, 0.05)))
+    g2p_val_ratio = max(0.85, min(1.15, pink_val / max(gold_val, 0.05)))
+
+    p2g_lut, p2g_pop = _finalize_2d_lut(
+        p2g_accum, v_bins, s_bins, gold_hue, p2g_sat_ratio, p2g_val_ratio
+    )
+    g2p_lut, g2p_pop = _finalize_2d_lut(
+        g2p_accum, v_bins, s_bins, pink_hue, g2p_sat_ratio, g2p_val_ratio
+    )
 
     return PaletteCalibration(
-        pink_hue=_circular_mean_deg(pink_hues),
-        pink_sat=sum(pink_sats) / len(pink_sats),
-        pink_val=sum(pink_vals) / len(pink_vals),
-        gold_hue=_circular_mean_deg(gold_hues),
-        gold_sat=sum(gold_sats) / len(gold_sats),
-        gold_val=sum(gold_vals) / len(gold_vals),
+        pink_hue=pink_hue,
+        pink_sat=pink_sat,
+        pink_val=pink_val,
+        gold_hue=gold_hue,
+        gold_sat=gold_sat,
+        gold_val=gold_val,
         pair_count=pair_count,
+        aligned_pair_count=aligned_pair_count,
+        v_bins=v_bins,
+        s_bins=s_bins,
+        populated_p2g_bins=p2g_pop,
+        populated_g2p_bins=g2p_pop,
+        pink_to_gold_lut=p2g_lut,
+        gold_to_pink_lut=g2p_lut,
     )
+
+
+def can_pad_canvas(
+    src_size: tuple[int, int],
+    dst_size: tuple[int, int],
+) -> Optional[tuple[int, int]]:
+    """Return centering offset (dx, dy) if src_size can be padded cleanly to dst_size.
+
+    Specifically resolves 256x128 EN -> 512x128 JP at offset (128, 0) with zero resizing.
+    """
+    src_w, src_h = src_size
+    dst_w, dst_h = dst_size
+    if src_w < dst_w and src_h == dst_h and (dst_w - src_w) % 2 == 0:
+        return ((dst_w - src_w) // 2, 0)
+    return None
+
+
+def pad_rgba_image(
+    rgba_img: Any,
+    target_size: tuple[int, int],
+    offset: tuple[int, int],
+) -> Any:
+    """Place an RGBA image onto a larger transparent RGBA canvas with zero resampling."""
+    canvas = Image.new("RGBA", target_size, (0, 0, 0, 0))
+    canvas.paste(rgba_img, offset)
+    return canvas
+
+
+def pad_png_canvas(
+    src_path: Path,
+    dst_path: Path,
+    target_size: tuple[int, int],
+    offset: tuple[int, int],
+) -> None:
+    """Center an untouched EN PNG onto a larger transparent RGBA canvas."""
+    if not PIL_AVAILABLE:
+        raise RuntimeError("Pillow is required for canvas padding. Install with: pip install Pillow")
+    with Image.open(src_path) as img:
+        rgba = img.convert("RGBA")
+        padded = pad_rgba_image(rgba, target_size, offset)
+        dst_path.parent.mkdir(parents=True, exist_ok=True)
+        padded.save(dst_path, format="PNG")
 
 
 def recolor_png(
@@ -639,22 +1127,47 @@ def recolor_png(
     src_style: str,
     dst_style: str,
     calibration: PaletteCalibration,
+    pad_target_size: Optional[tuple[int, int]] = None,
+    pad_offset: Optional[tuple[int, int]] = None,
 ) -> None:
-    """Deterministically recolor a Pink <-> Golden nameplate while preserving alpha."""
+    """Recolor a Pink <-> Golden nameplate using the directed 2D (V, S) LUT.
+
+    Preserves exact alpha and neutral gray drop shadow (sat < 0.08 and val < 0.72),
+    feathers smoothly over sat 0.012..0.05 so pale highlights remap cleanly without
+    color banding, and optionally pads onto a larger transparent canvas after recoloring.
+    """
     if not PIL_AVAILABLE:
         raise RuntimeError("Pillow is required for --recolor. Install with: pip install Pillow")
     if {src_style, dst_style} != {STYLE_PINK, STYLE_GOLDEN}:
         raise ValueError(f"Unsupported recolor transition: {src_style} -> {dst_style}")
 
-    if src_style == STYLE_PINK:
-        src_h, src_s, src_v = calibration.pink_hue, calibration.pink_sat, calibration.pink_val
-        dst_h, dst_s, dst_v = calibration.gold_hue, calibration.gold_sat, calibration.gold_val
-    else:
-        src_h, src_s, src_v = calibration.gold_hue, calibration.gold_sat, calibration.gold_val
-        dst_h, dst_s, dst_v = calibration.pink_hue, calibration.pink_sat, calibration.pink_val
+    v_bins = calibration.v_bins or LUT_V_BINS
+    s_bins = calibration.s_bins or LUT_S_BINS
 
-    sat_ratio = max(0.75, min(1.35, dst_s / max(src_s, 0.05)))
-    val_ratio = max(0.85, min(1.15, dst_v / max(src_v, 0.05)))
+    if src_style == STYLE_PINK:
+        src_h = calibration.pink_hue
+        lut = calibration.pink_to_gold_lut
+        if not lut:
+            lut, _ = _finalize_2d_lut(
+                [[0.0] * 5 for _ in range(v_bins * s_bins)],
+                v_bins,
+                s_bins,
+                calibration.gold_hue,
+                max(0.75, min(1.35, calibration.gold_sat / max(calibration.pink_sat, 0.05))),
+                max(0.85, min(1.15, calibration.gold_val / max(calibration.pink_val, 0.05))),
+            )
+    else:
+        src_h = calibration.gold_hue
+        lut = calibration.gold_to_pink_lut
+        if not lut:
+            lut, _ = _finalize_2d_lut(
+                [[0.0] * 5 for _ in range(v_bins * s_bins)],
+                v_bins,
+                s_bins,
+                calibration.pink_hue,
+                max(0.75, min(1.35, calibration.pink_sat / max(calibration.gold_sat, 0.05))),
+                max(0.85, min(1.15, calibration.pink_val / max(calibration.gold_val, 0.05))),
+            )
 
     with Image.open(src_path) as img:
         rgba = img.convert("RGBA")
@@ -667,35 +1180,211 @@ def recolor_png(
                 continue
 
             hue, sat, val = colorsys.rgb_to_hsv(red / 255.0, green / 255.0, blue / 255.0)
-            if sat < 0.14 or val < 0.18:
+            if sat < 0.012 or _is_neutral_shadow(sat, val):
                 recolored.append((red, green, blue, alpha))
                 continue
+
+            if sat < 0.05:
+                sat_weight = (sat - 0.012) / (0.05 - 0.012)
+            else:
+                sat_weight = 1.0
 
             deg = hue * 360.0
-            delta = _hue_diff_deg(deg, src_h)
-            abs_delta = abs(delta)
+            abs_delta = abs(_hue_diff_deg(deg, src_h))
 
-            # Full transfer inside +-42 deg of source center, smooth feather up to +-65 deg.
-            if abs_delta <= 42.0:
-                weight = 1.0
-            elif abs_delta < 65.0:
-                weight = (65.0 - abs_delta) / 23.0
+            if sat < 0.12 and val >= 0.72:
+                # Wider angular gate for pale pastel top highlights where 8-bit RGB quantizes hue.
+                if abs_delta <= 68.0:
+                    hue_weight = 1.0
+                elif abs_delta < 98.0:
+                    hue_weight = (98.0 - abs_delta) / 30.0
+                else:
+                    recolored.append((red, green, blue, alpha))
+                    continue
             else:
+                if abs_delta <= 48.0:
+                    hue_weight = 1.0
+                elif abs_delta < 72.0:
+                    hue_weight = (72.0 - abs_delta) / 24.0
+                else:
+                    recolored.append((red, green, blue, alpha))
+                    continue
+
+            weight = sat_weight * hue_weight
+            if weight <= 0.0:
                 recolored.append((red, green, blue, alpha))
                 continue
 
-            target_deg = (dst_h + delta * 0.65) % 360.0
-            blended_deg = (deg + _hue_diff_deg(target_deg, deg) * weight) % 360.0
-            new_sat = max(0.0, min(1.0, sat * (1.0 + (sat_ratio - 1.0) * weight)))
-            new_val = max(0.0, min(1.0, val * (1.0 + (val_ratio - 1.0) * weight)))
+            lut_h, lut_s, lut_v = _lookup_2d_lut(lut, v_bins, s_bins, val, sat)
+            nr_f, ng_f, nb_f = colorsys.hsv_to_rgb(lut_h / 360.0, lut_s, lut_v)
+            tr, tg, tb = nr_f * 255.0, ng_f * 255.0, nb_f * 255.0
 
-            nr, ng, nb = colorsys.hsv_to_rgb(blended_deg / 360.0, new_sat, new_val)
-            recolored.append((int(round(nr * 255)), int(round(ng * 255)), int(round(nb * 255)), alpha))
+            if weight >= 0.999:
+                out_r = int(round(tr))
+                out_g = int(round(tg))
+                out_b = int(round(tb))
+            else:
+                out_r = int(round(red + (tr - red) * weight))
+                out_g = int(round(green + (tg - green) * weight))
+                out_b = int(round(blue + (tb - blue) * weight))
+
+            recolored.append(
+                (
+                    max(0, min(255, out_r)),
+                    max(0, min(255, out_g)),
+                    max(0, min(255, out_b)),
+                    alpha,
+                )
+            )
 
         out = Image.new("RGBA", rgba.size)
         out.putdata(recolored)
+        if pad_target_size is not None and pad_offset is not None:
+            out = pad_rgba_image(out, pad_target_size, pad_offset)
         dst_path.parent.mkdir(parents=True, exist_ok=True)
         out.save(dst_path, format="PNG")
+
+
+def resolve_draft_font(font_path: Optional[Path] = None) -> Optional[Path]:
+    """Resolve Arial Narrow Bold on Windows/macOS or Liberation Sans Narrow Bold on Linux CI."""
+    if font_path is not None:
+        if font_path.is_file():
+            return font_path
+        raise FileNotFoundError(f"Font file not found: {font_path}")
+
+    candidates = [
+        # Windows (Arial Narrow Bold)
+        Path("C:/Windows/Fonts/ARIALNB.TTF"),
+        Path("C:/Windows/Fonts/arialnb.ttf"),
+        # macOS (Arial Narrow Bold)
+        Path("/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf"),
+        Path("/Library/Fonts/Arial Narrow Bold.ttf"),
+        # Ubuntu / Linux (metrically equivalent condensed/narrow bold)
+        Path("/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation2/LiberationSansNarrow-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation-narrow/LiberationSansNarrow-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf"),
+    ]
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+
+    linux_fonts = Path("/usr/share/fonts")
+    if linux_fonts.is_dir():
+        preferred_names = (
+            "LiberationSansNarrow-Bold.ttf",
+            "DejaVuSansCondensed-Bold.ttf",
+            "DejaVuSans-Bold.ttf",
+            "LiberationSans-Bold.ttf",
+        )
+        for name in preferred_names:
+            for found in linux_fonts.rglob(name):
+                if found.is_file():
+                    return found
+
+    return None
+
+
+def _interpolate_gradient_color(
+    t: float,
+    stops: list[tuple[float, tuple[int, int, int]]],
+) -> tuple[int, int, int]:
+    """Evaluate a multi-stop RGB gradient at normalized position t in [0, 1]."""
+    if t <= stops[0][0]:
+        return stops[0][1]
+    if t >= stops[-1][0]:
+        return stops[-1][1]
+    for idx in range(len(stops) - 1):
+        p0, c0 = stops[idx]
+        p1, c1 = stops[idx + 1]
+        if p0 <= t <= p1:
+            span = max(1e-6, p1 - p0)
+            frac = (t - p0) / span
+            return (
+                int(round(c0[0] + (c1[0] - c0[0]) * frac)),
+                int(round(c0[1] + (c1[1] - c0[1]) * frac)),
+                int(round(c0[2] + (c1[2] - c0[2]) * frac)),
+            )
+    return stops[-1][1]
+
+
+def _make_vertical_gradient_rgb(
+    width: int,
+    height: int,
+    y_top: float,
+    y_bottom: float,
+    stops: list[tuple[float, tuple[int, int, int]]],
+) -> Any:
+    """Create a vertical multi-stop gradient RGB image spanning [y_top, y_bottom]."""
+    strip = Image.new("RGB", (1, height))
+    span = max(1.0, y_bottom - y_top)
+    col_pixels = [
+        _interpolate_gradient_color(max(0.0, min(1.0, (y - y_top) / span)), stops)
+        for y in range(height)
+    ]
+    strip.putdata(col_pixels)
+    return strip.resize((width, height), Image.Resampling.NEAREST)
+
+
+def _draw_styled_text_layer(
+    canvas: Any,
+    text: str,
+    pos: tuple[float, float],
+    font: Any,
+    stroke_width: int,
+    fill_stops: Optional[list[tuple[float, tuple[int, int, int]]]],
+    solid_fill_rgb: Optional[tuple[int, int, int]],
+    stroke_stops: list[tuple[float, tuple[int, int, int]]],
+    shadow_offset: tuple[int, int],
+    shadow_blur: float,
+) -> None:
+    """Composite soft neutral gray drop shadow + gradient stroke + fill onto RGBA canvas."""
+    width, height = canvas.size
+    mask_outer = Image.new("L", (width, height), 0)
+    draw_outer = ImageDraw.Draw(mask_outer)
+    draw_outer.text(pos, text, font=font, fill=255, stroke_width=stroke_width, stroke_fill=255)
+
+    bbox = mask_outer.getbbox()
+    if bbox is None:
+        return
+    y_top, y_bottom = float(bbox[1]), float(bbox[3])
+
+    mask_inner = Image.new("L", (width, height), 0)
+    draw_inner = ImageDraw.Draw(mask_inner)
+    draw_inner.text(pos, text, font=font, fill=255, stroke_width=0)
+
+    # 1. Soft neutral gray drop shadow
+    shadow_mask = Image.new("L", (width, height), 0)
+    shadow_mask.paste(mask_outer, shadow_offset)
+    if shadow_blur > 0.0:
+        shadow_mask = shadow_mask.filter(ImageFilter.GaussianBlur(radius=shadow_blur))
+    shadow_mask = shadow_mask.point(lambda a: int(round(a * 0.50)))
+    shadow_layer = Image.new("RGBA", (width, height), (36, 36, 40, 0))
+    shadow_layer.putalpha(shadow_mask)
+    canvas.alpha_composite(shadow_layer)
+
+    # 2. Vertical gradient stroke
+    stroke_rgb = _make_vertical_gradient_rgb(width, height, y_top, y_bottom, stroke_stops)
+    stroke_layer = stroke_rgb.convert("RGBA")
+    stroke_layer.putalpha(mask_outer)
+    canvas.alpha_composite(stroke_layer)
+
+    # 3. Glossy vertical gradient fill (Line 1) or pure white fill (Line 2)
+    inner_bbox = mask_inner.getbbox()
+    if inner_bbox is not None:
+        if fill_stops is not None:
+            fill_rgb = _make_vertical_gradient_rgb(
+                width, height, float(inner_bbox[1]), float(inner_bbox[3]), fill_stops
+            )
+            fill_layer = fill_rgb.convert("RGBA")
+        else:
+            rgb = solid_fill_rgb or (255, 255, 255)
+            fill_layer = Image.new("RGBA", (width, height), (rgb[0], rgb[1], rgb[2], 0))
+        fill_layer.putalpha(mask_inner)
+        canvas.alpha_composite(fill_layer)
 
 
 def render_draft_png(
@@ -705,64 +1394,129 @@ def render_draft_png(
     style: str,
     font_path: Path,
     dst_path: Path,
+    va_text: str = "",
 ) -> None:
-    """Render a styled draft nameplate PNG matching JP canvas dimensions."""
+    """Render a 2x-supersampled Crunchyroll-style two-line (Name + VA:) draft PNG."""
     if not PIL_AVAILABLE:
         raise RuntimeError("Pillow is required for --render-drafts. Install with: pip install Pillow")
     if not font_path.is_file():
         raise FileNotFoundError(f"Font file not found: {font_path}")
 
-    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
+    scale = 2
+    hi_w = width * scale
+    hi_h = height * scale
+    canvas = Image.new("RGBA", (hi_w, hi_h), (0, 0, 0, 0))
+    measure = ImageDraw.Draw(canvas)
 
-    max_w = int(width * 0.88)
-    max_h = int(height * 0.68)
-    font_size = max(14, int(height * 0.52))
-    font = ImageFont.truetype(str(font_path), font_size)
-
-    while font_size > 12:
-        bbox = draw.textbbox((0, 0), text, font=font, stroke_width=4)
-        tw = bbox[2] - bbox[0]
-        th = bbox[3] - bbox[1]
-        if tw <= max_w and th <= max_h:
-            break
-        font_size -= 2
-        font = ImageFont.truetype(str(font_path), font_size)
-
-    bbox = draw.textbbox((0, 0), text, font=font, stroke_width=4)
-    tw = bbox[2] - bbox[0]
-    th = bbox[3] - bbox[1]
-    pos_x = (width - tw) / 2.0 - bbox[0]
-    pos_y = (height - th) / 2.0 - bbox[1]
+    line1 = (text or "").strip() or "Unknown"
+    line2 = f"VA: {va_text.strip()}" if va_text and va_text.strip() else ""
 
     if style == STYLE_PINK:
-        fill_color = (255, 138, 185, 255)
-        stroke_color = (145, 32, 82, 255)
+        fill_stops = [
+            (0.00, (255, 240, 247)),
+            (0.28, (255, 196, 224)),
+            (0.58, (255, 134, 188)),
+            (1.00, (238, 86, 152)),
+        ]
+        stroke_stops = [
+            (0.00, (218, 96, 152)),
+            (0.50, (178, 48, 108)),
+            (1.00, (132, 26, 76)),
+        ]
     else:
-        fill_color = (255, 214, 92, 255)
-        stroke_color = (140, 88, 12, 255)
+        fill_stops = [
+            (0.00, (255, 251, 228)),
+            (0.28, (255, 232, 146)),
+            (0.58, (250, 194, 58)),
+            (1.00, (226, 148, 24)),
+        ]
+        stroke_stops = [
+            (0.00, (196, 134, 34)),
+            (0.50, (156, 96, 18)),
+            (1.00, (112, 62, 10)),
+        ]
 
-    # Soft drop shadow
-    draw.text(
-        (pos_x + 2, pos_y + 3),
-        text,
-        font=font,
-        fill=(0, 0, 0, 140),
-        stroke_width=4,
-        stroke_fill=(0, 0, 0, 140),
-    )
-    # Main glyph + outline
-    draw.text(
-        (pos_x, pos_y),
-        text,
-        font=font,
-        fill=fill_color,
-        stroke_width=4,
-        stroke_fill=stroke_color,
-    )
+    # Fit Line 1 (Character Name)
+    max_w1 = int(hi_w * 0.88)
+    max_h1 = int(hi_h * (0.40 if line2 else 0.56))
+    size1 = max(28, int(hi_h * (0.35 if line2 else 0.44)))
+    font1 = ImageFont.truetype(str(font_path), size1)
+    stroke1 = max(6, int(round(size1 * 0.115)))
+    while size1 > 22:
+        stroke1 = max(6, int(round(size1 * 0.115)))
+        b1 = measure.textbbox((0, 0), line1, font=font1, stroke_width=stroke1)
+        if (b1[2] - b1[0]) <= max_w1 and (b1[3] - b1[1]) <= max_h1:
+            break
+        size1 -= 2
+        font1 = ImageFont.truetype(str(font_path), size1)
+    b1 = measure.textbbox((0, 0), line1, font=font1, stroke_width=stroke1)
+    w1, h1 = b1[2] - b1[0], b1[3] - b1[1]
 
+    if line2:
+        max_w2 = int(hi_w * 0.90)
+        max_h2 = int(hi_h * 0.22)
+        size2 = max(18, int(hi_h * 0.155))
+        font2 = ImageFont.truetype(str(font_path), size2)
+        stroke2 = max(4, int(round(size2 * 0.14)))
+        while size2 > 14:
+            stroke2 = max(4, int(round(size2 * 0.14)))
+            b2 = measure.textbbox((0, 0), line2, font=font2, stroke_width=stroke2)
+            if (b2[2] - b2[0]) <= max_w2 and (b2[3] - b2[1]) <= max_h2:
+                break
+            size2 -= 2
+            font2 = ImageFont.truetype(str(font_path), size2)
+        b2 = measure.textbbox((0, 0), line2, font=font2, stroke_width=stroke2)
+        w2, h2 = b2[2] - b2[0], b2[3] - b2[1]
+
+        gap = max(8, int(hi_h * 0.055))
+        total_h = h1 + gap + h2
+        top_y = (hi_h - total_h) / 2.0 - hi_h * 0.015
+
+        pos1 = ((hi_w - w1) / 2.0 - b1[0], top_y - b1[1])
+        pos2 = ((hi_w - w2) / 2.0 - b2[0], top_y + h1 + gap - b2[1])
+
+        _draw_styled_text_layer(
+            canvas=canvas,
+            text=line1,
+            pos=pos1,
+            font=font1,
+            stroke_width=stroke1,
+            fill_stops=fill_stops,
+            solid_fill_rgb=None,
+            stroke_stops=stroke_stops,
+            shadow_offset=(3, 5),
+            shadow_blur=3.6,
+        )
+        _draw_styled_text_layer(
+            canvas=canvas,
+            text=line2,
+            pos=pos2,
+            font=font2,
+            stroke_width=stroke2,
+            fill_stops=None,
+            solid_fill_rgb=(255, 255, 255),
+            stroke_stops=stroke_stops,
+            shadow_offset=(2, 4),
+            shadow_blur=2.8,
+        )
+    else:
+        pos1 = ((hi_w - w1) / 2.0 - b1[0], (hi_h - h1) / 2.0 - b1[1] - hi_h * 0.01)
+        _draw_styled_text_layer(
+            canvas=canvas,
+            text=line1,
+            pos=pos1,
+            font=font1,
+            stroke_width=stroke1,
+            fill_stops=fill_stops,
+            solid_fill_rgb=None,
+            stroke_stops=stroke_stops,
+            shadow_offset=(3, 5),
+            shadow_blur=3.6,
+        )
+
+    final_img = canvas.resize((width, height), Image.Resampling.LANCZOS)
     dst_path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(dst_path, format="PNG")
+    final_img.save(dst_path, format="PNG")
 
 
 def pick_best_template(
@@ -801,6 +1555,12 @@ def build_template_index(
     return index
 
 
+def _clean_directory(path: Path) -> None:
+    """Remove a generated/staging directory if it exists so re-runs stay idempotent."""
+    if path.exists():
+        shutil.rmtree(path)
+
+
 def _rel_url(target: Optional[Path], base_dir: Path) -> str:
     if target is None or not target.exists():
         return ""
@@ -818,6 +1578,8 @@ def write_reports(
     calibration: PaletteCalibration,
     apply_changes: bool,
     jp_hash_groups: dict[str, list[int]],
+    excluded_draft_ids: set[int],
+    draft_font_used: Optional[Path] = None,
 ) -> dict[str, Path]:
     """Write manifest.csv, missing_masters.csv, special_style_review.csv, coverage MD, and gallery.html."""
     reports_dir = work_dir / "reports"
@@ -852,6 +1614,11 @@ def write_reports(
         "applied",
         "recolored",
         "draft_rendered",
+        "padded",
+        "padding_offset",
+        "voice_jp",
+        "voice_en",
+        "missing_master_path",
         "in_new_folder",
         "reason",
     ]
@@ -883,6 +1650,11 @@ def write_reports(
                     "applied": dec.applied,
                     "recolored": dec.recolored,
                     "draft_rendered": dec.draft_rendered,
+                    "padded": dec.padded,
+                    "padding_offset": dec.padding_offset,
+                    "voice_jp": dec.voice_jp,
+                    "voice_en": dec.voice_en,
+                    "missing_master_path": str(dec.missing_master_path) if dec.missing_master_path else "",
                     "in_new_folder": dec.in_new_folder,
                     "reason": dec.reason,
                 }
@@ -900,6 +1672,7 @@ def write_reports(
             "folder_name",
             "base_character",
             "sample_unit_name_jp",
+            "voice_en",
             "target_style",
             "jp_dimensions",
             "alt_count",
@@ -917,6 +1690,7 @@ def write_reports(
                     "folder_name": folder,
                     "base_character": char_name,
                     "sample_unit_name_jp": group[0].unit_name_jp,
+                    "voice_en": group[0].voice_en,
                     "target_style": style,
                     "jp_dimensions": dims,
                     "alt_count": len(group),
@@ -964,9 +1738,13 @@ def write_reports(
     applied_count = sum(1 for d in decisions if d.applied)
     recolored_count = sum(1 for d in decisions if d.recolored)
     draft_count = sum(1 for d in decisions if d.draft_rendered)
+    padded_exact_count = sum(1 for d in decisions if d.bucket == BUCKET_EXACT_MATCH and d.padded)
+    padded_recolor_count = sum(1 for d in decisions if d.bucket == BUCKET_NEEDS_RECOLOR and d.padded)
+    missing_copied_count = sum(1 for d in decisions if d.missing_master_path is not None)
     new_folder_count = sum(1 for d in decisions if d.in_new_folder)
 
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    excluded_label = ", ".join(str(i) for i in sorted(excluded_draft_ids)) if excluded_draft_ids else "none"
     lines = [
         "# Name Texture Localization Coverage Report",
         "",
@@ -974,16 +1752,29 @@ def write_reports(
         f"- Mode: `{'APPLY' if apply_changes else 'DRY-RUN'}`",
         f"- Pillow available: `{PIL_AVAILABLE}`",
         f"- Total JP datamined textures scanned: **{len(decisions)}**",
-        f"- Recolor calibration pairs (official Crunchyroll Pink/Golden): **{calibration.pair_count}**",
+        (
+            f"- Recolor 2D `(V, S)` LUT (`{calibration.v_bins}x{calibration.s_bins}`): "
+            f"**{calibration.aligned_pair_count}/{calibration.pair_count}** pixel-aligned Crunchyroll pairs "
+            f"(populated bins: P->G `{calibration.populated_p2g_bins}`, G->P `{calibration.populated_g2p_bins}`)"
+        ),
+        (
+            f"- Canvas padding (`256x128 -> 512x128` at `(128, 0)`): "
+            f"**{padded_exact_count + padded_recolor_count}** total "
+            f"({padded_exact_count} same-style in `Generated/`, {padded_recolor_count} recolored in `Needs_Review_Recolored/`)"
+        ),
+        (
+            f"- Draft renderer: **{draft_count}** rendered into `reports/Draft_Rendered/` "
+            f"(excluded IDs: `{excluded_label}`; font: `{draft_font_used.name if draft_font_used else 'none'}`)"
+        ),
         "",
         "## Triage Summary",
         "",
         "| Bucket | Count | Action / Destination |",
         "|---|---:|---|",
         f"| `{BUCKET_EXISTING}` | {counts[BUCKET_EXISTING]} | Preserved untouched in active EN Name tree |",
-        f"| `{BUCKET_EXACT_MATCH}` | {counts[BUCKET_EXACT_MATCH]} | Byte-for-byte copy to `Generated/<Character>/` ({applied_count} written) |",
-        f"| `{BUCKET_NEEDS_RECOLOR}` | {counts[BUCKET_NEEDS_RECOLOR]} | Staged to `_work/name_localization/Needs_Review_Recolored/` ({recolored_count} generated) |",
-        f"| `{BUCKET_MISSING_MASTER}` | {counts[BUCKET_MISSING_MASTER]} | Grouped into `missing_masters.csv` ({len(grouped_missing)} unique masters; {draft_count} drafts rendered) |",
+        f"| `{BUCKET_EXACT_MATCH}` | {counts[BUCKET_EXACT_MATCH]} | Byte-for-byte copy or transparent pad to `Generated/<Character>/` ({applied_count} written; {padded_exact_count} padded) |",
+        f"| `{BUCKET_NEEDS_RECOLOR}` | {counts[BUCKET_NEEDS_RECOLOR]} | 2D LUT recolor to `_work/name_localization/Needs_Review_Recolored/` ({recolored_count} generated; {padded_recolor_count} padded) |",
+        f"| `{BUCKET_MISSING_MASTER}` | {counts[BUCKET_MISSING_MASTER]} | Copied to `reports/Missing_Masters/` ({missing_copied_count}) & grouped in `missing_masters.csv` ({len(grouped_missing)} unique masters; {draft_count} drafts rendered) |",
         f"| `{BUCKET_SPECIAL_STYLE}` | {counts[BUCKET_SPECIAL_STYLE]} | Logged in `special_style_review.csv` (dimension, palette, or metadata review) |",
         "",
         "## Notes",
@@ -1009,10 +1800,10 @@ def write_reports(
             "",
             "## Next Steps",
             "",
-            "1. Open `gallery.html` in a browser to review exact matches, staged recolors, and drafts side by side.",
+            "1. Open `gallery.html` or the PNG contact sheets in `reports/previews/` to review exact matches, padded canvases, 2D-LUT recolors, and two-line rendered drafts.",
             "2. Run with `--apply` to write verified `EXACT_MATCH` files into `src/BepInEx/Translation/en/Other/Alpha/Name/Generated/`.",
-            "3. Inspect `_work/name_localization/Needs_Review_Recolored/` and remove any file you do not approve, then run `promote --apply` to move approved files into `Custom/` and fan them out to matching alts in `Generated/`.",
-            "4. Use `missing_masters.csv` to create one master PNG per missing character/style, then re-run `promote --apply` or `run --apply`.",
+            "3. Inspect `_work/name_localization/Needs_Review_Recolored/` and `reports/Draft_Rendered/`, remove any rejected files, then run `promote --apply` to move approved files into `Custom/` and fan them out to matching alts in `Generated/`.",
+            "4. Use `reports/Missing_Masters/` and `missing_masters.csv` to craft hand-made masters for remaining missing characters.",
             "",
         ]
     )
@@ -1024,17 +1815,31 @@ def write_reports(
         jp_src = _rel_url(dec.jp_path, reports_dir)
         preview_target = dec.output_path if (dec.output_path and dec.output_path.exists()) else dec.source_en_path
         en_src = _rel_url(preview_target, reports_dir)
-        en_label = "Staged / Output" if (dec.output_path and dec.output_path.exists()) else "EN Reference"
-        search_text = f"{dec.texture_id} {dec.unit_name} {dec.base_character} {dec.folder_name} {dec.bucket}".lower()
+        if dec.draft_rendered and dec.output_path and dec.output_path.exists():
+            en_label = "Draft Rendered"
+        elif dec.output_path and dec.output_path.exists():
+            en_label = "Staged / Output"
+        else:
+            en_label = "EN Reference"
+        search_text = (
+            f"{dec.texture_id} {dec.unit_name} {dec.base_character} "
+            f"{dec.folder_name} {dec.bucket} {dec.voice_en} {'padded' if dec.padded else ''}"
+        ).lower()
 
         en_img_html = (
             f'<img src="{html.escape(en_src)}" alt="EN preview" loading="lazy">'
             if en_src
             else '<div class="empty">No EN asset yet</div>'
         )
+        pad_badge = (
+            f' | Padded: <code>{html.escape(dec.padding_offset)}</code>'
+            if dec.padded
+            else ""
+        )
+        va_badge = f' | VA: <code>{html.escape(dec.voice_en)}</code>' if dec.voice_en else ""
         cards_html.append(
             f"""
-            <article class="card" data-bucket="{html.escape(dec.bucket)}" data-search="{html.escape(search_text)}">
+            <article class="card" data-bucket="{html.escape(dec.bucket)}" data-padded="{'1' if dec.padded else '0'}" data-draft="{'1' if dec.draft_rendered else '0'}" data-search="{html.escape(search_text)}">
               <header>
                 <span class="badge {html.escape(dec.bucket)}">{html.escape(dec.bucket)}</span>
                 <strong>{dec.texture_id}</strong> &mdash; {html.escape(dec.unit_name or "(Unmapped)")}
@@ -1042,7 +1847,7 @@ def write_reports(
               <div class="meta">
                 Folder: <code>{html.escape(dec.folder_name)}</code> |
                 Style: <code>{html.escape(dec.target_style)}</code> |
-                Size: <code>{html.escape(dec.jp_dimensions)}</code>
+                Size: <code>{html.escape(dec.jp_dimensions)}</code>{pad_badge}{va_badge}
               </div>
               <div class="compare">
                 <figure>
@@ -1059,6 +1864,7 @@ def write_reports(
             """
         )
 
+    padded_total = padded_exact_count + padded_recolor_count
     gallery_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1099,10 +1905,12 @@ def write_reports(
     <button class="active" data-filter="ALL">All ({len(decisions)})</button>
     <button data-filter="EXACT_MATCH">Exact Match ({counts[BUCKET_EXACT_MATCH]})</button>
     <button data-filter="NEEDS_RECOLOR">Needs Recolor ({counts[BUCKET_NEEDS_RECOLOR]})</button>
+    <button data-filter="PADDED">Padded ({padded_total})</button>
+    <button data-filter="DRAFT_RENDERED">Draft Rendered ({draft_count})</button>
     <button data-filter="MISSING_MASTER">Missing Master ({counts[BUCKET_MISSING_MASTER]})</button>
     <button data-filter="SPECIAL_STYLE_REVIEW">Special Review ({counts[BUCKET_SPECIAL_STYLE]})</button>
     <button data-filter="EXISTING">Existing ({counts[BUCKET_EXISTING]})</button>
-    <input id="search" type="search" placeholder="Filter by ID, character, or folder...">
+    <input id="search" type="search" placeholder="Filter by ID, character, VA, or folder...">
   </div>
   <main class="grid" id="grid">
     {''.join(cards_html)}
@@ -1115,7 +1923,9 @@ def write_reports(
   function applyFilters() {{
     const q = searchInput.value.trim().toLowerCase();
     cards.forEach(card => {{
-      const matchBucket = activeFilter === 'ALL' || card.dataset.bucket === activeFilter;
+      let matchBucket = activeFilter === 'ALL' || card.dataset.bucket === activeFilter;
+      if (activeFilter === 'PADDED') matchBucket = card.dataset.padded === '1';
+      if (activeFilter === 'DRAFT_RENDERED') matchBucket = card.dataset.draft === '1';
       const matchSearch = !q || card.dataset.search.includes(q);
       card.classList.toggle('hidden', !(matchBucket && matchSearch));
     }});
@@ -1150,33 +1960,64 @@ def run_pipeline(
     work_dir: Optional[Path] = None,
     apply_changes: bool = False,
     recolor: bool = False,
-    render_drafts: bool = False,
+    render_drafts: Optional[bool] = None,
     font_path: Optional[Path] = None,
     include_new_folder: bool = False,
     strict_palette: bool = False,
+    pad_canvas: bool = True,
+    exclude_draft_ids: Optional[Iterable[int]] = None,
+    va_map_path: Optional[Path] = None,
+    allow_remote_va_fetch: bool = True,
 ) -> tuple[list[TriageDecision], dict[str, Path]]:
-    """Run full audit, exact-match cloning, optional recolor/draft staging, and reporting."""
+    """Run idempotent audit, cloning, canvas padding, 2D LUT recoloring, and draft rendering."""
     en_dir = en_root or (repo_root / "src/BepInEx/Translation/en/Other/Alpha/Name")
     staging_dir = work_dir or (repo_root / "_work/name_localization")
+    reports_dir = staging_dir / "reports"
     generated_root = en_dir / "Generated"
     recolor_root = staging_dir / "Needs_Review_Recolored"
-    draft_root = staging_dir / "Draft_Rendered"
+    missing_masters_root = reports_dir / "Missing_Masters"
+    draft_root = reports_dir / "Draft_Rendered"
 
     if not jp_dir.is_dir():
         raise FileNotFoundError(f"JP datamine directory not found: {jp_dir}")
 
+    effective_render_drafts = bool(recolor) if render_drafts is None else bool(render_drafts)
+    excluded_draft_set = (
+        set(DEFAULT_EXCLUDED_DRAFT_IDS)
+        if exclude_draft_ids is None
+        else {int(i) for i in exclude_draft_ids}
+    )
+
     if recolor and not PIL_AVAILABLE:
         raise RuntimeError("--recolor requires Pillow. Install with: pip install Pillow")
-    if render_drafts:
+    if pad_canvas and apply_changes and not PIL_AVAILABLE:
+        raise RuntimeError("Canvas padding with --apply requires Pillow. Install with: pip install Pillow")
+
+    resolved_font: Optional[Path] = None
+    if effective_render_drafts:
         if not PIL_AVAILABLE:
             raise RuntimeError("--render-drafts requires Pillow. Install with: pip install Pillow")
-        if font_path is None or not font_path.is_file():
-            raise FileNotFoundError("--render-drafts requires a valid --font <.ttf/.otf> file.")
+        resolved_font = resolve_draft_font(font_path)
+        if resolved_font is None:
+            raise FileNotFoundError(
+                "Could not locate Arial Narrow Bold, Liberation Sans Narrow Bold, or DejaVu Condensed Bold. "
+                "Specify a font explicitly with --font <.ttf/.otf>."
+            )
 
+    # Idempotent regeneration: ignore pre-existing Generated/ when scanning EN templates
+    # and clean stale output/staging directories before regenerating.
     active_by_id, excluded_ids, preferred_folder_map, collab_texture_ids = scan_en_name_tree(
         en_root=en_dir,
         include_new_folder=include_new_folder,
+        ignore_generated=True,
     )
+    if apply_changes:
+        _clean_directory(generated_root)
+    if recolor:
+        _clean_directory(recolor_root)
+    _clean_directory(missing_masters_root)
+    _clean_directory(draft_root)
+
     known_collab_names = detect_known_collab_names(master_db, collab_texture_ids)
     db_records, profile_mismatches = load_master_db(
         db_path=master_db,
@@ -1185,6 +2026,11 @@ def run_pipeline(
     )
     templates_by_char = build_template_index(active_by_id, db_records)
     calibration = calibrate_recolor_profile(templates_by_char)
+    va_map = load_va_translation_map(
+        repo_root=repo_root,
+        va_map_path=va_map_path,
+        allow_remote_fetch=allow_remote_va_fetch,
+    )
 
     jp_files: list[tuple[int, Path]] = []
     for path in sorted(jp_dir.iterdir()):
@@ -1235,6 +2081,9 @@ def run_pipeline(
             )
             continue
 
+        voice_jp = record.voice_jp
+        voice_en = translate_va_name(voice_jp, va_map)
+
         existing_assets = active_by_id.get(tex_id, [])
         if existing_assets:
             decisions.append(
@@ -1257,6 +2106,8 @@ def run_pipeline(
                     reason=f"Already present in active EN tree ({existing_assets[0].relative_path}).",
                     source_en_path=existing_assets[0].path,
                     source_en_style=existing_assets[0].palette,
+                    voice_jp=voice_jp,
+                    voice_en=voice_en,
                     is_collab=record.is_collab,
                     is_duo=record.is_duo,
                     in_new_folder=in_new_folder,
@@ -1283,6 +2134,8 @@ def run_pipeline(
                     profile_status=record.profile_status,
                     bucket=BUCKET_SPECIAL_STYLE,
                     reason=f"Ambiguous metadata or unsupported rarity ({record.mapping_status}, {record.target_style}).",
+                    voice_jp=voice_jp,
+                    voice_en=voice_en,
                     is_collab=record.is_collab,
                     is_duo=record.is_duo,
                     in_new_folder=in_new_folder,
@@ -1309,6 +2162,8 @@ def run_pipeline(
                     profile_status=record.profile_status,
                     bucket=BUCKET_SPECIAL_STYLE,
                     reason=f"JP palette ({jp_pal}) does not match expected rarity style ({record.target_style}).",
+                    voice_jp=voice_jp,
+                    voice_en=voice_en,
                     is_collab=record.is_collab,
                     is_duo=record.is_duo,
                     in_new_folder=in_new_folder,
@@ -1353,6 +2208,8 @@ def run_pipeline(
                     source_en_style=record.target_style,
                     output_path=dest_path,
                     applied=applied,
+                    voice_jp=voice_jp,
+                    voice_en=voice_en,
                     is_collab=record.is_collab,
                     is_duo=record.is_duo,
                     in_new_folder=in_new_folder,
@@ -1361,6 +2218,59 @@ def run_pipeline(
             continue
 
         if exact_dim_mismatch is not None:
+            offset = (
+                can_pad_canvas((exact_dim_mismatch.width, exact_dim_mismatch.height), (jp_w, jp_h))
+                if pad_canvas
+                else None
+            )
+            if offset is not None:
+                dest_path = generated_root / record.folder_name / jp_path.name
+                applied = False
+                if apply_changes:
+                    pad_png_canvas(
+                        src_path=exact_dim_mismatch.path,
+                        dst_path=dest_path,
+                        target_size=(jp_w, jp_h),
+                        offset=offset,
+                    )
+                    applied = True
+                decisions.append(
+                    TriageDecision(
+                        texture_id=tex_id,
+                        filename=jp_path.name,
+                        jp_path=jp_path,
+                        jp_dimensions=jp_dims,
+                        jp_palette=jp_pal,
+                        jp_sha256=jp_sha,
+                        unit_name=record.unit_name,
+                        unit_name_jp=record.unit_name_jp,
+                        base_character=record.base_character,
+                        folder_name=record.folder_name,
+                        rarity=record.rarity,
+                        target_style=record.target_style,
+                        mapping_status=record.mapping_status,
+                        profile_status=record.profile_status,
+                        bucket=BUCKET_EXACT_MATCH,
+                        reason=(
+                            f"Padded same-style ({record.base_character}, {record.target_style}, "
+                            f"{exact_dim_mismatch.width}x{exact_dim_mismatch.height} -> {jp_dims} "
+                            f"at offset {offset[0]},{offset[1]}) from {exact_dim_mismatch.relative_path}."
+                        ),
+                        source_en_path=exact_dim_mismatch.path,
+                        source_en_style=record.target_style,
+                        output_path=dest_path,
+                        applied=applied,
+                        padded=True,
+                        padding_offset=f"{offset[0]},{offset[1]}",
+                        voice_jp=voice_jp,
+                        voice_en=voice_en,
+                        is_collab=record.is_collab,
+                        is_duo=record.is_duo,
+                        in_new_folder=in_new_folder,
+                    )
+                )
+                continue
+
             decisions.append(
                 TriageDecision(
                     texture_id=tex_id,
@@ -1385,6 +2295,8 @@ def run_pipeline(
                     ),
                     source_en_path=exact_dim_mismatch.path,
                     source_en_style=record.target_style,
+                    voice_jp=voice_jp,
+                    voice_en=voice_en,
                     is_collab=record.is_collab,
                     is_duo=record.is_duo,
                     in_new_folder=in_new_folder,
@@ -1430,6 +2342,8 @@ def run_pipeline(
                     source_en_style=opposite_style,
                     output_path=staged_path,
                     recolored=did_recolor,
+                    voice_jp=voice_jp,
+                    voice_en=voice_en,
                     is_collab=record.is_collab,
                     is_duo=record.is_duo,
                     in_new_folder=in_new_folder,
@@ -1438,6 +2352,64 @@ def run_pipeline(
             continue
 
         if opp_dim_mismatch is not None:
+            offset = (
+                can_pad_canvas((opp_dim_mismatch.width, opp_dim_mismatch.height), (jp_w, jp_h))
+                if pad_canvas
+                else None
+            )
+            if offset is not None:
+                staged_path = recolor_root / record.folder_name / jp_path.name
+                did_recolor = False
+                if recolor:
+                    recolor_png(
+                        src_path=opp_dim_mismatch.path,
+                        dst_path=staged_path,
+                        src_style=opposite_style,
+                        dst_style=record.target_style,
+                        calibration=calibration,
+                        pad_target_size=(jp_w, jp_h),
+                        pad_offset=offset,
+                    )
+                    did_recolor = True
+                decisions.append(
+                    TriageDecision(
+                        texture_id=tex_id,
+                        filename=jp_path.name,
+                        jp_path=jp_path,
+                        jp_dimensions=jp_dims,
+                        jp_palette=jp_pal,
+                        jp_sha256=jp_sha,
+                        unit_name=record.unit_name,
+                        unit_name_jp=record.unit_name_jp,
+                        base_character=record.base_character,
+                        folder_name=record.folder_name,
+                        rarity=record.rarity,
+                        target_style=record.target_style,
+                        mapping_status=record.mapping_status,
+                        profile_status=record.profile_status,
+                        bucket=BUCKET_NEEDS_RECOLOR,
+                        reason=(
+                            f"Only opposite style ({opposite_style}) exists in EN "
+                            f"({opp_dim_mismatch.relative_path}, "
+                            f"{opp_dim_mismatch.width}x{opp_dim_mismatch.height}); "
+                            f"recolored to {record.target_style} and padded to {jp_dims} "
+                            f"at offset {offset[0]},{offset[1]}."
+                        ),
+                        source_en_path=opp_dim_mismatch.path,
+                        source_en_style=opposite_style,
+                        output_path=staged_path,
+                        recolored=did_recolor,
+                        padded=True,
+                        padding_offset=f"{offset[0]},{offset[1]}",
+                        voice_jp=voice_jp,
+                        voice_en=voice_en,
+                        is_collab=record.is_collab,
+                        is_duo=record.is_duo,
+                        in_new_folder=in_new_folder,
+                    )
+                )
+                continue
+
             decisions.append(
                 TriageDecision(
                     texture_id=tex_id,
@@ -1462,6 +2434,8 @@ def run_pipeline(
                     ),
                     source_en_path=opp_dim_mismatch.path,
                     source_en_style=opposite_style,
+                    voice_jp=voice_jp,
+                    voice_en=voice_en,
                     is_collab=record.is_collab,
                     is_duo=record.is_duo,
                     in_new_folder=in_new_folder,
@@ -1470,18 +2444,30 @@ def run_pipeline(
             continue
 
         # Neither PINK nor GOLDEN exists for this character in EN.
+        missing_dest = missing_masters_root / record.folder_name / jp_path.name
+        missing_dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(jp_path, missing_dest)
+
         draft_path = draft_root / record.folder_name / jp_path.name
         did_draft = False
-        if render_drafts and font_path is not None:
+        draft_excluded = tex_id in excluded_draft_set
+        if effective_render_drafts and resolved_font is not None and not draft_excluded:
             render_draft_png(
                 text=record.base_character or record.unit_name,
                 width=jp_w,
                 height=jp_h,
                 style=record.target_style,
-                font_path=font_path,
+                font_path=resolved_font,
                 dst_path=draft_path,
+                va_text=voice_en,
             )
             did_draft = True
+
+        reason = "No EN template exists for this character in either style."
+        if draft_excluded:
+            reason += f" Draft rendering excluded by ID policy ({tex_id})."
+        elif did_draft:
+            reason += " Two-line draft rendered into reports/Draft_Rendered/."
 
         decisions.append(
             TriageDecision(
@@ -1500,9 +2486,12 @@ def run_pipeline(
                 mapping_status=record.mapping_status,
                 profile_status=record.profile_status,
                 bucket=BUCKET_MISSING_MASTER,
-                reason="No EN template exists for this character in either style.",
+                reason=reason,
                 output_path=draft_path if did_draft else None,
                 draft_rendered=did_draft,
+                voice_jp=voice_jp,
+                voice_en=voice_en,
+                missing_master_path=missing_dest,
                 is_collab=record.is_collab,
                 is_duo=record.is_duo,
                 in_new_folder=in_new_folder,
@@ -1516,6 +2505,8 @@ def run_pipeline(
         calibration=calibration,
         apply_changes=apply_changes,
         jp_hash_groups=jp_hash_groups,
+        excluded_draft_ids=excluded_draft_set,
+        draft_font_used=resolved_font,
     )
     return decisions, reports
 
@@ -1659,19 +2650,41 @@ def build_parser() -> argparse.ArgumentParser:
     run_p.add_argument(
         "--apply",
         action="store_true",
-        help="Write EXACT_MATCH clones into Generated/<Character>/. Without this flag, runs in dry-run mode.",
+        help="Write EXACT_MATCH clones and padded canvases into Generated/<Character>/.",
     )
     run_p.add_argument(
         "--recolor",
         action="store_true",
-        help="Generate calibrated Pink <-> Golden recolors into _work/name_localization/Needs_Review_Recolored/.",
+        help="Generate 2D LUT Pink <-> Golden recolors in Needs_Review_Recolored/ (also enables drafts unless --no-render-drafts).",
     )
     run_p.add_argument(
         "--render-drafts",
         action="store_true",
-        help="Render draft EN PNGs for missing characters into _work/name_localization/Draft_Rendered/.",
+        help="Render two-line draft EN PNGs for missing characters into _work/name_localization/reports/Draft_Rendered/.",
     )
-    run_p.add_argument("--font", type=Path, default=None, help="Path to .ttf/.otf font for --render-drafts.")
+    run_p.add_argument(
+        "--no-render-drafts",
+        action="store_true",
+        help="Disable automatic draft rendering even when --recolor is passed.",
+    )
+    run_p.add_argument("--font", type=Path, default=None, help="Optional .ttf/.otf font override for draft rendering.")
+    run_p.add_argument(
+        "--no-pad-canvas",
+        action="store_true",
+        help="Disable automatic transparent canvas padding (256x128 -> 512x128 at offset 128,0).",
+    )
+    run_p.add_argument(
+        "--exclude-draft-ids",
+        action="append",
+        default=None,
+        help="Comma- or space-separated texture IDs excluded from draft rendering (default: 1185).",
+    )
+    run_p.add_argument(
+        "--va-map",
+        type=Path,
+        default=None,
+        help="Optional local path to 2_Voice Actress.txt (defaults to repo file or raw GitHub master fallback).",
+    )
     run_p.add_argument(
         "--include-new-folder",
         action="store_true",
@@ -1694,7 +2707,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         action="append",
         default=[],
-        help="Staged folder(s) containing approved PNGs. Defaults to Needs_Review_Recolored and Draft_Rendered.",
+        help="Staged folder(s) containing approved PNGs. Defaults to Needs_Review_Recolored and reports/Draft_Rendered.",
     )
     promo_p.add_argument(
         "--jp-dir",
@@ -1725,6 +2738,19 @@ def main(argv: Optional[list[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "run":
+        if args.no_render_drafts:
+            render_drafts_opt: Optional[bool] = False
+        elif args.render_drafts:
+            render_drafts_opt = True
+        else:
+            render_drafts_opt = None
+
+        exclude_ids = (
+            parse_id_list(args.exclude_draft_ids)
+            if args.exclude_draft_ids is not None
+            else set(DEFAULT_EXCLUDED_DRAFT_IDS)
+        )
+
         decisions, reports = run_pipeline(
             repo_root=args.repo_root,
             master_db=args.master_db,
@@ -1733,10 +2759,13 @@ def main(argv: Optional[list[str]] = None) -> int:
             work_dir=args.work_dir,
             apply_changes=args.apply,
             recolor=args.recolor,
-            render_drafts=args.render_drafts,
+            render_drafts=render_drafts_opt,
             font_path=args.font,
             include_new_folder=args.include_new_folder,
             strict_palette=args.strict_palette,
+            pad_canvas=not args.no_pad_canvas,
+            exclude_draft_ids=exclude_ids,
+            va_map_path=args.va_map,
         )
         counts = Counter(d.bucket for d in decisions)
         mode = "APPLY" if args.apply else "DRY-RUN"
@@ -1757,6 +2786,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         staging_dir = args.work_dir or (args.repo_root / "_work/name_localization")
         from_dirs = args.from_dir or [
             staging_dir / "Needs_Review_Recolored",
+            staging_dir / "reports" / "Draft_Rendered",
             staging_dir / "Draft_Rendered",
         ]
         result = promote_staged_assets(
