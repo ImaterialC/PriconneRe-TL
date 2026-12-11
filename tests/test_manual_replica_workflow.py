@@ -163,6 +163,12 @@ class ExactDuplicatePairHelperTests(unittest.TestCase):
             ])
         return json.loads(output.getvalue())
 
+
+    def test_safe_folder_preserves_letters_and_spaces(self):
+        from tools.name_localization.replicate_manual_exact_pair import safe_folder
+        self.assertEqual(safe_folder("Ameth"), "Ameth")
+        self.assertEqual(safe_folder("Nephi Nela"), "Nephi Nela")
+
     def test_default_run_stages_only_and_preserves_exact_master_bytes(self):
         result = self.run_exact()
         self.assertEqual(result["status"], "STAGED_ONLY")
