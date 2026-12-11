@@ -706,28 +706,6 @@ def main() -> None:
         opposite_candidates.sort(key=lambda r: (r["texture_id"], r["path"]))
         if opposite_candidates:
             source = opposite_candidates[0]
-            if source["image"].size != jp_image.size:
-                status = "UNRESOLVED"
-                output = wb / "04_UNRESOLVED" / "Crunchyroll" / folder / filename
-                output.parent.mkdir(parents=True, exist_ok=True)
-                output.write_bytes(jp_bytes[filename])
-                row = {
-                    "unit_id": texture_id, "filename": filename, "character_name": character,
-                    "rarity": rarity, "target_style": style, "existing_translation": "NO",
-                    "source_texture": source["path"], "generation_method": "UNRESOLVED",
-                    "output_path": str(output.relative_to(repo)), "work_status": status,
-                    "verification_status": "DIMENSION_MISMATCH",
-                    "variant_unit_ids": ";".join(map(str, info["unit_ids"])),
-                    "existing_translation_path": "", "source_sha256": source["sha256"],
-                    "output_sha256": sha256(jp_bytes[filename]), "profile_status": info["profile_status"],
-                    "notes": f"English reference dimensions {source['image'].size} differ from Japanese source {jp_image.size}."
-                }
-                manifest_rows.append(row)
-                summary[status] += 1
-                character_status[character][status] += 1
-                unresolved_rows.append(row)
-                continue
-
             model = recolor_models.get((opposite, style))
             generated = recolor(source["image"], model)
             if generated is None:
@@ -753,34 +731,60 @@ def main() -> None:
                 unresolved_rows.append(row)
                 continue
 
-            recolored_bytes = io.BytesIO()
-            generated.save(recolored_bytes, format="PNG", optimize=True)
-            data = recolored_bytes.getvalue()
             actual_style = inspect_palette(generated)
             same_alpha = list(generated.getchannel("A").getdata()) == list(source["image"].getchannel("A").getdata())
             verification = "NEEDS_VISUAL_REVIEW"
+            padding_offset = (0, 0)
+            final_image = generated
+            padded = False
+            padding_valid = False
             notes = (
                 f"Deterministic palette transfer trained on {len(calibration_pairs)} same-character pink/golden reference pairs; "
-                f"source palette={opposite}; output classifier={actual_style}; alpha preserved={same_alpha}. "
-                "Not integrated until a human visual review accepts the result."
+                f"source palette={opposite}; output classifier={actual_style}; source alpha preserved={same_alpha}. "
             )
             if generated.size != source["image"].size or not same_alpha:
                 verification = "FAILED_STRUCTURE"
-                notes += " Structural validation failed."
+                notes += "Recolor structural validation failed. "
             elif actual_style != style:
                 verification = "NEEDS_VISUAL_REVIEW_STYLE_UNCERTAIN"
-                notes += " Palette classifier did not confidently identify the requested target style."
+                notes += "Palette classifier did not confidently identify the requested target style. "
+            if generated.size != jp_image.size:
+                final_image, padding_offset = pad_with_transparent_canvas(generated, jp_image.size)
+                if final_image is None:
+                    verification = "FAILED_STRUCTURE"
+                    notes += (
+                        f"Cannot fit recolored EN image {generated.size} onto JP canvas {jp_image.size} "
+                        "without resizing. "
+                    )
+                    final_image = generated
+                else:
+                    padded = True
+                    expected = Image.new("RGBA", jp_image.size, (0, 0, 0, 0))
+                    expected.paste(generated.convert("RGBA"), padding_offset)
+                    padding_valid = final_image.tobytes() == expected.tobytes()
+                    if not padding_valid:
+                        verification = "FAILED_STRUCTURE"
+                    notes += (
+                        f"After recoloring, artwork was centered at offset {padding_offset} on an exact "
+                        f"{jp_image.width}x{jp_image.height} transparent JP canvas; "
+                        f"source pixels preserved={padding_valid}; no resizing was performed. "
+                    )
+            notes += "Not integrated until a human visual review accepts the result."
+
+            recolored_bytes = io.BytesIO()
+            final_image.save(recolored_bytes, format="PNG", optimize=True)
+            data = recolored_bytes.getvalue()
             stage = wb / "02_RECOLOR_REVIEW" / "Crunchyroll" / folder / filename
             stage.parent.mkdir(parents=True, exist_ok=True)
             stage.write_bytes(data)
             recolor_previews.append({
                 "label": f"{character} | {texture_id:04d} {opposite}->{style} from {source['texture_id']:04d}",
-                "source": source["image"], "image": generated
+                "source": source["image"], "image": final_image
             })
             row = {
                 "unit_id": texture_id, "filename": filename, "character_name": character,
                 "rarity": rarity, "target_style": style, "existing_translation": "NO",
-                "source_texture": source["path"], "generation_method": "RECOLOR",
+                "source_texture": source["path"], "generation_method": "RECOLOR_PAD" if padded else "RECOLOR",
                 "output_path": str(stage.relative_to(repo)), "work_status": "RECOLOR_REVIEW",
                 "verification_status": verification,
                 "variant_unit_ids": ";".join(map(str, info["unit_ids"])),
@@ -793,6 +797,10 @@ def main() -> None:
             character_status[character]["RECOLOR_REVIEW"] += 1
             validation_checks["RECOLOR_DIMENSIONS_PRESERVED"] += int(generated.size == source["image"].size)
             validation_checks["RECOLOR_ALPHA_PRESERVED"] += int(same_alpha)
+            if padded:
+                validation_checks["RECOLOR_PADDED_DIMENSIONS_MATCH"] += int(final_image.size == jp_image.size)
+                validation_checks["RECOLOR_PADDED_SOURCE_PIXELS_PRESERVED"] += int(padding_valid)
+                validation_checks["RECOLOR_PADDED_OUTSIDE_ALPHA_TRANSPARENT"] += int(padding_valid)
             if verification != "NEEDS_VISUAL_REVIEW":
                 recolor_failures.append(row)
             continue
@@ -1026,8 +1034,11 @@ def main() -> None:
         f"| Transparent-padded copy dimension checks passed | {validation_checks['PADDED_COPY_DIMENSIONS_MATCH']} |",
         f"| Transparent-padded copy source pixels preserved | {validation_checks['PADDED_COPY_SOURCE_PIXELS_PRESERVED']} |",
         f"| Transparent-padded copy outside alpha fully transparent | {validation_checks['PADDED_COPY_OUTSIDE_ALPHA_TRANSPARENT']} |",
-        f"| Recolor dimension checks passed | {validation_checks['RECOLOR_DIMENSIONS_PRESERVED']} |",
+        f"| Recolor source-dimension checks passed | {validation_checks['RECOLOR_DIMENSIONS_PRESERVED']} |",
         f"| Recolor alpha-preservation checks passed | {validation_checks['RECOLOR_ALPHA_PRESERVED']} |",
+        f"| Recolor transparent-padded target dimension checks passed | {validation_checks['RECOLOR_PADDED_DIMENSIONS_MATCH']} |",
+        f"| Recolor transparent-padded source-pixel checks passed | {validation_checks['RECOLOR_PADDED_SOURCE_PIXELS_PRESERVED']} |",
+        f"| Recolor transparent-padded outside-alpha checks passed | {validation_checks['RECOLOR_PADDED_OUTSIDE_ALPHA_TRANSPARENT']} |",
         f"| Manual source copies preserved byte-identically | {validation_checks['MANUAL_SOURCE_COPIED_IDENTICALLY']} |",
         f"| Existing files overwritten | 0 |",
         "",
@@ -1045,7 +1056,7 @@ def main() -> None:
         )
     validation.extend([
         "",
-        "All recolors preserve the source alpha channel and dimensions. They are deliberately not integrated into the production translation folder. The palette classifier is heuristic; visual review is still required.",
+        "All recolors preserve the source alpha channel and original source dimensions. When a JP target canvas is larger, the recolored pixels are centered on an exact-size transparent canvas without resizing. All recolors remain in 02_RECOLOR_REVIEW until human visual review.",
         "",
         "## Profile cross-reference differences", "",
     ])
