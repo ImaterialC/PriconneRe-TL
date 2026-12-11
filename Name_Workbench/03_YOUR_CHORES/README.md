@@ -57,3 +57,8 @@ Do not run the command for a character unless its row in `manual_replica_plan.cs
 A follow-up byte-level audit checked all 78 PNGs in this folder. The set contains **64 unique Git blobs** and **14 exact duplicate pairs**. The duplicate pairs are recorded in [`../manual_source_equivalence.csv`](../manual_source_equivalence.csv); the 64 unique candidate master artworks are listed in [`../manual_master_inventory.csv`](../manual_master_inventory.csv).
 
 Seven duplicate pairs are the previously approved whole-character groups supported by the current replica helper. Seven additional exact duplicate pairs occur inside character groups that are still marked `REVIEW_BEFORE_REPLICATING`. Those seven pairs are safe at the source-file level, but the current helper rejects the entire mixed group; do not use it for those pairs until subgroup-aware checks are implemented. The inventory is a work queue, not an approval of any English artwork. Name/VA transcription, Latin spelling verification, and visual asset creation remain pending for every master.
+
+
+## Character-name localization review
+
+Before generating final English masters, review [`manual_character_name_audit.csv`](../manual_character_name_audit.csv). It records source-Japanese spellings and possible English-name discrepancies. In particular, the official Nippon Columbia audio title maps `リリ` to **Lily** and `クリア` to **Clear**; other entries are marked provisional. No folder or manifest name has been changed automatically. Do not render final artwork for flagged names until their canonical English spelling is settled.
