@@ -1,4 +1,4 @@
-﻿# ============================================================================
+# ============================================================================
 # make_announce.ps1 - Deterministic Kokkoro Greeting & Discord Body Builder
 # ============================================================================
 param(
@@ -7,7 +7,9 @@ param(
     [string] $ReleaseTitle   = $env:RELEASE_TITLE,
     [string] $CustomGreeting = $env:CUSTOM_GREETING,
     [string] $RoleMention    = $env:DISCORD_ROLE_MENTION,
-    [string] $RepoSlug       = $env:GITHUB_REPOSITORY
+    [string] $RepoSlug       = $env:GITHUB_REPOSITORY,
+    [string] $OriginalSize   = $env:ORIGINAL_SIZE,
+    [string] $CompressedSize = $env:COMPRESSED_SIZE
 )
 
 Set-StrictMode -Version Latest
@@ -428,16 +430,28 @@ $mentionOverhead = if ([string]::IsNullOrWhiteSpace($RoleMention)) { 6 } else { 
 $bodyBudget = 2000 - $mentionOverhead - $Greeting.Length
 if ($bodyBudget -lt 400) { $bodyBudget = 400 }
 
-$relUrl  = "https://github.com/$RepoSlug/releases/tag/$ReleaseTag"
-$dlUrl   = "https://github.com/$RepoSlug/releases/download/$ReleaseTag/PriconneTL_$ReleaseTag.zip"
-$cmpUrl  = if (-not [string]::IsNullOrWhiteSpace($PreviousTag)) {
+$origLabel = if (-not [string]::IsNullOrWhiteSpace($OriginalSize)) {
+    "Original (32-bit, $($OriginalSize.Trim()))"
+} else {
+    'Original (32-bit)'
+}
+$compLabel = if (-not [string]::IsNullOrWhiteSpace($CompressedSize)) {
+    "Compressed (8-bit, $($CompressedSize.Trim()))"
+} else {
+    'Compressed (8-bit)'
+}
+
+$relUrl    = "https://github.com/$RepoSlug/releases/tag/$ReleaseTag"
+$dlOrigUrl = "https://github.com/$RepoSlug/releases/download/$ReleaseTag/PriconneTL_$ReleaseTag.zip"
+$dlCompUrl = "https://github.com/$RepoSlug/releases/download/$ReleaseTag/PriconneTL_$($ReleaseTag)_compressed.zip"
+$cmpUrl    = if (-not [string]::IsNullOrWhiteSpace($PreviousTag)) {
     "https://github.com/$RepoSlug/compare/$PreviousTag...$ReleaseTag"
 } else {
     $relUrl
 }
 
 $headerLine = "## Priconne TL — v$ReleaseTag"
-$footerLine = "### 📣 [Release](<$relUrl>) | 📥 [Download](<$dlUrl>) | ↔️ [Compare](<$cmpUrl>)"
+$footerLine = "### 📣 [Release](<$relUrl>) | 📥 [$origLabel](<$dlOrigUrl>) · [$compLabel](<$dlCompUrl>) | ↔️ [Compare](<$cmpUrl>)"
 
 $bodyLines = [System.Collections.ArrayList]::new()
 [void]$bodyLines.Add($headerLine)
@@ -461,9 +475,16 @@ if (-not [bool]$Data.HasChanges) {
     }
 
     if ([bool]$Data.Critical) {
-        $critKeys = @($Data.CriticalKeys)
-        $critList = if ($critKeys.Count -gt 0) { $critKeys -join ', ' } else { 'see release notes' }
-        [void]$bodyLines.Add("⚠️ **Config update needed!** Updater users re-apply: $critList")
+        $critKeys   = @($Data.CriticalKeys)
+        $critPrefix = '⚠️ **Config update needed!** Updater users re-apply: '
+        $critBudget = $bodyBudget - ($bodyLines -join "`n").Length - $footerLine.Length - $critPrefix.Length - 8
+        if ($critBudget -lt 24) { $critBudget = 24 }
+        $critList = if ($critKeys.Count -gt 0) {
+            Limit-SafeText -Text ($critKeys -join ', ') -MaxLength $critBudget -Suffix '...'
+        } else {
+            'see release notes'
+        }
+        [void]$bodyLines.Add("$critPrefix$critList")
     }
 
     # Add group breakdown bullets while staying well inside $bodyBudget
@@ -490,8 +511,13 @@ if (-not [bool]$Data.HasChanges) {
     }
 }
 
-[void]$bodyLines.Add($footerLine)
-$DiscordBody = Limit-SafeText -Text (($bodyLines -join "`n").Trim()) -MaxLength $bodyBudget
+# Preserve footer links even under worst-case body length
+$bodyBeforeFooter = ($bodyLines -join "`n").Trim()
+$maxBeforeFooter  = $bodyBudget - $footerLine.Length - 1
+if ($maxBeforeFooter -ge $headerLine.Length -and $bodyBeforeFooter.Length -gt $maxBeforeFooter) {
+    $bodyBeforeFooter = Limit-SafeText -Text $bodyBeforeFooter -MaxLength $maxBeforeFooter -Suffix '...'
+}
+$DiscordBody = Limit-SafeText -Text ("$bodyBeforeFooter`n$footerLine".Trim()) -MaxLength $bodyBudget
 
 Write-Host "::group::Final Discord Body ($($DiscordBody.Length) / $bodyBudget chars)"
 Write-Host $DiscordBody

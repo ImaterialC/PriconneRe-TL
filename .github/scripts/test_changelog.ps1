@@ -1,4 +1,4 @@
-﻿# ============================================================================
+# ============================================================================
 # test_changelog.ps1 - Acceptance & Regression Test Suite for Release Scripts
 # ============================================================================
 Set-StrictMode -Version Latest
@@ -45,7 +45,9 @@ function Invoke-PipelineCase {
         [string[]] $DiffLines,
         [hashtable] $ConfigFiles = @{},
         [string] $CustomGreeting = '',
-        [string] $RoleMention = ''
+        [string] $RoleMention = '',
+        [string] $OriginalSize = '',
+        [string] $CompressedSize = ''
     )
 
     $caseDir = Join-Path $TempRoot ("case_" + [Guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -78,6 +80,8 @@ function Invoke-PipelineCase {
         $env:GITHUB_OUTPUT = $ghOut
         $env:CUSTOM_GREETING = $CustomGreeting
         $env:DISCORD_ROLE_MENTION = $RoleMention
+        $env:ORIGINAL_SIZE = $OriginalSize
+        $env:COMPRESSED_SIZE = $CompressedSize
 
         & (Join-Path $ScriptDir 'make_changelog.ps1')
         & (Join-Path $ScriptDir 'make_announce.ps1')
@@ -102,7 +106,7 @@ function Invoke-PipelineCase {
             DiscordBody = $dBody
         }
     } finally {
-        Remove-Item Env:PREVIOUS_TAG, Env:RELEASE_TAG, Env:CHANGELOG_DIFF_FILE, Env:GITHUB_OUTPUT, Env:CUSTOM_GREETING, Env:DISCORD_ROLE_MENTION -ErrorAction SilentlyContinue
+        Remove-Item Env:PREVIOUS_TAG, Env:RELEASE_TAG, Env:CHANGELOG_DIFF_FILE, Env:GITHUB_OUTPUT, Env:CUSTOM_GREETING, Env:DISCORD_ROLE_MENTION, Env:ORIGINAL_SIZE, Env:COMPRESSED_SIZE -ErrorAction SilentlyContinue
         Pop-Location
     }
 }
@@ -114,7 +118,7 @@ try {
     Assert-True ($r1.ReleaseNote -notmatch '## Changelog') 'No ## Changelog header when empty'
     Assert-True ($r1.Greeting -match 'housekeeping|maintenance|no translation') 'Selects Maintenance greeting'
     Assert-True ($r1.DiscordBody -match '^## Priconne TL — v20261120a') 'Discord body starts with ## Priconne TL heading'
-    Assert-True ($r1.DiscordBody -match '### 📣 \[Release\]\(<.+>\) \| 📥 \[Download\]\(<.+>\) \| ↔️ \[Compare\]\(<.+>\)') 'Discord footer uses ### with spaced emojis and angle-bracketed URLs'
+    Assert-True ($r1.DiscordBody -match '### 📣 \[Release\]\(<.+>\) \| 📥 \[Original \(32-bit\)\]\(<.+PriconneTL_20261120a\.zip>\) · \[Compressed \(8-bit\)\]\(<.+PriconneTL_20261120a_compressed\.zip>\) \| ↔️ \[Compare\]\(<.+>\)') 'Discord footer uses ### with Original (32-bit) and Compressed (8-bit) links'
 
     # 2. Single-file diff (dynamic Renamed/Moved columns hidden when 0)
     $r2 = Invoke-PipelineCase -PrevTag '20261120a' -RelTag '20261121' -DiffLines @(
@@ -202,7 +206,7 @@ MaxCharactersPerTranslation=200
     Assert-True (($capturedWarnings -join ' ') -match 'Malformed watchlist line') 'Malformed watchlist line produces English warning'
 
     # -------------------------------------------------------------------------
-    # ACCEPTANCE TESTS (new, numbered per spec)
+    # ACCEPTANCE TESTS (numbered per spec)
     # -------------------------------------------------------------------------
 
     Write-Host ""
@@ -218,15 +222,15 @@ MaxCharactersPerTranslation=200
     $calOk = $true
     $anniversaryIds = @('JPAnniv', 'AnimeS1', 'AnimeS2', 'AprilFool')
     foreach ($ev in $gDataCheck.Calendar) {
-        if ($anniversaryIds -contains $ev.Id) { continue }  # anniversaries have different windows
+        if ($anniversaryIds -contains $ev.Id) { continue }
         if ($ev.DaysBefore -ne 3 -or $ev.DaysAfter -ne 1) { $calOk = $false }
     }
     Assert-True $calOk 'AT1: Standard calendar events locked to 3/1'
     # Anniversaries: DaysBefore=0, DaysAfter=3
-    $jpAnnivEv  = $gDataCheck.Calendar | Where-Object { $_.Id -eq 'JPAnniv' }  | Select-Object -First 1
-    $animeS1Ev  = $gDataCheck.Calendar | Where-Object { $_.Id -eq 'AnimeS1' }  | Select-Object -First 1
-    $animeS2Ev  = $gDataCheck.Calendar | Where-Object { $_.Id -eq 'AnimeS2' }  | Select-Object -First 1
-    $aprilFoolEv= $gDataCheck.Calendar | Where-Object { $_.Id -eq 'AprilFool' }| Select-Object -First 1
+    $jpAnnivEv   = $gDataCheck.Calendar | Where-Object { $_.Id -eq 'JPAnniv' }   | Select-Object -First 1
+    $animeS1Ev   = $gDataCheck.Calendar | Where-Object { $_.Id -eq 'AnimeS1' }   | Select-Object -First 1
+    $animeS2Ev   = $gDataCheck.Calendar | Where-Object { $_.Id -eq 'AnimeS2' }   | Select-Object -First 1
+    $aprilFoolEv = $gDataCheck.Calendar | Where-Object { $_.Id -eq 'AprilFool' } | Select-Object -First 1
     Assert-True ($null -ne $jpAnnivEv  -and $jpAnnivEv.DaysBefore  -eq 0 -and $jpAnnivEv.DaysAfter  -eq 3) 'AT1: JPAnniv window is 0/3'
     Assert-True ($null -ne $animeS1Ev  -and $animeS1Ev.DaysBefore  -eq 0 -and $animeS1Ev.DaysAfter  -eq 3) 'AT1: AnimeS1 window is 0/3'
     Assert-True ($null -ne $animeS2Ev  -and $animeS2Ev.DaysBefore  -eq 0 -and $animeS2Ev.DaysAfter  -eq 3) 'AT1: AnimeS2 window is 0/3'
@@ -237,11 +241,9 @@ MaxCharactersPerTranslation=200
 
     Write-Host ""
     Write-Host "--- Acceptance Test 2: Feb 14 (Valentine only, no Shizuru) ---"
-    # Feb 14: Valentine H+0 (high priority), JPAnniv H-1 (note), Shizuru is Oct 24 NOT Feb 14
     $rFeb14 = Invoke-PipelineCase -PrevTag '20260210' -RelTag '20260214' -DiffLines @("M`tsrc/BepInEx/Translation/en/Text/a.txt")
     Assert-True ($rFeb14.Greeting -match "Valentine|gratitude") 'AT2: Feb 14 main line mentions Valentine'
     Assert-True ($rFeb14.Greeting -notmatch 'Shizuru') 'AT2: Feb 14 does NOT trigger Shizuru (Shizuru = Oct 24)'
-    # JPAnniv window is 0/3 so H-1 (Feb 14 is day -1 before Feb 15) is OUTSIDE the window
     Assert-True ($rFeb14.Greeting -notmatch 'anniversary') 'AT2: JPAnniv (0/3 window) does NOT fire day before (Feb 14 = H-1 from Feb 15)'
 
     Write-Host ""
@@ -265,7 +267,6 @@ MaxCharactersPerTranslation=200
     Write-Host "--- Acceptance Test 6: Apr 7 (AnimeS1 premiere) ---"
     $rApr7 = Invoke-PipelineCase -PrevTag '20260405' -RelTag '20260407' -DiffLines @("M`tsrc/BepInEx/Translation/en/Text/a.txt")
     Assert-True ($rApr7.Greeting -match 'anime|Season 1|premiere|screen') 'AT6: Apr 7 main line is anime anniversary'
-    # Anemone birthday is Apr 2, so should not appear today
     Assert-True ($rApr7.Greeting -notmatch 'Anemone') 'AT6: Anemone (Apr 2) not in birthday footnote for Apr 7'
 
     Write-Host ""
@@ -277,7 +278,6 @@ MaxCharactersPerTranslation=200
     Write-Host "--- Acceptance Test 8: Dec 14 (Sheffy canonical birthday) ---"
     $rDec14 = Invoke-PipelineCase -PrevTag '20261213' -RelTag '20261214' -DiffLines @("M`tsrc/BepInEx/Translation/en/Text/a.txt")
     Assert-True ($rDec14.Greeting -match 'Sheffy') 'AT8: Dec 14 triggers Sheffy greeting'
-    # Verify the psd1 has correct date
     $sheffyEntry = $gDataCheck.GourmetBirthdays | Where-Object { $_.Id -eq 'SheffyBDay' } | Select-Object -First 1
     Assert-True ($null -ne $sheffyEntry -and $sheffyEntry.Month -eq 12 -and $sheffyEntry.Day -eq 14) 'AT8: Sheffy canonical birthday is 12/14 in psd1'
 
@@ -300,8 +300,6 @@ MaxCharactersPerTranslation=200
 [Behaviour]
 MaxCharactersPerTranslation=500
 "@
-    # Apr 5 = Yui's birthday, Apr 1 = AprilFool, use a neutral date with a birthday
-    # Oct 24 = Shizuru; test critical on that date
     $r11 = Invoke-PipelineCase -PrevTag '20261023' -RelTag '20261024' -DiffLines @(
         "M`tsrc/BepInEx/config/AutoTranslatorConfig.ini"
     ) -ConfigFiles @{
@@ -313,18 +311,14 @@ MaxCharactersPerTranslation=500
 
     Write-Host ""
     Write-Host "--- Acceptance Test 12: Two events same day (multiple birthdays) ---"
-    # Jan 8: Luna AND Yamato both have birthdays
     $rJan8 = Invoke-PipelineCase -PrevTag '20260107' -RelTag '20260108' -DiffLines @("M`tsrc/BepInEx/Translation/en/Text/a.txt")
     Assert-True ($rJan8.Greeting -match 'Luna-sama|Yamato-sama') 'AT12: Jan 8 greeting mentions at least one of the birthday characters'
     Assert-True ($rJan8.Greeting -match 'birthdays of|birthday.*and') 'AT12: Plural phrasing used for multiple birthdays'
 
     Write-Host ""
     Write-Host "--- Acceptance Test 13: History avoids repetition across consecutive releases ---"
-    # Two consecutive releases in a row during JPAnniv window (Feb 15-18)
-    # Second release should prefer a different event ID if available
     $rH1 = Invoke-PipelineCase -PrevTag '20260214' -RelTag '20260215' -DiffLines @("M`tsrc/BepInEx/Translation/en/Text/a.txt")
     $rH2 = Invoke-PipelineCase -PrevTag '20260215' -RelTag '20260216' -DiffLines @("M`tsrc/BepInEx/Translation/en/Text/a.txt")
-    # Both should produce anniversary content (JPAnniv H+0 and H+1 windows both include Feb 15 and 16)
     Assert-True ($rH1.Greeting -match 'anniversary|Astraea') 'AT13a: Feb 15 produces anniversary greeting'
     Assert-True ($rH2.Greeting -match 'anniversary|Valentine') 'AT13b: Feb 16 still in JPAnniv H+1 window, or picks Valentine note'
 
@@ -355,7 +349,6 @@ MaxCharactersPerTranslation=500
     Write-Host ""
     Write-Host "--- Acceptance Test 16: All .psd1 files parse cleanly ---"
     $psdFiles = @(Get-ChildItem -LiteralPath $ScriptDir -Filter '*.psd1')
-    # Expect exactly 4 psd1 files: character_birthdays, kokkoro_greetings, plugin_map, story_prefix
     $allPsdOk = ($psdFiles.Count -eq 4)
     foreach ($pf in $psdFiles) {
         try {
@@ -382,8 +375,37 @@ MaxCharactersPerTranslation=500
     }
     Assert-True ($indoHits.Count -eq 0) "AT17: Zero Indonesian text remains in .github/scripts (hits: $($indoHits -join ', '))"
 
+    Write-Host ""
+    Write-Host "--- Acceptance Test 18: Dual-version Discord links, optional sizes & heavy-payload budget ---"
+    $heavyDiff = [System.Collections.ArrayList]::new()
+    for ($g = 1; $g -le 30; $g++) {
+        [void]$heavyDiff.Add("A`tsrc/BepInEx/Translation/en/Text/Group_$g/Chapter_Long_Title_$g.txt")
+        [void]$heavyDiff.Add("A`tsrc/BepInEx/Translation/en/Texture/Banner_Group_$g/event_banner_$g.png")
+    }
+    [void]$heavyDiff.Add("M`tsrc/BepInEx/config/AutoTranslatorConfig.ini")
+
+    $heavyIniLines = @('[Behaviour]')
+    for ($k = 1; $k -le 25; $k++) {
+        $heavyIniLines += "WatchedPreferenceKeyNumber_$k=Value_$k"
+    }
+
+    $r18 = Invoke-PipelineCase `
+        -PrevTag '20261205a' `
+        -RelTag '20261211a' `
+        -DiffLines @($heavyDiff) `
+        -ConfigFiles @{ 'src/BepInEx/config/AutoTranslatorConfig.ini' = ($heavyIniLines -join "`n") } `
+        -RoleMention '<@&1349491054214385816>' `
+        -OriginalSize '640.5 MB' `
+        -CompressedSize '225.0 MB'
+
+    $fullDiscord18 = "📌 <@&1349491054214385816>`n$($r18.Greeting)`n`n$($r18.DiscordBody)"
+    Assert-True ($fullDiscord18.Length -le 2000) "AT18a: Heavy dual-link payload stays within 2000 UTF-16 units ($($fullDiscord18.Length) chars)"
+    Assert-True (-not (Test-HasLoneSurrogate -Text $fullDiscord18)) 'AT18b: Heavy dual-link payload has zero lone UTF-16 surrogates'
+    Assert-True ($r18.DiscordBody -match '\[Original \(32-bit, 640\.5 MB\)\]\(<https://github\.com/ImaterialC/PriconneRe-TL/releases/download/20261211a/PriconneTL_20261211a\.zip>\)') 'AT18c: Original (32-bit) link and size preserved intact'
+    Assert-True ($r18.DiscordBody -match '\[Compressed \(8-bit, 225\.0 MB\)\]\(<https://github\.com/ImaterialC/PriconneRe-TL/releases/download/20261211a/PriconneTL_20261211a_compressed\.zip>\)') 'AT18d: Compressed (8-bit) link and size preserved intact'
+
     # -------------------------------------------------------------------------
-    # Retained regression tests (8-10 from original suite, renumbered for clarity)
+    # Retained regression tests (8-10 from original suite)
     # -------------------------------------------------------------------------
 
     Write-Host ""
@@ -404,10 +426,6 @@ MaxCharactersPerTranslation=500
     Write-Host ""
     Write-Host "--- Regression: Additive calendar + birthday merge ---"
     $r9Apr04 = Invoke-PipelineCase -PrevTag '20260331' -RelTag '20260404' -DiffLines @("M`tsrc/BepInEx/Translation/en/Text/a.txt")
-    # Apr 4: no calendar event; Hanami starts Mar 22 (H-3 of Mar 25); Apr 4 is H+10 — outside window
-    # Only birthday footnote expected: Anemone (Apr 2) is past, Mimi (Apr 3) is past, nothing on Apr 4
-    # Wait — Apr 4: no birthday in list; Hanami H+10 out of window; WhiteDay H+21 out of window
-    # So greeting should fall into seasonal/default pool
     Assert-True (-not [string]::IsNullOrWhiteSpace($r9Apr04.Greeting)) 'REG: Apr 4 produces a non-empty greeting'
 
     Write-Host ""
