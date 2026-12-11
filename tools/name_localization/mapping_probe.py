@@ -1,3 +1,4 @@
+# Trigger mapping and palette audit against the current branch head.
 #!/usr/bin/env python3
 """Validate the 4-digit Name texture mapping against the actual SQLite master DB."""
 from __future__ import annotations
