@@ -42,5 +42,6 @@ jobs:
             echo "Mapping audit is unchanged."
           else
             git commit -m "docs: add validated name texture mapping audit"
+            git pull --rebase origin "${{ github.ref_name }}"
             git push origin "HEAD:${{ github.ref_name }}"
           fi
