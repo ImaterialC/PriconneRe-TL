@@ -87,3 +87,8 @@ python tools/name_localization/replicate_manual_exact_pair.py --master-id 1317 -
 ```
 
 The subgroup helper verifies the registered pair, manifest SHA-256 values, Git blob identity, source dimensions, target style/rarity, and master canvas size. It refuses conflicting destination files. Its CI coverage currently uses synthetic PNG fixtures; it has not yet been exercised with a real translated master.
+
+
+## Japanese-to-English text transcription
+
+The 64 unique source artwork rows now have candidate Japanese text and VA transcriptions in [`manual_text_transcription.csv`](../manual_text_transcription.csv). These are preparation data only: English character spellings flagged in [`manual_character_name_audit.csv`](../manual_character_name_audit.csv) and all VA romanizations still require final verification before any master PNG is rendered. The inventory status now reflects that source text transcription is done, romanization review remains pending, and no English artwork has been rendered.
