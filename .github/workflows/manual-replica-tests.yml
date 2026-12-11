@@ -8,6 +8,7 @@ on:
       - ".github/workflows/manual-replica-tests.yml"
       - "tools/name_localization/replicate_manual_variants.py"
       - "tools/name_localization/replicate_manual_exact_pair.py"
+      - "tools/name_localization/manual_master_renderer.py"
       - "tests/**"
       - "Name_Workbench/manual_source_equivalence.csv"
   pull_request:
