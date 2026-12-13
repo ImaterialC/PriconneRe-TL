@@ -1,12 +1,12 @@
 # Volume II — Kishi forms of address: legacy regex audit
 
-Status: DRAFT / proposed decisions, 2026-12-14. Baseline: ecc69062ca9e1431f699cbdc4b51326fe12a5153. Scope: audit of maintainer-provided legacy notes, not implementation. No mass replacement or active translation edits. The previously approved Ballot A choices Kishi-san, Kishi-kun and Naito-san remain authoritative. Other new choices below require maintainer approval.
+Status: MAINTAINER APPROVED — Ballot D (14/14), 2026-12-14. Regex audit remains advisory; overall nickname census remains open. Baseline: ecc69062ca9e1431f699cbdc4b51326fe12a5153. Scope: audit of maintainer-provided legacy notes, not implementation. No mass replacement or active translation edits. The previously approved Ballot A choices Kishi-san, Kishi-kun and Naito-san remain authoritative. All 14 Ballot D choices below are approved by the maintainer; speaker attribution uncertainties remain independent of spelling approval.
 
-## Candidate register
+## Canonical register — approved Ballot D and prior Ballot A
 
 Paths relative to src/BepInEx/Translation/en/Text/. Counts are targeted JP-matched-line counts from individual complete files, not total corpus counts or guaranteed one-to-one alignments. English matching was case-insensitive with exact phrase boundaries and longest candidate first. Stutters, possessives, elongated spellings and omitted names may be missed; overlapping JP forms may contaminate counts. Speaker evidence from profile or named bond files is stronger than attribution from a mixed dialogue file, but structured speaker IDs remain to be verified.
 
-| JP | Speaker / context | Recommended canonical form | Evidence and historical alternatives |
+| JP | Speaker / context | Approved canonical form | Evidence and historical alternatives |
 |---|---|---|---|
 | 騎士さん | Misora and others | Kishi-san (approved) | Earlier A2 literal: Knight-san 15, Mr. Knight 14; earlier A3 matched lines: Kishi-san 32 |
 | 騎士きゅん | Nea | Kishi-kyun | Story/Character/Nea/Nea6StarBonds.txt:22,38; JP 59, Knight-kyun 52. Event/76/76_3.txt also Kishi-kun; Story/Seasonal/2025 birthday/NeaBDay.txt Kishi-kyun |
@@ -19,15 +19,23 @@ Paths relative to src/BepInEx/Translation/en/Text/. Counts are targeted JP-match
 | 騎士氏 | Grace | Kishi-shi | Story/Character/Grace/GraceStories.txt:12,17; JP 46, Kishi-shi 47 (line counts not aligned); Event/97/VillainessEvent.txt Master Knight; Caravan/Caravan_Shop.txt Kishishi, Mr. Knight |
 | 騎士様 | Violet and others | Kishi-sama | Home Screen/Violet_HS.txt noble knight; Story/Seasonal/2026 BirthDay/VioletBDay.txt Lord Knight |
 | 騎士ちゃん | Naana | Kishi-chan | Story/Character/Naana/NanaBonds.txt:13,26; JP 40, Kishi-chan 34; Event/96/PeachCrushTournamentEventStory.txt Knight-chan |
-| 騎士殿さん | speaker unresolved (legacy note: Mea?) | Kishi-dono-san; alternative Lord Kishi-san | Event/87/LadyKanonSideEvent.txt:24,63, JP 5, Lord Kishi-san 5; Story/Character/Naana/NanaBonds.txt:18,25, JP 8, Lord Kishi-san 8; Story/Character/NephyB/BNephyBonds.txt:15,25, JP 16, Lord Knight-san 14, Knight-san 1. Preserve double honorific if approved. Also 騎士殿さ～ん |
+| 騎士殿さん | speaker unresolved (legacy note: Mea?) | Kishi-dono-san | Event/87/LadyKanonSideEvent.txt:24,63, JP 5, Lord Kishi-san 5; Story/Character/Naana/NanaBonds.txt:18,25, JP 8, Lord Kishi-san 8; Story/Character/NephyB/BNephyBonds.txt:15,25, JP 16, Lord Knight-san 14, Knight-san 1. Preserve the approved double honorific. Also 騎士殿さ～ん |
 | 騎士しゃん | Lului | Kishi-shan | Story/Character/Lului/LuluiBonds.txt:17,20; JP 45, Knight-shan 38; Event/91/DemonSnowStory.txt Kishi-shan; Event/97/97_event.txt Knight-san |
-| 騎士公 | Satsuki | Kishi-kō (proposal); Little-Kishi and Brat Knight alternatives | Home Screen/Satsuki_HS.txt:1,2, JP 11, Little-Kishi 9; Story/Character/Satsuki/SatsukiStories.txt:11,13, JP 25, Brat Knight 23 |
-| 騎士公 | Gold Ship | separate contextual candidate; Kishi-kō or Sir Knight | Story/Character/GoldShip/Gold Ship Stories.txt:12, JP 1, Sir Knight 1; do not assume Satsuki's nuance applies |
+| 騎士公 | Satsuki | Little-Kishi | Home Screen/Satsuki_HS.txt:1,2, JP 11, Little-Kishi 9; Story/Character/Satsuki/SatsukiStories.txt:11,13, JP 25, Brat Knight 23 |
+| 騎士公 | Gold Ship | Little-Kishi | Story/Character/GoldShip/Gold Ship Stories.txt:12, JP 1, Sir Knight 1; do not assume Satsuki's nuance applies |
 | ナイトさん | Croce | Naito-san (approved) | Story/Character/Croce/Croce_04.txt; Story/Character/CroceA/ACroce.txt Knight-san; earlier A3 matched lines: Naito-san 29, Knight 7 |
 | 騎士のひと | Anemone (legacy attribution); also found in Wurm bond file, speaker not confirmed there | Kishi-Person | Story/Character/Wurm/Wyrm.txt:148,354, JP 2, Kishi-Person 2; Story/3_/Substory XVIII.txt Kishi-Person; Story/3_/Arc 3 Chapter 16/Part3Epilogue.txt Knight guy; legacy Person-Kishi not verified |
 | 騎士 | Lyrael and others when used as personal address | Kishi (contextual only) | Never convert generic knight, ranks, guilds or class names solely based on JP token |
 
 Additional discoveries to log in future census, not approved here: モネ (Mone), モネちゃん (Mone-chan), ネラちゃん (Nella-chan in current patch; spelling pending), ほーちゃん (Ho-chan / Ho-oh-chan), なーちゃん (Na-chan), あーちゃん (A-chan), ポポじい (Grandpa Popo / Uncle Popo). See Naana/NanaBonds.txt:270,315; NephyB/BNephyBonds.txt:56,63; Arachne/ArachneStories.txt:29; Wurm/Wyrm.txt:148; Event/92/GreatDetectiveofPurgatory.txt. Verify exact speaker and target before canonization.
+
+## Maintainer decision notes
+
+- 騎士公 is Little-Kishi for both Satsuki and Gold Ship. This explicitly supersedes the suggested Kishi-kō and existing Brat Knight / Sir Knight forms for these speakers. Do not infer that other speakers necessarily share the same convention.
+- 騎士殿さん is Kishi-dono-san even though the speaker identity is unresolved. Keep identity verification pending, not the approved spelling.
+- 騎士くーん / 騎士クーン and 騎士さーん / 騎士さ～ん retain the approved expressive spellings Kishi-kuuun and Kishi-saaan.
+- Bare 騎士 is Kishi only in confirmed personal address to the protagonist. Generic knight, ranks and organizations retain their contextual translations; the decision does not authorize global substitution.
+- The approval covers glossary choices, not deployment of any regex or changes to live translation assets.
 
 ## Regex defects
 
@@ -70,4 +78,4 @@ Hyphen placed first to make it literal, fullwidth percent and nonbreaking hyphen
 
 ## Checkpoint boundary
 
-No new canonical choices approved by this audit, except reiterating prior Ballot A decisions. All counts are partial and all proposed choices await maintainer review; no repository-wide scan. No active translations, workflows, assets or migration changes. Continue the census in independent small documentation PRs.
+All 14 Ballot D choices are approved; prior Ballot A decisions remain authoritative. Counts are partial; speaker attribution for 騎士殿さん remains unresolved, and incidental discoveries remain unapproved. No repository-wide scan. No active translations, workflows, assets or migration changes. Continue the census in independent small documentation PRs.
