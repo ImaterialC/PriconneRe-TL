@@ -30,3 +30,9 @@ The parser uses first unescaped equals and ignores leading r:/sr: regex entries 
 ## Checkpoint boundary
 
 Full-corpus execution must occur in a local clone: remote access from the assistant's execution environment failed at DNS. Test results and any actual full-run report are separate evidence. Review the report, validate candidate spans against context and approve correction PRs independently. Do not commit raw reports containing local paths or unrelated information without review. No auto-merge.
+
+## Executed validation (2026-12-14)
+
+Local Python unittest run with a temporary Git fixture: 7 tests passed, zero failures. The tested script and test file have exact Git blob hashes matching the branch: scan_character_names.py e735d522804c7a4b16862b6da5954a3ee70e1bf6 and test_scan_character_names.py 04d356f4a9649406fda4c4ced5e37c9545f119d1. Tests cover policy loading, exact/unrecognized keys, ordinary game terms, translator notes, Nella-chan and lore protection, repeated names and RHS offsets, escaped equals, regex/comment skipping, metadata classes, and a commit-pinned scan with a dirty worktree plus invalid UTF-8. The integration test confirms no worktree modification, explicit failed-file coverage, and rejection of in-repository or preexisting output destinations.
+
+Full real-corpus execution has NOT occurred; git ls-remote failed with Could not resolve host: github.com in the assistant environment. Existing 01-A/B coverage remains 35/1829 Text files and 231 retained heuristic candidates. Do not report 100% coverage based on this fixture. The report from a local full-clone run is the next checkpoint. The implementation performs a local git cat-file call per selected blob, not a network request; no timing claim has been validated for Windows.
