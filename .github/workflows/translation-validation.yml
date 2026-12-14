@@ -5,9 +5,13 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - master
+      - ci/translation-pr-validation
     paths:
       - "src/BepInEx/Translation/en/Text/*.txt"
       - "src/BepInEx/Translation/en/Text/**/*.txt"
+      - ".github/scripts/validate_xunity.py"
+      - ".github/scripts/test_validate_xunity.py"
+      - ".github/workflows/translation-validation.yml"
 
   # Run from master to validate an existing PR without changing its branch or commit.
   # Defaults pin Correction 01-C2 (PR #83).
@@ -30,25 +34,43 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  head-tests:
+    name: Test PR-head validator (untrusted)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact PR head for regression tests
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run PR-head regression tests
+        run: python .github/scripts/test_validate_xunity.py
+
   validate:
     name: Validate changed XUnity translations
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # Use the trusted base revision's validator, not a script supplied by the PR head.
+      # Trusted executable code is separate from the candidate data checkout.
       - name: Checkout validator from base revision
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.base.sha || github.sha }}
           path: validator
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
 
       - name: Checkout translation revision
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository }}
-          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || inputs.head_ref }}
+          ref: ${{ github.event.pull_request.head.sha || inputs.head_ref }}
           path: repo
           fetch-depth: 0
           persist-credentials: false
@@ -58,14 +80,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run validator regression tests
-        run: python validator/.github/scripts/test_validate_xunity.py
-
-      - name: Validate changed translation files
+      - name: Validate changed translation files using trusted base code
         env:
           BASE_REF: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
           HEAD_REF: ${{ github.event.pull_request.head.sha || inputs.head_ref }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
+          set -euo pipefail
+          if [[ ! -f validator/.github/scripts/validate_xunity.py ]]; then
+            # Initial CI installation: allow code-only PRs, never translations
+            # without a trusted validator. Git errors also fail this check.
+            if [[ "$EVENT_NAME" == pull_request ]] && git -C repo diff --quiet --no-ext-diff "$BASE_REF...$HEAD_REF" -- ':(glob)src/BepInEx/Translation/en/Text/**/*.txt'; then
+              echo 'Trusted validator not yet installed; no translation text changes. PR-head tests are required.'
+              exit 0
+            fi
+            echo 'ERROR: trusted validator missing; cannot validate translations.' >&2
+            exit 2
+          fi
+          python validator/.github/scripts/test_validate_xunity.py
           python validator/.github/scripts/validate_xunity.py \
             --repo-dir repo \
             --base-ref "$BASE_REF" \
