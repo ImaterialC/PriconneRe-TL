@@ -1,0 +1,72 @@
+name: Translation Validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches:
+      - master
+    paths:
+      - "src/BepInEx/Translation/en/Text/*.txt"
+      - "src/BepInEx/Translation/en/Text/**/*.txt"
+
+  # Run from master to validate an existing PR without changing its branch or commit.
+  # Defaults pin Correction 01-C2 (PR #83).
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: "Base branch or commit SHA"
+        required: true
+        default: "9cfbb58886d76bad4371db5791b44ee0f202b1ba"
+      head_ref:
+        description: "Head branch or commit SHA to validate"
+        required: true
+        default: "a4c53b35ec142cc2158e970da1415c32348530da"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: translation-validation-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate changed XUnity translations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Use the trusted base revision's validator, not a script supplied by the PR head.
+      - name: Checkout validator from base revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: validator
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Checkout translation revision
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || inputs.head_ref }}
+          path: repo
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run validator regression tests
+        run: python validator/.github/scripts/test_validate_xunity.py
+
+      - name: Validate changed translation files
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.sha || inputs.head_ref }}
+        run: |
+          python validator/.github/scripts/validate_xunity.py \
+            --repo-dir repo \
+            --base-ref "$BASE_REF" \
+            --head-ref "$HEAD_REF"
