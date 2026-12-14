@@ -28,6 +28,6 @@ r:"^自分以外の味方の物理・魔法防御力を(\d+)アップ自分以�
 
 ##Skill 1+ (S1+)##
 ブービークラッカー=Booby Cracker
-ナーナのとっておきドーナツ=Nana's Special Donuts
+ナーナのとっておきドーナツ=Naana's Special Donuts
 【挑発】自分以外の最も近くの味方が敵全体を挑発して敵から受ける行動不能を無効化する。その味方の物理・魔法防御力と物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせ、ステータスダウン効果をすべて解除し、ＨＰとＴＰを中回復させる。=[Taunt] The nearest ally other than self taunts all enemies and nullifies incapacitation inflicted by enemies. Massively boosts that ally's P.DEF, M.DEF, and P.ATK, slightly boosts their P.CRIT DMG, removes all stat debuff effects, and moderately restores their HP and TP.
 r:"^ブービークラッカー\\+対象の味方を挑発状態にする味方単体が敵から受ける行動不能を無効化する味方単体の物理・魔法防御力を(\d+)アップ味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリダメを16％アップ味方単体のステータスダウン効果を解除する味方単体のＨＰを(\d+)回復味方単体のＴＰを200回復$"=Cast time: 1.05s.\n►Inflicts Taunt on the target ally for 12s.\n►Nullifies the target ally's action incapacitator effects received from enemies for 12s.\n►Boosts the target ally's P.DEF and M.DEF by $1 for 12s.\n►Boosts the target ally's P.ATK by $2 for 12s.\n►Boosts the target ally's P.CRIT DMG by 16％ for 12s.\n►Removes all stat debuffs from the target ally.\n►Recovers the target ally's HP by $3.\n►Recovers the target ally's TP by 200.
