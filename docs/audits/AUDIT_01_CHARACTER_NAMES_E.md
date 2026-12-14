@@ -3,7 +3,7 @@
 Status: **READ-ONLY REVIEW & CORRECTION PREPARATION COMPLETE — CORRECTION APPROVAL GATE**.
 Date: 2026-12-14.
 Baseline `master`: `ecc69062ca9e1431f699cbdc4b51326fe12a5153`.
-Policy basis: PR #70 (`7045284068da7aa8f29987cdcafa8eddab2b7904`), PR #68 (`docs/glossary-ballot-a`), PR #69 (`docs/glossary-kishi-audit`), PR #71 (`docs/glossary-ballot-b`), PR #72 (`docs/glossary-ballot-c`), PR #73 (`docs/glossary-ballot-e`).
+Policy basis at the time of this audit: PR #70 (`7045284068da7aa8f29987cdcafa8eddab2b7904`), PR #71 (`docs/glossary-ballot-a`), PR #72 (`docs/glossary-ballot-b`), PR #68 (`docs/glossary-ballot-c`), PR #69 (`docs/glossary-kishi-audit`), PR #73 (`docs/glossary-ballot-e`).
 Prior audit checkpoints: PR #74 (`01-A`), PR #75 (`01-B`), PR #76 (`01-C` scanner), PR #77 (`01-D`, updated at `958e2d1a349a058d6927daef045e610be387c278`).
 
 > **Scope & stop-gate notice:** Zero active translations, Japanese source keys, textures, aliases, workflows, or `master` files were modified. Detailed reviewed ledgers and batch manifests are preserved externally under `C:\[Gacha]\priconne-audit-01e-report\`.
@@ -186,10 +186,12 @@ IL disassembly of `src/BepInEx/plugins/PriconneTLFixup.dll` (`PriconneTLFixup.Pa
 
 ## 9. Unresolved policy questions & remaining blockers
 
+> **Historical status:** Approved Volume I Ballot F (PR #79, HEAD `4af262f4eebd67aee14e2514442676e01814815d`) subsequently establishes `莉々 = Riri`, `斜 = Nana`, `角野斜 = Nana Kadono`, `ネフィ = Nephi`, `ビカラ = Vikala`, `シェフィ = Sheffy`, `遠見空花 = Kuuka Tomi`, `リーザ・ヴェーダ = Liza Veda`, and the real-world naming rule. The `45` historical `POLICY_PENDING` records and the original questions and counts below remain unchanged. Later spelling authority does not authorize individual replacements. The `20` policy-derived name examples still require individual verification. The nine Liza Veda cross-references are not nine additional replacement spans.
+
 1. **Real-world kanji and surname order (`POLICY_PENDING`, `34` items):** Confirm `20` `5_NamesStory.txt` given-name-first/macron candidates, whether `莉々` (`2`) → `Riri`, and whether real-world `斜` / `角野斜` (`12`) stays `Nana`/`Kadono Nana` or becomes `Naana`.
 2. **Short/external-to-Vol-I spellings (`POLICY_PENDING`, `11` items):** Confirm standalone `ネフィ` → `Nephi` (`4` occurrences across `3` lines) and authorize Volume II/collab typo fixes for `Vikara` → `Vikala` (`6`) and `Shefy` → `Sheffy` (`1`).
 3. **Near-duplicate file policy:** Confirm whether `Story/Seasonal/202608 5th Raid/EndVisionBossesOpening (1).txt` should be patched in lockstep with `EndVisionBossesOpening.txt` or separately deprecated.
-4. **Encoding hygiene blocker:** Repair `98_GnPEvent.txt` byte `4748` before re-running the PR #76 scanner for a `1,829 / 1,829` (`100%`) exit-`0` baseline verification.
+4. **Historical encoding hygiene blocker:** At baseline `ecc69062ca9e1431f699cbdc4b51326fe12a5153`, `98_GnPEvent.txt` failed strict UTF-8 decoding at byte `4748`. That immutable historical result remains exit `2` and 1,828/1,829 Text files scanned. Any separately authorized repair and subsequent verification must target an explicitly pinned later commit (`--ref <verified-later-commit>`), report that revision's actual manifest and exit status, and retain the original Audit 01-D/01-E evidence unchanged. This checkpoint does not assert whether the encoding issue is present on current master.
 5. **Authorization gate:** Maintainer and Independent Reviewer sign-off required before executing any correction PR.
 
 ---
