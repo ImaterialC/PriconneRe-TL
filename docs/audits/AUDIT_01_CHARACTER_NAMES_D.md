@@ -92,7 +92,7 @@ py -3 -B ..\priconne-audit-tool\tools\audit\scan_character_names.py --repo . --r
 - **Generated external report files (`..\priconne-audit-01d-report`):**
   - `manifest.jsonl`: `1,830` records, `642,274` bytes, SHA-256 `7ef8b4825d4ef6441a1e65f759c204acd0501e00e6b0a7586a2381b48bebc584`
   - `findings.jsonl`: `1,572` records, `770,634` bytes, SHA-256 `e2f1a4050bb62c9c521326841ed9833c824d04d28b0faafa4616d79b08ece0b6`
-  - `summary.json`: `129` lines, `2,667` bytes, SHA-256 `62a51d74fd647224f146c1fc885cb3896a7605c2b08fe42721e48994c82d6cd`
+  - `summary.json`: `129` lines, `2,667` bytes, SHA-256 `62a51d74fd647224f146c1fc885cb3896a7605c2b08fe42721e48994c82d6cd4`
 
 | Metric | Value | Notes |
 |---|---:|---|
@@ -197,7 +197,7 @@ Categories with `0` findings are grouped at the bottom; `189` of `1,830` manifes
 | `Text/MiniGames/` | 5 | 1 | 1 |
 | `Text/Story/Dungeon/` | 4 | 1 | 1 |
 | `Text/System/` | 3 | 1 | 1 |
-| All other `Text/` categories (25 categories) | 101 | 0 | 0 |
+| All other `Text/` categories (25 categories) | 81 | 0 | 0 |
 | **Total** | **1,830** | **1,572** | **1,289** |
 
 ---
