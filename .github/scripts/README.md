@@ -20,9 +20,9 @@ This directory contains the PowerShell scripts and data files for GitHub Release
 
 ## Translation Pull-Request Validation
 
-The separate `.github/workflows/translation-validation.yml` workflow runs on pull requests targeting `master` when XUnity English text `.txt` files change. It has `contents: read` permission, does not use secrets, and does not invoke the release workflow.
+The separate `.github/workflows/translation-validation.yml` workflow runs on pull requests targeting `master` (or `ci/translation-pr-validation` during infrastructure integration) when XUnity English text `.txt` files, the validator, its regression tests, or the workflow change. It declares `contents: read`, references no secrets, does not invoke the release workflow, and disables checkout credential persistence. PR-head regression tests execute on a separate ephemeral runner; the translation gate runs only base-revision validator code against candidate Git blobs. Only the data checkout needs full history. During initial installation, a missing trusted validator is allowed only for PRs with no translation text changes; otherwise validation fails closed. Review workflow changes before integration because a PR can propose changes to its own workflow definition.
 
-The validator checks only changed files under `src/BepInEx/Translation/en/Text/`. It compares candidate findings with the merge-base version of each file so existing encoding or delimiter findings do not block unrelated edits. It does not rewrite translation files.
+The validator checks only changed files under `src/BepInEx/Translation/en/Text/`. It compares candidate findings with the merge-base version of each file so existing encoding or delimiter findings do not block unrelated edits. UTF-8 fingerprints identify raw-line context, byte offset, and occurrence; RHS findings identify the mapping key, its occurrence ordinal (including clean duplicates), and delimiter suffix. Identical/reordered duplicate records have no intrinsic stable identity, so changing duplicate order or editing a malformed raw line may require correction rather than grandfathering. Added files use an empty baseline; unexpected blob-read errors exit with status 2. It does not rewrite translation files.
 
 ### Manual validation of existing PR #83
 
