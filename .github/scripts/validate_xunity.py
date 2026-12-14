@@ -57,58 +57,55 @@ def scan_bytes(path: str, data: bytes) -> list[Finding]:
     """Find encoding and RHS delimiter-hygiene issues without changing bytes."""
     findings: list[Finding] = []
 
-    # Decode incrementally so one historical bad byte does not hide later ones.
-    cursor = 0
-    while cursor < len(data):
-        try:
-            data[cursor:].decode("utf-8", errors="strict")
-            break
-        except UnicodeDecodeError as error:
-            start = cursor + error.start
-            end = cursor + max(error.end, error.start + 1)
-            invalid = data[start:end]
-            line = data.count(b"\n", 0, start) + 1
-            hex_bytes = invalid.hex()
-            findings.append(
-                Finding(
-                    code="XU001",
-                    path=path,
-                    line=line,
-                    detail=f"invalid UTF-8 byte sequence {hex_bytes}",
-                    fingerprint=("XU001", hex_bytes),
-                )
-            )
-            cursor = end
-
-    # A no-delimiter line may be a title, heading, or section label. It is
-    # intentionally accepted. Replacement decoding preserves ASCII syntax
-    # characters on a line that also contains a separately reported bad byte.
+    # Track all records, including clean duplicate keys. Counting only
+    # malformed records would let a repaired occurrence mask a new one.
+    key_counts: Counter[str] = Counter()
+    line_counts: Counter[bytes] = Counter()
     for line_number, raw_line in enumerate(data.split(b"\n"), start=1):
-        if raw_line.endswith(b"\r"):
-            raw_line = raw_line[:-1]
+        raw_line = raw_line.removesuffix(b"\r")
+        line_counts[raw_line] += 1
         line = raw_line.decode("utf-8", errors="replace")
-
         stripped = line.lstrip()
-        if not stripped or stripped.startswith(("#", "//")):
-            continue
+        delimiters = (
+            _unescaped_equals(line)
+            if stripped and not stripped.startswith(("#", "//")) else []
+        )
+        key = line[:delimiters[0]] if delimiters else ""
+        if delimiters:
+            key_counts[key] += 1
+            identity = ("mapping", key, str(key_counts[key]))
+        else:
+            identity = ("line", str(line_counts[raw_line]))
 
-        delimiters = _unescaped_equals(line)
-        if len(delimiters) < 2:
-            continue
+        # UTF-8 sequences cannot cross an ASCII newline. Match invalid bytes
+        # only in the same raw-line context and occurrence, not across records.
+        cursor = 0
+        while cursor < len(raw_line):
+            try:
+                raw_line[cursor:].decode("utf-8", errors="strict")
+                break
+            except UnicodeDecodeError as error:
+                start = cursor + error.start
+                end = cursor + max(error.end, error.start + 1)
+                hex_bytes = raw_line[start:end].hex()
+                findings.append(
+                    Finding(
+                        code="XU001", path=path, line=line_number,
+                        detail=f"invalid UTF-8 byte sequence {hex_bytes}",
+                        fingerprint=("XU001", hex_bytes, raw_line.hex(), str(start), *identity),
+                    )
+                )
+                cursor = end
 
-        key = line[: delimiters[0]]
         for delimiter in delimiters[1:]:
-            # Include the source key and stable suffix in the fingerprint.
-            # This keeps a pre-existing finding historical when only the
-            # translation text before the malformed delimiter is edited.
-            suffix = line[delimiter + 1 :].strip()
+            # Preserve history across RHS edits before the malformed delimiter,
+            # but never borrow a finding from another occurrence of this key.
+            suffix = line[delimiter + 1:].strip()
             findings.append(
                 Finding(
-                    code="XU002",
-                    path=path,
-                    line=line_number,
+                    code="XU002", path=path, line=line_number,
                     detail="unescaped '=' inside the translation value; use '\\=' for a literal equals sign",
-                    fingerprint=("XU002", key, suffix),
+                    fingerprint=("XU002", key, str(key_counts[key]), suffix),
                 )
             )
 
@@ -142,17 +139,17 @@ def compare_findings(
     return new, retained, resolved
 
 
-def _git(repo: Path, *arguments: str, allow_failure: bool = False) -> bytes:
+def _git(repo: Path, *arguments: str) -> bytes:
     process = subprocess.run(
         ["git", "-C", str(repo), *arguments],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=False,
     )
-    if process.returncode and not allow_failure:
+    if process.returncode:
         message = process.stderr.decode("utf-8", errors="replace").strip()
         raise RuntimeError(message or f"git command failed: {' '.join(arguments)}")
-    return process.stdout if process.returncode == 0 else b""
+    return process.stdout
 
 
 def _resolve_commit(repo: Path, reference: str) -> str:
@@ -220,7 +217,10 @@ def changed_translation_files(
 
 
 def _read_blob(repo: Path, commit: str, path: str) -> bytes:
-    return _git(repo, "show", f"{commit}:{path}", allow_failure=True)
+    try:
+        return _git(repo, "cat-file", "blob", f"{commit}:{path}")
+    except RuntimeError as error:
+        raise RuntimeError(f"could not read Git blob {commit}:{path}: {error}") from error
 
 
 def validate(repo: Path, base_ref: str, head_ref: str) -> int:
@@ -243,7 +243,12 @@ def validate(repo: Path, base_ref: str, head_ref: str) -> int:
     resolved_total = 0
 
     for changed_file in changed:
-        baseline_bytes = _read_blob(repo, merge_base_sha, changed_file.base_path)
+        # An added path has no baseline by definition. Every other read
+        # must succeed; a missing/corrupt object is an infrastructure error.
+        baseline_bytes = (
+            b"" if changed_file.status == "A"
+            else _read_blob(repo, merge_base_sha, changed_file.base_path)
+        )
         candidate_bytes = _read_blob(repo, head_sha, changed_file.head_path)
         baseline = scan_bytes(changed_file.base_path, baseline_bytes)
         candidate = scan_bytes(changed_file.head_path, candidate_bytes)
