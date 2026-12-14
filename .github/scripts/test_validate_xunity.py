@@ -82,6 +82,62 @@ class XUnityValidatorTests(unittest.TestCase):
         self.assertEqual(1, len(new))
         self.assertEqual("XU001", new[0].code)
 
+    def test_invalid_utf8_relocation_between_records_is_new(self):
+        baseline = validator.scan_bytes("sample.txt", b"A=\xff\nB=ok\n")
+        candidate = validator.scan_bytes("sample.txt", b"A=ok\nB=\xff\n")
+        self.assertEqual((1, 0, 1), tuple(map(len, validator.compare_findings(baseline, candidate))))
+
+    def test_invalid_utf8_relocation_between_duplicate_keys_is_new(self):
+        baseline = validator.scan_bytes("sample.txt", b"JP=\xff\nJP=ok\n")
+        candidate = validator.scan_bytes("sample.txt", b"JP=ok\nJP=\xff\n")
+        self.assertEqual((1, 0, 1), tuple(map(len, validator.compare_findings(baseline, candidate))))
+
+    def test_duplicate_key_rhs_relocation_is_new(self):
+        baseline = validator.scan_bytes("sample.txt", b"JP=first=bad\nJP=second\n")
+        candidate = validator.scan_bytes("sample.txt", b"JP=first\nJP=second=bad\n")
+        self.assertEqual((1, 0, 1), tuple(map(len, validator.compare_findings(baseline, candidate))))
+
+    def test_unrelated_insertions_preserve_historical_occurrences(self):
+        baseline = validator.scan_bytes("sample.txt", b"JP=first\nJP=second=bad\nBad=\xff\n")
+        candidate = validator.scan_bytes("sample.txt", b"Heading\nOther=ok\nJP=first\nJP=updated=bad\nBad=\xff\n")
+        self.assertEqual((0, 2, 0), tuple(map(len, validator.compare_findings(baseline, candidate))))
+
+    def test_blob_read_failure_is_explicit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            self._make_repo(repo)
+            self._git(repo, "commit", "--allow-empty", "-m", "base")
+            with self.assertRaisesRegex(RuntimeError, "could not read Git blob.*missing.txt"):
+                validator._read_blob(repo, "HEAD", "missing.txt")
+
+    def test_failed_candidate_blob_read_returns_infrastructure_error(self):
+        from unittest.mock import patch
+        from contextlib import redirect_stderr
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            self._make_repo(repo)
+            translation = repo / validator.TRANSLATION_ROOT / "sample.txt"
+            translation.parent.mkdir(parents=True)
+            translation.write_bytes(b"JP=ok\n")
+            self._git(repo, "add", ".")
+            self._git(repo, "commit", "-m", "base")
+            base = self._git(repo, "rev-parse", "HEAD")
+            translation.write_bytes(b"JP=bad=extra\n")
+            self._git(repo, "commit", "-am", "head")
+            head = self._git(repo, "rev-parse", "HEAD")
+            real_read = validator._read_blob
+
+            def read_blob(root, commit, path):
+                if commit == head:
+                    raise RuntimeError("simulated candidate blob failure")
+                return real_read(root, commit, path)
+
+            stderr = StringIO()
+            with patch.object(validator, "_read_blob", side_effect=read_blob), redirect_stdout(StringIO()), redirect_stderr(stderr):
+                result = validator.main(["--repo-dir", str(repo), "--base-ref", base, "--head-ref", head])
+            self.assertEqual(2, result)
+            self.assertIn("simulated candidate blob failure", stderr.getvalue())
+
     def test_only_translation_text_txt_paths_are_in_scope(self):
         self.assertTrue(
             validator._is_translation_file(
