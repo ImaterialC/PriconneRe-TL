@@ -1,0 +1,79 @@
+name: Glossary Validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches:
+      - master
+    paths:
+      - "docs/glossary/glossary.json"
+      - "docs/glossary/glossary.schema.json"
+      - "tools/glossary/**"
+      - ".github/workflows/glossary-validation.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: glossary-validation-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  head-tests:
+    name: Test PR-head glossary tools (untrusted)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate glossary.json (PR head)
+        run: python tools/glossary/validate_glossary.py
+
+      - name: Run glossary tool unit tests (PR head)
+        run: python -m unittest discover -s tools/glossary -p "test_*.py" -v
+
+  validate-trusted:
+    name: Validate glossary data using trusted base validator
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout trusted validator from base revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: validator
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout candidate glossary from PR head
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate candidate glossary with base validator
+        run: |
+          python validator/tools/glossary/validate_glossary.py \
+            --glossary candidate/docs/glossary/glossary.json \
+            --schema candidate/docs/glossary/glossary.schema.json
