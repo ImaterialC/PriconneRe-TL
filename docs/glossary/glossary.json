@@ -94,7 +94,8 @@
         "avoid": ["R'lyeh", "R’lyeh", "Rurui", "Luluy"],
         "scope": "avatar_name",
         "enforce": "error",
-        "provenance": "Vol.I"
+        "provenance": "Vol.I",
+        "notes": "Protect the Cthulhu lore incantation るるいえ (R'lyeh)."
       },
       {
         "jp": "カノン",
@@ -118,7 +119,8 @@
         "avoid": ["Tear"],
         "scope": "avatar_name",
         "enforce": "error",
-        "provenance": "Vol.I"
+        "provenance": "Vol.I",
+        "jp_exclude": ["ドラゴンズティアー", "ドラゴンズティア", "フリージングティア"]
       },
       {
         "jp": "ネビア",
@@ -126,7 +128,9 @@
         "avoid": ["Nebia", "Navi"],
         "scope": "avatar_name",
         "enforce": "error",
-        "provenance": "Vol.I"
+        "provenance": "Vol.I",
+        "jp_exclude": ["ナビ妖精"],
+        "notes": "Protect compound-line Navi Fairy."
       },
       {
         "jp": "イリヤ",
@@ -164,7 +168,8 @@
         "avoid": ["Ho-ou", "Houou", "Hoou", "Ho Oh"],
         "scope": "avatar_name",
         "enforce": "error",
-        "provenance": "Vol.I"
+        "provenance": "Vol.I",
+        "notes": "Protect intentional chant/joke lines in N81-9.txt:10 and Ho-ouStories.txt:154."
       },
       {
         "jp": "ルゥ",
@@ -230,7 +235,7 @@
       {
         "jp": "リーザ",
         "en": "Liza",
-        "avoid": ["Lisa"],
+        "avoid": ["Lisa", "Risa", "Riza"],
         "jp_exclude": ["リーザ・フレイヤ", "リーザ・ヴェーダ"],
         "scope": "short_name",
         "enforce": "error",
@@ -897,7 +902,8 @@
       "en": "Mana",
       "kind": "mechanic",
       "avoid": [],
-      "enforce": "advisory"
+      "enforce": "advisory",
+      "notes": "Distinguish game resource Mana from the real-world person 千里真那 (Mana Senri)."
     },
     {
       "jp": "ジュエル",
@@ -947,7 +953,7 @@
     }
   ],
   "honorifics": {
-    "policy": "Preserve honorifics where the source uses them with conventional capitalization and hyphenation. Retain approved double honorifics (Kishi-dono-san, Yuni-chan-senpai, Lou-chan-san). Do not insert honorifics absent from source or blindly replace generic family terms.",
+    "policy": "Preserve honorifics where the source uses them with conventional capitalization and hyphenation. Retain approved double honorifics (Kishi-dono-san, Yuni-chan-senpai, Lou-chan-san). Do not insert honorifics absent from source or blindly replace generic family terms. Direct vocative older-brother/older-sister addresses MUST preserve Japanese romaji (Onii-chan, Nii-chan, Nii-sama, Onii-san, Onii, Onee-chan, Onee-san, Onee-sama, Nee-chan, Aneki); avoid translating them as Bro, Big Bro, Brother, or Big Brother except in descriptive biological-family references or established official episode titles.",
     "suffixes": {
       "さん": "-san",
       "くん": "-kun",
@@ -976,7 +982,8 @@
       "Nii-sama",
       "Nii-chan",
       "Nee-chan",
-      "Aneki"
+      "Aneki",
+      "Onii"
     ]
   },
   "nicknames_and_titles": [
@@ -1112,7 +1119,7 @@
       "en": "Peco",
       "kind": "nickname",
       "target": "Pecorine",
-      "jp_exclude": ["ペコリーヌ", "ペコペコ"],
+      "jp_exclude": ["ペコリーヌ", "ペコペコ", "ペコさん", "ペコちゃん"],
       "avoid": ["Peko"],
       "enforce": "error",
       "notes": "Preserve Peco-san / Peco-chan as distinct honorific forms.",
@@ -1189,7 +1196,8 @@
       "target": "Mascot",
       "avoid": [],
       "enforce": "advisory",
-      "provenance": "Vol.II-B"
+      "provenance": "Vol.II-B",
+      "notes": "Mascot target identity pending."
     },
     {
       "jp": "ノゾミン",
@@ -1207,7 +1215,7 @@
       "kind": "nickname",
       "speaker": "Sono / Iroha",
       "target": "Louise Marie",
-      "avoid": ["Rui-chan", "Louis-chan"],
+      "avoid": ["Rui-chan", "Louis-chan", "Rui", "Louie"],
       "enforce": "warning",
       "notes": "Distinct identity from ルゥちゃん (Lou, Manaria); keep separate JP keys.",
       "provenance": "Vol.II-C"
@@ -1229,7 +1237,7 @@
       "kind": "nickname",
       "speaker": "Inori",
       "target": "Ayumi",
-      "avoid": ["AyuAyu"],
+      "avoid": ["AyuAyu", "Ayuu Ayuu", "Ayu ayuu"],
       "enforce": "error",
       "provenance": "Vol.II-C"
     },
@@ -1280,7 +1288,7 @@
       "kind": "nickname",
       "speaker": "Mahiru",
       "target": "Lima",
-      "avoid": ["Rimarima", "Rima-rima"],
+      "avoid": ["Rimarima", "Rima-rima", "Lima-Lima"],
       "enforce": "error",
       "provenance": "Vol.II-C"
     },
@@ -1331,7 +1339,8 @@
       "target": "Mad Joe",
       "avoid": ["Hairy Croc", "Useless Crocodile"],
       "enforce": "error",
-      "provenance": "Vol.II-C"
+      "provenance": "Vol.II-C",
+      "jp_exclude": ["ハイパームダ毛ワニ"]
     },
     {
       "jp": "むっつりメイデン",
@@ -1467,7 +1476,9 @@
       "avoid": ["Lord Kishi-san", "Lord Knight-san"],
       "enforce": "error",
       "notes": "Preserve approved double honorific.",
-      "provenance": "Vol.II-D"
+      "provenance": "Vol.II-D",
+      "speaker": "Mia (ミーア)",
+      "aliases_jp": ["騎士殿さ～ん", "騎士殿さーん", "騎士殿さ〜ん"]
     },
     {
       "jp": "騎士しゃん",
@@ -1485,7 +1496,7 @@
       "kind": "protagonist_nickname",
       "speaker": "Satsuki, Gold Ship",
       "target": "Yuuki",
-      "avoid": ["Brat Knight", "Kishi-kō"],
+      "avoid": ["Brat Knight", "Kishi-kō", "Sir Knight"],
       "enforce": "warning",
       "notes": "Approved for Satsuki and Gold Ship; do not generalize to unverified speakers.",
       "provenance": "Vol.II-D"
@@ -1498,7 +1509,8 @@
       "target": "Yuuki",
       "avoid": ["Knight guy", "Person-Kishi"],
       "enforce": "warning",
-      "provenance": "Vol.II-D"
+      "provenance": "Vol.II-D",
+      "notes": "The Wurm bond-file speaker remains unconfirmed."
     },
     {
       "jp": "騎士",
@@ -1565,10 +1577,10 @@
       "en": "Grandpa Popo",
       "kind": "nickname",
       "target": "Popo",
-      "jp_exclude": ["ポポじいさん"],
-      "avoid": ["Uncle Popo", "Gramps Popo"],
+      "jp_exclude": ["ポポじいさん", "ポポおじいさん"],
+      "avoid": ["Uncle Popo", "Gramps Popo", "Pops"],
       "enforce": "error",
-      "notes": "Exclude longer ポポじいさん.",
+      "notes": "Exclude longer ポポじいさん. Pops is source-key-scoped to ポポじい only.",
       "provenance": "Vol.II-E"
     },
     {
@@ -1585,7 +1597,7 @@
       "en": "Golden Gale",
       "kind": "title",
       "target": "Chloe",
-      "avoid": [],
+      "avoid": ["golden gust of wind"],
       "enforce": "advisory",
       "provenance": "Vol.II-E"
     },
@@ -1657,10 +1669,12 @@
       "en": "Onii-chan",
       "kind": "kinship",
       "speaker": "Rino / Mimi / others",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Retain Onii-chan for Fan-TL kinship style when appropriate.",
-      "provenance": "Fan-TL"
+      "avoid": ["Big Brother", "Big Bro", "Bro", "Oniichan"],
+      "enforce": "warning",
+      "notes": "Preserve romaji in vocative address; exclude descriptive biological-brother contexts and official episode titles.",
+      "provenance": "Fan-TL",
+      "aliases_jp": ["おにいちゃん"],
+      "context_only": true
     },
     {
       "jp": "お姉ちゃん",
@@ -1720,6 +1734,180 @@
       "avoid": [],
       "enforce": "advisory",
       "provenance": "Fan-TL"
+    },
+    {
+      "jp": "リザ公",
+      "en": "Liza",
+      "kind": "nickname",
+      "speaker": "Satsuki",
+      "target": "Liza",
+      "avoid": ["Duchess Lisa"],
+      "enforce": "error",
+      "notes": "Satsuki's rough familiar address; never render 公 as Duchess.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "グレ公",
+      "en": "Gre",
+      "kind": "nickname",
+      "speaker": "Satsuki",
+      "target": "Grace",
+      "avoid": ["Duchess Gre", "Duchess Grace"],
+      "enforce": "error",
+      "notes": "Satsuki's rough shortened nickname for Grace; never render 公 as Duchess.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "馬ボーン",
+      "en": "Lowborn",
+      "kind": "protagonist_nickname",
+      "speaker": "Kanon",
+      "target": "Yuuki",
+      "avoid": ["Slave-born"],
+      "enforce": "warning",
+      "notes": "Default for Kanon's pun on 馬の骨. Preserve deliberate horse/bone wordplay contextually on Arc 3 Ch 6 Ep 1 and Quest N80-9; review Title.txt 終身名誉馬ボーン separately.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "ポポじいさん",
+      "aliases_jp": ["ポポおじいさん"],
+      "en": "Grandpa Popo",
+      "kind": "nickname",
+      "target": "Popo",
+      "avoid": ["Uncle Popo", "Old man Popo", "Popo grandpa"],
+      "enforce": "error",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "おじちゃん",
+      "en": "Uncle",
+      "kind": "protagonist_nickname",
+      "speaker": "Iroha",
+      "target": "Yuuki",
+      "avoid": ["Mister"],
+      "enforce": "warning",
+      "context_only": true,
+      "notes": "Iroha's recurring joke pairing Yuuki with Aunt Sono; do not apply to unrelated generic NPCs.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "ソノおばちゃん",
+      "en": "Aunt Sono",
+      "kind": "nickname",
+      "speaker": "Iroha",
+      "target": "Sono",
+      "avoid": [],
+      "enforce": "advisory",
+      "context_only": true,
+      "notes": "Consistent with Iroha calling Yuuki Uncle; do not generalize bare おばちゃん.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "ダーリン",
+      "en": "Darling",
+      "kind": "protagonist_nickname",
+      "speaker": "Louise Marie",
+      "target": "Yuuki",
+      "avoid": [],
+      "enforce": "advisory",
+      "context_only": true,
+      "notes": "Louise Marie addressing Yuuki; exclude NPC couples and Nea's UB Slimy Darling♡.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "ハイパームダ毛ワニ",
+      "en": "Hyper Scruffy Croc",
+      "kind": "nickname",
+      "speaker": "Fubuki",
+      "target": "Mad Joe",
+      "avoid": ["Hyper-useless Crocodile"],
+      "enforce": "error",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "ペコさん",
+      "en": "Peco-san",
+      "kind": "nickname",
+      "speaker": "Yuuki, Hiyori, Miho (GuP) and others",
+      "target": "Pecorine",
+      "avoid": [],
+      "enforce": "warning",
+      "notes": "Preserve -san honorific per Ballot B.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "ペコちゃん",
+      "en": "Peco-chan",
+      "kind": "nickname",
+      "speaker": "Nea, Naana and others",
+      "target": "Pecorine",
+      "avoid": [],
+      "enforce": "warning",
+      "notes": "Preserve -chan honorific per Ballot B.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "ショーグン",
+      "en": "Shogun",
+      "kind": "protagonist_nickname",
+      "speaker": "Ninon",
+      "target": "Yuuki",
+      "jp_exclude": ["ショーグン道中記"],
+      "avoid": [],
+      "enforce": "advisory",
+      "notes": "Includes Yuuki Shogun role-play (ショーグン様 in NYMonikaStories.txt); excludes event title ショーグン道中記.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "にいちゃん",
+      "en": "Nii-chan",
+      "kind": "kinship",
+      "speaker": "Misogi and others",
+      "target": "Yuuki",
+      "jp_exclude": ["おにいちゃん"],
+      "avoid": ["Big Bro", "Bro", "Big Brother"],
+      "enforce": "warning",
+      "context_only": true,
+      "notes": "Preserve romaji Nii-chan in vocative address; exclude descriptive biological-brother contexts.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "兄様",
+      "en": "Nii-sama",
+      "kind": "kinship",
+      "speaker": "Riri",
+      "target": "Yuuki",
+      "avoid": ["Brother", "Big Brother"],
+      "enforce": "warning",
+      "context_only": true,
+      "notes": "Riri's formal address to Yuuki; preserve romaji Nii-sama.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "お兄さん",
+      "en": "Onii-san",
+      "kind": "kinship",
+      "speaker": "Quria and others",
+      "target": "Yuuki",
+      "jp_exclude": ["ザコお兄さん"],
+      "avoid": ["Big Brother", "Big Bro", "Bro"],
+      "enforce": "warning",
+      "context_only": true,
+      "notes": "Preserve romaji Onii-san in vocative address; exclude descriptive family/stranger contexts.",
+      "provenance": "Audit-02"
+    },
+    {
+      "jp": "お兄",
+      "en": "Onii",
+      "kind": "kinship",
+      "speaker": "Precia",
+      "target": "Yuuki",
+      "jp_exclude": ["お兄ちゃん", "お兄さん", "お兄様"],
+      "avoid": ["Big Bro", "Bro", "Big Brother"],
+      "enforce": "warning",
+      "context_only": true,
+      "notes": "Precia's short vocative address; do not expand to Onii-chan or Onii-san.",
+      "provenance": "Audit-02"
     }
   ],
   "character_voices": [
@@ -1845,10 +2033,10 @@
       "name": "Anna",
       "jp_name": "アンナ",
       "first_person_jp": ["我", "われ"],
-      "calls_yuuki": "Nanji / Kishi",
+      "calls_yuuki": "You / Thou (汝) / Kishi",
       "speech_markers_jp": ["我が", "疾風", "冥府", "ククク", "汝", "封印"],
       "tone": "Heavy chuunibyou with archaic, theatrical fantasy speech.",
-      "tl_guidance": "Use grand, poetic, archaic phrasing ('Hearken!', 'My crimson flames...'), contrasting sharply when she gets flustered and slips into normal speech."
+      "tl_guidance": "Use grand, poetic, archaic phrasing ('Hearken!', 'My crimson flames...'), contrasting sharply when she gets flustered and slips into normal speech. Render 汝 in archaic English ('thou/thy/thee/you'), never literal 'Nanji'."
     },
     {
       "name": "Nanaka",
@@ -1863,10 +2051,10 @@
       "name": "Illya",
       "jp_name": "イリヤ",
       "first_person_jp": ["妾", "わらわ"],
-      "calls_yuuki": "Kenzoku / Omae",
+      "calls_yuuki": "My familiar / My kin (眷属) / You (お主)",
       "speech_markers_jp": ["わらわ", "妾", "眷属", "〜のじゃ", "〜じゃ！", "〜じゃ。"],
       "tone": "Ancient haughty vampire queen (commanding in adult form, pouty and bossy in child form).",
-      "tl_guidance": "Use regal, commanding, slightly archaic diction ('my familiar/thrall', royal poise)."
+      "tl_guidance": "Use regal, commanding, slightly archaic diction ('my familiar/thrall', royal poise). Render 眷属 as 'my familiar'/'my kin' (never literal 'Kenzoku'; note Vampy uses GBF canon 'Bloodkin')."
     },
     {
       "name": "Shizuru",
@@ -1935,10 +2123,10 @@
       "name": "Christina",
       "jp_name": "クリスティーナ",
       "first_person_jp": ["私", "アタシ"],
-      "calls_yuuki": "Shounen / Kishi-kun",
+      "calls_yuuki": "Boy (少年) / Kishi-kun",
       "speech_markers_jp": ["少年", "面白い", "〜じゃないか", "バトル"],
       "tone": "Battle-maniac, commanding, teasing, casually dangerous.",
-      "tl_guidance": "Use confident, mature, sharp phrasing dripping with thrill for combat."
+      "tl_guidance": "Use confident, mature, sharp phrasing dripping with thrill for combat. Render 少年 as 'Boy'/'young man' (never literal 'Shounen')."
     },
     {
       "name": "Labyrista",
@@ -1948,6 +2136,15 @@
       "speech_markers_jp": ["クレープ", "〜だね", "〜かい", "世界の真実"],
       "tone": "Mature, enigmatic, calm mentor figure who loves making crepes.",
       "tl_guidance": "Keep her tone composed, worldly, calculating yet approachable."
+    },
+    {
+      "name": "Nephi Nela",
+      "jp_name": "ネフィ＝ネラ",
+      "first_person_jp": ["わっち"],
+      "calls_yuuki": "Kishi-dono (騎士殿)",
+      "speech_markers_jp": ["〜でありんす", "〜也", "〜候", "〜喃", "汝", "騎士殿", "コロコロコロ"],
+      "tone": "Ancient, regal, courtly, playfully commanding princess speaking in archaic oiran/classical Japanese.",
+      "tl_guidance": "Maintain a consistent elevated archaic/courtly English register (e.g., 'thou/thy/thee', ''tis', formal classical cadence) for Nephi Nela and similarly archaic speakers. Never flatten into modern casual slang. Always render 騎士殿 as 'Kishi-dono' and 汝 in archaic English (never 'Nanji')."
     }
   ],
   "exclusions_and_guardrails": {
@@ -1963,7 +2160,13 @@
       "Do not convert bare 騎士 to Kishi outside verified personal address to Yuuki.",
       "Do not match substrings inside longer words/names (モネ in アネモネ/モネちゃん, ネフィ in ネフィ＝ネラ, クリア in ゲームクリア/クエストクリア, ポポじい in ポポじいさん, 騎士さ in 騎士さん/騎士さま).",
       "Do not generalize speaker-bound mutual nicknames (あーちゃん / なーちゃん only apply between Naana and Arachne).",
-      "Do not convert real-world 斜 / 角野斜 (Nana / Nana Kadono) to Naana, and do not expand short names (ネフィ, 空花, リーザ) to full names."
+      "Do not convert real-world 斜 / 角野斜 (Nana / Nana Kadono) to Naana, and do not expand short names (ネフィ, 空花, リーザ) to full names.",
+      "Protect るるいえ as the Cthulhu lore incantation R'lyeh, distinct from avatar-name ルルィ (Lului).",
+      "Protect ナビ妖精 as Navi Fairy and do not normalize its compound-line usage to Nebbia.",
+      "Protect skill/equipment Tear references in ドラゴンズティアー and フリージングティア from character-name matching.",
+      "Preserve intentional Ho-oh chants/jokes in N81-9.txt:10 and Ho-ouStories.txt:154.",
+      "Distinguish マナ as the game resource Mana from 千里真那 (Mana Senri), a real-world person.",
+      "Preserve the active search-alias contract in Other/unit_names.txt: legacy tokens Karyl, Kyoka, Kuka, Navi, Wyrm, and Rurui are required by IL-verified PriconneTLFixup.dll."
     ]
   }
 }
