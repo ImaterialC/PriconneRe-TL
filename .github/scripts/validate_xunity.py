@@ -13,10 +13,14 @@ import argparse
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+import re
 import subprocess
 import sys
 
 TRANSLATION_ROOT = "src/BepInEx/Translation/en/Text"
+PLACEHOLDER_LEAK_RE = re.compile(
+    r"\[\[G_[^\]]*\]\]|\[\[G_|(?<![A-Za-z0-9_])G_[A-Z]+_\d{4,}(?::[a-z0-9_]+)?(?![A-Za-z0-9_])"
+)
 
 
 @dataclass(frozen=True)
@@ -108,6 +112,18 @@ def scan_bytes(path: str, data: bytes) -> list[Finding]:
                     fingerprint=("XU002", key, str(key_counts[key]), suffix),
                 )
             )
+
+        if delimiters:
+            rhs = line[delimiters[0] + 1:]
+            for leak in PLACEHOLDER_LEAK_RE.finditer(rhs):
+                token = leak.group(0)
+                findings.append(
+                    Finding(
+                        code="XU003", path=path, line=line_number,
+                        detail=f"leaked glossary placeholder token {token!r} inside the translation value",
+                        fingerprint=("XU003", key, str(key_counts[key]), token),
+                    )
+                )
 
     return findings
 

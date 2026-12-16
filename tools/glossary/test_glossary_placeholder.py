@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Regression & unit tests for tools/glossary/glossary_placeholder.py."""
+
+from __future__ import annotations
+
+import unittest
+
+from glossary_placeholder import GlossaryPlaceholderEngine
+
+
+class GlossaryPlaceholderTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.engine = GlossaryPlaceholderEngine.from_file()
+        cls.by_jp = {e["jp"]: e for e in cls.engine.active_entries}
+
+    def test_raw_jp_sentinel_is_hard_error(self) -> None:
+        with self.assertRaises(ValueError):
+            self.engine.substitute("これは[[G_F_1001]]を含む不正な入力")
+
+    def test_honorific_slot_and_lexeme_excludes(self) -> None:
+        # ユイちゃんと食べて -> slotted :chan + と食べて
+        res = self.engine.substitute("ユイちゃんと食べて")
+        yui_id = self.by_jp["ユイ"]["id"]
+        self.assertEqual(res.masked_jp, f"[[G_F_{yui_id:04d}:chan]]と食べて")
+
+        # Duplicate trailing honorific dedup on restore
+        rep = self.engine.verify_and_restore(
+            f"Eat with [[G_F_{yui_id:04d}:chan]]-chan!", res.ledger
+        )
+        self.assertEqual(rep.status, "pass")
+        self.assertEqual(rep.restored_en, "Eat with Yui-chan!")
+
+        # Removed false-blocking excludes: さんから & ちゃんこそ MUST attach slots
+        jun_res = self.engine.substitute("ジュンさんから預かった")
+        jun_id = self.by_jp["ジュン"]["id"]
+        self.assertEqual(jun_res.masked_jp, f"[[G_F_{jun_id:04d}:san]]から預かった")
+
+        shiori_res = self.engine.substitute("シオリちゃんこそ元気？")
+        shiori_id = self.by_jp["シオリ"]["id"]
+        self.assertEqual(shiori_res.masked_jp, f"[[G_F_{shiori_id:04d}:chan]]こそ元気？")
+
+        # Locked lexeme exclude MUST block slot attachment
+        chanko_res = self.engine.substitute("キャルちゃんこ鍋を食べる")
+        kyaru_id = self.by_jp["キャル"]["id"]
+        self.assertEqual(chanko_res.masked_jp, f"[[G_F_{kyaru_id:04d}]]ちゃんこ鍋を食べる")
+
+        # Pruned :kyun must NOT attach as a productive slot
+        kyun_res = self.engine.substitute("キャルきゅん")
+        self.assertEqual(kyun_res.masked_jp, f"[[G_F_{kyaru_id:04d}]]きゅん")
+
+    def test_elongated_honorifics_and_pr91_compound_precedence(self) -> None:
+        # Elongated honorifics remain un-slotted outside the token
+        kyaru_id = self.by_jp["キャル"]["id"]
+        res_el = self.engine.substitute("キャルちゃーん、待って！")
+        self.assertEqual(res_el.masked_jp, f"[[G_F_{kyaru_id:04d}]]ちゃーん、待って！")
+
+        kariza_id = self.by_jp["カリザ"]["id"]
+        res_kyun = self.engine.substitute("カリザきゅ～ん♪")
+        self.assertEqual(res_kyun.masked_jp, f"[[G_M_{kariza_id:04d}]]きゅ～ん♪")
+
+        # PR #91 explicit compounds match atomically via longest-match precedence
+        kds_id = self.by_jp["騎士殿さん"]["id"]
+        res_kds = self.engine.substitute("騎士殿さ～ん、お帰りなさい！")
+        self.assertEqual(res_kds.masked_jp, f"[[G_M_{kds_id:04d}]]、お帰りなさい！")
+        self.assertIsNone(res_kds.ledger[0].slot)
+
+        peco_san_id = self.by_jp["ペコさん"]["id"]
+        res_ps = self.engine.substitute("ペコさん、ありがとう！")
+        self.assertEqual(res_ps.masked_jp, f"[[G_F_{peco_san_id:04d}]]、ありがとう！")
+
+    def test_shadow_newline_excludes_and_separate_line_katakana_names(self) -> None:
+        # Mid-word \\n wrapped compounds are suppressed via \\n-normalized shadow view
+        res_ub = self.engine.substitute("スキルやユニ\\nオンバーストを使う")
+        self.assertEqual(res_ub.masked_jp, "スキルやユニ\\nオンバーストを使う")
+        self.assertEqual(res_ub.ledger, [])
+
+        res_tomo = self.engine.substitute("ひとりぼっちのためのトモ\\nダチ行進曲")
+        self.assertEqual(res_tomo.masked_jp, "ひとりぼっちのためのトモ\\nダチ行進曲")
+        self.assertEqual(res_tomo.ledger, [])
+
+        # Legitimate separate-line katakana names MUST NOT be falsely blocked
+        riri_id = self.by_jp["リリ"]["id"]
+        res_riri = self.engine.substitute("大丈夫ですよー\\nリリちゃんも一緒に行こう！")
+        self.assertEqual(
+            res_riri.masked_jp,
+            f"大丈夫ですよー\\n[[G_F_{riri_id:04d}:chan]]も一緒に行こう！",
+        )
+
+        kyaru_id = self.by_jp["キャル"]["id"]
+        kokkoro_id = self.by_jp["コッコロ"]["id"]
+        res_two = self.engine.substitute("キャル\\nコッコロ")
+        self.assertEqual(
+            res_two.masked_jp,
+            f"[[G_F_{kyaru_id:04d}]]\\n[[G_F_{kokkoro_id:04d}]]",
+        )
+
+    def test_loanword_excludes_and_katakana_boundaries(self) -> None:
+        for clean_jp in (
+            "サテュレイト・レイ！",
+            "アン・ドゥ・トロワ♪",
+            "ロー・アン・グル！",
+            "リーグ・アンのトップチーム",
+            "プリンセスとグレイスとヴァイオレット",
+        ):
+            res = self.engine.substitute(clean_jp)
+            # Only グレイス and ヴァイオレット should match; never レイ/アン/イオ/リン
+            matched_jps = {item.matched_jp for item in res.ledger}
+            self.assertTrue(matched_jps.isdisjoint({"レイ", "アン", "イオ", "リン"}), clean_jp)
+
+    def test_stutter_guards_katakana_and_kishi_only(self) -> None:
+        # Katakana stutter skipped
+        res_k = self.engine.substitute("キ、キャル！？")
+        self.assertEqual(res_k.masked_jp, "キ、キャル！？")
+        self.assertEqual(len(res_k.stutter_skips), 1)
+
+        # Targeted kanji stutter き、騎士 skipped
+        res_kishi = self.engine.substitute("き、騎士さん、起きてください……！")
+        self.assertEqual(res_kishi.masked_jp, "き、騎士さん、起きてください……！")
+        self.assertEqual(len(res_kishi.stutter_skips), 1)
+
+        # Interjection あ、主さま MUST remain masked!
+        aruji_id = self.by_jp["主さま"]["id"]
+        res_aruji = self.engine.substitute("あ、主さま！？")
+        self.assertEqual(res_aruji.masked_jp, f"あ、[[G_M_{aruji_id:04d}]]！？")
+
+    def test_order_independent_alias_tokens(self) -> None:
+        kuuka_id = self.by_jp["クウカ"]["id"]
+        full_id = self.by_jp["遠見空花"]["id"]
+        # Same-en alias 空花 collapses to canonical ID; distinct-en 遠見空花 emits own ID
+        res = self.engine.substitute("空花の本名は遠見空花です。")
+        self.assertEqual(
+            res.masked_jp,
+            f"[[G_F_{kuuka_id:04d}]]の本名は[[G_F_{full_id:04d}]]です。",
+        )
+        # Reordered English clauses restore identically and unambiguously
+        rep = self.engine.verify_and_restore(
+            f"[[G_F_{full_id:04d}]] is the real name of [[G_F_{kuuka_id:04d}]].",
+            res.ledger,
+        )
+        self.assertEqual(rep.status, "pass")
+        self.assertEqual(rep.restored_en, "Kuuka Tomi is the real name of Kuuka.")
+
+    def test_male_locks_and_context_gated_yuki_kanji(self) -> None:
+        kaiser_id = self.by_jp["カイザーインサイト"]["id"]
+        mana_id = self.by_jp["千里真那"]["id"]
+        res_k = self.engine.substitute("覇瞳皇帝の正体は千里真那だ。")
+        self.assertEqual(
+            res_k.masked_jp,
+            f"[[G_M_{kaiser_id:04d}]]の正体は[[G_M_{mana_id:04d}]]だ。",
+        )
+
+        # Bare 雪 is context_gated (untouched without active_entity_ids)
+        res_snow = self.engine.substitute("雪が降ってきた。")
+        self.assertEqual(res_snow.masked_jp, "雪が降ってきた。")
+        # When Yuki entity is active, 雪 collapses to Yuki's canonical M token
+        yuki_id = self.by_jp["ユキ"]["id"]
+        res_yuki_rw = self.engine.substitute("雪、こっちだよ！", active_entity_ids={yuki_id})
+        self.assertEqual(res_yuki_rw.masked_jp, f"[[G_M_{yuki_id:04d}]]、こっちだよ！")
+
+    def test_context_aware_integrity_gate(self) -> None:
+        kyaru_id = self.by_jp["キャル"]["id"]
+        kuuka_id = self.by_jp["クウカ"]["id"]
+        mimi_id = self.by_jp["ミミ"]["id"]
+        duo_id = self.by_jp["アキノ＆サレン"]["id"]
+        akino_id = self.by_jp["アキノ"]["id"]
+
+        # 1. Hard-reject unknown ID, mutated tag, bracket-stripped leak, and UI output==0
+        res1 = self.engine.substitute("キャルが笑った。")
+        self.assertEqual(
+            self.engine.verify_and_restore("[[G_F_9999]] laughed.", res1.ledger).status,
+            "hard_reject",
+        )
+        self.assertEqual(
+            self.engine.verify_and_restore(f"[[G_M_{kyaru_id:04d}]] laughed.", res1.ledger).status,
+            "hard_reject",
+        )
+        self.assertEqual(
+            self.engine.verify_and_restore(f"G_F_{kyaru_id:04d} laughed.", res1.ledger).status,
+            "hard_reject",
+        )
+        self.assertEqual(
+            self.engine.verify_and_restore("She laughed.", res1.ledger, context="ui").status,
+            "hard_reject",
+        )
+
+        # 2. Auto-allow repeat pronominalization (>=2 -> >=1)
+        res_rep = self.engine.substitute("キャルはキャルの杖を持った。")
+        rep_ok = self.engine.verify_and_restore(
+            f"[[G_F_{kyaru_id:04d}]] held her staff.", res_rep.ledger
+        )
+        self.assertEqual(rep_ok.status, "pass")
+
+        # 3. Self-reference styles: first_person (auto-allow), third_person_name (soft_flag), mixed (deterministic)
+        self.assertEqual(
+            self.engine.verify_and_restore("I laughed.", res1.ledger, speaker_id=kyaru_id).status,
+            "pass",
+        )
+        res_kuuka = self.engine.substitute("クウカは嬉しいです！")
+        self.assertEqual(
+            self.engine.verify_and_restore("I am happy!", res_kuuka.ledger, speaker_id=kuuka_id).status,
+            "soft_flag",
+        )
+        res_mimi = self.engine.substitute("ミミも手伝うよ！")
+        self.assertEqual(
+            self.engine.verify_and_restore("I'll help too!", res_mimi.ledger, speaker_id=mimi_id).status,
+            "pass",
+        )
+        self.assertEqual(
+            self.engine.verify_and_restore("Helping too!", res_mimi.ledger, speaker_id=mimi_id).status,
+            "soft_flag",
+        )
+
+        # 4. Duo/trio 'we' elision when speaker_id in members
+        res_duo = self.engine.substitute("アキノ＆サレンにお任せを！")
+        self.assertEqual(
+            self.engine.verify_and_restore("Leave it to us!", res_duo.ledger, speaker_id=akino_id).status,
+            "pass",
+        )
+        self.assertEqual(
+            self.engine.verify_and_restore("Leave it to them!", res_duo.ledger, speaker_id=kyaru_id).status,
+            "soft_flag",
+        )
+        self.assertEqual(res_duo.ledger[0].tag, "PL")
+        self.assertEqual(res_duo.ledger[0].token_id, duo_id)
+
+
+if __name__ == "__main__":
+    unittest.main()

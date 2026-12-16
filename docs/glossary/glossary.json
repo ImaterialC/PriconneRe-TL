@@ -1,975 +1,5620 @@
 {
-  "schema_version": 2,
+  "$schema": "./glossary.schema.json",
+  "schema_version": 3,
   "meta": {
     "role": "Authoritative localization, correction, and terminology source of truth for ImaterialC/PriconneRe-TL, with master_cdb_derived.db as structural source of truth and fallback.",
+    "updated_at": "2026-12-16",
     "policy": {
       "default_avatar_spelling": "Official Global spelling is the default for characters without an explicit entry in characters.exceptions; collab characters follow their source franchise unless overridden.",
       "long_vowels": "Explicit entries here (Kuuka, Kyouka, Yuuki, Ryuuji, Puukichi, Ouji-han, Otouto-kun) override macron and short-vowel conventions.",
       "real_world_names": "Given-name-first with macrons for standard romanization where applicable, subject to explicit Ballot-approved entries and per-occurrence identity verification.",
       "source_scope": "Never expand given-name-only or surname-only mentions into full names; preserve source stutters, deliberate misnamings, and layered honorifics."
     },
-    "updated_at": "2026-12-16"
-  },
-  "characters": {
-    "exceptions": [
-      {
-        "jp": "キャル",
-        "en": "Kyaru",
-        "avoid": ["Karyl", "Cal", "Caru", "Caryl"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Astraea name. Real-world name 百地希留耶 is Kiruya Momochi.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "クウカ",
-        "en": "Kuuka",
-        "avoid": ["Kuka", "Kouka"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Preserve long vowel 'uu'.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "キョウカ",
-        "en": "Kyouka",
-        "avoid": ["Kyoka"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Preserve long vowel 'ou'.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "クリア",
-        "en": "Quria",
-        "avoid": ["Clear", "Clia"],
-        "jp_exclude": [
-          "ゲームクリア",
-          "クエストクリア",
-          "ステージクリア",
-          "エリアクリア",
-          "バトルクリア",
-          "ミッションクリア",
-          "ダンジョンクリア",
-          "クリアボーナス",
-          "クリアランク",
-          "クリア報酬",
-          "クリア条件",
-          "クリア回数",
-          "クリア済",
-          "クリア時",
-          "クリア後",
-          "初クリア",
-          "全クリア",
-          "クリアして",
-          "クリアしよう",
-          "クリアする",
-          "クリアした",
-          "クリアできる"
-        ],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Exclude generic game-clear UI phrases containing クリア.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "リリ",
-        "en": "Riri",
-        "avoid": ["Lily", "Lili"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "ヴルム",
-        "en": "Wurm",
-        "avoid": ["Wyrm"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "ルルィ",
-        "en": "Lului",
-        "avoid": ["R'lyeh", "R’lyeh", "Rurui", "Luluy"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I",
-        "notes": "Protect the Cthulhu lore incantation るるいえ (R'lyeh)."
-      },
-      {
-        "jp": "カノン",
-        "en": "Kanon",
-        "avoid": ["Canon"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "クルル",
-        "en": "Kururu",
-        "avoid": ["Cleuru"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "ティア",
-        "en": "Tia",
-        "avoid": ["Tear"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I",
-        "jp_exclude": ["ドラゴンズティアー", "ドラゴンズティア", "フリージングティア"]
-      },
-      {
-        "jp": "ネビア",
-        "en": "Nebbia",
-        "avoid": ["Nebia", "Navi"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I",
-        "jp_exclude": ["ナビ妖精"],
-        "notes": "Protect compound-line Navi Fairy."
-      },
-      {
-        "jp": "イリヤ",
-        "aliases_jp": ["イリア"],
-        "en": "Illya",
-        "avoid": ["Ilya"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Double 'l' following Fan-TL convention.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "ネフィ＝ネラ",
-        "aliases_jp": ["ネフィ=ネラ"],
-        "en": "Nephi Nela",
-        "avoid": ["Nephy Nela", "Nephi Nella", "Nephy Nella", "Nephi-Nela", "Nephy-Nella", "Nefi-Nera", "Nefi Nera"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Canonical full name remains Nephi Nela despite nickname ネラちゃん = Nella-chan.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "ネフィ",
-        "en": "Nephi",
-        "avoid": ["Nefi", "Nephy"],
-        "jp_exclude": ["ネフィ＝ネラ", "ネフィ=ネラ"],
-        "scope": "short_name",
-        "enforce": "error",
-        "notes": "Short name; never expand to Nephi Nela when only ネフィ is present.",
-        "provenance": "Vol.I-F"
-      },
-      {
-        "jp": "ホウオウ",
-        "en": "Ho-oh",
-        "avoid": ["Ho-ou", "Houou", "Hoou", "Ho Oh"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I",
-        "notes": "Protect intentional chant/joke lines in N81-9.txt:10 and Ho-ouStories.txt:154."
-      },
-      {
-        "jp": "ルゥ",
-        "en": "Lou",
-        "avoid": ["Luu", "Ruu"],
-        "jp_exclude": ["ルゥちゃんさん", "ルゥちゃん"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Manaria collab character; distinct from Louise Marie.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "ナーナ",
-        "en": "Naana",
-        "avoid": ["Nana"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Avatar name Naana; distinct from real-world given name 斜 = Nana.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "エリカ",
-        "en": "Erika",
-        "avoid": ["Erica"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "エミィ",
-        "en": "Emi",
-        "avoid": ["Emmy", "Emmyy"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "エウロス",
-        "en": "Euros",
-        "avoid": ["Eurus"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "リーザ・フレイヤ",
-        "en": "Liza Freyja",
-        "avoid": ["Lisa Freyja", "Liza Freya", "Lisa Freya"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Distinct name form from リーザ・ヴェーダ = Liza Veda.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "リーザ・ヴェーダ",
-        "en": "Liza Veda",
-        "avoid": ["Lisa Veda"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Preserve Veda; do not interchange with Liza Freyja.",
-        "provenance": "Vol.I-F"
-      },
-      {
-        "jp": "リーザ",
-        "en": "Liza",
-        "avoid": ["Lisa", "Risa", "Riza"],
-        "jp_exclude": ["リーザ・フレイヤ", "リーザ・ヴェーダ"],
-        "scope": "short_name",
-        "enforce": "error",
-        "notes": "Short name; never expand when only リーザ is present.",
-        "provenance": "Vol.I-F"
-      },
-      {
-        "jp": "リュウジ",
-        "en": "Ryuuji",
-        "avoid": ["Ryuji", "Ryūji"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "空花",
-        "en": "Kuuka",
-        "avoid": ["Kuka"],
-        "jp_exclude": ["遠見空花"],
-        "scope": "real_world_given_name",
-        "enforce": "error",
-        "notes": "Real-world given name; do not expand to full name.",
-        "provenance": "Vol.I"
-      },
-      {
-        "jp": "遠見空花",
-        "en": "Kuuka Tomi",
-        "avoid": ["Tomi Kuuka", "Kuka Tomi", "Tomi Kuka"],
-        "scope": "real_world_full_name",
-        "enforce": "error",
-        "notes": "Explicit Ballot F approval of given-name-first full-name order.",
-        "provenance": "Vol.I-F"
-      },
-      {
-        "jp": "斜",
-        "en": "Nana",
-        "avoid": ["Naana"],
-        "jp_exclude": ["角野斜"],
-        "scope": "real_world_given_name",
-        "enforce": "warning",
-        "notes": "Real-world given name; distinct from avatar ナーナ = Naana.",
-        "provenance": "Vol.I-F"
-      },
-      {
-        "jp": "角野斜",
-        "en": "Nana Kadono",
-        "avoid": ["Kadono Nana", "Naana Kadono", "Kadono Naana"],
-        "scope": "real_world_full_name",
-        "enforce": "error",
-        "notes": "Real-world full name; given name first. Do not replace surname-only references.",
-        "provenance": "Vol.I-F"
-      },
-      {
-        "jp": "莉々",
-        "en": "Riri",
-        "avoid": ["Lily", "Lili"],
-        "scope": "real_world_given_name",
-        "enforce": "error",
-        "notes": "Real-world given name; same English form as リリ = Riri.",
-        "provenance": "Vol.I-F"
-      },
-      {
-        "jp": "ビカラ",
-        "en": "Vikala",
-        "avoid": ["Vikara"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Approved spelling; Vikara is a typo.",
-        "provenance": "Vol.I-F"
-      },
-      {
-        "jp": "シェフィ",
-        "en": "Sheffy",
-        "avoid": ["Shefy", "Shefi"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Approved spelling; Shefy/Shefi are forbidden.",
-        "provenance": "Vol.I-F"
-      },
-      {
-        "jp": "リマ",
-        "en": "Lima",
-        "avoid": ["Rima"],
-        "jp_exclude": ["リマリマ"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Locked canonical spelling; aligns with リマリマ = Lima-lima.",
-        "provenance": "Maintainer-2026-12-16"
-      },
-      {
-        "jp": "アメス",
-        "en": "Ameth",
-        "avoid": ["Ames"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Locked canonical spelling.",
-        "provenance": "Maintainer-2026-12-16"
-      },
-      {
-        "jp": "ユウキ",
-        "en": "Yuuki",
-        "avoid": ["Yuki"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Protagonist; distinct from Yuki (ユキ of Weissflügel).",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "ユキ",
-        "en": "Yuki",
-        "avoid": ["Yuuki"],
-        "jp_exclude": ["ユキノ"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Weissflügel Landosol Branch; do not confuse with protagonist Yuuki.",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "ペコリーヌ",
-        "aliases_jp": ["ぺコリーヌ"],
-        "en": "Pecorine",
-        "avoid": ["Pekorine"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Nickname: Peco. Real name: Eustiana (ユースティアナ).",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "コッコロ",
-        "en": "Kokkoro",
-        "avoid": ["Kokoro"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "notes": "Double 'k'. Real-world name: Kokoro Natsume.",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "ラビリスタ",
-        "en": "Labyrista",
-        "avoid": ["Labirista", "Rabirista"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "モニカ",
-        "en": "Monika",
-        "avoid": ["Monica"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "クリスティーナ",
-        "en": "Christina",
-        "avoid": ["Kristina"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "ユニ",
-        "en": "Yuni",
-        "avoid": ["Uni"],
-        "jp_exclude": ["ユニオン", "ユニット", "ユニちゃんズ", "ユニちゃん先輩"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "チエル",
-        "en": "Chieru",
-        "avoid": ["Chelle", "Chiel"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "クロエ",
-        "en": "Chloe",
-        "avoid": ["Kuroe"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "ランファ",
-        "en": "Ranpha",
-        "avoid": ["Ranfa"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "カリザ",
-        "en": "Kariza",
-        "avoid": ["Caliza"],
-        "jp_exclude": ["カリザきゅん"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "リノ",
-        "en": "Rino",
-        "avoid": ["Lino"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "ルカ",
-        "en": "Ruka",
-        "avoid": ["Luka"],
-        "scope": "avatar_name",
-        "enforce": "error",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "レイ",
-        "en": "Rei",
-        "avoid": ["Ray"],
-        "jp_exclude": ["レイジ", "レイド", "グレイス", "フレイヤ", "リベレイター", "パレイド"],
-        "scope": "avatar_name",
-        "enforce": "warning",
-        "provenance": "Fan-TL"
-      },
-      {
-        "jp": "カイザーインサイト",
-        "en": "Kaiser Insight",
-        "avoid": [],
-        "scope": "avatar_name",
-        "enforce": "advisory",
-        "notes": "Real-world name: Mana Senri (千里真那).",
-        "provenance": "Fan-TL"
-      }
-    ],
-    "standard_defaults": {
-      "アイラ": "Aira",
-      "アオイ": "Aoi",
-      "アカリ": "Akari",
-      "アキノ": "Akino",
-      "アキノ＆サレン": "Akino&Saren",
-      "アグライア": "Aglaia",
-      "アゾールド": "Azold",
-      "アネモネ": "Anemone",
-      "アヤネ": "Ayane",
-      "アユミ": "Ayumi",
-      "アラクネ": "Arachne",
-      "アリサ": "Arisa",
-      "アルシャト": "Alshat",
-      "アン": "Anne",
-      "アンナ": "Anna",
-      "アン＆グレア": "Anne&Grea",
-      "アーモンドアイ": "Almond Eye",
-      "イオ": "Io",
-      "イノリ": "Inori",
-      "イロハ": "Iroha",
-      "ウヅキ": "Uzuki",
-      "エキドナ": "Echidna",
-      "エミリア": "Emilia",
-      "エリコ": "Eriko",
-      "エリス": "Eris",
-      "カオリ": "Kaori",
-      "カスミ": "Kasumi",
-      "カズマサ": "Kazumasa",
-      "カヤ": "Kaya",
-      "カリン": "Karin",
-      "グレア": "Grea",
-      "グレイス": "Grace",
-      "クレジッタ": "Creditta",
-      "クルミ": "Kurumi",
-      "クローチェ": "Croce",
-      "ゴールドシップ": "Gold Ship",
-      "サクラ": "Sakura",
-      "サツキ": "Satsuki",
-      "サレン": "Saren",
-      "シオリ": "Shiori",
-      "シズル": "Shizuru",
-      "シズル＆リノ": "Shizuru&Rino",
-      "シナツ": "Shinatsu",
-      "シノブ": "Shinobu",
-      "ジータ": "Djeeta",
-      "ジュン": "Jun",
-      "スズナ": "Suzuna",
-      "スズメ": "Suzume",
-      "ゼーン": "Zane",
-      "ソノ": "Sono",
-      "タマキ": "Tamaki",
-      "チカ": "Chika",
-      "ツムギ": "Tsumugi",
-      "デアリングタクト": "Daring Tact",
-      "トモ": "Tomo",
-      "ナナカ": "Nanaka",
-      "ニノン": "Ninon",
-      "ネア": "Nea",
-      "ネネカ": "Neneka",
-      "ノゾミ": "Nozomi",
-      "ハツネ": "Hatsune",
-      "ハツネ＆シオリ": "Hatsune&Shiori",
-      "ヒヨリ": "Hiyori",
-      "フィオ": "Fio",
-      "フブキ": "Fubuki",
-      "プレシア": "Precia",
-      "ホマレ": "Homare",
-      "マコト": "Makoto",
-      "マツリ": "Matsuri",
-      "マヒル": "Mahiru",
-      "マホ": "Maho",
-      "ミオ": "Mio",
-      "ミサキ": "Misaki",
-      "ミサト": "Misato",
-      "ミソギ": "Misogi",
-      "ミソギ＆ミミ＆キョウカ": "Misogi&Mimi&Kyouka",
-      "ミソラ": "Misora",
-      "ミツキ": "Mitsuki",
-      "ミフユ": "Mifuyu",
-      "ミホ": "Miho",
-      "ミミ": "Mimi",
-      "ミヤコ": "Miyako",
-      "ムイミ": "Muimi",
-      "メドゥーサ": "Medusa",
-      "メリッサ": "Melissa",
-      "ヤマト": "Yamato",
-      "ユイ": "Yui",
-      "ユカリ": "Yukari",
-      "ユキノ": "Yukino",
-      "ヨリ": "Yori",
-      "ライラエル": "Lyrael",
-      "ラッキーライラック": "Lucky Lilac",
-      "ラム": "Ram",
-      "リン": "Rin",
-      "リンド": "Lind",
-      "ルイズマリー": "Louise Marie",
-      "ルナ": "Luna",
-      "レム": "Rem",
-      "ワカナ": "Wakana",
-      "ヴァイオレット": "Violet",
-      "ヴァンピィ": "Vampy"
+    "id_ranges": {
+      "character": [
+        1000,
+        1999
+      ],
+      "nickname_or_title": [
+        2000,
+        2999
+      ],
+      "guild": [
+        3000,
+        3999
+      ],
+      "term_or_location": [
+        4000,
+        4999
+      ],
+      "variant": [
+        5000,
+        5999
+      ]
     },
-    "unit_overrides": {
-      "112501": {
-        "display_en": "Rin (Deremas)",
-        "base_en": "Rin",
-        "variant_en": "Deremas",
-        "notes": "Rin Shibuya (Cinderella Girls collab), distinct from Priconne Rin (#102601)."
-      },
-      "139301": {
-        "display_en": "Maho (GuP)",
-        "base_en": "Maho",
-        "variant_en": "GuP",
-        "notes": "Maho Nishizumi (Girls und Panzer collab), distinct from Priconne Maho (#101001)."
-      }
-    },
-    "non_playable_units": {
-      "191201": "Petelgeuse",
-      "191501": "Protagonist",
-      "191601": "Protagonist",
-      "191701": "Protagonist",
-      "403101": "Skull Father",
-      "403102": "Skull Father",
-      "403103": "Skull Father",
-      "427101": "Skull Father",
-      "900001": "Protagonist",
-      "900002": "Protagonist",
-      "900003": "Protagonist",
-      "906802": "Akira"
+    "placeholder": {
+      "template": "[[G_{tag}_{id}]]",
+      "slotted_template": "[[G_{tag}_{id}:{slot}]]",
+      "regex": "\\[\\[G_(F|M|PL|IT|U)_(\\d{4,})(?::([a-z0-9_]+))?\\]\\]",
+      "leak_regex": "\\[\\[G_|(?<![A-Za-z0-9_])G_[A-Z]+_\\d{4,}(?::[a-z0-9_]+)?(?![A-Za-z0-9_])",
+      "tags": [
+        "F",
+        "M",
+        "PL",
+        "IT",
+        "U"
+      ]
     }
   },
-  "variants": {
-    "アキノ&サレン": "Akino & Saren",
-    "アストライア": "Astraea",
-    "アストラル": "Astral",
-    "アルケミスト": "Alchemist",
-    "アルファ": "Alpha",
-    "アン&グレア": "Anne & Grea",
-    "イサナミ": "Isanami",
-    "ウィンター": "Winter",
-    "ウォーロック": "Warlock",
-    "エアリアル": "Aerial",
-    "エクスプローラー": "Explorer",
-    "エンジェル": "Angel",
-    "オーエド": "Ooedo",
-    "オーバーロード": "Overload",
-    "カフェ": "Café",
-    "ガルパン": "GuP",
-    "ガンナー": "Gunner",
-    "キャンプ": "Camp",
-    "クリスマス": "Christmas",
-    "コマンダー": "Commander",
-    "コラボ": "Collab",
-    "ゴシック": "Gothic",
-    "サブマリン": "Submarine",
-    "サマー": "Summer",
-    "サラサリア": "Salasaria",
-    "シスター": "Sister",
-    "シズル&リノ": "Shizuru & Rino",
-    "シンデレラ": "Cinderella",
-    "ジオ・ゲヘナ": "Gio Gehenna",
-    "ステージ": "Stage",
-    "スプリング": "Spring",
-    "タイムトラベル": "Time Travel",
-    "デレマス": "Deremas",
-    "ドリームパーク": "Dream Park",
-    "ニューイヤー": "New Year",
-    "ノワール": "Noir",
-    "ハツネ&シオリ": "Hatsune & Shiori",
-    "ハロウィン": "Halloween",
-    "バニー": "Bunny",
-    "バレンタイン": "Valentine",
-    "パイレーツ": "Pirate",
-    "パイロット": "Pilot",
-    "パルフェクト": "Perfect",
-    "フォールン": "Fallen",
-    "プリンセス": "Princess",
-    "マジカル": "Magical",
-    "リトルリリカル": "Little Lyrical",
-    "リベレイター": "Liberator",
-    "レンジャー": "Ranger",
-    "ワイルド": "Wild",
-    "ワンダー": "Wonderland",
-    "ヴァルキュリア": "Valkyria",
-    "ヴァルムドラッヘ": "Warmdrache",
-    "ヴァードラッヘ": "Wahrdrache",
-    "作業服": "Work",
-    "儀装束": "Ceremonial",
-    "嚮導幼君": "Little Guidance",
-    "怪盗": "Phantom Thief",
-    "編入生": "Student",
-    "聖学祭": "School Festival",
-    "覇瞳天星": "Hadou Tensei",
-    "鬼面仏心": "Kimenbushin"
-  },
-  "guilds": [
+  "entries": [
     {
+      "id": 1001,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "キャル",
+      "en": "Kyaru",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 106001
+      },
+      "voice_id": "kyaru",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Karyl",
+        "Cal",
+        "Caru",
+        "Caryl"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Astraea name. Real-world name 百地希留耶 is Kiruya Momochi."
+    },
+    {
+      "id": 1002,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "クウカ",
+      "en": "Kuuka",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "third_person_name",
+      "db_ref": {
+        "base_unit_id": 104501
+      },
+      "voice_id": "kuuka",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Kuka",
+        "Kouka"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Preserve long vowel 'uu'."
+    },
+    {
+      "id": 1003,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "キョウカ",
+      "en": "Kyouka",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 103601
+      },
+      "voice_id": "kyouka",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Kyoka"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Preserve long vowel 'ou'."
+    },
+    {
+      "id": 1004,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "クリア",
+      "en": "Quria",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 126001
+      },
+      "mode": "context_gated",
+      "jp_exclude": [
+        "ゲームクリア",
+        "クエストクリア",
+        "ステージクリア",
+        "エリアクリア",
+        "バトルクリア",
+        "ミッションクリア",
+        "ダンジョンクリア",
+        "クリアボーナス",
+        "クリアランク",
+        "クリア報酬",
+        "クリア条件",
+        "クリア回数",
+        "クリア済",
+        "クリア時",
+        "クリア後",
+        "初クリア",
+        "全クリア",
+        "クリアして",
+        "クリアしよう",
+        "クリアする",
+        "クリアした",
+        "クリアできる"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Clear",
+        "Clia"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Exclude generic game-clear UI phrases containing クリア."
+    },
+    {
+      "id": 1005,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "リリ",
+      "en": "Riri",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 125801
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Lily",
+        "Lili"
+      ],
+      "provenance": "Vol.I"
+    },
+    {
+      "id": 1006,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ヴルム",
+      "en": "Wurm",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 127801
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Wyrm"
+      ],
+      "provenance": "Vol.I"
+    },
+    {
+      "id": 1007,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ルルィ",
+      "en": "Lului",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 136901
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "R'lyeh",
+        "R’lyeh",
+        "Rurui",
+        "Luluy"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Protect the Cthulhu lore incantation るるいえ (R'lyeh)."
+    },
+    {
+      "id": 1008,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "カノン",
+      "en": "Kanon",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 134901
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Canon"
+      ],
+      "provenance": "Vol.I"
+    },
+    {
+      "id": 1009,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "クルル",
+      "en": "Kururu",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 130901
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Cleuru"
+      ],
+      "provenance": "Vol.I"
+    },
+    {
+      "id": 1010,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ティア",
+      "en": "Tia",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 140301
+      },
+      "mode": "auto",
+      "jp_exclude": [
+        "ドラゴンズティアー",
+        "ドラゴンズティア",
+        "フリージングティア"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Tear"
+      ],
+      "provenance": "Vol.I"
+    },
+    {
+      "id": 1011,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ネビア",
+      "en": "Nebbia",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 118601
+      },
+      "mode": "auto",
+      "jp_exclude": [
+        "ナビ妖精"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Nebia",
+        "Navi"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Protect compound-line Navi Fairy."
+    },
+    {
+      "id": 1012,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "イリヤ",
+      "aliases_jp": [
+        "イリア"
+      ],
+      "en": "Illya",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 104401
+      },
+      "voice_id": "illya",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Ilya"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Double 'l' following Fan-TL convention."
+    },
+    {
+      "id": 1013,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ネフィ＝ネラ",
+      "aliases_jp": [
+        "ネフィ=ネラ"
+      ],
+      "en": "Nephi Nela",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 129701
+      },
+      "voice_id": "nephi_nela",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Nephy Nela",
+        "Nephi Nella",
+        "Nephy Nella",
+        "Nephi-Nela",
+        "Nephy-Nella",
+        "Nefi-Nera",
+        "Nefi Nera"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Canonical full name remains Nephi Nela despite nickname ネラちゃん = Nella-chan."
+    },
+    {
+      "id": 1014,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ホウオウ",
+      "en": "Ho-oh",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 134701
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Ho-ou",
+        "Houou",
+        "Hoou",
+        "Ho Oh"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Protect intentional chant/joke lines in N81-9.txt:10 and Ho-ouStories.txt:154."
+    },
+    {
+      "id": 1015,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ルゥ",
+      "en": "Lou",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 109301
+      },
+      "mode": "auto",
+      "jp_exclude": [
+        "ルゥちゃんさん",
+        "ルゥちゃん"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Luu",
+        "Ruu"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Manaria collab character; distinct from Louise Marie."
+    },
+    {
+      "id": 1016,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ナーナ",
+      "en": "Naana",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 136201
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Nana"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Avatar name Naana; distinct from real-world given name 斜 = Nana."
+    },
+    {
+      "id": 1017,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "エリカ",
+      "en": "Erika",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 139401
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Erica"
+      ],
+      "provenance": "Vol.I"
+    },
+    {
+      "id": 1018,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "エミィ",
+      "en": "Emi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Emmy",
+        "Emmyy"
+      ],
+      "provenance": "Vol.I"
+    },
+    {
+      "id": 1019,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "エウロス",
+      "en": "Euros",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Eurus"
+      ],
+      "provenance": "Vol.I"
+    },
+    {
+      "id": 1020,
+      "category": "character",
+      "subtype": "short_name",
+      "jp": "リーザ",
+      "en": "Liza",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 140401
+      },
+      "mode": "auto",
+      "jp_exclude": [
+        "リーザ・フレイヤ",
+        "リーザ・ヴェーダ"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Lisa",
+        "Risa",
+        "Riza"
+      ],
+      "provenance": "Vol.I-F",
+      "notes": "Short name; never expand when only リーザ is present."
+    },
+    {
+      "id": 1021,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "リュウジ",
+      "en": "Ryuuji",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Ryuji",
+        "Ryūji"
+      ],
+      "provenance": "Vol.I"
+    },
+    {
+      "id": 1022,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ビカラ",
+      "en": "Vikala",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 125601
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Vikara"
+      ],
+      "provenance": "Vol.I-F",
+      "notes": "Approved spelling; Vikara is a typo."
+    },
+    {
+      "id": 1023,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "シェフィ",
+      "en": "Sheffy",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 106401
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Shefy",
+        "Shefi"
+      ],
+      "provenance": "Vol.I-F",
+      "notes": "Approved spelling; Shefy/Shefi are forbidden."
+    },
+    {
+      "id": 1024,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "リマ",
+      "en": "Lima",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105201
+      },
+      "mode": "auto",
+      "jp_exclude": [
+        "リマリマ"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Rima"
+      ],
+      "provenance": "Maintainer-2026-12-16",
+      "notes": "Locked canonical spelling; aligns with リマリマ = Lima-lima."
+    },
+    {
+      "id": 1025,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アメス",
+      "en": "Ameth",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 123001
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Ames"
+      ],
+      "provenance": "Maintainer-2026-12-16",
+      "notes": "Locked canonical spelling."
+    },
+    {
+      "id": 1026,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ユウキ",
+      "en": "Yuuki",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "db_ref": {
+        "unit_ids": [
+          191501,
+          191601,
+          191701,
+          900001,
+          900002,
+          900003
+        ]
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Yuki"
+      ],
+      "provenance": "Fan-TL",
+      "notes": "Protagonist; distinct from Yuki (ユキ of Weissflügel)."
+    },
+    {
+      "id": 1027,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ユキ",
+      "en": "Yuki",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 100801
+      },
+      "mode": "auto",
+      "jp_exclude": [
+        "ユキノ"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Yuuki"
+      ],
+      "provenance": "Fan-TL",
+      "notes": "Weissflügel Landosol Branch; do not confuse with protagonist Yuuki."
+    },
+    {
+      "id": 1028,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ペコリーヌ",
+      "aliases_jp": [
+        "ぺコリーヌ"
+      ],
+      "en": "Pecorine",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105801
+      },
+      "voice_id": "pecorine",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Pekorine"
+      ],
+      "provenance": "Fan-TL",
+      "notes": "Nickname: Peco. Real name: Eustiana (ユースティアナ)."
+    },
+    {
+      "id": 1029,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "コッコロ",
+      "en": "Kokkoro",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105901
+      },
+      "voice_id": "kokkoro",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Kokoro"
+      ],
+      "provenance": "Fan-TL",
+      "notes": "Double 'k'. Real-world name: Kokoro Natsume."
+    },
+    {
+      "id": 1030,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ラビリスタ",
+      "en": "Labyrista",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 106801
+      },
+      "voice_id": "labyrista",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Labirista",
+        "Rabirista"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1031,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "モニカ",
+      "en": "Monika",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105301
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Monica"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1032,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "クリスティーナ",
+      "en": "Christina",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 107101
+      },
+      "voice_id": "christina",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Kristina"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1033,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ユニ",
+      "en": "Yuni",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "mixed",
+      "db_ref": {
+        "base_unit_id": 111001
+      },
+      "voice_id": "yuni",
+      "mode": "auto",
+      "jp_exclude": [
+        "ユニオン",
+        "ユニット",
+        "ユニちゃんズ",
+        "ユニちゃん先輩",
+        "ユニオンバースト"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Uni"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1034,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "チエル",
+      "en": "Chieru",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "mixed",
+      "db_ref": {
+        "base_unit_id": 110901
+      },
+      "voice_id": "chieru",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Chelle",
+        "Chiel"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1035,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "クロエ",
+      "en": "Chloe",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 110801
+      },
+      "voice_id": "chloe",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Kuroe"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1036,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ランファ",
+      "en": "Ranpha",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 118101
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Ranfa"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1037,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "カリザ",
+      "en": "Kariza",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "mode": "auto",
+      "jp_exclude": [
+        "カリザきゅん"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Caliza"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1038,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "リノ",
+      "en": "Rino",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "mixed",
+      "db_ref": {
+        "base_unit_id": 101101
+      },
+      "voice_id": "rino",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Lino"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1039,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ルカ",
+      "en": "Ruka",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105601
+      },
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Luka"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1040,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "レイ",
+      "en": "Rei",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 100301
+      },
+      "mode": "auto",
+      "jp_exclude": [
+        "レイジ",
+        "レイド",
+        "グレイス",
+        "フレイヤ",
+        "リベレイター",
+        "パレイド",
+        "サテュレイト・レイ"
+      ],
+      "enforce": "warning",
+      "avoid": [
+        "Ray"
+      ],
+      "provenance": "Fan-TL"
+    },
+    {
+      "id": 1041,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "カイザーインサイト",
+      "aliases_jp": [
+        "覇瞳皇帝"
+      ],
+      "en": "Kaiser Insight",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 106901
+      },
+      "voice_id": "kaiser_insight",
+      "mode": "auto",
+      "provenance": "Fan-TL",
+      "notes": "Real-world name: Mana Senri (千里真那)."
+    },
+    {
+      "id": 1042,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アイラ",
+      "en": "Aira",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 135501
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1043,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アオイ",
+      "en": "Aoi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 104001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1044,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アカリ",
+      "en": "Akari",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 100601
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1045,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アキノ",
+      "en": "Akino",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 103201
+      },
+      "voice_id": "akino",
+      "mode": "auto"
+    },
+    {
+      "id": 1046,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アグライア",
+      "en": "Aglaia",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 140901
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1047,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アゾールド",
+      "en": "Azold",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "mode": "auto"
+    },
+    {
+      "id": 1048,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アネモネ",
+      "en": "Anemone",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 129601
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1049,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アヤネ",
+      "en": "Ayane",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 102301
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1050,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アユミ",
+      "en": "Ayumi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105501
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1051,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アラクネ",
+      "en": "Arachne",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 136001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1052,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アリサ",
+      "en": "Arisa",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 106301
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1053,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アルシャト",
+      "en": "Alshat",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "auto"
+    },
+    {
+      "id": 1054,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アン",
+      "en": "Anne",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 109201
+      },
+      "mode": "auto",
+      "jp_exclude": [
+        "アン・ドゥ・トロワ",
+        "ロー・アン・グル",
+        "リーグ・アン"
+      ]
+    },
+    {
+      "id": 1055,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アンナ",
+      "en": "Anna",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 100901
+      },
+      "voice_id": "anna",
+      "mode": "auto"
+    },
+    {
+      "id": 1056,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "アーモンドアイ",
+      "en": "Almond Eye",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 141101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1057,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "イオ",
+      "en": "Io",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 101801
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1058,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "イノリ",
+      "en": "Inori",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 106601
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1059,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "イロハ",
+      "en": "Iroha",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 132401
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1060,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ウヅキ",
+      "en": "Uzuki",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 112401
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1061,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "エキドナ",
+      "en": "Echidna",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 132001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1062,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "エミリア",
+      "en": "Emilia",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 109901
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1063,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "エリコ",
+      "en": "Eriko",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 102701
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1064,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "エリス",
+      "en": "Eris",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 129001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1065,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "カオリ",
+      "en": "Kaori",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 101701
+      },
+      "voice_id": "kaori",
+      "mode": "auto"
+    },
+    {
+      "id": 1066,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "カスミ",
+      "en": "Kasumi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 101401
+      },
+      "voice_id": "kasumi",
+      "mode": "auto"
+    },
+    {
+      "id": 1067,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "カズマサ",
+      "en": "Kazumasa",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 191301
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1068,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "カヤ",
+      "en": "Kaya",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 106501
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1069,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "カリン",
+      "en": "Karin",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 118501
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1070,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "グレア",
+      "en": "Grea",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 109401
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1071,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "グレイス",
+      "en": "Grace",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 133001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1072,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "クレジッタ",
+      "en": "Creditta",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 118001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1073,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "クルミ",
+      "en": "Kurumi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 102101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1074,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "クローチェ",
+      "en": "Croce",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 126401
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1075,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ゴールドシップ",
+      "en": "Gold Ship",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 141001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1076,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "サクラ",
+      "en": "Sakura",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 136101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1077,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "サツキ",
+      "en": "Satsuki",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 135901
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1078,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "サレン",
+      "en": "Saren",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 102801
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1079,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "シオリ",
+      "en": "Shiori",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 103801
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1080,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "シズル",
+      "en": "Shizuru",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "third_person_name",
+      "db_ref": {
+        "base_unit_id": 104901
+      },
+      "voice_id": "shizuru",
+      "mode": "auto"
+    },
+    {
+      "id": 1081,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "シナツ",
+      "en": "Shinatsu",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 135601
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1082,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "シノブ",
+      "en": "Shinobu",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 103101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1083,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ジータ",
+      "en": "Djeeta",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105701
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1084,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ジュン",
+      "en": "Jun",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 104701
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1085,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "スズナ",
+      "en": "Suzuna",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "mixed",
+      "db_ref": {
+        "base_unit_id": 101601
+      },
+      "voice_id": "suzuna",
+      "mode": "auto"
+    },
+    {
+      "id": 1086,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "スズメ",
+      "en": "Suzume",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 102501
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1087,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ゼーン",
+      "en": "Zane",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "mode": "auto"
+    },
+    {
+      "id": 1088,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ソノ",
+      "en": "Sono",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 132501
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1089,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "タマキ",
+      "en": "Tamaki",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 104601
+      },
+      "voice_id": "tamaki",
+      "mode": "auto"
+    },
+    {
+      "id": 1090,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "チカ",
+      "en": "Chika",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 104201
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1091,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ツムギ",
+      "en": "Tsumugi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105401
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1092,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "デアリングタクト",
+      "en": "Daring Tact",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 141301
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1093,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "トモ",
+      "en": "Tomo",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 103701
+      },
+      "mode": "auto",
+      "jp_exclude": [
+        "トモダチ"
+      ]
+    },
+    {
+      "id": 1094,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ナナカ",
+      "en": "Nanaka",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "mixed",
+      "db_ref": {
+        "base_unit_id": 101301
+      },
+      "voice_id": "nanaka",
+      "mode": "auto"
+    },
+    {
+      "id": 1095,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ニノン",
+      "en": "Ninon",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 103001
+      },
+      "voice_id": "ninon",
+      "mode": "auto"
+    },
+    {
+      "id": 1096,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ネア",
+      "en": "Nea",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 123301
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1097,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ネネカ",
+      "en": "Neneka",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 107001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1098,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ノゾミ",
+      "en": "Nozomi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 102901
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1099,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ハツネ",
+      "en": "Hatsune",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "mixed",
+      "db_ref": {
+        "base_unit_id": 101201
+      },
+      "voice_id": "hatsune",
+      "mode": "auto"
+    },
+    {
+      "id": 1100,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ヒヨリ",
+      "en": "Hiyori",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 100101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1101,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "フィオ",
+      "en": "Fio",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 134001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1102,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "フブキ",
+      "en": "Fubuki",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 130201
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1103,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "プレシア",
+      "en": "Precia",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 126101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1104,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ホマレ",
+      "en": "Homare",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 106701
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1105,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "マコト",
+      "en": "Makoto",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 104301
+      },
+      "voice_id": "makoto",
+      "mode": "auto"
+    },
+    {
+      "id": 1106,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "マツリ",
+      "en": "Matsuri",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 100501
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1107,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "マヒル",
+      "en": "Mahiru",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 103301
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1108,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "マホ",
+      "en": "Maho",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "mixed",
+      "db_ref": {
+        "base_unit_id": 101001
+      },
+      "voice_id": "maho",
+      "mode": "context_gated"
+    },
+    {
+      "id": 1109,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミオ",
+      "en": "Mio",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 112601
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1110,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミサキ",
+      "en": "Misaki",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1111,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミサト",
+      "en": "Misato",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 101501
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1112,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミソギ",
+      "en": "Misogi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 100401
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1113,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミソラ",
+      "en": "Misora",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 118201
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1114,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミツキ",
+      "en": "Mitsuki",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 105101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1115,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミフユ",
+      "en": "Mifuyu",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 104801
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1116,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミホ",
+      "en": "Miho",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 139201
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1117,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミミ",
+      "en": "Mimi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "mixed",
+      "db_ref": {
+        "base_unit_id": 102001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1118,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ミヤコ",
+      "en": "Miyako",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "self_ref_style": "third_person_name",
+      "db_ref": {
+        "base_unit_id": 100701
+      },
+      "voice_id": "miyako",
+      "mode": "auto"
+    },
+    {
+      "id": 1119,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ムイミ",
+      "en": "Muimi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 106101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1120,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "メドゥーサ",
+      "en": "Medusa",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 133601
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1121,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "メリッサ",
+      "en": "Melissa",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "auto"
+    },
+    {
+      "id": 1122,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ヤマト",
+      "en": "Yamato",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 130001
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1123,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ユイ",
+      "en": "Yui",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 100201
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1124,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ユカリ",
+      "en": "Yukari",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 103401
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1125,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ユキノ",
+      "en": "Yukino",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 135801
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1126,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ヨリ",
+      "en": "Yori",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 102201
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1127,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ライラエル",
+      "en": "Lyrael",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 126501
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1128,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ラッキーライラック",
+      "en": "Lucky Lilac",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 141201
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1129,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ラム",
+      "en": "Ram",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 109801
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1130,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "リン",
+      "en": "Rin",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 102601
+      },
+      "mode": "context_gated"
+    },
+    {
+      "id": 1131,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "リンド",
+      "en": "Lind",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 127701
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1132,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ルイズマリー",
+      "en": "Louise Marie",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 132301
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1133,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ルナ",
+      "en": "Luna",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 111401
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1134,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "レム",
+      "en": "Rem",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 109701
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1135,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ワカナ",
+      "en": "Wakana",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 130101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1136,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ヴァイオレット",
+      "en": "Violet",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 133101
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1137,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "ヴァンピィ",
+      "en": "Vampy",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "db_ref": {
+        "base_unit_id": 122301
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1138,
+      "category": "character",
+      "subtype": "npc_name",
+      "jp": "ペテルギウス",
+      "en": "Petelgeuse",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "db_ref": {
+        "unit_ids": [
+          191201
+        ]
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1139,
+      "category": "character",
+      "subtype": "npc_name",
+      "jp": "ドクロ親父",
+      "en": "Skull Father",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "db_ref": {
+        "unit_ids": [
+          403101,
+          403102,
+          403103,
+          427101
+        ]
+      },
+      "mode": "auto"
+    },
+    {
+      "id": 1140,
+      "category": "character",
+      "subtype": "duo_trio_unit",
+      "jp": "アキノ＆サレン",
+      "en": "Akino&Saren",
+      "gender": "F",
+      "pronoun": "they",
+      "number": "plural",
+      "gender_status": "verified",
+      "members": [
+        1045,
+        1078
+      ],
+      "db_ref": {
+        "base_unit_id": 180901
+      },
+      "mode": "auto",
+      "allow_honorific_slot": false
+    },
+    {
+      "id": 1141,
+      "category": "character",
+      "subtype": "duo_trio_unit",
+      "jp": "アン＆グレア",
+      "en": "Anne&Grea",
+      "gender": "F",
+      "pronoun": "they",
+      "number": "plural",
+      "gender_status": "verified",
+      "members": [
+        1054,
+        1070
+      ],
+      "db_ref": {
+        "base_unit_id": 181001
+      },
+      "mode": "auto",
+      "allow_honorific_slot": false
+    },
+    {
+      "id": 1142,
+      "category": "character",
+      "subtype": "duo_trio_unit",
+      "jp": "シズル＆リノ",
+      "en": "Shizuru&Rino",
+      "gender": "F",
+      "pronoun": "they",
+      "number": "plural",
+      "gender_status": "verified",
+      "members": [
+        1080,
+        1038
+      ],
+      "db_ref": {
+        "base_unit_id": 181101
+      },
+      "mode": "auto",
+      "allow_honorific_slot": false
+    },
+    {
+      "id": 1143,
+      "category": "character",
+      "subtype": "duo_trio_unit",
+      "jp": "ハツネ＆シオリ",
+      "en": "Hatsune&Shiori",
+      "gender": "F",
+      "pronoun": "they",
+      "number": "plural",
+      "gender_status": "verified",
+      "members": [
+        1099,
+        1079
+      ],
+      "db_ref": {
+        "base_unit_id": 180701
+      },
+      "mode": "auto",
+      "allow_honorific_slot": false
+    },
+    {
+      "id": 1144,
+      "category": "character",
+      "subtype": "duo_trio_unit",
+      "jp": "ミソギ＆ミミ＆キョウカ",
+      "en": "Misogi&Mimi&Kyouka",
+      "gender": "F",
+      "pronoun": "they",
+      "number": "plural",
+      "gender_status": "verified",
+      "members": [
+        1112,
+        1117,
+        1003
+      ],
+      "db_ref": {
+        "base_unit_id": 180801
+      },
+      "mode": "auto",
+      "allow_honorific_slot": false
+    },
+    {
+      "id": 1145,
+      "category": "character",
+      "subtype": "short_name",
+      "jp": "ネフィ",
+      "en": "Nephi",
+      "entity_id": 1013,
+      "surface_role": "alias",
+      "mode": "auto",
+      "jp_exclude": [
+        "ネフィ＝ネラ",
+        "ネフィ=ネラ"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Nefi",
+        "Nephy"
+      ],
+      "provenance": "Vol.I-F",
+      "notes": "Short name; never expand to Nephi Nela when only ネフィ is present."
+    },
+    {
+      "id": 1146,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "リーザ・フレイヤ",
+      "en": "Liza Freyja",
+      "entity_id": 1020,
+      "surface_role": "alias",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Lisa Freyja",
+        "Liza Freya",
+        "Lisa Freya"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Distinct name form from リーザ・ヴェーダ = Liza Veda."
+    },
+    {
+      "id": 1147,
+      "category": "character",
+      "subtype": "avatar_name",
+      "jp": "リーザ・ヴェーダ",
+      "en": "Liza Veda",
+      "entity_id": 1020,
+      "surface_role": "alias",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Lisa Veda"
+      ],
+      "provenance": "Vol.I-F",
+      "notes": "Preserve Veda; do not interchange with Liza Freyja."
+    },
+    {
+      "id": 1148,
+      "category": "character",
+      "subtype": "real_world_given_name",
+      "jp": "空花",
+      "en": "Kuuka",
+      "entity_id": 1002,
+      "surface_role": "alias",
+      "mode": "auto",
+      "jp_exclude": [
+        "遠見空花"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Kuka"
+      ],
+      "provenance": "Vol.I",
+      "notes": "Real-world given name; do not expand to full name."
+    },
+    {
+      "id": 1149,
+      "category": "character",
+      "subtype": "real_world_full_name",
+      "jp": "遠見空花",
+      "en": "Kuuka Tomi",
+      "entity_id": 1002,
+      "surface_role": "alias",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Tomi Kuuka",
+        "Kuka Tomi",
+        "Tomi Kuka"
+      ],
+      "provenance": "Vol.I-F",
+      "notes": "Explicit Ballot F approval of given-name-first full-name order."
+    },
+    {
+      "id": 1150,
+      "category": "character",
+      "subtype": "real_world_given_name",
+      "jp": "斜",
+      "en": "Nana",
+      "entity_id": 1016,
+      "surface_role": "alias",
+      "mode": "context_gated",
+      "jp_exclude": [
+        "角野斜",
+        "斜め",
+        "傾斜"
+      ],
+      "enforce": "warning",
+      "avoid": [
+        "Naana"
+      ],
+      "provenance": "Vol.I-F",
+      "notes": "Real-world given name; distinct from avatar ナーナ = Naana."
+    },
+    {
+      "id": 1151,
+      "category": "character",
+      "subtype": "real_world_full_name",
+      "jp": "角野斜",
+      "en": "Nana Kadono",
+      "entity_id": 1016,
+      "surface_role": "alias",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Kadono Nana",
+        "Naana Kadono",
+        "Kadono Naana"
+      ],
+      "provenance": "Vol.I-F",
+      "notes": "Real-world full name; given name first. Do not replace surname-only references."
+    },
+    {
+      "id": 1152,
+      "category": "character",
+      "subtype": "real_world_given_name",
+      "jp": "莉々",
+      "en": "Riri",
+      "entity_id": 1005,
+      "surface_role": "alias",
+      "mode": "auto",
+      "enforce": "error",
+      "avoid": [
+        "Lily",
+        "Lili"
+      ],
+      "provenance": "Vol.I-F",
+      "notes": "Real-world given name; same English form as リリ = Riri."
+    },
+    {
+      "id": 1153,
+      "category": "character",
+      "subtype": "real_world_full_name",
+      "jp": "千里真那",
+      "en": "Mana Senri",
+      "entity_id": 1041,
+      "surface_role": "alias",
+      "mode": "auto",
+      "provenance": "Fan-TL",
+      "notes": "Real-world full name of Kaiser Insight; distinct from game resource マナ (Mana)."
+    },
+    {
+      "id": 1154,
+      "category": "character",
+      "subtype": "real_world_full_name",
+      "jp": "虹村雪",
+      "en": "Yuki Nijimura",
+      "entity_id": 1027,
+      "surface_role": "alias",
+      "mode": "auto",
+      "provenance": "Fan-TL",
+      "notes": "Real-world full name of Yuki (Weissflügel); distinct from protagonist Yuuki."
+    },
+    {
+      "id": 1155,
+      "category": "character",
+      "subtype": "real_world_given_name",
+      "jp": "雪",
+      "en": "Yuki",
+      "entity_id": 1027,
+      "surface_role": "alias",
+      "mode": "context_gated",
+      "jp_exclude": [
+        "虹村雪",
+        "雪女",
+        "吹雪",
+        "大雪",
+        "積雪",
+        "雪だるま",
+        "粉雪",
+        "初雪",
+        "小雪"
+      ],
+      "provenance": "Fan-TL",
+      "notes": "Single-kanji real-world given name; context-gated due to collision with common noun 'snow'."
+    },
+    {
+      "id": 1156,
+      "category": "character",
+      "subtype": "real_world_given_name",
+      "jp": "晶",
+      "en": "Akira",
+      "entity_id": 1030,
+      "surface_role": "alias",
+      "mode": "context_gated",
+      "jp_exclude": [
+        "結晶",
+        "水晶",
+        "液晶"
+      ],
+      "provenance": "Fan-TL",
+      "notes": "Real-world given name of Labyrista (#906802); context-gated due to kanji compound collisions."
+    },
+    {
+      "id": 1157,
+      "category": "character",
+      "subtype": "npc_role",
+      "jp": "主人公",
+      "en": "Protagonist",
+      "entity_id": 1026,
+      "surface_role": "alias",
+      "mode": "context_gated",
+      "provenance": "Fan-TL",
+      "notes": "Non-playable protagonist label (#191501-#191701, #900001-#900003)."
+    },
+    {
+      "id": 2001,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "主さま",
+      "aliases_jp": [
+        "主様"
+      ],
+      "en": "Aruji-sama",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "warning",
+      "avoid": [
+        "My Lord",
+        "Sir"
+      ],
+      "speaker_hint": "Kokkoro",
+      "provenance": "Vol.II-A",
+      "notes": "Explicit spelling overrides default macron conventions; verify JP context before flagging generic Lord/Master.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2002,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士くん",
+      "aliases_jp": [
+        "騎士クン"
+      ],
+      "en": "Kishi-kun",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Knight-kun"
+      ],
+      "speaker_hint": "Yui, Hiyori, Eris, Aira and others",
+      "provenance": "Vol.II-A",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2003,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士さん",
+      "en": "Kishi-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Knight-san",
+        "Mr. Knight"
+      ],
+      "speaker_hint": "Tsumugi, Misora, Lind and others",
+      "provenance": "Vol.II-A",
+      "notes": "Preserve distinction between 騎士さん (Kishi-san) and ナイトさん (Naito-san).",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2004,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "弟くん",
+      "en": "Otouto-kun",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "speaker_hint": "Shizuru",
+      "provenance": "Vol.II-A",
+      "notes": "Explicit spelling overrides default macron conventions.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2005,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "王子はん",
+      "en": "Ouji-han",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "speaker_hint": "Maho",
+      "provenance": "Vol.II-A",
+      "notes": "Explicit spelling overrides default macron conventions.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2006,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "助手くん",
+      "en": "Assistant-kun",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Joshu-kun",
+        "Watson"
+      ],
+      "speaker_hint": "Kasumi",
+      "provenance": "Vol.II-A",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2007,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "へんたいふしんしゃさん",
+      "en": "Hentai Fushinsha-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Suspicious Creep",
+        "Suspicious Pervert",
+        "Perverted Suspicious Person-san"
+      ],
+      "speaker_hint": "Kyouka",
+      "provenance": "Vol.II-A",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2008,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "ヒデサイ",
+      "en": "Hide-sai",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Hidesai"
+      ],
+      "speaker_hint": "Suzuna",
+      "provenance": "Vol.II-A",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2009,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "ドSさん",
+      "en": "Do-S-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Mr. Sadist",
+        "Mr. Super-Sadist",
+        "Sadist-san"
+      ],
+      "speaker_hint": "Kuuka",
+      "provenance": "Vol.II-A",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2010,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "ナイトさん",
+      "en": "Naito-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Knight-san"
+      ],
+      "speaker_hint": "Croce",
+      "provenance": "Vol.II-A",
+      "notes": "Preserve distinction from 騎士さん (Kishi-san).",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2011,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "ヒーローさん",
+      "en": "Hero-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "warning",
+      "avoid": [
+        "Mr. Hero"
+      ],
+      "speaker_hint": "Kururu",
+      "provenance": "Vol.II-A",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2012,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "ザコお兄さん",
+      "en": "Loser Onii-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "speaker_hint": "Fubuki",
+      "provenance": "Vol.II-A",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2013,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ペコ",
+      "en": "Peco",
+      "mode": "context_gated",
+      "allow_honorific_slot": true,
+      "jp_exclude": [
+        "ペコリーヌ",
+        "ペコペコ",
+        "ペコさん",
+        "ペコちゃん"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Peko"
+      ],
+      "provenance": "Vol.II-B",
+      "notes": "Preserve Peco-san / Peco-chan as distinct honorific forms.",
+      "entity_id": 1028,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2014,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ノウェム",
+      "en": "Noemu",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "enforce": "error",
+      "avoid": [
+        "Novem"
+      ],
+      "provenance": "Vol.II-B",
+      "entity_id": 1119,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2015,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ぷうきち",
+      "en": "Puukichi",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "enforce": "error",
+      "avoid": [
+        "Pukichi"
+      ],
+      "provenance": "Vol.II-B",
+      "target_hint": "Ayane's bear",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2016,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "バカナ姉",
+      "en": "Stupid Sister",
+      "enforce": "warning",
+      "avoid": [
+        "Bakana-nee"
+      ],
+      "speaker_hint": "Fubuki",
+      "provenance": "Vol.II-B",
+      "entity_id": 1135,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2017,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "姉貴",
+      "en": "Aneki",
+      "mode": "context_gated",
+      "allow_honorific_slot": true,
+      "provenance": "Vol.II-B",
+      "notes": "Older-sister address; do not blindly replace unrelated generic family words.",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified"
+    },
+    {
+      "id": 2018,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "シュテッヒパルム",
+      "en": "Stechpalm",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "provenance": "Vol.II-B",
+      "entity_id": 1055,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2019,
+      "category": "nickname",
+      "subtype": "title",
+      "jp": "迷宮女王",
+      "en": "Queen Labyrinth",
+      "enforce": "error",
+      "avoid": [
+        "Labyrinth Queen"
+      ],
+      "provenance": "Vol.II-B",
+      "entity_id": 1030,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2020,
+      "category": "nickname",
+      "subtype": "title",
+      "jp": "誓約女君",
+      "en": "Regina Geas",
+      "provenance": "Vol.II-B",
+      "entity_id": 1032,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2021,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "オニギリちゃん",
+      "en": "Onigiri-chan",
+      "provenance": "Vol.II-B",
+      "notes": "Mascot target identity pending.",
+      "target_hint": "Mascot",
+      "gender": "U",
+      "pronoun": "it",
+      "gender_status": "unverified"
+    },
+    {
+      "id": 2022,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ノゾミン",
+      "en": "Nozomin",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "speaker_hint": "Fans / Nozomi",
+      "provenance": "Vol.II-C",
+      "entity_id": 1098,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2023,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ルイちゃん",
+      "en": "Lou-chan",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "warning",
+      "avoid": [
+        "Rui-chan",
+        "Louis-chan",
+        "Rui",
+        "Louie"
+      ],
+      "speaker_hint": "Sono / Iroha",
+      "provenance": "Vol.II-C",
+      "notes": "Distinct identity from ルゥちゃん (Lou, Manaria); keep separate JP keys.",
+      "entity_id": 1132,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2024,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ルゥちゃん",
+      "en": "Lou-chan",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "jp_exclude": [
+        "ルゥちゃんさん"
+      ],
+      "enforce": "warning",
+      "avoid": [
+        "Luu-chan",
+        "Ruu-chan"
+      ],
+      "provenance": "Vol.II-C",
+      "notes": "Distinct identity from ルイちゃん (Louise Marie).",
+      "entity_id": 1015,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2025,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "アユアユ",
+      "en": "Ayu-Ayu",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "enforce": "error",
+      "avoid": [
+        "AyuAyu",
+        "Ayuu Ayuu",
+        "Ayu ayuu"
+      ],
+      "speaker_hint": "Inori",
+      "provenance": "Vol.II-C",
+      "entity_id": 1050,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2026,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "カヤぴぃ",
+      "en": "Kaya-pii",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "enforce": "error",
+      "avoid": [
+        "Kayapii",
+        "Kaya-P",
+        "Kaya-pi"
+      ],
+      "speaker_hint": "Inori",
+      "provenance": "Vol.II-C",
+      "entity_id": 1068,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2027,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "シオリン",
+      "aliases_jp": [
+        "しおりん"
+      ],
+      "en": "Shiorin",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "speaker_hint": "Hatsune",
+      "provenance": "Vol.II-C",
+      "entity_id": 1079,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2028,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "シオシオ",
+      "en": "Shio-shio",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "enforce": "error",
+      "avoid": [
+        "Shioshio",
+        "Shishio"
+      ],
+      "speaker_hint": "Mahiru",
+      "provenance": "Vol.II-C",
+      "entity_id": 1079,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2029,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "リンリン",
+      "en": "Rin-rin",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "enforce": "error",
+      "avoid": [
+        "Rinrin"
+      ],
+      "speaker_hint": "Mahiru",
+      "provenance": "Vol.II-C",
+      "entity_id": 1130,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2030,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "リマリマ",
+      "en": "Lima-lima",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "enforce": "error",
+      "avoid": [
+        "Rimarima",
+        "Rima-rima",
+        "Lima-Lima"
+      ],
+      "speaker_hint": "Mahiru",
+      "provenance": "Vol.II-C",
+      "entity_id": 1024,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2031,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "パイセン",
+      "en": "Paisen",
+      "provenance": "Vol.II-C",
+      "entity_id": 1033,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2032,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ユニちゃん先輩",
+      "en": "Yuni-chan-senpai",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Yuni-chan's senior"
+      ],
+      "speaker_hint": "Chieru",
+      "provenance": "Vol.II-C",
+      "entity_id": 1033,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2033,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ホムちゃん",
+      "en": "Homu-chan",
+      "mode": "context_gated",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Hom-chan"
+      ],
+      "speaker_hint": "Iroha",
+      "provenance": "Vol.II-C",
+      "target_hint": "Homunculus",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified"
+    },
+    {
+      "id": 2034,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ヤマ姉",
+      "en": "Yama-nee",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "enforce": "error",
+      "avoid": [
+        "Yamane",
+        "Yama-sis"
+      ],
+      "speaker_hint": "Fubuki",
+      "provenance": "Vol.II-C",
+      "entity_id": 1122,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2035,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ムダ毛ワニ",
+      "en": "Scruffy Croc",
+      "jp_exclude": [
+        "ハイパームダ毛ワニ"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Hairy Croc",
+        "Useless Crocodile"
+      ],
+      "speaker_hint": "Fubuki",
+      "provenance": "Vol.II-C",
+      "target_hint": "Mad Joe",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2036,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "むっつりメイデン",
+      "en": "Closet-Perv Maiden",
+      "enforce": "error",
+      "avoid": [
+        "Deviant Damsel",
+        "Sulky Maiden"
+      ],
+      "speaker_hint": "Kariza",
+      "provenance": "Vol.II-C",
+      "notes": "Contextual Alter Maiden teasing reference; do not apply to unrelated dialogue.",
+      "entity_id": 1005,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2037,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "カガミ様",
+      "en": "Kagami-sama",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Mr. Kagami"
+      ],
+      "speaker_hint": "Fans",
+      "provenance": "Vol.II-C",
+      "target_hint": "Kagami",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2038,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "カリザきゅん",
+      "en": "Kariza-kyun",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Kariza-kun"
+      ],
+      "provenance": "Vol.II-C",
+      "entity_id": 1037,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2039,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ダイコンさん",
+      "en": "Daikon-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "provenance": "Vol.II-C",
+      "notes": "Deliberate name joke directed at Daigo.",
+      "target_hint": "Daigo",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2040,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士きゅん",
+      "en": "Kishi-kyun",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Knight-kyun"
+      ],
+      "speaker_hint": "Nea",
+      "provenance": "Vol.II-D",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2041,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士くーん",
+      "aliases_jp": [
+        "騎士クーン"
+      ],
+      "en": "Kishi-kuuun",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "provenance": "Vol.II-D",
+      "notes": "Retain approved expressive elongation.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2042,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士殿",
+      "en": "Kishi-dono",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "jp_exclude": [
+        "騎士殿さん",
+        "騎士殿さーん",
+        "騎士殿さ～ん",
+        "騎士殿さ〜ん"
+      ],
+      "enforce": "warning",
+      "avoid": [
+        "Lord Knight",
+        "Lord Kishi",
+        "Mr. Kishi-dono"
+      ],
+      "speaker_hint": "Nephi Nela and others",
+      "provenance": "Vol.II-D",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2043,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士さーん",
+      "aliases_jp": [
+        "騎士さ～ん",
+        "騎士さ〜ん"
+      ],
+      "en": "Kishi-saaan",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "warning",
+      "avoid": [
+        "Knight-saaan"
+      ],
+      "provenance": "Vol.II-D",
+      "notes": "Retain approved expressive elongation.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2044,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士さま",
+      "aliases_jp": [
+        "騎士様"
+      ],
+      "en": "Kishi-sama",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "warning",
+      "avoid": [
+        "Lord Knight",
+        "noble knight"
+      ],
+      "speaker_hint": "Arachne, Aglaia, Violet and others",
+      "provenance": "Vol.II-D",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2045,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士さ",
+      "en": "Kishi-sa",
+      "mode": "context_gated",
+      "allow_honorific_slot": false,
+      "jp_exclude": [
+        "騎士さん",
+        "騎士さま",
+        "騎士様",
+        "騎士さーん",
+        "騎士さ～ん",
+        "騎士さ〜ん"
+      ],
+      "speaker_hint": "Yukino",
+      "provenance": "Vol.II-D",
+      "notes": "Verify short-form context even after excluding longer forms.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2046,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士氏",
+      "en": "Kishi-shi",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Master Knight",
+        "Kishishi",
+        "Mr. Knight"
+      ],
+      "speaker_hint": "Grace",
+      "provenance": "Vol.II-D",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2047,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士ちゃん",
+      "en": "Kishi-chan",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Knight-chan"
+      ],
+      "speaker_hint": "Naana",
+      "provenance": "Vol.II-D",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2048,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士殿さん",
+      "aliases_jp": [
+        "騎士殿さ～ん",
+        "騎士殿さーん",
+        "騎士殿さ〜ん"
+      ],
+      "en": "Kishi-dono-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Lord Kishi-san",
+        "Lord Knight-san"
+      ],
+      "speaker_hint": "Mia (ミーア)",
+      "provenance": "Vol.II-D",
+      "notes": "Preserve approved double honorific.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2049,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士しゃん",
+      "en": "Kishi-shan",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Knight-shan"
+      ],
+      "speaker_hint": "Lului",
+      "provenance": "Vol.II-D",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2050,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士公",
+      "en": "Little-Kishi",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "warning",
+      "avoid": [
+        "Brat Knight",
+        "Kishi-kō",
+        "Sir Knight"
+      ],
+      "speaker_hint": "Satsuki, Gold Ship",
+      "provenance": "Vol.II-D",
+      "notes": "Approved for Satsuki and Gold Ship; do not generalize to unverified speakers.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2051,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士のひと",
+      "en": "Kishi-Person",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "warning",
+      "avoid": [
+        "Knight guy",
+        "Person-Kishi"
+      ],
+      "speaker_hint": "Anemone (and verified uses)",
+      "provenance": "Vol.II-D",
+      "notes": "The Wurm bond-file speaker remains unconfirmed.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2052,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "騎士",
+      "en": "Kishi",
+      "mode": "context_gated",
+      "allow_honorific_slot": false,
+      "speaker_hint": "Lyrael and others (personal address only)",
+      "provenance": "Vol.II-D",
+      "notes": "Personal address to protagonist ONLY; never convert generic knight, ranks, guilds, or classes.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2053,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "モネ",
+      "en": "Mone",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "jp_exclude": [
+        "アネモネ",
+        "モネちゃん"
+      ],
+      "provenance": "Vol.II-E",
+      "entity_id": 1048,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2054,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "モネちゃん",
+      "en": "Mone-chan",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "provenance": "Vol.II-E",
+      "entity_id": 1048,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2055,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ネラちゃん",
+      "en": "Nella-chan",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Nela-chan"
+      ],
+      "provenance": "Vol.II-E",
+      "notes": "Explicit nickname exception; full name remains Nephi Nela.",
+      "entity_id": 1013,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2056,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ほーちゃん",
+      "en": "Ho-chan",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Ho-oh-chan"
+      ],
+      "provenance": "Vol.II-E",
+      "entity_id": 1014,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2057,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ちえるん",
+      "en": "Chierun",
+      "mode": "auto",
+      "allow_honorific_slot": true,
+      "enforce": "error",
+      "avoid": [
+        "Cheeru"
+      ],
+      "provenance": "Vol.II-E",
+      "notes": "Distinct from elongated catchphrase ちぇるーん = Chierun~.",
+      "entity_id": 1034,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2058,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ポポじい",
+      "en": "Grandpa Popo",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "jp_exclude": [
+        "ポポじいさん",
+        "ポポおじいさん"
+      ],
+      "enforce": "error",
+      "avoid": [
+        "Uncle Popo",
+        "Gramps Popo",
+        "Pops"
+      ],
+      "provenance": "Vol.II-E",
+      "notes": "Exclude longer ポポじいさん. Pops is source-key-scoped to ポポじい only.",
+      "target_hint": "Popo",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2059,
+      "category": "nickname",
+      "subtype": "title",
+      "jp": "歩く竜巻",
+      "en": "Living Storm",
+      "enforce": "error",
+      "avoid": [
+        "Walking tornadoes"
+      ],
+      "provenance": "Vol.II-E",
+      "entity_id": 1055,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2060,
+      "category": "nickname",
+      "subtype": "title",
+      "jp": "金色の疾風",
+      "en": "Golden Gale",
+      "avoid": [
+        "golden gust of wind"
+      ],
+      "provenance": "Vol.II-E",
+      "entity_id": 1035,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2061,
+      "category": "nickname",
+      "subtype": "title",
+      "jp": "鋼の聖女",
+      "en": "Steel Saint",
+      "provenance": "Vol.II-E",
+      "target_hint": "Sister Maria",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2062,
+      "category": "nickname",
+      "subtype": "title",
+      "jp": "水流のレビアタン",
+      "en": "Leviathan of the Water Current",
+      "provenance": "Vol.II-E",
+      "entity_id": 1088,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2063,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ゾゾミノンノ君",
+      "en": "Zozominonno-kun",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "speaker_hint": "Yuni",
+      "provenance": "Vol.II-E",
+      "notes": "Preserve deliberate comedic misnaming; do not normalize to Nozomin.",
+      "entity_id": 1098,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2064,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ルゥちゃんさん",
+      "en": "Lou-chan-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "provenance": "Vol.II-E",
+      "notes": "Retain layered honorific; refers to Lou (Manaria), not Louise Marie.",
+      "entity_id": 1015,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2065,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "なーちゃん",
+      "en": "Na-chan",
+      "mode": "context_gated",
+      "allow_honorific_slot": false,
+      "avoid": [
+        "Naa-chan"
+      ],
+      "speaker_hint": "Arachne",
+      "provenance": "Vol.II-E",
+      "notes": "Only for Arachne addressing Naana; do not generalize across other characters.",
+      "entity_id": 1016,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2066,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "あーちゃん",
+      "en": "A-chan",
+      "mode": "context_gated",
+      "allow_honorific_slot": false,
+      "avoid": [
+        "Aa-chan"
+      ],
+      "speaker_hint": "Naana",
+      "provenance": "Vol.II-E",
+      "notes": "Only for Naana addressing Arachne; do not generalize across other characters.",
+      "entity_id": 1051,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2067,
+      "category": "nickname",
+      "subtype": "kinship",
+      "jp": "お兄ちゃん",
+      "aliases_jp": [
+        "おにいちゃん"
+      ],
+      "en": "Onii-chan",
+      "enforce": "warning",
+      "avoid": [
+        "Big Brother",
+        "Big Bro",
+        "Bro",
+        "Oniichan"
+      ],
+      "speaker_hint": "Rino / Mimi / others",
+      "provenance": "Fan-TL",
+      "notes": "Preserve romaji in vocative address; exclude descriptive biological-brother contexts and official episode titles.",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2068,
+      "category": "nickname",
+      "subtype": "kinship",
+      "jp": "お姉ちゃん",
+      "en": "Onee-chan",
+      "speaker_hint": "Shizuru (self-reference) / others",
+      "provenance": "Fan-TL",
+      "notes": "Shizuru frequently refers to herself in third person as Onee-chan.",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2069,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "お嬢様",
+      "en": "Ojou-sama",
+      "speaker_hint": "Suzume",
+      "provenance": "Fan-TL",
+      "notes": "Preserve devoted maid register (alt: Milady where established).",
+      "entity_id": 1078,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2070,
+      "category": "nickname",
+      "subtype": "catchphrase",
+      "jp": "やばいですね☆",
+      "en": "Yabai desu ne☆ / That's crazy, isn't it☆",
+      "speaker_hint": "Pecorine",
+      "provenance": "Fan-TL",
+      "notes": "Always keep the ☆ symbol.",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2071,
+      "category": "nickname",
+      "subtype": "catchphrase",
+      "jp": "ちぇるーん",
+      "en": "Chierun~",
+      "enforce": "error",
+      "avoid": [
+        "Chelloon"
+      ],
+      "speaker_hint": "Chieru",
+      "provenance": "Fan-TL",
+      "notes": "Signature Chieru catchphrase.",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2072,
+      "category": "nickname",
+      "subtype": "catchphrase",
+      "jp": "ユニちゃんズ",
+      "en": "Yuni-chan's",
+      "enforce": "error",
+      "avoid": [
+        "Uni's"
+      ],
+      "speaker_hint": "Yuni",
+      "provenance": "Fan-TL",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2073,
+      "category": "nickname",
+      "subtype": "catchphrase",
+      "jp": "ごめんユイ",
+      "en": "Gomen Yui",
+      "speaker_hint": "Makoto / fandom meme",
+      "provenance": "Fan-TL",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2074,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "リザ公",
+      "en": "Liza",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Duchess Lisa"
+      ],
+      "speaker_hint": "Satsuki",
+      "provenance": "Audit-02",
+      "notes": "Satsuki's rough familiar address; never render 公 as Duchess.",
+      "entity_id": 1020,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2075,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "グレ公",
+      "en": "Gre",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Duchess Gre",
+        "Duchess Grace"
+      ],
+      "speaker_hint": "Satsuki",
+      "provenance": "Audit-02",
+      "notes": "Satsuki's rough shortened nickname for Grace; never render 公 as Duchess.",
+      "entity_id": 1071,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2076,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "馬ボーン",
+      "en": "Lowborn",
+      "enforce": "warning",
+      "avoid": [
+        "Slave-born"
+      ],
+      "speaker_hint": "Kanon",
+      "provenance": "Audit-02",
+      "notes": "Default for Kanon's pun on 馬の骨. Preserve deliberate horse/bone wordplay contextually on Arc 3 Ch 6 Ep 1 and Quest N80-9; review Title.txt 終身名誉馬ボーン separately.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2077,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ポポじいさん",
+      "aliases_jp": [
+        "ポポおじいさん"
+      ],
+      "en": "Grandpa Popo",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "error",
+      "avoid": [
+        "Uncle Popo",
+        "Old man Popo",
+        "Popo grandpa"
+      ],
+      "provenance": "Audit-02",
+      "target_hint": "Popo",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2078,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "おじちゃん",
+      "en": "Uncle",
+      "enforce": "warning",
+      "avoid": [
+        "Mister"
+      ],
+      "speaker_hint": "Iroha",
+      "provenance": "Audit-02",
+      "notes": "Iroha's recurring joke pairing Yuuki with Aunt Sono; do not apply to unrelated generic NPCs.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2079,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ソノおばちゃん",
+      "en": "Aunt Sono",
+      "speaker_hint": "Iroha",
+      "provenance": "Audit-02",
+      "notes": "Consistent with Iroha calling Yuuki Uncle; do not generalize bare おばちゃん.",
+      "entity_id": 1088,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2080,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "ダーリン",
+      "en": "Darling",
+      "speaker_hint": "Louise Marie",
+      "provenance": "Audit-02",
+      "notes": "Louise Marie addressing Yuuki; exclude NPC couples and Nea's UB Slimy Darling♡.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2081,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ハイパームダ毛ワニ",
+      "en": "Hyper Scruffy Croc",
+      "enforce": "error",
+      "avoid": [
+        "Hyper-useless Crocodile"
+      ],
+      "speaker_hint": "Fubuki",
+      "provenance": "Audit-02",
+      "target_hint": "Mad Joe",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified"
+    },
+    {
+      "id": 2082,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ペコさん",
+      "en": "Peco-san",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "warning",
+      "speaker_hint": "Yuuki, Hiyori, Miho (GuP) and others",
+      "provenance": "Audit-02",
+      "notes": "Preserve -san honorific per Ballot B.",
+      "entity_id": 1028,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2083,
+      "category": "nickname",
+      "subtype": "nickname",
+      "jp": "ペコちゃん",
+      "en": "Peco-chan",
+      "mode": "auto",
+      "allow_honorific_slot": false,
+      "enforce": "warning",
+      "speaker_hint": "Nea, Naana and others",
+      "provenance": "Audit-02",
+      "notes": "Preserve -chan honorific per Ballot B.",
+      "entity_id": 1028,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2084,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "ショーグン",
+      "en": "Shogun",
+      "mode": "context_gated",
+      "allow_honorific_slot": false,
+      "jp_exclude": [
+        "ショーグン道中記"
+      ],
+      "speaker_hint": "Ninon",
+      "provenance": "Audit-02",
+      "notes": "Includes Yuuki Shogun role-play (ショーグン様 in NYMonikaStories.txt); excludes event title ショーグン道中記.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2085,
+      "category": "nickname",
+      "subtype": "kinship",
+      "jp": "にいちゃん",
+      "en": "Nii-chan",
+      "jp_exclude": [
+        "おにいちゃん"
+      ],
+      "enforce": "warning",
+      "avoid": [
+        "Big Bro",
+        "Bro",
+        "Big Brother"
+      ],
+      "speaker_hint": "Misogi and others",
+      "provenance": "Audit-02",
+      "notes": "Preserve romaji Nii-chan in vocative address; exclude descriptive biological-brother contexts.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2086,
+      "category": "nickname",
+      "subtype": "kinship",
+      "jp": "兄様",
+      "en": "Nii-sama",
+      "enforce": "warning",
+      "avoid": [
+        "Brother",
+        "Big Brother"
+      ],
+      "speaker_hint": "Riri",
+      "provenance": "Audit-02",
+      "notes": "Riri's formal address to Yuuki; preserve romaji Nii-sama.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2087,
+      "category": "nickname",
+      "subtype": "kinship",
+      "jp": "お兄さん",
+      "en": "Onii-san",
+      "jp_exclude": [
+        "ザコお兄さん"
+      ],
+      "enforce": "warning",
+      "avoid": [
+        "Big Brother",
+        "Big Bro",
+        "Bro"
+      ],
+      "speaker_hint": "Quria and others",
+      "provenance": "Audit-02",
+      "notes": "Preserve romaji Onii-san in vocative address; exclude descriptive family/stranger contexts.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2088,
+      "category": "nickname",
+      "subtype": "kinship",
+      "jp": "お兄",
+      "en": "Onii",
+      "jp_exclude": [
+        "お兄ちゃん",
+        "お兄さん",
+        "お兄様"
+      ],
+      "enforce": "warning",
+      "avoid": [
+        "Big Bro",
+        "Bro",
+        "Big Brother"
+      ],
+      "speaker_hint": "Precia",
+      "provenance": "Audit-02",
+      "notes": "Precia's short vocative address; do not expand to Onii-chan or Onii-san.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 3001,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "美食殿",
       "en": "Gourmet Guild",
-      "avoid": [],
-      "enforce": "advisory",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
       "notes": "Keep consistent across UI and profile files."
     },
     {
+      "id": 3002,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "トゥインクルウィッシュ",
       "en": "Twinkle Wish",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3003,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "リトルリリカル",
       "en": "Little Lyrical",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3004,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "サレンディア救護院",
       "en": "Sarendia Orphanage",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3005,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "ラビリンス",
       "en": "Labyrinth",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3006,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "トワイライトキャラバン",
       "en": "Twilight Caravan",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3007,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "悪魔偽王国軍（ディアボロス）",
-      "aliases_jp": ["悪魔偽王国軍", "ディアボロス"],
+      "aliases_jp": [
+        "悪魔偽王国軍",
+        "ディアボロス"
+      ],
       "en": "Diabolos",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3008,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "自警団（カォン）",
-      "aliases_jp": ["カォン"],
+      "aliases_jp": [
+        "カォン"
+      ],
       "en": "Caon",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3009,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "メルクリウス財団",
       "en": "Mercurius Foundation",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3010,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "フォレスティエ",
       "en": "Forestier",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3011,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "カルミナ",
       "en": "Carmina",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3012,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "ヴァイスフリューゲル　ランドソル支部",
-      "aliases_jp": ["ヴァイスフリューゲル ランドソル支部", "ヴァイスフリューゲル"],
+      "aliases_jp": [
+        "ヴァイスフリューゲル ランドソル支部",
+        "ヴァイスフリューゲル"
+      ],
       "en": "Weissflügel Landosol Branch",
-      "avoid": [],
-      "enforce": "advisory",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
       "notes": "DB unit_profile uses full-width space (\\u3000)."
     },
     {
+      "id": 3013,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "ルーセント学院",
       "en": "Lucent Academy",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3014,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "王宮騎士団（NIGHTMARE）",
-      "aliases_jp": ["王宮騎士団ーNIGHTMAREー"],
+      "aliases_jp": [
+        "王宮騎士団ーNIGHTMAREー"
+      ],
       "en": "Nightmare",
-      "avoid": [],
-      "enforce": "advisory",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
       "notes": "Title Case canonical form. Deferred post-glossary follow-up: planned ruby 'Royal Palace Knights' (not active yet)."
     },
     {
+      "id": 3015,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "牧場（エリザベスパーク）",
-      "aliases_jp": ["エリザベスパーク"],
+      "aliases_jp": [
+        "エリザベスパーク"
+      ],
       "en": "Elizabeth Park",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3016,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "聖テレサ女学院（なかよし部）",
-      "aliases_jp": ["なかよし部"],
+      "aliases_jp": [
+        "なかよし部"
+      ],
       "en": "Friendship Club",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3017,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "ドラゴンズネスト",
       "en": "Dragon's Nest",
-      "avoid": [],
-      "enforce": "advisory",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
       "notes": "Keep apostrophe; validators use apostrophe-safe boundaries."
     },
     {
+      "id": 3018,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "レイジ・レギオン",
-      "aliases_jp": ["レイジレギオン"],
+      "aliases_jp": [
+        "レイジレギオン"
+      ],
       "en": "Rage Legion",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3019,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "アルターメイデン",
       "en": "Alter Maiden",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3020,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "アルケス錬金堂",
       "en": "Alces Atelier",
-      "avoid": ["Alkes Atelier"],
-      "enforce": "warning"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "enforce": "warning",
+      "avoid": [
+        "Alkes Atelier"
+      ]
     },
     {
+      "id": 3021,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "リッチモンド商工会",
       "en": "Richmond Commerce Association",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3022,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "バンディ・シスターズ",
       "en": "Bandy Sisters",
-      "avoid": ["Bandit Sisters", "Bandi Sisters"],
-      "enforce": "warning"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "enforce": "warning",
+      "avoid": [
+        "Bandit Sisters",
+        "Bandi Sisters"
+      ]
     },
     {
+      "id": 3023,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "ジオ・テオゴニア",
       "en": "Gio Teogonia",
-      "avoid": ["Geo Teogonia"],
-      "enforce": "warning"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "enforce": "warning",
+      "avoid": [
+        "Geo Teogonia"
+      ]
     },
     {
+      "id": 3024,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "ニュージェネレーションズ",
       "en": "New Generations",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 3025,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "フォレスティエ、牧場（エリザベスパーク）",
       "en": "Forestier, Elizabeth Park",
-      "avoid": [],
-      "enforce": "advisory",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
       "notes": "Dual-guild entry in unit_profile."
     },
     {
+      "id": 3026,
+      "category": "guild",
+      "subtype": "guild",
       "jp": "メルクリウス財団、サレンディア救護院",
       "en": "Mercurius Foundation, Sarendia Orphanage",
-      "avoid": [],
-      "enforce": "advisory",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
       "notes": "Dual-guild entry in unit_profile."
-    }
-  ],
-  "terms": [
+    },
     {
+      "id": 4001,
+      "category": "term",
+      "subtype": "location",
       "jp": "ランドソル",
       "en": "Landosol",
-      "kind": "location",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 4002,
+      "category": "term",
+      "subtype": "location",
       "jp": "アストライア大陸",
       "en": "Astraea Continent",
-      "kind": "location",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 4003,
+      "category": "term",
+      "subtype": "location",
       "jp": "ジオ・ゲヘナ",
       "en": "Gio Gehenna",
-      "kind": "location",
-      "avoid": ["Geo Gehenna"],
-      "enforce": "warning"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "enforce": "warning",
+      "avoid": [
+        "Geo Gehenna"
+      ]
     },
     {
+      "id": 4004,
+      "category": "term",
+      "subtype": "location",
       "jp": "ジオ・ニヴルヘル",
       "en": "Gio Nivlhel",
-      "kind": "location",
-      "avoid": ["Geo Nivlhel"],
-      "enforce": "warning"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "enforce": "warning",
+      "avoid": [
+        "Geo Nivlhel"
+      ]
     },
     {
+      "id": 4005,
+      "category": "term",
+      "subtype": "world",
       "jp": "プリンセスナイト",
       "en": "Princess Knight",
-      "kind": "world",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 4006,
+      "category": "term",
+      "subtype": "world",
       "jp": "七冠",
       "en": "Seven Crowns",
-      "kind": "world",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "they",
+      "number": "plural",
+      "gender_status": "verified"
     },
     {
+      "id": 4007,
+      "category": "term",
+      "subtype": "mechanic",
       "jp": "ユニオンバースト",
       "en": "Union Burst",
-      "kind": "mechanic",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 4008,
+      "category": "term",
+      "subtype": "world",
       "jp": "シャドウ",
       "en": "Shadow",
-      "kind": "world",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 4009,
+      "category": "term",
+      "subtype": "mechanic",
       "jp": "マナ",
       "en": "Mana",
-      "kind": "mechanic",
-      "avoid": [],
-      "enforce": "advisory",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
       "notes": "Distinguish game resource Mana from the real-world person 千里真那 (Mana Senri)."
     },
     {
+      "id": 4010,
+      "category": "term",
+      "subtype": "mechanic",
       "jp": "ジュエル",
       "en": "Jewels",
-      "kind": "mechanic",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "they",
+      "number": "plural",
+      "gender_status": "verified"
     },
     {
+      "id": 4011,
+      "category": "term",
+      "subtype": "mechanic",
       "jp": "メモリーピース",
       "en": "Memory Shard",
       "plural_en": "Memory Shards",
-      "jp_exclude": ["ピュアメモリーピース"],
-      "kind": "mechanic",
-      "avoid": [],
-      "enforce": "advisory",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "jp_exclude": [
+        "ピュアメモリーピース"
+      ],
       "notes": "Use Memory Shard / Memory Shards (legacy 'Memory Pieces' error rule retired)."
     },
     {
+      "id": 4012,
+      "category": "term",
+      "subtype": "mechanic",
       "jp": "ピュアメモリーピース",
       "en": "Pure Memory Shard",
       "plural_en": "Pure Memory Shards",
-      "kind": "mechanic",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 4013,
+      "category": "term",
+      "subtype": "mechanic",
       "jp": "女神の秘石",
       "en": "Divine Amulets",
-      "kind": "mechanic",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "they",
+      "number": "plural",
+      "gender_status": "verified"
     },
     {
+      "id": 4014,
+      "category": "term",
+      "subtype": "mechanic",
       "jp": "専用装備",
       "en": "Unique Equipment",
-      "kind": "mechanic",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
     },
     {
+      "id": 4015,
+      "category": "term",
+      "subtype": "mechanic",
       "jp": "クランバトル",
       "en": "Clan Battle",
-      "kind": "mechanic",
-      "avoid": [],
-      "enforce": "advisory"
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified"
+    },
+    {
+      "id": 5001,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "アキノ&サレン",
+      "en": "Akino & Saren",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5002,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "アストライア",
+      "en": "Astraea",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5003,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "アストラル",
+      "en": "Astral",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5004,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "アルケミスト",
+      "en": "Alchemist",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5005,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "アルファ",
+      "en": "Alpha",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5006,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "アン&グレア",
+      "en": "Anne & Grea",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5007,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "イサナミ",
+      "en": "Isanami",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5008,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ウィンター",
+      "en": "Winter",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5009,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ウォーロック",
+      "en": "Warlock",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5010,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "エアリアル",
+      "en": "Aerial",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5011,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "エクスプローラー",
+      "en": "Explorer",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5012,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "エンジェル",
+      "en": "Angel",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5013,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "オーエド",
+      "en": "Ooedo",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5014,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "オーバーロード",
+      "en": "Overload",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5015,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "カフェ",
+      "en": "Café",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5016,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ガルパン",
+      "en": "GuP",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5017,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ガンナー",
+      "en": "Gunner",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5018,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "キャンプ",
+      "en": "Camp",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5019,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "クリスマス",
+      "en": "Christmas",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5020,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "コマンダー",
+      "en": "Commander",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5021,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "コラボ",
+      "en": "Collab",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5022,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ゴシック",
+      "en": "Gothic",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5023,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "サブマリン",
+      "en": "Submarine",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5024,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "サマー",
+      "en": "Summer",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5025,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "サラサリア",
+      "en": "Salasaria",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5026,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "シスター",
+      "en": "Sister",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5027,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "シズル&リノ",
+      "en": "Shizuru & Rino",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5028,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "シンデレラ",
+      "en": "Cinderella",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5029,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ジオ・ゲヘナ",
+      "en": "Gio Gehenna",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5030,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ステージ",
+      "en": "Stage",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5031,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "スプリング",
+      "en": "Spring",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5032,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "タイムトラベル",
+      "en": "Time Travel",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5033,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "デレマス",
+      "en": "Deremas",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5034,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ドリームパーク",
+      "en": "Dream Park",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5035,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ニューイヤー",
+      "en": "New Year",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5036,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ノワール",
+      "en": "Noir",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5037,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ハツネ&シオリ",
+      "en": "Hatsune & Shiori",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5038,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ハロウィン",
+      "en": "Halloween",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5039,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "バニー",
+      "en": "Bunny",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5040,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "バレンタイン",
+      "en": "Valentine",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5041,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "パイレーツ",
+      "en": "Pirate",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5042,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "パイロット",
+      "en": "Pilot",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5043,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "パルフェクト",
+      "en": "Perfect",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5044,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "フォールン",
+      "en": "Fallen",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5045,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "プリンセス",
+      "en": "Princess",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5046,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "マジカル",
+      "en": "Magical",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5047,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "リトルリリカル",
+      "en": "Little Lyrical",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5048,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "リベレイター",
+      "en": "Liberator",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5049,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "レンジャー",
+      "en": "Ranger",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5050,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ワイルド",
+      "en": "Wild",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5051,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ワンダー",
+      "en": "Wonderland",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5052,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ヴァルキュリア",
+      "en": "Valkyria",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5053,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ヴァルムドラッヘ",
+      "en": "Warmdrache",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5054,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "ヴァードラッヘ",
+      "en": "Wahrdrache",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5055,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "作業服",
+      "en": "Work",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5056,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "儀装束",
+      "en": "Ceremonial",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5057,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "嚮導幼君",
+      "en": "Little Guidance",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5058,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "怪盗",
+      "en": "Phantom Thief",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5059,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "編入生",
+      "en": "Student",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5060,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "聖学祭",
+      "en": "School Festival",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5061,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "覇瞳天星",
+      "en": "Hadou Tensei",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
+    },
+    {
+      "id": 5062,
+      "category": "variant",
+      "subtype": "unit_variant",
+      "jp": "鬼面仏心",
+      "en": "Kimenbushin",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "scoped",
+      "contexts": [
+        "unit_name"
+      ]
     }
   ],
+  "unit_overrides": {
+    "112501": {
+      "entry_id": 1130,
+      "variant_entry_id": 5033,
+      "display_en": "Rin (Deremas)",
+      "base_en": "Rin",
+      "variant_en": "Deremas",
+      "notes": "Rin Shibuya (Cinderella Girls collab), distinct from Priconne Rin (#102601)."
+    },
+    "139301": {
+      "entry_id": 1108,
+      "variant_entry_id": 5016,
+      "display_en": "Maho (GuP)",
+      "base_en": "Maho",
+      "variant_en": "GuP",
+      "notes": "Maho Nishizumi (Girls und Panzer collab), distinct from Priconne Maho (#101001)."
+    }
+  },
   "honorifics": {
     "policy": "Preserve honorifics where the source uses them with conventional capitalization and hyphenation. Retain approved double honorifics (Kishi-dono-san, Yuni-chan-senpai, Lou-chan-san). Do not insert honorifics absent from source or blindly replace generic family terms. Direct vocative older-brother/older-sister addresses MUST preserve Japanese romaji (Onii-chan, Nii-chan, Nii-sama, Onii-san, Onii, Onee-chan, Onee-san, Onee-sama, Nee-chan, Aneki); avoid translating them as Bro, Big Bro, Brother, or Big Brother except in descriptive biological-family references or established official episode titles.",
-    "suffixes": {
-      "さん": "-san",
-      "くん": "-kun",
-      "ちゃん": "-chan",
-      "さま": "-sama",
-      "様": "-sama",
-      "せんぱい": "-senpai",
-      "先輩": "-senpai",
-      "せんせい": "-sensei",
-      "先生": "-sensei",
-      "殿": "-dono",
-      "きゅん": "-kyun",
-      "はん": "-han",
-      "たん": "-tan",
-      "っち": "-cchi"
-    },
+    "suffixes": [
+      {
+        "slot": "san",
+        "jp": [
+          "さん"
+        ],
+        "en": "-san"
+      },
+      {
+        "slot": "kun",
+        "jp": [
+          "くん"
+        ],
+        "en": "-kun"
+      },
+      {
+        "slot": "chan",
+        "jp": [
+          "ちゃん"
+        ],
+        "en": "-chan"
+      },
+      {
+        "slot": "sama",
+        "jp": [
+          "さま",
+          "様"
+        ],
+        "en": "-sama"
+      },
+      {
+        "slot": "senpai",
+        "jp": [
+          "せんぱい",
+          "先輩"
+        ],
+        "en": "-senpai"
+      },
+      {
+        "slot": "sensei",
+        "jp": [
+          "せんせい",
+          "先生"
+        ],
+        "en": "-sensei"
+      },
+      {
+        "slot": "dono",
+        "jp": [
+          "殿"
+        ],
+        "en": "-dono"
+      },
+      {
+        "slot": "han",
+        "jp": [
+          "はん"
+        ],
+        "en": "-han"
+      },
+      {
+        "slot": "tan",
+        "jp": [
+          "たん"
+        ],
+        "en": "-tan"
+      },
+      {
+        "slot": "cchi",
+        "jp": [
+          "っち"
+        ],
+        "en": "-cchi"
+      }
+    ],
+    "suffix_lexeme_excludes": [
+      "さんざん",
+      "ちゃんこ鍋",
+      "ちゃんぽん",
+      "さまよう",
+      "さまよっ",
+      "くんくん"
+    ],
     "standalone_or_kinship": [
       "Senpai",
       "Sensei",
@@ -986,1168 +5631,481 @@
       "Onii"
     ]
   },
-  "nicknames_and_titles": [
-    {
-      "jp": "主さま",
-      "aliases_jp": ["主様"],
-      "en": "Aruji-sama",
-      "kind": "protagonist_nickname",
-      "speaker": "Kokkoro",
-      "target": "Yuuki",
-      "avoid": ["My Lord", "Sir"],
-      "enforce": "warning",
-      "notes": "Explicit spelling overrides default macron conventions; verify JP context before flagging generic Lord/Master.",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "騎士くん",
-      "aliases_jp": ["騎士クン"],
-      "en": "Kishi-kun",
-      "kind": "protagonist_nickname",
-      "speaker": "Yui, Hiyori, Eris, Aira and others",
-      "target": "Yuuki",
-      "avoid": ["Knight-kun"],
-      "enforce": "error",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "騎士さん",
-      "en": "Kishi-san",
-      "kind": "protagonist_nickname",
-      "speaker": "Tsumugi, Misora, Lind and others",
-      "target": "Yuuki",
-      "avoid": ["Knight-san", "Mr. Knight"],
-      "enforce": "error",
-      "notes": "Preserve distinction between 騎士さん (Kishi-san) and ナイトさん (Naito-san).",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "弟くん",
-      "en": "Otouto-kun",
-      "kind": "protagonist_nickname",
-      "speaker": "Shizuru",
-      "target": "Yuuki",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Explicit spelling overrides default macron conventions.",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "王子はん",
-      "en": "Ouji-han",
-      "kind": "protagonist_nickname",
-      "speaker": "Maho",
-      "target": "Yuuki",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Explicit spelling overrides default macron conventions.",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "助手くん",
-      "en": "Assistant-kun",
-      "kind": "protagonist_nickname",
-      "speaker": "Kasumi",
-      "target": "Yuuki",
-      "avoid": ["Joshu-kun", "Watson"],
-      "enforce": "error",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "へんたいふしんしゃさん",
-      "en": "Hentai Fushinsha-san",
-      "kind": "protagonist_nickname",
-      "speaker": "Kyouka",
-      "target": "Yuuki",
-      "avoid": ["Suspicious Creep", "Suspicious Pervert", "Perverted Suspicious Person-san"],
-      "enforce": "error",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "ヒデサイ",
-      "en": "Hide-sai",
-      "kind": "protagonist_nickname",
-      "speaker": "Suzuna",
-      "target": "Yuuki",
-      "avoid": ["Hidesai"],
-      "enforce": "error",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "ドSさん",
-      "en": "Do-S-san",
-      "kind": "protagonist_nickname",
-      "speaker": "Kuuka",
-      "target": "Yuuki",
-      "avoid": ["Mr. Sadist", "Mr. Super-Sadist", "Sadist-san"],
-      "enforce": "error",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "ナイトさん",
-      "en": "Naito-san",
-      "kind": "protagonist_nickname",
-      "speaker": "Croce",
-      "target": "Yuuki",
-      "avoid": ["Knight-san"],
-      "enforce": "error",
-      "notes": "Preserve distinction from 騎士さん (Kishi-san).",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "ヒーローさん",
-      "en": "Hero-san",
-      "kind": "protagonist_nickname",
-      "speaker": "Kururu",
-      "target": "Yuuki",
-      "avoid": ["Mr. Hero"],
-      "enforce": "warning",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "ザコお兄さん",
-      "en": "Loser Onii-san",
-      "kind": "protagonist_nickname",
-      "speaker": "Fubuki",
-      "target": "Yuuki",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-A"
-    },
-    {
-      "jp": "ペコ",
-      "en": "Peco",
-      "kind": "nickname",
-      "target": "Pecorine",
-      "jp_exclude": ["ペコリーヌ", "ペコペコ", "ペコさん", "ペコちゃん"],
-      "avoid": ["Peko"],
-      "enforce": "error",
-      "notes": "Preserve Peco-san / Peco-chan as distinct honorific forms.",
-      "provenance": "Vol.II-B"
-    },
-    {
-      "jp": "ノウェム",
-      "en": "Noemu",
-      "kind": "nickname",
-      "target": "Muimi",
-      "avoid": ["Novem"],
-      "enforce": "error",
-      "provenance": "Vol.II-B"
-    },
-    {
-      "jp": "ぷうきち",
-      "en": "Puukichi",
-      "kind": "nickname",
-      "target": "Ayane's bear",
-      "avoid": ["Pukichi"],
-      "enforce": "error",
-      "provenance": "Vol.II-B"
-    },
-    {
-      "jp": "バカナ姉",
-      "en": "Stupid Sister",
-      "kind": "nickname",
-      "speaker": "Fubuki",
-      "target": "Wakana",
-      "avoid": ["Bakana-nee"],
-      "enforce": "warning",
-      "provenance": "Vol.II-B"
-    },
-    {
-      "jp": "姉貴",
-      "en": "Aneki",
-      "kind": "nickname",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Older-sister address; do not blindly replace unrelated generic family words.",
-      "provenance": "Vol.II-B"
-    },
-    {
-      "jp": "シュテッヒパルム",
-      "en": "Stechpalm",
-      "kind": "nickname",
-      "target": "Anna",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-B"
-    },
-    {
-      "jp": "迷宮女王",
-      "en": "Queen Labyrinth",
-      "kind": "title",
-      "target": "Labyrista",
-      "avoid": ["Labyrinth Queen"],
-      "enforce": "error",
-      "provenance": "Vol.II-B"
-    },
-    {
-      "jp": "誓約女君",
-      "en": "Regina Geas",
-      "kind": "title",
-      "target": "Christina",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-B"
-    },
-    {
-      "jp": "オニギリちゃん",
-      "en": "Onigiri-chan",
-      "kind": "nickname",
-      "target": "Mascot",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-B",
-      "notes": "Mascot target identity pending."
-    },
-    {
-      "jp": "ノゾミン",
-      "en": "Nozomin",
-      "kind": "nickname",
-      "speaker": "Fans / Nozomi",
-      "target": "Nozomi",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "ルイちゃん",
-      "en": "Lou-chan",
-      "kind": "nickname",
-      "speaker": "Sono / Iroha",
-      "target": "Louise Marie",
-      "avoid": ["Rui-chan", "Louis-chan", "Rui", "Louie"],
-      "enforce": "warning",
-      "notes": "Distinct identity from ルゥちゃん (Lou, Manaria); keep separate JP keys.",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "ルゥちゃん",
-      "en": "Lou-chan",
-      "kind": "nickname",
-      "target": "Lou (Manaria)",
-      "jp_exclude": ["ルゥちゃんさん"],
-      "avoid": ["Luu-chan", "Ruu-chan"],
-      "enforce": "warning",
-      "notes": "Distinct identity from ルイちゃん (Louise Marie).",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "アユアユ",
-      "en": "Ayu-Ayu",
-      "kind": "nickname",
-      "speaker": "Inori",
-      "target": "Ayumi",
-      "avoid": ["AyuAyu", "Ayuu Ayuu", "Ayu ayuu"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "カヤぴぃ",
-      "en": "Kaya-pii",
-      "kind": "nickname",
-      "speaker": "Inori",
-      "target": "Kaya",
-      "avoid": ["Kayapii", "Kaya-P", "Kaya-pi"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "シオリン",
-      "aliases_jp": ["しおりん"],
-      "en": "Shiorin",
-      "kind": "nickname",
-      "speaker": "Hatsune",
-      "target": "Shiori",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "シオシオ",
-      "en": "Shio-shio",
-      "kind": "nickname",
-      "speaker": "Mahiru",
-      "target": "Shiori",
-      "avoid": ["Shioshio", "Shishio"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "リンリン",
-      "en": "Rin-rin",
-      "kind": "nickname",
-      "speaker": "Mahiru",
-      "target": "Rin",
-      "avoid": ["Rinrin"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "リマリマ",
-      "en": "Lima-lima",
-      "kind": "nickname",
-      "speaker": "Mahiru",
-      "target": "Lima",
-      "avoid": ["Rimarima", "Rima-rima", "Lima-Lima"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "パイセン",
-      "en": "Paisen",
-      "kind": "nickname",
-      "target": "Yuni (contextual slang)",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "ユニちゃん先輩",
-      "en": "Yuni-chan-senpai",
-      "kind": "nickname",
-      "speaker": "Chieru",
-      "target": "Yuni",
-      "avoid": ["Yuni-chan's senior"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "ホムちゃん",
-      "en": "Homu-chan",
-      "kind": "nickname",
-      "speaker": "Iroha",
-      "target": "Homunculus",
-      "avoid": ["Hom-chan"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "ヤマ姉",
-      "en": "Yama-nee",
-      "kind": "nickname",
-      "speaker": "Fubuki",
-      "target": "Yamato",
-      "avoid": ["Yamane", "Yama-sis"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "ムダ毛ワニ",
-      "en": "Scruffy Croc",
-      "kind": "nickname",
-      "speaker": "Fubuki",
-      "target": "Mad Joe",
-      "avoid": ["Hairy Croc", "Useless Crocodile"],
-      "enforce": "error",
-      "provenance": "Vol.II-C",
-      "jp_exclude": ["ハイパームダ毛ワニ"]
-    },
-    {
-      "jp": "むっつりメイデン",
-      "en": "Closet-Perv Maiden",
-      "kind": "nickname",
-      "speaker": "Kariza",
-      "target": "Riri",
-      "avoid": ["Deviant Damsel", "Sulky Maiden"],
-      "enforce": "error",
-      "notes": "Contextual Alter Maiden teasing reference; do not apply to unrelated dialogue.",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "カガミ様",
-      "en": "Kagami-sama",
-      "kind": "nickname",
-      "speaker": "Fans",
-      "target": "Kagami",
-      "avoid": ["Mr. Kagami"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "カリザきゅん",
-      "en": "Kariza-kyun",
-      "kind": "nickname",
-      "target": "Kariza",
-      "avoid": ["Kariza-kun"],
-      "enforce": "error",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "ダイコンさん",
-      "en": "Daikon-san",
-      "kind": "nickname",
-      "target": "Daigo",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Deliberate name joke directed at Daigo.",
-      "provenance": "Vol.II-C"
-    },
-    {
-      "jp": "騎士きゅん",
-      "en": "Kishi-kyun",
-      "kind": "protagonist_nickname",
-      "speaker": "Nea",
-      "target": "Yuuki",
-      "avoid": ["Knight-kyun"],
-      "enforce": "error",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士くーん",
-      "aliases_jp": ["騎士クーン"],
-      "en": "Kishi-kuuun",
-      "kind": "protagonist_nickname",
-      "target": "Yuuki",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Retain approved expressive elongation.",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士殿",
-      "en": "Kishi-dono",
-      "kind": "protagonist_nickname",
-      "speaker": "Nephi Nela and others",
-      "target": "Yuuki",
-      "jp_exclude": ["騎士殿さん", "騎士殿さーん", "騎士殿さ～ん", "騎士殿さ〜ん"],
-      "avoid": ["Lord Knight", "Lord Kishi", "Mr. Kishi-dono"],
-      "enforce": "warning",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士さーん",
-      "aliases_jp": ["騎士さ～ん", "騎士さ〜ん"],
-      "en": "Kishi-saaan",
-      "kind": "protagonist_nickname",
-      "target": "Yuuki",
-      "avoid": ["Knight-saaan"],
-      "enforce": "warning",
-      "notes": "Retain approved expressive elongation.",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士さま",
-      "aliases_jp": ["騎士様"],
-      "en": "Kishi-sama",
-      "kind": "protagonist_nickname",
-      "speaker": "Arachne, Aglaia, Violet and others",
-      "target": "Yuuki",
-      "avoid": ["Lord Knight", "noble knight"],
-      "enforce": "warning",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士さ",
-      "en": "Kishi-sa",
-      "kind": "protagonist_nickname",
-      "speaker": "Yukino",
-      "target": "Yuuki",
-      "jp_exclude": ["騎士さん", "騎士さま", "騎士様", "騎士さーん", "騎士さ～ん", "騎士さ〜ん"],
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Verify short-form context even after excluding longer forms.",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士氏",
-      "en": "Kishi-shi",
-      "kind": "protagonist_nickname",
-      "speaker": "Grace",
-      "target": "Yuuki",
-      "avoid": ["Master Knight", "Kishishi", "Mr. Knight"],
-      "enforce": "error",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士ちゃん",
-      "en": "Kishi-chan",
-      "kind": "protagonist_nickname",
-      "speaker": "Naana",
-      "target": "Yuuki",
-      "avoid": ["Knight-chan"],
-      "enforce": "error",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士殿さん",
-      "en": "Kishi-dono-san",
-      "kind": "protagonist_nickname",
-      "target": "Yuuki",
-      "avoid": ["Lord Kishi-san", "Lord Knight-san"],
-      "enforce": "error",
-      "notes": "Preserve approved double honorific.",
-      "provenance": "Vol.II-D",
-      "speaker": "Mia (ミーア)",
-      "aliases_jp": ["騎士殿さ～ん", "騎士殿さーん", "騎士殿さ〜ん"]
-    },
-    {
-      "jp": "騎士しゃん",
-      "en": "Kishi-shan",
-      "kind": "protagonist_nickname",
-      "speaker": "Lului",
-      "target": "Yuuki",
-      "avoid": ["Knight-shan"],
-      "enforce": "error",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士公",
-      "en": "Little-Kishi",
-      "kind": "protagonist_nickname",
-      "speaker": "Satsuki, Gold Ship",
-      "target": "Yuuki",
-      "avoid": ["Brat Knight", "Kishi-kō", "Sir Knight"],
-      "enforce": "warning",
-      "notes": "Approved for Satsuki and Gold Ship; do not generalize to unverified speakers.",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "騎士のひと",
-      "en": "Kishi-Person",
-      "kind": "protagonist_nickname",
-      "speaker": "Anemone (and verified uses)",
-      "target": "Yuuki",
-      "avoid": ["Knight guy", "Person-Kishi"],
-      "enforce": "warning",
-      "provenance": "Vol.II-D",
-      "notes": "The Wurm bond-file speaker remains unconfirmed."
-    },
-    {
-      "jp": "騎士",
-      "en": "Kishi",
-      "kind": "protagonist_nickname",
-      "speaker": "Lyrael and others (personal address only)",
-      "target": "Yuuki",
-      "avoid": [],
-      "enforce": "advisory",
-      "context_only": true,
-      "notes": "Personal address to protagonist ONLY; never convert generic knight, ranks, guilds, or classes.",
-      "provenance": "Vol.II-D"
-    },
-    {
-      "jp": "モネ",
-      "en": "Mone",
-      "kind": "nickname",
-      "target": "Anemone",
-      "jp_exclude": ["アネモネ", "モネちゃん"],
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "モネちゃん",
-      "en": "Mone-chan",
-      "kind": "nickname",
-      "target": "Anemone",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "ネラちゃん",
-      "en": "Nella-chan",
-      "kind": "nickname",
-      "target": "Nephi Nela",
-      "avoid": ["Nela-chan"],
-      "enforce": "error",
-      "notes": "Explicit nickname exception; full name remains Nephi Nela.",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "ほーちゃん",
-      "en": "Ho-chan",
-      "kind": "nickname",
-      "target": "Ho-oh",
-      "avoid": ["Ho-oh-chan"],
-      "enforce": "error",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "ちえるん",
-      "en": "Chierun",
-      "kind": "nickname",
-      "target": "Chieru",
-      "avoid": ["Cheeru"],
-      "enforce": "error",
-      "notes": "Distinct from elongated catchphrase ちぇるーん = Chierun~.",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "ポポじい",
-      "en": "Grandpa Popo",
-      "kind": "nickname",
-      "target": "Popo",
-      "jp_exclude": ["ポポじいさん", "ポポおじいさん"],
-      "avoid": ["Uncle Popo", "Gramps Popo", "Pops"],
-      "enforce": "error",
-      "notes": "Exclude longer ポポじいさん. Pops is source-key-scoped to ポポじい only.",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "歩く竜巻",
-      "en": "Living Storm",
-      "kind": "title",
-      "target": "Anna",
-      "avoid": ["Walking tornadoes"],
-      "enforce": "error",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "金色の疾風",
-      "en": "Golden Gale",
-      "kind": "title",
-      "target": "Chloe",
-      "avoid": ["golden gust of wind"],
-      "enforce": "advisory",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "鋼の聖女",
-      "en": "Steel Saint",
-      "kind": "title",
-      "target": "Sister Maria",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "水流のレビアタン",
-      "en": "Leviathan of the Water Current",
-      "kind": "title",
-      "target": "Sono",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "ゾゾミノンノ君",
-      "en": "Zozominonno-kun",
-      "kind": "nickname",
-      "speaker": "Yuni",
-      "target": "Nozomi",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Preserve deliberate comedic misnaming; do not normalize to Nozomin.",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "ルゥちゃんさん",
-      "en": "Lou-chan-san",
-      "kind": "nickname",
-      "target": "Lou (Manaria)",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Retain layered honorific; refers to Lou (Manaria), not Louise Marie.",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "なーちゃん",
-      "en": "Na-chan",
-      "kind": "nickname",
-      "speaker": "Arachne",
-      "target": "Naana",
-      "avoid": ["Naa-chan"],
-      "enforce": "advisory",
-      "context_only": true,
-      "notes": "Only for Arachne addressing Naana; do not generalize across other characters.",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "あーちゃん",
-      "en": "A-chan",
-      "kind": "nickname",
-      "speaker": "Naana",
-      "target": "Arachne",
-      "avoid": ["Aa-chan"],
-      "enforce": "advisory",
-      "context_only": true,
-      "notes": "Only for Naana addressing Arachne; do not generalize across other characters.",
-      "provenance": "Vol.II-E"
-    },
-    {
-      "jp": "お兄ちゃん",
-      "en": "Onii-chan",
-      "kind": "kinship",
-      "speaker": "Rino / Mimi / others",
-      "avoid": ["Big Brother", "Big Bro", "Bro", "Oniichan"],
-      "enforce": "warning",
-      "notes": "Preserve romaji in vocative address; exclude descriptive biological-brother contexts and official episode titles.",
-      "provenance": "Fan-TL",
-      "aliases_jp": ["おにいちゃん"],
-      "context_only": true
-    },
-    {
-      "jp": "お姉ちゃん",
-      "en": "Onee-chan",
-      "kind": "kinship",
-      "speaker": "Shizuru (self-reference) / others",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Shizuru frequently refers to herself in third person as Onee-chan.",
-      "provenance": "Fan-TL"
-    },
-    {
-      "jp": "お嬢様",
-      "en": "Ojou-sama",
-      "kind": "nickname",
-      "speaker": "Suzume",
-      "target": "Saren",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Preserve devoted maid register (alt: Milady where established).",
-      "provenance": "Fan-TL"
-    },
-    {
-      "jp": "やばいですね☆",
-      "en": "Yabai desu ne☆ / That's crazy, isn't it☆",
-      "kind": "catchphrase",
-      "speaker": "Pecorine",
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Always keep the ☆ symbol.",
-      "provenance": "Fan-TL"
-    },
-    {
-      "jp": "ちぇるーん",
-      "en": "Chierun~",
-      "kind": "catchphrase",
-      "speaker": "Chieru",
-      "avoid": ["Chelloon"],
-      "enforce": "error",
-      "notes": "Signature Chieru catchphrase.",
-      "provenance": "Fan-TL"
-    },
-    {
-      "jp": "ユニちゃんズ",
-      "en": "Yuni-chan's",
-      "kind": "catchphrase",
-      "speaker": "Yuni",
-      "avoid": ["Uni's"],
-      "enforce": "error",
-      "provenance": "Fan-TL"
-    },
-    {
-      "jp": "ごめんユイ",
-      "en": "Gomen Yui",
-      "kind": "catchphrase",
-      "speaker": "Makoto / fandom meme",
-      "avoid": [],
-      "enforce": "advisory",
-      "provenance": "Fan-TL"
-    },
-    {
-      "jp": "リザ公",
-      "en": "Liza",
-      "kind": "nickname",
-      "speaker": "Satsuki",
-      "target": "Liza",
-      "avoid": ["Duchess Lisa"],
-      "enforce": "error",
-      "notes": "Satsuki's rough familiar address; never render 公 as Duchess.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "グレ公",
-      "en": "Gre",
-      "kind": "nickname",
-      "speaker": "Satsuki",
-      "target": "Grace",
-      "avoid": ["Duchess Gre", "Duchess Grace"],
-      "enforce": "error",
-      "notes": "Satsuki's rough shortened nickname for Grace; never render 公 as Duchess.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "馬ボーン",
-      "en": "Lowborn",
-      "kind": "protagonist_nickname",
-      "speaker": "Kanon",
-      "target": "Yuuki",
-      "avoid": ["Slave-born"],
-      "enforce": "warning",
-      "notes": "Default for Kanon's pun on 馬の骨. Preserve deliberate horse/bone wordplay contextually on Arc 3 Ch 6 Ep 1 and Quest N80-9; review Title.txt 終身名誉馬ボーン separately.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "ポポじいさん",
-      "aliases_jp": ["ポポおじいさん"],
-      "en": "Grandpa Popo",
-      "kind": "nickname",
-      "target": "Popo",
-      "avoid": ["Uncle Popo", "Old man Popo", "Popo grandpa"],
-      "enforce": "error",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "おじちゃん",
-      "en": "Uncle",
-      "kind": "protagonist_nickname",
-      "speaker": "Iroha",
-      "target": "Yuuki",
-      "avoid": ["Mister"],
-      "enforce": "warning",
-      "context_only": true,
-      "notes": "Iroha's recurring joke pairing Yuuki with Aunt Sono; do not apply to unrelated generic NPCs.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "ソノおばちゃん",
-      "en": "Aunt Sono",
-      "kind": "nickname",
-      "speaker": "Iroha",
-      "target": "Sono",
-      "avoid": [],
-      "enforce": "advisory",
-      "context_only": true,
-      "notes": "Consistent with Iroha calling Yuuki Uncle; do not generalize bare おばちゃん.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "ダーリン",
-      "en": "Darling",
-      "kind": "protagonist_nickname",
-      "speaker": "Louise Marie",
-      "target": "Yuuki",
-      "avoid": [],
-      "enforce": "advisory",
-      "context_only": true,
-      "notes": "Louise Marie addressing Yuuki; exclude NPC couples and Nea's UB Slimy Darling♡.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "ハイパームダ毛ワニ",
-      "en": "Hyper Scruffy Croc",
-      "kind": "nickname",
-      "speaker": "Fubuki",
-      "target": "Mad Joe",
-      "avoid": ["Hyper-useless Crocodile"],
-      "enforce": "error",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "ペコさん",
-      "en": "Peco-san",
-      "kind": "nickname",
-      "speaker": "Yuuki, Hiyori, Miho (GuP) and others",
-      "target": "Pecorine",
-      "avoid": [],
-      "enforce": "warning",
-      "notes": "Preserve -san honorific per Ballot B.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "ペコちゃん",
-      "en": "Peco-chan",
-      "kind": "nickname",
-      "speaker": "Nea, Naana and others",
-      "target": "Pecorine",
-      "avoid": [],
-      "enforce": "warning",
-      "notes": "Preserve -chan honorific per Ballot B.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "ショーグン",
-      "en": "Shogun",
-      "kind": "protagonist_nickname",
-      "speaker": "Ninon",
-      "target": "Yuuki",
-      "jp_exclude": ["ショーグン道中記"],
-      "avoid": [],
-      "enforce": "advisory",
-      "notes": "Includes Yuuki Shogun role-play (ショーグン様 in NYMonikaStories.txt); excludes event title ショーグン道中記.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "にいちゃん",
-      "en": "Nii-chan",
-      "kind": "kinship",
-      "speaker": "Misogi and others",
-      "target": "Yuuki",
-      "jp_exclude": ["おにいちゃん"],
-      "avoid": ["Big Bro", "Bro", "Big Brother"],
-      "enforce": "warning",
-      "context_only": true,
-      "notes": "Preserve romaji Nii-chan in vocative address; exclude descriptive biological-brother contexts.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "兄様",
-      "en": "Nii-sama",
-      "kind": "kinship",
-      "speaker": "Riri",
-      "target": "Yuuki",
-      "avoid": ["Brother", "Big Brother"],
-      "enforce": "warning",
-      "context_only": true,
-      "notes": "Riri's formal address to Yuuki; preserve romaji Nii-sama.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "お兄さん",
-      "en": "Onii-san",
-      "kind": "kinship",
-      "speaker": "Quria and others",
-      "target": "Yuuki",
-      "jp_exclude": ["ザコお兄さん"],
-      "avoid": ["Big Brother", "Big Bro", "Bro"],
-      "enforce": "warning",
-      "context_only": true,
-      "notes": "Preserve romaji Onii-san in vocative address; exclude descriptive family/stranger contexts.",
-      "provenance": "Audit-02"
-    },
-    {
-      "jp": "お兄",
-      "en": "Onii",
-      "kind": "kinship",
-      "speaker": "Precia",
-      "target": "Yuuki",
-      "jp_exclude": ["お兄ちゃん", "お兄さん", "お兄様"],
-      "avoid": ["Big Bro", "Bro", "Big Brother"],
-      "enforce": "warning",
-      "context_only": true,
-      "notes": "Precia's short vocative address; do not expand to Onii-chan or Onii-san.",
-      "provenance": "Audit-02"
-    }
-  ],
   "character_voices": [
     {
-      "name": "Pecorine",
-      "jp_name": "ペコリーヌ",
-      "first_person_jp": ["私", "あたし"],
+      "voice_id": "pecorine",
+      "entity_id": 1028,
+      "first_person_jp": [
+        "私",
+        "あたし"
+      ],
       "calls_yuuki": "Kishi-kun / Yuuki-kun",
-      "speech_markers_jp": ["やばいですね", "〜ですわ", "お腹ペコペコ", "おいっすー", "☆"],
+      "speech_markers_jp": [
+        "やばいですね",
+        "〜ですわ",
+        "お腹ペコペコ",
+        "おいっすー",
+        "☆"
+      ],
       "tone": "Boundlessly cheerful, polite with warm noble flair, energetic, always excited about food.",
       "tl_guidance": "Preserve upbeat energy and the ☆ symbol. Keep her tone polite yet warm and enthusiastic rather than haughty."
     },
     {
-      "name": "Kokkoro",
-      "jp_name": "コッコロ",
-      "first_person_jp": ["私", "わたくし"],
+      "voice_id": "kokkoro",
+      "entity_id": 1029,
+      "first_person_jp": [
+        "私",
+        "わたくし"
+      ],
       "calls_yuuki": "Aruji-sama (主さま)",
-      "speech_markers_jp": ["主さま", "〜でございます", "〜いたします", "お任せください", "ガイド役"],
+      "speech_markers_jp": [
+        "主さま",
+        "〜でございます",
+        "〜いたします",
+        "お任せください",
+        "ガイド役"
+      ],
       "tone": "Extremely polite, formal, serene, deeply devoted, gentle caretaker/guide.",
       "tl_guidance": "ALWAYS use refined, formal phrasing. Avoid casual slang or contractions like 'gonna', 'wanna', or 'ain't'. Always use 'Aruji-sama'."
     },
     {
-      "name": "Kyaru",
-      "jp_name": "キャル",
-      "first_person_jp": ["あたし", "アタシ"],
+      "voice_id": "kyaru",
+      "entity_id": 1001,
+      "first_person_jp": [
+        "あたし",
+        "アタシ"
+      ],
       "calls_yuuki": "Anta / Yuuki",
-      "speech_markers_jp": ["あんた", "なによ", "バッカじゃないの", "もうっ", "べ、別に"],
+      "speech_markers_jp": [
+        "あんた",
+        "なによ",
+        "バッカじゃないの",
+        "もうっ",
+        "べ、別に"
+      ],
       "tone": "Classic tsundere, quick to fluster, sarcastic, expressive, often plays the straight-man (tsukkomi) to Pecorine.",
       "tl_guidance": "Use sharp, natural casual English with contractions ('What the heck', 'Don't get the wrong idea!'). Never spell her name as Karyl."
     },
     {
-      "name": "Kyouka",
-      "jp_name": "キョウカ",
-      "first_person_jp": ["わたし", "私"],
+      "voice_id": "kyouka",
+      "entity_id": 1003,
+      "first_person_jp": [
+        "わたし",
+        "私"
+      ],
       "calls_yuuki": "Hentai Fushinsha-san (へんたいふしんしゃさん) / Anata",
-      "speech_markers_jp": ["へんたいふしんしゃ", "〜ですの", "優等生", "おとな"],
+      "speech_markers_jp": [
+        "へんたいふしんしゃ",
+        "〜ですの",
+        "優等生",
+        "おとな"
+      ],
       "tone": "8-year-old honor student trying hard to sound mature and proper, sharp/tsundere when suspicious.",
       "tl_guidance": "Use slightly stiff, proper diction for a young child while letting her flustered cuteness show when irritated. Use 'Hentai Fushinsha-san' for へんたいふしんしゃさん."
     },
     {
-      "name": "Kuuka",
-      "jp_name": "クウカ",
-      "first_person_jp": ["クウカ"],
+      "voice_id": "kuuka",
+      "entity_id": 1002,
+      "first_person_jp": [
+        "クウカ"
+      ],
       "calls_yuuki": "Do-S-san (ドSさん)",
-      "speech_markers_jp": ["ドSさん", "はぁはぁ", "妄想", "クウカは", "お仕置き"],
+      "speech_markers_jp": [
+        "ドSさん",
+        "はぁはぁ",
+        "妄想",
+        "クウカは",
+        "お仕置き"
+      ],
       "tone": "Extreme masochist, frequently refers to herself in third person ('Kuuka'), dramatic and delusional.",
       "tl_guidance": "Preserve third-person self-reference ('Kuuka') whenever present in JP. Keep her dramatic, breathless tone and always use 'Do-S-san' for ドSさん."
     },
     {
-      "name": "Miyako",
-      "jp_name": "ミヤコ",
-      "first_person_jp": ["ミヤコ"],
+      "voice_id": "miyako",
+      "entity_id": 1118,
+      "first_person_jp": [
+        "ミヤコ"
+      ],
       "calls_yuuki": "Omae / Anata",
-      "speech_markers_jp": ["〜なの", "プリン", "恨めしや", "呪うなの"],
+      "speech_markers_jp": [
+        "〜なの",
+        "プリン",
+        "恨めしや",
+        "呪うなの"
+      ],
       "tone": "Childish little ghost obsessed with pudding, ending almost every sentence with '~nano'.",
       "tl_guidance": "Keep childish phrasing and pudding obsession. Optionally retain '~nano' or playful short rhythm per surrounding style."
     },
     {
-      "name": "Maho",
-      "jp_name": "マホ",
-      "exclude_unit_ids": [139301],
-      "first_person_jp": ["うち", "ウチ", "マホ"],
+      "voice_id": "maho",
+      "entity_id": 1108,
+      "exclude_unit_ids": [
+        139301
+      ],
+      "first_person_jp": [
+        "うち",
+        "ウチ",
+        "マホ"
+      ],
       "calls_yuuki": "Ouji-han (王子はん)",
-      "speech_markers_jp": ["〜どす", "〜やわ", "くるりんぱ", "マホマホ王国", "王子はん"],
+      "speech_markers_jp": [
+        "〜どす",
+        "〜やわ",
+        "くるりんぱ",
+        "マホマホ王国",
+        "王子はん"
+      ],
       "tone": "Gentle, sweet, speaks Kyoto dialect (Kyoto-ben), fairytale-loving, calls Yuuki 'Ouji-han'.",
       "tl_guidance": "Render with warm, graceful, slightly whimsical elegance. Use 'Ouji-han' for 王子はん. Avoid rough Southern US slang; aim for gentle charm."
     },
     {
-      "name": "Kaori",
-      "jp_name": "カオリ",
-      "first_person_jp": ["うち", "ウチ"],
+      "voice_id": "kaori",
+      "entity_id": 1065,
+      "first_person_jp": [
+        "うち",
+        "ウチ"
+      ],
       "calls_yuuki": "Kishi-kun / Anata",
-      "speech_markers_jp": ["〜さー", "なんくるないさ", "ちむどんどん", "琉球犬"],
+      "speech_markers_jp": [
+        "〜さー",
+        "なんくるないさ",
+        "ちむどんどん",
+        "琉球犬"
+      ],
       "tone": "Laid-back, sunny, athletic, speaks Okinawan dialect (Uchinaaguchi).",
       "tl_guidance": "Use breezy, friendly, optimistic phrasing. Keep 'Nankurunaisa!' when it appears."
     },
     {
-      "name": "Makoto",
-      "jp_name": "マコト",
-      "first_person_jp": ["アタシ", "あたし"],
+      "voice_id": "makoto",
+      "entity_id": 1105,
+      "first_person_jp": [
+        "アタシ",
+        "あたし"
+      ],
       "calls_yuuki": "Anta / Kishi-kun",
-      "speech_markers_jp": ["〜っす", "〜だぜ", "〜じゃん", "おいっ"],
+      "speech_markers_jp": [
+        "〜っす",
+        "〜だぜ",
+        "〜じゃん",
+        "おいっ"
+      ],
       "tone": "Tomboyish, blunt, fiercely loyal, easily embarrassed in romantic situations.",
       "tl_guidance": "Use energetic, casual, straight-shooting tomboy phrasing."
     },
     {
-      "name": "Kasumi",
-      "jp_name": "カスミ",
-      "first_person_jp": ["ボク", "僕"],
+      "voice_id": "kasumi",
+      "entity_id": 1066,
+      "first_person_jp": [
+        "ボク",
+        "僕"
+      ],
       "calls_yuuki": "Assistant-kun (助手くん)",
-      "speech_markers_jp": ["助手くん", "〜かい？", "〜かな", "推理", "名探偵"],
+      "speech_markers_jp": [
+        "助手くん",
+        "〜かい？",
+        "〜かな",
+        "推理",
+        "名探偵"
+      ],
       "tone": "Cool, analytical bokukko detective who sometimes acts older than her age.",
       "tl_guidance": "Use composed, sharp, classic detective diction. Always use 'Assistant-kun' for 助手くん."
     },
     {
-      "name": "Tamaki",
-      "jp_name": "タマキ",
-      "first_person_jp": ["あたし"],
+      "voice_id": "tamaki",
+      "entity_id": 1089,
+      "first_person_jp": [
+        "あたし"
+      ],
       "calls_yuuki": "Anata / Kishi-kun",
-      "speech_markers_jp": ["〜にゃ", "〜にゃん", "たい焼き"],
+      "speech_markers_jp": [
+        "〜にゃ",
+        "〜にゃん",
+        "たい焼き"
+      ],
       "tone": "Playful, easygoing, slightly mischievous, sprinkles 'nya' at sentence endings.",
       "tl_guidance": "Preserve light feline speech flair ('nya~') without sacrificing readability."
     },
     {
-      "name": "Ninon",
-      "jp_name": "ニノン",
-      "first_person_jp": ["ワタシ"],
+      "voice_id": "ninon",
+      "entity_id": 1095,
+      "first_person_jp": [
+        "ワタシ"
+      ],
       "calls_yuuki": "Shogun",
-      "speech_markers_jp": ["デース", "マース", "ショーグン", "ニンジャ", "ござる"],
+      "speech_markers_jp": [
+        "デース",
+        "マース",
+        "ショーグン",
+        "ニンジャ",
+        "ござる"
+      ],
       "tone": "Enthusiastic Japanophile foreigner speaking in stiff katakana and mixing up ninja/samurai lore.",
       "tl_guidance": "Keep an excited, slightly theatrical 'Japan-obsessed foreigner' cadence (e.g., 'Shogun!', 'de gozaru!')."
     },
     {
-      "name": "Suzuna",
-      "jp_name": "スズナ",
-      "first_person_jp": ["アタイ", "スズナ"],
+      "voice_id": "suzuna",
+      "entity_id": 1085,
+      "first_person_jp": [
+        "アタイ",
+        "スズナ"
+      ],
       "calls_yuuki": "Senpai / Hide-sai (ヒデサイ)",
-      "speech_markers_jp": ["マジ", "ヤバ", "チョー", "〜じゃん", "センパイ", "ヒデサイ"],
+      "speech_markers_jp": [
+        "マジ",
+        "ヤバ",
+        "チョー",
+        "〜じゃん",
+        "センパイ",
+        "ヒデサイ"
+      ],
       "tone": "Upbeat, friendly gyaru; airheaded academically but sharp on fashion and trends.",
       "tl_guidance": "Use light modern gyaru/teen slang ('totally', 'super', 'for real') while keeping her warm and sincere. Use 'Hide-sai' for ヒデサイ."
     },
     {
-      "name": "Anna",
-      "jp_name": "アンナ",
-      "first_person_jp": ["我", "われ"],
+      "voice_id": "anna",
+      "entity_id": 1055,
+      "first_person_jp": [
+        "我",
+        "われ"
+      ],
       "calls_yuuki": "You / Thou (汝) / Kishi",
-      "speech_markers_jp": ["我が", "疾風", "冥府", "ククク", "汝", "封印"],
+      "speech_markers_jp": [
+        "我が",
+        "疾風",
+        "冥府",
+        "ククク",
+        "汝",
+        "封印"
+      ],
       "tone": "Heavy chuunibyou with archaic, theatrical fantasy speech.",
       "tl_guidance": "Use grand, poetic, archaic phrasing ('Hearken!', 'My crimson flames...'), contrasting sharply when she gets flustered and slips into normal speech. Render 汝 in archaic English ('thou/thy/thee/you'), never literal 'Nanji'."
     },
     {
-      "name": "Nanaka",
-      "jp_name": "ナナカ",
-      "first_person_jp": ["ボク", "ナナカ"],
+      "voice_id": "nanaka",
+      "entity_id": 1094,
+      "first_person_jp": [
+        "ボク",
+        "ナナカ"
+      ],
       "calls_yuuki": "Kishi-kun / Anata",
-      "speech_markers_jp": ["ｗ", "草", "キタコレ", "フラグ", "スペック", "オタク"],
+      "speech_markers_jp": [
+        "ｗ",
+        "草",
+        "キタコレ",
+        "フラグ",
+        "スペック",
+        "オタク"
+      ],
       "tone": "Hardcore otaku fluent in Japanese internet/forum/anime slang.",
       "tl_guidance": "Use fitting fandom/internet slang (lol, flag, trope, meta references)."
     },
     {
-      "name": "Illya",
-      "jp_name": "イリヤ",
-      "first_person_jp": ["妾", "わらわ"],
+      "voice_id": "illya",
+      "entity_id": 1012,
+      "first_person_jp": [
+        "妾",
+        "わらわ"
+      ],
       "calls_yuuki": "My familiar / My kin (眷属) / You (お主)",
-      "speech_markers_jp": ["わらわ", "妾", "眷属", "〜のじゃ", "〜じゃ！", "〜じゃ。"],
+      "speech_markers_jp": [
+        "わらわ",
+        "妾",
+        "眷属",
+        "〜のじゃ",
+        "〜じゃ！",
+        "〜じゃ。"
+      ],
       "tone": "Ancient haughty vampire queen (commanding in adult form, pouty and bossy in child form).",
       "tl_guidance": "Use regal, commanding, slightly archaic diction ('my familiar/thrall', royal poise). Render 眷属 as 'my familiar'/'my kin' (never literal 'Kenzoku'; note Vampy uses GBF canon 'Bloodkin')."
     },
     {
-      "name": "Shizuru",
-      "jp_name": "シズル",
-      "first_person_jp": ["お姉ちゃん", "私"],
+      "voice_id": "shizuru",
+      "entity_id": 1080,
+      "first_person_jp": [
+        "お姉ちゃん",
+        "私"
+      ],
       "calls_yuuki": "Yuuki-kun / Otouto-kun (弟くん)",
-      "speech_markers_jp": ["お姉ちゃん", "弟くん", "うふふ", "ギュッ"],
+      "speech_markers_jp": [
+        "お姉ちゃん",
+        "弟くん",
+        "うふふ",
+        "ギュッ"
+      ],
       "tone": "Warm, doting, intensely affectionate self-proclaimed 'Onee-chan'.",
       "tl_guidance": "Preserve her third-person self-reference as 'Onee-chan', use 'Otouto-kun' for 弟くん, and keep her overwhelmingly affectionate tone."
     },
     {
-      "name": "Rino",
-      "jp_name": "リノ",
-      "first_person_jp": ["リノ", "わたし"],
+      "voice_id": "rino",
+      "entity_id": 1038,
+      "first_person_jp": [
+        "リノ",
+        "わたし"
+      ],
       "calls_yuuki": "Onii-chan",
-      "speech_markers_jp": ["お兄ちゃん", "えへへ", "ことわざ"],
+      "speech_markers_jp": [
+        "お兄ちゃん",
+        "えへへ",
+        "ことわざ"
+      ],
       "tone": "Cheerful, earnest little sister who constantly botches proverbs and idioms.",
       "tl_guidance": "WATCH OUT for Rino's malapropisms! Creatively preserve her botched-proverb jokes instead of 'fixing' them into correct idioms."
     },
     {
-      "name": "Chieru",
-      "jp_name": "チエル",
-      "first_person_jp": ["チエル"],
+      "voice_id": "chieru",
+      "entity_id": 1034,
+      "first_person_jp": [
+        "チエル"
+      ],
       "calls_yuuki": "Senpai",
-      "speech_markers_jp": ["ちぇる", "チェル", "ちぇるーん", "先輩"],
+      "speech_markers_jp": [
+        "ちぇる",
+        "チェル",
+        "ちぇるーん",
+        "先輩"
+      ],
       "tone": "Bubbly, eccentric, invents 'Chieru-go' puns constantly.",
       "tl_guidance": "Preserve 'Chieru' wordplay (e.g., Chierun~, Chieru-riffic, Chieru-tastic)."
     },
     {
-      "name": "Yuni",
-      "jp_name": "ユニ",
-      "first_person_jp": ["私", "ワタクシ", "ユニ"],
+      "voice_id": "yuni",
+      "entity_id": 1033,
+      "first_person_jp": [
+        "私",
+        "ワタクシ",
+        "ユニ"
+      ],
       "calls_yuuki": "Kimi / Anata",
-      "speech_markers_jp": ["〜ですな", "〜である", "ユニちゃんズ", "諸君", "ふむ"],
+      "speech_markers_jp": [
+        "〜ですな",
+        "〜である",
+        "ユニちゃんズ",
+        "諸君",
+        "ふむ"
+      ],
       "tone": "Speaks like an eccentric elderly professor despite her tiny stature, fond of absurd philosophizing.",
       "tl_guidance": "Use scholarly, formal, slightly pompous academic vocabulary."
     },
     {
-      "name": "Chloe",
-      "jp_name": "クロエ",
-      "first_person_jp": ["あたし"],
+      "voice_id": "chloe",
+      "entity_id": 1035,
+      "first_person_jp": [
+        "あたし"
+      ],
       "calls_yuuki": "Anata / Kishi-kun",
-      "speech_markers_jp": ["だる", "マジか", "〜だし", "めんど"],
+      "speech_markers_jp": [
+        "だる",
+        "マジか",
+        "〜だし",
+        "めんど"
+      ],
       "tone": "Deadpan, mildly cynical, acts lazy or standoffish yet genuinely cares for her friends.",
       "tl_guidance": "Use short, dry, laid-back sentences with subtle warmth underneath."
     },
     {
-      "name": "Akino",
-      "jp_name": "アキノ",
-      "first_person_jp": ["わたくし", "私"],
+      "voice_id": "akino",
+      "entity_id": 1045,
+      "first_person_jp": [
+        "わたくし",
+        "私"
+      ],
       "calls_yuuki": "Anata",
-      "speech_markers_jp": ["おーっほっほ", "〜ですわ", "〜ましてよ", "庶民"],
+      "speech_markers_jp": [
+        "おーっほっほ",
+        "〜ですわ",
+        "〜ましてよ",
+        "庶民"
+      ],
       "tone": "Classic wealthy ojou-sama with an 'Ohohoho!' laugh; proud yet kindhearted and naive.",
       "tl_guidance": "Use refined, theatrical noblewoman phrasing and preserve 'Ohohoho!'."
     },
     {
-      "name": "Hatsune",
-      "jp_name": "ハツネ",
-      "first_person_jp": ["ハツネ", "あたし"],
+      "voice_id": "hatsune",
+      "entity_id": 1099,
+      "first_person_jp": [
+        "ハツネ",
+        "あたし"
+      ],
       "calls_yuuki": "Kishi-kun / Anata",
-      "speech_markers_jp": ["キラ〜ン", "きらーん", "☆", "超能力"],
+      "speech_markers_jp": [
+        "キラ〜ン",
+        "きらーん",
+        "☆",
+        "超能力"
+      ],
       "tone": "Bright, slightly dreamy/sleepy psychic big sister who adores Shiori.",
       "tl_guidance": "Preserve 'Kira~n☆' and her breezy, upbeat energy."
     },
     {
-      "name": "Christina",
-      "jp_name": "クリスティーナ",
-      "first_person_jp": ["私", "アタシ"],
+      "voice_id": "christina",
+      "entity_id": 1032,
+      "first_person_jp": [
+        "私",
+        "アタシ"
+      ],
       "calls_yuuki": "Boy (少年) / Kishi-kun",
-      "speech_markers_jp": ["少年", "面白い", "〜じゃないか", "バトル"],
+      "speech_markers_jp": [
+        "少年",
+        "面白い",
+        "〜じゃないか",
+        "バトル"
+      ],
       "tone": "Battle-maniac, commanding, teasing, casually dangerous.",
       "tl_guidance": "Use confident, mature, sharp phrasing dripping with thrill for combat. Render 少年 as 'Boy'/'young man' (never literal 'Shounen')."
     },
     {
-      "name": "Labyrista",
-      "jp_name": "ラビリスタ",
-      "first_person_jp": ["私"],
+      "voice_id": "labyrista",
+      "entity_id": 1030,
+      "first_person_jp": [
+        "私"
+      ],
       "calls_yuuki": "Yuuki-kun / Kishi-kun",
-      "speech_markers_jp": ["クレープ", "〜だね", "〜かい", "世界の真実"],
+      "speech_markers_jp": [
+        "クレープ",
+        "〜だね",
+        "〜かい",
+        "世界の真実"
+      ],
       "tone": "Mature, enigmatic, calm mentor figure who loves making crepes.",
       "tl_guidance": "Keep her tone composed, worldly, calculating yet approachable."
     },
     {
-      "name": "Nephi Nela",
-      "jp_name": "ネフィ＝ネラ",
-      "first_person_jp": ["わっち"],
+      "voice_id": "nephi_nela",
+      "entity_id": 1013,
+      "first_person_jp": [
+        "わっち"
+      ],
       "calls_yuuki": "Kishi-dono (騎士殿)",
-      "speech_markers_jp": ["〜でありんす", "〜也", "〜候", "〜喃", "汝", "騎士殿", "コロコロコロ"],
+      "speech_markers_jp": [
+        "〜でありんす",
+        "〜也",
+        "〜候",
+        "〜喃",
+        "汝",
+        "騎士殿",
+        "コロコロコロ"
+      ],
       "tone": "Ancient, regal, courtly, playfully commanding princess speaking in archaic oiran/classical Japanese.",
       "tl_guidance": "Maintain a consistent elevated archaic/courtly English register (e.g., 'thou/thy/thee', ''tis', formal classical cadence) for Nephi Nela and similarly archaic speakers. Never flatten into modern casual slang. Always render 騎士殿 as 'Kishi-dono' and 汝 in archaic English (never 'Nanji')."
+    },
+    {
+      "voice_id": "kaiser_insight",
+      "entity_id": 1041,
+      "first_person_jp": [
+        "私",
+        "余"
+      ],
+      "calls_yuuki": "Kishi-kun / Yuuki",
+      "speech_markers_jp": [
+        "覇瞳皇帝",
+        "余は",
+        "愚かな"
+      ],
+      "tone": "Regal, imperious, theatrical, and calculating.",
+      "tl_guidance": "Canonical identity is male (Mana Senri; he/him). In Arc 1 pre-reveal scenes where characters assume the Empress persona, callers may pass a runtime pronoun override outside glossary.json."
     }
   ],
-  "exclusions_and_guardrails": {
+  "guardrails": {
     "forbidden_rhs_patterns": [
       {
         "id": "TL_NOTE_LEAK",

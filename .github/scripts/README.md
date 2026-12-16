@@ -9,7 +9,7 @@ This directory contains the PowerShell scripts and data files for GitHub Release
 - `make_announce.ps1` — Builds Kokkoro's deterministic seasonal/calendar/birthday greeting (`<= 380` UTF-16 chars) and the compact Discord announcement (`<= 2000` UTF-16 chars total including role mention).
 - `convert_png8.ps1` — Converts 32-bit PNG translation textures in-place to 8-bit indexed PNG with full `tRNS` alpha transparency using `pngquant` during compressed release packaging.
 - `test_pngquant_local.ps1` — Non-destructive local benchmark and sample generator for testing `pngquant` output across XUAT, AlphaSwap, and PriconneTLFixup texture folders.
-- `validate_xunity.py` — Read-only, baseline-aware UTF-8 and RHS delimiter-hygiene checks for changed XUnity `.txt` files. Uses only the Python standard library.
+- `validate_xunity.py` — Read-only, baseline-aware UTF-8, RHS delimiter-hygiene, and stateless glossary placeholder-leak (`[[G_...` / `G_<TAG>_<ID>`) checks for changed XUnity `.txt` files. Uses only the Python standard library.
 - `test_validate_xunity.py` — Standard-library regression tests for the XUnity validator.
 - `kokkoro_greetings.psd1` — Editable dialogue pools for Kokkoro's birthday (May 11, H-6 to H+1), Gourmet Guild birthdays (H-1 to H), seasonal/calendar holidays (H-3 to H+1), and context/seasonal lines.
 - `character_birthdays.psd1` — Official Japanese birthday list for 105+ *Princess Connect! Re:Dive* characters appended politely on exact birthdays.
