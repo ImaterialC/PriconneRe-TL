@@ -260,6 +260,104 @@ class GlossaryPlaceholderTests(unittest.TestCase):
         self.assertEqual(res_duo.ledger[0].tag, "PL")
         self.assertEqual(res_duo.ledger[0].token_id, duo_id)
 
+    def test_ngui_tags_protection_and_base_text_masking(self) -> None:
+        kyaru_id = self.by_jp["キャル"]["id"]
+        yui_id = self.by_jp["ユイ"]["id"]
+
+        # Short katakana inside [rub:...] ruby annotation MUST NOT be masked
+        res_ray = self.engine.substitute("[rub:レイ]光線[/rub]を放つ！")
+        self.assertEqual(res_ray.masked_jp, "[rub:レイ]光線[/rub]を放つ！")
+        self.assertEqual(res_ray.ledger, [])
+
+        res_an = self.engine.substitute("[rub:アン]計画[/rub]を実行する")
+        self.assertEqual(res_an.masked_jp, "[rub:アン]計画[/rub]を実行する")
+        self.assertEqual(res_an.ledger, [])
+
+        # Base text inside [rub:・]...[/rub] and adjacent to NGUI formatting/gradient tags MUST mask
+        res_rub_base = self.engine.substitute("[rub:・]キャル[/rub]が来た")
+        self.assertEqual(res_rub_base.masked_jp, f"[rub:・][[G_F_{kyaru_id:04d}]][/rub]が来た")
+
+        res_bold = self.engine.substitute("[b]キャル[/b]と[i]ユイ[/i]")
+        self.assertEqual(
+            res_bold.masked_jp,
+            f"[b][[G_F_{kyaru_id:04d}]][/b]と[i][[G_F_{yui_id:04d}]][/i]",
+        )
+
+        res_fmt = self.engine.substitute("[u][s][sub][sup][c]キャル[/c][/sup][/sub][/s][/u]")
+        self.assertEqual(
+            res_fmt.masked_jp,
+            f"[u][s][sub][sup][c][[G_F_{kyaru_id:04d}]][/c][/sup][/sub][/s][/u]",
+        )
+
+        res_grad = self.engine.substitute("[FF0000-00FF00]キャル[-]と[112233,445566]ユイ[-]")
+        self.assertEqual(
+            res_grad.masked_jp,
+            f"[FF0000-00FF00][[G_F_{kyaru_id:04d}]][-]と[112233,445566][[G_F_{yui_id:04d}]][-]",
+        )
+
+        # Arbitrary [Word] brackets are NOT protected as NGUI tags
+        res_arb = self.engine.substitute("[キャル]のメモ")
+        self.assertEqual(res_arb.masked_jp, f"[[[G_F_{kyaru_id:04d}]]]のメモ")
+
+    def test_real_newline_portability_in_substitute_and_restore(self) -> None:
+        riri_id = self.by_jp["リリ"]["id"]
+        kyaru_id = self.by_jp["キャル"]["id"]
+        kokkoro_id = self.by_jp["コッコロ"]["id"]
+        mimi_id = self.by_jp["ミミ"]["id"]
+
+        # Mid-word real \n and \r\n wraps are suppressed via shadow jp_exclude
+        res_ub_lf = self.engine.substitute("スキルやユニ\nオンバーストを使う")
+        self.assertEqual(res_ub_lf.masked_jp, "スキルやユニ\nオンバーストを使う")
+        self.assertEqual(res_ub_lf.ledger, [])
+
+        res_tomo_crlf = self.engine.substitute("ひとりぼっちのためのトモ\r\nダチ行進曲")
+        self.assertEqual(res_tomo_crlf.masked_jp, "ひとりぼっちのためのトモ\r\nダチ行進曲")
+        self.assertEqual(res_tomo_crlf.ledger, [])
+
+        # Separate-line names with real \n MUST NOT trigger katakana stutter skips or shadow excludes
+        res_marie = self.engine.substitute("マリー\nリリちゃん")
+        self.assertEqual(res_marie.masked_jp, f"マリー\n[[G_F_{riri_id:04d}:chan]]")
+        self.assertEqual(res_marie.stutter_skips, [])
+
+        res_pair = self.engine.substitute("キャル\nコッコロ")
+        self.assertEqual(
+            res_pair.masked_jp,
+            f"[[G_F_{kyaru_id:04d}]]\n[[G_F_{kokkoro_id:04d}]]",
+        )
+        self.assertEqual(res_pair.stutter_skips, [])
+
+        # verify_and_restore preserves real \n / \r\n wraps and handles mixed self_ref_style across lines
+        rep_pair = self.engine.verify_and_restore(
+            f"[[G_F_{kyaru_id:04d}]]\r\n[[G_F_{kokkoro_id:04d}]]",
+            res_pair.ledger,
+        )
+        self.assertEqual(rep_pair.status, "pass")
+        self.assertEqual(rep_pair.restored_en, "Kyaru\r\nKokkoro")
+
+        res_mimi = self.engine.substitute("ミミも手伝うよ！")
+        rep_mimi_lf = self.engine.verify_and_restore(
+            "Sure!\nI'll help too!",
+            res_mimi.ledger,
+            speaker_id=mimi_id,
+        )
+        self.assertEqual(rep_mimi_lf.status, "pass")
+        self.assertEqual(rep_mimi_lf.restored_en, "Sure!\nI'll help too!")
+
+        rep_mimi_crlf = self.engine.verify_and_restore(
+            "Okay!\r\nLet me help too!",
+            res_mimi.ledger,
+            speaker_id=mimi_id,
+        )
+        self.assertEqual(rep_mimi_crlf.status, "pass")
+        self.assertEqual(rep_mimi_crlf.restored_en, "Okay!\r\nLet me help too!")
+
+        rep_mimi_drop = self.engine.verify_and_restore(
+            "Okay!\nHelping too!",
+            res_mimi.ledger,
+            speaker_id=mimi_id,
+        )
+        self.assertEqual(rep_mimi_drop.status, "soft_flag")
+
 
 if __name__ == "__main__":
     unittest.main()
