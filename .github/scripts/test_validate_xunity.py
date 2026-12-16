@@ -276,6 +276,25 @@ class XUnityValidatorTests(unittest.TestCase):
         findings = validator.scan_bytes("sample.txt", content)
         self.assertEqual({"XU001", "XU002"}, {finding.code for finding in findings})
 
+    def test_leaked_glossary_placeholder_tokens_are_detected(self):
+        content = (
+            "A=Hello [[G_F_1001]]!\n"
+            "B=Hi [[G_F_1003:chan]]!\n"
+            "C=Broken [[G_ remnant\n"
+            "D=Stripped G_M_1033 leak\n"
+            "E=Stripped slotted G_F_1003:chan leak\n"
+        ).encode("utf-8")
+        findings = validator.scan_bytes("sample.txt", content)
+        self.assertEqual(5, len(findings))
+        self.assertTrue(all(f.code == "XU003" for f in findings))
+
+    def test_non_placeholder_prose_does_not_trigger_xu003(self):
+        content = (
+            "A=Clean text with [FF0000]color[-] and {playername}\n"
+            "B=Code G_12 or BIG_F_1001 or G_F_100 should pass\n"
+        ).encode("utf-8")
+        self.assertEqual([], validator.scan_bytes("sample.txt", content))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

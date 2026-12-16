@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imaterialc.github.io/PriconneRe-TL/schemas/glossary.v3.schema.json",
+  "title": "PriconneRe-TL Canonical Glossary (v3)",
+  "description": "Tool-agnostic canonical localization, identity, and deterministic placeholder SSOT for ImaterialC/PriconneRe-TL.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "meta",
+    "entries",
+    "unit_overrides",
+    "honorifics",
+    "character_voices",
+    "guardrails"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 3
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "updated_at", "policy", "id_ranges", "placeholder"],
+      "properties": {
+        "role": { "type": "string", "minLength": 1 },
+        "updated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "policy": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "id_ranges": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "character",
+            "nickname_or_title",
+            "guild",
+            "term_or_location",
+            "variant"
+          ],
+          "properties": {
+            "character": { "$ref": "#/$defs/idRange" },
+            "nickname_or_title": { "$ref": "#/$defs/idRange" },
+            "guild": { "$ref": "#/$defs/idRange" },
+            "term_or_location": { "$ref": "#/$defs/idRange" },
+            "variant": { "$ref": "#/$defs/idRange" }
+          }
+        },
+        "placeholder": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["template", "slotted_template", "regex", "leak_regex", "tags"],
+          "properties": {
+            "template": { "type": "string", "const": "[[G_{tag}_{id}]]" },
+            "slotted_template": { "type": "string", "const": "[[G_{tag}_{id}:{slot}]]" },
+            "regex": { "type": "string", "minLength": 1 },
+            "leak_regex": { "type": "string", "minLength": 1 },
+            "tags": {
+              "type": "array",
+              "items": { "enum": ["F", "M", "PL", "IT", "U"] },
+              "minItems": 5,
+              "maxItems": 5,
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "unit_overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^\\d{6}$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entry_id", "variant_entry_id", "display_en"],
+          "properties": {
+            "entry_id": { "type": "integer", "minimum": 1 },
+            "variant_entry_id": { "type": "integer", "minimum": 1 },
+            "display_en": { "type": "string", "minLength": 1 },
+            "base_en": { "type": "string", "minLength": 1 },
+            "variant_en": { "type": "string", "minLength": 1 },
+            "notes": { "type": "string" }
+          }
+        }
+      }
+    },
+    "honorifics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "suffixes", "suffix_lexeme_excludes", "standalone_or_kinship"],
+      "properties": {
+        "policy": { "type": "string", "minLength": 1 },
+        "suffixes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slot", "jp", "en"],
+            "properties": {
+              "slot": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "jp": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 },
+                "uniqueItems": true
+              },
+              "en": { "type": "string", "pattern": "^-[a-z]+$" }
+            }
+          }
+        },
+        "suffix_lexeme_excludes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "standalone_or_kinship": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "character_voices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "voice_id",
+          "entity_id",
+          "first_person_jp",
+          "calls_yuuki",
+          "speech_markers_jp",
+          "tone",
+          "tl_guidance"
+        ],
+        "properties": {
+          "voice_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "entity_id": { "type": "integer", "minimum": 1 },
+          "exclude_unit_ids": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 100000 },
+            "uniqueItems": true
+          },
+          "first_person_jp": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "calls_yuuki": { "type": "string" },
+          "speech_markers_jp": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "tone": { "type": "string", "minLength": 1 },
+          "tl_guidance": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "guardrails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["forbidden_rhs_patterns", "protected_contexts"],
+      "properties": {
+        "forbidden_rhs_patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "pattern", "reason"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "pattern": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "protected_contexts": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "idRange": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer", "minimum": 1 },
+        { "type": "integer", "minimum": 1 }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "jp", "en"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "status": {
+          "enum": ["active", "deprecated"],
+          "default": "active"
+        },
+        "replaced_by": { "type": "integer", "minimum": 1 },
+        "category": {
+          "enum": ["character", "nickname", "guild", "term", "variant"]
+        },
+        "subtype": { "type": "string", "minLength": 1 },
+        "jp": { "type": "string", "minLength": 1 },
+        "aliases_jp": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "en": { "type": "string", "minLength": 1 },
+        "plural_en": { "type": "string", "minLength": 1 },
+        "entity_id": { "type": "integer", "minimum": 1 },
+        "surface_role": {
+          "enum": ["alias", "nickname"]
+        },
+        "gender": {
+          "enum": ["F", "M", "U", "N"]
+        },
+        "pronoun": {
+          "enum": ["she", "he", "they", "it"]
+        },
+        "number": {
+          "enum": ["singular", "plural"],
+          "default": "singular"
+        },
+        "gender_status": {
+          "enum": ["verified", "unverified"]
+        },
+        "self_ref_style": {
+          "description": "Integrity-gate self-reference policy when entity_id == speaker_id: 'first_person' auto-allows 1->0 elision; 'third_person_name' soft-flags 1->0 drops; 'mixed' auto-allows 1->0 elision when an English first-person pronoun appears in output and soft-flags otherwise.",
+          "enum": ["first_person", "third_person_name", "mixed"],
+          "default": "first_person"
+        },
+        "members": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "integer", "minimum": 1 },
+          "uniqueItems": true
+        },
+        "db_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "base_unit_id": { "type": "integer", "minimum": 100000 },
+            "unit_ids": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "integer", "minimum": 100000 },
+              "uniqueItems": true
+            }
+          }
+        },
+        "voice_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "mode": {
+          "enum": ["auto", "context_gated", "scoped", "prompt_only"],
+          "default": "prompt_only"
+        },
+        "contexts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["all", "dialogue", "ui", "unit_name", "profile"] },
+          "uniqueItems": true
+        },
+        "boundary_override": {
+          "enum": ["katakana_word", "none"]
+        },
+        "allow_honorific_slot": {
+          "type": "boolean"
+        },
+        "jp_exclude": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "enforce": {
+          "enum": ["error", "warning", "advisory", "none"],
+          "default": "advisory"
+        },
+        "avoid": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "speaker_hint": { "type": "string", "minLength": 1 },
+        "target_hint": { "type": "string", "minLength": 1 },
+        "provenance": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["entity_id"] },
+          "then": {
+            "required": ["surface_role"],
+            "not": {
+              "anyOf": [
+                { "required": ["gender"] },
+                { "required": ["pronoun"] },
+                { "required": ["number"] },
+                { "required": ["gender_status"] },
+                { "required": ["self_ref_style"] },
+                { "required": ["members"] },
+                { "required": ["db_ref"] },
+                { "required": ["voice_id"] }
+              ]
+            }
+          },
+          "else": {
+            "not": { "required": ["surface_role"] }
+          }
+        }
+      ]
+    }
+  }
+}
