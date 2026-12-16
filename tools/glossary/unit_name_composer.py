@@ -19,6 +19,13 @@ DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary" / "glossary.json"
 UNIT_VARIANT_RE = re.compile(r"^(.+?)[（(](.+)[）)]$")
 
 
+def normalize_variant_jp(value: str) -> str:
+    """Normalize variant tags across full-width/ASCII ampersands and spacing."""
+    value = value.replace("＆", "&")
+    value = re.sub(r"\s+", " ", value).strip()
+    return re.sub(r"\s*&\s*", "&", value)
+
+
 class UnitNameComposer:
     def __init__(self, glossary_data: Dict[str, Any]) -> None:
         if glossary_data.get("schema_version") != 3:
@@ -39,7 +46,7 @@ class UnitNameComposer:
                     self.char_by_jp.setdefault(s, entry["en"])
             elif cat == "variant":
                 for s in surfaces:
-                    self.variant_by_jp.setdefault(s, entry["en"])
+                    self.variant_by_jp.setdefault(normalize_variant_jp(s), entry["en"])
 
     @classmethod
     def from_file(cls, path: Path = DEFAULT_GLOSSARY) -> "UnitNameComposer":
@@ -57,7 +64,7 @@ class UnitNameComposer:
         if m:
             base_jp, var_jp = m.group(1).strip(), m.group(2).strip()
             base_en = self.char_by_jp.get(base_jp)
-            var_en = self.variant_by_jp.get(var_jp)
+            var_en = self.variant_by_jp.get(normalize_variant_jp(var_jp))
             if base_en is None:
                 raise KeyError(f"Unknown character base name in unit_name: {base_jp!r}")
             if var_en is None:

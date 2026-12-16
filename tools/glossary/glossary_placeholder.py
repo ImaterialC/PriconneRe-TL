@@ -198,7 +198,7 @@ class GlossaryPlaceholderEngine:
                 for s in surfaces:
                     if s:
                         self.maskable_surfaces.append((s, entry))
-            elif cat in ("guild", "term", "nickname") and mode == "prompt_only":
+            elif cat in ("character", "guild", "term", "nickname") and mode == "prompt_only":
                 for s in surfaces:
                     if s:
                         self.unmasked_surfaces.append((s, entry))
@@ -416,6 +416,8 @@ class GlossaryPlaceholderEngine:
         active_unmasked: List[Dict[str, str]] = []
         seen_unmasked: Set[int] = set()
         for surface, entry in self.unmasked_surfaces:
+            if not self._context_allows(entry, context):
+                continue
             eid = int(entry["id"])
             if eid in seen_unmasked or surface not in jp_text:
                 continue

@@ -18,6 +18,42 @@ class GlossaryPlaceholderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.engine.substitute("これは[[G_F_1001]]を含む不正な入力")
 
+    def test_prompt_only_character_unmasked_tracking_respects_context_and_avoid(self) -> None:
+        entry = {
+            "id": 9001,
+            "category": "character",
+            "jp": "試験花子",
+            "en": "Test Hanako",
+            "mode": "prompt_only",
+            "contexts": ["battle"],
+            "enforce": "warning",
+            "avoid": ["Hanako"],
+        }
+        engine = GlossaryPlaceholderEngine(
+            {"schema_version": 3, "entries": [entry], "honorifics": {}}
+        )
+
+        battle = engine.substitute("試験花子が来た", context="battle")
+        self.assertEqual(battle.masked_jp, "試験花子が来た")
+        self.assertEqual(battle.active_unmasked_terms[0]["id"], "9001")
+        report = engine.verify_and_restore(
+            "Hanako arrived.",
+            battle.ledger,
+            context="battle",
+            active_unmasked_terms=battle.active_unmasked_terms,
+        )
+        self.assertEqual(report.avoid_warnings, ["Found forbidden 'Hanako' for '試験花子' (expected 'Test Hanako')"])
+
+        story = engine.substitute("試験花子が来た", context="story")
+        self.assertEqual(story.active_unmasked_terms, [])
+        story_report = engine.verify_and_restore(
+            "Hanako arrived.",
+            story.ledger,
+            context="story",
+            active_unmasked_terms=story.active_unmasked_terms,
+        )
+        self.assertEqual(story_report.avoid_warnings, [])
+
     def test_honorific_slot_and_lexeme_excludes(self) -> None:
         # ユイちゃんと食べて -> slotted :chan + と食べて
         res = self.engine.substitute("ユイちゃんと食べて")

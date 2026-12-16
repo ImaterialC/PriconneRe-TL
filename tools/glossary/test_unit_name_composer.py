@@ -23,6 +23,23 @@ class UnitNameComposerTests(unittest.TestCase):
         self.assertEqual(self.composer.compose("ネフィ＝ネラ（鬼面仏心）"), "Nephi Nela (Kimenbushin)")
         self.assertEqual(self.composer.compose("ミソギ＆ミミ＆キョウカ"), "Misogi&Mimi&Kyouka")
 
+    def test_variant_ampersand_normalization(self) -> None:
+        composer = UnitNameComposer(
+            {
+                "schema_version": 3,
+                "entries": [
+                    {"category": "character", "jp": "試験花子", "en": "Test Hanako"},
+                    {"category": "variant", "jp": "春＆夏", "en": "Spring & Summer"},
+                ],
+            }
+        )
+        for variant in ("春＆夏", "春&夏", "春 & 夏", " 春  ＆  夏 "):
+            with self.subTest(variant=variant):
+                self.assertEqual(
+                    composer.compose(f"試験花子（{variant}）"),
+                    "Test Hanako (Spring & Summer)",
+                )
+
     def test_collab_unit_overrides(self) -> None:
         self.assertEqual(self.composer.compose("リン（デレマス）", unit_id=112501), "Rin (Deremas)")
         self.assertEqual(self.composer.compose("マホ（ガルパン）", unit_id=139301), "Maho (GuP)")
