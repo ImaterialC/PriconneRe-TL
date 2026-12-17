@@ -9,6 +9,9 @@ on:
       - "docs/glossary/glossary.json"
       - "docs/glossary/glossary.schema.json"
       - "docs/glossary/CONTRACT.md"
+      - "docs/glossary/conformance_vectors.json"
+      - ".github/scripts/validate_xunity.py"
+      - ".github/scripts/test_validate_xunity.py"
       - "tools/glossary/**"
       - ".github/workflows/glossary-validation.yml"
 
