@@ -16,6 +16,7 @@ from validate_glossary import (
     DEFAULT_GLOSSARY,
     DEFAULT_SCHEMA,
     validate_glossary_data,
+    validate_supported_rule_declarations,
 )
 
 DB_PATH = Path(r"D:\Kyouka-Asset-Explorer-Beta\master_cdb_derived.db")
@@ -36,6 +37,70 @@ class ValidateGlossaryTests(unittest.TestCase):
         )
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
+
+    def test_supported_rules_live_glossary(self) -> None:
+        self.assertEqual(validate_supported_rule_declarations(self.glossary), [])
+        errors, warnings = validate_glossary_data(
+            self.glossary, schema=self.schema, require_schema=True,
+            require_supported_rules=True,
+        )
+        self.assertEqual((errors, warnings), ([], []))
+
+    def test_supported_rule_declarations_reject_changed_meta(self) -> None:
+        for key in ("template", "slotted_template", "regex", "leak_regex", "tags"):
+            for remove in (True, False):
+                with self.subTest(key=key, remove=remove):
+                    bad = copy.deepcopy(self.glossary)
+                    ph = bad["meta"]["placeholder"]
+                    if remove:
+                        del ph[key]
+                    else:
+                        ph[key] = "unsupported"
+                    errors = validate_supported_rule_declarations(bad)
+                    self.assertEqual(len(errors), 1, errors)
+                    self.assertIn(f"meta.placeholder.{key}", errors[0])
+
+    def test_supported_rule_tags_are_an_unordered_exact_set(self) -> None:
+        good = copy.deepcopy(self.glossary)
+        tags = good["meta"]["placeholder"]["tags"]
+        tags.reverse()
+        self.assertEqual(validate_supported_rule_declarations(good), [])
+        for invalid in (["F", "M", "PL", "IT", "F"], ["F", "M", "PL", "IT", []]):
+            with self.subTest(tags=invalid):
+                good["meta"]["placeholder"]["tags"] = invalid
+                self.assertTrue(validate_supported_rule_declarations(good))
+
+    def test_supported_rules_reject_unsupported_rule_sets(self) -> None:
+        rule = self.glossary["guardrails"]["forbidden_rhs_patterns"][0]
+        for rules in (
+            [], [rule, rule], [{**rule, "id": "UNKNOWN"}],
+            [{**rule, "pattern": "other"}], None, [{}], ["not an object"],
+        ):
+            with self.subTest(rules=rules):
+                bad = copy.deepcopy(self.glossary)
+                bad["guardrails"]["forbidden_rhs_patterns"] = rules
+                errors = validate_supported_rule_declarations(bad)
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn("forbidden_rhs_patterns", errors[0])
+        bad = copy.deepcopy(self.glossary)
+        del bad["guardrails"]["forbidden_rhs_patterns"]
+        self.assertTrue(validate_supported_rule_declarations(bad))
+
+    def test_supported_rule_gate_precedes_candidate_regex_compilation(self) -> None:
+        bad = copy.deepcopy(self.glossary)
+        bad["guardrails"]["forbidden_rhs_patterns"][0]["pattern"] = "other"
+        with patch("validate_glossary.re.compile", side_effect=AssertionError("unexpected regex compile")):
+            errors, warnings = validate_glossary_data(bad, require_supported_rules=True)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("forbidden_rhs_patterns", errors[0])
+        self.assertEqual(warnings, [])
+
+    def test_supported_rules_legacy_default_is_unchanged(self) -> None:
+        trusted = copy.deepcopy(self.glossary)
+        trusted["guardrails"]["forbidden_rhs_patterns"][0]["pattern"] = "other"
+        errors, warnings = validate_glossary_data(trusted, schema=self.schema, require_schema=True)
+        self.assertEqual((errors, warnings), ([], []))
+        self.assertTrue(validate_supported_rule_declarations(trusted))
 
     def test_pr91_and_v3_locks_present(self) -> None:
         entries = self.glossary["entries"]
