@@ -18,6 +18,7 @@ from validate_glossary import (
     validate_glossary_data,
     validate_supported_rule_declarations,
     validate_candidate_conflicts,
+    validate_display_conflicts,
 )
 
 DB_PATH = Path(r"D:\Kyouka-Asset-Explorer-Beta\master_cdb_derived.db")
@@ -157,6 +158,112 @@ class ValidateGlossaryTests(unittest.TestCase):
             validate_candidate_conflicts({"entries": [{**first, "aliases_jp": ["試験"]}]}),
             [],
         )
+
+    def test_replacement_chain_and_tombstone_validation(self) -> None:
+        from test_conformance import fixture
+        base = fixture("base")
+        active = {"id": 4902, "category": "term", "jp": "甲", "en": "A"}
+        middle = {"id": 4903, "category": "term", "jp": "乙", "en": "B", "status": "deprecated", "replaced_by": 4902}
+        start = {"id": 4904, "category": "term", "jp": "丙", "en": "C", "status": "deprecated", "replaced_by": 4903}
+        isolated = {"id": 4905, "category": "term", "jp": "丁", "en": "D", "status": "deprecated"}
+        for patch, expected in (
+            ({}, None),
+            ({"replaced_by": 4904}, "replacement cycle"),
+            ({"replaced_by": 4903}, "replacement cycle"),
+            ({"replaced_by": 99999}, "invalid or missing replaced_by"),
+            ({"replaced_by": 4905}, "non-active entry"),
+            ({"replaced_by": 4902.0}, "invalid or missing replaced_by"),
+        ):
+            with self.subTest(patch=patch):
+                data = copy.deepcopy(base)
+                data["entries"].extend([active, {**middle, **patch}, start, isolated])
+                errors, warnings = validate_glossary_data(data, schema=self.schema, require_schema=True)
+                self.assertEqual(warnings, [])
+                if expected is None:
+                    self.assertEqual(errors, [])
+                else:
+                    self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_replacement_cycle_policy_vector(self) -> None:
+        from test_conformance import VECTORS, fixture
+        case = next(c for c in VECTORS["policy_cases"] if c["id"] == "replacement-cycle")
+        data = fixture(case["fixture"])
+        data["entries"].extend(copy.deepcopy(case["input"]["append_entries"]))
+        errors, _ = validate_glossary_data(data, schema=self.schema, require_schema=True)
+        self.assertEqual(bool(errors), case["expected"]["validation_reject"])
+        self.assertTrue(all("replacement cycle" in e for e in errors), errors)
+
+    def test_active_replacement_is_rejected(self) -> None:
+        from test_conformance import fixture
+        data = fixture("base")
+        data["entries"][0]["replaced_by"] = data["entries"][1]["id"]
+        errors, _ = validate_glossary_data(data, schema=self.schema, require_schema=True)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("only allowed", errors[0])
+
+    def test_voice_reciprocity_and_unit_exclusion_bounds(self) -> None:
+        for patch, expected in (
+            ({"entity_id": 1002}, "voice reciprocity"),
+            ({"exclude_unit_ids": [1000000]}, "6-digit ints"),
+            ({"exclude_unit_ids": [99999]}, "6-digit ints"),
+            ({"exclude_unit_ids": [100000, 999999]}, None),
+        ):
+            with self.subTest(patch=patch):
+                data = copy.deepcopy(self.glossary)
+                data["character_voices"][0].update(patch)
+                errors, _ = validate_glossary_data(data, schema=self.schema, require_schema=True)
+                if expected is None:
+                    self.assertEqual(errors, [])
+                else:
+                    self.assertTrue(any(expected in e for e in errors), errors)
+        data = copy.deepcopy(self.glossary)
+        voice = data["character_voices"][0]
+        entity = next(e for e in data["entries"] if e["id"] == voice["entity_id"])
+        del entity["voice_id"]
+        errors, _ = validate_glossary_data(data, schema=self.schema, require_schema=True)
+        self.assertTrue(any("voice reciprocity" in e for e in errors), errors)
+
+    def test_typed_references_are_not_python_numeric_aliases(self) -> None:
+        for bad_value in (True, 1130.0, [], {}):
+            with self.subTest(value=bad_value):
+                data = copy.deepcopy(self.glossary)
+                data["unit_overrides"]["112501"]["entry_id"] = bad_value
+                errors, _ = validate_glossary_data(data, schema=self.schema, require_schema=True)
+                self.assertTrue(any("entry_id" in e for e in errors), errors)
+        for field in ("entity_id", "members"):
+            with self.subTest(field=field):
+                data = copy.deepcopy(self.glossary)
+                entry = next(e for e in data["entries"] if "entity_id" in e) if field == "entity_id" else data["entries"][0]
+                entry[field] = [] if field == "entity_id" else [[], True]
+                errors, _ = validate_glossary_data(data, schema=self.schema, require_schema=True)
+                self.assertTrue(any(field in e for e in errors), errors)
+
+    def test_normalized_display_conflict_is_opt_in(self) -> None:
+        from test_conformance import fixture
+        data = fixture("base")
+        source = next(e for e in data["entries"] if e["id"] == 1903)
+        alias = {**source, "id": 1912, "jp": "ア & イ", "en": "Different", "mode": "prompt_only"}
+        data["entries"].append(alias)
+        errors, _ = validate_glossary_data(data, schema=self.schema, require_schema=True)
+        self.assertEqual(errors, [])
+        for reverse in (False, True):
+            if reverse:
+                data["entries"].reverse()
+            errors, _ = validate_glossary_data(
+                data, schema=self.schema, require_schema=True, require_unambiguous_display=True,
+            )
+            self.assertEqual(len(errors), 1, errors)
+            self.assertIn("Conflicting normalized display", errors[0])
+        alias["en"] = source["en"]
+        self.assertEqual(validate_display_conflicts(data), [])
+
+    def test_all_snapshot_gates_accept_live_glossary(self) -> None:
+        errors, warnings = validate_glossary_data(
+            self.glossary, schema=self.schema, require_schema=True,
+            require_supported_rules=True, require_unambiguous_candidates=True,
+            require_unambiguous_display=True,
+        )
+        self.assertEqual((errors, warnings), ([], []))
 
     def test_pr91_and_v3_locks_present(self) -> None:
         entries = self.glossary["entries"]

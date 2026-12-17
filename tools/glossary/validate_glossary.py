@@ -210,6 +210,68 @@ def validate_candidate_conflicts(data: Any) -> List[str]:
     return errors
 
 
+def _is_entry_id(value: Any) -> bool:
+    return type(value) is int and value > 0
+
+
+def validate_replacement_chains(by_id: Dict[int, Dict[str, Any]]) -> List[str]:
+    """Validate explicit successor chains, without rewriting any references."""
+    errors: List[str] = []
+    resolved: Dict[int, Optional[str]] = {}
+    for eid, entry in by_id.items():
+        if "replaced_by" not in entry:
+            continue
+        if entry.get("status", "active") != "deprecated":
+            errors.append(f"Entry {eid}: replaced_by is only allowed when status == 'deprecated'.")
+            continue
+        path: Set[int] = set()
+        current = eid
+        reason: Optional[str] = None
+        while True:
+            if current in resolved:
+                reason = resolved[current]
+                break
+            if current in path:
+                reason = "replacement cycle"
+                break
+            path.add(current)
+            node = by_id[current]
+            if node.get("status", "active") == "active":
+                if "replaced_by" in node:
+                    reason = "active terminal declares replaced_by"
+                break
+            if "replaced_by" not in node:
+                reason = "replacement chain ends at non-active entry"
+                break
+            successor = node["replaced_by"]
+            if not _is_entry_id(successor) or successor not in by_id:
+                reason = "invalid or missing replaced_by target"
+                break
+            current = successor
+        for visited in path:
+            resolved[visited] = reason
+        if reason is not None:
+            errors.append(f"Entry {eid}: {reason}.")
+    return errors
+
+
+def validate_display_conflicts(data: Dict[str, Any]) -> List[str]:
+    """Check normalized composer keys; do not change reference composition."""
+    errors: List[str] = []
+    seen: Dict[Tuple[str, str], Tuple[int, str]] = {}
+    for entry in data["entries"]:
+        if entry.get("status", "active") != "active" or entry["category"] not in ("character", "variant"):
+            continue
+        for surface in [entry["jp"], *entry.get("aliases_jp", [])]:
+            key = (entry["category"], normalize_variant_jp(surface))
+            previous = seen.setdefault(key, (entry["id"], entry["en"]))
+            if previous[1] != entry["en"]:
+                errors.append(
+                    f"Conflicting normalized display values for {key!r}: entries {previous[0]} and {entry['id']}."
+                )
+    return errors
+
+
 def validate_glossary_data(
     data: Dict[str, Any],
     schema: Optional[Dict[str, Any]] = None,
@@ -218,11 +280,12 @@ def validate_glossary_data(
     require_schema: bool = False,
     require_supported_rules: bool = False,
     require_unambiguous_candidates: bool = False,
+    require_unambiguous_display: bool = False,
 ) -> Tuple[List[str], List[str]]:
     """Validate glossary v3 data. Returns (errors, warnings).
 
-    Opt-in fixed rule declaration gate; not full safe-external acceptance.
-    Default behavior remains the trusted legacy validator.
+    Opt-in fixed rule and conflict gates are not full safe-external acceptance.
+    Default trusted validation also enforces snapshot lifecycle and reference integrity.
     """
     errors: List[str] = []
     warnings: List[str] = []
@@ -375,6 +438,7 @@ def validate_glossary_data(
     # active auto (jp, context) uniqueness, and deprecation safety
     voices = data.get("character_voices", [])
     voice_ids: Set[str] = set()
+    voice_targets: Dict[str, int] = {}
     voice_referenced_entities: Set[int] = set()
     if isinstance(voices, list):
         for vi, v in enumerate(voices):
@@ -389,14 +453,18 @@ def validate_glossary_data(
             else:
                 voice_ids.add(vid)
             veid = v.get("entity_id")
-            if veid not in by_id or "entity_id" in by_id[veid]:
+            if not _is_entry_id(veid) or veid not in by_id or "entity_id" in by_id[veid]:
                 errors.append(f"character_voices[{vi}] ({vid}): entity_id {veid!r} must reference a canonical entry.")
             else:
                 voice_referenced_entities.add(veid)
+                if isinstance(vid, str):
+                    voice_targets[vid] = veid
+                    if by_id[veid].get("voice_id") != vid:
+                        errors.append(f"character_voices[{vi}] ({vid}): voice reciprocity mismatch for entity {veid}.")
             if "exclude_unit_ids" in v:
                 ex_uids = v["exclude_unit_ids"]
                 if not isinstance(ex_uids, list) or any(
-                    not isinstance(u, int) or isinstance(u, bool) or u < 100000 for u in ex_uids
+                    type(u) is not int or not 100000 <= u <= 999999 for u in ex_uids
                 ):
                     errors.append(f"character_voices[{vi}] ({vid}): exclude_unit_ids must be list of 6-digit ints.")
 
@@ -412,7 +480,7 @@ def validate_glossary_data(
             char_entry: Optional[Dict[str, Any]] = None
             var_entry: Optional[Dict[str, Any]] = None
             ref_char = ov.get("entry_id")
-            if ref_char not in by_id or isinstance(ref_char, bool):
+            if not _is_entry_id(ref_char) or ref_char not in by_id:
                 errors.append(f"unit_overrides[{uid_str!r}].entry_id={ref_char!r} does not exist.")
             else:
                 override_referenced_ids.add(ref_char)
@@ -423,7 +491,7 @@ def validate_glossary_data(
                     )
             if "variant_entry_id" in ov:
                 ref_var = ov["variant_entry_id"]
-                if ref_var not in by_id or isinstance(ref_var, bool):
+                if not _is_entry_id(ref_var) or ref_var not in by_id:
                     errors.append(f"unit_overrides[{uid_str!r}].variant_entry_id={ref_var!r} does not exist.")
                 else:
                     override_referenced_ids.add(ref_var)
@@ -467,7 +535,7 @@ def validate_glossary_data(
                     errors.append(f"non_playable_units[{uid_str!r}].display_en must be a non-empty string.")
                 if "entry_id" in val:
                     ref_eid = val["entry_id"]
-                    if ref_eid not in by_id or isinstance(ref_eid, bool) or "entity_id" in by_id[ref_eid]:
+                    if not _is_entry_id(ref_eid) or ref_eid not in by_id or "entity_id" in by_id[ref_eid]:
                         errors.append(
                             f"non_playable_units[{uid_str!r}].entry_id={ref_eid!r} must reference a canonical entry."
                         )
@@ -489,8 +557,8 @@ def validate_glossary_data(
         canon = entry
         if "entity_id" in entry:
             ref_id = entry["entity_id"]
-            if ref_id not in by_id:
-                errors.append(f"Entry {eid}: entity_id {ref_id} does not exist.")
+            if not _is_entry_id(ref_id) or ref_id not in by_id:
+                errors.append(f"Entry {eid}: entity_id {ref_id!r} is not an existing integer ID.")
                 continue
             target = by_id[ref_id]
             if "entity_id" in target:
@@ -500,20 +568,21 @@ def validate_glossary_data(
                 active_ref_targets.add(ref_id)
 
         if "members" in entry:
-            for mid in entry["members"]:
-                if mid not in by_id or "entity_id" in by_id[mid]:
-                    errors.append(f"Entry {eid}: members contains invalid/non-canonical id {mid!r}")
-                elif status == "active":
-                    active_ref_targets.add(mid)
+            if not isinstance(entry["members"], list):
+                errors.append(f"Entry {eid}: members must be a list of integer IDs.")
+            else:
+                for mid in entry["members"]:
+                    if not _is_entry_id(mid) or mid not in by_id or "entity_id" in by_id[mid]:
+                        errors.append(f"Entry {eid}: members contains invalid/non-canonical id {mid!r}")
+                    elif status == "active":
+                        active_ref_targets.add(mid)
 
-        if "voice_id" in entry and entry["voice_id"] not in voice_ids:
-            errors.append(f"Entry {eid}: voice_id {entry['voice_id']!r} not found in character_voices.")
-
-        if "replaced_by" in entry:
-            if status != "deprecated":
-                errors.append(f"Entry {eid}: replaced_by is only allowed when status == 'deprecated'.")
-            elif entry["replaced_by"] not in by_id:
-                errors.append(f"Entry {eid}: replaced_by {entry['replaced_by']!r} does not exist.")
+        if "voice_id" in entry:
+            vid = entry["voice_id"]
+            if not isinstance(vid, str) or vid not in voice_ids:
+                errors.append(f"Entry {eid}: voice_id {vid!r} not found in character_voices.")
+            elif voice_targets.get(vid) != eid:
+                errors.append(f"Entry {eid}: voice reciprocity mismatch for {vid!r}.")
 
         # Inverted gender_status CI gate: unverified forbidden from mode='auto'
         if status == "active" and mode == "auto":
@@ -532,6 +601,8 @@ def validate_glossary_data(
                             f"entries {other_id} and {eid}"
                         )
                 prev_list.append((eid, contexts))
+
+    errors.extend(validate_replacement_chains(by_id))
 
     # Deprecation referential safety
     for eid, entry in by_id.items():
@@ -572,8 +643,11 @@ def validate_glossary_data(
 
     # This check is opt-in; frozen trusted validation retains its legacy
     # auto-only uniqueness rule and accepts the gated-conflict fixture.
-    if require_unambiguous_candidates and not errors:
-        errors.extend(validate_candidate_conflicts(data))
+    if not errors:
+        if require_unambiguous_candidates:
+            errors.extend(validate_candidate_conflicts(data))
+        if require_unambiguous_display:
+            errors.extend(validate_display_conflicts(data))
 
     # Optional master_cdb_derived.db coverage & FK check
     if db_path is not None:
