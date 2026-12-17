@@ -286,6 +286,17 @@ class GlossaryPlaceholderTests(unittest.TestCase):
         self.assertEqual(res_an.masked_jp, "[rub:アン]計画[/rub]を実行する")
         self.assertEqual(res_an.ledger, [])
 
+        # Ruby annotations may span physical lines; protect the full opening tag while masking its base text.
+        res_multiline_ray = self.engine.substitute("[rub:レイ\n光線]光線[/rub]")
+        self.assertEqual(res_multiline_ray.masked_jp, "[rub:レイ\n光線]光線[/rub]")
+        self.assertEqual(res_multiline_ray.ledger, [])
+
+        res_multiline_base = self.engine.substitute("[rub:・\n・]キャル[/rub]")
+        self.assertEqual(res_multiline_base.masked_jp, f"[rub:・\n・][[G_F_{kyaru_id:04d}]][/rub]")
+
+        res_empty_ruby = self.engine.substitute("[rub:]キャル[/rub]")
+        self.assertEqual(res_empty_ruby.masked_jp, f"[rub:][[G_F_{kyaru_id:04d}]][/rub]")
+
         # Base text inside [rub:・]...[/rub] and adjacent to NGUI formatting/gradient tags MUST mask
         res_rub_base = self.engine.substitute("[rub:・]キャル[/rub]が来た")
         self.assertEqual(res_rub_base.masked_jp, f"[rub:・][[G_F_{kyaru_id:04d}]][/rub]が来た")

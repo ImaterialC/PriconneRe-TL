@@ -173,7 +173,7 @@ class ValidateGlossaryTests(unittest.TestCase):
             "403101": "Skull Father",
             "403102": "Skull Father",
             "403103": "Skull Father",
-            "427101": "Skull Father",
+            "427101": "Skull Father (Summer)",
             "900001": "Protagonist",
             "900002": "Protagonist",
             "900003": "Protagonist",

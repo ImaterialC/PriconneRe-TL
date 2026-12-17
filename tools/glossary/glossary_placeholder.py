@@ -48,7 +48,7 @@ ELONGATED_HONORIFIC_RE = re.compile(
 PROTECTED_SPAN_RE = re.compile(
     r"<(?:color|size|b|i|rub|/color|/size|/b|/i|/rub)(?:[^<>]*)?>"
     r"|\[(?:[0-9A-Fa-f]{6,8}(?:[,-][0-9A-Fa-f]{6,8})?|-)\]"
-    r"|\[rub:[^\]\r\n]*\]|\[/rub\]"
+    r"|\[rub:[^\]]*\]|\[/rub\]"
     r"|\[/?size(?:=[^\]\r\n]*)?\]"
     r"|\[url=[^\]\r\n]*\]|\[/url\]"
     r"|\[/\]"
