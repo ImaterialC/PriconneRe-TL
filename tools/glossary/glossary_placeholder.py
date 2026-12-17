@@ -45,12 +45,14 @@ ELONGATED_HONORIFIC_RE = re.compile(
 )
 PROTECTED_SPAN_RE = re.compile(
     r"<(?:color|size|b|i|rub|/color|/size|/b|/i|/rub)(?:[^<>]*)?>"
-    r"|\[(?:[0-9A-Fa-f]{6,8}(?:,[0-9A-Fa-f]{6,8})?|-)\]"
+    r"|\[(?:[0-9A-Fa-f]{6,8}(?:[,-][0-9A-Fa-f]{6,8})?|-)\]"
+    r"|\[rub:[^\]\r\n]*\]|\[/rub\]"
+    r"|\[/?(?:b|i|u|s|sub|sup|c)\]"
     r"|\{[A-Za-z0-9_]+\}"
     r"|%[sd]"
-    r"|\\n|%3D"
+    r"|\\n|\r?\n|%3D"
 )
-KATAKANA_STUTTER_RE = re.compile(r"([ァ-ヶ]{1,2})[ーッっ]?([、・…\s]+)$")
+KATAKANA_STUTTER_RE = re.compile(r"([ァ-ヶ]{1,2})[ーッっ]?([、・… \t\u3000]+)$")
 KISHI_STUTTER_RE = re.compile(r"(?:^|[\s「『（(。！？!?…　]|\\n)き[、・…]+$")
 FIRST_PERSON_EN_RE = re.compile(
     r"\b(?:I|I'm|I'll|I've|I'd|me|my|mine|myself|we|we're|we'll|we've|we'd|us|our|ours|ourselves)\b"
@@ -109,7 +111,7 @@ def _overlaps_any(start: int, end: int, intervals: Sequence[Tuple[int, int]]) ->
 
 
 def _build_shadow_view(raw_text: str) -> Tuple[str, List[int]]:
-    """Strip literal '\\n' escapes while tracking each shadow char's raw index."""
+    """Strip literal '\\n' escapes and real newlines while tracking each shadow char's raw index."""
     chars: List[str] = []
     raw_indices: List[int] = []
     i = 0
@@ -117,6 +119,12 @@ def _build_shadow_view(raw_text: str) -> Tuple[str, List[int]]:
     while i < n:
         if i + 1 < n and raw_text[i] == "\\" and raw_text[i + 1] == "n":
             i += 2
+            continue
+        if i + 1 < n and raw_text[i] == "\r" and raw_text[i + 1] == "\n":
+            i += 2
+            continue
+        if raw_text[i] == "\n":
+            i += 1
             continue
         chars.append(raw_text[i])
         raw_indices.append(i)
@@ -468,8 +476,8 @@ class GlossaryPlaceholderEngine:
         soft_flags: List[str] = []
         avoid_warnings: List[str] = []
 
-        # Normalize \\n wraps for structural inspection
-        norm_en = en_text.replace("\\n", " ")
+        # Normalize literal \\n and real newline wraps for structural inspection
+        norm_en = re.sub(r"\\n|\r\n|\n", " ", en_text)
 
         # 1. Inspect all [[G_...]] bracketed tokens in EN output
         expected_counts = Counter(item.token for item in ledger)
