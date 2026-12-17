@@ -37,6 +37,17 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Checkout exact base snapshot for head history check
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: history-base
+          sparse-checkout: docs/glossary/glossary.json
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -44,6 +55,13 @@ jobs:
 
       - name: Install validation dependencies
         run: python -m pip install --disable-pip-version-check jsonschema
+
+      - name: Compare published IDs (PR-head checker)
+        if: github.event_name == 'pull_request'
+        run: |
+          python tools/glossary/validate_glossary_history.py \
+            --base history-base/docs/glossary/glossary.json \
+            --candidate docs/glossary/glossary.json
 
       - name: Validate glossary.json (PR head)
         run: python tools/glossary/validate_glossary.py --require-schema
@@ -81,6 +99,16 @@ jobs:
 
       - name: Install validation dependencies
         run: python -m pip install --disable-pip-version-check jsonschema
+
+      - name: Compare published IDs (trusted base checker)
+        run: |
+          if [ -f validator/tools/glossary/validate_glossary_history.py ]; then
+            python validator/tools/glossary/validate_glossary_history.py \
+              --base validator/docs/glossary/glossary.json \
+              --candidate candidate/docs/glossary/glossary.json
+          else
+            echo "History checker not present in trusted base (bootstrap); PR-head history check is not trusted-base enforcement."
+          fi
 
       - name: Validate candidate glossary with base validator
         run: |
