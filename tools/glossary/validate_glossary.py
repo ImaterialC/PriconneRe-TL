@@ -23,6 +23,11 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
+try:
+    from unit_name_composer import UNIT_VARIANT_RE, UnitNameComposer, normalize_variant_jp
+except ImportError:
+    from tools.glossary.unit_name_composer import UNIT_VARIANT_RE, UnitNameComposer, normalize_variant_jp
+
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary" / "glossary.json"
 DEFAULT_SCHEMA = REPO_ROOT / "docs" / "glossary" / "glossary.schema.json"
@@ -98,11 +103,21 @@ def _scan_forbidden_keys(obj: Any, path: str, errors: List[str]) -> None:
 
 
 def _validate_with_optional_jsonschema(
-    data: Dict[str, Any], schema: Dict[str, Any], errors: List[str]
+    data: Dict[str, Any],
+    schema: Dict[str, Any],
+    errors: List[str],
+    warnings: List[str],
+    *,
+    require_schema: bool = False,
 ) -> None:
     try:
         import jsonschema  # type: ignore
     except ImportError:
+        msg = "Python package 'jsonschema' is not installed; structural JSON Schema validation skipped."
+        if require_schema:
+            errors.append(f"[require-schema] {msg}")
+        else:
+            warnings.append(msg)
         return
     validator = jsonschema.Draft202012Validator(schema)
     for err in sorted(validator.iter_errors(data), key=lambda e: list(e.path)):
@@ -114,6 +129,8 @@ def validate_glossary_data(
     data: Dict[str, Any],
     schema: Optional[Dict[str, Any]] = None,
     db_path: Optional[Path] = None,
+    *,
+    require_schema: bool = False,
 ) -> Tuple[List[str], List[str]]:
     """Validate glossary v3 data. Returns (errors, warnings)."""
     errors: List[str] = []
@@ -123,7 +140,15 @@ def validate_glossary_data(
         return ["Top-level glossary JSON must be an object."], warnings
 
     if schema is not None:
-        _validate_with_optional_jsonschema(data, schema, errors)
+        _validate_with_optional_jsonschema(
+            data, schema, errors, warnings, require_schema=require_schema
+        )
+    else:
+        msg = "JSON schema was not provided or file is missing; structural JSON Schema validation skipped."
+        if require_schema:
+            errors.append(f"[require-schema] {msg}")
+        else:
+            warnings.append(msg)
 
     _scan_forbidden_keys(data, "$", errors)
 
@@ -137,7 +162,7 @@ def validate_glossary_data(
         "character_voices",
         "guardrails",
     }
-    allowed_top = required_top | {"$schema"}
+    allowed_top = required_top | {"$schema", "non_playable_units"}
     missing_top = required_top - set(data.keys())
     extra_top = set(data.keys()) - allowed_top
     if missing_top:
@@ -204,6 +229,10 @@ def validate_glossary_data(
         mode = entry.get("mode", "prompt_only")
         if mode not in ALLOWED_MODES:
             errors.append(f"Entry {eid}: invalid mode {mode!r}")
+        if mode == "scoped" and cat != "variant":
+            errors.append(
+                f"Entry {eid}: mode='scoped' is only valid on category='variant' entries (got {cat!r})."
+            )
         enforce = entry.get("enforce", "advisory")
         if enforce not in ALLOWED_ENFORCE:
             errors.append(f"Entry {eid}: invalid enforce {enforce!r}")
@@ -229,12 +258,18 @@ def validate_glossary_data(
         else:
             if "surface_role" in entry:
                 errors.append(f"Entry {eid}: canonical entry must not declare surface_role.")
-            if entry.get("gender") not in ALLOWED_GENDERS:
-                errors.append(f"Entry {eid}: canonical entry missing/invalid gender {entry.get('gender')!r}")
-            if entry.get("pronoun") not in ALLOWED_PRONOUNS:
-                errors.append(f"Entry {eid}: canonical entry missing/invalid pronoun {entry.get('pronoun')!r}")
-            if entry.get("gender_status") not in ALLOWED_GENDER_STATUS:
-                errors.append(f"Entry {eid}: canonical entry missing/invalid gender_status {entry.get('gender_status')!r}")
+            requires_identity = cat == "character" or (
+                cat == "nickname" and mode in ("auto", "context_gated")
+            )
+            if requires_identity or "gender" in entry:
+                if entry.get("gender") not in ALLOWED_GENDERS:
+                    errors.append(f"Entry {eid}: canonical entry missing/invalid gender {entry.get('gender')!r}")
+            if requires_identity or "pronoun" in entry:
+                if entry.get("pronoun") not in ALLOWED_PRONOUNS:
+                    errors.append(f"Entry {eid}: canonical entry missing/invalid pronoun {entry.get('pronoun')!r}")
+            if requires_identity or "gender_status" in entry:
+                if entry.get("gender_status") not in ALLOWED_GENDER_STATUS:
+                    errors.append(f"Entry {eid}: canonical entry missing/invalid gender_status {entry.get('gender_status')!r}")
             if "number" in entry and entry["number"] not in ALLOWED_NUMBERS:
                 errors.append(f"Entry {eid}: invalid number {entry['number']!r}")
             if "self_ref_style" in entry and entry["self_ref_style"] not in ALLOWED_SELF_REF:
@@ -278,12 +313,77 @@ def validate_glossary_data(
             if not isinstance(ov, dict):
                 errors.append(f"unit_overrides[{uid_str!r}] must be an object.")
                 continue
-            for fk in ("entry_id", "variant_entry_id"):
-                ref = ov.get(fk)
-                if ref not in by_id:
-                    errors.append(f"unit_overrides[{uid_str!r}].{fk}={ref!r} does not exist.")
+            char_entry: Optional[Dict[str, Any]] = None
+            var_entry: Optional[Dict[str, Any]] = None
+            ref_char = ov.get("entry_id")
+            if ref_char not in by_id or isinstance(ref_char, bool):
+                errors.append(f"unit_overrides[{uid_str!r}].entry_id={ref_char!r} does not exist.")
+            else:
+                override_referenced_ids.add(ref_char)
+                char_entry = by_id[ref_char]
+                if "entity_id" in char_entry or char_entry.get("category") != "character":
+                    errors.append(
+                        f"unit_overrides[{uid_str!r}].entry_id={ref_char!r} must reference a canonical 'character' entry."
+                    )
+            ref_var = ov.get("variant_entry_id")
+            if ref_var not in by_id or isinstance(ref_var, bool):
+                errors.append(f"unit_overrides[{uid_str!r}].variant_entry_id={ref_var!r} does not exist.")
+            else:
+                override_referenced_ids.add(ref_var)
+                var_entry = by_id[ref_var]
+                if "entity_id" in var_entry or var_entry.get("category") != "variant":
+                    errors.append(
+                        f"unit_overrides[{uid_str!r}].variant_entry_id={ref_var!r} must reference a canonical 'variant' entry."
+                    )
+            if char_entry is not None and var_entry is not None:
+                if "base_en" in ov and ov["base_en"] != char_entry["en"]:
+                    errors.append(
+                        f"unit_overrides[{uid_str!r}].base_en={ov['base_en']!r} != canonical character en={char_entry['en']!r}."
+                    )
+                if "variant_en" in ov and ov["variant_en"] != var_entry["en"]:
+                    errors.append(
+                        f"unit_overrides[{uid_str!r}].variant_en={ov['variant_en']!r} != canonical variant en={var_entry['en']!r}."
+                    )
+                expected_display = f"{char_entry['en']} ({var_entry['en']})"
+                if ov.get("display_en") != expected_display:
+                    errors.append(
+                        f"unit_overrides[{uid_str!r}].display_en={ov.get('display_en')!r} != expected {expected_display!r}."
+                    )
+
+    non_playable_units = data.get("non_playable_units")
+    non_playable_referenced_ids: Set[int] = set()
+    if non_playable_units is not None:
+        if not isinstance(non_playable_units, dict):
+            errors.append("non_playable_units must be an object.")
+        else:
+            allowed_npu_keys = {"display_en", "entry_id", "notes"}
+            for uid_str, val in non_playable_units.items():
+                if not re.match(r"^\d{6}$", str(uid_str)):
+                    errors.append(f"non_playable_units key {uid_str!r} must be a 6-digit string.")
+                if isinstance(val, str):
+                    if not val.strip():
+                        errors.append(f"non_playable_units[{uid_str!r}] must be a non-empty string.")
+                elif isinstance(val, dict):
+                    extra_npu = set(val.keys()) - allowed_npu_keys
+                    if extra_npu:
+                        errors.append(f"non_playable_units[{uid_str!r}]: unexpected keys {sorted(extra_npu)}")
+                    disp = val.get("display_en")
+                    if not isinstance(disp, str) or not disp.strip():
+                        errors.append(f"non_playable_units[{uid_str!r}].display_en must be a non-empty string.")
+                    if "entry_id" in val:
+                        ref_eid = val["entry_id"]
+                        if ref_eid not in by_id or isinstance(ref_eid, bool) or "entity_id" in by_id[ref_eid]:
+                            errors.append(
+                                f"non_playable_units[{uid_str!r}].entry_id={ref_eid!r} must reference a canonical entry."
+                            )
+                        else:
+                            non_playable_referenced_ids.add(ref_eid)
+                    if "notes" in val and not isinstance(val["notes"], str):
+                        errors.append(f"non_playable_units[{uid_str!r}].notes must be a string.")
                 else:
-                    override_referenced_ids.add(ref)
+                    errors.append(
+                        f"non_playable_units[{uid_str!r}] must be a non-empty string or canonical mapping object."
+                    )
 
     active_ref_targets: Set[int] = set()
     # Map (jp_surface) -> list of (entry_id, contexts) for active mode='auto'
@@ -349,6 +449,8 @@ def validate_glossary_data(
                 errors.append(f"Cannot deprecate canonical entry {eid}: still referenced by an active alias/nickname/members.")
             if eid in override_referenced_ids:
                 errors.append(f"Cannot deprecate entry {eid}: still referenced by unit_overrides.")
+            if eid in non_playable_referenced_ids:
+                errors.append(f"Cannot deprecate entry {eid}: still referenced by non_playable_units.")
             if eid in voice_referenced_entities:
                 errors.append(f"Cannot deprecate entry {eid}: still referenced by character_voices.")
 
@@ -383,23 +485,59 @@ def validate_glossary_data(
         else:
             conn = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
             try:
-                db_unit_ids = {
-                    int(r[0]) for r in conn.execute("SELECT unit_id FROM unit_data")
+                ud_cols = {
+                    str(r[1]) for r in conn.execute("PRAGMA table_info(unit_data)")
                 }
+                up_cols = {
+                    str(r[1]) for r in conn.execute("PRAGMA table_info(unit_profile)")
+                }
+                if "unit_name" in ud_cols:
+                    ud_rows = [
+                        (int(r[0]), str(r[1] or ""))
+                        for r in conn.execute("SELECT unit_id, unit_name FROM unit_data")
+                    ]
+                    db_unit_ids = {uid for uid, _ in ud_rows}
+                else:
+                    ud_rows = []
+                    db_unit_ids = {
+                        int(r[0]) for r in conn.execute("SELECT unit_id FROM unit_data")
+                    }
+
+                profile_rows = [
+                    (int(r[0]), str(r[1] or ""))
+                    for r in conn.execute("SELECT unit_id, unit_name FROM unit_profile")
+                ]
                 profile_bases = {
-                    re.sub(r"（.*）$", "", r[0])
-                    for r in conn.execute("SELECT unit_name FROM unit_profile")
+                    normalize_variant_jp(re.sub(r"[（(].*[）)]$", "", uname.strip()))
+                    for _, uname in profile_rows
+                    if uname.strip()
                 }
+                db_guilds: Set[str] = set()
+                if "guild" in up_cols:
+                    for (g_raw,) in conn.execute(
+                        "SELECT DISTINCT guild FROM unit_profile WHERE guild IS NOT NULL AND guild != ''"
+                    ):
+                        g_str = str(g_raw).strip()
+                        if g_str and g_str not in ("-", "？？？"):
+                            db_guilds.add(g_str)
             finally:
                 conn.close()
 
             active_char_surfaces: Set[str] = set()
+            active_variant_surfaces: Set[str] = set()
+            active_guild_surfaces: Set[str] = set()
             for eid, entry in by_id.items():
                 if entry.get("status", "active") != "active":
                     continue
-                if entry.get("category") == "character":
-                    active_char_surfaces.add(entry["jp"])
-                    active_char_surfaces.update(entry.get("aliases_jp", []))
+                cat = entry.get("category")
+                surfaces = [entry["jp"], *entry.get("aliases_jp", [])]
+                if cat == "character":
+                    active_char_surfaces.update(normalize_variant_jp(s) for s in surfaces)
+                elif cat == "variant":
+                    active_variant_surfaces.update(normalize_variant_jp(s) for s in surfaces)
+                elif cat == "guild":
+                    active_guild_surfaces.update(surfaces)
+
                 db_ref = entry.get("db_ref")
                 if isinstance(db_ref, dict):
                     buid = db_ref.get("base_unit_id")
@@ -413,6 +551,54 @@ def validate_glossary_data(
             if missing_bases:
                 errors.append(f"DB unit_profile base names missing from active glossary characters: {missing_bases}")
 
+            # Verify all DB variant suffixes map to active variant entries
+            db_variants: Set[str] = set()
+            for _, uname in [*profile_rows, *ud_rows]:
+                m = UNIT_VARIANT_RE.match(uname.strip())
+                if m:
+                    db_variants.add(normalize_variant_jp(m.group(2).strip()))
+            missing_variants = sorted(db_variants - active_variant_surfaces)
+            if missing_variants:
+                errors.append(
+                    f"DB unit variant suffixes missing from active glossary variants: {missing_variants}"
+                )
+
+            # Verify all unit_profile guilds map to active guild entries
+            missing_guilds = sorted(db_guilds - active_guild_surfaces)
+            if missing_guilds:
+                errors.append(
+                    f"DB unit_profile guilds missing from active glossary guilds: {missing_guilds}"
+                )
+
+            # Verify every unit_profile.unit_name composes cleanly via UnitNameComposer
+            try:
+                composer = UnitNameComposer(data)
+            except ValueError as exc:
+                errors.append(f"UnitNameComposer initialization failed: {exc}")
+            else:
+                for uid, uname in profile_rows:
+                    try:
+                        composed = composer.compose(uname, unit_id=uid)
+                    except KeyError as exc:
+                        errors.append(f"DB unit_profile {uid} ({uname!r}) failed composition: {exc}")
+                    else:
+                        if not composed.strip():
+                            errors.append(f"DB unit_profile {uid} ({uname!r}) composed to empty string.")
+
+            # Verify unit_overrides & non_playable_units 6-digit IDs exist in DB unit_data
+            if isinstance(unit_overrides, dict):
+                for uid_str in unit_overrides:
+                    if re.match(r"^\d{6}$", str(uid_str)) and int(uid_str) not in db_unit_ids:
+                        errors.append(
+                            f"unit_overrides[{uid_str!r}] unit_id not found in DB unit_data."
+                        )
+            if isinstance(non_playable_units, dict):
+                for uid_str in non_playable_units:
+                    if re.match(r"^\d{6}$", str(uid_str)) and int(uid_str) not in db_unit_ids:
+                        errors.append(
+                            f"non_playable_units[{uid_str!r}] unit_id not found in DB unit_data."
+                        )
+
     return errors, warnings
 
 
@@ -420,12 +606,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Validate docs/glossary/glossary.json (v3).")
     parser.add_argument("--glossary", type=Path, default=DEFAULT_GLOSSARY, help="Path to glossary.json")
     parser.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA, help="Path to glossary.schema.json")
+    parser.add_argument(
+        "--require-schema",
+        action="store_true",
+        help="Fail closed if jsonschema is unavailable or --schema file is missing.",
+    )
     parser.add_argument("--db", type=Path, default=None, help="Optional path to read-only master_cdb_derived.db")
     args = parser.parse_args(argv)
 
     data = json.loads(args.glossary.read_text(encoding="utf-8"))
     schema = json.loads(args.schema.read_text(encoding="utf-8")) if args.schema.exists() else None
-    errors, warnings = validate_glossary_data(data, schema=schema, db_path=args.db)
+    errors, warnings = validate_glossary_data(
+        data,
+        schema=schema,
+        db_path=args.db,
+        require_schema=args.require_schema,
+    )
 
     for w in warnings:
         print(f"[WARN] {w}")

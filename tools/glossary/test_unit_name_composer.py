@@ -40,6 +40,15 @@ class UnitNameComposerTests(unittest.TestCase):
                     "Test Hanako (Spring & Summer)",
                 )
 
+    def test_character_duo_trio_ampersand_normalization(self) -> None:
+        for jp in ("アキノ&サレン", "アキノ＆サレン", "アキノ & サレン"):
+            with self.subTest(jp=jp):
+                self.assertEqual(self.composer.compose(jp), "Akino&Saren")
+                self.assertEqual(self.composer.compose(f"{jp}（サマー）"), "Akino&Saren (Summer)")
+        for jp in ("ミソギ&ミミ&キョウカ", "ミソギ＆ミミ＆キョウカ", "ミソギ & ミミ ＆ キョウカ"):
+            with self.subTest(jp=jp):
+                self.assertEqual(self.composer.compose(jp), "Misogi&Mimi&Kyouka")
+
     def test_collab_unit_overrides(self) -> None:
         self.assertEqual(self.composer.compose("リン（デレマス）", unit_id=112501), "Rin (Deremas)")
         self.assertEqual(self.composer.compose("マホ（ガルパン）", unit_id=139301), "Maho (GuP)")

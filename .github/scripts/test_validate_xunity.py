@@ -283,10 +283,30 @@ class XUnityValidatorTests(unittest.TestCase):
             "C=Broken [[G_ remnant\n"
             "D=Stripped G_M_1033 leak\n"
             "E=Stripped slotted G_F_1003:chan leak\n"
+            "F=Hello [[g_f_1001]]!\n"
+            "G=Hi [[g_f_1003:chan]]!\n"
+            "H=Broken [[g_ remnant\n"
+            "I=Stripped g_m_1033 leak\n"
+            "J=Stripped slotted g_f_1003:chan leak\n"
         ).encode("utf-8")
         findings = validator.scan_bytes("sample.txt", content)
-        self.assertEqual(5, len(findings))
+        self.assertEqual(10, len(findings))
         self.assertTrue(all(f.code == "XU003" for f in findings))
+
+    def test_leak_regex_parity_with_glossary_and_placeholder_engine(self):
+        import json
+
+        repo_root = Path(__file__).resolve().parents[2]
+        glossary = json.loads(
+            (repo_root / "docs" / "glossary" / "glossary.json").read_text(encoding="utf-8")
+        )
+        glossary_leak_regex = glossary["meta"]["placeholder"]["leak_regex"]
+        self.assertEqual(validator.PLACEHOLDER_LEAK_RE.pattern, glossary_leak_regex)
+
+        sys.path.insert(0, str(repo_root / "tools" / "glossary"))
+        import glossary_placeholder
+
+        self.assertEqual(validator.PLACEHOLDER_LEAK_RE.pattern, glossary_placeholder.LEAK_RE.pattern)
 
     def test_non_placeholder_prose_does_not_trigger_xu003(self):
         content = (

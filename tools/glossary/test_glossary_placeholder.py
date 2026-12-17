@@ -25,7 +25,7 @@ class GlossaryPlaceholderTests(unittest.TestCase):
             "jp": "試験花子",
             "en": "Test Hanako",
             "mode": "prompt_only",
-            "contexts": ["battle"],
+            "contexts": ["ui"],
             "enforce": "warning",
             "avoid": ["Hanako"],
         }
@@ -33,26 +33,39 @@ class GlossaryPlaceholderTests(unittest.TestCase):
             {"schema_version": 3, "entries": [entry], "honorifics": {}}
         )
 
-        battle = engine.substitute("試験花子が来た", context="battle")
-        self.assertEqual(battle.masked_jp, "試験花子が来た")
-        self.assertEqual(battle.active_unmasked_terms[0]["id"], "9001")
+        ui_res = engine.substitute("試験花子が来た", context="ui")
+        self.assertEqual(ui_res.masked_jp, "試験花子が来た")
+        self.assertEqual(ui_res.active_unmasked_terms[0]["id"], "9001")
         report = engine.verify_and_restore(
             "Hanako arrived.",
-            battle.ledger,
-            context="battle",
-            active_unmasked_terms=battle.active_unmasked_terms,
+            ui_res.ledger,
+            context="ui",
+            active_unmasked_terms=ui_res.active_unmasked_terms,
         )
-        self.assertEqual(report.avoid_warnings, ["Found forbidden 'Hanako' for '試験花子' (expected 'Test Hanako')"])
+        self.assertEqual(report.status, "soft_flag")
+        self.assertEqual(
+            report.avoid_warnings,
+            ["Found forbidden 'Hanako' for '試験花子' (expected 'Test Hanako')"],
+        )
 
-        story = engine.substitute("試験花子が来た", context="story")
-        self.assertEqual(story.active_unmasked_terms, [])
-        story_report = engine.verify_and_restore(
+        dialogue_res = engine.substitute("試験花子が来た", context="dialogue")
+        self.assertEqual(dialogue_res.active_unmasked_terms, [])
+        dialogue_report = engine.verify_and_restore(
             "Hanako arrived.",
-            story.ledger,
-            context="story",
-            active_unmasked_terms=story.active_unmasked_terms,
+            dialogue_res.ledger,
+            context="dialogue",
+            active_unmasked_terms=dialogue_res.active_unmasked_terms,
         )
-        self.assertEqual(story_report.avoid_warnings, [])
+        self.assertEqual(dialogue_report.status, "pass")
+        self.assertEqual(dialogue_report.avoid_warnings, [])
+
+    def test_invalid_context_raises_value_error(self) -> None:
+        for bad_ctx in ("battle", "story", "", "unknown"):
+            with self.subTest(context=bad_ctx):
+                with self.assertRaises(ValueError):
+                    self.engine.substitute("キャルが来た", context=bad_ctx)
+                with self.assertRaises(ValueError):
+                    self.engine.verify_and_restore("Kyaru arrived.", [], context=bad_ctx)
 
     def test_honorific_slot_and_lexeme_excludes(self) -> None:
         # ユイちゃんと食べて -> slotted :chan + と食べて
@@ -357,6 +370,162 @@ class GlossaryPlaceholderTests(unittest.TestCase):
             speaker_id=mimi_id,
         )
         self.assertEqual(rep_mimi_drop.status, "soft_flag")
+
+    def test_avoid_severity_gates_and_ledger_and_stutter_audit(self) -> None:
+        kyaru_id = self.by_jp["キャル"]["id"]
+
+        # 1. forbidden_rhs_patterns -> hard_reject (restored_en is None)
+        res_ok = self.engine.substitute("キャルが来た")
+        rep_rhs = self.engine.verify_and_restore(
+            f"[[G_F_{kyaru_id:04d}]] came. TL Note: test",
+            res_ok.ledger,
+        )
+        self.assertEqual(rep_rhs.status, "hard_reject")
+        self.assertIsNone(rep_rhs.restored_en)
+        self.assertTrue(any("TL_NOTE_LEAK" in e for e in rep_rhs.hard_errors))
+
+        # 2. enforce == "error" on ledger entry (including 1st-person elision) -> hard_reject
+        rep_elided = self.engine.verify_and_restore(
+            "I'm Karyl!",
+            res_ok.ledger,
+            speaker_id=kyaru_id,
+        )
+        self.assertEqual(rep_elided.status, "hard_reject")
+        self.assertIsNone(rep_elided.restored_en)
+
+        # 3. enforce == "error" on stutter_skips (via active_unmasked_terms OR stutter_skips arg)
+        res_stutter = self.engine.substitute("キ、キャル！？")
+        rep_stutter_auto = self.engine.verify_and_restore(
+            "K-Karyl!?",
+            res_stutter.ledger,
+            active_unmasked_terms=res_stutter.active_unmasked_terms,
+        )
+        self.assertEqual(rep_stutter_auto.status, "hard_reject")
+        self.assertIsNone(rep_stutter_auto.restored_en)
+
+        rep_stutter_arg = self.engine.verify_and_restore(
+            "K-Karyl!?",
+            res_stutter.ledger,
+            stutter_skips=res_stutter.stutter_skips,
+        )
+        self.assertEqual(rep_stutter_arg.status, "hard_reject")
+        self.assertIsNone(rep_stutter_arg.restored_en)
+
+        # 4. enforce levels: error / warning / advisory / none
+        for level, expected_status, expect_restored, expect_warn in (
+            ("error", "hard_reject", False, False),
+            ("warning", "soft_flag", True, True),
+            ("advisory", "pass", True, True),
+            ("none", "pass", True, False),
+        ):
+            with self.subTest(enforce=level):
+                eng = GlossaryPlaceholderEngine(
+                    {
+                        "schema_version": 3,
+                        "entries": [
+                            {
+                                "id": 9101,
+                                "category": "term",
+                                "jp": "試験語",
+                                "en": "Test Term",
+                                "mode": "prompt_only",
+                                "enforce": level,
+                                "avoid": ["BadTerm"],
+                            }
+                        ],
+                        "honorifics": {},
+                    }
+                )
+                sub = eng.substitute("試験語です")
+                rep = eng.verify_and_restore(
+                    "This is BadTerm.",
+                    sub.ledger,
+                    active_unmasked_terms=sub.active_unmasked_terms,
+                )
+                self.assertEqual(rep.status, expected_status)
+                if expect_restored:
+                    self.assertEqual(rep.restored_en, "This is BadTerm.")
+                else:
+                    self.assertIsNone(rep.restored_en)
+                self.assertEqual(bool(rep.avoid_warnings), expect_warn)
+
+        # 5. Distinct-en alias (斜 -> Nana) must not collide with canonical avoid (ナーナ avoid: ["Nana"])
+        naana_id = self.by_jp["ナーナ"]["id"]
+        sub_nana = self.engine.substitute("斜が来た", active_entity_ids={naana_id})
+        rep_nana = self.engine.verify_and_restore(
+            f"{sub_nana.ledger[0].token} came.",
+            sub_nana.ledger,
+        )
+        self.assertEqual(rep_nana.status, "pass")
+        self.assertEqual(rep_nana.restored_en, "Nana came.")
+
+        # 6. Case-only avoid (リマリマ -> Lima-lima, avoid: ["Lima-Lima"]) allows canonical casing
+        sub_limalima = self.engine.substitute("リマリマだよ")
+        rep_limalima_ok = self.engine.verify_and_restore(
+            f"It's {sub_limalima.ledger[0].token}!",
+            sub_limalima.ledger,
+        )
+        self.assertEqual(rep_limalima_ok.status, "pass")
+        self.assertEqual(rep_limalima_ok.restored_en, "It's Lima-lima!")
+        rep_limalima_bad = self.engine.verify_and_restore(
+            "It's Lima-Lima!",
+            sub_limalima.ledger,
+        )
+        self.assertEqual(rep_limalima_bad.status, "hard_reject")
+
+    def test_restore_uses_frozen_ledger_snapshot(self) -> None:
+        import copy
+
+        data = copy.deepcopy(self.engine.data)
+        eng = GlossaryPlaceholderEngine(data)
+        yui_id = self.by_jp["ユイ"]["id"]
+        sub = eng.substitute("ユイちゃん！")
+        eng.entries_by_id[yui_id]["en"] = "MUTATED"
+        eng.slot_to_en["chan"] = "-mutated"
+
+        rep = eng.verify_and_restore(f"[[G_F_{yui_id:04d}:chan]]!", sub.ledger)
+        self.assertEqual(rep.status, "pass")
+        self.assertEqual(rep.restored_en, "Yui-chan!")
+
+    def test_case_insensitive_first_person_protected_spans_and_lowercase_leaks(self) -> None:
+        mimi_id = self.by_jp["ミミ"]["id"]
+        res_mimi = self.engine.substitute("ミミも手伝うよ！")
+        for en_out in ("My turn to help!", "We can do it!", "Our best shot!"):
+            with self.subTest(en_out=en_out):
+                rep = self.engine.verify_and_restore(
+                    en_out, res_mimi.ledger, speaker_id=mimi_id
+                )
+                self.assertEqual(rep.status, "pass")
+
+        kyaru_id = self.by_jp["キャル"]["id"]
+        # Uppercase ruby, size, url, NGUI reset [/], uppercase XML color tag
+        self.assertEqual(self.engine.substitute("[RUB:レイ]光線[/RUB]").ledger, [])
+        self.assertEqual(
+            self.engine.substitute("[SIZE=24]キャル[/SIZE][/]").masked_jp,
+            f"[SIZE=24][[G_F_{kyaru_id:04d}]][/SIZE][/]",
+        )
+        self.assertEqual(
+            self.engine.substitute("[URL=https://example.com/キャル]キャル[/URL]").masked_jp,
+            f"[URL=https://example.com/キャル][[G_F_{kyaru_id:04d}]][/URL]",
+        )
+        self.assertEqual(
+            self.engine.substitute("<COLOR%3D#FF0000>キャル</COLOR>").masked_jp,
+            f"<COLOR%3D#FF0000>[[G_F_{kyaru_id:04d}]]</COLOR>",
+        )
+
+        # Lowercase leaks must be hard-rejected
+        res_kyaru = self.engine.substitute("キャルが笑った。")
+        for leaked in (
+            f"[[g_f_{kyaru_id:04d}]] laughed.",
+            "[[g_f_1001 broken",
+            f"g_f_{kyaru_id:04d} laughed.",
+            f"g_f_{kyaru_id:04d}:chan laughed.",
+        ):
+            with self.subTest(leaked=leaked):
+                self.assertEqual(
+                    self.engine.verify_and_restore(leaked, res_kyaru.ledger).status,
+                    "hard_reject",
+                )
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ import sys
 
 TRANSLATION_ROOT = "src/BepInEx/Translation/en/Text"
 PLACEHOLDER_LEAK_RE = re.compile(
-    r"\[\[G_[^\]]*\]\]|\[\[G_|(?<![A-Za-z0-9_])G_[A-Z]+_\d{4,}(?::[a-z0-9_]+)?(?![A-Za-z0-9_])"
+    r"\[\[[Gg]_[^\]]*\]\]|\[\[[Gg]_|(?<![A-Za-z0-9_])[Gg]_[A-Za-z]+_\d{4,}(?::[A-Za-z0-9_]+)?(?![A-Za-z0-9_])"
 )
 
 

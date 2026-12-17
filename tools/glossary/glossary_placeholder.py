@@ -28,11 +28,13 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary" / "glossary.json"
 
+ALLOWED_CONTEXTS: Tuple[str, ...] = ("all", "dialogue", "ui", "unit_name", "profile")
+
 RAW_SENTINEL = "[[G_"
 TOKEN_RE = re.compile(r"\[\[G_(F|M|PL|IT|U)_(\d{4,})(?::([a-z0-9_]+))?\]\]")
-ANY_BRACKET_TOKEN_RE = re.compile(r"\[\[G_[^\]]*\]\]")
+ANY_BRACKET_TOKEN_RE = re.compile(r"\[\[G_[^\]]*\]\]", re.IGNORECASE)
 LEAK_RE = re.compile(
-    r"\[\[G_|(?<![A-Za-z0-9_])G_[A-Z]+_\d{4,}(?::[a-z0-9_]+)?(?![A-Za-z0-9_])"
+    r"\[\[[Gg]_[^\]]*\]\]|\[\[[Gg]_|(?<![A-Za-z0-9_])[Gg]_[A-Za-z]+_\d{4,}(?::[A-Za-z0-9_]+)?(?![A-Za-z0-9_])"
 )
 
 PURE_KATAKANA_RE = re.compile(r"^[ァ-ヶー・＝=＆&]+$")
@@ -47,15 +49,20 @@ PROTECTED_SPAN_RE = re.compile(
     r"<(?:color|size|b|i|rub|/color|/size|/b|/i|/rub)(?:[^<>]*)?>"
     r"|\[(?:[0-9A-Fa-f]{6,8}(?:[,-][0-9A-Fa-f]{6,8})?|-)\]"
     r"|\[rub:[^\]\r\n]*\]|\[/rub\]"
+    r"|\[/?size(?:=[^\]\r\n]*)?\]"
+    r"|\[url=[^\]\r\n]*\]|\[/url\]"
+    r"|\[/\]"
     r"|\[/?(?:b|i|u|s|sub|sup|c)\]"
     r"|\{[A-Za-z0-9_]+\}"
     r"|%[sd]"
-    r"|\\n|\r?\n|%3D"
+    r"|\\n|\r?\n|%3D",
+    re.IGNORECASE,
 )
 KATAKANA_STUTTER_RE = re.compile(r"([ァ-ヶ]{1,2})[ーッっ]?([、・… \t\u3000]+)$")
 KISHI_STUTTER_RE = re.compile(r"(?:^|[\s「『（(。！？!?…　]|\\n)き[、・…]+$")
 FIRST_PERSON_EN_RE = re.compile(
-    r"\b(?:I|I'm|I'll|I've|I'd|me|my|mine|myself|we|we're|we'll|we've|we'd|us|our|ours|ourselves)\b"
+    r"\b(?:I|I'm|I'll|I've|I'd|me|my|mine|myself|we|we're|we'll|we've|we'd|us|our|ours|ourselves)\b",
+    re.IGNORECASE,
 )
 
 
@@ -150,11 +157,22 @@ def _shadow_exclude_intervals(
     return intervals
 
 
-def _compile_avoid_re(term: str) -> re.Pattern[str]:
+def _compile_avoid_re(term: str, *, case_sensitive: bool = False) -> re.Pattern[str]:
+    flags = 0 if case_sensitive else re.IGNORECASE
     return re.compile(
         rf"(?<![A-Za-z0-9'\u2019]){re.escape(term)}(?![A-Za-z0-9])",
-        re.IGNORECASE,
+        flags,
     )
+
+
+def _avoid_pattern_for_entry(term: str, entry: Dict[str, Any]) -> re.Pattern[str]:
+    """Compile an avoid regex; use case-sensitive matching if ignorecase matches canonical EN."""
+    pat = _compile_avoid_re(term, case_sensitive=False)
+    en_val = entry.get("en", "")
+    plural_val = entry.get("plural_en", "")
+    if (en_val and pat.search(en_val)) or (plural_val and pat.search(plural_val)):
+        return _compile_avoid_re(term, case_sensitive=True)
+    return pat
 
 
 class GlossaryPlaceholderEngine:
@@ -197,6 +215,7 @@ class GlossaryPlaceholderEngine:
 
         # Pre-index maskable vs unmasked active surfaces
         self.maskable_surfaces: List[Tuple[str, Dict[str, Any]]] = []
+        self.maskable_entries_by_surface: Dict[str, List[Dict[str, Any]]] = {}
         self.unmasked_surfaces: List[Tuple[str, Dict[str, Any]]] = []
         for entry in self.active_entries:
             mode = entry.get("mode", "prompt_only")
@@ -206,6 +225,7 @@ class GlossaryPlaceholderEngine:
                 for s in surfaces:
                     if s:
                         self.maskable_surfaces.append((s, entry))
+                        self.maskable_entries_by_surface.setdefault(s, []).append(entry)
             elif cat in ("character", "guild", "term", "nickname") and mode == "prompt_only":
                 for s in surfaces:
                     if s:
@@ -294,7 +314,11 @@ class GlossaryPlaceholderEngine:
         active_entity_ids: Optional[Set[int]] = None,
         is_regex_line: bool = False,
     ) -> SubstituteOutput:
-        if RAW_SENTINEL in jp_text:
+        if context not in ALLOWED_CONTEXTS:
+            raise ValueError(
+                f"Invalid context {context!r}; expected one of {ALLOWED_CONTEXTS}"
+            )
+        if RAW_SENTINEL.lower() in jp_text.lower():
             raise ValueError(
                 f"Raw JP input contains forbidden placeholder sentinel {RAW_SENTINEL!r}"
             )
@@ -310,6 +334,8 @@ class GlossaryPlaceholderEngine:
 
         candidates: List[Tuple[int, int, str, Dict[str, Any], Optional[str]]] = []
         stutter_skips: List[Tuple[str, str]] = []
+        active_unmasked: List[Dict[str, str]] = []
+        seen_unmasked: Set[int] = set()
 
         for surface, entry in self.maskable_surfaces:
             if surface not in jp_text:
@@ -340,6 +366,17 @@ class GlossaryPlaceholderEngine:
                 if self._is_stuttered(jp_text, start, surface):
                     snippet = jp_text[max(0, start - 6) : min(len(jp_text), end + 4)]
                     stutter_skips.append((snippet, surface))
+                    eid = int(entry["id"])
+                    if eid not in seen_unmasked:
+                        seen_unmasked.add(eid)
+                        active_unmasked.append(
+                            {
+                                "id": str(eid),
+                                "category": entry["category"],
+                                "jp": entry["jp"],
+                                "en": entry["en"],
+                            }
+                        )
                     continue
                 candidates.append((start, end, surface, entry, elong))
 
@@ -421,8 +458,6 @@ class GlossaryPlaceholderEngine:
         masked_jp = "".join(out_parts)
 
         # Active-line unmasked term selector (guilds, terms, expressive nicknames)
-        active_unmasked: List[Dict[str, str]] = []
-        seen_unmasked: Set[int] = set()
         for surface, entry in self.unmasked_surfaces:
             if not self._context_allows(entry, context):
                 continue
@@ -471,7 +506,12 @@ class GlossaryPlaceholderEngine:
         context: str = "dialogue",
         speaker_id: Optional[int] = None,
         active_unmasked_terms: Optional[Sequence[Dict[str, str]]] = None,
+        stutter_skips: Optional[Sequence[Tuple[str, str]]] = None,
     ) -> IntegrityReport:
+        if context not in ALLOWED_CONTEXTS:
+            raise ValueError(
+                f"Invalid context {context!r}; expected one of {ALLOWED_CONTEXTS}"
+            )
         hard_errors: List[str] = []
         soft_flags: List[str] = []
         avoid_warnings: List[str] = []
@@ -570,12 +610,12 @@ class GlossaryPlaceholderEngine:
 
         # 3. Order-independent 1:1 restoration + duplicate trailing suffix dedup
         def _replace(match: re.Match[str]) -> str:
-            tid = int(match.group(2))
-            slot = match.group(3)
-            base_en = self.entries_by_id[tid]["en"]
-            if slot:
-                return f"{base_en}{self.slot_to_en[slot]}"
-            return base_en
+            item = item_by_token[match.group(0)]
+            if item.slot_en is not None:
+                return f"{item.en}{item.slot_en}"
+            if item.slot:
+                return f"{item.en}{self.slot_to_en[item.slot]}"
+            return item.en
 
         restored = TOKEN_RE.sub(_replace, en_text)
 
@@ -600,19 +640,64 @@ class GlossaryPlaceholderEngine:
         # 4. Post-restoration guardrails & active-line avoid audit
         for pat_id, pat_re, reason in self.forbidden_rhs:
             if pat_re.search(restored):
-                avoid_warnings.append(f"[{pat_id}] {reason}")
+                hard_errors.append(f"[{pat_id}] {reason}")
+
+        audit_ids: List[int] = []
+        seen_audit: Set[int] = set()
+
+        def _add_audit_id(eid: int) -> None:
+            if eid not in seen_audit:
+                seen_audit.add(eid)
+                audit_ids.append(eid)
+
+        for item in ledger:
+            _add_audit_id(item.source_entry_id)
+            _add_audit_id(item.token_id)
 
         if active_unmasked_terms:
             for term in active_unmasked_terms:
-                entry = self.entries_by_id.get(int(term["id"]))
-                if not entry:
-                    continue
-                if entry.get("enforce", "advisory") in ("error", "warning"):
-                    for bad in entry.get("avoid", []):
-                        if _compile_avoid_re(bad).search(restored):
-                            avoid_warnings.append(
-                                f"Found forbidden '{bad}' for '{entry['jp']}' (expected '{entry['en']}')"
-                            )
+                eid = int(term["id"])
+                _add_audit_id(eid)
+                entry = self.entries_by_id.get(eid)
+                if entry is not None:
+                    _add_audit_id(self.token_id_for(entry))
+
+        if stutter_skips:
+            for _, surface in stutter_skips:
+                for entry in self.maskable_entries_by_surface.get(surface, []):
+                    if self._context_allows(entry, context):
+                        _add_audit_id(int(entry["id"]))
+                        _add_audit_id(self.token_id_for(entry))
+
+        for eid in audit_ids:
+            entry = self.entries_by_id.get(eid)
+            if not entry:
+                continue
+            enforce = entry.get("enforce", "advisory")
+            if enforce == "none":
+                continue
+            for bad in entry.get("avoid", []):
+                if _avoid_pattern_for_entry(bad, entry).search(restored):
+                    msg = (
+                        f"Found forbidden '{bad}' for '{entry['jp']}' "
+                        f"(expected '{entry['en']}')"
+                    )
+                    if enforce == "error":
+                        hard_errors.append(msg)
+                    elif enforce == "warning":
+                        avoid_warnings.append(msg)
+                        soft_flags.append(msg)
+                    elif enforce == "advisory":
+                        avoid_warnings.append(msg)
+
+        if hard_errors:
+            return IntegrityReport(
+                status="hard_reject",
+                restored_en=None,
+                hard_errors=hard_errors,
+                soft_flags=soft_flags,
+                avoid_warnings=avoid_warnings,
+            )
 
         status = "soft_flag" if soft_flags else "pass"
         return IntegrityReport(

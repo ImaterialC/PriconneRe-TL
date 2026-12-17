@@ -3,10 +3,14 @@
 
 from __future__ import annotations
 
+import builtins
 import copy
 import json
+import sqlite3
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from validate_glossary import (
     DEFAULT_GLOSSARY,
@@ -24,12 +28,14 @@ class ValidateGlossaryTests(unittest.TestCase):
         cls.schema = json.loads(DEFAULT_SCHEMA.read_text(encoding="utf-8"))
 
     def test_live_glossary_passes_validation(self) -> None:
-        errors, _ = validate_glossary_data(
+        errors, warnings = validate_glossary_data(
             self.glossary,
             schema=self.schema,
             db_path=DB_PATH if DB_PATH.exists() else None,
+            require_schema=True,
         )
         self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
 
     def test_pr91_and_v3_locks_present(self) -> None:
         entries = self.glossary["entries"]
@@ -116,6 +122,221 @@ class ValidateGlossaryTests(unittest.TestCase):
         bad["meta"]["files_glob"] = "src/**/*.txt"
         errors, _ = validate_glossary_data(bad, schema=self.schema)
         self.assertTrue(any("forbidden repo-specific key" in e for e in errors))
+
+    def test_mode_scoped_only_valid_on_variant(self) -> None:
+        for cat in ("character", "nickname", "guild", "term"):
+            with self.subTest(category=cat):
+                bad = copy.deepcopy(self.glossary)
+                entry = {
+                    "id": 9901,
+                    "category": cat,
+                    "jp": "試験項目",
+                    "en": "Test Item",
+                    "mode": "scoped",
+                }
+                if cat == "character":
+                    entry.update({"gender": "F", "pronoun": "she", "gender_status": "verified"})
+                bad["entries"].append(entry)
+                errors, _ = validate_glossary_data(bad, schema=self.schema, require_schema=True)
+                self.assertTrue(any("mode='scoped'" in e or "variant" in e for e in errors), errors)
+
+    def test_identity_fields_optional_on_inanimate_and_prompt_only_nickname(self) -> None:
+        good = copy.deepcopy(self.glossary)
+        good["entries"].extend(
+            [
+                {"id": 5999, "category": "variant", "jp": "試験形態", "en": "Test Form", "mode": "scoped"},
+                {"id": 3999, "category": "guild", "jp": "試験ギルド", "en": "Test Guild"},
+                {"id": 4999, "category": "term", "jp": "試験用語", "en": "Test Term"},
+                {"id": 2999, "category": "nickname", "jp": "試験あだ名", "en": "Test Nickname", "mode": "prompt_only"},
+            ]
+        )
+        errors, _ = validate_glossary_data(good, schema=self.schema, require_schema=True)
+        self.assertEqual(errors, [])
+
+        # Character & maskable nickname still require gender/pronoun/gender_status
+        for cat, mode in (("character", "prompt_only"), ("nickname", "auto"), ("nickname", "context_gated")):
+            with self.subTest(category=cat, mode=mode):
+                bad = copy.deepcopy(self.glossary)
+                bad["entries"].append(
+                    {"id": 9902, "category": cat, "jp": "欠落試験", "en": "Missing Test", "mode": mode}
+                )
+                errors, _ = validate_glossary_data(bad, schema=self.schema, require_schema=True)
+                self.assertTrue(errors)
+
+    def test_optional_non_playable_units_validation(self) -> None:
+        kyaru_id = next(e["id"] for e in self.glossary["entries"] if e["jp"] == "キャル")
+        good = copy.deepcopy(self.glossary)
+        good["non_playable_units"] = {
+            "906802": "Akira",
+            "191501": {"display_en": "Protagonist"},
+            "900001": {"display_en": "Kyaru NPC", "entry_id": kyaru_id, "notes": "Test mapping"},
+        }
+        errors, _ = validate_glossary_data(good, schema=self.schema, require_schema=True)
+        self.assertEqual(errors, [])
+
+        # Deprecation block on entry referenced by non_playable_units
+        bad_dep = copy.deepcopy(good)
+        for e in bad_dep["entries"]:
+            if e["id"] == kyaru_id:
+                e["status"] = "deprecated"
+        dep_errors, _ = validate_glossary_data(bad_dep, schema=self.schema, require_schema=True)
+        self.assertTrue(any("non_playable_units" in e for e in dep_errors))
+
+        # Bad key / missing canonical entry_id
+        bad_npu = copy.deepcopy(self.glossary)
+        bad_npu["non_playable_units"] = {
+            "bad": "Akira",
+            "906802": {"display_en": "Unknown", "entry_id": 999999},
+        }
+        npu_errors, _ = validate_glossary_data(bad_npu, schema=self.schema, require_schema=True)
+        self.assertGreaterEqual(len(npu_errors), 2)
+
+    def test_require_schema_fail_closed_and_warning(self) -> None:
+        errors_warn, warnings_only = validate_glossary_data(self.glossary, schema=None, require_schema=False)
+        self.assertEqual(errors_warn, [])
+        self.assertTrue(any("schema" in w.lower() for w in warnings_only))
+
+        errors_strict, _ = validate_glossary_data(self.glossary, schema=None, require_schema=True)
+        self.assertTrue(any("[require-schema]" in e for e in errors_strict))
+
+        real_import = builtins.__import__
+
+        def _deny_jsonschema(name, *args, **kwargs):
+            if name == "jsonschema":
+                raise ImportError("simulated missing jsonschema")
+            return real_import(name, *args, **kwargs)
+
+        with patch("builtins.__import__", side_effect=_deny_jsonschema):
+            e_warn, w_warn = validate_glossary_data(self.glossary, schema=self.schema, require_schema=False)
+            self.assertEqual(e_warn, [])
+            self.assertTrue(any("jsonschema" in w for w in w_warn))
+
+            e_strict, _ = validate_glossary_data(self.glossary, schema=self.schema, require_schema=True)
+            self.assertTrue(any("jsonschema" in e for e in e_strict))
+
+    def test_unit_overrides_consistency_checks(self) -> None:
+        bad = copy.deepcopy(self.glossary)
+        bad["unit_overrides"]["112501"]["display_en"] = "Rin (Wrong)"
+        bad["unit_overrides"]["112501"]["base_en"] = "WrongRin"
+        errors, _ = validate_glossary_data(bad, schema=self.schema, require_schema=True)
+        self.assertTrue(any("base_en" in e for e in errors))
+        self.assertTrue(any("display_en" in e for e in errors))
+
+    def test_synthetic_sqlite_db_validation_positive_and_negative(self) -> None:
+        mini = {
+            "schema_version": 3,
+            "meta": copy.deepcopy(self.glossary["meta"]),
+            "entries": [
+                {
+                    "id": 1001,
+                    "category": "character",
+                    "jp": "ペコリーヌ",
+                    "en": "Pecorine",
+                    "gender": "F",
+                    "pronoun": "she",
+                    "gender_status": "verified",
+                    "db_ref": {"base_unit_id": 105801},
+                },
+                {
+                    "id": 1130,
+                    "category": "character",
+                    "jp": "渋谷凛",
+                    "aliases_jp": ["リン"],
+                    "en": "Rin",
+                    "gender": "F",
+                    "pronoun": "she",
+                    "gender_status": "verified",
+                },
+                {
+                    "id": 3001,
+                    "category": "guild",
+                    "jp": "美食殿",
+                    "en": "Gourmet Guild",
+                },
+                {
+                    "id": 5001,
+                    "category": "variant",
+                    "jp": "サマー",
+                    "en": "Summer",
+                    "mode": "scoped",
+                },
+                {
+                    "id": 5033,
+                    "category": "variant",
+                    "jp": "デレマス",
+                    "en": "Deremas",
+                    "mode": "scoped",
+                },
+            ],
+            "unit_overrides": {
+                "112501": {
+                    "entry_id": 1130,
+                    "variant_entry_id": 5033,
+                    "base_en": "Rin",
+                    "variant_en": "Deremas",
+                    "display_en": "Rin (Deremas)",
+                }
+            },
+            "non_playable_units": {
+                "906802": "Akira",
+            },
+            "honorifics": copy.deepcopy(self.glossary["honorifics"]),
+            "character_voices": [],
+            "guardrails": copy.deepcopy(self.glossary["guardrails"]),
+        }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            db_file = Path(tmp) / "synthetic.db"
+            conn = sqlite3.connect(db_file)
+            try:
+                conn.execute("CREATE TABLE unit_data (unit_id INTEGER PRIMARY KEY, unit_name TEXT)")
+                conn.execute("CREATE TABLE unit_profile (unit_id INTEGER PRIMARY KEY, unit_name TEXT, guild TEXT)")
+                conn.executemany(
+                    "INSERT INTO unit_data (unit_id, unit_name) VALUES (?, ?)",
+                    [
+                        (105801, "ペコリーヌ"),
+                        (107501, "ペコリーヌ（サマー）"),
+                        (112501, "リン（デレマス）"),
+                        (906802, "アキラ"),
+                    ],
+                )
+                conn.executemany(
+                    "INSERT INTO unit_profile (unit_id, unit_name, guild) VALUES (?, ?, ?)",
+                    [
+                        (105801, "ペコリーヌ", "美食殿"),
+                        (107501, "ペコリーヌ（サマー）", "美食殿"),
+                        (112501, "リン（デレマス）", "？？？"),
+                    ],
+                )
+                conn.commit()
+            finally:
+                conn.close()
+
+            # Positive pass
+            ok_errors, ok_warnings = validate_glossary_data(
+                mini, schema=self.schema, db_path=db_file, require_schema=True
+            )
+            self.assertEqual(ok_errors, [])
+            self.assertEqual(ok_warnings, [])
+
+            # Negative: missing guild, missing variant, missing override unit_id
+            conn = sqlite3.connect(db_file)
+            try:
+                conn.execute("DELETE FROM unit_data WHERE unit_id = 112501")
+                conn.execute(
+                    "INSERT INTO unit_profile (unit_id, unit_name, guild) VALUES (?, ?, ?)",
+                    (199901, "ペコリーヌ（未知形態）", "未登録ギルド"),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+
+            bad_errors, _ = validate_glossary_data(
+                mini, schema=self.schema, db_path=db_file, require_schema=True
+            )
+            self.assertTrue(any("未知形態" in e for e in bad_errors), bad_errors)
+            self.assertTrue(any("未登録ギルド" in e for e in bad_errors), bad_errors)
+            self.assertTrue(any("unit_overrides['112501']" in e for e in bad_errors), bad_errors)
 
 
 if __name__ == "__main__":
