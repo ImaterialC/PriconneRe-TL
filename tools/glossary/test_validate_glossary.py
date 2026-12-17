@@ -19,6 +19,7 @@ from validate_glossary import (
     validate_supported_rule_declarations,
     validate_candidate_conflicts,
     validate_display_conflicts,
+    main,
 )
 
 DB_PATH = Path(r"D:\Kyouka-Asset-Explorer-Beta\master_cdb_derived.db")
@@ -264,6 +265,33 @@ class ValidateGlossaryTests(unittest.TestCase):
             require_unambiguous_display=True,
         )
         self.assertEqual((errors, warnings), ([], []))
+
+    def test_supported_checks_require_structural_schema(self) -> None:
+        errors, _ = validate_glossary_data(self.glossary, require_supported_rules=True)
+        self.assertTrue(any("[require-schema]" in e for e in errors), errors)
+        bad = copy.deepcopy(self.glossary)
+        bad["entries"][0]["contexts"] = [[]]
+        errors, _ = validate_glossary_data(
+            bad, schema=self.schema, require_supported_rules=True,
+            require_unambiguous_candidates=True,
+        )
+        self.assertTrue(any("[jsonschema]" in e for e in errors), errors)
+        bad = copy.deepcopy(self.glossary)
+        bad["schema_version"] = 3.0
+        errors, _ = validate_glossary_data(bad, schema=self.schema, require_supported_rules=True)
+        self.assertTrue(any("integer schema_version" in e for e in errors), errors)
+
+    def test_supported_data_cli_accepts_live_and_rejects_duplicate_keys(self) -> None:
+        self.assertEqual(main(["--require-supported-data-checks"]), 0)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "glossary.json"
+            args = ["--require-supported-data-checks", "--glossary", str(path)]
+            path.write_text('{"schema_version": 3, "schema_version": 3}', encoding="utf-8")
+            self.assertEqual(main(args), 1)
+            bad = copy.deepcopy(self.glossary)
+            bad["guardrails"]["forbidden_rhs_patterns"][0]["pattern"] = "unsupported"
+            path.write_text(json.dumps(bad), encoding="utf-8")
+            self.assertEqual(main(args), 1)
 
     def test_pr91_and_v3_locks_present(self) -> None:
         entries = self.glossary["entries"]
