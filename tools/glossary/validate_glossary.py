@@ -125,19 +125,81 @@ def _validate_with_optional_jsonschema(
         errors.append(f"[jsonschema] {loc}: {err.message}")
 
 
+# Fixed declaration semantics from CONTRACT.md sections 3, 5 and 6.
+# Do not derive these constants from candidate glossary data.
+_SUPPORTED_PLACEHOLDER = {
+    "template": "[[G_{tag}_{id}]]",
+    "slotted_template": "[[G_{tag}_{id}:{slot}]]",
+    "regex": r"\[\[G_(F|M|PL|IT|U)_(\d{4,})(?::([a-z0-9_]+))?\]\]",
+    "leak_regex": r"\[\[[Gg]_[^\]]*\]\]|\[\[[Gg]_|(?<![A-Za-z0-9_])[Gg]_[A-Za-z]+_\d{4,}(?::[A-Za-z0-9_]+)?(?![A-Za-z0-9_])",
+}
+_SUPPORTED_RULE_ID = "TL_NOTE_LEAK"
+_SUPPORTED_RULE_PATTERN = r"\bTL\s*Note\s*:"
+
+
+def validate_supported_rule_declarations(data: Any) -> List[str]:
+    """Check the fixed rule declarations only, without compiling candidate regex.
+
+    This is one acceptance predicate, not a complete safe-external loader.
+    Shape, duplicate keys, resource bounds, identity and runtime checks are
+    separate obligations. Rule reason/protected-context prose is not policy.
+    """
+    if not isinstance(data, dict):
+        return ["Supported rule declarations require a glossary object."]
+    errors: List[str] = []
+    meta = data.get("meta")
+    ph = meta.get("placeholder") if isinstance(meta, dict) else None
+    if not isinstance(ph, dict):
+        errors.append("Unsupported meta.placeholder declaration.")
+    else:
+        for key, expected in _SUPPORTED_PLACEHOLDER.items():
+            if ph.get(key) != expected:
+                errors.append(f"Unsupported meta.placeholder.{key} declaration.")
+        tags = ph.get("tags")
+        if (
+            not isinstance(tags, list)
+            or len(tags) != len(ALLOWED_TAGS)
+            or any(not isinstance(tag, str) for tag in tags)
+            or set(tags) != ALLOWED_TAGS
+        ):
+            errors.append("Unsupported meta.placeholder.tags declaration.")
+
+    guardrails = data.get("guardrails")
+    rules = guardrails.get("forbidden_rhs_patterns") if isinstance(guardrails, dict) else None
+    if (
+        not isinstance(rules, list)
+        or len(rules) != 1
+        or not isinstance(rules[0], dict)
+        or rules[0].get("id") != _SUPPORTED_RULE_ID
+        or rules[0].get("pattern") != _SUPPORTED_RULE_PATTERN
+    ):
+        errors.append("Unsupported guardrails.forbidden_rhs_patterns: expected exactly the fixed TL_NOTE_LEAK rule.")
+    return errors
+
+
 def validate_glossary_data(
     data: Dict[str, Any],
     schema: Optional[Dict[str, Any]] = None,
     db_path: Optional[Path] = None,
     *,
     require_schema: bool = False,
+    require_supported_rules: bool = False,
 ) -> Tuple[List[str], List[str]]:
-    """Validate glossary v3 data. Returns (errors, warnings)."""
+    """Validate glossary v3 data. Returns (errors, warnings).
+
+    Opt-in fixed rule declaration gate; not full safe-external acceptance.
+    Default behavior remains the trusted legacy validator.
+    """
     errors: List[str] = []
     warnings: List[str] = []
 
     if not isinstance(data, dict):
         return ["Top-level glossary JSON must be an object."], warnings
+
+    if require_supported_rules:
+        errors.extend(validate_supported_rule_declarations(data))
+        if errors:
+            return errors, warnings
 
     if schema is not None:
         _validate_with_optional_jsonschema(
@@ -186,7 +248,7 @@ def validate_glossary_data(
                 pat = ph.get(rk)
                 if not isinstance(pat, str) or not pat:
                     errors.append(f"meta.placeholder.{rk} must be a non-empty regex string.")
-                else:
+                elif not require_supported_rules:
                     try:
                         re.compile(pat)
                     except re.error as exc:
@@ -464,9 +526,10 @@ def validate_glossary_data(
                     errors.append(f"Duplicate honorific JP suffix: {sjp!r}")
                 seen_suf_jp.add(sjp)
 
-    # Guardrails regex check
+    # Trusted legacy guardrails regex check. The opt-in gate already checked
+    # exact fixed declarations; never compile patterns supplied by that data.
     guardrails = data.get("guardrails", {})
-    if isinstance(guardrails, dict):
+    if not require_supported_rules and isinstance(guardrails, dict):
         for pat_obj in guardrails.get("forbidden_rhs_patterns", []):
             try:
                 re.compile(pat_obj["pattern"])
