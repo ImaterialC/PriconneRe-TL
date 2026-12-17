@@ -55,6 +55,23 @@ class UnitNameComposerTests(unittest.TestCase):
         self.assertEqual(self.composer.compose("リン", unit_id=102601), "Rin")
         self.assertEqual(self.composer.compose("マホ", unit_id=101001), "Maho")
 
+    def test_non_playable_units_resolution_and_override_precedence(self) -> None:
+        self.assertEqual(self.composer.compose("晶", unit_id=906802), "Akira")
+        self.assertEqual(self.composer.compose("主人公", unit_id=191501), "Protagonist")
+        self.assertEqual(self.composer.compose("主人公", unit_id=900001), "Protagonist")
+        self.assertEqual(self.composer.compose("ドクロ親父（サマー）", unit_id=427101), "Skull Father")
+
+        # unit_overrides takes precedence over non_playable_units when both share a unit_id
+        composer = UnitNameComposer(
+            {
+                "schema_version": 3,
+                "entries": [],
+                "unit_overrides": {"906802": {"display_en": "Akira (Override)"}},
+                "non_playable_units": {"906802": {"display_en": "Akira"}},
+            }
+        )
+        self.assertEqual(composer.compose("晶", unit_id=906802), "Akira (Override)")
+
     def test_all_db_unit_profile_names_compose_cleanly(self) -> None:
         if not DB_PATH.exists():
             self.skipTest("master_cdb_derived.db not present")

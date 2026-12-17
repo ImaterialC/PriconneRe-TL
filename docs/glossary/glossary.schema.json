@@ -82,7 +82,7 @@
         "^\\d{6}$": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["entry_id", "variant_entry_id", "display_en"],
+          "required": ["entry_id", "display_en"],
           "properties": {
             "entry_id": { "type": "integer", "minimum": 1 },
             "variant_entry_id": { "type": "integer", "minimum": 1 },
@@ -99,19 +99,14 @@
       "additionalProperties": false,
       "patternProperties": {
         "^\\d{6}$": {
-          "oneOf": [
-            { "type": "string", "minLength": 1 },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["display_en"],
-              "properties": {
-                "display_en": { "type": "string", "minLength": 1 },
-                "entry_id": { "type": "integer", "minimum": 1 },
-                "notes": { "type": "string" }
-              }
-            }
-          ]
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["display_en"],
+          "properties": {
+            "display_en": { "type": "string", "minLength": 1 },
+            "entry_id": { "type": "integer", "minimum": 1 },
+            "notes": { "type": "string" }
+          }
         }
       }
     },

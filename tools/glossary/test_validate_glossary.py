@@ -163,16 +163,42 @@ class ValidateGlossaryTests(unittest.TestCase):
                 errors, _ = validate_glossary_data(bad, schema=self.schema, require_schema=True)
                 self.assertTrue(errors)
 
+    def test_live_non_playable_units_restored_and_yuuki_reconciled(self) -> None:
+        npu = self.glossary.get("non_playable_units", {})
+        expected_ids = {
+            "191201": "Petelgeuse",
+            "191501": "Protagonist",
+            "191601": "Protagonist",
+            "191701": "Protagonist",
+            "403101": "Skull Father",
+            "403102": "Skull Father",
+            "403103": "Skull Father",
+            "427101": "Skull Father",
+            "900001": "Protagonist",
+            "900002": "Protagonist",
+            "900003": "Protagonist",
+            "906802": "Akira",
+        }
+        self.assertEqual({k: v["display_en"] for k, v in npu.items()}, expected_ids)
+        yuuki = next(e for e in self.glossary["entries"] if e["id"] == 1026)
+        self.assertNotIn("db_ref", yuuki)
+
     def test_optional_non_playable_units_validation(self) -> None:
         kyaru_id = next(e["id"] for e in self.glossary["entries"] if e["jp"] == "キャル")
         good = copy.deepcopy(self.glossary)
         good["non_playable_units"] = {
-            "906802": "Akira",
+            "906802": {"display_en": "Akira"},
             "191501": {"display_en": "Protagonist"},
             "900001": {"display_en": "Kyaru NPC", "entry_id": kyaru_id, "notes": "Test mapping"},
         }
         errors, _ = validate_glossary_data(good, schema=self.schema, require_schema=True)
         self.assertEqual(errors, [])
+
+        # Bare string values must be rejected (uniform object shape enforced)
+        bad_bare = copy.deepcopy(self.glossary)
+        bad_bare["non_playable_units"] = {"906802": "Akira"}
+        bare_errors, _ = validate_glossary_data(bad_bare, schema=self.schema, require_schema=True)
+        self.assertTrue(bare_errors)
 
         # Deprecation block on entry referenced by non_playable_units
         bad_dep = copy.deepcopy(good)
@@ -185,7 +211,7 @@ class ValidateGlossaryTests(unittest.TestCase):
         # Bad key / missing canonical entry_id
         bad_npu = copy.deepcopy(self.glossary)
         bad_npu["non_playable_units"] = {
-            "bad": "Akira",
+            "bad": {"display_en": "Akira"},
             "906802": {"display_en": "Unknown", "entry_id": 999999},
         }
         npu_errors, _ = validate_glossary_data(bad_npu, schema=self.schema, require_schema=True)
@@ -215,12 +241,25 @@ class ValidateGlossaryTests(unittest.TestCase):
             self.assertTrue(any("jsonschema" in e for e in e_strict))
 
     def test_unit_overrides_consistency_checks(self) -> None:
+        # Optional variant_entry_id & custom display_en format are allowed
+        good = copy.deepcopy(self.glossary)
+        rin_id = good["unit_overrides"]["112501"]["entry_id"]
+        good["unit_overrides"]["199999"] = {
+            "entry_id": rin_id,
+            "base_en": "Rin",
+            "display_en": "Rin [Special Custom]",
+        }
+        good["unit_overrides"]["112501"]["display_en"] = "Rin - Deremas"
+        ok_errors, _ = validate_glossary_data(good, schema=self.schema, require_schema=True)
+        self.assertEqual(ok_errors, [])
+
+        # Mismatched base_en / variant_en still rejected
         bad = copy.deepcopy(self.glossary)
-        bad["unit_overrides"]["112501"]["display_en"] = "Rin (Wrong)"
         bad["unit_overrides"]["112501"]["base_en"] = "WrongRin"
+        bad["unit_overrides"]["112501"]["variant_en"] = "WrongVar"
         errors, _ = validate_glossary_data(bad, schema=self.schema, require_schema=True)
         self.assertTrue(any("base_en" in e for e in errors))
-        self.assertTrue(any("display_en" in e for e in errors))
+        self.assertTrue(any("variant_en" in e for e in errors))
 
     def test_synthetic_sqlite_db_validation_positive_and_negative(self) -> None:
         mini = {
@@ -278,7 +317,7 @@ class ValidateGlossaryTests(unittest.TestCase):
                 }
             },
             "non_playable_units": {
-                "906802": "Akira",
+                "906802": {"display_en": "Akira"},
             },
             "honorifics": copy.deepcopy(self.glossary["honorifics"]),
             "character_voices": [],

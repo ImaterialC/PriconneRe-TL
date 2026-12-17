@@ -3,7 +3,8 @@
 
 Composes English display names from:
   1. unit_overrides (exact 6-digit unit_id match, e.g., 112501 -> 'Rin (Deremas)')
-  2. entries (category == 'character' + category == 'variant')
+  2. non_playable_units (exact 6-digit unit_id match, e.g., 906802 -> 'Akira')
+  3. entries (category == 'character' + category == 'variant')
 """
 
 from __future__ import annotations
@@ -38,6 +39,7 @@ class UnitNameComposer:
                 f"Expected glossary schema_version == 3, got {glossary_data.get('schema_version')!r}"
             )
         self.unit_overrides: Dict[str, Dict[str, Any]] = glossary_data.get("unit_overrides", {})
+        self.non_playable_units: Dict[str, Dict[str, Any]] = glossary_data.get("non_playable_units", {})
         self.char_by_jp: Dict[str, str] = {}
         self.variant_by_jp: Dict[str, str] = {}
 
@@ -63,6 +65,8 @@ class UnitNameComposer:
             uid_key = str(unit_id)
             if uid_key in self.unit_overrides:
                 return str(self.unit_overrides[uid_key]["display_en"])
+            if uid_key in self.non_playable_units:
+                return str(self.non_playable_units[uid_key]["display_en"])
 
         raw = jp_unit_name.strip()
         m = UNIT_VARIANT_RE.match(raw)
