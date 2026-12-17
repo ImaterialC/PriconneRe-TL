@@ -55,7 +55,7 @@ PROTECTED_SPAN_RE = re.compile(
     r"|\[/?(?:b|i|u|s|sub|sup|c)\]"
     r"|\{[A-Za-z0-9_]+\}"
     r"|%[sd]"
-    r"|\\n|\r?\n|%3D",
+    r"|\\n|\r\n|\r|\n|%3D",
     re.IGNORECASE,
 )
 KATAKANA_STUTTER_RE = re.compile(r"([ァ-ヶ]{1,2})[ーッっ]?([、・… \t\u3000]+)$")
@@ -130,7 +130,7 @@ def _build_shadow_view(raw_text: str) -> Tuple[str, List[int]]:
         if i + 1 < n and raw_text[i] == "\r" and raw_text[i + 1] == "\n":
             i += 2
             continue
-        if raw_text[i] == "\n":
+        if raw_text[i] in ("\r", "\n"):
             i += 1
             continue
         chars.append(raw_text[i])
@@ -332,7 +332,7 @@ class GlossaryPlaceholderEngine:
 
         shadow_text, shadow_to_raw = _build_shadow_view(jp_text)
 
-        candidates: List[Tuple[int, int, str, Dict[str, Any], Optional[str]]] = []
+        candidates: List[Tuple[int, int, str, Dict[str, Any], Optional[str], bool]] = []
         stutter_skips: List[Tuple[str, str]] = []
         active_unmasked: List[Dict[str, str]] = []
         seen_unmasked: Set[int] = set()
@@ -363,22 +363,8 @@ class GlossaryPlaceholderEngine:
                     ok, elong = self._check_katakana_boundary(jp_text, start, end)
                     if not ok:
                         continue
-                if self._is_stuttered(jp_text, start, surface):
-                    snippet = jp_text[max(0, start - 6) : min(len(jp_text), end + 4)]
-                    stutter_skips.append((snippet, surface))
-                    eid = int(entry["id"])
-                    if eid not in seen_unmasked:
-                        seen_unmasked.add(eid)
-                        active_unmasked.append(
-                            {
-                                "id": str(eid),
-                                "category": entry["category"],
-                                "jp": entry["jp"],
-                                "en": entry["en"],
-                            }
-                        )
-                    continue
-                candidates.append((start, end, surface, entry, elong))
+                is_stuttered = self._is_stuttered(jp_text, start, surface)
+                candidates.append((start, end, surface, entry, elong, is_stuttered))
 
         # Deterministic overlap resolution:
         # 1. Longest JP match span
@@ -392,14 +378,33 @@ class GlossaryPlaceholderEngine:
             )
         )
 
-        accepted: List[Tuple[int, int, str, Dict[str, Any], Optional[str]]] = []
+        winning: List[Tuple[int, int, str, Dict[str, Any], Optional[str], bool]] = []
         occupied: List[Tuple[int, int]] = []
         for cand in candidates:
             if _overlaps_any(cand[0], cand[1], occupied):
                 continue
-            accepted.append(cand)
+            winning.append(cand)
             occupied.append((cand[0], cand[1]))
-        accepted.sort(key=lambda c: c[0])
+        winning.sort(key=lambda c: c[0])
+
+        accepted: List[Tuple[int, int, str, Dict[str, Any], Optional[str]]] = []
+        for start, end, surface, entry, elong, is_stuttered in winning:
+            if is_stuttered:
+                snippet = jp_text[max(0, start - 6) : min(len(jp_text), end + 4)]
+                stutter_skips.append((snippet, surface))
+                eid = int(entry["id"])
+                if eid not in seen_unmasked:
+                    seen_unmasked.add(eid)
+                    active_unmasked.append(
+                        {
+                            "id": str(eid),
+                            "category": entry["category"],
+                            "jp": entry["jp"],
+                            "en": entry["en"],
+                        }
+                    )
+            else:
+                accepted.append((start, end, surface, entry, elong))
 
         out_parts: List[str] = []
         ledger: List[LedgerItem] = []
@@ -516,8 +521,8 @@ class GlossaryPlaceholderEngine:
         soft_flags: List[str] = []
         avoid_warnings: List[str] = []
 
-        # Normalize literal \\n and real newline wraps for structural inspection
-        norm_en = re.sub(r"\\n|\r\n|\n", " ", en_text)
+        # Normalize literal \\n and real newline wraps (CRLF, CR, LF) for structural inspection
+        norm_en = re.sub(r"\\n|\r\n|\r|\n", " ", en_text)
 
         # 1. Inspect all [[G_...]] bracketed tokens in EN output
         expected_counts = Counter(item.token for item in ledger)
@@ -638,8 +643,10 @@ class GlossaryPlaceholderEngine:
             )
 
         # 4. Post-restoration guardrails & active-line avoid audit
+        norm_restored = re.sub(r"\\n|\r\n|\r|\n", " ", restored)
+
         for pat_id, pat_re, reason in self.forbidden_rhs:
-            if pat_re.search(restored):
+            if pat_re.search(norm_restored):
                 hard_errors.append(f"[{pat_id}] {reason}")
 
         audit_ids: List[int] = []
@@ -651,8 +658,9 @@ class GlossaryPlaceholderEngine:
                 audit_ids.append(eid)
 
         for item in ledger:
-            _add_audit_id(item.source_entry_id)
-            _add_audit_id(item.token_id)
+            if output_counts.get(item.token, 0) < expected_counts[item.token]:
+                _add_audit_id(item.source_entry_id)
+                _add_audit_id(item.token_id)
 
         if active_unmasked_terms:
             for term in active_unmasked_terms:
@@ -677,7 +685,7 @@ class GlossaryPlaceholderEngine:
             if enforce == "none":
                 continue
             for bad in entry.get("avoid", []):
-                if _avoid_pattern_for_entry(bad, entry).search(restored):
+                if _avoid_pattern_for_entry(bad, entry).search(norm_restored):
                     msg = (
                         f"Found forbidden '{bad}' for '{entry['jp']}' "
                         f"(expected '{entry['en']}')"

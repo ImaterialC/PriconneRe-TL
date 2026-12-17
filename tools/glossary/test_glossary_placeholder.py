@@ -527,6 +527,154 @@ class GlossaryPlaceholderTests(unittest.TestCase):
                     "hard_reject",
                 )
 
+    def test_newline_normalized_avoid_and_forbidden_rhs_and_standalone_cr(self) -> None:
+        kyaru_id = self.by_jp["キャル"]["id"]
+        res_k = self.engine.substitute("キャルが来た")
+
+        # Literal \\n and standalone \r before avoid / forbidden_rhs must still hard_reject
+        for bad_en in ("Hi!\\nKaryl", "Hi!\rKaryl", "Great!\\nTL Note: foo", "Great!\rTL Note: foo"):
+            with self.subTest(bad_en=bad_en):
+                rep = self.engine.verify_and_restore(bad_en, res_k.ledger, speaker_id=kyaru_id)
+                self.assertEqual(rep.status, "hard_reject")
+                self.assertIsNone(rep.restored_en)
+
+        # Multi-word avoid wrapped across \n / \\n / \r
+        eng = GlossaryPlaceholderEngine(
+            {
+                "schema_version": 3,
+                "entries": [
+                    {
+                        "id": 9201,
+                        "category": "term",
+                        "jp": "試験複合語",
+                        "en": "Test Compound",
+                        "mode": "prompt_only",
+                        "enforce": "error",
+                        "avoid": ["bad phrase"],
+                    }
+                ],
+                "honorifics": {},
+            }
+        )
+        sub_mw = eng.substitute("試験複合語です")
+        for wrapped in ("It is a bad\nphrase.", "It is a bad\\nphrase.", "It is a bad\rphrase."):
+            with self.subTest(wrapped=wrapped):
+                rep_mw = eng.verify_and_restore(
+                    wrapped,
+                    sub_mw.ledger,
+                    active_unmasked_terms=sub_mw.active_unmasked_terms,
+                )
+                self.assertEqual(rep_mw.status, "hard_reject")
+                self.assertIsNone(rep_mw.restored_en)
+
+        # Standalone \r shadow view jp_exclude, real \r separation, and norm_en mixed self_ref
+        self.assertEqual(
+            self.engine.substitute("スキルやユニ\rオンバーストを使う").ledger,
+            [],
+        )
+        kokkoro_id = self.by_jp["コッコロ"]["id"]
+        res_pair_cr = self.engine.substitute("キャル\rコッコロ")
+        self.assertEqual(
+            res_pair_cr.masked_jp,
+            f"[[G_F_{kyaru_id:04d}]]\r[[G_F_{kokkoro_id:04d}]]",
+        )
+        mimi_id = self.by_jp["ミミ"]["id"]
+        res_mimi = self.engine.substitute("ミミも手伝うよ！")
+        rep_mimi_cr = self.engine.verify_and_restore(
+            "Okay!\rI'll help too!",
+            res_mimi.ledger,
+            speaker_id=mimi_id,
+        )
+        self.assertEqual(rep_mimi_cr.status, "pass")
+        self.assertEqual(rep_mimi_cr.restored_en, "Okay!\rI'll help too!")
+
+    def test_clean_1_to_1_restore_skips_avoid_while_drops_are_audited(self) -> None:
+        quria_id = self.by_jp["クリア"]["id"]
+        kyaru_id = self.by_jp["キャル"]["id"]
+
+        # Clean 1:1 restore MUST NOT false-flag prose words overlapping entry's avoid list
+        sub_q = self.engine.substitute("クリアが空を見上げた。", active_entity_ids={quria_id})
+        rep_q = self.engine.verify_and_restore(
+            f"[[G_F_{quria_id:04d}]] looked up at the clear sky.",
+            sub_q.ledger,
+        )
+        self.assertEqual(rep_q.status, "pass")
+        self.assertEqual(rep_q.restored_en, "Quria looked up at the clear sky.")
+
+        # 2 -> 1 repeat pronominalization drop MUST still audit avoid and hard_reject on leak
+        sub_rep = self.engine.substitute("キャルはキャルの杖を持った。")
+        rep_drop_avoid = self.engine.verify_and_restore(
+            f"[[G_F_{kyaru_id:04d}]] held Karyl's staff.",
+            sub_rep.ledger,
+        )
+        self.assertEqual(rep_drop_avoid.status, "hard_reject")
+        self.assertIsNone(rep_drop_avoid.restored_en)
+
+        # 1 -> 0 elision MUST still audit avoid and hard_reject on leak
+        sub_one = self.engine.substitute("キャルが来た。")
+        rep_elide_avoid = self.engine.verify_and_restore(
+            "I'm Karyl!",
+            sub_one.ledger,
+            speaker_id=kyaru_id,
+        )
+        self.assertEqual(rep_elide_avoid.status, "hard_reject")
+        self.assertIsNone(rep_elide_avoid.restored_en)
+
+    def test_post_overlap_stutter_skips_suppress_losing_subspans(self) -> None:
+        eng = GlossaryPlaceholderEngine(
+            {
+                "schema_version": 3,
+                "entries": [
+                    {
+                        "id": 9301,
+                        "category": "character",
+                        "jp": "キャル",
+                        "en": "Kyaru",
+                        "gender": "F",
+                        "pronoun": "she",
+                        "gender_status": "verified",
+                        "mode": "auto",
+                    },
+                    {
+                        "id": 9302,
+                        "category": "nickname",
+                        "jp": "キャル・ザ・キャット",
+                        "en": "Kyaru the Cat",
+                        "gender": "F",
+                        "pronoun": "she",
+                        "gender_status": "verified",
+                        "mode": "auto",
+                    },
+                    {
+                        "id": 9303,
+                        "category": "nickname",
+                        "jp": "アキ、キャル",
+                        "en": "Aki and Kyaru",
+                        "gender": "PL",
+                        "pronoun": "they",
+                        "number": "plural",
+                        "gender_status": "verified",
+                        "mode": "auto",
+                        "boundary_override": "none",
+                    },
+                ],
+                "honorifics": {},
+            }
+        )
+
+        # Winning stuttered compound must not leak losing base span into stutter_skips / active_unmasked
+        res_comp = eng.substitute("キ、キャル・ザ・キャット！")
+        self.assertEqual(res_comp.masked_jp, "キ、キャル・ザ・キャット！")
+        self.assertEqual(res_comp.ledger, [])
+        self.assertEqual([s for _, s in res_comp.stutter_skips], ["キャル・ザ・キャット"])
+        self.assertEqual([t["id"] for t in res_comp.active_unmasked_terms], ["9302"])
+
+        # Winning non-stuttered longer span must suppress inner stuttered sub-span
+        res_outer = eng.substitute("アキ、キャルが来た")
+        self.assertEqual(res_outer.masked_jp, "[[G_PL_9303]]が来た")
+        self.assertEqual(res_outer.stutter_skips, [])
+        self.assertEqual(res_outer.active_unmasked_terms, [])
+
 
 if __name__ == "__main__":
     unittest.main()

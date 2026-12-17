@@ -325,30 +325,28 @@ def validate_glossary_data(
                     errors.append(
                         f"unit_overrides[{uid_str!r}].entry_id={ref_char!r} must reference a canonical 'character' entry."
                     )
-            ref_var = ov.get("variant_entry_id")
-            if ref_var not in by_id or isinstance(ref_var, bool):
-                errors.append(f"unit_overrides[{uid_str!r}].variant_entry_id={ref_var!r} does not exist.")
-            else:
-                override_referenced_ids.add(ref_var)
-                var_entry = by_id[ref_var]
-                if "entity_id" in var_entry or var_entry.get("category") != "variant":
-                    errors.append(
-                        f"unit_overrides[{uid_str!r}].variant_entry_id={ref_var!r} must reference a canonical 'variant' entry."
-                    )
-            if char_entry is not None and var_entry is not None:
-                if "base_en" in ov and ov["base_en"] != char_entry["en"]:
-                    errors.append(
-                        f"unit_overrides[{uid_str!r}].base_en={ov['base_en']!r} != canonical character en={char_entry['en']!r}."
-                    )
-                if "variant_en" in ov and ov["variant_en"] != var_entry["en"]:
-                    errors.append(
-                        f"unit_overrides[{uid_str!r}].variant_en={ov['variant_en']!r} != canonical variant en={var_entry['en']!r}."
-                    )
-                expected_display = f"{char_entry['en']} ({var_entry['en']})"
-                if ov.get("display_en") != expected_display:
-                    errors.append(
-                        f"unit_overrides[{uid_str!r}].display_en={ov.get('display_en')!r} != expected {expected_display!r}."
-                    )
+            if "variant_entry_id" in ov:
+                ref_var = ov["variant_entry_id"]
+                if ref_var not in by_id or isinstance(ref_var, bool):
+                    errors.append(f"unit_overrides[{uid_str!r}].variant_entry_id={ref_var!r} does not exist.")
+                else:
+                    override_referenced_ids.add(ref_var)
+                    var_entry = by_id[ref_var]
+                    if "entity_id" in var_entry or var_entry.get("category") != "variant":
+                        errors.append(
+                            f"unit_overrides[{uid_str!r}].variant_entry_id={ref_var!r} must reference a canonical 'variant' entry."
+                        )
+            disp_en = ov.get("display_en")
+            if not isinstance(disp_en, str) or not disp_en.strip():
+                errors.append(f"unit_overrides[{uid_str!r}].display_en must be a non-empty string.")
+            if char_entry is not None and "base_en" in ov and ov["base_en"] != char_entry["en"]:
+                errors.append(
+                    f"unit_overrides[{uid_str!r}].base_en={ov['base_en']!r} != canonical character en={char_entry['en']!r}."
+                )
+            if var_entry is not None and "variant_en" in ov and ov["variant_en"] != var_entry["en"]:
+                errors.append(
+                    f"unit_overrides[{uid_str!r}].variant_en={ov['variant_en']!r} != canonical variant en={var_entry['en']!r}."
+                )
 
     non_playable_units = data.get("non_playable_units")
     non_playable_referenced_ids: Set[int] = set()
@@ -360,30 +358,27 @@ def validate_glossary_data(
             for uid_str, val in non_playable_units.items():
                 if not re.match(r"^\d{6}$", str(uid_str)):
                     errors.append(f"non_playable_units key {uid_str!r} must be a 6-digit string.")
-                if isinstance(val, str):
-                    if not val.strip():
-                        errors.append(f"non_playable_units[{uid_str!r}] must be a non-empty string.")
-                elif isinstance(val, dict):
-                    extra_npu = set(val.keys()) - allowed_npu_keys
-                    if extra_npu:
-                        errors.append(f"non_playable_units[{uid_str!r}]: unexpected keys {sorted(extra_npu)}")
-                    disp = val.get("display_en")
-                    if not isinstance(disp, str) or not disp.strip():
-                        errors.append(f"non_playable_units[{uid_str!r}].display_en must be a non-empty string.")
-                    if "entry_id" in val:
-                        ref_eid = val["entry_id"]
-                        if ref_eid not in by_id or isinstance(ref_eid, bool) or "entity_id" in by_id[ref_eid]:
-                            errors.append(
-                                f"non_playable_units[{uid_str!r}].entry_id={ref_eid!r} must reference a canonical entry."
-                            )
-                        else:
-                            non_playable_referenced_ids.add(ref_eid)
-                    if "notes" in val and not isinstance(val["notes"], str):
-                        errors.append(f"non_playable_units[{uid_str!r}].notes must be a string.")
-                else:
+                if not isinstance(val, dict):
                     errors.append(
-                        f"non_playable_units[{uid_str!r}] must be a non-empty string or canonical mapping object."
+                        f"non_playable_units[{uid_str!r}] must be an object {{display_en, entry_id?, notes?}}."
                     )
+                    continue
+                extra_npu = set(val.keys()) - allowed_npu_keys
+                if extra_npu:
+                    errors.append(f"non_playable_units[{uid_str!r}]: unexpected keys {sorted(extra_npu)}")
+                disp = val.get("display_en")
+                if not isinstance(disp, str) or not disp.strip():
+                    errors.append(f"non_playable_units[{uid_str!r}].display_en must be a non-empty string.")
+                if "entry_id" in val:
+                    ref_eid = val["entry_id"]
+                    if ref_eid not in by_id or isinstance(ref_eid, bool) or "entity_id" in by_id[ref_eid]:
+                        errors.append(
+                            f"non_playable_units[{uid_str!r}].entry_id={ref_eid!r} must reference a canonical entry."
+                        )
+                    else:
+                        non_playable_referenced_ids.add(ref_eid)
+                if "notes" in val and not isinstance(val["notes"], str):
+                    errors.append(f"non_playable_units[{uid_str!r}].notes must be a string.")
 
     active_ref_targets: Set[int] = set()
     # Map (jp_surface) -> list of (entry_id, contexts) for active mode='auto'
