@@ -1,0 +1,2666 @@
+{
+  "format_version": 1,
+  "contract_revision": 1,
+  "contract_commit": "fc17e39ea21c3f243aed0e03d7e6a38fb80b1ad3",
+  "provenance": "Synthetic expected outcomes independently specified from CONTRACT.md and reviewed architecture counterexamples, not captured from engine output. IDs are fixture-local, never production allocations. Reference adapter executes only v3-reference-1; safe and Misora expected outcomes are unexecuted specification vectors for independent consumers. lifecycle-policy is deferred validator coverage.",
+  "fixture_rules": "base is complete synthetic schema-v3 JSON. gated_conflict appends a single independent gated entry to base; intentionally unsupported by safe profile. reverse_entries reverses the array, entry_patch updates the indicated entry for that case only.",
+  "fixtures": {
+    "base": {
+      "schema_version": 3,
+      "meta": {
+        "role": "Synthetic isolated conformance fixture; no production identities",
+        "updated_at": "2026-12-18",
+        "policy": {},
+        "id_ranges": {
+          "character": [
+            1000,
+            1999
+          ],
+          "nickname_or_title": [
+            2000,
+            2999
+          ],
+          "guild": [
+            3000,
+            3999
+          ],
+          "term_or_location": [
+            4000,
+            4999
+          ],
+          "variant": [
+            5000,
+            5999
+          ]
+        },
+        "placeholder": {
+          "template": "[[G_{tag}_{id}]]",
+          "slotted_template": "[[G_{tag}_{id}:{slot}]]",
+          "regex": "\\[\\[G_(F|M|PL|IT|U)_(\\d{4,})(?::([a-z0-9_]+))?\\]\\]",
+          "leak_regex": "\\[\\[[Gg]_[^\\]]*\\]\\]|\\[\\[[Gg]_|(?<![A-Za-z0-9_])[Gg]_[A-Za-z]+_\\d{4,}(?::[A-Za-z0-9_]+)?(?![A-Za-z0-9_])",
+          "tags": [
+            "F",
+            "M",
+            "PL",
+            "IT",
+            "U"
+          ]
+        }
+      },
+      "entries": [
+        {
+          "id": 1901,
+          "category": "character",
+          "jp": "ミラ",
+          "en": "Mira",
+          "gender": "F",
+          "pronoun": "she",
+          "gender_status": "verified",
+          "mode": "auto",
+          "jp_exclude": [
+            "黒ミラ"
+          ],
+          "avoid": [
+            "Milla"
+          ],
+          "enforce": "error"
+        },
+        {
+          "id": 1902,
+          "category": "character",
+          "jp": "ケン",
+          "en": "Ken",
+          "gender": "M",
+          "pronoun": "he",
+          "gender_status": "verified",
+          "mode": "auto",
+          "self_ref_style": "first_person"
+        },
+        {
+          "id": 1903,
+          "category": "character",
+          "jp": "ア＆イ",
+          "en": "A and I",
+          "gender": "U",
+          "pronoun": "they",
+          "gender_status": "verified",
+          "mode": "auto",
+          "number": "plural",
+          "members": [
+            1901,
+            1902
+          ]
+        },
+        {
+          "id": 1904,
+          "category": "character",
+          "jp": "ロボ",
+          "en": "Robo",
+          "gender": "N",
+          "pronoun": "it",
+          "gender_status": "verified",
+          "mode": "auto"
+        },
+        {
+          "id": 1905,
+          "category": "character",
+          "jp": "ナゾ",
+          "en": "Nazo",
+          "gender": "U",
+          "pronoun": "they",
+          "gender_status": "verified",
+          "mode": "auto"
+        },
+        {
+          "id": 1906,
+          "category": "character",
+          "jp": "美羅",
+          "en": "Mira",
+          "entity_id": 1901,
+          "surface_role": "alias",
+          "mode": "auto"
+        },
+        {
+          "id": 1907,
+          "category": "character",
+          "jp": "ミー",
+          "en": "Mi",
+          "entity_id": 1901,
+          "surface_role": "alias",
+          "mode": "auto"
+        },
+        {
+          "id": 1908,
+          "category": "character",
+          "jp": "リン",
+          "en": "Rin",
+          "gender": "F",
+          "pronoun": "she",
+          "gender_status": "verified",
+          "mode": "context_gated",
+          "contexts": [
+            "dialogue"
+          ]
+        },
+        {
+          "id": 1909,
+          "category": "character",
+          "jp": "クナ",
+          "en": "Kuna",
+          "gender": "F",
+          "pronoun": "she",
+          "gender_status": "verified",
+          "mode": "auto",
+          "self_ref_style": "third_person_name"
+        },
+        {
+          "id": 1910,
+          "category": "character",
+          "jp": "リリ",
+          "en": "Lili",
+          "gender": "F",
+          "pronoun": "she",
+          "gender_status": "verified",
+          "mode": "auto",
+          "self_ref_style": "mixed"
+        },
+        {
+          "id": 2901,
+          "category": "nickname",
+          "jp": "ミラ殿さん",
+          "en": "Mira-dono-san",
+          "entity_id": 1901,
+          "surface_role": "nickname",
+          "mode": "auto"
+        },
+        {
+          "id": 4901,
+          "category": "term",
+          "jp": "魔法",
+          "en": "Magic",
+          "mode": "prompt_only",
+          "avoid": [
+            "Mage",
+            "a.b"
+          ],
+          "enforce": "advisory"
+        },
+        {
+          "id": 5901,
+          "category": "variant",
+          "jp": "夏",
+          "en": "Summer",
+          "mode": "scoped",
+          "contexts": [
+            "unit_name"
+          ]
+        }
+      ],
+      "unit_overrides": {
+        "190101": {
+          "entry_id": 1901,
+          "variant_entry_id": 5901,
+          "display_en": "Mira (Summer)"
+        },
+        "190102": {
+          "entry_id": 1901,
+          "display_en": "Mira (Guest)"
+        }
+      },
+      "non_playable_units": {
+        "190103": {
+          "entry_id": 1901,
+          "display_en": "Guest"
+        }
+      },
+      "honorifics": {
+        "policy": "Synthetic fixture using contract slots.",
+        "suffixes": [
+          {
+            "slot": "san",
+            "jp": [
+              "さん"
+            ],
+            "en": "-san"
+          },
+          {
+            "slot": "kun",
+            "jp": [
+              "くん"
+            ],
+            "en": "-kun"
+          },
+          {
+            "slot": "chan",
+            "jp": [
+              "ちゃん"
+            ],
+            "en": "-chan"
+          },
+          {
+            "slot": "sama",
+            "jp": [
+              "さま",
+              "様"
+            ],
+            "en": "-sama"
+          },
+          {
+            "slot": "senpai",
+            "jp": [
+              "せんぱい",
+              "先輩"
+            ],
+            "en": "-senpai"
+          },
+          {
+            "slot": "sensei",
+            "jp": [
+              "せんせい",
+              "先生"
+            ],
+            "en": "-sensei"
+          },
+          {
+            "slot": "dono",
+            "jp": [
+              "殿"
+            ],
+            "en": "-dono"
+          },
+          {
+            "slot": "han",
+            "jp": [
+              "はん"
+            ],
+            "en": "-han"
+          },
+          {
+            "slot": "tan",
+            "jp": [
+              "たん"
+            ],
+            "en": "-tan"
+          },
+          {
+            "slot": "cchi",
+            "jp": [
+              "っち"
+            ],
+            "en": "-cchi"
+          }
+        ],
+        "suffix_lexeme_excludes": [
+          "さんざん",
+          "ちゃんこ鍋",
+          "ちゃんぽん",
+          "さまよう",
+          "さまよっ",
+          "くんくん"
+        ],
+        "standalone_or_kinship": []
+      },
+      "character_voices": [],
+      "guardrails": {
+        "forbidden_rhs_patterns": [
+          {
+            "id": "TL_NOTE_LEAK",
+            "pattern": "\\bTL\\s*Note\\s*:",
+            "reason": "Translation note leakage"
+          }
+        ],
+        "protected_contexts": []
+      }
+    },
+    "gated_conflict": {
+      "extends": "base",
+      "append_entries": [
+        {
+          "id": 1911,
+          "category": "character",
+          "jp": "リン",
+          "en": "Rin",
+          "gender": "F",
+          "pronoun": "she",
+          "gender_status": "verified",
+          "mode": "context_gated",
+          "contexts": [
+            "dialogue"
+          ]
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "tags",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ、ケン、ア＆イ、ロボ、ナゾ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901]]、[[G_M_1902]]、[[G_PL_1903]]、[[G_IT_1904]]、[[G_U_1905]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ"
+            },
+            {
+              "token": "[[G_M_1902]]",
+              "tag": "M",
+              "token_id": 1902,
+              "entity_id": 1902,
+              "source_entry_id": 1902,
+              "en": "Ken",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ケン"
+            },
+            {
+              "token": "[[G_PL_1903]]",
+              "tag": "PL",
+              "token_id": 1903,
+              "entity_id": 1903,
+              "source_entry_id": 1903,
+              "en": "A and I",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ア＆イ"
+            },
+            {
+              "token": "[[G_IT_1904]]",
+              "tag": "IT",
+              "token_id": 1904,
+              "entity_id": 1904,
+              "source_entry_id": 1904,
+              "en": "Robo",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ロボ"
+            },
+            {
+              "token": "[[G_U_1905]]",
+              "tag": "U",
+              "token_id": 1905,
+              "entity_id": 1905,
+              "source_entry_id": 1905,
+              "en": "Nazo",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ナゾ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alias-collapse",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "美羅、ミー"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901]]、[[G_F_1907]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1906,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "美羅"
+            },
+            {
+              "token": "[[G_F_1907]]",
+              "tag": "F",
+              "token_id": 1907,
+              "entity_id": 1901,
+              "source_entry_id": 1907,
+              "en": "Mi",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミー"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alias-reorder",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "美羅、ミー",
+        "reverse_entries": true
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901]]、[[G_F_1907]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1906,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "美羅"
+            },
+            {
+              "token": "[[G_F_1907]]",
+              "tag": "F",
+              "token_id": 1907,
+              "entity_id": 1901,
+              "source_entry_id": 1907,
+              "en": "Mi",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミー"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slot-san-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラさん"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:san]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:san]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "san",
+              "slot_en": "-san",
+              "matched_jp": "ミラさん"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-san-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラさん",
+        "output": "[[G_F_1901:san]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-san"
+        }
+      }
+    },
+    {
+      "id": "slot-kun-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラくん"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:kun]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:kun]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "kun",
+              "slot_en": "-kun",
+              "matched_jp": "ミラくん"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-kun-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラくん",
+        "output": "[[G_F_1901:kun]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-kun"
+        }
+      }
+    },
+    {
+      "id": "slot-chan-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラちゃん"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:chan]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:chan]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "chan",
+              "slot_en": "-chan",
+              "matched_jp": "ミラちゃん"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-chan-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラちゃん",
+        "output": "[[G_F_1901:chan]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-chan"
+        }
+      }
+    },
+    {
+      "id": "slot-sama-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラさま"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:sama]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:sama]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "sama",
+              "slot_en": "-sama",
+              "matched_jp": "ミラさま"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-sama-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラさま",
+        "output": "[[G_F_1901:sama]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-sama"
+        }
+      }
+    },
+    {
+      "id": "slot-sama-1",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ様"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:sama]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:sama]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "sama",
+              "slot_en": "-sama",
+              "matched_jp": "ミラ様"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-sama-1",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ様",
+        "output": "[[G_F_1901:sama]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-sama"
+        }
+      }
+    },
+    {
+      "id": "slot-senpai-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラせんぱい"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:senpai]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:senpai]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "senpai",
+              "slot_en": "-senpai",
+              "matched_jp": "ミラせんぱい"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-senpai-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラせんぱい",
+        "output": "[[G_F_1901:senpai]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-senpai"
+        }
+      }
+    },
+    {
+      "id": "slot-senpai-1",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ先輩"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:senpai]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:senpai]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "senpai",
+              "slot_en": "-senpai",
+              "matched_jp": "ミラ先輩"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-senpai-1",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ先輩",
+        "output": "[[G_F_1901:senpai]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-senpai"
+        }
+      }
+    },
+    {
+      "id": "slot-sensei-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラせんせい"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:sensei]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:sensei]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "sensei",
+              "slot_en": "-sensei",
+              "matched_jp": "ミラせんせい"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-sensei-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラせんせい",
+        "output": "[[G_F_1901:sensei]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-sensei"
+        }
+      }
+    },
+    {
+      "id": "slot-sensei-1",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ先生"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:sensei]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:sensei]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "sensei",
+              "slot_en": "-sensei",
+              "matched_jp": "ミラ先生"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-sensei-1",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ先生",
+        "output": "[[G_F_1901:sensei]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-sensei"
+        }
+      }
+    },
+    {
+      "id": "slot-dono-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ殿"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:dono]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:dono]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "dono",
+              "slot_en": "-dono",
+              "matched_jp": "ミラ殿"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-dono-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ殿",
+        "output": "[[G_F_1901:dono]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-dono"
+        }
+      }
+    },
+    {
+      "id": "slot-han-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラはん"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:han]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:han]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "han",
+              "slot_en": "-han",
+              "matched_jp": "ミラはん"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-han-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラはん",
+        "output": "[[G_F_1901:han]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-han"
+        }
+      }
+    },
+    {
+      "id": "slot-tan-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラたん"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:tan]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:tan]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "tan",
+              "slot_en": "-tan",
+              "matched_jp": "ミラたん"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-tan-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラたん",
+        "output": "[[G_F_1901:tan]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-tan"
+        }
+      }
+    },
+    {
+      "id": "slot-cchi-0",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラっち"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901:cchi]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901:cchi]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": "cchi",
+              "slot_en": "-cchi",
+              "matched_jp": "ミラっち"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restore-slot-cchi-0",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラっち",
+        "output": "[[G_F_1901:cchi]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-cchi"
+        }
+      }
+    },
+    {
+      "id": "compound",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ殿さん"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_2901]]",
+          "ledger": [
+            {
+              "token": "[[G_F_2901]]",
+              "tag": "F",
+              "token_id": 2901,
+              "entity_id": 1901,
+              "source_entry_id": 2901,
+              "en": "Mira-dono-san",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ殿さん"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gated-no-context",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "リン"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "リン",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "gated-active",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "リン",
+        "active_entity_ids": [
+          1908
+        ]
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1908]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1908]]",
+              "tag": "F",
+              "token_id": 1908,
+              "entity_id": 1908,
+              "source_entry_id": 1908,
+              "en": "Rin",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "リン"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gated-wrong-context",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "リン",
+        "active_entity_ids": [
+          1908
+        ],
+        "context": "ui"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "リン",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "katakana-left",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "アミラ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "アミラ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "katakana-right",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラコ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "ミラコ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "elongation",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラー！"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901]]ー！",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "elongated-honorific",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラさーん"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901]]さーん",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lexeme",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミラさんざん"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1901]]さんざん",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shadow-literal",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "黒\\nミラ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "黒\\nミラ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "no-cross-literal",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミ\\nラ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "ミ\\nラ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "shadow-lf",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "黒\nミラ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "黒\nミラ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "no-cross-lf",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミ\nラ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "ミ\nラ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "shadow-crlf",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "黒\r\nミラ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "黒\r\nミラ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "no-cross-crlf",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミ\r\nラ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "ミ\r\nラ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "shadow-cr",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "黒\rミラ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "黒\rミラ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "no-cross-cr",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミ\rラ"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "ミ\rラ",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "protected",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "[FF0000]ミラ[-] {0} %s %d %3D"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[FF0000][[G_F_1901]][-] {0} %s %d %3D",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "url",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "[url=https://example.test/ミラ]ミラ[/url]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[url=https://example.test/ミラ][[G_F_1901]][/url]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ruby",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "[rub:ミラ]ミラ[/rub]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[rub:ミラ][[G_F_1901]][/rub]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ"
+            }
+          ]
+        },
+        "misora-gloss01-1": {
+          "masked_jp": "[rub:ミラ]ミラ[/rub]",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "ruby-empty",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "[rub:]ミラ[/rub]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[rub:][[G_F_1901]][/rub]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ"
+            }
+          ]
+        },
+        "misora-gloss01-1": {
+          "masked_jp": "[rub:]ミラ[/rub]",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "ruby-multiline",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "[rub:ミラ]\nミラ[/rub]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[rub:ミラ]\n[[G_F_1901]][/rub]",
+          "ledger": [
+            {
+              "token": "[[G_F_1901]]",
+              "tag": "F",
+              "token_id": 1901,
+              "entity_id": 1901,
+              "source_entry_id": 1901,
+              "en": "Mira",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "ミラ"
+            }
+          ]
+        },
+        "misora-gloss01-1": {
+          "masked_jp": "[rub:ミラ]\nミラ[/rub]",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "regex-line",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "(ミラ)[ミラ]",
+        "is_regex_line": true
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "(ミラ)[ミラ]",
+          "ledger": []
+        }
+      }
+    },
+    {
+      "id": "stutter",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "ミ、ミラ！"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "ミ、ミラ！",
+          "ledger": [],
+          "stutter_skips": [
+            [
+              "ミ、ミラ！",
+              "ミラ"
+            ]
+          ],
+          "active_unmasked_ids": [
+            "1901"
+          ]
+        }
+      }
+    },
+    {
+      "id": "prompt-only",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "魔法"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "魔法",
+          "ledger": [],
+          "active_unmasked_ids": [
+            "4901"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sentinel",
+      "op": "substitute",
+      "fixture": "base",
+      "input": {
+        "source": "[[g_"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "reorder",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ、ケン",
+        "output": "[[G_M_1902]] [[G_F_1901]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Ken Mira"
+        }
+      }
+    },
+    {
+      "id": "repeat",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ、ミラ",
+        "output": "[[G_F_1901]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira"
+        }
+      }
+    },
+    {
+      "id": "repeat-ui",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ、ミラ",
+        "output": "[[G_F_1901]]",
+        "context": "ui"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira"
+        }
+      }
+    },
+    {
+      "id": "structured-drop",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "",
+        "context": "ui"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "unknown-speaker",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "She left."
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "soft_flag",
+          "restored_en": "She left."
+        }
+      }
+    },
+    {
+      "id": "default-style",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "The door closed.",
+        "speaker_id": 1901
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "The door closed."
+        },
+        "v3-safe-external-1": {
+          "status": "soft_flag",
+          "restored_en": "The door closed."
+        }
+      }
+    },
+    {
+      "id": "first-person",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ケン",
+        "output": "I left.",
+        "speaker_id": 1902
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "I left."
+        }
+      }
+    },
+    {
+      "id": "third-person",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "クナ",
+        "output": "I left.",
+        "speaker_id": 1909
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "soft_flag",
+          "restored_en": "I left."
+        }
+      }
+    },
+    {
+      "id": "mixed-pronoun",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "リリ",
+        "output": "He said I left.",
+        "speaker_id": 1910
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "He said I left."
+        }
+      }
+    },
+    {
+      "id": "mixed-no-pronoun",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "リリ",
+        "output": "Leaving now.",
+        "speaker_id": 1910
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "soft_flag",
+          "restored_en": "Leaving now."
+        }
+      }
+    },
+    {
+      "id": "member",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ア＆イ",
+        "output": "The weather is nice.",
+        "speaker_id": 1901
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "The weather is nice."
+        }
+      }
+    },
+    {
+      "id": "duplicate",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[G_F_1901]] [[G_F_1901]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "soft_flag",
+          "restored_en": "Mira Mira"
+        }
+      }
+    },
+    {
+      "id": "unknown",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[G_F_1999]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "mutated-tag",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[G_M_1901]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "mutated-slot",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[G_F_1901:chan]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "lowercase",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[g_f_1901]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "bare",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "G_F_1901"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "unclosed",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[G_ broken"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "wrapped",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[G_F_\\n1901]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "bracket-adjacency",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[[G_F_1901]]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "[Mira]"
+        },
+        "misora-gloss01-1": {
+          "review_required": true
+        }
+      }
+    },
+    {
+      "id": "dedup",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラちゃん",
+        "output": "[[G_F_1901:chan]]-chan; another Mira-chan-chan"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-chan; another Mira-chan"
+        }
+      }
+    },
+    {
+      "id": "layered",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラちゃん",
+        "output": "[[G_F_1901:chan]]-senpai"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-chan-senpai"
+        }
+      }
+    },
+    {
+      "id": "preserve-wrap",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[G_F_1901]]\\nhome"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira\\nhome"
+        }
+      }
+    },
+    {
+      "id": "avoid-clean",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "[[G_F_1901]] Milla"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira Milla"
+        }
+      }
+    },
+    {
+      "id": "avoid-reduced",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ、ミラ",
+        "output": "[[G_F_1901]] Milla"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "avoid-error",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "魔法",
+        "output": "Mage",
+        "entry_patch": {
+          "id": 4901,
+          "enforce": "error"
+        }
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null,
+          "avoid_warning_count": 0
+        }
+      }
+    },
+    {
+      "id": "avoid-warning",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "魔法",
+        "output": "Mage",
+        "entry_patch": {
+          "id": 4901,
+          "enforce": "warning"
+        }
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "soft_flag",
+          "restored_en": "Mage",
+          "avoid_warning_count": 1
+        }
+      }
+    },
+    {
+      "id": "avoid-advisory",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "魔法",
+        "output": "Mage",
+        "entry_patch": {
+          "id": 4901,
+          "enforce": "advisory"
+        }
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mage",
+          "avoid_warning_count": 1
+        }
+      }
+    },
+    {
+      "id": "avoid-none",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "魔法",
+        "output": "Mage",
+        "entry_patch": {
+          "id": 4901,
+          "enforce": "none"
+        }
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mage",
+          "avoid_warning_count": 0
+        }
+      }
+    },
+    {
+      "id": "avoid-escape",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "魔法",
+        "output": "axb"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "axb",
+          "avoid_warning_count": 0
+        }
+      }
+    },
+    {
+      "id": "avoid-literal",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "魔法",
+        "output": "a.b"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "a.b",
+          "avoid_warning_count": 1
+        }
+      }
+    },
+    {
+      "id": "avoid-boundaries",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "魔法",
+        "output": "xMage 'Mage ’Mage"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "xMage 'Mage ’Mage",
+          "avoid_warning_count": 0
+        }
+      }
+    },
+    {
+      "id": "avoid-right-apostrophe",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "魔法",
+        "output": "Mage's"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Mage's",
+          "avoid_warning_count": 1
+        }
+      }
+    },
+    {
+      "id": "avoid-case-sensitive",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "魔法",
+        "output": "Magic",
+        "entry_patch": {
+          "id": 4901,
+          "avoid": [
+            "magic"
+          ]
+        }
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "Magic",
+          "avoid_warning_count": 0
+        }
+      }
+    },
+    {
+      "id": "tl-note-normal",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "普通",
+        "output": "TL Note:"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "tl-note-joined",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "普通",
+        "output": "TLNote:"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "tl-note-tab",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "普通",
+        "output": "tl\tNOTE :"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "tl-note-nbsp",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "普通",
+        "output": "TL Note:"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "tl-note-unicode-left",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "普通",
+        "output": "éTL Note:"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "éTL Note:"
+        }
+      }
+    },
+    {
+      "id": "tl-note-underscore",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "普通",
+        "output": "_TL Note:"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "_TL Note:"
+        }
+      }
+    },
+    {
+      "id": "tl-note-wide-colon",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "普通",
+        "output": "TL Note："
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "pass",
+          "restored_en": "TL Note："
+        }
+      }
+    },
+    {
+      "id": "tl-note-wrap",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "普通",
+        "output": "TL\\nNote:"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "tl-note-cr",
+      "op": "verify",
+      "fixture": "base",
+      "input": {
+        "source": "普通",
+        "output": "TL\rNote:"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "status": "hard_reject",
+          "restored_en": null
+        }
+      }
+    },
+    {
+      "id": "xu003-token",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A=[[G_F_1901]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 1
+        }
+      }
+    },
+    {
+      "id": "xu003-prefix",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A=[[g_ broken"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 1
+        }
+      }
+    },
+    {
+      "id": "xu003-unknown",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A=G_X_1901:odd"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 1
+        }
+      }
+    },
+    {
+      "id": "xu003-unicode-digit",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A=G_F_１９０１"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 1
+        }
+      }
+    },
+    {
+      "id": "xu003-left",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A=xG_F_1901"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 0
+        }
+      }
+    },
+    {
+      "id": "xu003-short",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A=G_F_190"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 0
+        }
+      }
+    },
+    {
+      "id": "xu003-unicode-boundary",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A=éG_F_1901é"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 1
+        }
+      }
+    },
+    {
+      "id": "xu003-kelvin",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A=G_K_1901"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 0
+        }
+      }
+    },
+    {
+      "id": "xu003-literal-wrap",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A=\\nG_F_1901"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 0
+        }
+      }
+    },
+    {
+      "id": "xu003-comment",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "# A=[[G_F_1901]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 0
+        }
+      }
+    },
+    {
+      "id": "xu003-lhs",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "[[G_F_1901]]=ordinary"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 0
+        }
+      }
+    },
+    {
+      "id": "xu003-escaped-equals",
+      "op": "scan",
+      "fixture": "base",
+      "input": {
+        "line": "A\\=B=[[G_F_1901]]"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "xu003_count": 1
+        }
+      }
+    },
+    {
+      "id": "unit-override",
+      "op": "compose",
+      "fixture": "base",
+      "input": {
+        "jp": "ignored",
+        "unit_id": 190102
+      },
+      "expected": {
+        "v3-reference-1": {
+          "display_en": "Mira (Guest)"
+        }
+      }
+    },
+    {
+      "id": "npc-display",
+      "op": "compose",
+      "fixture": "base",
+      "input": {
+        "jp": "ignored",
+        "unit_id": 190103
+      },
+      "expected": {
+        "v3-reference-1": {
+          "display_en": "Guest"
+        }
+      }
+    },
+    {
+      "id": "variant-display",
+      "op": "compose",
+      "fixture": "base",
+      "input": {
+        "jp": "ミラ（夏）"
+      },
+      "expected": {
+        "v3-reference-1": {
+          "display_en": "Mira (Summer)"
+        }
+      }
+    },
+    {
+      "id": "gated-tie",
+      "op": "substitute",
+      "fixture": "gated_conflict",
+      "input": {
+        "source": "リン",
+        "active_entity_ids": [
+          1908,
+          1911
+        ]
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1908]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1908]]",
+              "tag": "F",
+              "token_id": 1908,
+              "entity_id": 1908,
+              "source_entry_id": 1908,
+              "en": "Rin",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "リン"
+            }
+          ]
+        },
+        "v3-safe-external-1": {
+          "load_reject": true
+        }
+      }
+    },
+    {
+      "id": "gated-tie-reversed",
+      "op": "substitute",
+      "fixture": "gated_conflict",
+      "input": {
+        "source": "リン",
+        "active_entity_ids": [
+          1908,
+          1911
+        ],
+        "reverse_entries": true
+      },
+      "expected": {
+        "v3-reference-1": {
+          "masked_jp": "[[G_F_1911]]",
+          "ledger": [
+            {
+              "token": "[[G_F_1911]]",
+              "tag": "F",
+              "token_id": 1911,
+              "entity_id": 1911,
+              "source_entry_id": 1911,
+              "en": "Rin",
+              "slot": null,
+              "slot_en": null,
+              "matched_jp": "リン"
+            }
+          ]
+        },
+        "v3-safe-external-1": {
+          "load_reject": true
+        }
+      }
+    }
+  ],
+  "policy_cases": [
+    {
+      "id": "occurrence-abstain",
+      "profile": "v3-safe-external-1",
+      "fixture": "base",
+      "input": {
+        "source": "リン、ケン",
+        "chapter_roster": [
+          1908
+        ],
+        "speaker_entity_id": 1902,
+        "referent_evidence": "ambiguous"
+      },
+      "expected": {
+        "masked_jp": "リン、[[G_M_1902]]",
+        "no_identity_hint_for": 1908
+      }
+    },
+    {
+      "id": "display-is-not-identity",
+      "profile": "v3-safe-external-1",
+      "fixture": "base",
+      "input": {
+        "unit_id": 190102,
+        "speaker_label": "ミラ",
+        "evidence": "display-only"
+      },
+      "expected": {
+        "speaker_entity_id": null,
+        "voice_allowed": false
+      }
+    },
+    {
+      "id": "unknown-rule",
+      "profile": "v3-safe-external-1",
+      "fixture": "base",
+      "input": {
+        "replace_rules": [
+          {
+            "id": "UNKNOWN",
+            "pattern": "x",
+            "reason": "fixture"
+          }
+        ]
+      },
+      "expected": {
+        "load_reject": true
+      }
+    },
+    {
+      "id": "changed-rule",
+      "profile": "v3-safe-external-1",
+      "fixture": "base",
+      "input": {
+        "replace_rules": [
+          {
+            "id": "TL_NOTE_LEAK",
+            "pattern": "x",
+            "reason": "fixture"
+          }
+        ]
+      },
+      "expected": {
+        "load_reject": true
+      }
+    },
+    {
+      "id": "missing-rule",
+      "profile": "v3-safe-external-1",
+      "fixture": "base",
+      "input": {
+        "replace_rules": []
+      },
+      "expected": {
+        "load_reject": true
+      }
+    },
+    {
+      "id": "duplicate-rule",
+      "profile": "v3-safe-external-1",
+      "fixture": "base",
+      "input": {
+        "duplicate_rule": "TL_NOTE_LEAK"
+      },
+      "expected": {
+        "load_reject": true
+      }
+    },
+    {
+      "id": "changed-meta",
+      "profile": "v3-safe-external-1",
+      "fixture": "base",
+      "input": {
+        "replace_meta_leak_regex": "x"
+      },
+      "expected": {
+        "load_reject": true
+      }
+    },
+    {
+      "id": "duplicate-key",
+      "profile": "v3-safe-external-1",
+      "input": {
+        "raw_json": "{\"schema_version\":3,\"schema_version\":3}"
+      },
+      "expected": {
+        "load_reject": true
+      }
+    },
+    {
+      "id": "snapshot-drift",
+      "profile": "v3-safe-external-1",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "I left.",
+        "speaker_id": 1901,
+        "reload_patch": {
+          "id": 1901,
+          "self_ref_style": "first_person"
+        }
+      },
+      "expected": {
+        "original_status": "soft_flag",
+        "or_session_invalidated": true
+      }
+    },
+    {
+      "id": "token-free-session-mismatch",
+      "profile": "v3-safe-external-1",
+      "fixture": "base",
+      "input": {
+        "source": "ミラ",
+        "output": "I left.",
+        "session_id": "old",
+        "response_session_id": "new"
+      },
+      "expected": {
+        "session_reject": true
+      }
+    },
+    {
+      "id": "bracket-skip",
+      "profile": "misora-gloss01-1",
+      "fixture": "base",
+      "input": {
+        "source": "[ミラ]"
+      },
+      "expected": {
+        "masked_jp": "[ミラ]",
+        "ledger": []
+      }
+    },
+    {
+      "id": "replacement-cycle",
+      "profile": "lifecycle-policy",
+      "fixture": "base",
+      "input": {
+        "append_entries": [
+          {
+            "id": 4902,
+            "category": "term",
+            "jp": "甲",
+            "en": "A",
+            "status": "deprecated",
+            "replaced_by": 4903
+          },
+          {
+            "id": 4903,
+            "category": "term",
+            "jp": "乙",
+            "en": "B",
+            "status": "deprecated",
+            "replaced_by": 4902
+          }
+        ]
+      },
+      "expected": {
+        "validation_reject": true
+      }
+    }
+  ]
+}
