@@ -293,6 +293,12 @@ def validate_glossary_data(
     if not isinstance(data, dict):
         return ["Top-level glossary JSON must be an object."], warnings
 
+    supported_checks = require_supported_rules or require_unambiguous_candidates or require_unambiguous_display
+    if supported_checks:
+        require_schema = True
+        if type(data.get("schema_version")) is not int:
+            return ["Expected integer schema_version == 3."], warnings
+
     if require_supported_rules:
         errors.extend(validate_supported_rule_declarations(data))
         if errors:
@@ -308,6 +314,11 @@ def validate_glossary_data(
             errors.append(f"[require-schema] {msg}")
         else:
             warnings.append(msg)
+
+    # Optional predicates assume a structurally valid document. Do not
+    # proceed into legacy indexing when shape validation has failed.
+    if supported_checks and errors:
+        return errors, warnings
 
     _scan_forbidden_keys(data, "$", errors)
 
@@ -782,16 +793,37 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         action="store_true",
         help="Fail closed if jsonschema is unavailable or --schema file is missing.",
     )
+    parser.add_argument(
+        "--require-supported-data-checks",
+        action="store_true",
+        help="Require fixed declarations and unambiguous candidate/display checks for repository data; not a complete external loader.",
+    )
     parser.add_argument("--db", type=Path, default=None, help="Optional path to read-only master_cdb_derived.db")
     args = parser.parse_args(argv)
 
-    data = json.loads(args.glossary.read_text(encoding="utf-8"))
-    schema = json.loads(args.schema.read_text(encoding="utf-8")) if args.schema.exists() else None
+    if args.require_supported_data_checks:
+        try:
+            from validate_glossary_history import load_snapshot
+        except ImportError:
+            from tools.glossary.validate_glossary_history import load_snapshot
+        try:
+            data = load_snapshot(args.glossary)
+            schema = load_snapshot(args.schema)
+        except (OSError, ValueError) as exc:
+            print(f"[ERROR] Cannot read supported-data inputs: {exc}")
+            return 1
+    else:
+        data = json.loads(args.glossary.read_text(encoding="utf-8"))
+        schema = json.loads(args.schema.read_text(encoding="utf-8")) if args.schema.exists() else None
+
     errors, warnings = validate_glossary_data(
         data,
         schema=schema,
         db_path=args.db,
         require_schema=args.require_schema,
+        require_supported_rules=args.require_supported_data_checks,
+        require_unambiguous_candidates=args.require_supported_data_checks,
+        require_unambiguous_display=args.require_supported_data_checks,
     )
 
     for w in warnings:

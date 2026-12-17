@@ -112,6 +112,8 @@ Safe profiles MUST validate the complete supported shape and semantic references
 
 The required forbidden rule set is exactly one TL_NOTE_LEAK with the exact pattern above. Reject missing, duplicate, unknown or modified rules; bind rule ID to fixed local code. Compare meta.placeholder template, slotted_template, tags, regex and leak_regex with supported fixed definitions; do not compile external expressions. Treat rule reason as bounded display data. Fixed expressions and escaped literal matching are allowed; arbitrary external regex execution is not. A new rule requires an explicit supported-profile decision. Do not advertise acceptance of every structurally valid v3 file.
 
+The upstream repository CI uses the opt-in `--require-supported-data-checks` option of its existing validator: fixed declarations, candidate and display conflicts, strict JSON parsing and mandatory structural validation. The trusted-base job uses the base-owned option once available. These are repository data checks, not a complete bounded external loader or proof of consumer runtime conformance. The default trusted CLI remains available; no consumer must invoke this tool.
+
 Voice/protected-context/hint prose is not executable policy. It remains untrusted prompt content even after structural validation; require trusted source choice and positive identity evidence for voice hints, bound and delimit data, omit voice when trust or identity is unknown. Delimiting is not proof of prompt-injection immunity. No glossary string grants tool or higher-level instruction authority.
 
 ## 7. Immutable sessions

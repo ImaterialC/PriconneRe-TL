@@ -64,7 +64,7 @@ jobs:
             --candidate docs/glossary/glossary.json
 
       - name: Validate glossary.json (PR head)
-        run: python tools/glossary/validate_glossary.py --require-schema
+        run: python tools/glossary/validate_glossary.py --require-schema --require-supported-data-checks
 
       - name: Run glossary tool unit tests (PR head)
         run: python -m unittest discover -s tools/glossary -p "test_*.py" -v
@@ -115,6 +115,11 @@ jobs:
           EXTRA_ARGS=""
           if python validator/tools/glossary/validate_glossary.py --help | grep -q -- "--require-schema"; then
             EXTRA_ARGS="--require-schema"
+          fi
+          if python validator/tools/glossary/validate_glossary.py --help | grep -q -- "--require-supported-data-checks"; then
+            EXTRA_ARGS="$EXTRA_ARGS --require-supported-data-checks"
+          else
+            echo "Supported-data CLI option not present in trusted base (bootstrap); head job checks these predicates."
           fi
           python validator/tools/glossary/validate_glossary.py \
             --glossary candidate/docs/glossary/glossary.json \
