@@ -177,6 +177,39 @@ def validate_supported_rule_declarations(data: Any) -> List[str]:
     return errors
 
 
+def validate_candidate_conflicts(data: Any) -> List[str]:
+    """Conservative safe-profile equal-priority collision predicate.
+
+    Run on structurally validated entries. Identical literal surfaces with
+    distinct source IDs, equal nickname priority and overlapping contexts can
+    be simultaneous regardless of gating, boundary or exclusion policy.
+    Different-length and nickname-vs-character precedence remain intentional.
+    """
+    errors: List[str] = []
+    seen: Dict[Tuple[str, bool], List[Tuple[int, Set[str]]]] = {}
+    for entry in data["entries"]:
+        if entry.get("status", "active") != "active":
+            continue
+        if entry["category"] not in ("character", "nickname"):
+            continue
+        if entry.get("mode", "prompt_only") not in ("auto", "context_gated"):
+            continue
+        eid = entry["id"]
+        contexts = set(entry.get("contexts", ["all"]))
+        for surface in dict.fromkeys([entry["jp"], *entry.get("aliases_jp", [])]):
+            key = (surface, entry["category"] == "nickname")
+            previous = seen.setdefault(key, [])
+            for other_id, other_contexts in previous:
+                if eid != other_id and (
+                    "all" in contexts or "all" in other_contexts or contexts & other_contexts
+                ):
+                    errors.append(
+                        f"Conflicting equal-priority candidates {other_id} and {eid} for {surface!r}."
+                    )
+            previous.append((eid, contexts))
+    return errors
+
+
 def validate_glossary_data(
     data: Dict[str, Any],
     schema: Optional[Dict[str, Any]] = None,
@@ -184,6 +217,7 @@ def validate_glossary_data(
     *,
     require_schema: bool = False,
     require_supported_rules: bool = False,
+    require_unambiguous_candidates: bool = False,
 ) -> Tuple[List[str], List[str]]:
     """Validate glossary v3 data. Returns (errors, warnings).
 
@@ -535,6 +569,11 @@ def validate_glossary_data(
                 re.compile(pat_obj["pattern"])
             except Exception as exc:
                 errors.append(f"guardrails.forbidden_rhs_patterns[{pat_obj.get('id')}]: invalid regex: {exc}")
+
+    # This check is opt-in; frozen trusted validation retains its legacy
+    # auto-only uniqueness rule and accepts the gated-conflict fixture.
+    if require_unambiguous_candidates and not errors:
+        errors.extend(validate_candidate_conflicts(data))
 
     # Optional master_cdb_derived.db coverage & FK check
     if db_path is not None:

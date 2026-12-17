@@ -17,6 +17,7 @@ from validate_glossary import (
     DEFAULT_SCHEMA,
     validate_glossary_data,
     validate_supported_rule_declarations,
+    validate_candidate_conflicts,
 )
 
 DB_PATH = Path(r"D:\Kyouka-Asset-Explorer-Beta\master_cdb_derived.db")
@@ -101,6 +102,61 @@ class ValidateGlossaryTests(unittest.TestCase):
         errors, warnings = validate_glossary_data(trusted, schema=self.schema, require_schema=True)
         self.assertEqual((errors, warnings), ([], []))
         self.assertTrue(validate_supported_rule_declarations(trusted))
+
+    def test_candidate_conflicts_live_glossary(self) -> None:
+        errors, warnings = validate_glossary_data(
+            self.glossary, schema=self.schema, require_schema=True,
+            require_supported_rules=True, require_unambiguous_candidates=True,
+        )
+        self.assertEqual((errors, warnings), ([], []))
+
+    def test_candidate_conflict_gated_fixture_preserves_legacy(self) -> None:
+        from test_conformance import fixture
+        data = fixture("gated_conflict")
+        errors, warnings = validate_glossary_data(data, schema=self.schema, require_schema=True)
+        self.assertEqual((errors, warnings), ([], []))
+        for reverse in (False, True):
+            if reverse:
+                data["entries"].reverse()
+            errors, _ = validate_glossary_data(
+                data, schema=self.schema, require_schema=True,
+                require_unambiguous_candidates=True,
+            )
+            self.assertEqual(len(errors), 1, errors)
+            self.assertIn("Conflicting equal-priority candidates", errors[0])
+
+    def test_candidate_conflict_modes_contexts_and_precedence(self) -> None:
+        first = {
+            "id": 1, "category": "character", "jp": "試験", "en": "Test",
+            "mode": "auto", "contexts": ["dialogue"],
+        }
+        second = {**first, "id": 2, "mode": "context_gated"}
+        for patch, reject in (
+            ({}, True),
+            ({"contexts": ["all"]}, True),
+            ({"contexts": ["ui"]}, False),
+            ({"contexts": ["all", "ui"]}, True),
+            ({"category": "nickname"}, False),
+            ({"status": "deprecated"}, False),
+            ({"mode": "prompt_only"}, False),
+            ({"jp": "長い試験"}, False),
+            ({"jp": "別名", "aliases_jp": ["試験"]}, True),
+        ):
+            with self.subTest(patch=patch):
+                data = {"entries": [first, {**second, **patch}]}
+                errors = validate_candidate_conflicts(data)
+                self.assertEqual(bool(errors), reject, errors)
+                data["entries"].reverse()
+                self.assertEqual(bool(validate_candidate_conflicts(data)), reject)
+
+    def test_candidate_conflict_implicit_all_and_same_entry_alias(self) -> None:
+        first = {"id": 1, "category": "character", "jp": "試験", "mode": "context_gated"}
+        second = {**first, "id": 2, "contexts": ["profile"]}
+        self.assertTrue(validate_candidate_conflicts({"entries": [first, second]}))
+        self.assertEqual(
+            validate_candidate_conflicts({"entries": [{**first, "aliases_jp": ["試験"]}]}),
+            [],
+        )
 
     def test_pr91_and_v3_locks_present(self) -> None:
         entries = self.glossary["entries"]
