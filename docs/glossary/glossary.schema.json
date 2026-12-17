@@ -94,6 +94,27 @@
         }
       }
     },
+    "non_playable_units": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^\\d{6}$": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["display_en"],
+              "properties": {
+                "display_en": { "type": "string", "minLength": 1 },
+                "entry_id": { "type": "integer", "minimum": 1 },
+                "notes": { "type": "string" }
+              }
+            }
+          ]
+        }
+      }
+    },
     "honorifics": {
       "type": "object",
       "additionalProperties": false,
@@ -322,6 +343,46 @@
           },
           "else": {
             "not": { "required": ["surface_role"] }
+          }
+        },
+        {
+          "if": {
+            "properties": { "mode": { "const": "scoped" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": { "category": { "const": "variant" } },
+            "required": ["category"]
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              { "not": { "required": ["entity_id"] } },
+              {
+                "anyOf": [
+                  {
+                    "properties": { "category": { "const": "character" } },
+                    "required": ["category"]
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "properties": { "category": { "const": "nickname" } },
+                        "required": ["category"]
+                      },
+                      {
+                        "properties": { "mode": { "enum": ["auto", "context_gated"] } },
+                        "required": ["mode"]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": ["gender", "pronoun", "gender_status"]
           }
         }
       ]

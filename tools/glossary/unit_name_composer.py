@@ -19,11 +19,16 @@ DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary" / "glossary.json"
 UNIT_VARIANT_RE = re.compile(r"^(.+?)[（(](.+)[）)]$")
 
 
-def normalize_variant_jp(value: str) -> str:
-    """Normalize variant tags across full-width/ASCII ampersands and spacing."""
+def normalize_jp_key(value: str) -> str:
+    """Normalize JP character/variant keys across full-width/ASCII ampersands and spacing."""
     value = value.replace("＆", "&")
     value = re.sub(r"\s+", " ", value).strip()
     return re.sub(r"\s*&\s*", "&", value)
+
+
+def normalize_variant_jp(value: str) -> str:
+    """Normalize variant tags across full-width/ASCII ampersands and spacing."""
+    return normalize_jp_key(value)
 
 
 class UnitNameComposer:
@@ -43,7 +48,7 @@ class UnitNameComposer:
             surfaces = [entry["jp"], *entry.get("aliases_jp", [])]
             if cat == "character":
                 for s in surfaces:
-                    self.char_by_jp.setdefault(s, entry["en"])
+                    self.char_by_jp.setdefault(normalize_jp_key(s), entry["en"])
             elif cat == "variant":
                 for s in surfaces:
                     self.variant_by_jp.setdefault(normalize_variant_jp(s), entry["en"])
@@ -63,7 +68,7 @@ class UnitNameComposer:
         m = UNIT_VARIANT_RE.match(raw)
         if m:
             base_jp, var_jp = m.group(1).strip(), m.group(2).strip()
-            base_en = self.char_by_jp.get(base_jp)
+            base_en = self.char_by_jp.get(normalize_jp_key(base_jp))
             var_en = self.variant_by_jp.get(normalize_variant_jp(var_jp))
             if base_en is None:
                 raise KeyError(f"Unknown character base name in unit_name: {base_jp!r}")
@@ -71,6 +76,7 @@ class UnitNameComposer:
                 raise KeyError(f"Unknown variant tag in unit_name: {var_jp!r}")
             return f"{base_en} ({var_en})"
 
-        if raw in self.char_by_jp:
-            return self.char_by_jp[raw]
+        norm_raw = normalize_jp_key(raw)
+        if norm_raw in self.char_by_jp:
+            return self.char_by_jp[norm_raw]
         raise KeyError(f"Unknown unit_name: {raw!r}")
