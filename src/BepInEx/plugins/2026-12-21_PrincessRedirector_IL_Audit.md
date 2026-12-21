@@ -1,8 +1,8 @@
 # PrincessRedirector Static PE/CLI and CIL Audit
 
-**Date:** 21 December 2026  
-**Scope:** Static metadata and IL audit only; no game or plugin source changed.  
-**Source:** [PriconneRe-TL](https://github.com/ImaterialC/PriconneRe-TL) `master` at `a0c905458c3fd58ac8f047494e950ef563ea257b`.  
+**Date:** 21 December 2026 (Addendum: 22 December 2026)  
+**Scope:** Static metadata, IL audit, local cache verification, and full `RedirectedResources` platform census; no game or plugin source changed.  
+**Source:** `ImaterialC/PriconneRe-TL` `master` at `a0c905458c3fd58ac8f047494e950ef563ea257b`.  
 **Canonical locations:** `ImaterialC/PriconneRe-TL` (`src/BepInEx/plugins/2026-12-21_PrincessRedirector_IL_Audit.md`) and `ImaterialC/XUAT-for-Priconne` (`docs/audits/2026-12-21_PrincessRedirector_IL_Audit.md`).
 
 ## VERIFIED (static IL/metadata)
@@ -72,3 +72,26 @@ The target has two declared types: `PrincessRedirector.Plugin` (TypeDef `0200000
 All IL `ldstr` literals, grouped by use (with escape spelling retained where relevant): `Setting up hooks...`, `PrincessRedirector`, `Hook load failed`, `Unable to apply hooks, please rebuild`, `Hooks setup successfully`, `[`, `yyyy-MM-ddTHH:mm:ss`, `] `, `classdata.tpk`, `Error: `, ` is not a valid bundle file`, `Finished Redirecting: `, `191511`, `118011`, `191811`, `118111`, backslash + quote (`"\\\""` as C# escaped source spelling), and quote (`"\""` as C# escaped source spelling). No other user string literals were found in target IL.
 
 Full direct assembly references from metadata: `System.Runtime 6.0.0.0`; `BepInEx.Core 6.0.0.0`; `BepInEx.Unity.IL2CPP 6.0.0.0`; `0Harmony 2.10.1.0`; `XUnity.AutoTranslator.Plugin.Core 5.2.0.0`; `Assembly-CSharp 0.0.0.0`; `AssetsTools.NET 2.0.0.0`; `Il2Cppmscorlib 4.0.0.0`; `UnityEngine.CoreModule 0.0.0.0`; `System.Diagnostics.StackTrace 6.0.0.0`; `System.Windows.Forms 6.0.2.0`; and `System.Collections 6.0.0.0`.
+
+---
+
+## Addendum (2026-12-22): Verified Local Cache, Bundle Platform Census & Consumer Scan
+
+Follow-up read-only empirical inspection against the live Priconne JP PC local cache, full `RedirectedResources` corpus (2,496 `.unity3d` files), and all DLLs in `PriconneRe-TL/src/BepInEx/plugins/` verified the following facts (cross-referenced by `XUAT-for-Priconne` P0-C replacement design):
+
+1. **Local cache filename hashing (`a/<sha1>`):**
+   - In `%USERPROFILE%\AppData\LocalLow\Cygames\PrincessConnectReDive\a\`, `a/lipsyncothers_lipsync_love_1413.unity3d` is cached at `a/76033c59a2f164bd4ca4fcc358c9bde54270dbb5` = `SHA1("lipsyncothers_lipsync_love_1413.unity3d")` (same scheme for `font_*`, `consttext_*`, and sampled `lipsyncothers_*`).
+   - `manifest.db` maps `a/<name> -> XXHash64`, while manifest column 2 (`2d70dfe64181d8d4af8dcbe783b0a314`) is the CDN download MD5.
+   - Consequence: `Cute.AssetManager.BuildAssetLocalCachePath*` receives the **logical filename** before SHA-1 hashing, while `UnityEngine.AssetBundle.LoadFromFile*` sees `a/<sha1>`.
+2. **Full `RedirectedResources` platform census (2,496 `.unity3d` files):**
+   - **2,492** legacy `storydata_*.unity3d` bundles have `TargetPlatform = 13` (`Android`), `UnityVersion = "2018.4.36f1"`.
+   - **4** modern `storydata_1419001..1419004.unity3d` bundles and all real PC cache / `lipsyncothers_lipsync_love_1413.unity3d` bundles have `TargetPlatform = 19` (`StandaloneWindows64`), `UnityVersion = "0.0.0"`.
+   - **Critical root cause in legacy `PrincessRedirector.dll`:** Its `if (TargetPlatform != 5)` check **wrongly triggers an `AssetsTools.NET` in-place rewrite + `classdata.tpk` lookup for `"0.0.0"` on every modern Win64 Unity 6 bundle** (including `lipsyncothers` and Kururu stories). Treating both `5` (`StandaloneWindows`) and `19` (`StandaloneWindows64`) as native pass-through platforms avoids touching modern bundles completely.
+3. **Exclusive `AssetsTools.NET.dll` consumer:**
+   - Static assembly-reference scan across every DLL in `PriconneRe-TL/src/BepInEx/plugins/` confirms **only** `PrincessRedirector.dll` references `AssetsTools.NET.dll` (`v2.0.0.0`).
+4. **`XUnity.ResourceRedirector` dormant status on Unity 6 (`6000.0.58f2`):**
+   - `AutoTranslatorConfig.ini` sets `EnableTextAssetRedirector=False` and `LogAllLoadedResources=False`. `ResourceRedirection.Initialize()` lazily installs 21 Harmony hooks across `AssetBundle.*` and `Resources.*` that are untested against Priconne's Unity 6 IL2CPP `_Injected` wrappers.
+5. **Hazardous `Cute.AssetManager` paths requiring guards:**
+   - `Cute.AssetManager` exposes 4 cache-path builders (`BuildAssetLocalCachePath` 5-arg & 4-arg, `BuildAssetLocalCachePathPreinSupported` 2-arg & 1-arg), download-save calls (`_isSaveForDownload == true`), asset-name-only calls (`_isAssetNameOnly == true`), and `DeleteFile(string _path)`. Redirector replacements must gate on `!_isSaveForDownload && !_isAssetNameOnly` and protect `DeleteFile` against deleting redirected/cached files.
+6. **`lipsyncothers` payload structure:**
+   - Sampled `lipsyncothers_lipsync_*.unity3d` bundles contain 3 objects: `AssetBundle`, `MonoScript`, and one `Elements.LipSyncOthersData` `MonoBehaviour` (embedded TypeTree, `recordList` with `voice_id`, `lines`, `time`, `is_enable`, `face`) — not an embedded `UnityEngine.TextMesh` asset.
