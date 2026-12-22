@@ -138,7 +138,8 @@
       "クリアしよう",
       "クリアする",
       "クリアした",
-      "クリアできる"
+      "クリアできる",
+      "索敵、クリア"
     ],
     "enforce": "error",
     "avoid": [
@@ -3227,6 +3228,9 @@
     "gender_status": "verified",
     "self_ref_style": "mixed",
     "mode": "context_gated",
+    "jp_exclude": [
+      "マホマホ王国"
+    ],
     "notes": "Priconne Maho (101001 etc.); context-gated to prevent collision with GuP collab Maho (139301).",
     "voice": {
       "key": "maho",
@@ -4330,7 +4334,25 @@
       "雪だるま",
       "粉雪",
       "初雪",
-      "小雪"
+      "小雪",
+      "雪が降",
+      "雪かき",
+      "雪遊び",
+      "雪合戦",
+      "雪のよう",
+      "雪の積も",
+      "雪のクリスマス",
+      "雪景色",
+      "雪山",
+      "雪、降",
+      "雪降ら",
+      "雪の日",
+      "雪深い",
+      "雪が積",
+      "雪…積も",
+      "舞い散る雪",
+      "ふわふわの雪",
+      "雪は冷たい"
     ],
     "provenance": "Fan-TL",
     "notes": "Single-kanji real-world given name; context-gated due to collision with common noun 'snow'."
@@ -4362,7 +4384,13 @@
     "surface_role": "alias",
     "mode": "context_gated",
     "provenance": "Fan-TL",
-    "notes": "Non-playable protagonist label (#191501-#191701, #900001-#900003)."
+    "notes": "Non-playable protagonist label (#191501-#191701, #900001-#900003).",
+    "jp_exclude": [
+      "物語の主人公",
+      "本の主人公",
+      "小説の主人公",
+      "おとぎ話の主人公"
+    ]
   },
   {
     "id": 1158,

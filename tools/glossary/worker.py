@@ -20,6 +20,14 @@ class Assignment:
         self.people = {r["id"]: r for r in self.engine.active_entries
                        if r["category"] == "character" and "entity_id" not in r}
         self.voices = {r["entity_id"]: r for r in data["character_voices"]}
+        # Confirm only a documented address, never all aliases of Yuuki.
+        gated = [r for r in self.engine.active_entries
+                 if r.get("subtype") == "protagonist_nickname" and r.get("mode") == "context_gated"]
+        self.addresses = {
+            eid: {r["id"] for r in gated if r.get("speaker_hint") == person["en"]
+                  and f"({r['jp']})" in (self.voices.get(eid, {}).get("calls_yuuki") or "")}
+            for eid, person in self.people.items()
+        }
         self.snapshot = snapshot
         self.gaps = {}
         self.original = {}
@@ -78,7 +86,8 @@ class Assignment:
                         if voice.get(key):
                             profile[key] = voice[key]
                 self.prompt["speakers"][speaker] = profile
-        sub = self.engine.substitute(source, context=context,
+        addresses = self.addresses.get(speaker) if context == "dialogue" else None
+        sub = self.engine.substitute(source, context=context, active_entry_ids=addresses,
                                      active_entity_ids=set(confirmed_mentions))
         cautions = sub.unconfirmed
         self.line_keys.add(str(line_id))

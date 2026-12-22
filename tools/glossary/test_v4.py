@@ -138,6 +138,63 @@ class NativeTests(unittest.TestCase):
             self.assertEqual(a.finish(label, label, masked)["value"], en)
         self.assertFalse(a.prompt["speakers"])
 
+    def test_scoped_addresses(self):
+        a = Assignment()
+        for i, (speaker, source, expected) in enumerate((
+                (1095, "ショーグン！", "Shogun！"),
+                (1125, "騎士さ！", "Kishi-sa！"),
+                (1095, "ショーグン道中記", "ショーグン道中記"),
+                (1125, "騎士さえ", "騎士さえ"),
+                (None, "雪が\\n降る。暗黒騎士、騎士団", "雪が\\n降る。暗黒騎士、騎士団"),
+                (None, "騎士きゅ～ん", "Kishi-kyun"))):
+            a.add(i, source, speaker=speaker)
+            result = a.finish(i, source, a.prompt["lines"][i]["text"])
+            self.assertEqual(result["value"], expected)
+            self.assertFalse(result["flags"])
+        for i, speaker in enumerate((None, 1055), 10):
+            a.add(i, "ショーグン", speaker=speaker)
+            self.assertEqual(a.prompt["lines"][i]["unconfirmed"], ["Shogun"])
+        a.add(12, "ショーグンと騎士", speaker=1095)
+        self.assertEqual(a.prompt["lines"][12]["unconfirmed"], ["Kishi"])
+        a.add(13, "雪遊びと雪", confirmed_mentions=[1027])
+        self.assertEqual(a.finish(13, "雪遊びと雪", a.prompt["lines"][13]["text"])["value"], "雪遊びとYuki")
+
+    def test_group_cards(self):
+        db = self.root.parent / "comments.db"
+        refs = {"180801": 1144, "102001": 1117, "100401": 1112, "103601": 1003}
+        self.update("units", lambda u: u.update(references=refs, exceptions={}))
+        with closing(sqlite3.connect(db)) as conn:
+            conn.executescript("""
+                CREATE TABLE unit_data(unit_id INTEGER PRIMARY KEY, unit_name TEXT, kana TEXT);
+                CREATE TABLE unit_profile(unit_id INTEGER PRIMARY KEY, voice TEXT);
+                CREATE TABLE unit_comments(unit_id INTEGER, target_unit_id INTEGER);
+                CREATE TABLE room_unit_comments(unit_id INTEGER);
+                INSERT INTO unit_data VALUES (180801,'ミソギ＆ミミ＆キョウカ','');
+            """)
+            for uid, card, target, name, kana in [
+                    (102001,120401,120402,"ミミ","みみ"),
+                    (100401,120501,120501,"ミソギ","みそぎ"),
+                    (103601,120601,120602,"キョウカ","きょうか")]:
+                conn.executemany("INSERT INTO unit_data VALUES (?,?,?)",
+                                 [(uid,name,kana),(card,name+"（リトルリリカル）",kana)])
+                conn.execute("INSERT INTO room_unit_comments VALUES (?)", (card,))
+                conn.executemany("INSERT INTO unit_comments VALUES (?,?)",
+                                 [(180801,target),(180831,target)])
+            conn.execute("INSERT INTO unit_comments VALUES (999999,120402)")
+            conn.commit()
+            snapshot = resolve(db, self.root)
+            self.assertFalse(snapshot["unresolved_dialogue"])
+            self.assertFalse(snapshot["unresolved_targets"])
+            self.assertEqual(snapshot["units"]["120401"]["owner"], 1117)
+            self.assertEqual(snapshot["comment_members"]["180831"]["120602"], 1003)
+            self.assertNotIn("999999", snapshot["comment_members"])
+            conn.execute("UPDATE unit_data SET kana='other' WHERE unit_id=120401")
+            conn.commit()
+            snapshot = resolve(db, self.root)
+            self.assertIn("120401", snapshot["unresolved_dialogue"])
+            self.assertIn(["180801","120402"], snapshot["unresolved_targets"])
+            self.assertNotIn("180831", snapshot["comment_members"])
+
     def test_db(self):
         db = self.root.parent / "db #1.db"
         refs = {"100901": 1055}

@@ -319,6 +319,7 @@ class GlossaryPlaceholderEngine:
         *,
         context: str = "dialogue",
         active_entity_ids: Optional[Set[int]] = None,
+        active_entry_ids: Optional[Set[int]] = None,
         is_regex_line: bool = False,
     ) -> SubstituteOutput:
         if context not in ALLOWED_CONTEXTS:
@@ -353,7 +354,7 @@ class GlossaryPlaceholderEngine:
             mode = entry.get("mode", "prompt_only")
             entity_id = int(entry.get("entity_id", entry["id"]))
             needs_context = mode == "context_gated" and (
-                not active_entity_ids or entity_id not in active_entity_ids
+                entity_id not in (active_entity_ids or ()) and entry["id"] not in (active_entry_ids or ())
             )
 
             excl_intervals = _shadow_exclude_intervals(

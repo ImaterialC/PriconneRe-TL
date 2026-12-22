@@ -423,6 +423,7 @@ class ValidateGlossaryTests(unittest.TestCase):
     def test_live_non_playable_units_restored_and_yuuki_reconciled(self) -> None:
         npu = self.glossary.get("non_playable_units", {})
         expected_ids = {
+            "190801": "Karin",
             "191201": "Petelgeuse",
             "191501": "Protagonist",
             "191601": "Protagonist",

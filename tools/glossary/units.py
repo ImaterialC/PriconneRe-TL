@@ -76,19 +76,50 @@ def resolve(db, root=ROOT):
         if chars[eid].get("subtype") in {"avatar_name", "short_name"} and not chars[eid].get("members"):
             candidates[base].add(eid)
 
-    # Member cards identify people only within a confirmed group comment.
+    # These target IDs are absent from unit_data. The Little Lyrical script
+    # identifies Mimi (1808004, 1808015) and Kyouka (1808011 addresses both
+    # other members). Only use the reviewed card when the exact target is absent.
+    alternate = {("180801", "120402"): ("120401", "ミミ"),
+                 ("180801", "120602"): ("120601", "キョウカ")}
     members = defaultdict(dict)
+    room_members = {}
     subcards = {target for _, target in targets}
     for group, target in sorted(targets):
         group_row = chars.get(refs.get(group), {})
-        if not group_row.get("members") or target not in rows or target in exceptions:
+        card, expected = alternate.get((group, target), (target, None))
+        if target in rows:
+            card = target
+        if not group_row.get("members") or card not in rows or card in exceptions:
             continue
-        base, suffix = parts(rows[target][0])
-        if not suffix:
+        base, suffix = parts(rows[card][0])
+        if expected and base != expected:
+            continue
+        if suffix not in labels(group_row) and not (
+                group == "180801" and suffix == "リトルリリカル"):
             continue
         matches = [eid for eid in group_row["members"] if base in labels(chars[eid])]
-        if len(matches) == 1 and refs.get(target, matches[0]) == matches[0]:
-            members[group][target] = matches[0]
+        if len(matches) != 1 or refs.get(card, matches[0]) != matches[0]:
+            continue
+        eid = matches[0]
+        if eid in anchors and rows[card][1] and rows[card][1] == rows[anchors[eid]][1]:
+            members[group][target] = eid
+            subcards.add(card)
+            # A room comment uses the member card itself, not the group ID.
+            room_members[card] = eid
+
+    # Alternate home-screen records can share a complete set of target cards.
+    # Match only the whole confirmed group. Never manufacture a unit owner.
+    target_sets = defaultdict(set)
+    for group, target in targets:
+        target_sets[group].add(target)
+    for group, cards in target_sets.items():
+        if group in rows or len(cards) < 2:
+            continue
+        matches = [mapping for uid, mapping in members.items()
+                   if uid in refs and cards == target_sets[uid] == mapping.keys()
+                   and set(mapping.values()) == set(chars[refs[uid]]["members"])]
+        if len(matches) == 1:
+            members[group] = matches[0].copy()
 
     def evidence(uid):
         _, kana, actor = rows[uid]
@@ -99,6 +130,8 @@ def resolve(db, root=ROOT):
     def identify(uid, base, suffix):
         if uid in refs:
             return refs[uid], "reference"
+        if uid in room_members:
+            return room_members[uid], "group member"
         if not base or not suffix:
             return None, "no valid variant"
         if uid in subcards or suffix in groups or suffix == "リトルリリカル":
