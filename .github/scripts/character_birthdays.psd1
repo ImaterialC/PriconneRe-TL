@@ -28,7 +28,7 @@
         @{ Month = 2;  Day = 2;  Name = 'Satsuki' }        # サツキ
         @{ Month = 2;  Day = 4;  Name = 'Luu' }            # ルゥ
         @{ Month = 2;  Day = 5;  Name = 'Lind' }           # リンド
-        @{ Month = 2;  Day = 5;  Name = 'Wurm' }           # ヴルム
+        @{ Month = 2;  Day = 5;  Name = 'Wyrm' }           # ヴルム
         @{ Month = 2;  Day = 7;  Name = 'Christina' }      # クリスティーナ
         @{ Month = 2;  Day = 9;  Name = 'Shinatsu' }       # シナツ
         @{ Month = 2;  Day = 10; Name = 'Naana' }          # ナーナ
@@ -57,7 +57,7 @@
         @{ Month = 4;  Day = 7;  Name = 'Ayumi' }          # アユミ
         @{ Month = 4;  Day = 10; Name = 'Suzuna' }         # スズナ
         @{ Month = 4;  Day = 17; Name = 'Homare' }         # ホマレ
-        @{ Month = 4;  Day = 29; Name = 'Riri' }           # リリ
+        @{ Month = 4;  Day = 29; Name = 'Lily' }           # リリ
 
         # ---- May ----
         @{ Month = 5;  Day = 5;  Name = 'Illya' }          # イリヤ
