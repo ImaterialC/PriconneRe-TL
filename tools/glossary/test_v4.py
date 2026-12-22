@@ -159,6 +159,39 @@ class NativeTests(unittest.TestCase):
         a.add(13, "雪遊びと雪", confirmed_mentions=[1027])
         self.assertEqual(a.finish(13, "雪遊びと雪", a.prompt["lines"][13]["text"])["value"], "雪遊びとYuki")
 
+    def test_comment_sources(self):
+        db = self.root.parent / "sources.db"
+        self.update("units", lambda u: u.update(references={"102001": 1117}, exceptions={}))
+        with closing(sqlite3.connect(db)) as conn:
+            conn.executescript("""
+                CREATE TABLE unit_data(unit_id INTEGER PRIMARY KEY, unit_name TEXT, kana TEXT);
+                CREATE TABLE unit_profile(unit_id INTEGER PRIMARY KEY, voice TEXT);
+                CREATE TABLE unit_comments(unit_id, target_unit_id, id, use_type, voice_id);
+                CREATE TABLE room_unit_comments(unit_id, id, trigger, voice_id, time, description);
+                INSERT INTO unit_data VALUES (102001,'ミミ','みみ');
+                INSERT INTO room_unit_comments VALUES (192101,3933,2,1,0,'ちぇるーん☆');
+            """)
+            for uid, slots in [(102001,[1,2,3,4,5,11]), (102031,[6,7,8,9,10,12]), (102061,[13,14,15,16,17])]:
+                conn.executemany("INSERT INTO unit_comments VALUES (?,0,?,?,?)",
+                                 [(uid, 1020000 + k, 2 if v == 6 else 1, v) for v, k in enumerate(slots, 1)])
+            for offset in (0, 1):
+                conn.executemany("INSERT INTO room_unit_comments VALUES (?,?,1,?,0,?)",
+                                 [(102001 + offset, i + 25 * offset, i, str(i)) for i in range(24)])
+            conn.commit()
+            snap = resolve(db, self.root)
+            self.assertEqual(snap["comment_sources"], {"102031": 1117, "102061": 1117,
+                                                       "102002": 1117, "192101": 1193})
+            self.assertNotIn("102031", snap["units"])
+            worker = Assignment(self.root, snap)
+            worker.add(1, "ちぇるーん☆", unit=192101)
+            self.assertEqual(worker.prompt["lines"][1]["speaker"], 1193)
+            conn.executescript("""
+                UPDATE unit_comments SET use_type=3 WHERE id=1020001;
+                UPDATE room_unit_comments SET description='different' WHERE unit_id!=102001;
+            """)
+            self.assertEqual(resolve(db, self.root)["unresolved_sources"],
+                             ["102002", "102031", "102061", "192101"])
+
     def test_group_cards(self):
         db = self.root.parent / "comments.db"
         refs = {"180801": 1144, "102001": 1117, "100401": 1112, "103601": 1003}

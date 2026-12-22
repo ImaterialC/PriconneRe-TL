@@ -55,6 +55,8 @@ class Assignment:
                 raise ValueError("Unit attribution requires a DB snapshot")
             info = self.snapshot["units"].get(str(unit), {})
             owner = info.get("owner")
+            if not info and not comment_target and context == "dialogue":
+                owner = self.snapshot.get("comment_sources", {}).get(str(unit))
             if comment_target:
                 member = self.snapshot["comment_members"].get(str(unit), {}).get(str(comment_target))
                 if member is None:

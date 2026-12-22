@@ -937,6 +937,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             from units import resolve
         try:
             snapshot = resolve(args.db, root)
+            for uid in snapshot["unresolved_sources"]:
+                warnings.append(f"Unconfirmed dialogue source {uid}")
             for uid in snapshot["unresolved_dialogue"]:
                 warnings.append(f"Dialogue unit {uid}: {snapshot['units'][uid]['reason']}")
             for group, target in snapshot["unresolved_targets"]:
