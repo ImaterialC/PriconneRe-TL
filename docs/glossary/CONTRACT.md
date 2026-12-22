@@ -1,6 +1,6 @@
 # Canonical Glossary v4
 
-Revision 2. Start at `manifest.json`. Its nine required domains are characters, nicknames, guilds, locations, terms, variants, units, rules and honorifics. Edit each fact once. A character owns its identity and speech guidance. A speaker is the character attributed to one line. Mentioning a name never establishes who spoke.
+Revision 3. See the [Mimi and Misora integration guide](README.md) for the batch lifecycle and ownership boundaries. Start at `manifest.json`. Its nine required domains are characters, nicknames, guilds, locations, terms, variants, units, rules and honorifics. Edit each fact once. A character owns its identity and speech guidance. A speaker is the character attributed to one line. Mentioning a name never establishes who spoke.
 
 ## Native contract
 
