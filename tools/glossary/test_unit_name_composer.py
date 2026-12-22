@@ -59,7 +59,7 @@ class UnitNameComposerTests(unittest.TestCase):
         self.assertEqual(self.composer.compose("晶", unit_id=906802), "Akira")
         self.assertEqual(self.composer.compose("主人公", unit_id=191501), "Protagonist")
         self.assertEqual(self.composer.compose("主人公", unit_id=900001), "Protagonist")
-        self.assertEqual(self.composer.compose("ドクロ親父（サマー）", unit_id=427101), "Skull Father")
+        self.assertEqual(self.composer.compose("ドクロ親父（サマー）", unit_id=427101), "Skull Father (Summer)")
 
         # unit_overrides takes precedence over non_playable_units when both share a unit_id
         composer = UnitNameComposer(

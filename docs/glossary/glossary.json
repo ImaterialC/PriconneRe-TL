@@ -3,7 +3,7 @@
   "schema_version": 3,
   "meta": {
     "role": "Authoritative localization, correction, and terminology source of truth for ImaterialC/PriconneRe-TL, with master_cdb_derived.db as structural source of truth and fallback.",
-    "updated_at": "2026-12-16",
+    "updated_at": "2026-12-22",
     "policy": {
       "default_avatar_spelling": "Official Global spelling is the default for characters without an explicit entry in characters.exceptions; collab characters follow their source franchise unless overridden.",
       "long_vowels": "Explicit entries here (Kuuka, Kyouka, Yuuki, Ryuuji, Puukichi, Ouji-han, Otouto-kun) override macron and short-vowel conventions.",
@@ -158,7 +158,8 @@
         "Clia"
       ],
       "provenance": "Vol.I",
-      "notes": "Exclude generic game-clear UI phrases containing クリア."
+      "notes": "Exclude generic game-clear UI phrases containing クリア.",
+      "voice_id": "quria"
     },
     {
       "id": 1005,
@@ -178,7 +179,8 @@
         "Lily",
         "Lili"
       ],
-      "provenance": "Vol.I"
+      "provenance": "Vol.I",
+      "voice_id": "riri"
     },
     {
       "id": 1006,
@@ -197,7 +199,8 @@
       "avoid": [
         "Wyrm"
       ],
-      "provenance": "Vol.I"
+      "provenance": "Vol.I",
+      "voice_id": "wurm"
     },
     {
       "id": 1007,
@@ -220,7 +223,8 @@
         "Luluy"
       ],
       "provenance": "Vol.I",
-      "notes": "Protect the Cthulhu lore incantation るるいえ (R'lyeh)."
+      "notes": "Protect the Cthulhu lore incantation るるいえ (R'lyeh).",
+      "voice_id": "lului"
     },
     {
       "id": 1008,
@@ -239,7 +243,8 @@
       "avoid": [
         "Canon"
       ],
-      "provenance": "Vol.I"
+      "provenance": "Vol.I",
+      "voice_id": "kanon"
     },
     {
       "id": 1009,
@@ -258,7 +263,8 @@
       "avoid": [
         "Cleuru"
       ],
-      "provenance": "Vol.I"
+      "provenance": "Vol.I",
+      "voice_id": "kururu"
     },
     {
       "id": 1010,
@@ -282,7 +288,8 @@
       "avoid": [
         "Tear"
       ],
-      "provenance": "Vol.I"
+      "provenance": "Vol.I",
+      "voice_id": "tia"
     },
     {
       "id": 1011,
@@ -306,7 +313,8 @@
         "Navi"
       ],
       "provenance": "Vol.I",
-      "notes": "Protect compound-line Navi Fairy."
+      "notes": "Protect compound-line Navi Fairy.",
+      "voice_id": "nebbia"
     },
     {
       "id": 1012,
@@ -383,7 +391,8 @@
         "Ho Oh"
       ],
       "provenance": "Vol.I",
-      "notes": "Protect intentional chant/joke lines in N81-9.txt:10 and Ho-ouStories.txt:154."
+      "notes": "Protect intentional chant/joke lines in N81-9.txt:10 and Ho-ouStories.txt:154.",
+      "voice_id": "ho_oh"
     },
     {
       "id": 1015,
@@ -408,7 +417,8 @@
         "Ruu"
       ],
       "provenance": "Vol.I",
-      "notes": "Manaria collab character; distinct from Louise Marie."
+      "notes": "Manaria collab character; distinct from Louise Marie.",
+      "voice_id": "lou"
     },
     {
       "id": 1016,
@@ -428,7 +438,8 @@
         "Nana"
       ],
       "provenance": "Vol.I",
-      "notes": "Avatar name Naana; distinct from real-world given name 斜 = Nana."
+      "notes": "Avatar name Naana; distinct from real-world given name 斜 = Nana.",
+      "voice_id": "naana"
     },
     {
       "id": 1017,
@@ -447,7 +458,8 @@
       "avoid": [
         "Erica"
       ],
-      "provenance": "Vol.I"
+      "provenance": "Vol.I",
+      "voice_id": "erika"
     },
     {
       "id": 1018,
@@ -506,7 +518,8 @@
         "Riza"
       ],
       "provenance": "Vol.I-F",
-      "notes": "Short name; never expand when only リーザ is present."
+      "notes": "Short name; never expand when only リーザ is present.",
+      "voice_id": "liza"
     },
     {
       "id": 1021,
@@ -543,7 +556,8 @@
         "Vikara"
       ],
       "provenance": "Vol.I-F",
-      "notes": "Approved spelling; Vikara is a typo."
+      "notes": "Approved spelling; Vikara is a typo.",
+      "voice_id": "vikala"
     },
     {
       "id": 1023,
@@ -564,7 +578,8 @@
         "Shefi"
       ],
       "provenance": "Vol.I-F",
-      "notes": "Approved spelling; Shefy/Shefi are forbidden."
+      "notes": "Approved spelling; Shefy/Shefi are forbidden.",
+      "voice_id": "sheffy"
     },
     {
       "id": 1024,
@@ -1899,10 +1914,17 @@
       "gender_status": "verified",
       "self_ref_style": "mixed",
       "db_ref": {
-        "base_unit_id": 101001
+        "base_unit_id": 101001,
+        "unit_ids": [
+          110601,
+          116001,
+          123101,
+          131001
+        ]
       },
       "voice_id": "maho",
-      "mode": "context_gated"
+      "mode": "context_gated",
+      "notes": "Priconne Maho (101001 etc.); context-gated to prevent collision with GuP collab Maho (139301)."
     },
     {
       "id": 1109,
@@ -2210,7 +2232,8 @@
       "db_ref": {
         "base_unit_id": 102601
       },
-      "mode": "context_gated"
+      "mode": "context_gated",
+      "notes": "Priconne Rin (102601 etc.); context-gated to prevent collision with Deremas collab Rin (112501)."
     },
     {
       "id": 1131,
@@ -3222,7 +3245,8 @@
       "target_hint": "Homunculus",
       "gender": "U",
       "pronoun": "they",
-      "gender_status": "unverified"
+      "gender_status": "unverified",
+      "notes": "Context-gated nickname; requires active entity context to avoid ambiguous matches."
     },
     {
       "id": 2034,
@@ -4391,7 +4415,10 @@
       "gender_status": "verified",
       "enforce": "warning",
       "avoid": [
-        "Alkes Atelier"
+        "Alkes Atelier",
+        "Alkes Alchemy Hall",
+        "Alkes Alchemist Hall",
+        "Alces Alchemy School"
       ]
     },
     {
@@ -4430,7 +4457,10 @@
       "gender_status": "verified",
       "enforce": "warning",
       "avoid": [
-        "Geo Teogonia"
+        "Geo Teogonia",
+        "Geo-Teogonia",
+        "Geo-Theogonia",
+        "Geo Theogonía"
       ]
     },
     {
@@ -4496,7 +4526,9 @@
       "gender_status": "verified",
       "enforce": "warning",
       "avoid": [
-        "Geo Gehenna"
+        "Geo Gehenna",
+        "Geo-Gehenna",
+        "Geo-Gehena"
       ]
     },
     {
@@ -4510,7 +4542,11 @@
       "gender_status": "verified",
       "enforce": "warning",
       "avoid": [
-        "Geo Nivlhel"
+        "Geo Nivlhel",
+        "Geo Niflhel",
+        "Geo Niflhell",
+        "Geo-Niflhel",
+        "Geo Niflheim"
       ]
     },
     {
@@ -5037,6 +5073,11 @@
       "mode": "scoped",
       "contexts": [
         "unit_name"
+      ],
+      "avoid": [
+        "Geo Gehenna",
+        "Geo-Gehenna",
+        "Geo-Gehena"
       ]
     },
     {
@@ -5500,6 +5541,675 @@
       "contexts": [
         "unit_name"
       ]
+    },
+    {
+      "id": 1158,
+      "category": "character",
+      "jp": "ノヴァ",
+      "en": "Nova",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "mode": "auto",
+      "enforce": "error",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 1159,
+      "category": "character",
+      "jp": "ルクバト",
+      "en": "Rukbat",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "auto",
+      "enforce": "error",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 1160,
+      "category": "character",
+      "jp": "シャウラ",
+      "en": "Shaula",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "context_gated",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "notes": "Arc 4 character; context-gated to avoid non-character matches outside Arc 4 scenes."
+    },
+    {
+      "id": 1161,
+      "category": "character",
+      "jp": "キロン",
+      "en": "Chiron",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H",
+      "notes": "Rukbat's robot partner in Arc 4; gender unverified."
+    },
+    {
+      "id": 1162,
+      "category": "character",
+      "jp": "メトシェラ",
+      "en": "Methuselah",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 1163,
+      "category": "character",
+      "jp": "シェラ",
+      "en": "Shera",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H",
+      "notes": "Arc 4 Interludes mention; do not confuse with Methuselah (メトシェラ)."
+    },
+    {
+      "id": 1164,
+      "category": "character",
+      "jp": "アリー",
+      "en": "Ari",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 1165,
+      "category": "character",
+      "jp": "カレイドフェニックス",
+      "en": "Kaleid Phoenix",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Kaleido Phoenix"
+      ]
+    },
+    {
+      "id": 1166,
+      "category": "character",
+      "jp": "ハニハニちゃん",
+      "en": "HaniHani-chan",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Hani-Hani-chan",
+        "Honey Honey-chan"
+      ]
+    },
+    {
+      "id": 1167,
+      "category": "character",
+      "jp": "ヤトガミ",
+      "en": "Yatogami",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "mode": "auto",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "aliases_jp": [
+        "八斗神"
+      ]
+    },
+    {
+      "id": 1168,
+      "category": "character",
+      "jp": "ロランド",
+      "en": "Roland",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "mode": "auto",
+      "enforce": "warning",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 1169,
+      "category": "character",
+      "jp": "スミレ",
+      "en": "Sumire",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "context_gated",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "notes": "Context-gated character name (common Japanese flower/given name); requires active entity context."
+    },
+    {
+      "id": 1170,
+      "category": "character",
+      "jp": "ヴィー",
+      "en": "Vee",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 1171,
+      "category": "character",
+      "jp": "クーゲルゴーレム",
+      "en": "Kugel Golem",
+      "gender": "N",
+      "pronoun": "it",
+      "gender_status": "verified",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 1172,
+      "category": "character",
+      "jp": "鮫肌牙之丞",
+      "en": "Sharkskin Fangmurai",
+      "gender": "U",
+      "pronoun": "they",
+      "gender_status": "unverified",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H",
+      "aliases_jp": [
+        "牙之丞"
+      ]
+    },
+    {
+      "id": 1173,
+      "category": "character",
+      "jp": "ライライ",
+      "en": "Rai-Rai",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "context_gated",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "notes": "Context-gated character name; requires active entity context to avoid non-name katakana collisions."
+    },
+    {
+      "id": 1174,
+      "category": "character",
+      "jp": "エルダークラウド",
+      "en": "Elder Cloud",
+      "gender": "M",
+      "pronoun": "he",
+      "gender_status": "verified",
+      "mode": "context_gated",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "aliases_jp": [
+        "雲のおじいちゃん"
+      ],
+      "notes": "Context-gated character name; requires active entity context."
+    },
+    {
+      "id": 1175,
+      "category": "character",
+      "jp": "ララ",
+      "en": "Lala",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "context_gated",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "notes": "Event 103 Uma Musume collab; do not expand single ララ・アイ titlecard to Lala Eye."
+    },
+    {
+      "id": 1176,
+      "category": "character",
+      "jp": "シャドウゴルシ",
+      "en": "Shadow Golshi",
+      "gender": "F",
+      "pronoun": "she",
+      "gender_status": "verified",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 2089,
+      "category": "nickname",
+      "jp": "星獣王",
+      "en": "Star Beast King",
+      "entity_id": 1158,
+      "surface_role": "nickname",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 2090,
+      "category": "nickname",
+      "jp": "レディ・アラクネ",
+      "en": "Lady Arachne",
+      "entity_id": 1051,
+      "surface_role": "nickname",
+      "mode": "auto",
+      "enforce": "error",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Lady Aracne"
+      ]
+    },
+    {
+      "id": 2091,
+      "category": "nickname",
+      "jp": "魔蜘",
+      "en": "Demon Spider",
+      "entity_id": 1051,
+      "surface_role": "nickname",
+      "mode": "prompt_only",
+      "enforce": "error",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Magic Spider",
+        "Witch Spider",
+        "Maspider"
+      ]
+    },
+    {
+      "id": 2092,
+      "category": "nickname",
+      "jp": "獄蜂",
+      "en": "Prison Bee",
+      "entity_id": 1121,
+      "surface_role": "nickname",
+      "mode": "prompt_only",
+      "enforce": "error",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Hellish Bee",
+        "hell-bee"
+      ]
+    },
+    {
+      "id": 2093,
+      "category": "nickname",
+      "jp": "クロさん",
+      "en": "Cro-san",
+      "entity_id": 1074,
+      "surface_role": "nickname",
+      "mode": "context_gated",
+      "enforce": "advisory",
+      "provenance": "Ballot-H",
+      "notes": "Context-gated nickname for Croce (1074); requires active entity context."
+    },
+    {
+      "id": 2094,
+      "category": "nickname",
+      "jp": "ゴルシ",
+      "en": "Golshi",
+      "entity_id": 1075,
+      "surface_role": "nickname",
+      "mode": "context_gated",
+      "enforce": "advisory",
+      "provenance": "Ballot-H",
+      "allow_honorific_slot": true,
+      "notes": "Context-gated nickname for Gold Ship (1075); requires active entity context."
+    },
+    {
+      "id": 2095,
+      "category": "nickname",
+      "jp": "タクト",
+      "en": "Tact",
+      "entity_id": 1092,
+      "surface_role": "nickname",
+      "mode": "context_gated",
+      "enforce": "advisory",
+      "provenance": "Ballot-H",
+      "allow_honorific_slot": true,
+      "notes": "Context-gated nickname for Daring Tact (1092); context-gated to avoid generic word collisions."
+    },
+    {
+      "id": 2096,
+      "category": "nickname",
+      "jp": "アイさん",
+      "en": "Ai-san",
+      "entity_id": 1056,
+      "surface_role": "nickname",
+      "mode": "context_gated",
+      "enforce": "advisory",
+      "provenance": "Ballot-H",
+      "notes": "Never add bare アイ as an alias."
+    },
+    {
+      "id": 4016,
+      "category": "term",
+      "jp": "六凶",
+      "en": "Six Calamities",
+      "mode": "prompt_only",
+      "enforce": "error",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Sixth Calamity",
+        "Six Evils",
+        "Six Fiends"
+      ]
+    },
+    {
+      "id": 4017,
+      "category": "term",
+      "jp": "煉華の鳳凰",
+      "en": "Purgatory Phoenix",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Incandescent Phoenix",
+        "Regalia Phoenix"
+      ]
+    },
+    {
+      "id": 4018,
+      "category": "term",
+      "jp": "ゴルゴーン姉妹",
+      "en": "Gorgon Sisters",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4019,
+      "category": "term",
+      "jp": "塵狼",
+      "en": "Dust Wolf",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H",
+      "notes": "Six Calamities epithet; do not alias Fenrir (フェンリル) without JP source confirmation."
+    },
+    {
+      "id": 4020,
+      "category": "term",
+      "jp": "嵐豹",
+      "en": "Storm Leopard",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4021,
+      "category": "term",
+      "jp": "幻境竜后",
+      "en": "Vision Empress",
+      "mode": "prompt_only",
+      "enforce": "error",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Illusory Dragon Empress",
+        "Phantom Dragon Empress",
+        "Dragon Empress of Illusions"
+      ]
+    },
+    {
+      "id": 4022,
+      "category": "term",
+      "jp": "王家の装備",
+      "en": "Royal Equipment",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Royal Family's Equipment"
+      ]
+    },
+    {
+      "id": 4023,
+      "category": "term",
+      "jp": "黒曜宮",
+      "en": "Obsidian Palace",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4024,
+      "category": "term",
+      "jp": "妖魔人",
+      "en": "Monstress",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "youma people"
+      ],
+      "aliases_jp": [
+        "モンストレス"
+      ],
+      "plural_en": "Monstresses"
+    },
+    {
+      "id": 4025,
+      "category": "term",
+      "jp": "三魔姫属",
+      "en": "Three Demon Princesses",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Monster Clan",
+        "Three Monster Clan",
+        "Three Demons Princesses"
+      ]
+    },
+    {
+      "id": 4026,
+      "category": "term",
+      "jp": "嚮導老君",
+      "en": "Great Guidance",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4027,
+      "category": "term",
+      "jp": "アースハイドラ",
+      "en": "Earth Hydra",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4028,
+      "category": "term",
+      "jp": "九頭竜権現",
+      "en": "Nine-headed Dragon Deity",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Seven Headed Hydra"
+      ]
+    },
+    {
+      "id": 4029,
+      "category": "term",
+      "jp": "鬼ノ膝元",
+      "en": "Devil's Steps",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Devil's Step"
+      ],
+      "aliases_jp": [
+        "デビルズステップス"
+      ]
+    },
+    {
+      "id": 4030,
+      "category": "term",
+      "jp": "火聚山",
+      "en": "Mount Kazan",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Mount Kajou",
+        "Mount Kajuu"
+      ]
+    },
+    {
+      "id": 4031,
+      "category": "term",
+      "jp": "荒御魂",
+      "en": "Aramitama",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4032,
+      "category": "term",
+      "jp": "オルペウス計画",
+      "en": "Orpheus Project",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4033,
+      "category": "term",
+      "jp": "星獣姫",
+      "en": "Star-Beast Princess",
+      "mode": "prompt_only",
+      "enforce": "error",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Starbeast Princess",
+        "Star Beast Princess"
+      ]
+    },
+    {
+      "id": 4034,
+      "category": "term",
+      "jp": "魔星獣",
+      "en": "Star Beast",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4035,
+      "category": "term",
+      "jp": "五大精霊",
+      "en": "Five Great Spirits",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4036,
+      "category": "term",
+      "jp": "M４粒子",
+      "en": "M4 particles",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "aliases_jp": [
+        "M4粒子"
+      ]
+    },
+    {
+      "id": 4037,
+      "category": "term",
+      "jp": "リバースタワー",
+      "en": "Reverse Tower",
+      "mode": "prompt_only",
+      "enforce": "warning",
+      "provenance": "Ballot-H",
+      "avoid": [
+        "Upside-Down Tower"
+      ],
+      "aliases_jp": [
+        "さかさまの塔",
+        "逆さまの塔"
+      ]
+    },
+    {
+      "id": 4038,
+      "category": "term",
+      "jp": "ロストしたプレイヤー",
+      "en": "Lost players",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4039,
+      "category": "term",
+      "jp": "R＆Aリゾート",
+      "en": "R&A Resort",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H",
+      "aliases_jp": [
+        "R&Aリゾート"
+      ]
+    },
+    {
+      "id": 4040,
+      "category": "term",
+      "jp": "ブリザ渓谷",
+      "en": "Brisa Valley",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4041,
+      "category": "term",
+      "jp": "ラースゴルシ",
+      "en": "Wrathgolshi",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4042,
+      "category": "term",
+      "jp": "ゴルトゥンヌス",
+      "en": "Goltunnus",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
+    },
+    {
+      "id": 4043,
+      "category": "term",
+      "jp": "ゴルジズ",
+      "en": "Golziz",
+      "mode": "prompt_only",
+      "enforce": "advisory",
+      "provenance": "Ballot-H"
     }
   ],
   "unit_overrides": {
@@ -5557,7 +6267,7 @@
       "notes": "Non-playable Skull Father unit."
     },
     "427101": {
-      "display_en": "Skull Father",
+      "display_en": "Skull Father (Summer)",
       "entry_id": 1139,
       "notes": "Non-playable Skull Father (Summer) unit."
     },
@@ -6155,6 +6865,268 @@
       ],
       "tone": "Regal, imperious, theatrical, and calculating.",
       "tl_guidance": "Canonical identity is male (Mana Senri; he/him). In Arc 1 pre-reveal scenes where characters assume the Empress persona, callers may pass a runtime pronoun override outside glossary.json."
+    },
+    {
+      "voice_id": "quria",
+      "entity_id": 1004,
+      "first_person_jp": [
+        "わたし"
+      ],
+      "calls_yuuki": "Onii-san (お兄さん)",
+      "speech_markers_jp": [
+        "いい子",
+        "聖女ちゃん",
+        "〜です",
+        "〜ます",
+        "〜っ"
+      ],
+      "tone": "Gentle, sincere and polite, with a reserved, apologetic cadence that becomes quietly resolute when she protects someone.",
+      "tl_guidance": "Use first-person 'I' for わたし and preserve 'Onii-san' for お兄さん per the N12 kinship romaji policy (never 'Big brother'). Preserve her soft hesitation, ellipses, and the tension between her cultivated 'good girl' image and her wish to move past the 'sacred maiden' persona."
+    },
+    {
+      "voice_id": "riri",
+      "entity_id": 1005,
+      "first_person_jp": [
+        "わたくし",
+        "リリ"
+      ],
+      "calls_yuuki": "Nii-sama (兄様) / Kishi-sama (騎士様)",
+      "speech_markers_jp": [
+        "〜ですわ",
+        "〜ます",
+        "〜です",
+        "七転八起、百折不撓",
+        "どうか"
+      ],
+      "tone": "Refined, highly polite and disciplined, speaking in measured formal clauses with earnest, steadfast intensity.",
+      "tl_guidance": "Use 'I' for わたくし, but retain the self-name 'Riri' where she explicitly uses リリ. Preserve 'Nii-sama' for 兄様 and 'Kishi-sama' for 騎士様 (never 'Big brother' or 'Lord Knight'); maintain elevated, formal diction."
+    },
+    {
+      "voice_id": "wurm",
+      "entity_id": 1006,
+      "first_person_jp": [
+        "あたし"
+      ],
+      "calls_yuuki": "Kishi-san (騎士さん)",
+      "speech_markers_jp": [
+        "〜ですよ",
+        "〜ですね",
+        "〜ってやつ",
+        "どもです",
+        "サボり"
+      ],
+      "tone": "Casual, dry and mildly mischievous, with clipped matter-of-fact delivery that often sounds like a slacker maid making excuses.",
+      "tl_guidance": "Use 'I' for あたし with casual, clipped phrasing and contractions. Preserve 'Kishi-san' for 騎士さん, and keep her teasing, matter-of-fact slacker-maid banter without sounding aggressively rude."
+    },
+    {
+      "voice_id": "lului",
+      "entity_id": 1007,
+      "first_person_jp": [
+        "あたち"
+      ],
+      "calls_yuuki": "Kishi-shan / Knight-shan (騎士しゃん)",
+      "speech_markers_jp": [
+        "〜でしゅ",
+        "〜ましゅ",
+        "〜まちた",
+        "うじゅ",
+        "騎士しゃん"
+      ],
+      "tone": "Cheerful, innocent and childlike, with a pronounced squid-like lisp that warps otherwise polite speech into playful baby-talk.",
+      "tl_guidance": "Render あたち as 'I' while retaining her childlike lisp (でしゅ/ましゅ/しゃん) using soft 'sh' spellings. Render 騎士しゃん consistently as 'Kishi-shan' or 'Knight-shan', and never flatten her lisp into standard adult prose."
+    },
+    {
+      "voice_id": "kanon",
+      "entity_id": 1008,
+      "first_person_jp": [
+        "あたくし",
+        "あたくし様"
+      ],
+      "calls_yuuki": "Lowborn (馬ボーン)",
+      "speech_markers_jp": [
+        "〜ですわ",
+        "〜なさいな",
+        "お・め・い・れ・い",
+        "ヲ～ッホッホ",
+        "馬ボーン"
+      ],
+      "tone": "Flamboyantly aristocratic and self-aggrandizing, mixing ojou-sama politeness with brash colloquialisms and comedic overconfidence.",
+      "tl_guidance": "Render あたくし as 'I' with theatrical aristocratic syntax. Keep 馬ボーン as 'Lowborn' (preserving deliberate horse/bone wordplay only in pun contexts), retain her exaggerated laughter and mock-formal commands, and let rough slips show through."
+    },
+    {
+      "voice_id": "kururu",
+      "entity_id": 1009,
+      "first_person_jp": [
+        "わたし",
+        "クルル"
+      ],
+      "calls_yuuki": "Hero (ヒーローさん)",
+      "speech_markers_jp": [
+        "ですます",
+        "〜ですっ",
+        "はわっ",
+        "クルルは",
+        "〜ですよ"
+      ],
+      "tone": "Bright, gracious and service-minded, using upbeat polite language that tumbles into nervous stammers and endearing over-explanation.",
+      "tl_guidance": "Use 'I' for わたし and preserve 'Kururu' when she explicitly self-refers as クルル. Keep ヒーローさん as 'Hero' and convey her quirky ですます cadence through polite enthusiasm and flustered stammers rather than literal 'desu/masu' tags."
+    },
+    {
+      "voice_id": "tia",
+      "entity_id": 1010,
+      "first_person_jp": [
+        "あたし",
+        "ティア様"
+      ],
+      "calls_yuuki": "You (あんた) / Hero (ヒーローさん)",
+      "speech_markers_jp": [
+        "〜ケド",
+        "〜っしょ",
+        "〜じゃん",
+        "〜ワケだし",
+        "ねー",
+        "♡"
+      ],
+      "tone": "Cheeky, teasing and self-assured, speaking in loose casual slang with drawn-out vowels and occasional flashes of vulnerability.",
+      "tl_guidance": "Use casual 'I' for あたし, informal 'you' for あんた, 'Hero' for ヒーローさん, and 'Lady Tia' for ティア様. Retain stretched vowels, teasing rhetorical questions, and subtle vulnerability beneath her swagger."
+    },
+    {
+      "voice_id": "nebbia",
+      "entity_id": 1011,
+      "first_person_jp": [
+        "私",
+        "あたし"
+      ],
+      "calls_yuuki": "You (あんた)",
+      "speech_markers_jp": [
+        "きゃはは",
+        "〜かしら",
+        "〜わよ",
+        "〜でしょ",
+        "〜じゃない"
+      ],
+      "tone": "Mischievous, breezy and impish, using casual familiar speech, theatrical giggles and playful taunts.",
+      "tl_guidance": "Use 'I' for 私/あたし and familiar 'you' for あんた. Keep her playful giggles, pranks, and breezy endings; do not confuse her with Navi Fairy or import 主さま into her voice."
+    },
+    {
+      "voice_id": "ho_oh",
+      "entity_id": 1014,
+      "first_person_jp": [
+        "私"
+      ],
+      "calls_yuuki": "Kishi-san (騎士さん)",
+      "speech_markers_jp": [
+        "我が名は",
+        "〜ですぅ",
+        "えっへん",
+        "ぴよぴよ",
+        "〜ですよ"
+      ],
+      "tone": "Pompous and theatrical in divine self-presentation, yet easily flustered and comically earnest, with emphatic polite endings.",
+      "tl_guidance": "Use 'I' for 私 and preserve 'Kishi-san' for 騎士さん. Balance elevated divine proclamations with flustered stammers, food-related embarrassment, and birdlike exclamations."
+    },
+    {
+      "voice_id": "lou",
+      "entity_id": 1015,
+      "first_person_jp": [
+        "ルゥ"
+      ],
+      "calls_yuuki": "{playername}-san ({playername}さん)",
+      "speech_markers_jp": [
+        "〜ですぅ",
+        "〜ですよ",
+        "えへへ",
+        "〜ですね",
+        "ルゥは"
+      ],
+      "tone": "Innocent, excitable and childlike, with eager polite phrasing and soft verbal endings.",
+      "tl_guidance": "Render ルゥ as 'Lou' when she self-refers rather than flattening every line to 'I'. Preserve '{playername}-san' (never 'Mr. {playername}'), keep the canonical spelling 'Lou' (never 'Ru'), and do not confuse her with Louise Marie."
+    },
+    {
+      "voice_id": "naana",
+      "entity_id": 1016,
+      "first_person_jp": [
+        "ナーナ"
+      ],
+      "calls_yuuki": "Kishi-chan (騎士ちゃん)",
+      "speech_markers_jp": [
+        "〜だよ",
+        "〜だもん",
+        "〜なの",
+        "ぴえぇ～",
+        "えへへ"
+      ],
+      "tone": "Sunny, affectionate and exuberant, speaking in simple childlike language full of enthusiasm, food references and musical exclamations.",
+      "tl_guidance": "Render ナーナ as 'Naana' when she self-refers rather than 'I', keep her childlike upbeat endings and squeals, preserve 'Kishi-chan' for 騎士ちゃん, and keep her distinct from real-world Nana (斜)."
+    },
+    {
+      "voice_id": "erika",
+      "entity_id": 1017,
+      "first_person_jp": [
+        "わたし"
+      ],
+      "calls_yuuki": "You (あなた)",
+      "speech_markers_jp": [
+        "〜わ",
+        "〜わね",
+        "〜でしょ",
+        "〜なさい",
+        "隊長"
+      ],
+      "tone": "Composed, stern and efficient, with direct feminine phrasing and the clipped decisiveness of a former military commander.",
+      "tl_guidance": "Use 'I' for わたし and 'you' for あなた; keep her speech concise, composed, and direct. Do not transfer the 'Commander' title to Yuuki—her subordinates use it for Erika."
+    },
+    {
+      "voice_id": "liza",
+      "entity_id": 1020,
+      "first_person_jp": [
+        "私"
+      ],
+      "calls_yuuki": "You (貴方)",
+      "speech_markers_jp": [
+        "〜かしら",
+        "〜わね",
+        "〜だもの",
+        "〜でしょうね",
+        "ふふ"
+      ],
+      "tone": "Elegant, controlled and introspective, speaking in measured, somewhat distant clauses with dry reflection rather than overt warmth.",
+      "tl_guidance": "Use 'I' for 私 and 'you' for 貴方; keep her composed, measured, and slightly distant cadence. Do not expand bare リーザ to a longer full name unless JP uses it."
+    },
+    {
+      "voice_id": "vikala",
+      "entity_id": 1022,
+      "first_person_jp": [
+        "ぼく"
+      ],
+      "calls_yuuki": "You (きみ)",
+      "speech_markers_jp": [
+        "〜だよ",
+        "〜さ",
+        "ハハッ",
+        "〜だろう？",
+        "♪"
+      ],
+      "tone": "Bright, buoyant and confident, with an outgoing, friendly cadence, playful salesmanship and upbeat encouragement.",
+      "tl_guidance": "Use 'I' for ぼく and familiar 'you' for きみ. Keep her public-facing buoyant, friendly cadence and lively invitations; only shift to a shy persona when the JP source explicitly switches register."
+    },
+    {
+      "voice_id": "sheffy",
+      "entity_id": 1023,
+      "first_person_jp": [
+        "私"
+      ],
+      "calls_yuuki": "You (あなた)",
+      "speech_markers_jp": [
+        "〜ね",
+        "〜わ",
+        "そうよ",
+        "キライじゃないわ",
+        "〜かしら",
+        "……"
+      ],
+      "tone": "Calm, reserved and thoughtful, with adult feminine phrasing, quiet pauses and restrained emotional warmth.",
+      "tl_guidance": "Use 'I' for 私 and 'you' for あなた; keep her calm, adult, reserved speech with gentle rhetorical questions and measured pauses rather than reverting to an infantile voice."
     }
   ],
   "guardrails": {
