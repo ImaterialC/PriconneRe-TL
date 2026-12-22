@@ -1,0 +1,101 @@
+{
+  "policy": "Preserve honorifics where the source uses them with conventional capitalization and hyphenation. Retain approved double honorifics (Kishi-dono-san, Yuni-chan-senpai, Lou-chan-san). Do not insert honorifics absent from source or blindly replace generic family terms. Direct vocative older-brother/older-sister addresses MUST preserve Japanese romaji (Onii-chan, Nii-chan, Nii-sama, Onii-san, Onii, Onee-chan, Onee-san, Onee-sama, Nee-chan, Aneki); avoid translating them as Bro, Big Bro, Brother, or Big Brother except in descriptive biological-family references or established official episode titles.",
+  "suffixes": [
+    {
+      "slot": "san",
+      "jp": [
+        "さん"
+      ],
+      "en": "-san"
+    },
+    {
+      "slot": "kun",
+      "jp": [
+        "くん"
+      ],
+      "en": "-kun"
+    },
+    {
+      "slot": "chan",
+      "jp": [
+        "ちゃん"
+      ],
+      "en": "-chan"
+    },
+    {
+      "slot": "sama",
+      "jp": [
+        "さま",
+        "様"
+      ],
+      "en": "-sama"
+    },
+    {
+      "slot": "senpai",
+      "jp": [
+        "せんぱい",
+        "先輩"
+      ],
+      "en": "-senpai"
+    },
+    {
+      "slot": "sensei",
+      "jp": [
+        "せんせい",
+        "先生"
+      ],
+      "en": "-sensei"
+    },
+    {
+      "slot": "dono",
+      "jp": [
+        "殿"
+      ],
+      "en": "-dono"
+    },
+    {
+      "slot": "han",
+      "jp": [
+        "はん"
+      ],
+      "en": "-han"
+    },
+    {
+      "slot": "tan",
+      "jp": [
+        "たん"
+      ],
+      "en": "-tan"
+    },
+    {
+      "slot": "cchi",
+      "jp": [
+        "っち"
+      ],
+      "en": "-cchi"
+    }
+  ],
+  "suffix_lexeme_excludes": [
+    "さんざん",
+    "ちゃんこ鍋",
+    "ちゃんぽん",
+    "さまよう",
+    "さまよっ",
+    "くんくん"
+  ],
+  "standalone_or_kinship": [
+    "Senpai",
+    "Sensei",
+    "Onii-chan",
+    "Onee-chan",
+    "Onii-san",
+    "Onee-san",
+    "Onii-sama",
+    "Onee-sama",
+    "Nii-sama",
+    "Nii-chan",
+    "Nee-chan",
+    "Aneki",
+    "Onii"
+  ]
+}

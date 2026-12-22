@@ -91,6 +91,7 @@ class SubstituteOutput:
     ledger: List[LedgerItem]
     active_unmasked_terms: List[Dict[str, str]]
     stutter_skips: List[Tuple[str, str]] = field(default_factory=list)
+    unconfirmed: List[str] = field(default_factory=list)
 
 
 @dataclass
@@ -343,6 +344,7 @@ class GlossaryPlaceholderEngine:
         active_unmasked: List[Dict[str, str]] = []
         seen_unmasked: Set[int] = set()
 
+        gated = []
         for surface, entry in self.maskable_surfaces:
             if surface not in jp_text:
                 continue
@@ -350,9 +352,9 @@ class GlossaryPlaceholderEngine:
                 continue
             mode = entry.get("mode", "prompt_only")
             entity_id = int(entry.get("entity_id", entry["id"]))
-            if mode == "context_gated":
-                if not active_entity_ids or entity_id not in active_entity_ids:
-                    continue
+            needs_context = mode == "context_gated" and (
+                not active_entity_ids or entity_id not in active_entity_ids
+            )
 
             excl_intervals = _shadow_exclude_intervals(
                 jp_text, shadow_text, shadow_to_raw, entry.get("jp_exclude", [])
@@ -369,6 +371,9 @@ class GlossaryPlaceholderEngine:
                     ok, elong = self._check_katakana_boundary(jp_text, start, end)
                     if not ok:
                         continue
+                if needs_context:
+                    gated.append((start, end, entry["en"]))
+                    continue
                 is_stuttered = self._is_stuttered(jp_text, start, surface)
                 candidates.append((start, end, surface, entry, elong, is_stuttered))
 
@@ -504,6 +509,8 @@ class GlossaryPlaceholderEngine:
 
         return SubstituteOutput(
             masked_jp=masked_jp,
+            unconfirmed=sorted({name for start, end, name in gated
+                                if not _overlaps_any(start, end, occupied)}),
             ledger=ledger,
             active_unmasked_terms=active_unmasked,
             stutter_skips=stutter_skips,
@@ -628,16 +635,19 @@ class GlossaryPlaceholderEngine:
                 return f"{item.en}{self.slot_to_en[item.slot]}"
             return item.en
 
-        restored = TOKEN_RE.sub(_replace, en_text)
-
-        # Strip duplicate trailing honorific suffixes (e.g., Yui-chan-chan -> Yui-chan)
-        for item in ledger:
-            if item.slot_en:
-                dup_pat = re.compile(
-                    rf"{re.escape(item.en)}{re.escape(item.slot_en)}(?:\s*{re.escape(item.slot_en)})+",
-                    re.IGNORECASE,
-                )
-                restored = dup_pat.sub(f"{item.en}{item.slot_en}", restored)
+        pieces = []
+        cursor = 0
+        for match in TOKEN_RE.finditer(en_text):
+            pieces.extend((en_text[cursor:match.start()], _replace(match)))
+            cursor = match.end()
+            suffix = item_by_token[match.group()].slot_en
+            if suffix:
+                repeat = re.compile(rf"(?:[ \t]*{re.escape(suffix)}(?!\w))+", re.I)
+                duplicate = repeat.match(en_text, cursor)
+                if duplicate:
+                    cursor = duplicate.end()
+        pieces.append(en_text[cursor:])
+        restored = "".join(pieces)
 
         # Final post-restoration leak check
         if LEAK_RE.search(restored):

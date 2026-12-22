@@ -1,0 +1,644 @@
+[
+  {
+    "id": 4005,
+    "category": "term",
+    "subtype": "world",
+    "jp": "プリンセスナイト",
+    "en": "Princess Knight",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 4006,
+    "category": "term",
+    "subtype": "world",
+    "jp": "七冠",
+    "en": "Seven Crowns",
+    "gender": "N",
+    "pronoun": "they",
+    "number": "plural",
+    "gender_status": "verified"
+  },
+  {
+    "id": 4007,
+    "category": "term",
+    "subtype": "mechanic",
+    "jp": "ユニオンバースト",
+    "en": "Union Burst",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 4008,
+    "category": "term",
+    "subtype": "world",
+    "jp": "シャドウ",
+    "en": "Shadow",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 4009,
+    "category": "term",
+    "subtype": "mechanic",
+    "jp": "マナ",
+    "en": "Mana",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "notes": "Distinguish game resource Mana from the real-world person 千里真那 (Mana Senri)."
+  },
+  {
+    "id": 4010,
+    "category": "term",
+    "subtype": "mechanic",
+    "jp": "ジュエル",
+    "en": "Jewels",
+    "gender": "N",
+    "pronoun": "they",
+    "number": "plural",
+    "gender_status": "verified"
+  },
+  {
+    "id": 4011,
+    "category": "term",
+    "subtype": "mechanic",
+    "jp": "メモリーピース",
+    "en": "Memory Shard",
+    "plural_en": "Memory Shards",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "jp_exclude": [
+      "ピュアメモリーピース"
+    ],
+    "notes": "Use Memory Shard / Memory Shards (legacy 'Memory Pieces' error rule retired)."
+  },
+  {
+    "id": 4012,
+    "category": "term",
+    "subtype": "mechanic",
+    "jp": "ピュアメモリーピース",
+    "en": "Pure Memory Shard",
+    "plural_en": "Pure Memory Shards",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 4013,
+    "category": "term",
+    "subtype": "mechanic",
+    "jp": "女神の秘石",
+    "en": "Divine Amulets",
+    "gender": "N",
+    "pronoun": "they",
+    "number": "plural",
+    "gender_status": "verified"
+  },
+  {
+    "id": 4014,
+    "category": "term",
+    "subtype": "mechanic",
+    "jp": "専用装備",
+    "en": "Unique Equipment",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 4015,
+    "category": "term",
+    "subtype": "mechanic",
+    "jp": "クランバトル",
+    "en": "Clan Battle",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 4016,
+    "category": "term",
+    "jp": "六凶",
+    "en": "Six Calamities",
+    "mode": "prompt_only",
+    "enforce": "error",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Sixth Calamity",
+      "Six Evils",
+      "Six Fiends"
+    ],
+    "notes": "Six Calamities faction/group in Arc 3 Gio Gehenna; prompt_only."
+  },
+  {
+    "id": 4017,
+    "category": "term",
+    "jp": "煉華の鳳凰",
+    "en": "Purgatory Phoenix",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Incandescent Phoenix",
+      "Regalia Phoenix"
+    ],
+    "notes": "Ho-oh / Kaleid Phoenix's Six Calamities title; prompt_only."
+  },
+  {
+    "id": 4018,
+    "category": "term",
+    "jp": "ゴルゴーン姉妹",
+    "en": "Gorgon Sisters",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Medusa and sisters' Arc 3 group epithet; prompt_only."
+  },
+  {
+    "id": 4019,
+    "category": "term",
+    "jp": "塵狼",
+    "en": "Dust Wolf",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Six Calamities epithet; do not alias Fenrir (フェンリル) without JP source confirmation."
+  },
+  {
+    "id": 4020,
+    "category": "term",
+    "jp": "嵐豹",
+    "en": "Storm Leopard",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Six Calamities epithet; prompt_only."
+  },
+  {
+    "id": 4021,
+    "category": "term",
+    "jp": "幻境竜后",
+    "en": "Vision Empress",
+    "mode": "prompt_only",
+    "enforce": "error",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Illusory Dragon Empress",
+      "Phantom Dragon Empress",
+      "Dragon Empress of Illusions"
+    ],
+    "notes": "Final Seven Crowns antagonist of Arc 3 (Vision Empress); prompt_only."
+  },
+  {
+    "id": 4022,
+    "category": "term",
+    "jp": "王家の装備",
+    "en": "Royal Equipment",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Royal Family's Equipment"
+    ],
+    "notes": "Seven Deadly Sins-themed Princess artifacts (Royal Equipment); prompt_only."
+  },
+  {
+    "id": 4023,
+    "category": "term",
+    "jp": "黒曜宮",
+    "en": "Obsidian Palace",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "notes": "Arc 3 Gio Nivlhel palace (Obsidian Palace); prompt_only."
+  },
+  {
+    "id": 4024,
+    "category": "term",
+    "jp": "妖魔人",
+    "en": "Monstress",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "youma people"
+    ],
+    "aliases_jp": [
+      "モンストレス"
+    ],
+    "plural_en": "Monstresses",
+    "notes": "Intelligent female monsterfolk race in Gio Gehenna (Monstress / Monstresses); prompt_only."
+  },
+  {
+    "id": 4025,
+    "category": "term",
+    "jp": "三魔姫属",
+    "en": "Three Demon Princesses",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Monster Clan",
+      "Three Monster Clan",
+      "Three Demons Princesses"
+    ],
+    "notes": "Gio Nivlhel trio faction (Satsuki, Yukino, Liza); prompt_only."
+  },
+  {
+    "id": 4026,
+    "category": "term",
+    "jp": "嚮導老君",
+    "en": "Great Guidance",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "notes": "Kokkoro's father's Seven Crowns title (Great Guidance); prompt_only."
+  },
+  {
+    "id": 4027,
+    "category": "term",
+    "jp": "アースハイドラ",
+    "en": "Earth Hydra",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Arc 3 boss/mythical creature (Earth Hydra); prompt_only."
+  },
+  {
+    "id": 4028,
+    "category": "term",
+    "jp": "九頭竜権現",
+    "en": "Nine-headed Dragon Deity",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Seven Headed Hydra"
+    ],
+    "notes": "Mythical dragon deity title (Nine-headed Dragon Deity); prompt_only."
+  },
+  {
+    "id": 4029,
+    "category": "term",
+    "jp": "鬼ノ膝元",
+    "en": "Devil's Steps",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Devil's Step"
+    ],
+    "aliases_jp": [
+      "デビルズステップス"
+    ],
+    "notes": "Gio Gehenna Monstress settlement (Devil's Steps); prompt_only."
+  },
+  {
+    "id": 4030,
+    "category": "term",
+    "jp": "火聚山",
+    "en": "Mount Kazan",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Mount Kajou",
+      "Mount Kajuu"
+    ],
+    "notes": "Volcanic mountain in Gio Gehenna (Mount Kazan); prompt_only."
+  },
+  {
+    "id": 4031,
+    "category": "term",
+    "jp": "荒御魂",
+    "en": "Aramitama",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Shinto-themed fierce spirit term (Aramitama); prompt_only."
+  },
+  {
+    "id": 4032,
+    "category": "term",
+    "jp": "オルペウス計画",
+    "en": "Orpheus Project",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Arc 3/4 lore project name (Orpheus Project); prompt_only."
+  },
+  {
+    "id": 4033,
+    "category": "term",
+    "jp": "星獣姫",
+    "en": "Star-Beast Princess",
+    "mode": "prompt_only",
+    "enforce": "error",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Starbeast Princess",
+      "Star Beast Princess"
+    ],
+    "notes": "Arc 4 title/role (Star-Beast Princess); prompt_only."
+  },
+  {
+    "id": 4034,
+    "category": "term",
+    "jp": "魔星獣",
+    "en": "Star Beast",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "notes": "Arc 4 creature classification (Star Beast); prompt_only."
+  },
+  {
+    "id": 4035,
+    "category": "term",
+    "jp": "五大精霊",
+    "en": "Five Great Spirits",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "notes": "Five elemental spirits (Fire, Water, Wind, Light, Dark) led by Aglaia/Euros etc.; prompt_only."
+  },
+  {
+    "id": 4036,
+    "category": "term",
+    "jp": "M４粒子",
+    "en": "M4 particles",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "aliases_jp": [
+      "M4粒子"
+    ],
+    "notes": "Real-world / Arc 4 physics particle enabling forced dive and hyper-AR (M4 particles); prompt_only."
+  },
+  {
+    "id": 4037,
+    "category": "term",
+    "jp": "リバースタワー",
+    "en": "Reverse Tower",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Upside-Down Tower"
+    ],
+    "aliases_jp": [
+      "さかさまの塔",
+      "逆さまの塔"
+    ],
+    "notes": "Arc 3 tower spanning the three underworlds (Reverse Tower); prompt_only."
+  },
+  {
+    "id": 4038,
+    "category": "term",
+    "jp": "ロストしたプレイヤー",
+    "en": "Lost players",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Players who lost their souls/avatars in Astrum (Lost players); prompt_only."
+  },
+  {
+    "id": 4039,
+    "category": "term",
+    "jp": "R＆Aリゾート",
+    "en": "R&A Resort",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "aliases_jp": [
+      "R&Aリゾート"
+    ],
+    "notes": "Event 100 resort location (R&A Resort); prompt_only."
+  },
+  {
+    "id": 4040,
+    "category": "term",
+    "jp": "ブリザ渓谷",
+    "en": "Brisa Valley",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Event location (Brisa Valley); prompt_only."
+  },
+  {
+    "id": 4041,
+    "category": "term",
+    "jp": "ラースゴルシ",
+    "en": "Wrathgolshi",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Event 103 Uma Musume collab variant/term (Wrathgolshi); prompt_only."
+  },
+  {
+    "id": 4042,
+    "category": "term",
+    "jp": "ゴルトゥンヌス",
+    "en": "Goltunnus",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Event 103 Uma Musume collab term (Goltunnus); prompt_only."
+  },
+  {
+    "id": 4043,
+    "category": "term",
+    "jp": "ゴルジズ",
+    "en": "Golziz",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Event 103 Uma Musume collab term (Golziz); prompt_only."
+  },
+  {
+    "category": "term",
+    "jp": "レジェンドオブアストルム",
+    "aliases_jp": [
+      "レジェンド・オブ・アストルム"
+    ],
+    "en": "Legend of Astrum",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "Full title of the VRMMO setting (abbreviated LoA).",
+    "id": 4044
+  },
+  {
+    "category": "term",
+    "jp": "ミネルヴァの懲役",
+    "en": "Minerva's Imprisonment",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "Mass coma incident trapping Legend of Astrum players.",
+    "id": 4045
+  },
+  {
+    "category": "term",
+    "jp": "再構築",
+    "en": "Reconstruction",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-I",
+    "notes": "World reconstruction event after Minerva's Imprisonment; prompt_only to avoid generic uses.",
+    "id": 4046
+  },
+  {
+    "category": "term",
+    "jp": "再々構築",
+    "en": "Re-reconstruction",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-I",
+    "notes": "Arc 3 world re-reconstruction after Arc 2; prompt_only.",
+    "id": 4047
+  },
+  {
+    "category": "term",
+    "jp": "動物苑",
+    "en": "Menagerie",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "Beastfolk nation/federation in Astraea.",
+    "id": 4048
+  },
+  {
+    "category": "term",
+    "jp": "ギルド管理協会",
+    "en": "Guild Management Association",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "avoid": [
+      "Guild Association"
+    ],
+    "provenance": "Ballot-I",
+    "notes": "Landosol's guild oversight body where Karin works.",
+    "id": 4049
+  },
+  {
+    "category": "term",
+    "jp": "認識の修正",
+    "en": "Perception Correction",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "System effect suppressing players' awareness that Astrum is a game.",
+    "id": 4050
+  },
+  {
+    "category": "term",
+    "jp": "基創錬成",
+    "en": "Original Transmutation",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "avoid": [
+      "Genesis Refinement"
+    ],
+    "provenance": "Ballot-I",
+    "notes": "Alces Atelier foundational alchemy art.",
+    "id": 4051
+  },
+  {
+    "category": "term",
+    "jp": "象牙の塔",
+    "en": "Ivory Tower",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-I",
+    "notes": "St. Theresa's Academy library tower where Yuni conducts research.",
+    "id": 4052
+  },
+  {
+    "category": "term",
+    "jp": "黄泉の食卓",
+    "en": "Dinner Table of the Netherworld",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "Arc 3 Gio Nivlhel lore term; prefer Netherworld over Underworld.",
+    "id": 4053
+  },
+  {
+    "category": "term",
+    "jp": "深い庭",
+    "en": "Deep Garden",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "Arc 3 Gio Nivlhel sanctuary/location.",
+    "id": 4054
+  },
+  {
+    "category": "term",
+    "jp": "隻眼の悪魔",
+    "en": "One-Eyed Devil",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-I",
+    "notes": "Mitsuki's epithet / title.",
+    "id": 4055
+  },
+  {
+    "category": "term",
+    "jp": "グランドリームパーク",
+    "en": "Grand Dream Park",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "Gio Teogonia amusement park managed by Kururu.",
+    "id": 4056
+  },
+  {
+    "category": "term",
+    "jp": "プリンセスフォーム",
+    "en": "Princess Form",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "Powered-up combat form granted by Princess Knight resonance.",
+    "id": 4057
+  },
+  {
+    "category": "term",
+    "jp": "ソルオーブ",
+    "en": "Sol Orb",
+    "plural_en": "Sol Orbs",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "Arc 2 key artifact collected to unlock the Tower of Sol.",
+    "id": 4058
+  },
+  {
+    "category": "term",
+    "jp": "ソルの塔",
+    "en": "Tower of Sol",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "avoid": [
+      "Sol Tower"
+    ],
+    "provenance": "Ballot-I",
+    "notes": "Central tower of Landosol; prefer Tower of Sol over Sol Tower.",
+    "id": 4059
+  },
+  {
+    "category": "term",
+    "jp": "ルナの塔",
+    "en": "Tower of Luna",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-I",
+    "notes": "Mysterious recurring tower / dungeon mode.",
+    "id": 4060
+  }
+]

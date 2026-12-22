@@ -47,12 +47,16 @@ def domains(*names, root=ROOT):
         if not re.fullmatch(r"[a-z][a-z0-9_-]*\.json", name) or name == "manifest.json":
             raise ValueError(f"Invalid domain path: {name}")
     result = {}
+    seen = set()
     for key in names or FILES:
         value = read_json(root / paths[key])
         if key in DOMAINS:
             if not isinstance(value, list) or not value:
                 raise ValueError(f"Expected nonempty {key} array")
             for row in value:
+                if type(row["id"]) is not int or row["id"] in seen:
+                    raise ValueError(f"Invalid or duplicate entry ID: {row['id']}")
+                seen.add(row["id"])
                 if domain(row) != key or (key == "locations" and row["category"] != "term"):
                     raise ValueError(f"Misplaced {key} entry")
                 if {"voice_id", "db_ref", "character_voices"} & row.keys():
@@ -113,6 +117,27 @@ def rule_view(path=ROOT):
         owner = row.pop("owner")
         if owner is not None:
             chars[owner].setdefault("db_ref", {}).setdefault("unit_ids", []).append(int(uid))
+    # Qualified crossover labels must still agree with approved component spellings.
+    # Derive the older predicates' display and exclusion inputs only in memory.
+    overrides = {}
+    for uid, owner in refs.items():
+        row = chars[owner]
+        qualified = re.fullmatch(r"([^（）]+)（([^（）]+)）", row["jp"])
+        if not qualified:
+            continue
+        bases = [c for c in chars.values() if c["jp"] == qualified[1]
+                 and "entity_id" not in c and c.get("status", "active") == "active"]
+        variants = [v for v in files["variants"] if v["jp"] == qualified[2]
+                    and v.get("status", "active") == "active"]
+        if len(bases) != 1 or len(variants) != 1:
+            raise ValueError(f"Unresolved qualified display: {uid}")
+        base, variant = bases[0], variants[0]
+        if row["en"] != f"{base['en']} ({variant['en']})":
+            raise ValueError(f"Inconsistent qualified display: {uid}")
+        overrides[uid] = dict(entry_id=base["id"], variant_entry_id=variant["id"],
+                              base_en=base["en"], variant_en=variant["en"], display_en=row["en"])
+        if "voice" in base:
+            base["voice"].setdefault("exclude_unit_ids", []).append(int(uid))
     voices = []
     for row in chars.values():
         if "voice" in row:
@@ -120,4 +145,18 @@ def rule_view(path=ROOT):
             row["voice_id"] = voice.pop("key")
             voices.append(dict(voice, voice_id=row["voice_id"], entity_id=row["id"]))
     return dict(rules, schema_version=3, entries=entries, character_voices=voices,
-                honorifics=files["honorifics"], unit_overrides={}, non_playable_units=exceptions)
+                honorifics=files["honorifics"], unit_overrides=overrides, non_playable_units=exceptions)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Inspect one record without loading unrelated domains")
+    parser.add_argument("domain", choices=DOMAINS)
+    parser.add_argument("id", type=int)
+    args = parser.parse_args()
+    records = domains(args.domain)[args.domain]
+    record = next((r for r in records if r["id"] == args.id), None)
+    if record is None:
+        parser.error(f"No {args.domain} entry {args.id}")
+    print(json.dumps(record, ensure_ascii=False, indent=2))

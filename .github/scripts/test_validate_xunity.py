@@ -298,7 +298,7 @@ class XUnityValidatorTests(unittest.TestCase):
 
         repo_root = Path(__file__).resolve().parents[2]
         glossary = json.loads(
-            (repo_root / "docs" / "glossary" / "glossary.json").read_text(encoding="utf-8")
+            (repo_root / "docs" / "glossary" / "rules.json").read_text(encoding="utf-8")
         )
         glossary_leak_regex = glossary["meta"]["placeholder"]["leak_regex"]
         self.assertEqual(validator.PLACEHOLDER_LEAK_RE.pattern, glossary_leak_regex)

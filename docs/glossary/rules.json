@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "role": "Authoritative localization, correction, and terminology source of truth for ImaterialC/PriconneRe-TL, with master_cdb_derived.db as structural source of truth and fallback.",
+    "updated_at": "2026-12-22",
+    "policy": {
+      "default_avatar_spelling": "Official Global spelling is the default for characters without an explicit entry in characters.json; collab characters follow their source franchise unless overridden.",
+      "long_vowels": "Explicit entries here (Kuuka, Kyouka, Yuuki, Ryuuji, Puukichi, Ouji-han, Otouto-kun) override macron and short-vowel conventions.",
+      "real_world_names": "Given-name-first with macrons for standard romanization where applicable, subject to explicit Ballot-approved entries and per-occurrence identity verification.",
+      "source_scope": "Never expand given-name-only or surname-only mentions into full names; preserve source stutters, deliberate misnamings, and layered honorifics."
+    },
+    "id_ranges": {
+      "character": [
+        1000,
+        1999
+      ],
+      "nickname_or_title": [
+        2000,
+        2999
+      ],
+      "guild": [
+        3000,
+        3999
+      ],
+      "term_or_location": [
+        4000,
+        4999
+      ],
+      "variant": [
+        5000,
+        5999
+      ]
+    },
+    "placeholder": {
+      "template": "[[G_{tag}_{id}]]",
+      "slotted_template": "[[G_{tag}_{id}:{slot}]]",
+      "regex": "\\[\\[G_(F|M|PL|IT|U)_(\\d{4,})(?::([a-z0-9_]+))?\\]\\]",
+      "leak_regex": "\\[\\[[Gg]_[^\\]]*\\]\\]|\\[\\[[Gg]_|(?<![A-Za-z0-9_])[Gg]_[A-Za-z]+_\\d{4,}(?::[A-Za-z0-9_]+)?(?![A-Za-z0-9_])",
+      "tags": [
+        "F",
+        "M",
+        "PL",
+        "IT",
+        "U"
+      ]
+    }
+  },
+  "guardrails": {
+    "forbidden_rhs_patterns": [
+      {
+        "id": "TL_NOTE_LEAK",
+        "pattern": "\\bTL\\s*Note\\s*:",
+        "reason": "Translator notes are forbidden inside XUAT values."
+      }
+    ],
+    "protected_contexts": [
+      "Do not normalize intentional stutters, comedic misnamings (e.g. ゾゾミノンノ君 = Zozominonno-kun), or layered honorifics (Kishi-dono-san, Yuni-chan-senpai, Lou-chan-san).",
+      "Do not convert bare 騎士 to Kishi outside verified personal address to Yuuki.",
+      "Do not match substrings inside longer words/names (モネ in アネモネ/モネちゃん, ネフィ in ネフィ＝ネラ, クリア in ゲームクリア/クエストクリア, ポポじい in ポポじいさん, 騎士さ in 騎士さん/騎士さま).",
+      "Do not generalize speaker-bound mutual nicknames (あーちゃん / なーちゃん only apply between Naana and Arachne).",
+      "Do not convert real-world 斜 / 角野斜 (Nana / Nana Kadono) to Naana, and do not expand short names (ネフィ, 空花, リーザ) to full names.",
+      "Protect るるいえ as the Cthulhu lore incantation R'lyeh, distinct from avatar-name ルルィ (Lului).",
+      "Protect ナビ妖精 as Navi Fairy and do not normalize its compound-line usage to Nebbia.",
+      "Protect skill/equipment Tear references in ドラゴンズティアー and フリージングティア from character-name matching.",
+      "Preserve intentional Ho-oh chants/jokes in N81-9.txt:10 and Ho-ouStories.txt:154.",
+      "Distinguish マナ as the game resource Mana from 千里真那 (Mana Senri), a real-world person.",
+      "Preserve the active search-alias contract in Other/unit_names.txt: legacy tokens Karyl, Kyoka, Kuka, Navi, Wyrm, and Rurui are required by IL-verified PriconneTLFixup.dll."
+    ]
+  }
+}

@@ -1,0 +1,1641 @@
+[
+  {
+    "id": 2001,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "主さま",
+    "aliases_jp": [
+      "主様"
+    ],
+    "en": "Aruji-sama",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "avoid": [
+      "My Lord",
+      "Sir"
+    ],
+    "speaker_hint": "Kokkoro",
+    "provenance": "Vol.II-A",
+    "notes": "Explicit spelling overrides default macron conventions; verify JP context before flagging generic Lord/Master.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2002,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士くん",
+    "aliases_jp": [
+      "騎士クン"
+    ],
+    "en": "Kishi-kun",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Knight-kun"
+    ],
+    "speaker_hint": "Yui, Hiyori, Eris, Aira and others",
+    "provenance": "Vol.II-A",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2003,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士さん",
+    "en": "Kishi-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Knight-san",
+      "Mr. Knight"
+    ],
+    "speaker_hint": "Tsumugi, Misora, Lind and others",
+    "provenance": "Vol.II-A",
+    "notes": "Preserve distinction between 騎士さん (Kishi-san) and ナイトさん (Naito-san).",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2004,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "弟くん",
+    "en": "Otouto-kun",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "speaker_hint": "Shizuru",
+    "provenance": "Vol.II-A",
+    "notes": "Explicit spelling overrides default macron conventions.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2005,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "王子はん",
+    "en": "Ouji-han",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "speaker_hint": "Maho",
+    "provenance": "Vol.II-A",
+    "notes": "Explicit spelling overrides default macron conventions.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2006,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "助手くん",
+    "en": "Assistant-kun",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Joshu-kun",
+      "Watson"
+    ],
+    "speaker_hint": "Kasumi",
+    "provenance": "Vol.II-A",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2007,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "へんたいふしんしゃさん",
+    "en": "Hentai Fushinsha-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Suspicious Creep",
+      "Suspicious Pervert",
+      "Perverted Suspicious Person-san"
+    ],
+    "speaker_hint": "Kyouka",
+    "provenance": "Vol.II-A",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2008,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "ヒデサイ",
+    "en": "Hide-sai",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Hidesai"
+    ],
+    "speaker_hint": "Suzuna",
+    "provenance": "Vol.II-A",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2009,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "ドSさん",
+    "en": "Do-S-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Mr. Sadist",
+      "Mr. Super-Sadist",
+      "Sadist-san"
+    ],
+    "speaker_hint": "Kuuka",
+    "provenance": "Vol.II-A",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2010,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "ナイトさん",
+    "en": "Naito-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Knight-san"
+    ],
+    "speaker_hint": "Croce",
+    "provenance": "Vol.II-A",
+    "notes": "Preserve distinction from 騎士さん (Kishi-san).",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2011,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "ヒーローさん",
+    "en": "Hero-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "avoid": [
+      "Mr. Hero"
+    ],
+    "speaker_hint": "Kururu",
+    "provenance": "Vol.II-A",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2012,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "ザコお兄さん",
+    "en": "Loser Onii-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "speaker_hint": "Fubuki",
+    "provenance": "Vol.II-A",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2013,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ペコ",
+    "en": "Peco",
+    "mode": "context_gated",
+    "allow_honorific_slot": true,
+    "jp_exclude": [
+      "ペコリーヌ",
+      "ペコペコ",
+      "ペコさん",
+      "ペコちゃん"
+    ],
+    "enforce": "error",
+    "avoid": [
+      "Peko"
+    ],
+    "provenance": "Vol.II-B",
+    "notes": "Preserve Peco-san / Peco-chan as distinct honorific forms.",
+    "entity_id": 1028,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2014,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ノウェム",
+    "en": "Noemu",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "enforce": "error",
+    "avoid": [
+      "Novem"
+    ],
+    "provenance": "Vol.II-B",
+    "entity_id": 1119,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2015,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ぷうきち",
+    "en": "Puukichi",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "enforce": "error",
+    "avoid": [
+      "Pukichi"
+    ],
+    "provenance": "Vol.II-B",
+    "target_hint": "Ayane's bear",
+    "gender": "M",
+    "pronoun": "he",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2016,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "バカナ姉",
+    "en": "Stupid Sister",
+    "enforce": "warning",
+    "avoid": [
+      "Bakana-nee"
+    ],
+    "speaker_hint": "Fubuki",
+    "provenance": "Vol.II-B",
+    "entity_id": 1135,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2017,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "姉貴",
+    "en": "Aneki",
+    "mode": "context_gated",
+    "allow_honorific_slot": true,
+    "provenance": "Vol.II-B",
+    "notes": "Older-sister address; do not blindly replace unrelated generic family words.",
+    "gender": "U",
+    "pronoun": "they",
+    "gender_status": "unverified"
+  },
+  {
+    "id": 2018,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "シュテッヒパルム",
+    "en": "Stechpalm",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "provenance": "Vol.II-B",
+    "entity_id": 1055,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2019,
+    "category": "nickname",
+    "subtype": "title",
+    "jp": "迷宮女王",
+    "en": "Queen Labyrinth",
+    "enforce": "error",
+    "avoid": [
+      "Labyrinth Queen"
+    ],
+    "provenance": "Vol.II-B",
+    "entity_id": 1030,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2020,
+    "category": "nickname",
+    "subtype": "title",
+    "jp": "誓約女君",
+    "en": "Regina Geas",
+    "provenance": "Vol.II-B",
+    "entity_id": 1032,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2021,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "オニギリちゃん",
+    "en": "Onigiri-chan",
+    "provenance": "Vol.II-B",
+    "notes": "Alter Maiden / Gourmet Guild wagon mascot; EN uses she/her or it interchangeably.",
+    "target_hint": "Mascot",
+    "gender": "U",
+    "pronoun": "it",
+    "gender_status": "unverified"
+  },
+  {
+    "id": 2022,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ノゾミン",
+    "en": "Nozomin",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "speaker_hint": "Fans / Nozomi",
+    "provenance": "Vol.II-C",
+    "entity_id": 1098,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2023,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ルイちゃん",
+    "en": "Lou-chan",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "avoid": [
+      "Rui-chan",
+      "Louis-chan",
+      "Rui",
+      "Louie"
+    ],
+    "speaker_hint": "Sono / Iroha",
+    "provenance": "Vol.II-C",
+    "notes": "Distinct identity from ルゥちゃん (Lou, Manaria); keep separate JP keys.",
+    "entity_id": 1132,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2024,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ルゥちゃん",
+    "en": "Lou-chan",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "jp_exclude": [
+      "ルゥちゃんさん"
+    ],
+    "enforce": "warning",
+    "avoid": [
+      "Luu-chan",
+      "Ruu-chan"
+    ],
+    "provenance": "Vol.II-C",
+    "notes": "Distinct identity from ルイちゃん (Louise Marie).",
+    "entity_id": 1015,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2025,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "アユアユ",
+    "en": "Ayu-Ayu",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "enforce": "error",
+    "avoid": [
+      "AyuAyu",
+      "Ayuu Ayuu",
+      "Ayu ayuu"
+    ],
+    "speaker_hint": "Inori",
+    "provenance": "Vol.II-C",
+    "entity_id": 1050,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2026,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "カヤぴぃ",
+    "en": "Kaya-pii",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "enforce": "error",
+    "avoid": [
+      "Kayapii",
+      "Kaya-P",
+      "Kaya-pi"
+    ],
+    "speaker_hint": "Inori",
+    "provenance": "Vol.II-C",
+    "entity_id": 1068,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2027,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "シオリン",
+    "aliases_jp": [
+      "しおりん"
+    ],
+    "en": "Shiorin",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "speaker_hint": "Hatsune",
+    "provenance": "Vol.II-C",
+    "entity_id": 1079,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2028,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "シオシオ",
+    "en": "Shio-shio",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "enforce": "error",
+    "avoid": [
+      "Shioshio",
+      "Shishio"
+    ],
+    "speaker_hint": "Mahiru",
+    "provenance": "Vol.II-C",
+    "entity_id": 1079,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2029,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "リンリン",
+    "en": "Rin-rin",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "enforce": "error",
+    "avoid": [
+      "Rinrin"
+    ],
+    "speaker_hint": "Mahiru",
+    "provenance": "Vol.II-C",
+    "entity_id": 1130,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2030,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "リマリマ",
+    "en": "Lima-lima",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "enforce": "error",
+    "avoid": [
+      "Rimarima",
+      "Rima-rima",
+      "Lima-Lima"
+    ],
+    "speaker_hint": "Mahiru",
+    "provenance": "Vol.II-C",
+    "entity_id": 1024,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2031,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "パイセン",
+    "en": "Paisen",
+    "provenance": "Vol.II-C",
+    "entity_id": 1033,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2032,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ユニちゃん先輩",
+    "en": "Yuni-chan-senpai",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Yuni-chan's senior"
+    ],
+    "speaker_hint": "Chieru",
+    "provenance": "Vol.II-C",
+    "entity_id": 1033,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2033,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ホムちゃん",
+    "en": "Homu-chan",
+    "mode": "context_gated",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Hom-chan"
+    ],
+    "speaker_hint": "Iroha",
+    "provenance": "Vol.II-C",
+    "target_hint": "Homunculus",
+    "gender": "U",
+    "pronoun": "they",
+    "gender_status": "unverified",
+    "notes": "Iroha's nickname for Homun-Homun (ホムンホムン, EventStory_5204); context-gated."
+  },
+  {
+    "id": 2034,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ヤマ姉",
+    "en": "Yama-nee",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "enforce": "error",
+    "avoid": [
+      "Yamane",
+      "Yama-sis"
+    ],
+    "speaker_hint": "Fubuki",
+    "provenance": "Vol.II-C",
+    "entity_id": 1122,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2035,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ムダ毛ワニ",
+    "en": "Scruffy Croc",
+    "jp_exclude": [
+      "ハイパームダ毛ワニ"
+    ],
+    "enforce": "error",
+    "avoid": [
+      "Hairy Croc",
+      "Useless Crocodile"
+    ],
+    "speaker_hint": "Fubuki",
+    "provenance": "Vol.II-C",
+    "target_hint": "Mad Joe",
+    "gender": "M",
+    "pronoun": "he",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2036,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "むっつりメイデン",
+    "en": "Closet-Perv Maiden",
+    "enforce": "error",
+    "avoid": [
+      "Deviant Damsel",
+      "Sulky Maiden"
+    ],
+    "speaker_hint": "Kariza",
+    "provenance": "Vol.II-C",
+    "notes": "Contextual Alter Maiden teasing reference; do not apply to unrelated dialogue.",
+    "entity_id": 1005,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2037,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "カガミ様",
+    "en": "Kagami-sama",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Mr. Kagami"
+    ],
+    "speaker_hint": "Fans",
+    "provenance": "Vol.II-C",
+    "target_hint": "Kagami",
+    "gender": "M",
+    "pronoun": "he",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2038,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "カリザきゅん",
+    "en": "Kariza-kyun",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Kariza-kun"
+    ],
+    "provenance": "Vol.II-C",
+    "entity_id": 1037,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2039,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ダイコンさん",
+    "en": "Daikon-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "provenance": "Vol.II-C",
+    "notes": "Deliberate name joke directed at Daigo.",
+    "target_hint": "Daigo",
+    "gender": "M",
+    "pronoun": "he",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2040,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士きゅん",
+    "en": "Kishi-kyun",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Knight-kyun"
+    ],
+    "speaker_hint": "Nea",
+    "provenance": "Vol.II-D",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2041,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士くーん",
+    "aliases_jp": [
+      "騎士クーン"
+    ],
+    "en": "Kishi-kuuun",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "provenance": "Vol.II-D",
+    "notes": "Retain approved expressive elongation.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2042,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士殿",
+    "en": "Kishi-dono",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "jp_exclude": [
+      "騎士殿さん",
+      "騎士殿さーん",
+      "騎士殿さ～ん",
+      "騎士殿さ〜ん"
+    ],
+    "enforce": "warning",
+    "avoid": [
+      "Lord Knight",
+      "Lord Kishi",
+      "Mr. Kishi-dono"
+    ],
+    "speaker_hint": "Nephi Nela and others",
+    "provenance": "Vol.II-D",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2043,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士さーん",
+    "aliases_jp": [
+      "騎士さ～ん",
+      "騎士さ〜ん"
+    ],
+    "en": "Kishi-saaan",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "avoid": [
+      "Knight-saaan"
+    ],
+    "provenance": "Vol.II-D",
+    "notes": "Retain approved expressive elongation.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2044,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士さま",
+    "aliases_jp": [
+      "騎士様"
+    ],
+    "en": "Kishi-sama",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "avoid": [
+      "Lord Knight",
+      "noble knight"
+    ],
+    "speaker_hint": "Arachne, Aglaia, Violet and others",
+    "provenance": "Vol.II-D",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2045,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士さ",
+    "en": "Kishi-sa",
+    "mode": "context_gated",
+    "allow_honorific_slot": false,
+    "jp_exclude": [
+      "騎士さん",
+      "騎士さま",
+      "騎士様",
+      "騎士さーん",
+      "騎士さ～ん",
+      "騎士さ〜ん"
+    ],
+    "speaker_hint": "Yukino",
+    "provenance": "Vol.II-D",
+    "notes": "Verify short-form context even after excluding longer forms.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2046,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士氏",
+    "en": "Kishi-shi",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Master Knight",
+      "Kishishi",
+      "Mr. Knight"
+    ],
+    "speaker_hint": "Grace",
+    "provenance": "Vol.II-D",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2047,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士ちゃん",
+    "en": "Kishi-chan",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Knight-chan"
+    ],
+    "speaker_hint": "Naana",
+    "provenance": "Vol.II-D",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2048,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士殿さん",
+    "aliases_jp": [
+      "騎士殿さ～ん",
+      "騎士殿さーん",
+      "騎士殿さ〜ん"
+    ],
+    "en": "Kishi-dono-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Lord Kishi-san",
+      "Lord Knight-san"
+    ],
+    "speaker_hint": "Mia (ミーア)",
+    "provenance": "Vol.II-D",
+    "notes": "Preserve approved double honorific.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2049,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士しゃん",
+    "en": "Kishi-shan",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Knight-shan"
+    ],
+    "speaker_hint": "Lului",
+    "provenance": "Vol.II-D",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2050,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士公",
+    "en": "Little-Kishi",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "avoid": [
+      "Brat Knight",
+      "Kishi-kō",
+      "Sir Knight"
+    ],
+    "speaker_hint": "Satsuki, Gold Ship",
+    "provenance": "Vol.II-D",
+    "notes": "Approved for Satsuki and Gold Ship; do not generalize to unverified speakers.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2051,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士のひと",
+    "en": "Kishi-Person",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "avoid": [
+      "Knight guy",
+      "Person-Kishi"
+    ],
+    "speaker_hint": "Anemone (and verified uses)",
+    "provenance": "Vol.II-D",
+    "notes": "The Wyrm bond-file speaker remains unconfirmed.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2052,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "騎士",
+    "en": "Kishi",
+    "mode": "context_gated",
+    "allow_honorific_slot": false,
+    "speaker_hint": "Lyrael and others (personal address only)",
+    "provenance": "Vol.II-D",
+    "notes": "Personal address to protagonist ONLY; never convert generic knight, ranks, guilds, or classes.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2053,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "モネ",
+    "en": "Mone",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "jp_exclude": [
+      "アネモネ",
+      "モネちゃん"
+    ],
+    "provenance": "Vol.II-E",
+    "entity_id": 1048,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2054,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "モネちゃん",
+    "en": "Mone-chan",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "provenance": "Vol.II-E",
+    "entity_id": 1048,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2055,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ネラちゃん",
+    "en": "Nella-chan",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Nela-chan"
+    ],
+    "provenance": "Vol.II-E",
+    "notes": "Explicit nickname exception; full name remains Nephi Nela.",
+    "entity_id": 1013,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2056,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ほーちゃん",
+    "en": "Ho-chan",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Ho-oh-chan"
+    ],
+    "provenance": "Vol.II-E",
+    "entity_id": 1014,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2057,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ちえるん",
+    "en": "Chierun",
+    "mode": "auto",
+    "allow_honorific_slot": true,
+    "enforce": "error",
+    "avoid": [
+      "Cheeru"
+    ],
+    "provenance": "Vol.II-E",
+    "notes": "Distinct from elongated catchphrase ちぇるーん = Chierun~.",
+    "entity_id": 1034,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2058,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ポポじい",
+    "en": "Grandpa Popo",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "jp_exclude": [
+      "ポポじいさん",
+      "ポポおじいさん"
+    ],
+    "enforce": "error",
+    "avoid": [
+      "Uncle Popo",
+      "Gramps Popo",
+      "Pops"
+    ],
+    "provenance": "Vol.II-E",
+    "notes": "Exclude longer ポポじいさん. Pops is source-key-scoped to ポポじい only.",
+    "target_hint": "Popo",
+    "gender": "M",
+    "pronoun": "he",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2059,
+    "category": "nickname",
+    "subtype": "title",
+    "jp": "歩く竜巻",
+    "en": "Living Storm",
+    "enforce": "error",
+    "avoid": [
+      "Walking tornadoes"
+    ],
+    "provenance": "Vol.II-E",
+    "entity_id": 1055,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2060,
+    "category": "nickname",
+    "subtype": "title",
+    "jp": "金色の疾風",
+    "en": "Golden Gale",
+    "avoid": [
+      "golden gust of wind"
+    ],
+    "provenance": "Vol.II-E",
+    "entity_id": 1035,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2061,
+    "category": "nickname",
+    "subtype": "title",
+    "jp": "鋼の聖女",
+    "en": "Steel Saint",
+    "provenance": "Vol.II-E",
+    "target_hint": "Sister Maria",
+    "gender": "F",
+    "pronoun": "she",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2062,
+    "category": "nickname",
+    "subtype": "title",
+    "jp": "水流のレビアタン",
+    "en": "Leviathan of the Water Current",
+    "provenance": "Vol.II-E",
+    "entity_id": 1088,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2063,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ゾゾミノンノ君",
+    "en": "Zozominonno-kun",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "speaker_hint": "Yuni",
+    "provenance": "Vol.II-E",
+    "notes": "Preserve deliberate comedic misnaming; do not normalize to Nozomin.",
+    "entity_id": 1098,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2064,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ルゥちゃんさん",
+    "en": "Lou-chan-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "provenance": "Vol.II-E",
+    "notes": "Retain layered honorific; refers to Lou (Manaria), not Louise Marie.",
+    "entity_id": 1015,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2065,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "なーちゃん",
+    "en": "Na-chan",
+    "mode": "context_gated",
+    "allow_honorific_slot": false,
+    "avoid": [
+      "Naa-chan"
+    ],
+    "speaker_hint": "Arachne",
+    "provenance": "Vol.II-E",
+    "notes": "Only for Arachne addressing Naana; do not generalize across other characters.",
+    "entity_id": 1016,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2066,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "あーちゃん",
+    "en": "A-chan",
+    "mode": "context_gated",
+    "allow_honorific_slot": false,
+    "avoid": [
+      "Aa-chan"
+    ],
+    "speaker_hint": "Naana",
+    "provenance": "Vol.II-E",
+    "notes": "Only for Naana addressing Arachne; do not generalize across other characters.",
+    "entity_id": 1051,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2067,
+    "category": "nickname",
+    "subtype": "kinship",
+    "jp": "お兄ちゃん",
+    "aliases_jp": [
+      "おにいちゃん"
+    ],
+    "en": "Onii-chan",
+    "enforce": "warning",
+    "avoid": [
+      "Big Brother",
+      "Big Bro",
+      "Bro",
+      "Oniichan"
+    ],
+    "speaker_hint": "Rino / Mimi / others",
+    "provenance": "Fan-TL",
+    "notes": "Preserve romaji in vocative address; exclude descriptive biological-brother contexts and official episode titles.",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2068,
+    "category": "nickname",
+    "subtype": "kinship",
+    "jp": "お姉ちゃん",
+    "en": "Onee-chan",
+    "speaker_hint": "Shizuru (self-reference) / others",
+    "provenance": "Fan-TL",
+    "notes": "Shizuru frequently refers to herself in third person as Onee-chan.",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2069,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "お嬢様",
+    "en": "Ojou-sama",
+    "speaker_hint": "Suzume",
+    "provenance": "Fan-TL",
+    "notes": "Preserve devoted maid register (alt: Milady where established).",
+    "entity_id": 1078,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2070,
+    "category": "nickname",
+    "subtype": "catchphrase",
+    "jp": "やばいですね☆",
+    "en": "Yabai desu ne☆ / That's crazy, isn't it☆",
+    "speaker_hint": "Pecorine",
+    "provenance": "Fan-TL",
+    "notes": "Always keep the ☆ symbol.",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2071,
+    "category": "nickname",
+    "subtype": "catchphrase",
+    "jp": "ちぇるーん",
+    "en": "Chierun~",
+    "enforce": "error",
+    "avoid": [
+      "Chelloon"
+    ],
+    "speaker_hint": "Chieru",
+    "provenance": "Fan-TL",
+    "notes": "Signature Chieru catchphrase.",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2072,
+    "category": "nickname",
+    "subtype": "catchphrase",
+    "jp": "ユニちゃんズ",
+    "en": "Yuni-chan's",
+    "enforce": "error",
+    "avoid": [
+      "Uni's"
+    ],
+    "speaker_hint": "Yuni",
+    "provenance": "Fan-TL",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2073,
+    "category": "nickname",
+    "subtype": "catchphrase",
+    "jp": "ごめんユイ",
+    "en": "Gomen Yui",
+    "speaker_hint": "Makoto / fandom meme",
+    "provenance": "Fan-TL",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2074,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "リザ公",
+    "en": "Liza",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Duchess Lisa"
+    ],
+    "speaker_hint": "Satsuki",
+    "provenance": "Audit-02",
+    "notes": "Satsuki's rough familiar address; never render 公 as Duchess.",
+    "entity_id": 1020,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2075,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "グレ公",
+    "en": "Gre",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Duchess Gre",
+      "Duchess Grace"
+    ],
+    "speaker_hint": "Satsuki",
+    "provenance": "Audit-02",
+    "notes": "Satsuki's rough shortened nickname for Grace; never render 公 as Duchess.",
+    "entity_id": 1071,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2076,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "馬ボーン",
+    "en": "Lowborn",
+    "enforce": "warning",
+    "avoid": [
+      "Slave-born"
+    ],
+    "speaker_hint": "Kanon",
+    "provenance": "Audit-02",
+    "notes": "Default for Kanon's pun on 馬の骨. Preserve deliberate horse/bone wordplay contextually on Arc 3 Ch 6 Ep 1 and Quest N80-9; review Title.txt 終身名誉馬ボーン separately.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2077,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ポポじいさん",
+    "aliases_jp": [
+      "ポポおじいさん"
+    ],
+    "en": "Grandpa Popo",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "avoid": [
+      "Uncle Popo",
+      "Old man Popo",
+      "Popo grandpa"
+    ],
+    "provenance": "Audit-02",
+    "target_hint": "Popo",
+    "gender": "M",
+    "pronoun": "he",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2078,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "おじちゃん",
+    "en": "Uncle",
+    "enforce": "warning",
+    "avoid": [
+      "Mister"
+    ],
+    "speaker_hint": "Iroha",
+    "provenance": "Audit-02",
+    "notes": "Iroha's recurring joke pairing Yuuki with Aunt Sono; do not apply to unrelated generic NPCs.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2079,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ソノおばちゃん",
+    "en": "Aunt Sono",
+    "speaker_hint": "Iroha",
+    "provenance": "Audit-02",
+    "notes": "Consistent with Iroha calling Yuuki Uncle; do not generalize bare おばちゃん.",
+    "entity_id": 1088,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2080,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "ダーリン",
+    "en": "Darling",
+    "speaker_hint": "Louise Marie",
+    "provenance": "Audit-02",
+    "notes": "Louise Marie addressing Yuuki; exclude NPC couples and Nea's UB Slimy Darling♡.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2081,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ハイパームダ毛ワニ",
+    "en": "Hyper Scruffy Croc",
+    "enforce": "error",
+    "avoid": [
+      "Hyper-useless Crocodile"
+    ],
+    "speaker_hint": "Fubuki",
+    "provenance": "Audit-02",
+    "target_hint": "Mad Joe",
+    "gender": "M",
+    "pronoun": "he",
+    "gender_status": "verified"
+  },
+  {
+    "id": 2082,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ペコさん",
+    "en": "Peco-san",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "speaker_hint": "Yuuki, Hiyori, Miho (GuP) and others",
+    "provenance": "Audit-02",
+    "notes": "Preserve -san honorific per Ballot B.",
+    "entity_id": 1028,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2083,
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "ペコちゃん",
+    "en": "Peco-chan",
+    "mode": "auto",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "speaker_hint": "Nea, Naana and others",
+    "provenance": "Audit-02",
+    "notes": "Preserve -chan honorific per Ballot B.",
+    "entity_id": 1028,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2084,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "ショーグン",
+    "en": "Shogun",
+    "mode": "context_gated",
+    "allow_honorific_slot": false,
+    "jp_exclude": [
+      "ショーグン道中記"
+    ],
+    "speaker_hint": "Ninon",
+    "provenance": "Audit-02",
+    "notes": "Includes Yuuki Shogun role-play (ショーグン様 in NYMonikaStories.txt); excludes event title ショーグン道中記.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2085,
+    "category": "nickname",
+    "subtype": "kinship",
+    "jp": "にいちゃん",
+    "en": "Nii-chan",
+    "jp_exclude": [
+      "おにいちゃん"
+    ],
+    "enforce": "warning",
+    "avoid": [
+      "Big Bro",
+      "Bro",
+      "Big Brother"
+    ],
+    "speaker_hint": "Misogi and others",
+    "provenance": "Audit-02",
+    "notes": "Preserve romaji Nii-chan in vocative address; exclude descriptive biological-brother contexts.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2086,
+    "category": "nickname",
+    "subtype": "kinship",
+    "jp": "兄様",
+    "en": "Nii-sama",
+    "enforce": "warning",
+    "avoid": [
+      "Brother",
+      "Big Brother"
+    ],
+    "speaker_hint": "Lily",
+    "provenance": "Audit-02",
+    "notes": "Lily's formal address to Yuuki; preserve romaji Nii-sama.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2087,
+    "category": "nickname",
+    "subtype": "kinship",
+    "jp": "お兄さん",
+    "en": "Onii-san",
+    "jp_exclude": [
+      "ザコお兄さん"
+    ],
+    "enforce": "warning",
+    "avoid": [
+      "Big Brother",
+      "Big Bro",
+      "Bro"
+    ],
+    "speaker_hint": "Quria and others",
+    "provenance": "Audit-02",
+    "notes": "Preserve romaji Onii-san in vocative address; exclude descriptive family/stranger contexts.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2088,
+    "category": "nickname",
+    "subtype": "kinship",
+    "jp": "お兄",
+    "en": "Onii",
+    "jp_exclude": [
+      "お兄ちゃん",
+      "お兄さん",
+      "お兄様"
+    ],
+    "enforce": "warning",
+    "avoid": [
+      "Big Bro",
+      "Bro",
+      "Big Brother"
+    ],
+    "speaker_hint": "Precia",
+    "provenance": "Audit-02",
+    "notes": "Precia's short vocative address; do not expand to Onii-chan or Onii-san.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2089,
+    "category": "nickname",
+    "jp": "星獣王",
+    "en": "Star Beast King",
+    "entity_id": 1158,
+    "surface_role": "nickname",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-H",
+    "notes": "Nova's (1158) title/epithet in Arc 4; prompt_only."
+  },
+  {
+    "id": 2090,
+    "category": "nickname",
+    "jp": "レディ・アラクネ",
+    "en": "Lady Arachne",
+    "entity_id": 1051,
+    "surface_role": "nickname",
+    "mode": "auto",
+    "enforce": "error",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Lady Aracne"
+    ]
+  },
+  {
+    "id": 2091,
+    "category": "nickname",
+    "jp": "魔蜘",
+    "en": "Demon Spider",
+    "entity_id": 1051,
+    "surface_role": "nickname",
+    "mode": "prompt_only",
+    "enforce": "error",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Magic Spider",
+      "Witch Spider",
+      "Maspider"
+    ],
+    "notes": "Lady Arachne's (1051) Six Calamities epithet; prompt_only."
+  },
+  {
+    "id": 2092,
+    "category": "nickname",
+    "jp": "獄蜂",
+    "en": "Prison Bee",
+    "entity_id": 1121,
+    "surface_role": "nickname",
+    "mode": "prompt_only",
+    "enforce": "error",
+    "provenance": "Ballot-H",
+    "avoid": [
+      "Hellish Bee",
+      "hell-bee"
+    ],
+    "notes": "Melissa's (1121) Six Calamities epithet; prompt_only."
+  },
+  {
+    "id": 2093,
+    "category": "nickname",
+    "jp": "クロさん",
+    "en": "Cro-san",
+    "entity_id": 1074,
+    "surface_role": "nickname",
+    "mode": "context_gated",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Context-gated nickname for Croce (1074); requires active entity context."
+  },
+  {
+    "id": 2094,
+    "category": "nickname",
+    "jp": "ゴルシ",
+    "en": "Golshi",
+    "entity_id": 1075,
+    "surface_role": "nickname",
+    "mode": "context_gated",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "allow_honorific_slot": true,
+    "notes": "Context-gated nickname for Gold Ship (1075); requires active entity context."
+  },
+  {
+    "id": 2095,
+    "category": "nickname",
+    "jp": "タクト",
+    "en": "Tact",
+    "entity_id": 1092,
+    "surface_role": "nickname",
+    "mode": "context_gated",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "allow_honorific_slot": true,
+    "notes": "Context-gated nickname for Daring Tact (1092); context-gated to avoid generic word collisions."
+  },
+  {
+    "id": 2096,
+    "category": "nickname",
+    "jp": "アイさん",
+    "en": "Ai-san",
+    "entity_id": 1056,
+    "surface_role": "nickname",
+    "mode": "context_gated",
+    "enforce": "advisory",
+    "provenance": "Ballot-H",
+    "notes": "Never add bare アイ as an alias."
+  },
+  {
+    "id": 2097,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "ヒーロー",
+    "en": "Hero",
+    "mode": "prompt_only",
+    "speaker_hint": "Tia",
+    "notes": "Direct address by Tia only. Do not add a suffix or shorten ヒーローさん. Exclude generic heroes.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2098,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "シグルド",
+    "en": "Sigurd",
+    "mode": "prompt_only",
+    "speaker_hint": "Anna",
+    "notes": "When Stechpalm addresses Yuuki in character. Do not replace his actual name or unrelated names.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  },
+  {
+    "id": 2099,
+    "category": "nickname",
+    "subtype": "protagonist_nickname",
+    "jp": "あんちゃん",
+    "en": "An-chan",
+    "mode": "prompt_only",
+    "speaker_hint": "Mahiru",
+    "notes": "Familiar address to Yuuki only. Exclude generic family references and unrelated speakers.",
+    "entity_id": 1026,
+    "surface_role": "nickname"
+  }
+]

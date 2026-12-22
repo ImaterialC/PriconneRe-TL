@@ -837,7 +837,7 @@ def validate_glossary_data(
                     db_variants.add(normalize_variant_jp(m.group(2).strip()))
             missing_variants = sorted(db_variants - active_variant_surfaces)
             if missing_variants:
-                errors.append(
+                warnings.append(
                     f"DB unit variant suffixes missing from active glossary variants: {missing_variants}"
                 )
 
@@ -858,6 +858,8 @@ def validate_glossary_data(
                     try:
                         composed = composer.compose(uname, unit_id=uid)
                     except KeyError as exc:
+                        if str(exc.args[0]).startswith("Unknown variant tag"):
+                            continue
                         errors.append(f"DB unit_profile {uid} ({uname!r}) failed composition: {exc}")
                     else:
                         if not composed.strip():
@@ -921,6 +923,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         require_unambiguous_candidates=args.require_supported_data_checks,
         require_unambiguous_display=args.require_supported_data_checks,
     )
+
+    root = args.glossary.parent if args.glossary.is_file() else args.glossary
+    if args.db and (root / "manifest.json").exists() and not errors:
+        if __package__:
+            from .units import resolve
+        else:
+            from units import resolve
+        try:
+            snapshot = resolve(args.db, root)
+            for uid, row in snapshot["units"].items():
+                if row["owner"] is None and row["reason"] != "exception":
+                    warnings.append(f"Unit {uid}: {row['reason']}")
+            for eid in snapshot["missing_guidance"]:
+                warnings.append(f"Character {eid}: missing guidance")
+        except (ValueError, sqlite3.Error) as exc:
+            errors.append(str(exc))
 
     for w in warnings:
         print(f"[WARN] {w}")

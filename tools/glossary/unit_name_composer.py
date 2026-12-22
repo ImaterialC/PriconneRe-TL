@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
-"""Deterministic unit_name composer from glossary.json v3 (never LLM-routed).
-
-Composes English display names from:
-  1. unit_overrides (exact 6-digit unit_id match, e.g., 112501 -> 'Rin (Deremas)')
-  2. non_playable_units (exact 6-digit unit_id match, e.g., 906802 -> 'Akira')
-  3. entries (category == 'character' + category == 'variant')
-"""
+"""Compose approved names without inferring a speaker."""
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
@@ -23,7 +16,7 @@ from typing import Any, Dict, Optional
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary"
 
-UNIT_VARIANT_RE = re.compile(r"^(.+?)[（(](.+)[）)]$")
+UNIT_VARIANT_RE = re.compile(r"^([^（）()]+)[（(]([^（）()]+)[）)]$")
 
 
 def normalize_jp_key(value: str) -> str:
@@ -75,6 +68,10 @@ class UnitNameComposer:
                 return str(self.non_playable_units[uid_key]["display_en"])
 
         raw = jp_unit_name.strip()
+        if normalize_jp_key(raw) in self.char_by_jp:
+            return self.char_by_jp[normalize_jp_key(raw)]
+        if ("（" in raw or "）" in raw) and ("(" in raw or ")" in raw):
+            raise KeyError(f"Mixed parentheses: {raw!r}")
         m = UNIT_VARIANT_RE.match(raw)
         if m:
             base_jp, var_jp = m.group(1).strip(), m.group(2).strip()
@@ -86,7 +83,4 @@ class UnitNameComposer:
                 raise KeyError(f"Unknown variant tag in unit_name: {var_jp!r}")
             return f"{base_en} ({var_en})"
 
-        norm_raw = normalize_jp_key(raw)
-        if norm_raw in self.char_by_jp:
-            return self.char_by_jp[norm_raw]
         raise KeyError(f"Unknown unit_name: {raw!r}")
