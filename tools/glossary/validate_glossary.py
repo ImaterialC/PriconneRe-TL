@@ -272,6 +272,93 @@ def validate_display_conflicts(data: Dict[str, Any]) -> List[str]:
     return errors
 
 
+def validate_voice_wording(data: Dict[str, Any], warnings: List[str]) -> List[str]:
+    """Check voice mirrors against active lexical entries, never the reverse."""
+    errors: List[str] = []
+    by_surface: Dict[str, List[Dict[str, Any]]] = {}
+    named: Dict[str, List[Dict[str, Any]]] = {}
+    names: Dict[int, str] = {}
+    avoid: List[Tuple[int, re.Pattern]] = []
+    for entry in data["entries"]:
+        if entry.get("status", "active") != "active":
+            continue
+        category = entry["category"]
+        if category == "character" and "entity_id" not in entry:
+            names[entry["id"]] = entry["en"]
+        if category in ("guild", "term", "nickname"):
+            for word in entry.get("avoid", []) or []:
+                if not isinstance(word, str) or not word:
+                    continue
+                flags = 0 if category == "nickname" else re.I
+                pattern = re.compile(r"(?<![\w-])" + re.escape(word) + r"(?![\w-])", flags)
+                avoid.append((entry["id"], pattern))
+        if category != "nickname":
+            continue
+        aliases = entry.get("aliases_jp", [])
+        if not isinstance(aliases, list) or not all(isinstance(x, str) for x in aliases):
+            errors.append(f"Entry {entry['id']}: expected a list of JP aliases.")
+            continue
+        for jp in [entry["jp"], *aliases]:
+            by_surface.setdefault(jp, []).append(entry)
+        # Only explicit speaker names for protagonist addresses. Hints do
+        # not authorize matching, and "others" never becomes a speaker.
+        if entry.get("subtype") in ("protagonist_nickname", "kinship") and entry.get("entity_id") == 1026:
+            hint = entry.get("speaker_hint", "")
+            if not isinstance(hint, str):
+                errors.append(f"Entry {entry['id']}: expected a speaker_hint string.")
+                continue
+            hint = re.sub(r"\s*\([^)]*\)", "", hint)
+            for speaker in re.split(r",\s*| / | and ", hint):
+                if speaker and speaker != "others":
+                    named.setdefault(speaker, []).append(entry)
+
+    # A shorter and longer JP address can belong to different speakers.
+    # Check quoted examples separately because they can mention third parties.
+    addresses = {e["id"]: e for group in named.values() for e in group}
+    for voice in data["character_voices"]:
+        vid = voice["voice_id"]
+        calls = voice.get("calls_yuuki", "")
+        guidance = voice.get("tl_guidance", "")
+        if not isinstance(calls, str) or not isinstance(guidance, str):
+            errors.append(f"{vid}: calls_yuuki and tl_guidance must be strings.")
+            continue
+        # Compare entire surfaces, e.g. ヒーロー versus ヒーローさん.
+        matched: Set[int] = set()
+        for part in calls.split(" / "):
+            pair = re.fullmatch(r"(.+?) \(([^()]+)\)", part)
+            if not pair:
+                continue
+            en, jp = pair.groups()
+            choices = by_surface.get(jp, [])
+            if choices and not any(e["en"] == en for e in choices):
+                expected = ", ".join(f"{e['id']} {e['en']}" for e in choices)
+                errors.append(f"{vid}: calls_yuuki {part!r} conflicts with nickname {expected}.")
+            matched.update(e["id"] for e in choices if e["en"] == en)
+        for entry in named.get(names.get(voice["entity_id"], ""), []):
+            if entry["id"] not in matched:
+                errors.append(
+                    f"{vid}: calls_yuuki must mirror nickname {entry['id']} "
+                    f"as {entry['en']} ({entry['jp']}) or an approved JP alias."
+                )
+        # Names like Yuuki and Naana are valid even when listed as
+        # another character's avoid spelling. Do not ban them globally.
+        examples = "\n".join(re.findall("“([^”]*)”", guidance))
+        for eid in matched & addresses.keys():
+            jp = addresses[eid]["jp"]
+            for other, candidate in addresses.items():
+                if other in matched or candidate["en"] == addresses[eid]["en"]:
+                    continue
+                if jp.startswith(candidate["jp"]) or candidate["jp"].startswith(jp):
+                    token = re.escape(candidate["en"])
+                    if re.search(rf"(?<![\w-]){token}(?![\w-])", examples):
+                        warnings.append(f"{vid}: example uses nickname {other}, check against {eid}.")
+        for eid, pattern in avoid:
+            hit = pattern.search(examples)
+            if hit:
+                warnings.append(f"{vid}: dialogue example uses {hit.group()!r} discouraged by entry {eid}.")
+    return errors
+
+
 def validate_glossary_data(
     data: Dict[str, Any],
     schema: Optional[Dict[str, Any]] = None,
@@ -651,6 +738,9 @@ def validate_glossary_data(
                 re.compile(pat_obj["pattern"])
             except Exception as exc:
                 errors.append(f"guardrails.forbidden_rhs_patterns[{pat_obj.get('id')}]: invalid regex: {exc}")
+
+    if not errors:
+        errors.extend(validate_voice_wording(data, warnings))
 
     # This check is opt-in; frozen trusted validation retains its legacy
     # auto-only uniqueness rule and accepts the gated-conflict fixture.

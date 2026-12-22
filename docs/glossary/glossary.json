@@ -1628,7 +1628,7 @@
       "gender": "F",
       "pronoun": "she",
       "gender_status": "verified",
-      "self_ref_style": "third_person_name",
+      "self_ref_style": "mixed",
       "db_ref": {
         "base_unit_id": 104901
       },
@@ -4494,7 +4494,10 @@
       "en": "Caon",
       "gender": "N",
       "pronoun": "it",
-      "gender_status": "verified"
+      "gender_status": "verified",
+      "avoid": [
+        "Kaon"
+      ]
     },
     {
       "id": 3009,
@@ -4724,7 +4727,10 @@
       "en": "Landosol",
       "gender": "N",
       "pronoun": "it",
-      "gender_status": "verified"
+      "gender_status": "verified",
+      "avoid": [
+        "Landsol"
+      ]
     },
     {
       "id": 4002,
@@ -6145,6 +6151,42 @@
       "notes": "Never add bare アイ as an alias."
     },
     {
+      "id": 2097,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "ヒーロー",
+      "en": "Hero",
+      "mode": "prompt_only",
+      "speaker_hint": "Tia",
+      "notes": "Direct address by Tia only. Do not add a suffix or shorten ヒーローさん. Exclude generic heroes.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2098,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "シグルド",
+      "en": "Sigurd",
+      "mode": "prompt_only",
+      "speaker_hint": "Anna",
+      "notes": "When Stechpalm addresses Yuuki in character. Do not replace his actual name or unrelated names.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
+      "id": 2099,
+      "category": "nickname",
+      "subtype": "protagonist_nickname",
+      "jp": "あんちゃん",
+      "en": "An-chan",
+      "mode": "prompt_only",
+      "speaker_hint": "Mahiru",
+      "notes": "Familiar address to Yuuki only. Exclude generic family references and unrelated speakers.",
+      "entity_id": 1026,
+      "surface_role": "nickname"
+    },
+    {
       "id": 4016,
       "category": "term",
       "jp": "六凶",
@@ -7064,10 +7106,10 @@
       "voice_id": "pecorine",
       "entity_id": 1028,
       "first_person_jp": [
-        "私",
-        "あたし"
+        "わたし",
+        "私"
       ],
-      "calls_yuuki": "Kishi-kun / Yuuki-kun",
+      "calls_yuuki": "{playername}-kun / You (あなた)",
       "speech_markers_jp": [
         "やばいですね",
         "〜ですわ",
@@ -7103,7 +7145,7 @@
         "あたし",
         "アタシ"
       ],
-      "calls_yuuki": "Anta / Yuuki",
+      "calls_yuuki": "You (あんた) / {playername}",
       "speech_markers_jp": [
         "あんた",
         "なによ",
@@ -7121,7 +7163,7 @@
         "わたし",
         "私"
       ],
-      "calls_yuuki": "Hentai Fushinsha-san / Anata",
+      "calls_yuuki": "Hentai Fushinsha-san (へんたいふしんしゃさん)",
       "speech_markers_jp": [
         "へんたいふしんしゃ",
         "〜ですの",
@@ -7191,10 +7233,9 @@
       "voice_id": "kaori",
       "entity_id": 1065,
       "first_person_jp": [
-        "うち",
-        "ウチ"
+        "私"
       ],
-      "calls_yuuki": "Kishi-kun / Anata",
+      "calls_yuuki": "{playername} / You (あんた)",
       "speech_markers_jp": [
         "〜さー",
         "なんくるないさ",
@@ -7211,7 +7252,7 @@
         "アタシ",
         "あたし"
       ],
-      "calls_yuuki": "Anta / Kishi-kun",
+      "calls_yuuki": "{playername} / You (おまえ)",
       "speech_markers_jp": [
         "〜っす",
         "〜だぜ",
@@ -7225,8 +7266,7 @@
       "voice_id": "kasumi",
       "entity_id": 1066,
       "first_person_jp": [
-        "ボク",
-        "僕"
+        "私"
       ],
       "calls_yuuki": "Assistant-kun (助手くん)",
       "speech_markers_jp": [
@@ -7245,7 +7285,7 @@
       "first_person_jp": [
         "あたし"
       ],
-      "calls_yuuki": "Anata / Kishi-kun",
+      "calls_yuuki": "{playername} / You (キミ)",
       "speech_markers_jp": [
         "〜にゃ",
         "〜にゃん",
@@ -7260,7 +7300,7 @@
       "first_person_jp": [
         "ワタシ"
       ],
-      "calls_yuuki": "Shogun",
+      "calls_yuuki": "Shogun (ショーグン)",
       "speech_markers_jp": [
         "デース",
         "マース",
@@ -7275,7 +7315,7 @@
       "voice_id": "suzuna",
       "entity_id": 1085,
       "first_person_jp": [
-        "アタイ",
+        "うち",
         "スズナ"
       ],
       "calls_yuuki": "Senpai / Hide-sai (ヒデサイ)",
@@ -7294,17 +7334,18 @@
       "voice_id": "anna",
       "entity_id": 1055,
       "first_person_jp": [
-        "我",
-        "われ"
+        "私",
+        "我"
       ],
-      "calls_yuuki": "You / Thou (汝) / Kishi",
+      "calls_yuuki": "Sigurd (シグルド) / Thou (汝)",
       "speech_markers_jp": [
         "我が",
         "疾風",
         "冥府",
         "ククク",
         "汝",
-        "封印"
+        "封印",
+        "シグルド"
       ],
       "tone": "Heavy chuunibyou with archaic, theatrical fantasy speech.",
       "tl_guidance": "汝 → thou/thee/thy. Drop the theatrics when flustered. “I am Annerose von Stechpalm! Men call me the Dark Princess of the Gale!”"
@@ -7313,10 +7354,10 @@
       "voice_id": "nanaka",
       "entity_id": 1094,
       "first_person_jp": [
-        "ボク",
+        "私",
         "ナナカ"
       ],
-      "calls_yuuki": "Kishi-kun / Anata",
+      "calls_yuuki": "{playername}-kun",
       "speech_markers_jp": [
         "ｗ",
         "草",
@@ -7354,7 +7395,7 @@
         "お姉ちゃん",
         "私"
       ],
-      "calls_yuuki": "Yuuki-kun / Otouto-kun (弟くん)",
+      "calls_yuuki": "{playername}-kun / Otouto-kun (弟くん)",
       "speech_markers_jp": [
         "お姉ちゃん",
         "弟くん",
@@ -7362,16 +7403,16 @@
         "ギュッ"
       ],
       "tone": "Warm, doting, intensely affectionate self-proclaimed 'Onee-chan'.",
-      "tl_guidance": "Keep Onee-chan for self and Otouto-kun for 弟くん. “Otouto-kun! Here comes Onee-chan to heeelp!”"
+      "tl_guidance": "Use I for 私 and Onee-chan for お姉ちゃん. “Otouto-kun! Here comes Onee-chan to heeelp!”"
     },
     {
       "voice_id": "rino",
       "entity_id": 1038,
       "first_person_jp": [
-        "リノ",
-        "わたし"
+        "私",
+        "リノ"
       ],
-      "calls_yuuki": "Onii-chan",
+      "calls_yuuki": "Onii-chan (お兄ちゃん)",
       "speech_markers_jp": [
         "お兄ちゃん",
         "えへへ",
@@ -7384,9 +7425,10 @@
       "voice_id": "chieru",
       "entity_id": 1034,
       "first_person_jp": [
-        "チエル"
+        "チエル",
+        "私"
       ],
-      "calls_yuuki": "Senpai",
+      "calls_yuuki": "{playername}-senpai",
       "speech_markers_jp": [
         "ちぇる",
         "チェル",
@@ -7400,11 +7442,10 @@
       "voice_id": "yuni",
       "entity_id": 1033,
       "first_person_jp": [
-        "私",
-        "ワタクシ",
+        "ぼく",
         "ユニ"
       ],
-      "calls_yuuki": "Kimi / Anata",
+      "calls_yuuki": "You (君) / {playername}-kun",
       "speech_markers_jp": [
         "〜ですな",
         "〜である",
@@ -7419,9 +7460,9 @@
       "voice_id": "chloe",
       "entity_id": 1035,
       "first_person_jp": [
-        "あたし"
+        "うち"
       ],
-      "calls_yuuki": "Anata / Kishi-kun",
+      "calls_yuuki": "You (あんた) / {playername}",
       "speech_markers_jp": [
         "だる",
         "マジか",
@@ -7438,7 +7479,7 @@
         "わたくし",
         "私"
       ],
-      "calls_yuuki": "Anata",
+      "calls_yuuki": "{playername}-sama / You (あなた)",
       "speech_markers_jp": [
         "おーっほっほ",
         "〜ですわ",
@@ -7452,10 +7493,10 @@
       "voice_id": "hatsune",
       "entity_id": 1099,
       "first_person_jp": [
-        "ハツネ",
-        "あたし"
+        "私",
+        "ハツネ"
       ],
-      "calls_yuuki": "Kishi-kun / Anata",
+      "calls_yuuki": "{playername}-kun / You (キミ)",
       "speech_markers_jp": [
         "キラ〜ン",
         "きらーん",
@@ -7469,10 +7510,9 @@
       "voice_id": "christina",
       "entity_id": 1032,
       "first_person_jp": [
-        "私",
-        "アタシ"
+        "ワタシ"
       ],
-      "calls_yuuki": "Boy (少年) / Kishi-kun",
+      "calls_yuuki": "Boy (少年) / {playername}-kun",
       "speech_markers_jp": [
         "少年",
         "面白い",
@@ -7486,9 +7526,9 @@
       "voice_id": "labyrista",
       "entity_id": 1030,
       "first_person_jp": [
-        "私"
+        "アタシ"
       ],
-      "calls_yuuki": "Yuuki-kun / Kishi-kun",
+      "calls_yuuki": "You (キミ) / {playername}-kun",
       "speech_markers_jp": [
         "クレープ",
         "〜だね",
@@ -7521,14 +7561,12 @@
       "voice_id": "kaiser_insight",
       "entity_id": 1041,
       "first_person_jp": [
-        "私",
-        "余"
+        "私"
       ],
-      "calls_yuuki": "Kishi-kun / Yuuki",
+      "calls_yuuki": "You (あなた) / {playername}-kun",
       "speech_markers_jp": [
-        "覇瞳皇帝",
-        "余は",
-        "愚かな"
+        "あなた",
+        "かしら"
       ],
       "tone": "Regal, imperious, theatrical, and calculating.",
       "tl_guidance": "Mana Senri, he/him. Arc 1 assumed Empress may override at runtime. Purr threats. “…Foolish child. Dance, then, to the witch's tune.”"
@@ -7548,16 +7586,15 @@
         "〜っ"
       ],
       "tone": "Gentle. Earnest qualification.",
-      "tl_guidance": "Hedge softly, then stand firm. Keep Onii-san. “Ever since I came to Landsol with you, Onii-san… I've felt it all the more.”"
+      "tl_guidance": "Hedge softly, then stand firm. Keep Onii-san. “Ever since I came to Landosol with you, Onii-san… I've felt it all the more.”"
     },
     {
       "voice_id": "riri",
       "entity_id": 1005,
       "first_person_jp": [
-        "わたくし",
-        "リリ"
+        "わたくし"
       ],
-      "calls_yuuki": "Nii-sama (兄様) / Kishi-sama (騎士様)",
+      "calls_yuuki": "Nii-sama (兄様) / {playername}-sama",
       "speech_markers_jp": [
         "〜ですわ",
         "〜ます",
@@ -7566,7 +7603,7 @@
         "どうか"
       ],
       "tone": "Refined. Polished backtracking.",
-      "tl_guidance": "Keep Riri for self-name. Backtrack in formal clauses. “…You are proceeding on foot, I see. No, of course you are…”"
+      "tl_guidance": "Use I for わたくし. Keep names in quotes or self-address. Backtrack formally. “…You are proceeding on foot, I see. No, of course you are…”"
     },
     {
       "voice_id": "wurm",
@@ -7636,16 +7673,15 @@
         "〜ですよ"
       ],
       "tone": "Bright. Politeness in overdrive.",
-      "tl_guidance": "Keep Kururu for self-name and Hero-san. Stammer politely. “O-of COURSE we'll have separate beds, thank you very much?!”"
+      "tl_guidance": "Keep Kururu for self-name. Stammer into frantic courtesy. “E-eek! Hero-san, are you angry?! Did I go and do something wrong again…?”"
     },
     {
       "voice_id": "tia",
       "entity_id": 1010,
       "first_person_jp": [
-        "あたし",
-        "ティア様"
+        "あたし"
       ],
-      "calls_yuuki": "You (あんた) / Hero-san (ヒーローさん)",
+      "calls_yuuki": "You (あんた) / Hero (ヒーロー)",
       "speech_markers_jp": [
         "〜ケド",
         "〜っしょ",
@@ -7655,7 +7691,7 @@
         "♡"
       ],
       "tone": "Cheeky. Swagger falters.",
-      "tl_guidance": "Keep Hero-san and Lady Tia. Stretch a boast, then stumble. “Weeell, I won't argue with the good-girl bit. But… but…”"
+      "tl_guidance": "Tease with bare ヒーロー. Keep Lady Tia in quoted ティアさま. “Go on, Hero. Squirm a little. I’ll just enjoy the show over tea♪”"
     },
     {
       "voice_id": "nebbia",
@@ -7992,7 +8028,7 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "You (あなた)",
+      "calls_yuuki": "Kishi-san (騎士さん) / You (あなた)",
       "speech_markers_jp": [
         "〜です",
         "〜ます",
@@ -8001,7 +8037,7 @@
         "レイ様"
       ],
       "tone": "Diligent. Partisan verdict.",
-      "tl_guidance": "Turn polite defence of Rei-sama into a personal pledge. “Whatever Rei-sama does is beyond reproach! I personally guarantee it!”"
+      "tl_guidance": "Soften a worry with polite reassurance. “I’m sure we’ll be fine with Kishi-san here. Still, I can’t help worrying…” Defend Rei-sama ardently."
     },
     {
       "voice_id": "kaya",
@@ -8104,14 +8140,14 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "{playername}-sama",
       "speech_markers_jp": [
         "ですわ",
         "でしょう",
         "ですね"
       ],
       "tone": "Devotional suspense.",
-      "tl_guidance": "Draw out the wait. Break off before the confession. “{player_name}-sama… Hee hee. At long, long last… my destined—”"
+      "tl_guidance": "Draw out the wait. Break off before the confession. “{playername}-sama… Hee hee. At long, long last… my destined—”"
     },
     {
       "voice_id": "tomo",
@@ -8161,8 +8197,10 @@
     {
       "voice_id": "precia",
       "entity_id": 1103,
-      "first_person_jp": [],
-      "calls_yuuki": "",
+      "first_person_jp": [
+        "わたし"
+      ],
+      "calls_yuuki": "Onii (お兄)",
       "speech_markers_jp": [],
       "tone": "Broken sense groups.",
       "tl_guidance": "Break the thought into short breath groups. “Made you. Worry. I'm… sorry.”"
@@ -8198,7 +8236,7 @@
       "exclude_unit_ids": [
         112501
       ],
-      "tl_guidance": "Give the bare answer. Trail off with though. “I'm with Kaon. These days I'm over at the farm, though.”"
+      "tl_guidance": "Give the bare answer. Trail off with though. “I'm with Caon. These days I'm on loan to Elizabeth Park, though.”"
     },
     {
       "voice_id": "chika",
@@ -8254,14 +8292,14 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "{playername}-san",
       "speech_markers_jp": [
         "ですね",
         "でしょう",
         "ですよ"
       ],
       "tone": "Quiet ritual introduction.",
-      "tl_guidance": "Confirm the name before quietly giving yours. “{player_name}-san, I take it. My name is Shinobu.”"
+      "tl_guidance": "Confirm the name before quietly giving yours. “{playername}-san, I take it. My name is Shinobu.”"
     },
     {
       "voice_id": "lyrael",
@@ -8269,7 +8307,7 @@
       "first_person_jp": [
         "わたし"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi (騎士)",
       "speech_markers_jp": [
         "ですね",
         "でしょう",
@@ -8299,7 +8337,7 @@
       "first_person_jp": [
         "ミソギ"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Nii-chan (にいちゃん)",
       "speech_markers_jp": [
         "だよ",
         "だよね",
@@ -8329,14 +8367,14 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "{playername}",
       "speech_markers_jp": [
         "じゃな",
         "かしら",
         "だわ"
       ],
       "tone": "Economical introduction.",
-      "tl_guidance": "Confirm, introduce, finish in three beats. “{player_name}, then. I'm Mifuyu. A pleasure.”"
+      "tl_guidance": "Confirm, introduce, finish in three beats. “{playername}, then. I'm Mifuyu. A pleasure.”"
     },
     {
       "voice_id": "lima",
@@ -8360,7 +8398,7 @@
       "first_person_jp": [
         "ミミ"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Onii-chan (お兄ちゃん)",
       "speech_markers_jp": [
         "だよ",
         "だもん",
@@ -8480,14 +8518,14 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "{playername}-kun",
       "speech_markers_jp": [
         "かしら",
         "じゃな",
         "だわ"
       ],
       "tone": "Protective teacher.",
-      "tl_guidance": "Explain the risk before a gentle order. “Monsters do come out this way, {player_name}-kun, so stay close…”"
+      "tl_guidance": "Explain the risk before a gentle order. “Monsters do come out this way, {playername}-kun, so stay close…”"
     },
     {
       "voice_id": "eris",
@@ -8495,7 +8533,7 @@
       "first_person_jp": [
         "わたし"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-kun (騎士くん)",
       "speech_markers_jp": [
         "だよ",
         "でしょう",
@@ -8510,7 +8548,7 @@
       "first_person_jp": [
         "わたし"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Naito-san (ナイトさん)",
       "speech_markers_jp": [
         "ですね",
         "ですよ",
@@ -8540,7 +8578,7 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-Person (騎士のひと)",
       "speech_markers_jp": [
         "ですね",
         "じゃな",
@@ -8555,7 +8593,7 @@
       "first_person_jp": [
         "わたくし"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-sama (騎士さま)",
       "speech_markers_jp": [
         "でしょう",
         "ですわ",
@@ -8570,7 +8608,7 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Darling (ダーリン)",
       "speech_markers_jp": [
         "じゃな",
         "だわ",
@@ -8585,7 +8623,7 @@
       "first_person_jp": [
         "アタシ"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-kyun (騎士きゅん)",
       "speech_markers_jp": [
         "だよ",
         "だよね",
@@ -8600,7 +8638,7 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-shi (騎士氏)",
       "speech_markers_jp": [
         "ですよ",
         "ですね",
@@ -8630,7 +8668,7 @@
       "first_person_jp": [
         "ぼく"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Loser Onii-san (ザコお兄さん)",
       "speech_markers_jp": [
         "だよ",
         "じゃな",
@@ -8660,7 +8698,7 @@
       "first_person_jp": [
         "わたし"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-san (騎士さん)",
       "speech_markers_jp": [
         "ですよ",
         "じゃな",
@@ -8734,7 +8772,7 @@
       "first_person_jp": [
         "あたし"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-kun (騎士くん)",
       "speech_markers_jp": [
         "だよ",
         "じゃな",
@@ -8778,7 +8816,7 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-san (騎士さん)",
       "speech_markers_jp": [
         "ですね",
         "じゃな",
@@ -8865,8 +8903,10 @@
     {
       "voice_id": "yukino",
       "entity_id": 1125,
-      "first_person_jp": [],
-      "calls_yuuki": "",
+      "first_person_jp": [
+        "あて"
+      ],
+      "calls_yuuki": "Kishi-sa (騎士さ)",
       "speech_markers_jp": [
         "だな",
         "だよ",
@@ -8896,7 +8936,7 @@
       "first_person_jp": [
         "イロハ"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Uncle (おじちゃん)",
       "speech_markers_jp": [
         "だよ",
         "じゃな",
@@ -8985,7 +9025,9 @@
     {
       "voice_id": "alshat",
       "entity_id": 1053,
-      "first_person_jp": [],
+      "first_person_jp": [
+        "ワタシ"
+      ],
       "calls_yuuki": "",
       "speech_markers_jp": [
         "ですよ",
@@ -9031,7 +9073,7 @@
       "first_person_jp": [
         "わたし"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-sama (騎士さま)",
       "speech_markers_jp": [
         "でしょう",
         "ですね",
@@ -9061,7 +9103,7 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-dono-san (騎士殿さん)",
       "speech_markers_jp": [
         "ですよ",
         "ですね",
@@ -9076,7 +9118,7 @@
       "first_person_jp": [
         "わたし"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-sama (騎士さま)",
       "speech_markers_jp": [
         "ですね",
         "ですよ",
@@ -9116,7 +9158,9 @@
     {
       "voice_id": "azold",
       "entity_id": 1047,
-      "first_person_jp": [],
+      "first_person_jp": [
+        "ワタクシ"
+      ],
       "calls_yuuki": "",
       "speech_markers_jp": [
         "でしょう",
@@ -9294,7 +9338,7 @@
       "first_person_jp": [
         "アタシ"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Little-Kishi (騎士公)",
       "speech_markers_jp": [
         "だよ",
         "じゃな",
@@ -9314,7 +9358,7 @@
         "じゃな"
       ],
       "tone": "Reported lore.",
-      "tl_guidance": "Frame the tale as something heard. “That upside-down tower, see, you can't ordinarily spy it by eye or by magic.”"
+      "tl_guidance": "Report the rumour conversationally. “That Reverse Tower, see, you can’t ordinarily spy it by eye or by magic.”"
     },
     {
       "voice_id": "masaki",
@@ -9350,7 +9394,7 @@
       "first_person_jp": [
         "私"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-san (騎士さん)",
       "speech_markers_jp": [
         "ですね",
         "ですよ",
@@ -9435,7 +9479,9 @@
     {
       "voice_id": "petelgeuse",
       "entity_id": 1138,
-      "first_person_jp": [],
+      "first_person_jp": [
+        "ワタシ"
+      ],
       "calls_yuuki": "",
       "speech_markers_jp": [],
       "tone": "Self-dramatizing alarm.",
@@ -9474,7 +9520,7 @@
       "first_person_jp": [
         "わし"
       ],
-      "calls_yuuki": "",
+      "calls_yuuki": "Kishi-dono (騎士殿)",
       "speech_markers_jp": [],
       "tone": "Grandfatherly formality.",
       "tl_guidance": "Use tender kinship with thou, thee, thy, hadst. “As thy grandfather, I'd be glad indeed to hear thou hadst found someone dear to thee.”"
@@ -9493,7 +9539,9 @@
     {
       "voice_id": "chiron",
       "entity_id": 1161,
-      "first_person_jp": [],
+      "first_person_jp": [
+        "私"
+      ],
       "calls_yuuki": "",
       "speech_markers_jp": [],
       "tone": "System correction.",
@@ -9510,12 +9558,14 @@
         "だよ"
       ],
       "tone": "Escalating spectacle.",
-      "tl_guidance": "Pile up spectacles in shouted noun phrases. “Racetracks all over Landsol! A showdown with ten-legged aliens!”"
+      "tl_guidance": "Pile up spectacles in shouted noun phrases. “Racetracks all over Landosol! A showdown with ten-legged aliens!”"
     },
     {
       "voice_id": "nova",
       "entity_id": 1158,
-      "first_person_jp": [],
+      "first_person_jp": [
+        "ワタシ"
+      ],
       "calls_yuuki": "",
       "speech_markers_jp": [],
       "tone": "Mechanical drawn-out taunt.",
