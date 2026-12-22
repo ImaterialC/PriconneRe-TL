@@ -1,22 +1,42 @@
 """One assignment. Keep the source and restoration ledger local to the caller."""
-from .catalog import ROOT, domains
+import json
+from pathlib import Path
+from collections import Counter
+
+from .catalog import ROOT, rule_view
+from .validate_glossary import validate_candidate_conflicts, validate_display_conflicts
 from .glossary_placeholder import GlossaryPlaceholderEngine, PROTECTED_SPAN_RE
 
 
 class Assignment:
     def __init__(self, root=ROOT, snapshot=None):
-        self.engine = GlossaryPlaceholderEngine.from_file(root)
-        self.people = {r["id"]: r for r in domains("characters", root=root)["characters"]
-                       if "entity_id" not in r and r.get("status", "active") == "active"}
+        if not (Path(root) / "manifest.json").is_file():
+            raise ValueError("Expected a native v4 glossary directory")
+        data = rule_view(root)
+        conflicts = validate_candidate_conflicts(data) + validate_display_conflicts(data)
+        if conflicts:
+            raise ValueError(conflicts[0])
+        self.engine = GlossaryPlaceholderEngine(data)
+        self.people = {r["id"]: r for r in self.engine.active_entries
+                       if r["category"] == "character" and "entity_id" not in r}
+        self.voices = {r["entity_id"]: r for r in data["character_voices"]}
         self.snapshot = snapshot
         self.gaps = {}
         self.original = {}
+        self.line_keys = set()
         self.prompt = {"lines": {}, "speakers": {}, "terms": {}, "tokens": {}}
+
+    def payload(self):
+        """Compact JSON for the worker, excluding private audit data and unused sections."""
+        return json.dumps({k: v for k, v in self.prompt.items() if v},
+                          ensure_ascii=False, separators=(",", ":"))
 
     def add(self, line_id, source, *, speaker=None, unit=None, comment_target=None,
             confirmed_mentions=(), context="dialogue"):
         """Supply only independently confirmed attribution. Regex keys stay outside translation."""
-        if line_id in self.original:
+        if not isinstance(line_id, (str, int)) or isinstance(line_id, bool):
+            raise ValueError("Expected a string or integer line ID")
+        if line_id in self.original or str(line_id) in self.line_keys:
             raise ValueError("Duplicate line ID")
         if source.startswith(("r:", "sr:")):
             return
@@ -30,6 +50,8 @@ class Assignment:
             if comment_target:
                 member = self.snapshot["comment_members"].get(str(unit), {}).get(str(comment_target))
                 if member is None:
+                    if not self.people.get(owner, {}).get("members"):
+                        owner = None
                     self.gaps[("target", unit, comment_target)] = "unconfirmed member"
                 else:
                     owner = member
@@ -46,12 +68,12 @@ class Assignment:
             elif context == "dialogue":
                 profile = {"en": person["en"]}
                 if not person.get("members"):
-                    if "voice" not in person:
+                    if speaker not in self.voices:
                         self.gaps[("character", speaker)] = "missing guidance"
                     for key in ("pronoun", "self_ref_style"):
                         if person.get(key):
                             profile[key] = person[key]
-                    voice = person.get("voice", {})
+                    voice = self.voices.get(speaker, {})
                     for key in ("tone", "calls_yuuki", "tl_guidance"):
                         if voice.get(key):
                             profile[key] = voice[key]
@@ -59,6 +81,7 @@ class Assignment:
         sub = self.engine.substitute(source, context=context,
                                      active_entity_ids=set(confirmed_mentions))
         cautions = sub.unconfirmed
+        self.line_keys.add(str(line_id))
         self.original[line_id] = source, speaker, context, sub, cautions
         line = {"text": sub.masked_jp}
         if speaker and context == "dialogue":
@@ -81,6 +104,10 @@ class Assignment:
         report = self.engine.verify_and_restore(
             value, sub.ledger, context=context, speaker_id=speaker,
             active_unmasked_terms=sub.active_unmasked_terms, stutter_skips=sub.stutter_skips)
+        if context in ("ui", "profile", "unit_name"):
+            expected = Counter(item.token for item in sub.ledger)
+            if any(value.count(token) != count for token, count in expected.items()):
+                return {"line": line_id, "hold": "structured token count changed"}
         if report.hard_errors:
             return {"line": line_id, "hold": report.hard_errors}
         if PROTECTED_SPAN_RE.findall(source) != PROTECTED_SPAN_RE.findall(report.restored_en):

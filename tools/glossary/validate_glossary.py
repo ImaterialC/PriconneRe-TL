@@ -675,8 +675,13 @@ def validate_glossary_data(
             if not isinstance(entry["members"], list):
                 errors.append(f"Entry {eid}: members must be a list of integer IDs.")
             else:
+                if len({mid for mid in entry["members"] if _is_entry_id(mid)}) != len(entry["members"]):
+                    errors.append(f"Entry {eid}: duplicate or invalid group members")
                 for mid in entry["members"]:
-                    if not _is_entry_id(mid) or mid not in by_id or "entity_id" in by_id[mid]:
+                    if not _is_entry_id(mid) or mid not in by_id or (
+                        "entity_id" in by_id[mid] or "members" in by_id[mid]
+                        or by_id[mid]["category"] != "character"
+                    ):
                         errors.append(f"Entry {eid}: members contains invalid/non-canonical id {mid!r}")
                     elif status == "active":
                         active_ref_targets.add(mid)
@@ -761,7 +766,7 @@ def validate_glossary_data(
         if not db_path.exists():
             errors.append(f"DB path not found: {db_path}")
         else:
-            conn = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
+            conn = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)
             try:
                 ud_cols = {
                     str(r[1]) for r in conn.execute("PRAGMA table_info(unit_data)")
@@ -932,9 +937,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             from units import resolve
         try:
             snapshot = resolve(args.db, root)
-            for uid, row in snapshot["units"].items():
-                if row["owner"] is None and row["reason"] != "exception":
-                    warnings.append(f"Unit {uid}: {row['reason']}")
+            for uid in snapshot["unresolved_dialogue"]:
+                warnings.append(f"Dialogue unit {uid}: {snapshot['units'][uid]['reason']}")
+            for group, target in snapshot["unresolved_targets"]:
+                warnings.append(f"Unconfirmed member {target} for group {group}")
             for eid in snapshot["missing_guidance"]:
                 warnings.append(f"Character {eid}: missing guidance")
         except (ValueError, sqlite3.Error) as exc:

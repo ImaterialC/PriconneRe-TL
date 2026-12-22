@@ -1,8 +1,8 @@
 {
   "format_version": 1,
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_commit": "fc17e39ea21c3f243aed0e03d7e6a38fb80b1ad3",
-  "provenance": "Synthetic expected outcomes independently specified from CONTRACT.md and reviewed architecture counterexamples, not captured from engine output. IDs are fixture-local, never production allocations. Reference adapter executes only v3-reference-1; safe and Misora expected outcomes are unexecuted specification vectors for independent consumers. lifecycle-policy is deferred validator coverage.",
+  "provenance": "Synthetic expected outcomes independently specified from CONTRACT.md and reviewed architecture counterexamples, not captured from engine output. IDs are fixture-local, never production allocations. The v4 adapter inherits v3-reference-1 except explicit v4-reference-1 deltas; safe and Misora expected outcomes are unexecuted specification vectors for independent consumers. lifecycle-policy is deferred validator coverage.",
   "fixture_rules": "base is complete synthetic schema-v3 JSON. gated_conflict appends a single independent gated entry to base; intentionally unsupported by safe profile. reverse_entries reverses the array, entry_patch updates the indicated entry for that case only.",
   "fixtures": {
     "base": {
@@ -2413,6 +2413,10 @@
         "v3-reference-1": {
           "status": "pass",
           "restored_en": "Mira-chan; another Mira-chan"
+        },
+        "v4-reference-1": {
+          "status": "pass",
+          "restored_en": "Mira-chan; another Mira-chan-chan"
         }
       },
       "expected_substitution": {

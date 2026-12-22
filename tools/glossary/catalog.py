@@ -37,14 +37,14 @@ def domains(*names, root=ROOT):
     if root.is_symlink() or (root / "glossary.json").exists():
         raise ValueError("Expected a single native v4 glossary")
     manifest = read_json(root / "manifest.json")
-    if (set(manifest) != {"schema_version", "files"} or
+    if (not isinstance(manifest, dict) or set(manifest) != {"schema_version", "files"} or
             type(manifest["schema_version"]) is not int or manifest["schema_version"] != 4):
         raise ValueError("Expected a v4 manifest")
     paths = manifest["files"]
-    if set(paths) != set(FILES) or len(set(paths.values())) != len(FILES):
+    if not isinstance(paths, dict) or set(paths) != set(FILES) or len({str(v).lower() for v in paths.values()}) != len(FILES):
         raise ValueError("Missing or duplicate glossary domains")
     for name in paths.values():
-        if not re.fullmatch(r"[a-z][a-z0-9_-]*\.json", name) or name == "manifest.json":
+        if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_-]*\.json", name) or name == "manifest.json":
             raise ValueError(f"Invalid domain path: {name}")
     result = {}
     seen = set()
@@ -54,6 +54,8 @@ def domains(*names, root=ROOT):
             if not isinstance(value, list) or not value:
                 raise ValueError(f"Expected nonempty {key} array")
             for row in value:
+                if not isinstance(row, dict) or "id" not in row or "category" not in row:
+                    raise ValueError(f"Malformed {key} entry")
                 if type(row["id"]) is not int or row["id"] in seen:
                     raise ValueError(f"Invalid or duplicate entry ID: {row['id']}")
                 seen.add(row["id"])
@@ -71,12 +73,16 @@ def domains(*names, root=ROOT):
 
 
 def unit_links(units, characters):
-    if set(units) != {"references", "exceptions"}:
+    if not isinstance(units, dict) or set(units) != {"references", "exceptions"}:
         raise ValueError("Expected references and exceptions")
     owners = {row["id"] for row in characters if "entity_id" not in row
               and row.get("status", "active") == "active"}
     refs = units["references"]
     exceptions = units["exceptions"]
+    if not isinstance(refs, dict) or not isinstance(exceptions, dict) or not refs:
+        raise ValueError("Invalid unit tables")
+    if any(type(owner) is not int for owner in refs.values()):
+        raise ValueError("Invalid reference owner")
     if set(refs) & set(exceptions) or len(set(refs.values())) != len(refs):
         raise ValueError("Conflicting unit ownership")
     for uid in (*refs, *exceptions):
@@ -86,6 +92,8 @@ def unit_links(units, characters):
             target = refs[uid]
         else:
             row = exceptions[uid]
+            if not isinstance(row, dict) or not {"owner", "entry_id", "display_en"} <= row.keys():
+                raise ValueError(f"Incomplete exception: {uid}")
             target = row["entry_id"]
             if row["owner"] is not None and (type(row["owner"]) is not int or row["owner"] != target):
                 raise ValueError(f"Conflicting exception owner: {uid}")

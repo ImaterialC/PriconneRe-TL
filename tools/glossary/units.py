@@ -19,7 +19,10 @@ def parts(name):
     match = re.fullmatch(r"([^()（）]+)(?:（([^()（）]+)）|\(([^()（）]+)\))?", norm(name))
     if not match:
         return None, None
-    return norm(match[1]), norm(match[2] or match[3] or "")
+    base, suffix = norm(match[1]), norm(match[2] or match[3] or "")
+    if not base or (not suffix and (match[2] or match[3])):
+        return None, None
+    return base, suffix
 
 
 def labels(row):
@@ -43,6 +46,10 @@ def resolve(db, root=ROOT):
                     SELECT d.unit_id, d.unit_name, d.kana, p.voice
                     FROM unit_data d LEFT JOIN unit_profile p USING(unit_id)
                     ORDER BY d.unit_id""")}
+        dialogue = set()
+        for table in ("unit_comments", "room_unit_comments"):
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
+                dialogue.update(str(r[0]) for r in conn.execute(f"SELECT DISTINCT unit_id FROM {table}"))
         targets = set()
         if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='unit_comments'").fetchone():
             targets = {(str(group), str(target)) for group, target in conn.execute(
@@ -55,7 +62,7 @@ def resolve(db, root=ROOT):
     for eid, row in chars.items():
         for key in labels(row):
             spellings[key].add(row["en"])
-            if row.get("subtype") == "avatar_name" and "entity_id" not in row and not row.get("members"):
+            if row.get("subtype") in {"avatar_name", "short_name"} and "entity_id" not in row and not row.get("members"):
                 candidates[key].add(eid)
     groups = {key for row in chars.values() if row.get("members") for key in labels(row)}
     anchors = {}
@@ -66,7 +73,7 @@ def resolve(db, root=ROOT):
         if not base or (norm(name) not in forms and base not in forms):
             raise ValueError(f"Changed reference {uid}: {name}")
         anchors[eid] = uid
-        if chars[eid].get("subtype") == "avatar_name" and not chars[eid].get("members"):
+        if chars[eid].get("subtype") in {"avatar_name", "short_name"} and not chars[eid].get("members"):
             candidates[base].add(eid)
 
     # Member cards identify people only within a confirmed group comment.
@@ -85,7 +92,7 @@ def resolve(db, root=ROOT):
 
     def evidence(uid):
         _, kana, actor = rows[uid]
-        if kana and actor and actor not in {"-", "？", "？？？", "?", "???", "不明"}:
+        if kana and actor and not re.fullmatch(r"[-?？ー…\s]+|不明|未定|unknown|n/a", actor, re.I):
             return kana, actor
         return None
 
@@ -127,7 +134,12 @@ def resolve(db, root=ROOT):
         result[uid] = dict(owner=owner, display=display, reason=reason, display_issue=display_issue,
                            reference=anchors.get(owner), jp=name, kana=kana, actor=actor)
     return {"units": result, "comment_members": dict(members), "unknown_suffixes": dict(unknown),
-            "missing_guidance": sorted({r["owner"] for r in result.values() if r["owner"]
+            "unresolved_dialogue": sorted(uid for uid in dialogue & result.keys()
+                                          if result[uid]["owner"] is None and uid not in exceptions),
+            "unresolved_targets": sorted([group, target] for group, target in targets
+                                         if group in refs and chars[refs[group]].get("members")
+                                         and target not in members.get(group, {})),
+            "missing_guidance": sorted({r["owner"] for uid, r in result.items() if uid in dialogue and r["owner"]
                                         and not chars[r["owner"]].get("members")
                                         and not chars[r["owner"]].get("voice")})}
 

@@ -1,4 +1,27 @@
-# Canonical Glossary v3 — Behavioral Contract
+# Canonical Glossary v4
+
+Revision 2. Start at `manifest.json`. Its nine required domains are characters, nicknames, guilds, locations, terms, variants, units, rules and honorifics. Edit each fact once. A character owns its identity and speech guidance. A speaker is the character attributed to one line. Mentioning a name never establishes who spoke.
+
+## Native contract
+
+- Validate the directory with `tools/glossary/validate_glossary.py`. The catalog checks the physical files. The retained v3 JSON schema checks the in-memory rule view. Never publish that projection as a second glossary.
+- Rebuild `tools.glossary.units.resolve(db)` on each DB or glossary refresh. Keep references and explicit exceptions in units. Never maintain seasonal lists. A new variant needs a valid base and suffix, unique matching kana and actor evidence against its reference, and no group ambiguity. An unknown costume keeps the confirmed identity and leaves the display unresolved. Review `unknown_suffixes` once per suffix.
+- Use `Assignment(snapshot=...)` from `tools.glossary.worker` per batch. Call `add(line_id, source, unit=...)` or pass a confirmed character ID as `speaker`. For group comments pass the source unit and its actual `comment_target`. Without attribution omit both. Review `gaps` locally. Never infer an individual from a numeric prefix, neighboring dialogue or a display label.
+- Send only `payload()` to the worker. Keep original IDs, keys and ledgers locally. Call `finish(line_id, original_key, translated_value)` with the original ID type. Respect holds and review flags. Structured fields require unchanged token counts. Preserve distinct honorific layers and remove a duplicate suffix only at its confirmed occurrence. Use `fix_name` only for a whole literal name field. Record the returned previous spelling on correction. Never apply blanket replacements to prose.
+- Qualified crossover names carry independent identities. Bare ambiguous names require context. Regex keys bypass translation. The historical rules below apply where consistent with v4. The v4-reference-1 conformance profile inherits v3-reference-1 except for explicit overrides. Other profiles remain specifications.
+
+## Local checks
+
+Run from the repository root with Python, jsonschema and a read-only game DB. The optional measurement uses tiktoken and the local baseline Git object.
+
+```text
+python -m unittest discover -s tools/glossary
+python -m unittest discover -s .github/scripts
+python tools/glossary/validate_glossary.py --require-schema --require-supported-data-checks --db PATH_TO_DB
+python -m tools.glossary.measure_context PATH_TO_DB
+```
+
+## Historical v3 contract
 
 Contract revision: **1**. Data schema: **3**. Authority: [owner-approved decisions A–E and cross-lead tracking issue #113](https://github.com/ImaterialC/PriconneRe-TL/issues/113).
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Offline synthetic conformance for CONTRACT.md revision 1.
+"""Offline synthetic conformance for CONTRACT.md revision 2.
 
-Only v3-reference-1 is executed here. Safe/Misora/lifecycle expectations are
+Only v4-reference-1 is executed here. Safe/Misora/lifecycle expectations are
 portable specifications, not reference-engine capabilities or passing tests.
 """
 
@@ -21,7 +21,8 @@ from validate_glossary import validate_glossary_data
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs" / "glossary"
-PROFILE = "v3-reference-1"
+PROFILE = "v4-reference-1"
+BASE = "v3-reference-1"
 VECTORS = json.loads((DOCS / "conformance_vectors.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((DOCS / "glossary.schema.json").read_text(encoding="utf-8"))
 
@@ -53,14 +54,14 @@ def fixture(name):
 class ConformanceTests(unittest.TestCase):
     def test_manifest(self):
         self.assertEqual(VECTORS["format_version"], 1)
-        self.assertEqual(VECTORS["contract_revision"], 1)
+        self.assertEqual(VECTORS["contract_revision"], 2)
         cases = VECTORS["cases"]
         policy = VECTORS["policy_cases"]
         self.assertTrue(cases and policy)
         ids = [case["id"] for case in cases + policy]
         self.assertEqual(len(ids), len(set(ids)))
         for case in cases:
-            self.assertIn(PROFILE, case["expected"])
+            self.assertIn(BASE, case["expected"])
             self.assertIn(case["op"], {"substitute", "verify", "compose", "scan"})
             self.assertIn(case["fixture"], VECTORS["fixtures"])
             if case["op"] == "verify":
@@ -96,7 +97,7 @@ class ConformanceTests(unittest.TestCase):
     def _run_reference(self, case):
         data = fixture(case["fixture"])
         inp = case["input"]
-        expected = case["expected"][PROFILE]
+        expected = case["expected"].get(PROFILE, case["expected"][BASE])
         if case.get("reverse_entries") or inp.get("reverse_entries"):
             data["entries"].reverse()
         if "entry_patch" in inp:
@@ -145,7 +146,7 @@ class ConformanceTests(unittest.TestCase):
 
     def test_non_reference_expectations_are_not_executed(self):
         explicit = sum(
-            len(case["expected"]) - 1 for case in VECTORS["cases"]
+            len(set(case["expected"]) - {PROFILE, BASE}) for case in VECTORS["cases"]
         ) + len(VECTORS["policy_cases"])
         self.skipTest(
             f"{explicit} non-reference expectations are specification-only; "

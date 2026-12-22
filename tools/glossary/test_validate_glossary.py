@@ -627,10 +627,11 @@ class ValidateGlossaryTests(unittest.TestCase):
             finally:
                 conn.close()
 
-            bad_errors, _ = validate_glossary_data(
+            bad_errors, warnings = validate_glossary_data(
                 mini, schema=self.schema, db_path=db_file, require_schema=True
             )
-            self.assertTrue(any("未知形態" in e for e in bad_errors), bad_errors)
+            self.assertTrue(any("未知形態" in w for w in warnings), warnings)
+            self.assertFalse(any("未知形態" in e for e in bad_errors), bad_errors)
             self.assertTrue(any("未登録ギルド" in e for e in bad_errors), bad_errors)
             self.assertTrue(any("unit_overrides['112501']" in e for e in bad_errors), bad_errors)
 
