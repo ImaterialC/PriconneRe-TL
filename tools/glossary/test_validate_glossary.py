@@ -28,7 +28,8 @@ DB_PATH = Path(r"D:\Kyouka-Asset-Explorer-Beta\master_cdb_derived.db")
 class ValidateGlossaryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.glossary = json.loads(DEFAULT_GLOSSARY.read_text(encoding="utf-8"))
+        from catalog import rule_view
+        cls.glossary = rule_view(DEFAULT_GLOSSARY)
         cls.schema = json.loads(DEFAULT_SCHEMA.read_text(encoding="utf-8"))
 
     def test_live_glossary_passes_validation(self) -> None:

@@ -22,11 +22,17 @@ from collections import Counter
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
+
+if __package__:
+    from .catalog import rule_view
+else:
+    from catalog import rule_view
+
 import re
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary" / "glossary.json"
+DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary"
 
 ALLOWED_CONTEXTS: Tuple[str, ...] = ("all", "dialogue", "ui", "unit_name", "profile")
 
@@ -233,7 +239,7 @@ class GlossaryPlaceholderEngine:
 
     @classmethod
     def from_file(cls, path: Path = DEFAULT_GLOSSARY) -> "GlossaryPlaceholderEngine":
-        return cls(json.loads(path.read_text(encoding="utf-8")))
+        return cls(rule_view(path))
 
     def resolve_canonical(self, entry: Dict[str, Any]) -> Dict[str, Any]:
         if "entity_id" in entry:

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from validate_glossary_history import load_snapshot, main, validate_history
 
-LIVE = Path(__file__).resolve().parents[2] / "docs" / "glossary" / "glossary.json"
+LIVE = Path(__file__).resolve().parents[2] / "docs" / "glossary"
 
 
 def snapshot():

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical validator for docs/glossary/glossary.json (schema_version: 3).
+"""Canonical tree validator using the published logical entry schema.
 
 Uses only the Python standard library (and optionally jsonschema if installed)
 to enforce:
@@ -21,6 +21,12 @@ import re
 import sqlite3
 import sys
 from pathlib import Path
+
+if __package__:
+    from .catalog import rule_view
+else:
+    from catalog import rule_view
+
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 try:
@@ -29,7 +35,7 @@ except ImportError:
     from tools.glossary.unit_name_composer import UNIT_VARIANT_RE, UnitNameComposer, normalize_variant_jp
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary" / "glossary.json"
+DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary"
 DEFAULT_SCHEMA = REPO_ROOT / "docs" / "glossary" / "glossary.schema.json"
 
 IDENTITY_FIELDS: Set[str] = {
@@ -875,8 +881,8 @@ def validate_glossary_data(
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate docs/glossary/glossary.json (v3).")
-    parser.add_argument("--glossary", type=Path, default=DEFAULT_GLOSSARY, help="Path to glossary.json")
+    parser = argparse.ArgumentParser(description="Validate a glossary tree.")
+    parser.add_argument("--glossary", type=Path, default=DEFAULT_GLOSSARY, help="Path to a glossary tree")
     parser.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA, help="Path to glossary.schema.json")
     parser.add_argument(
         "--require-schema",
@@ -903,7 +909,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"[ERROR] Cannot read supported-data inputs: {exc}")
             return 1
     else:
-        data = json.loads(args.glossary.read_text(encoding="utf-8"))
+        data = rule_view(args.glossary)
         schema = json.loads(args.schema.read_text(encoding="utf-8")) if args.schema.exists() else None
 
     errors, warnings = validate_glossary_data(

@@ -6,10 +6,7 @@ on:
     branches:
       - master
     paths:
-      - "docs/glossary/glossary.json"
-      - "docs/glossary/glossary.schema.json"
-      - "docs/glossary/CONTRACT.md"
-      - "docs/glossary/conformance_vectors.json"
+      - "docs/glossary/**"
       - ".github/scripts/validate_xunity.py"
       - ".github/scripts/test_validate_xunity.py"
       - "tools/glossary/**"
@@ -43,7 +40,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: history-base
-          sparse-checkout: docs/glossary/glossary.json
+          sparse-checkout: /docs/glossary/
           sparse-checkout-cone-mode: false
           fetch-depth: 1
           persist-credentials: false
@@ -60,11 +57,11 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           python tools/glossary/validate_glossary_history.py \
-            --base history-base/docs/glossary/glossary.json \
-            --candidate docs/glossary/glossary.json
+            --base history-base/docs/glossary \
+            --candidate docs/glossary
 
-      - name: Validate glossary.json (PR head)
-        run: python tools/glossary/validate_glossary.py --require-schema --require-supported-data-checks
+      - name: Validate glossary tree (PR head)
+        run: python tools/glossary/validate_glossary.py --glossary docs/glossary --require-schema --require-supported-data-checks
 
       - name: Run glossary tool unit tests (PR head)
         run: python -m unittest discover -s tools/glossary -p "test_*.py" -v
@@ -102,26 +99,12 @@ jobs:
 
       - name: Compare published IDs (trusted base checker)
         run: |
-          if [ -f validator/tools/glossary/validate_glossary_history.py ]; then
-            python validator/tools/glossary/validate_glossary_history.py \
-              --base validator/docs/glossary/glossary.json \
-              --candidate candidate/docs/glossary/glossary.json
-          else
-            echo "History checker not present in trusted base (bootstrap); PR-head history check is not trusted-base enforcement."
-          fi
+          python validator/tools/glossary/validate_glossary_history.py \
+            --base validator/docs/glossary --candidate candidate/docs/glossary
 
-      - name: Validate candidate glossary with base validator
+      - name: Validate candidate tree with trusted schema and rules
         run: |
-          EXTRA_ARGS=""
-          if python validator/tools/glossary/validate_glossary.py --help | grep -q -- "--require-schema"; then
-            EXTRA_ARGS="--require-schema"
-          fi
-          if python validator/tools/glossary/validate_glossary.py --help | grep -q -- "--require-supported-data-checks"; then
-            EXTRA_ARGS="$EXTRA_ARGS --require-supported-data-checks"
-          else
-            echo "Supported-data CLI option not present in trusted base (bootstrap); head job checks these predicates."
-          fi
           python validator/tools/glossary/validate_glossary.py \
-            --glossary candidate/docs/glossary/glossary.json \
+            --glossary candidate/docs/glossary \
             --schema validator/docs/glossary/glossary.schema.json \
-            $EXTRA_ARGS
+            --require-schema --require-supported-data-checks

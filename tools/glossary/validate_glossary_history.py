@@ -9,6 +9,12 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+
+if __package__:
+    from .catalog import rule_view
+else:
+    from catalog import rule_view
+
 from typing import Any
 
 _IDENTITY_FIELDS = (
@@ -18,25 +24,8 @@ _IDENTITY_FIELDS = (
 )
 
 
-def _unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"duplicate JSON key {key!r}")
-        result[key] = value
-    return result
-
-
-def _invalid_constant(value):
-    raise ValueError(f"invalid JSON constant {value}")
-
-
 def load_snapshot(path: Path) -> Any:
-    return json.loads(
-        path.read_text(encoding="utf-8"),
-        object_pairs_hook=_unique_object,
-        parse_constant=_invalid_constant,
-    )
+    return rule_view(path)
 
 
 def _index(data: Any, label: str, errors: list[str]) -> dict[int, dict]:
@@ -103,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--candidate", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
+        if (args.base / "manifest.json").exists() and not (args.candidate / "manifest.json").is_file():
+            raise ValueError("Cannot roll back the native glossary to a single file")
         base = load_snapshot(args.base)
         candidate = load_snapshot(args.candidate)
     except (OSError, ValueError) as exc:

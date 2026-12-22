@@ -12,10 +12,16 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+
+if __package__:
+    from .catalog import rule_view
+else:
+    from catalog import rule_view
+
 from typing import Any, Dict, Optional
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary" / "glossary.json"
+DEFAULT_GLOSSARY = REPO_ROOT / "docs" / "glossary"
 
 UNIT_VARIANT_RE = re.compile(r"^(.+?)[（(](.+)[）)]$")
 
@@ -57,7 +63,7 @@ class UnitNameComposer:
 
     @classmethod
     def from_file(cls, path: Path = DEFAULT_GLOSSARY) -> "UnitNameComposer":
-        return cls(json.loads(path.read_text(encoding="utf-8")))
+        return cls(rule_view(path))
 
     def compose(self, jp_unit_name: str, unit_id: Optional[int] = None) -> str:
         """Deterministically compose English unit_name from JP name and optional unit_id."""
