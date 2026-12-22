@@ -928,7 +928,13 @@
       "騎士たち",
       "陛下の騎士",
       "騎士達",
-      "騎士さ"
+      "騎士さ",
+      "私の騎士になる日",
+      "わたしだけの騎士です",
+      "我が騎士よ。あなたが生まれた日",
+      "わたしの騎士だったら",
+      "女海賊と騎士はその後",
+      "騎士の帰るべき居場所"
     ]
   },
   {
@@ -1656,5 +1662,19 @@
     "notes": "Familiar address to Yuuki only. Exclude generic family references and unrelated speakers.",
     "entity_id": 1026,
     "surface_role": "nickname"
+  },
+  {
+    "id": 2100,
+    "contexts": ["dialogue"],
+    "category": "nickname",
+    "subtype": "nickname",
+    "jp": "リン",
+    "en": "Rin",
+    "allow_honorific_slot": true,
+    "mode": "context_gated",
+    "speaker_hint": "Uzuki",
+    "entity_id": 1191,
+    "surface_role": "nickname",
+    "notes": "Uzuki addressing Rin Shibuya in BondStory_1124. Keep the unit disambiguator out of dialogue."
   }
 ]

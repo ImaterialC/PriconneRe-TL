@@ -159,6 +159,42 @@ class NativeTests(unittest.TestCase):
         a.add(13, "雪遊びと雪", confirmed_mentions=[1027])
         self.assertEqual(a.finish(13, "雪遊びと雪", a.prompt["lines"][13]["text"])["value"], "雪遊びとYuki")
 
+    def test_reviewed_common_words_are_local(self):
+        a = Assignment(self.root)
+        phrases = {
+            "騎士": ["私の騎士になる日", "わたしだけの騎士です", "我が騎士よ。あなたが生まれた日",
+                   "わたしの騎士だったら", "女海賊と騎士はその後", r"騎士の\n帰るべき居場所"],
+            "雪": ["雪…こうして触れてみると"],
+            "主人公": [r"ヒロインの名前がシオリで、\nしゅ、主人公の名前"],
+            "こころ": ["こころの、かがやき", "こころがうさぎさんみたく"],
+        }
+        for word, examples in phrases.items():
+            for phrase in examples:
+                sub = a.engine.substitute(phrase)
+                self.assertFalse(sub.unconfirmed, phrase)
+                expected = ["シオリ"] if word == "主人公" else []
+                self.assertEqual([item.matched_jp for item in sub.ledger], expected)
+                self.assertTrue(a.engine.substitute(phrase + "。" + word).unconfirmed)
+                active = a.engine.substitute(phrase, active_entity_ids={1026, 1027, 1029})
+                self.assertEqual(active.ledger, sub.ledger)
+
+    def test_uzuki_rin(self):
+        a = Assignment(self.root)
+        pair = r"リンちゃんミオちゃん\n二人に負けない"
+        for i, text in enumerate((pair, r"私もリンちゃんみたいな\n必殺技")):
+            a.add(i, text, speaker=1060)
+            sub = a.original[i][3]
+            self.assertEqual(sub.ledger[0].entity_id, 1191)
+            result = a.finish(i, text, sub.masked_jp)
+            self.assertIn("Rin-chan", result["value"])
+            self.assertFalse(result["flags"])
+        for i, (speaker, text) in enumerate(((None, pair), (1060, "リンちゃん"),
+                                             (1060, pair + "。リンちゃん")), 2):
+            a.add(i, text, speaker=speaker)
+            self.assertEqual(a.prompt["lines"][i]["unconfirmed"], ["Rin"])
+        a.add(5, pair, speaker=1060, confirmed_mentions=[1130])
+        self.assertEqual(a.original[5][3].ledger[0].entity_id, 1130)
+
     def test_comment_sources(self):
         db = self.root.parent / "sources.db"
         self.update("units", lambda u: u.update(references={"102001": 1117}, exceptions={}))

@@ -89,8 +89,16 @@ class Assignment:
                             profile[key] = voice[key]
                 self.prompt["speakers"][speaker] = profile
         addresses = self.addresses.get(speaker) if context == "dialogue" else None
+        mentions = set(confirmed_mentions)
+        # BondStory_1124 links Uzuki's comparison and the Mio pairing to Rin Shibuya.
+        # Do not activate the same spelling elsewhere in a mixed line.
+        if (context == "dialogue" and speaker == 1060 and 1130 not in mentions
+                and source.count("リン") == 1
+                and any(cue in source.replace("\\n", "") for cue in (
+                    "私もリンちゃんみたいな必殺技", "リンちゃんミオちゃん二人に負けない"))):
+            addresses = addresses | {2100}
         sub = self.engine.substitute(source, context=context, active_entry_ids=addresses,
-                                     active_entity_ids=set(confirmed_mentions))
+                                     active_entity_ids=mentions)
         cautions = sub.unconfirmed
         self.line_keys.add(str(line_id))
         self.original[line_id] = source, speaker, context, sub, cautions
