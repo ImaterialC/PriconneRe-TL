@@ -27,16 +27,16 @@
 // --- unit_comments.description ---
 // (global_master.db_20230330)
 千里の道も一歩から、ですよね\n素敵なアイドルを目指して\nレッスン頑張ります！=Even a thousand-mile journey begins with a single step, right? To become a great idol someday, I'll work hard at my lessons!
-冒険者としての実力、ですか？\n実はあんまり自信がないんです\n運動神経は普通ですし\nそこまで活躍は…うぅ…=My adventuring skills? I'm not all that confident in them, actually...\nI only have average reflexes, so I don't know if I can hold my own...
+冒険者としての実力、ですか？\n実はあんまり自信がないんです\n運動神経は普通ですし\nそこまで活躍は…うぅ…=My adventuring skills? I'm not all that confident in them, actually... I only have average reflexes, so I don't know if I can hold my own...
 今からダンスの練習なんです！\nどこかおかしいところがないか\n見てもらってもいいですか？=I'm just about to practice my dance skills! Will you watch my performance and tell me if I'm doing anything wrong?
 鼻歌を口ずさむ時、たまに…\nすごく懐かしい、大切な曲を\n歌ってる気持ちになるんです\n不思議ですよね、えへへ=When I'm humming randomly to myself, sometimes I feel like the melody sounds very precious and nostalgic... Isn't that strange?
 やぁー！　とぉー！\nう～ん、剣を振る時って\nもっと頭から叩くように\nする方がいいんでしょうか…？=Yahhh! Hahhh! Hmm, when you're swinging a sword, is it best to try to bring it down on top of the enemy's head?
-これ、夢じゃないんですよね…？\n私にこんな力があったなんて…\nまるで、魔法をかけられた\nおとぎ話の主人公みたいです…！=This isn't a dream, right...?\nI can't believe I have this kind of power... I feel like the heroine of a fairy tale, under a magic spell!
-魔法でお姫様に変身…じゃなくて\nなんだか勇者になったみたいです\nでも、自分の力で切り開くって\n意味では、ピッタリかもですね！=It's like I've been transformed into a princess... no, a valiant hero!\nBut I guess bravely forging a path forward is what idols do too!
-私は、普通の女の子ですけど…\n自分らしい、私だけのキラキラが\nあるんだって胸を張って言えます\nだって私は、アイドルですから！=I'm really just your average girl, but I know I have a sparkling glow that's mine and mine alone!\nAfter all... I'm an idol!
-これ、伝説の剣を召喚！\nみたいにできたりしませんかね？\n念じたらもしかして…う～ん…！\n…で、できないみたいです…=Wouldn't it be amazing if I could summon a legendary sword?!\nMaybe if I wish hard enough...\nMmnhh...! ...I-it was worth a try...
+これ、夢じゃないんですよね…？\n私にこんな力があったなんて…\nまるで、魔法をかけられた\nおとぎ話の主人公みたいです…！=This isn't a dream, right...? I can't believe I have this kind of power... I feel like the heroine of a fairy tale, under a magic spell!
+魔法でお姫様に変身…じゃなくて\nなんだか勇者になったみたいです\nでも、自分の力で切り開くって\n意味では、ピッタリかもですね！=It's like I've been transformed into a princess... no, a valiant hero! But I guess bravely forging a path forward is what idols do too!
+私は、普通の女の子ですけど…\n自分らしい、私だけのキラキラが\nあるんだって胸を張って言えます\nだって私は、アイドルですから！=I'm really just your average girl, but I know I have a sparkling glow that's mine and mine alone! After all... I'm an idol!
+これ、伝説の剣を召喚！\nみたいにできたりしませんかね？\n念じたらもしかして…う～ん…！\n…で、できないみたいです…=Wouldn't it be amazing if I could summon a legendary sword?! Maybe if I wish hard enough... Mmnhh...! ...I-it was worth a try...
 そうだ！　私もリンちゃんみたいな\n必殺技を使うのはどうでしょう？\nそうですね～…勇気！　元気！\nピンキー・ライブリィ！　…とか？=I know! I should think up a cool special attack, just like Rin does! Let's see... "Bravely! Brightly! Pink Lively!" ...How's that?
-みなさんから、今日があなたの\nお誕生日だって聞きました\nおめでとうございます！\nきっといい一年になりますよ♪=The others told me what day it is today! Happy birthday!\nI'm sure you've got another wonderful year ahead of you!
+みなさんから、今日があなたの\nお誕生日だって聞きました\nおめでとうございます！\nきっといい一年になりますよ♪=The others told me what day it is today! Happy birthday! I'm sure you've got another wonderful year ahead of you!
 お誕生日おめでとうございます！\n色んなことでお世話になったので\nそのお礼も兼ねたプレゼントです\nどうぞ、受け取ってください♪=Happy birthday to you! You've given me all sorts of help, so here's a present to say thank you for everything. I hope you like it!
 
 // --- room_unit_comments.description ---
@@ -93,3 +93,13 @@
 // (global_master.db_20230330)
 笑顔の魔法=Magical Smile
 笑顔の魔法+=Magical Smile+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_9e0fe4871bc4:d048ea146ae3a8ee
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の低い側の防御力で防御する物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン敵の数が３キャラ以上の場合、範囲内の敵に(\d+)の低い側の防御力で防御する物理ダメージ$"=► Increase all allies' P.ATK by $1 and M.ATK by $2 for 18s.\n► Deal $3 P.DMG to enemies in the forward range and reduce their P.DEF by $4 and M.DEF by $5 for 18s. Use the lower of their defenses and the sum of the user's P.ATK and M.ATK.\n\nIf there are at least 3 enemies:\n► Deal an additional $6 P.DMG to enemies in range using the same calculation.
+// mimi:sk=sk_e4b1e420648a:2d6ee6848efae544
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体のＴＰ上昇を5アップ味方全体のＴＰを128回復$"=Cast time: 1.27s.\n► Increase all allies' P.ATK by $1, M.ATK by $2, and TP Boost by 5 for 12s.\n► Restore 128 TP to all allies.
+// mimi:sk=sk_b2aa43f6a6ec:eed9f872d486813e
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体のＴＰ上昇を8アップ味方全体のＴＰを128回復敵の数が３キャラ以上の場合、自分のＴＰを200回復$"=Cast time: 1.27s.\n► Increase all allies' P.ATK by $1, M.ATK by $2, and TP Boost by 8 for 12s.\n► Restore 128 TP to all allies.\n\nIf there are at least 3 enemies:\n► Restore an additional 200 TP to the user.
+// mimi:sk=sk_a839bad95470:9fafcb411d2e809d
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の低い側の防御力で防御する物理ダメージ敵の数が３キャラ以上の場合、範囲内の敵に(\d+)の低い側の防御力で防御する物理ダメージ$"=Cast time: 0.97s.\n► Increase all allies' P.ATK by $1 and M.ATK by $2 for 12s.\n► Deal $3 P.DMG to enemies in the forward range. Use the sum of the user's P.ATK and M.ATK and the lower of the target's P.DEF and M.DEF.\n\nIf there are at least 3 enemies:\n► Deal an additional $4 P.DMG to enemies in range using the same calculation.

@@ -106,3 +106,13 @@
 // (global_master.db_20230330)
 ハロウィンレディ=Lady of Halloween
 ハロウィンレディ+=Lady of Halloween+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_cfac29dfb504:46017fdbdab01b19
+r:"^敵全体に(\d+)の魔法ダメージ敵全体を一定時間行動不能にする(\d+)ダメージを与える呪い状態にする敵全体の魔法防御力を(\d+)ダウン味方全体の魔法攻撃力を(\d+)アップ$"=► Deal $1 M.DMG to all enemies.\n► Bind all enemies for 3.5s.\n► Inflict Curse on all enemies, dealing $2 damage.\n► Reduce all enemies' M.DEF by $3 for 18s.\n► Increase all allies' M.ATK by $4 for 18s.\n► Increase the M.ATK buff by up to 5 times based on the number of different debuffs on the enemy in front.
+// mimi:sk=sk_a0e9e2c181ca:14a7ea664124447b
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を誘惑する敵単体のＴＰを310失わせる$"=Cast time: 1.05s.\n► Deal $1 M.DMG to one enemy.\n► Charm that enemy for 8s.\n► Reduce that enemy's TP by 310.
+// mimi:sk=sk_240d33e989e0:7e19016acb96994c
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ(\d+)ダメージ分の魔法無効バリアを展開する毎秒ＴＰを10回復$"=Cast time: 1.19s.\n► Increase the M.ATK of allies in range around the user by $1 and M.DEF by $2 for 12s.\n► Deploy a magic nullification barrier that absorbs $3 damage.\n► Restore 10 TP per second for 12.5s.\n► Increase the M.ATK buff by up to 3 times based on the number of different debuffs on the enemy in front.
+// mimi:sk=sk_1cd3c368d921:8e7e127979018135
+r:"^範囲内の敵に(\d+)の魔法ダメージ敵単体のＴＰを310失わせる敵単体を誘惑する範囲内の味方の魔法攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Deal $1 M.DMG to enemies in range around the enemy in front.\n► Reduce the TP of the enemy with the highest ATK in range by 310.\n► Charm that enemy for 8s.\n► Increase the M.ATK of allies in range around the user by $2 for 18s.\n► Increase the M.ATK buff by up to 3 times based on the number of different debuffs on the enemy in front.

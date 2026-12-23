@@ -74,3 +74,15 @@
 // --- skill_data.name ---
 スパークルジャンプ=Sparkle Jump
 スパークルジャンプ+=Sparkle Jump+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b42adc2af3e9:0e11c3288a3e458c
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方のＴＰ上昇を5アップ$"=Cast time: 0.465s.\n►Moderately boosts P.ATK by $1 and slightly boosts TP Boost by 5 for allies in a range centered on the user. The effects are stronger while Ice Dragon's Fang is manifested.
+// mimi:sk=sk_d8cb7c55090b:c6aa6b1944c6aebb
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方のＴＰ上昇を10アップ毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 0.465s.\n►Moderately boosts P.ATK by $1 and slightly boosts TP Boost by 10 for allies in a range centered on the user. Deploys a field centered on the user that restores $2 HP per second to allies in range. The effects are stronger while Ice Dragon's Fang is manifested.
+// mimi:sk=sk_3b2b78f10334:39385cafe862604c
+r:"^【氷竜の牙】顕現中、範囲内の味方の物理攻撃力を(\d+)アップ【氷竜の牙】顕現中、範囲内の味方のＴＰ上昇を10アップ$"=►Moderately boosts P.ATK by $1 and slightly boosts TP Boost by 10 for allies in a range centered on the user. The effects are stronger while Ice Dragon's Fang is manifested.
+// mimi:sk=sk_31a2ee68e5d3:6387cf01f558cea1
+r:"^【氷竜の牙】顕現中、範囲内の敵に(\d+)の物理ダメージ【氷竜の牙】顕現中、範囲内の敵の物理防御力を(\d+)ダウン【氷竜の牙】顕現中、敵全体に(\d+)の物理ダメージ$"=►Deals $1 P.DMG to enemies in front and slightly reduces their P.DEF by $2.\n\nWhile Ice Dragon's Fang is manifested:\n►Deals an additional $3 P.DMG to all enemies.
+// mimi:sk=sk_ffa07916724b:4c7de44df6f16732
+r:"^【氷竜の牙】顕現中、範囲内の味方の物理攻撃力を(\d+)アップ【氷竜の牙】顕現中、範囲内の味方のＴＰ上昇を12アップ毎秒ＨＰを(\d+)回復するフィールドを展開する$"=►Moderately boosts P.ATK by $1 and slightly boosts TP Boost by 12 for allies in a range centered on the user. Deploys a field centered on the user that restores $2 HP per second to allies in range. The effects are stronger while Ice Dragon's Fang is manifested.

@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=135601 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_72e8064a8b9c:fd99bb0a2e49dc24
+r:"^敵単体に(\d+)の物理ダメージシナツの分身がいる場合、敵単体に(\d+)の物理ダメージシナツの分身がいる場合、敵単体の受ける物理ダメージを8％アップ初使用時、分身を生成する初使用時、味方全体の行動速度100％アップ$"=► Deal $1 P.DMG to one enemy.\n\nIf your summoned Shinatsu's Clone is an ally:\n► Deal an additional $2 P.DMG to them and increase their physical damage taken by 8%.\n\nOn first use:\n► Increase all allies' action speed by 100%.\n► Create a clone of yourself that cannot use Union Bursts.
+// mimi:sk=sk_d94867ae46b5:3edad574a53c9184
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン(\d+)ダメージ分の物理無効バリアを展開する自分のＨＰを(\d+)回復$"=► Deal $1 P.DMG to one enemy and lower their P.DEF by $2.\n► Deploy a physical nullification barrier that nullifies $3 damage for yourself.\n► Restore $4 of your HP.
+// mimi:sk=sk_04a2dc8b2ecb:93621c5f1fd7d5f6
+r:"^自分をダメージ軽減状態にする自分の物理攻撃力を(\d+)アップ自分の物理クリダメを10％アップ$"=► Enter a state that reduces damage taken by 50%. This state ends if no allies are ahead of you.\n► Increase your P.ATK by $1 and physical critical damage by 10%.
+// mimi:sk=sk_a3ad826e916c:c9926b5c60a939c9
+r:"^自分を攻撃した敵に(\d+)の物理ダメージ$"=► When an enemy attacks you, deal $1 P.DMG to them.

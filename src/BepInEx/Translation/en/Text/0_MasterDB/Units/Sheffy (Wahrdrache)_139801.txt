@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=139801 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_2fbabd7a442f:f820f7630c04b10d
+r:"^範囲内の敵に(\d+)の物理ダメージを２回与える敵単体に(\d+)の物理ダメージ初使用時、自分にダメージブースト20％を付与（上限1000000）４回目の使用時、自分を氷竜超克状態にする$"=► Deal $1 P.DMG to enemies in range twice.\n► Deal $2 P.DMG to one enemy.\n\nOn first use:\n► Grant self a 20% Damage Boost (up to 1000000).\n\nOn fourth use:\n► Enter the Ice Dragon's Triumph state.
+// mimi:sk=sk_fd1bc63d90d0:accc7731d6bb6897
+r:"^敵単体に(\d+)の物理ダメージ氷竜超克状態でない場合、敵単体に(\d+)の物理ダメージ氷竜超克状態の場合、範囲内の敵に(\d+)の物理ダメージ自分のＴＰを150回復$"=Cast time: 0.59s.\n► Deal $1 P.DMG to one enemy.\n\nIf self is outside the Ice Dragon's Triumph state:\n► Deal $2 P.DMG to the enemy.\n\nIf self is in the Ice Dragon's Triumph state:\n► Deal $3 P.DMG to enemies in range.\n\n► Restore 150 TP to self.
+// mimi:sk=sk_372aa82ad31a:dbdee0e006079966
+r:"^自分の物理攻撃力を(\d+)アップ自分のＴＰを250回復氷竜超克状態の場合の初使用時、以下の効果が発動する自分の行動速度50％加算自分を10％の物理追撃ダメージが発生する状態にする$"=Cast time: 0.59s.\n► Increase self's P.ATK by $1.\n► Restore 250 TP to self.\n\nOn first use while in the Ice Dragon's Triumph state:\n► Add 50% to self's action speed.\n► Grant self a state that deals 10% physical follow-up damage.

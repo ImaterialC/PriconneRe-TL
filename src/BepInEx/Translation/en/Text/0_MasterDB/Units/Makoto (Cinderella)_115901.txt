@@ -71,3 +71,9 @@
 // --- skill_data.name ---
 麗狼の剣舞=Elegant Wolf Sword Dance
 麗狼の剣舞+=Elegant Wolf Sword Dance+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_0df005cfe521:1d3bd6a68c02a682
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の行動速度25％アップ$"=►Deals $1 P.DMG to the enemy directly ahead.\n►Boosts P.ATK by $2 and action speed by 25% for allies in a range centered on the user. The more allies are in range, the greater the P.ATK boost.
+// mimi:sk=sk_613bb00f6fe2:5c83b9ace532455b
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.465s.\n►Boosts P.ATK by $1 for allies in a range centered on the user and by $2 for the user. The effect increases with the number of allies in range.

@@ -76,3 +76,13 @@
 // --- skill_data.name ---
 ノーブルサマースタイル=Noble Summer Style
 ノーブルサマースタイル+=Noble Summer Style+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fd613a31b9e1:a3359f6757afbedd
+r:"^対象が物理攻撃をする敵だった場合(\d+)の物理ダメージ対象が魔法攻撃をする敵だった場合(\d+)の物理ダメージ魔法攻撃をする敵がいない場合、自分の物理攻撃力を(\d+)アップ魔法攻撃をする敵がいる場合、自分の物理攻撃力を(\d+)アップ$"=►Deals $1 P.DMG to enemies in front and greatly boosts the user's P.ATK by $3.\n\nIf a target deals magic damage:\n►Deals $2 P.DMG instead.\n\nIf an enemy deals magic damage:\n►Boosts the user's P.ATK by $4 instead.
+// mimi:sk=sk_470eafd770ef:42ffefdb8b386efb
+r:"^対象が物理攻撃をする敵だった場合(\d+)の物理ダメージ対象が魔法攻撃をする敵だった場合(\d+)の物理ダメージ魔法攻撃をする敵がいる場合、自分のＴＰ上昇を20アップ$"=Cast time: 0.465s.\n►Deals $1 P.DMG to enemies in front.\n\nIf a target deals magic damage:\n►Deals $2 P.DMG instead.\n\nIf an enemy deals magic damage:\n►Slightly boosts the user's TP Boost by 20.
+// mimi:sk=sk_b0578b1cd1c8:9279efeebb438769
+r:"^魔法攻撃をする敵がいない場合、味方全体の物理攻撃力を(\d+)アップ魔法攻撃をする敵がいる場合、味方全体の物理攻撃力を(\d+)アップ魔法攻撃をする敵がいる場合、味方全体の魔法防御力を(\d+)アップ$"=Cast time: 0.465s.\n►Greatly boosts the P.ATK of all allies by $1.\n\nIf an enemy deals magic damage:\n►Boosts their P.ATK by $2 instead and greatly boosts their M.DEF by $3.
+// mimi:sk=sk_f750fb301705:c92485b7956bdf04
+r:"^対象が物理攻撃をする敵だった場合(\d+)の物理ダメージ対象が魔法攻撃をする敵だった場合(\d+)の物理ダメージ魔法攻撃をする敵がいる場合、自分の物理攻撃力を(\d+)アップ魔法攻撃をする敵がいる場合、自分のＴＰ上昇を20アップ$"=Cast time: 0.465s.\n►Deals $1 P.DMG to enemies in front.\n\nIf a target deals magic damage:\n►Deals $2 P.DMG instead.\n\nIf an enemy deals magic damage:\n►Massively boosts the user's P.ATK by $3 and slightly boosts their TP Boost by 20.

@@ -115,3 +115,15 @@
 // (global_master.db_20230330)
 フレイムソウル=Burning Soul
 フレイムソウル+=Burning Soul+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_0e12400e3853:a91834099b397276
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.3575s.\n► Deals $1 P.DMG to the frontmost enemy and increases own P.ATK by $3.\n► If attacked while laughing, deals $2 P.DMG to enemies in front.
+// mimi:sk=sk_20a8b68ffbcd:235d298d5e53d5f7
+r:"^物理攻撃力を(\d+)アップさせるフィールドを展開する物理クリティカルを100アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開するサレンがいる場合、毎秒ＴＰを10回復するフィールドを展開する$"=Cast time: 1.5575s.\n► Deploys fields around self that increase allies' P.ATK by $1 and P.CRIT by 100 and restore $2 HP per second.\n\nIf Saren is present:\n► Deploys a field that restores 10 TP per second to allies within range.
+// mimi:sk=sk_a113ae196661:ccd1b6d999af4b22
+r:"^サレンがいない場合、敵単体に(\d+)の物理ダメージサレンがいる場合、範囲内の敵に(\d+)の物理ダメージサレンがいる場合、範囲内の敵の物理防御力を(\d+)ダウン毎秒(\d+)の物理ダメージを与えるフィールドを展開する自分の物理攻撃力を(\d+)アップ自分のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=► Deals $1 P.DMG to the frontmost enemy.\n\nIf Saren is present:\n► Deals $2 P.DMG to enemies in front and reduces their P.DEF by $3.\n\n► Deploys a field around the second enemy from the front that deals $4 P.DMG per second.\n► Increases own P.ATK by $5, restores $6 HP to self, and deploys a physical/magic absorption barrier that absorbs $7 damage.
+// mimi:sk=sk_3db23bb554b5:b01fc597c95e3b09
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ$"=Cast time: 1.3575s.\n► Taunts enemies, deals $1 P.DMG to the frontmost enemy, and increases own P.ATK by $3 and TP boost by 15.\n► If attacked while laughing, deals $2 P.DMG to enemies in front.
+// mimi:sk=sk_dc7a49830f7d:6e2701bd779ad537
+r:"^自分の物理・魔法防御力を(\d+)アップ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ自分が受ける物理ダメージを15％カット自分が受ける魔法ダメージを15％カット範囲内の敵に(\d+)の物理ダメージ敵全体を挑発する範囲内の敵に(\d+)の物理ダメージ自分のＴＰを500回復$"=Cast time: 1.3575s.\n► Taunts enemies and increases own P.DEF and M.DEF by $1, P.ATK by $2, and TP boost by 15.\n► Reduces incoming P.DMG and M.DMG by 15%.\n► Deals $3 P.DMG to enemies in front and taunts all enemies.\n► If attacked while laughing, deals $4 P.DMG to enemies in front and restores 500 TP to self.

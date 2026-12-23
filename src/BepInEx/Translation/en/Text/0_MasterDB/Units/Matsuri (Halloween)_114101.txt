@@ -72,3 +72,9 @@
 // --- skill_data.name ---
 トリックオアジャスティス=Trick or Justice
 トリックオアジャスティス+=Trick or Justice+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_185c0439d532:66a060a45ba1c5ef
+r:"^敵単体に(\d+)の物理ダメージ自分の行動速度50％アップ$"=► Deal $1 P.DMG to one enemy and increase the user's action speed by 50% for 12s.\n► Increase the buff with each Union Burst activation, up to 4 times.
+// mimi:sk=sk_18496db52d29:7ba279e52647eab4
+r:"^敵単体に(\d+)の物理ダメージ自分の残りＨＰの20%を消費$"=Cast time: 0.97s.\n► Deal $1 P.DMG to one enemy.\n► Consume 20% of the user's remaining HP.

@@ -74,3 +74,11 @@
 // --- skill_data.name ---
 アストラルウィンド=Astral Wind
 アストラルウィンド+=Astral Wind+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e25e9523741e:ffdfa3011c637623
+r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする敵単体の移動速度を一定時間低下させる$"=Cast time: 0.415s.\n► Deal $1 P.DMG to one enemy.\n► Stun them for a certain period of time.\n► Reduce their movement speed for a certain period of time.
+// mimi:sk=sk_e7813139d9fe:95251323eda2efd2
+r:"^範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=Cast time: 1.05s.\n► Increase the P.DEF of allies in range by $1.\n► Increase their M.DEF by $2.\n► Deploy a physical and magic nullification barrier that nullifies $3 damage for allies in range.
+// mimi:sk=sk_59f35fb80fd5:f8cab47ea19a6dc5
+r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする敵単体の移動速度を一定時間低下させる自分のＴＰを250回復$"=Cast time: 0.415s.\n► Deal $1 P.DMG to one enemy.\n► Stun them for a certain period of time.\n► Reduce their movement speed for a certain period of time.\n► Restore 250 of your TP.

@@ -95,3 +95,13 @@
 // (global_master.db_20230330)
 ホーリーナイトスラッガー=Holy Night Slugger
 ホーリーナイトスラッガー+=Holy Night Slugger+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_ccd38b244013:a1cff4a2c4be66c7
+r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを固定量で200回復自分の残りＨＰの80%を消費自分にぐるぐるを１個付与するぐるぐるが最大の場合、自分を一定時間行動不能にする$"=► Deal $1 P.DMG to one enemy.\n► Restore 200 TP to the user at a fixed amount.\n► Consume 80% of the user's remaining HP and grant 1 Spin stack (max 20).\n\nIf Spin is already at maximum on activation:\n► The user cannot recover TP from this skill's damage and is stunned for 3s.
+// mimi:sk=sk_e2251c28bae9:aa6feafa56db84a1
+r:"^自分の物理攻撃力を(\d+)アップ自分の行動速度75％アップ$"=Cast time: 1.05s.\n► Increase the user's P.ATK by $1 and action speed by 75% for 12s.
+// mimi:sk=sk_bbb2297c8af3:fffac1dcf64fb98c
+r:"^敵単体に(\d+)の物理ダメージを２回与える敵単体の物理防御力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ自分のＴＰを500回復$"=Cast time: 1.19s.\n► Deal $1 P.DMG to one enemy twice.\n► Reduce that enemy's P.DEF by $2 for 3s and knock it back a short distance.\n► Increase the user's P.ATK by $3 for 180s.\n► Restore 500 TP to the user.
+// mimi:sk=sk_b0cea8ee6663:bf0f1a6250bf12b0
+r:"^自分の物理攻撃力を(\d+)アップ自分の行動速度100％アップぐるぐるを２個消費する$"=Cast time: 1.05s.\n► Increase the user's P.ATK by $1 and action speed by 100% for 12s.\n\nIf Spin is at maximum:\n► Consume 2 Spin stacks.

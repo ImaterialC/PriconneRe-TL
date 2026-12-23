@@ -24,13 +24,13 @@
 魔物さんに襲われたんだけど、\n私の顔を見たら、\nまっ赤になって倒れちゃって…\nどうしたのかしら？=I ran into a monster, but it blushed and fell over when it saw my face. I wonder why.
 あのね、もしまた転んじゃったら\n助けてくれる？\nえへへ、私すっかり君の事頼りに\nしちゃってる。先生なのにね=If I trip again, will you help me? Hee hee, I know I'm a teacher, but I keep needing you.
 初めての彼氏はどんな人かな\n転んでもバカにせず助けてくれる\n君みたいに優しい人がいいな…=I wonder what my first boyfriend will be like? I hope he's like you, and helps when I fall.
-お誕生日おめでとう～♪\n昨日より一つ大人になったのね\nお祝いに先生が、\nナデナデしてあげるわ♪=Well, well. Happy birthday!\nYou're growing up so quickly.\nHere, let Miss Io give you a pat on the head to celebrate!
-今日は君の誕生日ね～！\n年下の男の子が、結婚できる\n年齢になってプロポーズ…なんて\n小説みたいであこがれちゃうな♪=Here's to the birthday boy!\nI always thought it was the most romantic idea to propose to a guy on the day he comes of age...
-君にだけ\n特別な授業をしてあげる\nじっくり教える予定だから\nサボっちゃダメよ？=You've earned yourself an\nextra-special private lesson.\nI have a lot of things to teach you,\nso make sure you pay attention!
-いつも優しくて頼れる君の姿から\n色んなことを学んでるのよ\n例えばどんなことかって？\nふふ、いいわよ。教えてあげる=You're so kind and reliable,\nI learn a lot just watching you.\n...Like what, you ask? Hee hee.\nAll right, then—let me show you.
-たまには愛の鞭も必要かしら！\nあれ？　どうしてうれしそうな\n顔をするの？\nしっかり反省して欲しいのに～！=Sometimes, discipline is the\ntruest form of love! ...Huh?\nWhy are you smiling? This is\nsupposed to be a punishment!
-君のおかげで私も前に進めたわ\n特大の花丸よりもすごいご褒美を\nあげなきゃ！\nどんなことかは、まだ内緒よ=You've done ever so much for me.\nI need to give you an even bigger reward than a "well done" stamp!\n...I'll tell you what it is later.
-どうしていつも彼氏じゃないって\n否定しないの？　先生のこと\nあんまりからかっちゃだめよ\n勘違いしちゃうじゃない=Why do you always let people assume you're my boyfriend?\nYou shouldn't tease your teacher.\n...I might get the wrong idea.
+お誕生日おめでとう～♪\n昨日より一つ大人になったのね\nお祝いに先生が、\nナデナデしてあげるわ♪=Well, well. Happy birthday! You're growing up so quickly. Here, let Miss Io give you a pat on the head to celebrate!
+今日は君の誕生日ね～！\n年下の男の子が、結婚できる\n年齢になってプロポーズ…なんて\n小説みたいであこがれちゃうな♪=Here's to the birthday boy! I always thought it was the most romantic idea to propose to a guy on the day he comes of age...
+君にだけ\n特別な授業をしてあげる\nじっくり教える予定だから\nサボっちゃダメよ？=You've earned yourself an extra-special private lesson. I have a lot of things to teach you, so make sure you pay attention!
+いつも優しくて頼れる君の姿から\n色んなことを学んでるのよ\n例えばどんなことかって？\nふふ、いいわよ。教えてあげる=You're so kind and reliable, I learn a lot just watching you. ...Like what, you ask? Hee hee. All right, then—let me show you.
+たまには愛の鞭も必要かしら！\nあれ？　どうしてうれしそうな\n顔をするの？\nしっかり反省して欲しいのに～！=Sometimes, discipline is the truest form of love! ...Huh? Why are you smiling? This is supposed to be a punishment!
+君のおかげで私も前に進めたわ\n特大の花丸よりもすごいご褒美を\nあげなきゃ！\nどんなことかは、まだ内緒よ=You've done ever so much for me. I need to give you an even bigger reward than a "well done" stamp! ...I'll tell you what it is later.
+どうしていつも彼氏じゃないって\n否定しないの？　先生のこと\nあんまりからかっちゃだめよ\n勘違いしちゃうじゃない=Why do you always let people assume you're my boyfriend? You shouldn't tease your teacher. ...I might get the wrong idea.
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -120,3 +120,15 @@
 // (global_master.db_20230330)
 スウィートラブリーハート=Sweet, Loving Heart
 スウィートラブリーハート+=Sweet, Loving Heart+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_282e348053ab:5c2856e89fabb72b
+r:"^敵全体に(\d+)の魔法ダメージ敵全体を誘惑する$"=► Deals $1 M.DMG to all enemies and charms them.
+// mimi:sk=sk_9385403ade04:7ab04510a2ea137b
+r:"^敵単体のＴＰを310失わせる敵単体の物理・魔法攻撃力を(\d+)ダウン自分のＴＰを310回復$"=Cast time: 1.33s.\n► Drains 310 TP from a random enemy and reduces their P.ATK and M.ATK by $1.\n► Restores 310 TP to self.
+// mimi:sk=sk_53b8c947cefb:bc1590318abfeec7
+r:"^敵全体に(\d+)の魔法ダメージ敵全体のＴＰを124失わせる敵全体のＴＰ上昇を15ダウン敵全体を誘惑する$"=► Deals $1 M.DMG to all enemies.\n► Drains 124 TP from all enemies, reduces their TP boost by 15, and charms them.
+// mimi:sk=sk_feeb5078359a:cc7a69f266e23acd
+r:"^範囲内の敵に(\d+)の魔法ダメージ敵が誘惑状態の場合、対象の敵のＴＰを560失わせる敵が誘惑状態でない場合、対象の敵の物理・魔法攻撃力を(\d+)ダウン$"=Cast time: 1.66s.\n► Deals $1 M.DMG to enemies within range of the second enemy from the front.\n\nIf the target is charmed:\n► Drains 560 TP from the target.\n\nIf the target is not charmed:\n► Reduces the target's P.ATK and M.ATK by $2.
+// mimi:sk=sk_370bd5b2745d:ea1e48d2f8aee139
+r:"^初回発動後、自分を攻撃した敵のＴＰを200失わせ、自分のＴＰを200回復範囲内の敵に(\d+)の魔法ダメージ敵が誘惑状態の場合、対象の敵のＴＰを560失わせる敵が誘惑状態でない場合、以下の効果が発動する対象の敵の物理・魔法攻撃力を(\d+)ダウン対象の敵を誘惑する$"=Cast time: 1.66s.\n► On first use, grants self a state that drains 200 TP from enemies who attack self and restores 200 TP to self.\n► Deals $1 M.DMG to enemies within range of the second enemy from the front.\n\nIf the target is charmed:\n► Drains 560 TP from the target.\n\nIf the target is not charmed:\n► Reduces the target's P.ATK and M.ATK by $2 and charms them.

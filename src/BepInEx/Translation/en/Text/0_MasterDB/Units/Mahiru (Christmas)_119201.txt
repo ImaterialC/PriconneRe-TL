@@ -76,3 +76,11 @@
 // --- skill_data.name ---
 クリスマスファーミング=Christmas Farming
 クリスマスファーミング+=Christmas Farming+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b52a1f23354c:dfc68b17fb7947a8
+r:"^味方全体の物理防御力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する$"=►Moderately boosts the P.DEF of all allies by $1 and deploys a physical nullification barrier of $2 damage.
+// mimi:sk=sk_dcd5070cec50:74b064a89384aab8
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の行動速度40％ダウン$"=Cast time: 0.525s.\n►Deals $1 P.DMG to enemies in a range centered on the enemy directly ahead, greatly reduces their action speed by 40%, and pushes them far back. The more enemies are in range, the shorter the distance they are pushed.
+// mimi:sk=sk_c968e5044d19:0143cb1608e6163f
+r:"^味方単体のＨＰを(\d+)回復味方単体の物理防御力を(\d+)アップ味方全体の物理攻撃力を(\d+)アップ味方全体のＴＰを100回復味方全体のＨＰを(\d+)回復$"=Cast time: 0.525s.\n►Restores $1 HP and moderately boosts P.DEF by $2 for the ally with the lowest HP.\n►Massively boosts the P.ATK of all allies by $3 and restores 100 TP and $4 HP to them.

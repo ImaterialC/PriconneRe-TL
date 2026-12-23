@@ -95,3 +95,11 @@
 // (global_master.db_20230330)
 ドングリチャージ=Amped on Acorns
 ドングリチャージ+=Amped on Acorns+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f2b41970e033:2e03515337fa18e6
+r:"^味方全体のＨＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=► Restores $1 HP to all allies.\n► Increases all allies' P.ATK by $2 and M.DEF by $3.
+// mimi:sk=sk_8752d0561b41:498c8d2e85a62ea9
+r:"^味方全体のＨＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体のＴＰ上昇を15アップ$"=► Restores $1 HP to all allies and increases their P.ATK by $2, M.DEF by $3, P.CRIT by 100, and TP boost by 15.\n► The next attack also restores HP based on damage dealt.
+// mimi:sk=sk_24132cec10ef:2a0050a815c1c349
+r:"^範囲内の味方の魔法防御力を(\d+)アップ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ$"=Cast time: 0.59s.\n► Increases the M.DEF of allies within range of self by $1, their P.ATK by $2, and their P.CRIT by 50.

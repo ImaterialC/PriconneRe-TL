@@ -53,3 +53,15 @@
 
 // --- skill_data.description ---
 バトル開始時に自分の魔法防御力を中アップ、魔法攻撃力を小アップする。=At the start of battle, moderately increases own magic defense and slightly increases own magic attack.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_24c4527418f8:ae98fe1958185162
+r:"^(\d+)ダメージ分の魔法無効バリアを展開する(\d+)ダメージ分の物理無効バリアを展開する$"=► Deploy a magic nullification barrier that absorbs $1 damage for allies who deal physical attacks.\n► Deploy a physical nullification barrier that absorbs $2 damage for allies who deal magic attacks.
+// mimi:sk=sk_7342c0bec1b9:3f6342aa501b9019
+r:"^味方単体の魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 0.94s.\n► Increase the M.DEF of the frontmost ally by $1 for 12s and restore $2 HP per second for 7s.
+// mimi:sk=sk_580fc20dec97:549dc30e04cc8623
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 0.94s.\n► Increase all allies' P.ATK by $1 and M.DEF by $2 for 12s.
+// mimi:sk=sk_9f99c14172c4:2d0bbe7d5091a2d6
+r:"^味方単体の魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する対象が物理攻撃をする場合味方単体の魔法防御力を(\d+)アップ対象が魔法攻撃をする場合味方単体の物理防御力を(\d+)アップ$"=Cast time: 0.94s.\n► Increase the frontmost ally's M.DEF by $1 for 12s and restore $2 HP per second for 7s.\n\nIf the target deals physical attacks:\n► Increase their M.DEF by an additional $3 for 12s.\n\nIf the target deals magic attacks:\n► Increase their P.DEF by $4 for 12s.
+// mimi:sk=sk_c173c9d47e74:a1b5ab497662d0f3
+r:"^自分の魔法防御力を(\d+)アップ自分の魔法攻撃力を(\d+)アップ$"=► At the start of battle, increase the user's M.DEF by $1 and M.ATK by $2.

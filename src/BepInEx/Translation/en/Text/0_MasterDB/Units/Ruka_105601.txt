@@ -99,3 +99,11 @@
 // (global_master.db_20230330)
 明鏡止水の境地=True Enlightenment
 明鏡止水の境地+=True Enlightenment+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_0895c4376939:919e4456bcd64b72
+r:"^敵全体を挑発する範囲内の敵に(\d+)の物理ダメージ$"=Cast time: 1.125s.\n► Taunts all enemies.\n► If attacked during the taunt animation, deals $1 P.DMG to enemies in front and slightly knocks them back.
+// mimi:sk=sk_89e7a16631bc:809be82abba6e596
+r:"^自分のＨＰを(\d+)回復自分の物理防御力を(\d+)アップ$"=Cast time: 1.125s.\n► Restores $1 HP to self and increases own P.DEF by $2.
+// mimi:sk=sk_f19705b9bdbc:258d194be5890fa1
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン攻撃してきた敵に(\d+)の物理ダメージを与えて消失する絶海の型を最大１つまで付与する$"=► Deals $1 P.DMG to the frontmost enemy and reduces their P.DEF by $2.\n► Grants self Unbroken Sea Form, up to 1.\n► Unbroken Sea Form is consumed to nullify one instance of damage and deal $3 P.DMG to the attacker. This damage always deals a critical hit.

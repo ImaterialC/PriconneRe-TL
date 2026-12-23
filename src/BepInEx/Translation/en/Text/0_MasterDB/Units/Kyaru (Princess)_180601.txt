@@ -1,0 +1,7 @@
+// [mimi:managed] category=Units unit_id=180601 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f5cbaf78860f:1172700ecc3440f4
+r:"^敵単体に(\d+)の魔法ダメージ味方単体のＨＰを(\d+)回復$"=Cast time: 0.66s.\n► Deal $1 M.DMG to one enemy.\n► Restore $2 HP to one ally.
+// mimi:sk=sk_a2a3487f8b91:24044404d6b72d2f
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体のクリティカルを受けた際のダメージを10％アップ自分のＴＰを350回復自分の魔法攻撃力を(\d+)アップ$"=Cast time: 0.66s.\n► Deal $1 M.DMG to one enemy.\n► Reduce the enemy's M.DEF by $2.\n► Increase critical damage taken by the enemy by 10%.\n► Restore 350 TP to self.\n► Increase self's M.ATK by $3.

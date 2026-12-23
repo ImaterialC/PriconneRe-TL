@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=136901 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7a2cf23a924e:e377f65bf3ff573c
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理クリティカルを100ダウン敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン敵単体の物理クリダメを8％ダウン敵単体の被クリダメを8％アップ味方全体のＨＰを(\d+)回復(\d+)ダメージ分の物理無効バリアを展開する味方全体の物理攻撃力を初期値の1％ダウン$"=► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's P.CRIT by 100.\n► Reduce the enemy's P.ATK and M.ATK by $2.\n► Reduce the enemy's P.DEF by $3.\n► Reduce the enemy's physical critical damage by 8%.\n► Increase critical damage taken by the enemy by 8%.\n► Restore $4 HP to all allies.\n► Deploy a physical damage nullification barrier of $5.\n► Reduce all allies' P.ATK by 1% of its initial value.
+// mimi:sk=sk_a8339c807e04:0800f8e8d088322e
+r:"^範囲内の水属性の味方の物理攻撃力を(\d+)アップ毎秒ＨＰを(\d+)回復する範囲内の自分以外の水属性の味方のＴＰを50回復自分のＴＰを100回復$"=Cast time: 1.05s.\n► Increase the P.ATK of Water allies in range by $1.\n► Restore $2 HP every second.\n► Restore 50 TP to all other Water allies in range.\n► Restore 100 TP to self.
+// mimi:sk=sk_52e37730fe59:95cd631e827c3baa
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン敵単体を暗闇状態にする$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's P.ATK and M.ATK by $2.\n► Reduce the enemy's P.DEF by $3.\n► Blind the enemy.

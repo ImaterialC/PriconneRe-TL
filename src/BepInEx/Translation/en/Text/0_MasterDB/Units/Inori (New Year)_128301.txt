@@ -74,3 +74,11 @@
 // --- skill_data.name ---
 景気よくいくですよ！=Let's Start the Year with a Bang!
 景気よくいくですよ！+=Let's Start the Year with a Bang!+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_71ed733b069c:21662545290e9e1d
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを160アップ$"=► Deal $1 P.DMG to enemies in front.\n► Increase your P.ATK by $2.\n► Increase your P.CRIT by 160.
+// mimi:sk=sk_ad17a8585b81:60344e919d09067b
+r:"^敵全体を挑発する範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする$"=Cast time: 1.05s.\n► Taunt all enemies.\n\nIf incapacitated, knocked back, or pulled in during the taunt animation:\n► Knock the enemy in front far back.\n► Deal $1 P.DMG to enemies in front.\n► Stun enemies in range.\n► Negate incapacitation, knockback, and pull effects from enemies until this skill ends.
+// mimi:sk=sk_f25a796d6082:47faee5d1bb5f9aa
+r:"^範囲内の行動不能でない敵に(\d+)の物理ダメージ範囲内の行動不能の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to enemies in range who are not incapacitated.\n► Deal $2 P.DMG to incapacitated enemies in range.\n► Increase your P.ATK by $3.

@@ -30,8 +30,8 @@
 今日は特売セールの日！\nもちろんキミも、一緒にきてね！\n油断したら命に関わるわよ！\nそれじゃあ…とっつげき～！=There's a big sale going on today! Come with me, but stay on guard! Chaaarge!
 あの…キミって、\n好きなタイプっているのかしら？\nえ？　ちょ、ちょっと気になった\nだけよ。それだけだってばっ！=So, do you have a certain type of girl you like? I-I'm just making conversation!
 キミを傷つけるやつがいたら…\nこうしてやっつけてあげるわ！\n私の大切な弟子だもの！=If anyone so much as scratches you, I'll beat 'em to a pulp! No one hurts my star pupil!
-ケーキの準備よし！\nプレゼントもよし！\nさあ、効率的な\n誕生日パーティーを始めるわよ！=Cake and candles, check!\nPresents, check!\nAll right! Let's have ourselves an efficient birthday party!
-誕生日おめでとう\nお祝いの言葉なんて\n非効率的かもしれないけど…\nキミにはちゃんと言いたかったの=Happy birthday to you.\nFlowery phrases like this may not exactly be efficient, but I wanted to say it for you anyway.
+ケーキの準備よし！\nプレゼントもよし！\nさあ、効率的な\n誕生日パーティーを始めるわよ！=Cake and candles, check! Presents, check! All right! Let's have ourselves an efficient birthday party!
+誕生日おめでとう\nお祝いの言葉なんて\n非効率的かもしれないけど…\nキミにはちゃんと言いたかったの=Happy birthday to you. Flowery phrases like this may not exactly be efficient, but I wanted to say it for you anyway.
 
 // --- room_unit_comments.description ---
 …彼のこと弟みたいに\n思ってきたのに…私、\nどうしたらいいの…？=...I thought of him like a little brother... What should I do...?
@@ -111,3 +111,11 @@
 // (global_master.db_20230330)
 マーセナリープライド=Mercenary's Pride
 マーセナリープライド+=Mercenary's Pride+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7f55ff4faa6c:b11b5ac05ae3c9ae
+r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする目の前の敵が行動不能状態の場合、以下の効果が発動する敵全体に(\d+)の物理ダメージ敵全体を一定時間行動不能にする$"=► Deals $1 P.DMG to the frontmost enemy and stuns them.\n\nIf the target is already unable to act:\n► This skill always deals a critical hit.\n► Deals $2 P.DMG to all enemies and stuns them.
+// mimi:sk=sk_a844e2119625:b1becfaad552fcd9
+r:"^自分のＨＰを(\d+)回復自分の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.25s.\n► Restores $1 HP to self and increases own P.DEF and M.DEF by $2.\n► Deploys a field around self that restores $3 HP per second to allies within range.
+// mimi:sk=sk_bd77aa717b12:bc15912356478e37
+r:"^自分のＨＰを(\d+)回復自分の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復するフィールドを展開する目の前の敵が行動不能状態の場合、自分のＴＰを1000回復$"=Cast time: 1.25s.\n► Restores $1 HP to self and increases own P.DEF and M.DEF by $2.\n► Deploys a field around self that restores $3 HP per second to allies within range.\n\nIf the frontmost enemy is unable to act:\n► Restores 1000 TP to self.

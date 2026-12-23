@@ -63,3 +63,15 @@
 // --- skill_data.name ---
 テラーデコレーション=Terror Decoration
 テラーデコレーション+=Terror Decoration+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7a665aa59352:b87bcbd99b11532f
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の行動速度80％ダウン$"=► Deal $1 P.DMG to the enemy with the highest P.ATK.\n► Reduce its P.ATK by $2 and action speed by 80% for 18s.
+// mimi:sk=sk_c0d74c0daf2a:b034e863fd36b998
+r:"^(\d+)ダメージ分の物理無効バリアを展開する自分の物理防御力を(\d+)アップ$"=Cast time: 0.715s.\n► Deploy a physical nullification barrier that absorbs $1 damage for the user and increase their P.DEF by $2 for 12s.
+// mimi:sk=sk_79306d870cba:6a94aba6517b74c5
+r:"^敵全体を挑発する自分のＨＰを(\d+)回復敵単体を恐慌状態にする$"=Cast time: 0.715s.\n► Taunt all enemies and restore $1 HP to the user.\n► Inflict Panic on the enemy with the highest P.ATK for 8s.
+// mimi:sk=sk_6bd9b919b576:1bb27f459a427c0a
+r:"^(\d+)ダメージ分の物理無効バリアを展開する自分の物理防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 0.715s.\n► Deploy a physical nullification barrier that absorbs $1 damage for the user.\n► Increase the user's P.DEF by $2 for 12s and restore $3 HP per second for 6.5s.
+// mimi:sk=sk_a77ad0fbdfaf:ed6e4dc026333535
+r:"^敵全体を挑発する(\d+)ダメージ分の魔法無効バリアを展開する自分の魔法防御力を(\d+)アップ自分のＨＰを(\d+)回復敵単体の物理攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン敵単体を恐慌状態にする敵単体の魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン敵単体の被クリダメを16％アップ$"=Cast time: 0.715s.\n► Taunt all enemies, deploy a magic nullification barrier that absorbs $1 damage for the user, increase their M.DEF by $2 for 12s, and restore $3 HP to them.\n► Reduce the P.ATK of the enemy with the highest P.ATK by $4 and P.DEF by $5 for 12s, and inflict Panic on it for 8s.\n► Reduce the M.ATK of the enemy with the highest M.ATK by $6 and P.DEF by $7 for 12s, and increase its critical damage taken by 16% for 12s.

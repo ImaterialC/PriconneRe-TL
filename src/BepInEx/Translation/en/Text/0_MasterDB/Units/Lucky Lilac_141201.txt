@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=141201 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_517c025a108f:a986c29db274ec63
+r:"^敵単体に(\d+)の魔法ダメージを２回与えるバトルの残り時間が30秒未満の場合、敵単体に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to one enemy twice.\n\nIf less than 30s remain in battle:\n► Deal $2 M.DMG to the enemy.
+// mimi:sk=sk_ee9fab88fb1d:7b281f0b97f32ead
+r:"^自分の受ける行動不能を１回まで無効化する敵単体に(\d+)の魔法ダメージを２回与える自分のＴＰを100回復自分のスタミナが15以上の場合、以下の効果が発動する自分のスタミナを15消費する敵単体に(\d+)の魔法ダメージ自分のＴＰを100回復バトルの残り時間が30秒未満の場合の初回発動時、自分のスタミナを99回復する$"=Cast time: 1.05s.\n► Nullify action disable on self once.\n► Deal $1 M.DMG to one enemy twice.\n► Restore 100 TP to self.\n\nIf self has at least 15 Stamina:\n► Consume 15 Stamina from self.\n► Deal $2 M.DMG to the enemy.\n► Restore 100 TP to self.\n\nOn first activation with less than 30s remaining in battle:\n► Restore 99 Stamina to self.
+// mimi:sk=sk_acd01e2f42d9:26d724a8fd9ccf67
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリダメを8％アップ初回発動時、以下の効果が発動する自分のスタミナを99回復する自分の物理・魔法防御力を(\d+)アップ自分の行動速度100％加算ステータスアップ効果を受けるたびに自分のスタミナを１回復する状態になる$"=Cast time: 1.05s.\n► Increase self's M.ATK by $1 and magic critical damage by 8%.\n\nOn first activation:\n► Restore 99 Stamina to self.\n► Increase self's P.DEF and M.DEF by $2.\n► Add 100% to self's action speed.\n► Enter a state that restores 1 Stamina whenever self receives a stat buff.

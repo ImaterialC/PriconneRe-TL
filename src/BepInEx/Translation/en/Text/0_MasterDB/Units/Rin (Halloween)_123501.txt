@@ -72,3 +72,13 @@
 // --- skill_data.name ---
 キョンシーオカルトパワー=Jiangshi Occult Power
 キョンシーオカルトパワー+=Jiangshi Occult Power+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_bdcbfa6141b2:83d409b5ac059288
+r:"^敵全体に(\d+)の物理ダメージ敵全体の魔法攻撃力を(\d+)ダウン$"=►Deals $1 P.DMG to all enemies and greatly reduces their M.ATK by $2.
+// mimi:sk=sk_d3b2161b1504:d57bf5e6a91fe06c
+r:"^対象が物理攻撃をする敵だった場合(\d+)の物理ダメージ対象が魔法攻撃をする敵だった場合(\d+)の物理ダメージ対象が魔法攻撃をする敵だった場合魔法攻撃力を(\d+)ダウン$"=Cast time: 0.59s.\n►Deals $1 P.DMG to the enemy with the highest M.ATK.\n\nIf the target deals magic damage:\n►Deals $2 P.DMG instead and greatly reduces their M.ATK by $3.
+// mimi:sk=sk_e36cf536a232:02c33ed070585a67
+r:"^敵単体のＴＰを150失わせる敵単体の魔法攻撃力を(\d+)ダウン敵単体を一定時間行動不能にする$"=Cast time: 0.59s.\n►Drains 150 TP from the enemy with the highest M.ATK, massively reduces their M.ATK by $1, and stuns them.
+// mimi:sk=sk_41c52e981132:e5aeca16e0c7be19
+r:"^対象が物理攻撃をする敵だった場合(\d+)の物理ダメージ対象が魔法攻撃をする敵だった場合(\d+)の物理ダメージ対象が魔法攻撃をする敵だった場合魔法攻撃力を(\d+)ダウン対象が魔法攻撃をする敵だった場合一定時間行動不能にする$"=Cast time: 0.59s.\n►Deals $1 P.DMG to the enemy with the highest M.ATK.\n\nIf the target deals magic damage:\n►Deals $2 P.DMG instead, greatly reduces their M.ATK by $3, and stuns them.

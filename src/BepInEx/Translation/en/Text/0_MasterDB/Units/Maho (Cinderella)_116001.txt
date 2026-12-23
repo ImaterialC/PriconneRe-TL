@@ -69,3 +69,11 @@
 // --- skill_data.name ---
 メルヘンプリズム=Fairy Tale Prism
 メルヘンプリズム+=Fairy Tale Prism+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_627201396648:02fd5af3bbabc74c
+r:"^対象の味方の物理攻撃力を(\d+)アップ自分の魔法攻撃力を(\d+)アップ魔法攻撃をする敵の物理防御力を(\d+)ダウン魔法攻撃をする敵の魔法攻撃力を(\d+)ダウン$"=►Greatly boosts the P.ATK of allies who deal physical damage by $1 and the user's M.ATK by $2.\n►Moderately reduces the P.DEF of enemies who deal magic damage by $3 and their M.ATK by $4. Until the 12th activation, the higher the user's M.ATK, the greater the P.ATK boost, up to tenfold. The effect lasts until battle ends.
+// mimi:sk=sk_a44c7ba2f8fb:25e877b0d4e735a0
+r:"^対象の味方の物理攻撃力を(\d+)アップ対象の味方のＴＰを100回復$"=Cast time: 0.525s.\n►Massively boosts the P.ATK of the ally who deals physical damage by $1 and slightly restores 100 TP.
+// mimi:sk=sk_47c06cdd6f3a:89f43707bc366787
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体のＴＰ上昇を5アップ$"=Cast time: 0.525s.\n►Greatly boosts the P.ATK of the ally with the highest P.ATK by $1 and slightly boosts their TP Boost by 5. The higher the user's M.ATK, the greater the P.ATK boost, up to fivefold.

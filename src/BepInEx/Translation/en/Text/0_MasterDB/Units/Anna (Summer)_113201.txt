@@ -55,3 +55,9 @@
 // --- skill_data.name ---
 海極・冥縛連鎖=Sea's Zenith: Chain of Soulbinds
 海極・冥縛連鎖+=Sea's Zenith: Chain of Soulbinds+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f095308bbc02:4abced4392acf438
+r:"^敵単体に(\d+)の魔法ダメージ残りの攻撃対象が１つの場合、自分の魔法攻撃力を(\d+)アップ$"=► Deal $1 M.DMG to one enemy.\n\nIf only one enemy remains:\n► Increase the user's M.ATK by $2 for 18s.
+// mimi:sk=sk_9f3910db0d93:9b31f5d21f75dbd7
+r:"^自分以外の味方全体の魔法攻撃力を初期値の90%ダウン自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを100アップ$"=Cast time: 1.125s.\n► Reduce all other allies' M.ATK by 90% of its initial value for 12s.\n► Increase the user's M.ATK by $1 and M.CRIT by 100 for 12s.

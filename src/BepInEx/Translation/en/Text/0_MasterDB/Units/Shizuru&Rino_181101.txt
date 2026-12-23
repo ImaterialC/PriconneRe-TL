@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=181101 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_2242b6abefe1:8877aaa47e56a04b
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分のＨＰを(\d+)回復物理攻撃力を(\d+)アップさせるフィールドを展開する物理クリティカルを150アップさせるフィールドを展開する$"=► Deal $1 P.DMG to one enemy.\n► Deal $2 P.DMG to the enemy.\n► Restore $3 HP to self.\n► Deploy a field that increases P.ATK by $4.\n► Deploy a field that increases P.CRIT by 150.
+// mimi:sk=sk_55a631feafcd:666c71d09e63b313
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージフィールド展開中、味方全体のＴＰを75回復$"=Cast time: 0.92s.\n► Deal $1 P.DMG to one enemy.\n► Deal $2 P.DMG to the enemy.\n\nIf the field is active:\n► Restore 75 TP to all allies.
+// mimi:sk=sk_c49ebd9c27aa:a0e10ad11ffa9792
+r:"^フィールド展開中、(\d+)ダメージ分の物理無効バリアを展開する(\d+)ダメージ分の物理無効バリアを展開する自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを400アップ自分の物理攻撃クリティカル時のダメージを15％アップフィールド展開中、敵全体の物理防御力を(\d+)ダウン$"=Cast time: 0.59s.\n\nIf the field is active:\n► Deploy a physical damage nullification barrier of $1.\n\n► Deploy a physical damage nullification barrier of $2.\n► Increase self's P.ATK by $3, P.CRIT by 400 and physical critical damage by 15%.\n\nIf the field is active:\n► Reduce all enemies' P.DEF by $4.

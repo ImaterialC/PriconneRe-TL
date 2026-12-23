@@ -76,3 +76,13 @@
 // --- skill_data.name ---
 聖夜の晩餐パワー=Holy Night Feast Power
 聖夜の晩餐パワー+=Holy Night Feast Power+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_dc84afc724d8:98adac07b1291920
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分が受ける物理ダメージを15％カット自分が受ける魔法ダメージを15％カット自分のＨＰを(\d+)回復$"=► Deal $1 M.DMG to one enemy.\n► Lower their M.DEF by $2.\n► Reduce your physical damage taken by 15%.\n► Reduce your magic damage taken by 15%.\n► Restore $3 of your HP.
+// mimi:sk=sk_752e4e769722:395aaaa334f1948f
+r:"^味方単体のＨＰを(\d+)回復範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ$"=Cast time: 1.05s.\n► Restore $1 HP to the ally with the lowest HP.\n► Increase the P.DEF of allies in range of that ally by $2.\n► Increase their M.DEF by $3.
+// mimi:sk=sk_ac8ae65dd9f2:e9ff86a80b72c051
+r:"^敵単体に(\d+)の魔法ダメージ(\d+)ダメージ分の物理魔法無効バリアを展開する範囲内の味方のＴＰを50回復$"=Cast time: 0.59s.\n► Deal $1 M.DMG to one enemy.\n► Deploy a physical and magic nullification barrier that nullifies $2 damage for allies in range.\n► Restore 50 TP to allies in range.
+// mimi:sk=sk_a345bb6b9951:f39de9fb503eaccd
+r:"^味方単体のＨＰを(\d+)回復範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ自分のＴＰを220回復$"=Cast time: 1.05s.\n► Restore $1 HP to the ally with the lowest HP.\n► Increase the P.DEF of allies in range of that ally by $2.\n► Increase their M.DEF by $3.\n► Restore 220 of your TP.

@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=141901 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_39a6bad912df:55c618976b5ca70a
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の物理・魔法攻撃力を(\d+)ダウン一定時間無敵状態になる毎秒ＨＰを(\d+)回復する$"=► Deal $1 M.DMG to enemies in range.\n► Reduce the M.DEF of enemies in range by $2.\n► Reduce the P.ATK and M.ATK of enemies in range by $3.\n► Grant self invincibility for a time.\n► Restore $4 HP every second.
+// mimi:sk=sk_9a7e97858477:d186ef716026096a
+r:"^かばばん君サンタさんモードをすべて消費する自分以外の味方の魔法攻撃力を４回(\d+)アップ自分以外の味方の魔法クリティカルを４回100アップ自分以外の味方の魔法クリダメを４回3％アップ以下の効果はバトル中４回まで発動する自分以外の風属性の味方のＨＰを(\d+)回復自分以外の風属性の味方のＴＰを500回復$"=Cast time: 1.05s.\n► Consume all Kababan Santa Modes.\n► Increase all other allies' M.ATK by $1 four times.\n► Increase all other allies' M.CRIT by 100 four times.\n► Increase all other allies' magic critical damage by 3% four times.\n\nThe following effects activate up to 4 times per battle.\n► Restore $2 HP and 500 TP to all other Wind allies.
+// mimi:sk=sk_0660fe25dac0:95c0a3be802da9ec
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン自分のＨＰを(\d+)回復自分のＴＰを100回復初回発動時、ステータスアップ効果を受けるたびに自分にかばばん君サンタさんモードを追加する状態になる$"=Cast time: 1.05s.\n► Deal $1 M.DMG to enemies in range.\n► Reduce the M.DEF of enemies in range by $2.\n► Restore $3 HP and 100 TP to self.\n\nOn first activation:\n► Enter a state that grants self Kababan Santa Mode whenever self receives a stat buff.

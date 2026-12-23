@@ -32,11 +32,11 @@
 お兄ちゃんを傷つける相手は\n私がこの弓で、ぜーんぶ\nやっつけちゃうんだから！=If anyone lays a finger on you, I'll snipe 'em with this bow, big bro!
 お誕生日おめでとうございます！\nお兄ちゃん、やっぱり誕生日は\n家族と過ごすべきですよ\n私とパーティーしましょう！=Are you having a great birthday? C'mon, Big Bro, special days are for spending with family! Let's throw a proper party together!
 ハッピーバースデー！\nお兄ちゃんが大きくなっても、\n私が歳を取っても\n二人は兄妹のままですからね♪=Happy birthday! No matter how many years pass or how old we get, you'll always be my big bro, and I'll be your little sister!
-妹さえいれば兄に金棒ですよ！\n私の活躍しっかり見てて下さいね\nお兄ちゃん♪=Where there's a sis, there's a bro!\nYou're gonna watch me show off what I'm really capable of,\naren't you, Big Bro?
-お兄ちゃんといっしょですから\n今の私は無敵ですよ！\nイヤでも鉄砲でもどんとこいです！=Since I'm with you, Big Bro,\nI'm invincible right now!\nIt's like they say! Sticks and\nstones can't break my bones!
-例えお兄ちゃんになにがあっても\n私はお兄ちゃんの妹ですからね\n絶対に見つけて、再会して…\nそして、ずっと一緒にいるんです！=No matter what happens to you,\nI'll always be your sister, Big Bro!\nWherever you go, I'll always find you... and stay right by your side!
-任せてください、お兄ちゃん\n私がいる限り、お兄ちゃんには\n指一本触れさせませんからね！=Leave this to me, Big Bro!\nAs long as I'm around, nobody's got a chance of hurting you!
-お兄ちゃんのおかげで、\nとってもいい調子なんです\nこのまま恋も受験も\nバッチリいただいちゃいますよ！=I'm feeling stronger than ever,\nand it's all thanks to you, Big Bro!\nRight now, I could pass any exam or even win someone's heart!
+妹さえいれば兄に金棒ですよ！\n私の活躍しっかり見てて下さいね\nお兄ちゃん♪=Where there's a sis, there's a bro! You're gonna watch me show off what I'm really capable of, aren't you, Big Bro?
+お兄ちゃんといっしょですから\n今の私は無敵ですよ！\nイヤでも鉄砲でもどんとこいです！=Since I'm with you, Big Bro, I'm invincible right now! It's like they say! Sticks and stones can't break my bones!
+例えお兄ちゃんになにがあっても\n私はお兄ちゃんの妹ですからね\n絶対に見つけて、再会して…\nそして、ずっと一緒にいるんです！=No matter what happens to you, I'll always be your sister, Big Bro! Wherever you go, I'll always find you... and stay right by your side!
+任せてください、お兄ちゃん\n私がいる限り、お兄ちゃんには\n指一本触れさせませんからね！=Leave this to me, Big Bro! As long as I'm around, nobody's got a chance of hurting you!
+お兄ちゃんのおかげで、\nとってもいい調子なんです\nこのまま恋も受験も\nバッチリいただいちゃいますよ！=I'm feeling stronger than ever, and it's all thanks to you, Big Bro! Right now, I could pass any exam or even win someone's heart!
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -114,3 +114,11 @@
 // (global_master.db_20230330)
 ペネトレーション=Penetration
 ペネトレーション+=Penetration+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_6d975d923814:beb292049ebd387e
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを45アップ$"=Cast time: 1.07s.\n► Increases own P.ATK by $1 and P.CRIT by 45.
+// mimi:sk=sk_e4087848300d:2302237f22da7f1f
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを75アップ自分の行動速度80％アップ$"=Cast time: 1.07s.\n► Increases own P.ATK by $1, P.CRIT by 75, and action speed by 80%.
+// mimi:sk=sk_7c70d6877da5:8c6b108285881597
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃クリティカル時のダメージを15％アップ自分の物理攻撃力を(\d+)アップ自分のＴＰを650回復$"=Cast time: 1.5s.\n► Deals $1 P.DMG to enemies within range.\n► Increases own P.CRIT damage by 15% and P.ATK by $2.\n► Restores 650 TP to self.

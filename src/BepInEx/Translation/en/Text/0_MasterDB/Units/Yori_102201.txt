@@ -31,7 +31,7 @@
 せっかく花畑に来たんだし…\n好き、嫌い、好き、嫌い…す、\nわああ！　な、なんでもないわよ！=Since we have all these flowers here... He loves me, he loves me not... Eep!
 ねぇ、こういうところに\n連れてきてくれるってことは、\n私のこと、少しは女の子扱い\nしてくれてるってこと…かな=Does bringing me here mean you're sort of treating me like a proper girl, maybe?
 お、お誕生日お、おめ、おめで…\nや、やっぱり無理！\nおめでとうなんて言えないー！\nプレゼントなんて渡せないよー！=H-happy bir... birth... H... happy... Aaaahhh, it's no use! I can't say it to his face! How will I ever give him this present?!
-た、誕生日、おめでとう！\nプレゼントは、アンタが私に\nゲームで勝ったらあげるわよ\n…アンタ、このゲーム得意よね？=H... happy... birthday!\nI'll give you a special present...\nif you can beat me at a game!\nYou're good at this game, right?
+た、誕生日、おめでとう！\nプレゼントは、アンタが私に\nゲームで勝ったらあげるわよ\n…アンタ、このゲーム得意よね？=H... happy... birthday! I'll give you a special present... if you can beat me at a game! You're good at this game, right?
 
 // --- room_unit_comments.description ---
 アイツといると胸が\nぎゅーっとなる…\nこれってもしかして…=Whenever I'm with him, my heart squeezes tight... Could this be...
@@ -121,3 +121,13 @@
 // (global_master.db_20230330)
 ライトニングブースト=Lightning Surge
 ライトニングブースト+=Lightning Surge+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_cf4b3d0d5cf3:d8dc269444a29de8
+r:"^自分の残りＨＰを90％消費自分の魔法攻撃力を(\d+)アップ$"=Cast time: 1.25s.\n► Consumes 90% of own remaining HP and increases own M.ATK by $1.\n► The M.ATK increase grows with HP consumed, up to 3 times its value. This HP consumption does not restore own TP.
+// mimi:sk=sk_75e45d78ce7d:1a29c9b920941fd9
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージバリアが展開されている時、範囲内の敵に(\d+)の魔法ダメージ$"=► Deals $1 M.DMG to enemies within range twice.\n\nIf a barrier is active on self:\n► Deals $3 M.DMG to enemies within range.\n\n► Deals $2 M.DMG to enemies with magic damage barriers within range.\n► Damage increases as own HP percentage decreases, up to 1.5 times its value.
+// mimi:sk=sk_1cdae06b1aac:41929c1210228a33
+r:"^自分の残りＨＰを90％消費自分の魔法攻撃力を(\d+)アップ自分のＴＰを360回復$"=Cast time: 1.25s.\n► Consumes 90% of own remaining HP, increases own M.ATK by $1, and restores 360 TP to self.\n► The M.ATK increase and TP recovery grow with HP consumed, up to 3 times their values. This HP consumption does not restore own TP.
+// mimi:sk=sk_6fe64b93d777:20ab09f08b17275c
+r:"^自分の残りＨＰを90％消費自分の魔法攻撃力を(\d+)アップ味方単体のＴＰを360回復自分のＴＰを360回復$"=Cast time: 1.25s.\n► Consumes 90% of own remaining HP and increases own M.ATK by $1.\n► Restores 360 TP to the closest ally in front of self and 360 TP to self.\n► The M.ATK increase and TP recovery grow with HP consumed, up to 3 times their values. This HP consumption does not restore own TP.

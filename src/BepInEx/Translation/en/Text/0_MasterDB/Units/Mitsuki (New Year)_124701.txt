@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 新春荒療治=New Year's Rough Treatment
 新春荒療治+=New Year's Rough Treatment+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b331d6c3bfa4:516cd06f91708b83
+r:"^敵単体に(\d+)の物理ダメージ敵単体のクリティカルを受けた際のダメージを6％アップ敵が朧ろ状態の時、自分の物理攻撃力を(\d+)アップ敵が朧ろ状態の時、自分の物理クリティカルを75アップ$"=►Deals $1 P.DMG to the enemy directly ahead and increases the critical damage they take by 6%.\n\nIf the enemy has Hazy status:\n►Moderately boosts the user's P.ATK by $2 and P.CRIT by 75.
+// mimi:sk=sk_f6825496ab9f:041ec2c105ff2e53
+r:"^敵単体に(\d+)の物理ダメージ敵単体のクリティカルを受けた際のダメージを6％アップ$"=Cast time: 0.59s.\n►Deals $1 P.DMG to the enemy directly ahead, inflicts Hazy status, and increases the critical damage they take by 6%.
+// mimi:sk=sk_4b8270d903da:f252c1114e73c701
+r:"^敵が朧ろ状態でない時、敵単体に(\d+)の物理ダメージ敵が朧ろ状態でない時、敵単体の物理防御力を(\d+)ダウン敵が朧ろ状態の時、敵単体に(\d+)の物理ダメージ敵が朧ろ状態の時、敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.59s.\n►Deals $1 P.DMG to the enemy directly ahead and slightly reduces their P.DEF by $2.\n\nIf the enemy has Hazy status:\n►Deals $3 P.DMG and reduces their P.DEF by $4 instead.
+// mimi:sk=sk_b9eef7390d13:dcfa64c866bce360
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体のクリティカルを受けた際のダメージを6％アップ$"=Cast time: 0.59s.\n►Deals $1 P.DMG to the enemy directly ahead, inflicts Hazy status, slightly reduces their P.DEF by $2, and increases the critical damage they take by 6%.

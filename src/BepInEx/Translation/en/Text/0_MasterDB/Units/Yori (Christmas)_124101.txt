@@ -71,3 +71,11 @@
 // --- skill_data.name ---
 エンジェルセレブレーション=Angel Celebration
 エンジェルセレブレーション+=Angel Celebration+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c82fffeae9e8:049d16b923dc3eb4
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体のＨＰを(\d+)回復$"=Cast time: 0.59s.\n►Moderately boosts the M.ATK of all allies by $1 and restores $2 HP to them.
+// mimi:sk=sk_fd5f8c110ed1:973809b5411a5971
+r:"^味方単体の魔法攻撃力を(\d+)アップ味方単体の行動速度150％アップ味方単体のＴＰを350回復$"=Cast time: 0.59s.\n►Massively boosts the M.ATK of the nearest ally by $1 and their action speed by 150%, and restores 350 TP to them.
+// mimi:sk=sk_aead65a8efa3:a94753fff632ed60
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体のＨＰを(\d+)回復味方単体の魔法攻撃クリティカル時のダメージを10％アップ$"=Cast time: 0.59s.\n►Greatly boosts the M.ATK of all allies by $1 and restores $2 HP to them.\n►Slightly boosts the M.CRIT DMG of the nearest ally by 10%.

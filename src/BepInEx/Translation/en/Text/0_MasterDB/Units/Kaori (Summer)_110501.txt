@@ -89,3 +89,9 @@
 // (global_master.db_20230330)
 琉球犬式蹴脚術=Ryukyu Kickboxing
 琉球犬式蹴脚術+=Ryukyu Kickboxing+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_2ab8eae2b11d:7dbc21430ca465f9
+r:"^自分の物理攻撃力を(\d+)アップ範囲内の味方の行動速度35％アップ$"=Cast time: 0.84s.\n► Increase the user's P.ATK by $1 and the action speed of allies in range around the user by 35% for 12s.
+// mimi:sk=sk_17dce3108bad:09d17a9675a19f29
+r:"^範囲内の味方の行動速度55％アップ自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを6％アップ自分のＴＰを150回復$"=Cast time: 0.84s.\n► Increase the action speed of allies in range around the user by 55% for 18s.\n► Increase the user's P.ATK by $1 and P.CRIT damage by 6% for 180s, and restore 150 TP.

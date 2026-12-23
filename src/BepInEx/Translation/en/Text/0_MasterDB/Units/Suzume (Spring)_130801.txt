@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=130801 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a22d6211c493:971104b63c35fdd1
+r:"^敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の被クリダメを5％アップ$"=► Deal $1 M.DMG to one enemy.\n► Deal $2 M.DMG to enemies in range of that enemy.\n► Lower their M.DEF by $3.\n► Increase their damage taken from critical hits by 5%.
+// mimi:sk=sk_2b5fd9c57c0b:3fb0b0197b7cc2b8
+r:"^範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵の物理クリティカルを500ダウン範囲内の敵の物理攻撃クリティカル時のダメージを10％ダウン範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵のＴＰを120失わせる$"=Cast time: 0.795s.\n► Lower the P.ATK of enemies in range of the enemy in front by $1.\n► Lower their P.CRIT by 500.\n► Lower their physical critical damage by 10%.\n► Lower their M.DEF by $2.\n► Reduce their TP by 120.
+// mimi:sk=sk_8b2054ec2301:d8d5be7c729bfe19
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の被クリダメを3％アップ$"=Cast time: 0.66s.\n► Deal $1 M.DMG to enemies in range of the enemy in front.\n► Lower their M.DEF by $2.\n► Increase their damage taken from critical hits by 3%.

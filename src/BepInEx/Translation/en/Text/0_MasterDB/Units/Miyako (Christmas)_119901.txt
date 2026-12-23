@@ -76,3 +76,13 @@
 // --- skill_data.name ---
 プレゼントしてやるの～=I'm giving you a present, nano~
 プレゼントしてやるの～+=I'm giving you a present, nano~+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_677582d6d98a:931713d49b27534b
+r:"^敵単体に(\d+)の物理ダメージフィールド展開中、敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=►Deals $1 P.DMG to the enemy directly ahead and slightly reduces their P.DEF by $3.\n\nWhile the field is active:\n►Deals $2 P.DMG instead.
+// mimi:sk=sk_d711f4b7118f:25773e0c9462d1aa
+r:"^敵単体に(\d+)の物理ダメージフィールド展開中、敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップフィールド展開中、範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 0.94s.\n►Deals $1 P.DMG to the enemy directly ahead and greatly boosts the user's P.ATK by $3.\n\nWhile the field is active:\n►Deals $2 P.DMG instead and greatly boosts P.ATK by $4 for allies in a range centered on the user.
+// mimi:sk=sk_2df991c4dc9b:0d073c81244af353
+r:"^物理攻撃力を(\d+)アップさせるフィールドを展開する物理クリティカルを150アップさせるフィールドを展開する範囲内の味方の物理攻撃クリティカル時のダメージを8％アップ自分のＴＰ上昇を30アップ$"=Cast time: 0.6s.\n►Deploys a field centered on the user that greatly boosts P.ATK by $1 and P.CRIT by 150 and slightly boosts P.CRIT DMG by 8% for allies in range.\n►Moderately boosts the user's TP Boost by 30.
+// mimi:sk=sk_b1db5049ff14:c79594b882b7acd3
+r:"^敵単体に(\d+)の物理ダメージフィールド展開中、敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップフィールド展開中、範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方のＴＰを80回復$"=Cast time: 0.94s.\n►Deals $1 P.DMG to the enemy directly ahead, greatly boosts the user's P.ATK by $3, and restores 80 TP to allies in a range centered on the user.\n\nWhile the field is active:\n►Deals $2 P.DMG instead and greatly boosts P.ATK by $4 for those allies.

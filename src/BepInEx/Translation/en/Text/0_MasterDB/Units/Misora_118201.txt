@@ -10,7 +10,7 @@
 魔力弾を射出するミソラの武器。「今まで狙われて一番ヤバかったやつをチョイスしました★」とは本人談だが、他に使い手はいない。=Misora's weapon, which fires magic bullets. 'I picked the nastiest one that's ever targeted me★' she says, but no one else can use it.
 
 // --- unit_comments.description ---
-騎士さん、お出かけしましょ♪\n場所はー…どこでもいいですよ？\n騎士さんと一緒なら…★=Let's go out, Kishi-san♪\nWhere should we go...? Anywhere's fine, right?\nAs long as I'm with you...★
+騎士さん、お出かけしましょ♪\n場所はー…どこでもいいですよ？\n騎士さんと一緒なら…★=Let's go out, Kishi-san♪ Where should we go...? Anywhere's fine, right? As long as I'm with you...★
 騎士さんは人気者ですよねー\nこんな人を好きになって\nそして想いが叶わなかったら…\nどれだけ傷つくんでしょうねー★=You're really popular, Kishi-san. If someone fell in love with you and their feelings weren't returned... I wonder how badly that would hurt them★
 過去のこと？\n責めちゃっていいですよ？\nやったことは変わりませんし\n恨まれても仕方ないです★=My past? You can blame me if you want. I can't change what I did, so I deserve your resentment★
 んー、もっと騎士さんと\n二人きりになりたいんですよねー\n駆け落ちとかしちゃいます？\n…なーんて★=Hmm, I want to be alone with you more, Kishi-san... Wanna run away together? ...Just kidding★
@@ -59,3 +59,15 @@
 // --- skill_data.name ---
 サイキック・サイト=Psychic Sight
 サイキック・サイト+=Psychic Sight+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_2f6ab3bfab7d:d1d54ae19adaa386
+r:"^１番目に近い敵に(\d+)の魔法ダメージ２番目に近い敵に(\d+)の魔法ダメージ３番目に近い敵に(\d+)の魔法ダメージ敵単体のクリティカルを受けた際のダメージを10％アップPSI★チャージ状態中、敵単体の魔法防御力を(\d+)ダウン$"=►Deals $1, $2, and $3 M.DMG to the first, second, and third closest enemies, respectively, and increases the critical damage the enemy directly ahead takes by 10%.\n\nDuring PSI★Charge:\n►Reduces the M.DEF of the enemy directly ahead by $4.
+// mimi:sk=sk_d8b4aeed5329:feb1fe9afb741fa3
+r:"^１番目に近い敵に(\d+)の魔法ダメージ２番目に近い敵に(\d+)の魔法ダメージ３番目に近い敵に(\d+)の魔法ダメージPSI★チャージ状態中、敵単体の魔法防御力を(\d+)ダウン$"=►Deals $1, $2, and $3 M.DMG to the first, second, and third closest enemies, respectively.\n\nDuring PSI★Charge:\n►Reduces the M.DEF of the enemy directly ahead by $4.
+// mimi:sk=sk_1a8f72606708:96156806ff5d1de8
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを80アップ$"=Cast time: 0.87s.\n►Greatly boosts the M.ATK of all allies by $1 and their M.CRIT by 80.
+// mimi:sk=sk_072ba475e9a6:10d55ca5d53f0d37
+r:"^敵３体に(\d+)の魔法ダメージ敵３体に(\d+)の魔法ダメージ敵３体に(\d+)の魔法ダメージPSI★チャージ状態中、敵単体の魔法防御力を(\d+)ダウンPSI★チャージ状態中、自分の魔法攻撃力を(\d+)アップPSI★チャージ状態中、自分のＴＰを60回復$"=►Deals $1, $2, and $3 M.DMG to the three enemies in front over three hits, increasing the damage with each hit.\n\nDuring PSI★Charge:\n►Reduces the enemy's M.DEF by $4, greatly boosts the user's M.ATK by $5, and restores 60 TP to them.
+// mimi:sk=sk_89803c85ae36:2f5a6f6b01f7c211
+r:"^自分にPSI★チャージ状態を付与する毎秒ＨＰを(\d+)回復する$"=Cast time: 1.24s.\n►Grants the user PSI★Charge. While active, restores $1 HP per second and slightly reduces the M.DEF of the enemy directly ahead whenever the user activates a damage skill.

@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 アストラルルミナス=Astral Luminous
 アストラルルミナス+=Astral Luminous+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e26bbd73111e:32e3aa1352750358
+r:"^敵単体に(\d+)の魔法ダメージバリアが展開されている味方の魔法攻撃力を(\d+)アップバリアが展開されている味方の魔法クリティカルを100アップ$"=► Deal $1 M.DMG to one enemy.\n► Increase the M.ATK of allies with a barrier by $2.\n► Increase the M.CRIT of allies with a barrier by 100.
+// mimi:sk=sk_b48f2965e7cf:211bbe748065a927
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法攻撃クリティカル時のダメージを5％アップ敵単体に(\d+)の魔法ダメージ自分のＴＰを200回復$"=Cast time: 1.05s.\n► Increase your M.ATK by $1.\n► Increase your magic critical damage by 5%.\n► Deal $2 M.DMG to one enemy.\n► Restore 200 of your TP.
+// mimi:sk=sk_0d789f7b6c19:12083de7085778b2
+r:"^バリアが展開されている味方の魔法攻撃力を(\d+)アップバリアが展開されていない味方のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法無効バリアを展開する自分の魔法攻撃力を(\d+)アップ自分のＴＰを200回復$"=Cast time: 1.05s.\n► Increase the M.ATK of allies with a barrier by $1.\n► Restore $2 HP to allies without a barrier.\n► Deploy a physical and magic nullification barrier that nullifies $3 damage.\n► Increase your M.ATK by $4.\n► Restore 200 of your TP.
+// mimi:sk=sk_8a70cb5709a8:3050c39da5f2b772
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法攻撃クリティカル時のダメージを5％アップ自分のＴＰ上昇を5アップ敵単体に(\d+)の魔法ダメージ自分のＴＰを200回復バリアが展開されている味方の行動速度55％アップ$"=Cast time: 1.05s.\n► Increase your M.ATK by $1.\n► Increase your magic critical damage by 5%.\n► Increase your TP Boost by 5.\n► Deal $2 M.DMG to one enemy.\n► Restore 200 of your TP.\n► Increase the action speed of allies with a barrier by 55%.

@@ -82,3 +82,15 @@
 // --- skill_data.name ---
 巻き立つ波=Swelling Waves
 巻き立つ波+=Swelling Waves+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_bc7c0d0581ff:dd543857613cefed
+r:"^水月が99の時、追加の(\d+)の物理ダメージ水月が99の時、水月を33消費する水月が66以上の時(\d+)の物理ダメージ水月が33以上の時(\d+)の物理ダメージ水月が33未満の時(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ$"=► Increase your P.ATK by $5.\n\nIf the target has 99 Moon in the Water stacks:\n► Deal an additional $1 P.DMG.\n► Consume 33 Moon in the Water stacks.\n\nIf the target has 66 or more stacks:\n► Deal $2 P.DMG.\n\nIf the target has 33 or more stacks:\n► Deal $3 P.DMG.\n\nIf the target has fewer than 33 stacks:\n► Deal $4 P.DMG.
+// mimi:sk=sk_3ab199a84611:3fa9359d38c9dcf6
+r:"^水月が66以上の時(\d+)の物理ダメージ水月が66以上の時物理防御力を(\d+)ダウン水月が33以上の時(\d+)の物理ダメージ水月が33以上の時物理防御力を(\d+)ダウン水月が33未満の時(\d+)の物理ダメージ水月が33未満の時物理防御力を(\d+)ダウン$"=Cast time: 1.05s.\nIf the target has 66 or more Moon in the Water stacks:\n► Deal $1 P.DMG.\n► Lower their P.DEF by $2.\n\nIf the target has 33 or more stacks:\n► Deal $3 P.DMG.\n► Lower their P.DEF by $4.\n\nIf the target has fewer than 33 stacks:\n► Deal $5 P.DMG.\n► Lower their P.DEF by $6.
+// mimi:sk=sk_188c9ee3efc7:5fcada934993782e
+r:"^水月が66以上の時(\d+)の物理ダメージ水月が66以上の時味方全体の物理攻撃力を(\d+)アップ水月が33以上の時(\d+)の物理ダメージ水月が33以上の時味方全体の物理攻撃力を(\d+)アップ水月が33未満の時(\d+)の物理ダメージ水月が33未満の時味方全体の物理攻撃力を(\d+)アップ$"=Cast time: 1.05s.\nIf the target has 66 or more Moon in the Water stacks:\n► Deal $1 P.DMG.\n► Increase all allies' P.ATK by $2.\n\nIf the target has 33 or more stacks:\n► Deal $3 P.DMG.\n► Increase all allies' P.ATK by $4.\n\nIf the target has fewer than 33 stacks:\n► Deal $5 P.DMG.\n► Increase all allies' P.ATK by $6.
+// mimi:sk=sk_662b067ce805:d47864f7c1b5a2c6
+r:"^水月が66以上の時(\d+)の物理ダメージ水月が66以上の時物理防御力を(\d+)ダウン水月が33以上の時(\d+)の物理ダメージ水月が33以上の時物理防御力を(\d+)ダウン水月が33未満の時(\d+)の物理ダメージ水月が33未満の時物理防御力を(\d+)ダウン水月が66以上の時被クリダメを6％アップ$"=Cast time: 1.05s.\nIf the target has 66 or more Moon in the Water stacks:\n► Deal $1 P.DMG.\n► Lower their P.DEF by $2.\n► Increase their damage taken from critical hits by 6%.\n\nIf the target has 33 or more stacks:\n► Deal $3 P.DMG.\n► Lower their P.DEF by $4.\n\nIf the target has fewer than 33 stacks:\n► Deal $5 P.DMG.\n► Lower their P.DEF by $6.
+// mimi:sk=sk_0a52556ff0a2:2220398cd66a9d19
+r:"^敵全体の物理防御力を(\d+)ダウン味方全体が、攻撃が当たるたびに水月を付与する状態になる$"=Cast time: 2.04s.\n► Lower all enemies' P.DEF by $1.\n► Grant all allies the ability to inflict Moon in the Water.\n► Each time an attack hits an enemy, grant them 1 Moon in the Water stack (max 99).

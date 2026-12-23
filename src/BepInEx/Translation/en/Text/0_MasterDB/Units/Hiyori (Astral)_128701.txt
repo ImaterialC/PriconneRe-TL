@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 アストラルブレイズ=Astral Blaze
 アストラルブレイズ+=Astral Blaze+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_89f169cf3ad7:c59cec5bbc0f5174
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン$"=► Deal $1 P.DMG to one enemy.\n► Lower their P.ATK by $2.\n► Lower their P.DEF by $3.
+// mimi:sk=sk_393a39ffa89e:69e85d73802cb6f8
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理攻撃クリティカル時のダメージを10％アップ敵全体の物理攻撃力を(\d+)ダウン敵全体の物理攻撃クリティカル時のダメージを10％ダウン$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1.\n► Increase all allies' physical critical damage by 10%.\n► Lower all enemies' P.ATK by $2.\n► Lower all enemies' physical critical damage by 10%.
+// mimi:sk=sk_7e7ee03e5bfd:e778e5b9657ee530
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体のＴＰを50回復毎秒ＴＰを10回復する$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1.\n► Restore 50 TP to all allies.\n► Restore 10 TP every second to all allies.
+// mimi:sk=sk_58ab5d510d80:0f4cb79e7d122154
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理攻撃クリティカル時のダメージを12％アップ味方全体のＴＰ上昇を5アップ敵全体の物理攻撃力を(\d+)ダウン敵全体の物理攻撃クリティカル時のダメージを12％ダウン敵全体のＴＰ上昇を5ダウン$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1.\n► Increase all allies' physical critical damage by 12%.\n► Increase all allies' TP Boost by 5.\n► Lower all enemies' P.ATK by $2.\n► Lower all enemies' physical critical damage by 12%.\n► Lower all enemies' TP Boost by 5.

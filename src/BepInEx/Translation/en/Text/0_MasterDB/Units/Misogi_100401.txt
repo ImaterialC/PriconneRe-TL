@@ -13,11 +13,11 @@
 ミソギが最高傑作と自負するいたずらボックス。子供の遊びと侮ることなかれ、外見のインパクトと衝撃音で敵の度肝を抜くこと間違いなし。=A handmade box of surprises that Misogi considers her greatest creation. Don't underestimate it as a mere kids' toy—its visual impact and explosive effects are enough to give any foe a mighty shock.
 
 // --- unit_comments.description ---
-にいちゃん！\nパワーアップしたミソギの\nスペシャルなイタズラ\nぜったい見逃さないでね！=Nii-chan!\nMake sure you don't miss Misogi's\npowered-up special prank!
-にいちゃんとミソギなら\nどんな魔物もあっという間に\nやっつけられちゃうよね！\nえへへ～♪=With Nii-chan and Misogi,\nwe can take down any monster\nin no time, right?\nEhehe~♪
-にいちゃんと一緒に居ると\nどんどん力が湧いてくる！\nこの力でにいちゃんに\nすっごいイタズラしちゃお♪=When I'm with Nii-chan,\nI get stronger and stronger!\nWith all this power, I'll pull\na super prank on Nii-chan!♪
-どんどん新しいイタズラが\n浮かんでくるよ！\nあ～早く全部にいちゃんで\n試したいな～！=I'm coming up with more and more\nnew pranks!\nAhh, I can't wait to try them all\nout on Nii-chan!
-にいちゃんも\nミソギのイタズラからは\n逃げられないよ！\n覚悟してね♪=Nii-chan can't escape\nMisogi's pranks either!\nYou'd better be ready!♪
+にいちゃん！\nパワーアップしたミソギの\nスペシャルなイタズラ\nぜったい見逃さないでね！=Nii-chan! Make sure you don't miss Misogi's powered-up special prank!
+にいちゃんとミソギなら\nどんな魔物もあっという間に\nやっつけられちゃうよね！\nえへへ～♪=With Nii-chan and Misogi, we can take down any monster in no time, right? Ehehe~♪
+にいちゃんと一緒に居ると\nどんどん力が湧いてくる！\nこの力でにいちゃんに\nすっごいイタズラしちゃお♪=When I'm with Nii-chan, I get stronger and stronger! With all this power, I'll pull a super prank on Nii-chan!♪
+どんどん新しいイタズラが\n浮かんでくるよ！\nあ～早く全部にいちゃんで\n試したいな～！=I'm coming up with more and more new pranks! Ahh, I can't wait to try them all out on Nii-chan!
+にいちゃんも\nミソギのイタズラからは\n逃げられないよ！\n覚悟してね♪=Nii-chan can't escape Misogi's pranks either! You'd better be ready!♪
 
 // (global_master.db_20230330)
 あっ、にいちゃんだー！\nねえねえ、\nミソギとなにして遊ぶ？=Oh, hey there, mister! What d'you wanna play today?
@@ -117,3 +117,15 @@
 // (global_master.db_20230330)
 トラップエキスパート=Professional Prankster
 トラップエキスパート+=Professional Prankster+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_ce21fd349133:5882169665dffa3b
+r:"^敵単体に(\d+)の物理ダメージ敵単体を暗闇状態にする$"=Cast time: 1.55s.\n► Deals $1 P.DMG to the second-closest enemy and blinds them.
+// mimi:sk=sk_1814ddfe79c1:872c0d2cb25e5826
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の物理クリダメを25％ダウン自分の物理攻撃力を(\d+)アップ目の前の敵がマルチターゲットの場合、以下の効果が発動する敵単体の魔法攻撃力を(\d+)ダウン敵単体の魔法クリダメを25％ダウン$"=Cast time: 1.18s.\n► Deals $1 P.DMG to the enemy with the highest P.ATK.\n► Reduces that enemy's P.ATK by $2 and P.CRIT damage by 25%.\n► Increases own P.ATK by $3.\n\nIf the frontmost enemy is a multi-target enemy:\n► Reduces the target's M.ATK by $4 and M.CRIT damage by 25%.
+// mimi:sk=sk_cc680fd80ec6:ab1db87750eac6cb
+r:"^敵全体に(\d+)の物理ダメージ敵全体の物理攻撃力を(\d+)ダウン敵全体の物理クリティカルを600ダウン敵全体の物理クリダメを25％ダウン目の前の敵がマルチターゲットの場合、以下の効果が発動する敵全体に(\d+)の物理ダメージ敵全体の物理防御力を(\d+)ダウン$"=► Deals $1 P.DMG to all enemies.\n► Reduces all enemies' P.ATK by $2, P.CRIT by 600, and P.CRIT damage by 25%.\n\nIf the frontmost enemy is a multi-target enemy:\n► Deals $3 P.DMG to all enemies.\n► Reduces all enemies' P.DEF by $4.
+// mimi:sk=sk_eea0f63fea17:a899d527f9dee8be
+r:"^敵単体に(\d+)の物理ダメージ敵単体を暗闇状態にする範囲内の敵の物理攻撃力を(\d+)ダウン$"=Cast time: 1.55s.\n► Deals $1 P.DMG to the second-closest enemy and blinds them.\n► Reduces the P.ATK of enemies within range of that enemy by $2.
+// mimi:sk=sk_12be937a3e77:6f68c1273f9285ae
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を暗闇状態にする範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵のＴＰを75失わせる目の前の敵がマルチターゲットの場合、以下の効果が発動する範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン$"=Cast time: 1.55s.\n► Deals $1 P.DMG to enemies within range of the second-closest enemy and blinds them.\n► Reduces their P.ATK by $2 and drains 75 TP.\n\nIf the frontmost enemy is a multi-target enemy:\n► Deals $3 P.DMG to enemies within range.\n► Reduces their P.DEF by $4.

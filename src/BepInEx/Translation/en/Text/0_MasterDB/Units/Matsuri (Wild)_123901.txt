@@ -71,3 +71,11 @@
 // --- skill_data.name ---
 ブレイブパワーMAX！=Brave Power MAX!
 ブレイブパワーMAX！+=Brave Power MAX!+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_28264bcbaa13:75d661b41824b500
+r:"^敵単体に(\d+)の物理ダメージ敵単体に自分のＨＰが低いほどダメージがアップする物理ダメージ味方全体の物理攻撃力を(\d+)アップ自分を一定時間行動不能にする$"=►Deals $1 P.DMG and additional P.DMG that increases as the user's HP decreases to the enemy directly ahead. Massively boosts the P.ATK of all allies by $2, but stuns the user.
+// mimi:sk=sk_f8260be7c8b0:1d206d0456a0cf72
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理防御力を(\d+)アップ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=Cast time: 0.465s.\n►Greatly boosts the user's P.ATK by $1, slightly boosts their P.DEF by $2, and deploys a physical and magic nullification barrier of $3 damage. The lower the user's HP, the stronger the barrier.
+// mimi:sk=sk_b61265ab3f0f:d8e0b40eaa0e442a
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを80アップ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.465s.\n►Greatly boosts the user's P.ATK by $1 and P.CRIT by 80, deals $2 P.DMG to the enemy directly ahead, and moderately reduces their P.DEF by $3. The lower the user's HP, the greater the damage.

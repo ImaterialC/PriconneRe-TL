@@ -74,3 +74,11 @@
 // --- skill_data.name ---
 水郷の契=Oasis Pact
 水郷の契+=Oasis Pact+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_ac0401dd7c02:b9462f3a77d7ca45
+r:"^敵単体に(\d+)の物理ダメージ敵単体のＴＰ上昇を20ダウン敵単体のＴＰを250失わせる自分のＨＰを(\d+)回復$"=► Deal $1 P.DMG to one enemy.\n► Lower one enemy's TP Boost by 20.\n► Reduce one enemy's TP by 250.\n► Restore $2 of your HP.
+// mimi:sk=sk_e5f959cdc2ae:9613c41449cf333a
+r:"^自分の物理防御力を(\d+)アップ(\d+)ダメージ分の物理吸収バリアを展開する敵全体を挑発する自分のＴＰを200回復$"=Cast time: 1.05s.\n► Increase your P.DEF by $1.\n► Deploy a physical absorption barrier that absorbs $2 damage.\n► Taunt all enemies.\n► Restore 200 of your TP.
+// mimi:sk=sk_1a5e55ed37c8:cdcaa7e33ab71887
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＨＰを(\d+)回復敵単体の物理攻撃力を(\d+)ダウン$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Lower that enemy's P.DEF by $2.\n► Restore $3 of your HP.\n► Lower that enemy's P.ATK by $4.

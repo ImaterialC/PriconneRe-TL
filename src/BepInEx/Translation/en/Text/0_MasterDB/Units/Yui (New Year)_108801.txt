@@ -13,11 +13,11 @@
 新年を祝う祭で使われてきた神具の杖。みんなの幸せを願いながら振るえば花びらが舞い散り、新たな年の門出を鮮やかに彩る。=A staff used at ceremonies welcoming the new year. When held high by one who wishes for the happiness of others, it produces a flurry of petals that herald a wonderful future.
 
 // --- unit_comments.description ---
-騎士クン…？　あ、あの…\nおみくじ、結んじゃわないと…\nわ、わたし…わたし…！=Kishi-kun...? Um, hey...\nI have to tie my fortune slip here...\nI-I... I...!
-はぁ…あったかいな…あっ！\nおみくじが飛んでいっちゃう！\nで、でも、もう少しだけ…！=Ah... It's so warm... Oh!\nMy fortune slip is flying away!\nB-but, just a little longer...!
-おみくじに書いてあることも\nお参りして願ったことも、\n叶えるのはわたし自身…だよね=Whether the things on the fortune slip\nor the wishes I prayed for come true...\nIt's up to me to make them happen, right?
-騎士クン…もう大丈夫だよ？\n…手がやわらかくて気持ちいい？\nじゃあ…あと少し、このままで…=Kishi-kun... I'm okay now, you know?\n...My hands are soft and feel nice?\nThen... let's stay like this a little longer...
-わたし、騎士クンと離れたくない\n…今だけじゃ、ないよ…？\n今年も、来年も…ずっと…！=I don't want to be apart from you, Kishi-kun.\n...Not just for right now, either...\nThis year, next year... forever...!
+騎士クン…？　あ、あの…\nおみくじ、結んじゃわないと…\nわ、わたし…わたし…！=Kishi-kun...? Um, hey... I have to tie my fortune slip here... I-I... I...!
+はぁ…あったかいな…あっ！\nおみくじが飛んでいっちゃう！\nで、でも、もう少しだけ…！=Ah... It's so warm... Oh! My fortune slip is flying away! B-but, just a little longer...!
+おみくじに書いてあることも\nお参りして願ったことも、\n叶えるのはわたし自身…だよね=Whether the things on the fortune slip or the wishes I prayed for come true... It's up to me to make them happen, right?
+騎士クン…もう大丈夫だよ？\n…手がやわらかくて気持ちいい？\nじゃあ…あと少し、このままで…=Kishi-kun... I'm okay now, you know? ...My hands are soft and feel nice? Then... let's stay like this a little longer...
+わたし、騎士クンと離れたくない\n…今だけじゃ、ないよ…？\n今年も、来年も…ずっと…！=I don't want to be apart from you, Kishi-kun. ...Not just for right now, either... This year, next year... forever...!
 
 // (global_master.db_20230330)
 あけましておめでとう！\n騎士クン。今年もよろしくね\nおみくじはもう引いた？=Happy New Year! I hope it's another great one for you! Did you get your fortune slip already?
@@ -96,3 +96,13 @@
 // (global_master.db_20230330)
 ブライトネスニューイヤー=Bright New Year
 ブライトネスニューイヤー+=Bright New Year+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fbd6208dcf20:7628f82b10386721
+r:"^(\d+)ダメージ分の物理魔法無効バリアを展開する毎秒ＨＰを(\d+)回復する自分の魔法攻撃力を初期値の90%ダウン$"=► Deploy a physical and magic nullification barrier that absorbs $1 damage for all allies.\n► Restore $2 HP per second to all allies for 10s.\n► Reduce the user's M.ATK by 90% of its initial value for 18s.
+// mimi:sk=sk_ff39cbf57c21:0188097890e79d93
+r:"^対象の味方の魔法攻撃力を(\d+)アップ$"=Cast time: 1.19s.\n► Increase the M.ATK of allies who deal magic attacks by $1 for 12s.
+// mimi:sk=sk_6fda1ae1c5fd:f3c40d79d00c8e43
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する毎秒ＨＰを(\d+)回復する自分の魔法攻撃力を初期値の90%ダウン味方全体が受ける物理ダメージを5％カット味方全体が受ける魔法ダメージを5％カット味方全体の行動速度100％アップ$"=► Deploy a physical and magic absorption barrier that absorbs $1 damage for all allies.\n► Restore $2 HP per second to all allies for 10.5s.\n► Reduce the user's M.ATK by 90% of its initial value for 18s.\n► Reduce the P.DMG and M.DMG taken by all allies by 5% each for 18s.\n► Increase all allies' action speed by 100% for 18s.
+// mimi:sk=sk_3dd1e82769c9:3c45454eabd653be
+r:"^敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン敵単体のＴＰ上昇を30ダウン$"=Cast time: 1.05s.\n► Reduce the second enemy from the front's P.ATK by $1, M.ATK by $2, M.DEF by $3, and TP Boost by 30 for 12s.

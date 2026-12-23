@@ -18,17 +18,17 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-制服って、スカートなんですね…\nうう…足元がすーすーして\n落ち着かないです…=Oh... this uniform has a skirt...\nAhhhh... My legs feel so exposed, it's making me all antsy...
-私が学院に行くのが心配ですか？\nご安心ください！\nいざとなったら、\n保健室登校しますから！=You're worried how I'll manage\nat a new school? Never fear!\nIf things get too much, I'll just hide in the nurse's office all day!
-学院にも植物が…！\nぼっちのままでも、\nお花さんたちに\n話しかければ寂しくないです！=I noticed there are plants at the academy! Even if I stay a loner,\nI won't be lonely if I have the flowers to talk to!
+制服って、スカートなんですね…\nうう…足元がすーすーして\n落ち着かないです…=Oh... this uniform has a skirt... Ahhhh... My legs feel so exposed, it's making me all antsy...
+私が学院に行くのが心配ですか？\nご安心ください！\nいざとなったら、\n保健室登校しますから！=You're worried how I'll manage at a new school? Never fear! If things get too much, I'll just hide in the nurse's office all day!
+学院にも植物が…！\nぼっちのままでも、\nお花さんたちに\n話しかければ寂しくないです！=I noticed there are plants at the academy! Even if I stay a loner, I won't be lonely if I have the flowers to talk to!
 ＢＢ団の特訓が無かったら、\n学院に近づくだけで\n失神していたかも…えへへ♪\nあなたには、とっても感謝です♪=If it weren't for my BB Brigade training, I might have fainted just  approaching the academy... Eheh! I've got so much to thank you for!
-あ、あの…\n私の制服姿はどうでしょうか？\nえ…か、かわいいって…\nあわ、あわわわわ…！=S-so, um...\nHow do I look in this uniform?\nHuh? I look c-cute...?\nA... awaaahhhhh...!
-とにかく目立たない！\nそして、常に隅っこに！\nこうすれば、ぼっちの私でも\n平和な学院生活が…ひぃ！！=Always keep a low profile!\nStick close to dark corners!\nThat way, even a loner can enjoy a peaceful school lif— Aaagh!
-あ、あの人と一緒の学院…\nなんだかドキドキして、\n授業に集中できな…はうぅ！？\nちゃんと授業も頑張ります～！=G-going to the same school as him... It makes me so nervous,\nI can't focus on my lesso—\nAughh! I'll study hard, I promise!
+あ、あの…\n私の制服姿はどうでしょうか？\nえ…か、かわいいって…\nあわ、あわわわわ…！=S-so, um... How do I look in this uniform? Huh? I look c-cute...? A... awaaahhhhh...!
+とにかく目立たない！\nそして、常に隅っこに！\nこうすれば、ぼっちの私でも\n平和な学院生活が…ひぃ！！=Always keep a low profile! Stick close to dark corners! That way, even a loner can enjoy a peaceful school lif— Aaagh!
+あ、あの人と一緒の学院…\nなんだかドキドキして、\n授業に集中できな…はうぅ！？\nちゃんと授業も頑張ります～！=G-going to the same school as him... It makes me so nervous, I can't focus on my lesso— Aughh! I'll study hard, I promise!
 つ、次の授業、団体行動がある…\n保健室に逃げ込むしか…ひぃぃ！\nう、嘘です嘘です！\nそんなこと考えてませんから～！=W-we have to work in groups for our next lesson? Time to make a tactical retrea— Eeeeek! I-I didn't mean it! I swear I won't run away!
 きょ、今日は友達運が最高！？\n誰かに話しかけられるかもって…\n早速話しかけられる練習を\n始めないと…！=M-my fortune today is perfect for making friends? Promising new encounters await? I'd better hide away and practice in preparation!
 きょ、今日こそ、\nあの人と下校を…はわぁ！\nご、ごめんなさい！\n私には大それた願いでした！=T-today I'm going to ask him if we can walk home together... Waaahh! I'm so sorry for dreaming up such wild fancies!
-お、おお、お誕生日\nおめでとうございます！\nああ…他の誰かの誕生日を\n祝えるだけでも幸せです…=H-h-h-happy birthday to you!\nAhhh... Even being able to celebrate someone else's birthday is an honor too great for me...
+お、おお、お誕生日\nおめでとうございます！\nああ…他の誰かの誕生日を\n祝えるだけでも幸せです…=H-h-h-happy birthday to you! Ahhh... Even being able to celebrate someone else's birthday is an honor too great for me...
 お誕生日おめでとうございます！\nこんな日に\nあなたと一緒に居られるなんて…\n友達ができるよりうれしいです♪=I hope your birthday is full of happiness! I can't believe you're spending it with me... This is even better than making friends!
 
 // --- room_unit_comments.description ---
@@ -93,3 +93,15 @@
 // (global_master.db_20230330)
 ぼっちの矜持=Loner's Dignity
 ぼっちの矜持+=Loner's Dignity+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_023629130bbf:25459ce2f56c9d3f
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン(\d+)ダメージを与える毒状態にする$"=► Deal $1 P.DMG to one enemy, reduce its P.DEF by $2 for 18s, and poison it, dealing $3 damage.
+// mimi:sk=sk_c41c5445078f:ed349fff1651aaef
+r:"^発動時の中心の敵が毒または猛毒状態の時、毎秒(\d+)の物理ダメージを与えるフィールドを展開する発動時の中心の敵が毒または猛毒状態でない時、毎秒(\d+)の物理ダメージを与えるフィールドを展開する$"=Cast time: 0.9s.\n► Deploy a P.DMG field around the enemy in front for 8.5s.\n\nIf the central enemy is poisoned or severely poisoned on activation:\n► Deal $1 P.DMG per second.\n\nIf the central enemy is not poisoned or severely poisoned on activation:\n► Deal $2 P.DMG per second.
+// mimi:sk=sk_d258c4587e9a:3f68fe348d26b620
+r:"^敵単体の物理防御力を(\d+)ダウン対象が毒または猛毒状態の時、敵単体に(\d+)の物理ダメージ$"=Cast time: 1.14s.\n► Reduce the enemy in front's P.DEF by $1 for 12s.\n\nIf the target is poisoned or severely poisoned:\n► Deal $2 P.DMG to that enemy.
+// mimi:sk=sk_600c7faf476f:6e3911b987acdb0f
+r:"^発動時の中心の敵が毒または猛毒状態の時、毎秒(\d+)の物理ダメージを与えるフィールドを展開する発動時の中心の敵が毒または猛毒状態でない時、毎秒(\d+)の物理ダメージを与えるフィールドを展開するフィールド内の敵の物理防御力(\d+)ダウン$"=Cast time: 0.9s.\n► Deploy a P.DMG field around the enemy in front for 8.5s and reduce the P.DEF of enemies in the field by $3.\n\nIf the central enemy is poisoned or severely poisoned on activation:\n► Deal $1 P.DMG per second.\n\nIf the central enemy is not poisoned or severely poisoned on activation:\n► Deal $2 P.DMG per second.
+// mimi:sk=sk_512cf3061946:0ff7d9f6b8c6c90d
+r:"^敵単体の物理防御力を(\d+)ダウン対象が毒または猛毒状態の時、敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分のＴＰを450回復$"=Cast time: 1.14s.\n► Reduce one enemy's P.DEF by $1 for 12s.\n\nIf the target is poisoned or severely poisoned:\n► Deal $2 P.DMG to that enemy.\n\n► Deal $3 P.DMG to that enemy and restore 450 TP to the user.

@@ -1,0 +1,5 @@
+// [mimi:managed] category=Units unit_id=170101 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_80e43dd62062:6eb9c90a7a3d1fad
+r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを190回復敵単体に(\d+)の物理ダメージ自分のＴＰを190回復敵単体に(\d+)の物理ダメージ自分のＴＰを190回復$"=Cast time: 0.66s.\n► Deal $1 P.DMG to one enemy.\n► Restore 190 TP to self.\n► Deal $2 P.DMG to the enemy.\n► Restore 190 TP to self.\n► Deal $3 P.DMG to the enemy.\n► Restore 190 TP to self.

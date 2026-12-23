@@ -107,3 +107,13 @@
 // (global_master.db_20230330)
 レディのたしなみ=True Lady's Etiquette
 レディのたしなみ+=True Lady's Etiquette+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_d4a9643f0eeb:96ac5cfd5235cf26
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の行動速度20％ダウン$"=Cast time: 1.4s.\n► Deals $1 M.DMG to the frontmost enemy and reduces their action speed by 20%.
+// mimi:sk=sk_896450f75953:93633b061f4b6f71
+r:"^範囲内の敵にそれぞれ(\d+)の魔法ダメージ$"=Cast time: 0.9s.\n► Deals $1 M.DMG to enemies within range of each of up to 3 frontmost enemies.
+// mimi:sk=sk_92a73782f4a1:c3eba4e9769d6448
+r:"^呪いまたは呪詛状態ではない敵に(\d+)の魔法ダメージ呪いまたは呪詛状態の敵に(\d+)の魔法ダメージ敵が呪いまたは呪詛状態の場合、誘惑する毎秒ダメージが初期値(\d+)の30％ずつアップするダメージを与える呪詛状態にする(\d+)ダメージを与える呪い状態にする$"=► Deals $1 M.DMG to enemies without Curse or Cursed Fire and inflicts Cursed Fire.\n\nIf the enemy has Curse or Cursed Fire:\n► Deals $2 M.DMG and charms them.\n► Cursed Fire deals damage that increases by 30% of the initial value $3 each second.\n\nIf the enemy already has Cursed Fire:\n► Inflicts Curse, dealing $4 damage.
+// mimi:sk=sk_cd51c8937865:639670e0c58b241f
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の行動速度35％ダウン$"=Cast time: 1.4s.\n► Deals $1 M.DMG to enemies within range of the closest enemy and reduces their action speed by 35%.

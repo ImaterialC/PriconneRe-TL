@@ -88,3 +88,9 @@
 // --- skill_data.name ---
 サマーホリデー=Summer Holiday
 サマーホリデー+=Summer Holiday+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_faa868f5c974:bacd9394520b0fc1
+r:"^敵全体の魔法防御力を(\d+)ダウン$"=Cast time: 0.97s.\n► Reduce all enemies' M.DEF by $1 for 12s.\n► Increase the reduction based on the number of enemies.
+// mimi:sk=sk_cbb4d6f9e266:81594b5d04e3abc1
+r:"^敵全体の物理攻撃力を(\d+)ダウン敵全体の魔法攻撃力を(\d+)ダウン敵全体の魔法防御力を(\d+)ダウン敵全体に最大200万の魔法割合ダメージを与える$"=Cast time: 0.97s.\n► Reduce all enemies' P.ATK by $1, M.ATK by $2, and M.DEF by $3 for 12s.\n► Deal percentage-based M.DMG to all enemies based on their max HP, up to 2,000,000.\n► Increase the effects based on the number of enemies.

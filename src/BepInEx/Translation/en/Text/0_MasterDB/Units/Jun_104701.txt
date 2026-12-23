@@ -23,7 +23,7 @@
 こう見えて私は女なんだ\nわけあって鎧は外せないが\nよろしく頼むよ=There are reasons why I can't remove my armor, but I'm still a woman under this mask.
 鎧に太陽光を浴びせると\n表面が恐ろしく熱くなるが\n中の私は意外と平気なんだ=My armor gets extremely hot in the sun. But somehow, I stay fairly cool inside.
 体を動かすのは好きだが\n水泳は苦手なんだ\n鎧が重くてね…=I love all forms of exercise, but I'm a poor swimmer. My armor's just too heavy...
-顔を見せられない分\n今なにをどう思っているか\n伝えるよう努力するよ=I know my mask hides my face,\nso I do my best to express my thoughts and emotions in other ways.
+顔を見せられない分\n今なにをどう思っているか\n伝えるよう努力するよ=I know my mask hides my face, so I do my best to express my thoughts and emotions in other ways.
 私の表情は見えないかも\nしれないが、君の表情は\nしっかり見えているよ、いつもね=Even if you can't see my face, I'm always watching yours.
 この剣を振らずに済む\n世の中にするためにも、\n私は剣を振らねばならないんだ=I wield my sword to make this world a place where swords are no longer necessary.
 どんな強敵が相手であろうと\n私は恐れずに立ち向かうよ\n子供たちの笑顔のために=To protect the smiles of the children, I will stand against even the strongest foe.
@@ -31,7 +31,7 @@
 私が戦っている時\n君の視線を背中に感じると\n心が安らぐんだ=When I feel your gaze on my back in battle, it puts me at ease.
 私は団長として人々の安息は\n守らねばならないが、君だけは\n優先して守ってしまいそうだ…=As a leader, I must protect all peoples, but I find myself prioritizing you...
 今日は君の誕生日なんだってね\n一つ大人になったんだから、今年は\nあまり無茶をしないでくれよ？\n君のことが心配なんだ=I hear it is your birthday today. Since you are a year older now, try to refrain from doing anything too rash. I worry about you.
-誕生日おめでとう！　何か\nお願い事はないかい？　そ、それは\nダメだ少年！　兜を脱ぐなんて…\n恥ずかしくて爆発してしまうよ！=Happy birthday, young man!\nIs there anything you would like from me? ...N-no, not the helmet!\nI would die of embarrassment!
+誕生日おめでとう！　何か\nお願い事はないかい？　そ、それは\nダメだ少年！　兜を脱ぐなんて…\n恥ずかしくて爆発してしまうよ！=Happy birthday, young man! Is there anything you would like from me? ...N-no, not the helmet! I would die of embarrassment!
 
 // --- room_unit_comments.description ---
 少年への感謝をどんな\n形で伝えるべきか…\n言葉よりも物の方が\n良いのだろうか？=How should I show my gratitude to that boy...? Would a gift be better than words?
@@ -95,3 +95,11 @@
 // (global_master.db_20230330)
 ジャスティスバリア=Justice Barrier
 ジャスティスバリア+=Justice Barrier+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f39584af4a90:a132c2c54a2b94f8
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=► Deploys a physical/magic absorption barrier that absorbs $1 damage on self.
+// mimi:sk=sk_027e2192e3b3:5d80b623edd0e670
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する物理攻撃力を(\d+)アップさせるフィールドを展開する行動速度を55％アップさせるフィールドを展開する$"=► Deploys a physical/magic absorption barrier that absorbs $1 damage on self.\n► Deploys fields around self that increase allies' P.ATK by $2 and action speed by 55%.
+// mimi:sk=sk_30f476b48c69:0a0b7e6282e8e8f6
+r:"^味方単体のＨＰを(\d+)回復味方単体の物理攻撃力を(\d+)アップ味方単体の行動速度20％アップ$"=Cast time: 0.475s.\n► Restores $1 HP to the ally with the lowest HP percentage within range of self.\n► Increases that ally's P.ATK by $2 and action speed by 20%.

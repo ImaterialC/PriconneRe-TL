@@ -61,3 +61,7 @@
 // --- skill_data.name ---
 フォールンモード（Q）=Fallen Mode (Q)
 フォールンモード（Q）+=Fallen Mode (Q)+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_35da0950407e:dd7d70c10f1109c9
+r:"^毎秒ＨＰを(\d+)回復する自分が受ける物理ダメージを30％カット自分が受ける魔法ダメージを30％カット味方単体に【堕天使の加護】を付与自分が敵から受ける行動不能を無効化する$"=Cast time: 0.44s.\n►Grants the ally with the lowest HP other than the user continuous HP recovery of $1 per second and Fallen Angel's Blessing.\n►Reduces physical and magic damage taken by the user by 30% each and nullifies inability to act inflicted by enemies. While Fallen Angel's Blessing is active, the user takes enemy attacks in that ally's place.

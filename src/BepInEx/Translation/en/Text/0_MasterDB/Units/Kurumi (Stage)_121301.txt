@@ -71,3 +71,13 @@
 // --- skill_data.name ---
 ステージの魔法=Stage Magic
 ステージの魔法+=Stage Magic+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f8ef8f386976:f9409e4256fb5351
+r:"^対象の味方の物理攻撃力を(\d+)アップ$"=►Moderately boosts the P.ATK of allies who deal physical damage by $1. The higher the user's HP, the greater the boost.
+// mimi:sk=sk_f9ab819deed1:421cd6d1c90d9d55
+r:"^自分のＴＰを(\d+)回復毎秒ＨＰを(\d+)回復する毎秒ＴＰを10回復する$"=Cast time: 1.27s.\n►Restores $1 TP to the user.\n►Grants allies who deal physical damage continuous HP recovery of $2 per second and continuous TP recovery of 10 per second.
+// mimi:sk=sk_f67494f3ec63:c2b390604aa99c0a
+r:"^(\d+)ダメージ分の物理無効バリアを展開する対象の味方の物理攻撃力を(\d+)アップ$"=Cast time: 0.94s.\n►Deploys a physical nullification barrier of $1 damage for allies who deal physical damage and slightly boosts their P.ATK by $2. The higher the user's HP, the greater the effects.
+// mimi:sk=sk_21285e4cc791:3e01aea1ee5ee94d
+r:"^自分のＴＰを200回復毎秒ＨＰを(\d+)回復する毎秒ＴＰを10回復する対象の味方の物理クリティカルを50アップ$"=Cast time: 1.27s.\n►Moderately boosts P.CRIT by 50 and grants continuous HP recovery of $1 per second and continuous TP recovery of 10 per second to allies who deal physical damage.\n►Restores 200 TP to the user. The higher the user's HP, the greater the continuous HP recovery and the continuous TP recovery, up to 1.4 times its normal amount.

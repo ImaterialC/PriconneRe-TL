@@ -68,3 +68,13 @@
 // --- skill_data.name ---
 メルヘンハートビート=Fairy Tale Heartbeat
 メルヘンハートビート+=Fairy Tale Heartbeat+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_6043d8edb0a7:16a321847bb4c743
+r:"^範囲内の敵に(\d+)の魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ$"=►Deals $1 M.DMG to enemies in front and greatly boosts the M.ATK of all allies by $2.
+// mimi:sk=sk_cc5866e2d804:85cd08e8adf9c468
+r:"^範囲内の敵に(\d+)の魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ$"=Cast time: 0.74s.\n►Deals $1 M.DMG to enemies in front and greatly boosts the M.ATK of all allies by $2 and their M.CRIT by 100.
+// mimi:sk=sk_c83f578ccdc9:a99317da6919427f
+r:"^ダメージを受けた時、ＴＰを100回復して消失する【ふわふわウール】を味方全体に１つ付与する味方全体のＨＰを(\d+)回復自分のＴＰを250回復$"=Cast time: 1s.\n►Grants all allies 1 Fluffy Wool (max 2), restores $1 HP to them, and restores 250 TP to the user. Each time an ally takes damage, 1 Fluffy Wool is consumed to restore 100 TP to them.
+// mimi:sk=sk_b2afdaa1d4be:d1634c0ae1ebd17c
+r:"^範囲内の敵に(\d+)の魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを120アップ味方全体の魔法攻撃クリティカル時のダメージを5％アップ$"=Cast time: 0.74s.\n►Deals $1 M.DMG to enemies in front and massively boosts the M.ATK of all allies by $2, greatly boosts their M.CRIT by 120, and slightly boosts their M.CRIT DMG by 5%.

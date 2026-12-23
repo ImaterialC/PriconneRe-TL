@@ -20,17 +20,17 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-弟くん、バレンタインは\n知ってる？　大好きな人に\nチョコレートをあげる日なんだよ\nお姉ちゃんの愛、受け止めてね？=Do you know Valentine's Day?\nIt's a day for giving chocolate to someone special. You'll accept your big sister's love, won't you?
-お姉ちゃんのよしよしみたいに\n甘いチョコか、お姉ちゃんの\nナデナデみたいに大人なチョコ\n弟くんはどっちがいいかな？=Which would you like—a sugary-\nsweet chocolate like your sister's headpats, or a more grown-up chocolate like your sister's hugs?
-虫歯になっちゃいそう？\n大丈夫だよっ、お姉ちゃんが\n弟くんの歯を綺麗に磨いてあげる\nあーんしてみて♪=You're concerned about getting cavities? Don't worry, your big sis will scrub those teeth all clean!\nGo on, say "ah"!
+弟くん、バレンタインは\n知ってる？　大好きな人に\nチョコレートをあげる日なんだよ\nお姉ちゃんの愛、受け止めてね？=Do you know Valentine's Day? It's a day for giving chocolate to someone special. You'll accept your big sister's love, won't you?
+お姉ちゃんのよしよしみたいに\n甘いチョコか、お姉ちゃんの\nナデナデみたいに大人なチョコ\n弟くんはどっちがいいかな？=Which would you like—a sugary- sweet chocolate like your sister's headpats, or a more grown-up chocolate like your sister's hugs?
+虫歯になっちゃいそう？\n大丈夫だよっ、お姉ちゃんが\n弟くんの歯を綺麗に磨いてあげる\nあーんしてみて♪=You're concerned about getting cavities? Don't worry, your big sis will scrub those teeth all clean! Go on, say "ah"!
 ナデナデしてあげようか？\nそれとも肩もみ？　膝枕？\nチョコとセットで、お姉ちゃんの\nあま～いお世話はいかがっ？=Do you want any headpats? Or a shoulder rub? Or would you like to rest in my lap? Your big sis can be as sweet as any chocolate!
 ほら、口元にチョコが付いてるよ\nお姉ちゃんがとって…あむ\nうん、とっても甘い♪=Oh dear, you've got chocolate around your mouth! Here, let me wipe that off... Mmmm. It tastes just as sweet as you!
 バレンタインは甘いチョコと\n一緒に愛を伝える日♪\nお姉ちゃんの愛はチョコよりも\n甘いから、覚悟しててね♪=Valentine's Day chocolate is a token of the giver's true feelings. But no chocolate is quite as sweet as a big sister's love!
 チョコはいくつもらえたのかな？\nお姉ちゃんに教えてごらん？\n弟くんのすべてを知りたい\n純粋な姉心だよ♪=How many chocolates did you receive today? You can tell your big sister, right? I just want to know everything about you!
 そわそわしちゃってどうしたの？\n弟くんは何を待ってるのかな？\nふふっ、焦らされる弟くんも\nかわいいなぁ～♪=Why are you acting all fidgety? Are you... waiting for something from me? Hee hee... You're always so cute when I tease you!
 えっ？　この衣装、似合ってる？\n弟くんったら、女の子の褒め方が\n上手になったね♪\nお姉ちゃん、ドキッとしちゃった=Huh? This outfit really suits me? Oh, you little charmer! When did you become so suave? Your big sister's heart just skipped a beat!
-弟くん、大好きだよ♪\nチョコはまだまだあるから\nあげるたびに言ってあげるね♪=I love you, Little Bro! ♪\nI made plenty of chocolates,\nso I'll tell you that again\neach time I give you one!
-今日は弟くんの誕生日！\n大きなチョコケーキを作ったから\n一緒に食べようね♪=It's my little brother's birthday!\nI made an extra-special chocolate cake for you, so let's eat it together, OK? ♪
+弟くん、大好きだよ♪\nチョコはまだまだあるから\nあげるたびに言ってあげるね♪=I love you, Little Bro! ♪ I made plenty of chocolates, so I'll tell you that again each time I give you one!
+今日は弟くんの誕生日！\n大きなチョコケーキを作ったから\n一緒に食べようね♪=It's my little brother's birthday! I made an extra-special chocolate cake for you, so let's eat it together, OK? ♪
 お誕生日だね！　お姉ちゃんは\n今日という記念日のために、\nプレゼントを考え続けてたよ！\nはい、お姉ちゃんをあげるね☆=Your birthday is here! I thought long and hard about what to give you, but only one thing felt right! So your present is... me! ☆
 
 // --- room_unit_comments.description ---
@@ -96,3 +96,15 @@
 // (global_master.db_20230330)
 お姉ちゃんピュアハート=Purehearted Big Sis
 お姉ちゃんピュアハート+=Purehearted Big Sis+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_71d8c6060739:12070f57f7dcce28
+r:"^物理攻撃力を(\d+)アップさせるフィールドを展開する物理クリティカルを100アップさせるフィールドを展開するＴＰ上昇を5アップさせるフィールドを展開する$"=► Deploy a field around the user for 16s that increases allies' P.ATK by $1, P.CRIT by 100, and TP Boost by 5.
+// mimi:sk=sk_40385c5f2da0:9e50060f3af16edd
+r:"^対象のＨＰを(\d+)回復対象のＴＰを(\d+)回復$"=Cast time: 1.7325s.\n► Restore $1 HP and $2 TP to the ally with the lowest HP in range around the user.\n\nIf the field is active:\n► Restore $1 HP and $2 TP to all allies.
+// mimi:sk=sk_bbca88719d07:0d34d9e251fd1868
+r:"^敵単体に(\d+)の物理ダメージフィールド展開中、敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウンフィールド展開中、敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.72s.\n► Deal $1 P.DMG to one enemy and reduce their P.DEF by $3 for 12s.\n\nIf the field is active:\n► Deal $2 P.DMG to that enemy and reduce their P.DEF by $4 for 12s.
+// mimi:sk=sk_ba099361ab54:9f432c8c774a27d6
+r:"^対象のＨＰを(\d+)回復対象のＴＰを(\d+)回復対象の味方の物理攻撃力を(\d+)アップ$"=Cast time: 1.7325s.\n► Restore $1 HP and $2 TP to the ally with the lowest HP in range around the user.\n\nIf the field is active:\n► Restore $1 HP and $2 TP to all allies and increase their P.ATK by $3 for 12s.
+// mimi:sk=sk_dce5027ee44b:fb3a428551017d43
+r:"^敵単体に(\d+)の物理ダメージフィールド展開中、敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウンフィールド展開中、敵単体の物理防御力を(\d+)ダウンフィールド展開中、味方全体の物理攻撃力を(\d+)アップフィールド展開中、毎秒ＨＰを(\d+)回復フィールド展開中、毎秒ＴＰを10回復$"=Cast time: 0.72s.\n► Deal $1 P.DMG to one enemy and reduce their P.DEF by $3 for 18s.\n\nIf the field is active:\n► Deal $2 P.DMG to that enemy and reduce their P.DEF by $4 for 18s instead.\n► Increase all allies' P.ATK by $5 and restore $6 HP and 10 TP per second for 18.5s.

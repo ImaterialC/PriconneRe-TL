@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=134701 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5837ad2f6b2a:94b5738067f80e82
+r:"^対象の味方の物理・魔法防御力を(\d+)アップ(\d+)ダメージ分の物魔吸収バリアを展開する対象の味方が受ける物理・魔法ダメージを15％カット対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリダメを9％アップ敵単体に(\d+)の物理ダメージ$"=► Increase the target physical attack ally's P.DEF and M.DEF by $1, reduce their physical and magic damage taken by 15%, and deploy a physical and magic absorption barrier that absorbs $2 damage.\n► Increase their P.ATK by $3 and physical critical damage by 9%.\n► Deal $4 P.DMG to one enemy. The P.ATK increase and damage multiplier grow with the other allies' HP, up to 5 times.
+// mimi:sk=sk_2b0065cf5985:979f4b3e0c3d0e30
+r:"^対象の味方の物理攻撃力を(\d+)アップ対象の味方のＨＰ吸収を1アップ毎秒ＨＰを(\d+)回復するフィールドを展開する火属性の味方のＨＰを(\d+)回復毎秒ＨＰを(\d+)回復する$"=Cast time: 0.59s.\n► Increase the target physical attack ally's P.ATK by $1 and HP Absorption by 1.\n► Deploy a field that restores $2 HP every second to allies in range.\n► Restore $3 HP and $4 HP every second to Fire allies. The P.ATK increase grows with the other allies' HP, up to 5 times.
+// mimi:sk=sk_a23c0df54489:b907f25e04011665
+r:"^対象の味方の物理攻撃力を(\d+)アップ対象の味方のＴＰ上昇を8アップ毎秒ＴＰを10回復するフィールドを展開する火属性の味方のＴＰを50回復毎秒ＴＰを10回復する$"=Cast time: 0.59s.\n► Increase the target physical attack ally's P.ATK by $1 and TP Boost by 8.\n► Deploy a field that restores 10 TP every second to allies in range.\n► Restore 50 TP and 10 TP every second to Fire allies. The P.ATK increase grows with the other allies' HP, up to 5 times.
+// mimi:sk=sk_0b0c4d3744a0:df7e65abf249f199
+r:"^対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリダメを6％アップ対象の味方のＨＰ吸収を1アップ毎秒ＨＰを(\d+)回復するフィールドを展開する火属性の味方のＨＰを(\d+)回復毎秒ＨＰを(\d+)回復する$"=Cast time: 0.59s.\n► Increase the target physical attack ally's P.ATK by $1, physical critical damage by 6%, and HP Absorption by 1.\n► Deploy a field that restores $2 HP every second to allies in range.\n► Restore $3 HP and $4 HP every second to Fire allies. The P.ATK increase grows with the other allies' HP, up to 5 times.

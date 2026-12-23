@@ -64,3 +64,7 @@
 // --- skill_data.name ---
 コーヒーブレイク=Coffee Break
 コーヒーブレイク+=Coffee Break+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_4b4ecbf7061b:e1ec9db3db13c2c1
+r:"^キャンディを振りまいている間、味方全体の物理攻撃力を(\d+)アップ味方全体の物理防御力を(\d+)アップ毎秒ＴＰを15回復する$"=Cast time: 0.59s.\n►Grants the user continuous TP recovery of 15 per second and moderately boosts the P.DEF of all allies by $2.\n►Massively boosts the P.ATK of all allies by $1 until the user has been hit three times or a set time passes, while they scatter candy.

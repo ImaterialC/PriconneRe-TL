@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=181001 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_1454a677ff45:1fe5c044447a688a
+r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ範囲内の味方の魔法攻撃力を(\d+)アップ$"=► Deal $1 M.DMG to one enemy.\n► Deal $2 M.DMG to the enemy.\n► Increase the M.ATK of allies in range by $3.
+// mimi:sk=sk_84d5f882e789:ef72dd20c8407fea
+r:"^ステータスアップ効果を受けるたびに自分に友情の魔印を追加する状態になる自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを200アップ自分のＴＰ上昇を15アップ$"=Cast time: 0.59s.\n► Enter a state that grants self a Friendship Magic Seal whenever self receives a stat buff.\n► Increase self's M.ATK by $1, M.CRIT by 200 and TP Boost by 15.
+// mimi:sk=sk_56de16c3a0c0:d2ae291ad3d1566e
+r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを80アップ自分の魔法クリダメを6％アップ自分のＴＰを90回復友情の魔印が40の場合、敵単体に(\d+)の魔法ダメージ$"=Cast time: 1.59s.\n► Deal $1 M.DMG to one enemy.\n► Deal $2 M.DMG to the enemy.\n► Increase self's M.ATK by $3, M.CRIT by 80 and magic critical damage by 6%.\n► Restore 90 TP to self.\n\nIf Friendship Magic Seals are at 40:\n► Deal $4 M.DMG to the enemy.

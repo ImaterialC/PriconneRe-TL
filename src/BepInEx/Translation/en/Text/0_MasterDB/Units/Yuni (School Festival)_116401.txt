@@ -81,3 +81,17 @@
 // --- skill_data.name ---
 聖域の学び=Sanctuary of Learning
 聖域の学び+=Sanctuary of Learning+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a9b7bf94be9f:067de76cd98156ed
+r:"^自分以外の味方の物理攻撃力を(\d+)アップ自分以外の味方の魔法攻撃力を(\d+)アップ神速くんを学びの時間状態にする学びの時間中、自分以外の味方の物理攻撃クリティカル時のダメージを12％アップ学びの時間中、自分以外の味方の魔法攻撃クリティカル時のダメージを12％アップ$"=►Greatly boosts the P.ATK and M.ATK of all allies except the user by $1 and $2, respectively.\n►Puts Jin soku in Study Time for a set period.\n\nDuring Study Time:\n►Boosts P.CRIT and M.CRIT DMG for all allies except the user by 12%.
+// mimi:sk=sk_d2097865561b:19844dcb208590be
+r:"^範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン学びの時間中、範囲内の敵のクリティカルを受けた際のダメージを8％アップ$"=Cast time: 0.465s.\n►Slightly reduces the P.DEF and M.DEF of enemies in front by $1 and $2, respectively.\n\nDuring Study Time:\n►Increases the critical damage those enemies take by 8%.
+// mimi:sk=sk_43e288f67f0f:52f0648fc8c6e0c6
+r:"^自分以外の味方の行動速度50％アップ自分以外の味方のＴＰ上昇を5アップ学びの時間中、自分以外の味方のＴＰを(\d+)回復$"=Cast time: 0.625s.\n►Greatly boosts action speed by 50% and slightly boosts TP Boost by 5 for all allies except the user.\n\nDuring Study Time:\n►Restores $1 TP to those allies.
+// mimi:sk=sk_2fc30966282d:8ff6562f5a019352
+r:"^範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン学びの時間中、範囲内の敵のクリティカルを受けた際のダメージを8％アップ$"=Cast time: 0.465s.\n►Slightly reduces the P.DEF and M.DEF of enemies in front by $1 and $2, respectively, and those of the enemy directly ahead by $3 and $4, respectively.\n\nDuring Study Time:\n►Increases the critical damage enemies in front take by 8%.
+// mimi:sk=sk_7e59629a720d:366684b6c7b38078
+r:"^自分以外の味方の物理攻撃力を初期値の22%アップ自分以外の味方の魔法攻撃力を初期値の22%アップ$"=Cast time: 2.1s.\n►Moderately boosts the P.ATK and M.ATK of all allies except the user by 22% of their initial values.
+// mimi:sk=sk_d4dfc61f4796:b8fdf7ce9f40a71b
+r:"^自分以外の味方の行動速度50％アップ自分以外の味方のＴＰ上昇を5アップ自分以外の味方の物理攻撃力を(\d+)アップ自分以外の味方の魔法攻撃力を(\d+)アップ学びの時間中、自分以外の味方のＴＰを44回復$"=Cast time: 0.625s.\n►Greatly boosts action speed by 50% and slightly boosts TP Boost by 5, P.ATK by $1, and M.ATK by $2 for all allies except the user.\n\nDuring Study Time:\n►Restores 44 TP to those allies.

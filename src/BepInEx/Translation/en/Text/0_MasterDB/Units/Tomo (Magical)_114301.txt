@@ -71,3 +71,9 @@
 // --- skill_data.name ---
 シャイニーアティチュード=Shiny Attitude
 シャイニーアティチュード+=Shiny Attitude+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e0f11cb6d91c:f58b0269f5254fe2
+r:"^自分の物理攻撃力を(\d+)アップ自分の行動速度50％アップ自分の魔法クリティカルを150アップ$"=Cast time: 0.59s.\n► Increase the user's P.ATK by $1 and action speed by 50% for 12s.\n► Increase the user's M.CRIT by 150 for 180s.
+// mimi:sk=sk_99da6ebaed95:7e0bcbfc39c96647
+r:"^自分の物理攻撃力を(\d+)アップ自分の魔法クリティカルを600アップ敵単体に(\d+)の魔法ダメージ$"=Cast time: 0.59s.\n► Increase the user's P.ATK by $1 and M.CRIT by 600 for 9s.\n► Deal $2 M.DMG to one enemy using the sum of the user's P.ATK and M.ATK.

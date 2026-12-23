@@ -31,12 +31,12 @@
 主さまのお世話をすることを\n幼い頃から、楽しみにして\nおりました=I have been looking forward to seeing to your needs since I was a child, my lord.
 何かあれば、わたくしを\nお呼びください\n全身全霊で主さまの要求に\nお応えいたします=Please summon me if you ever require something. I shall fulfill your desire with all my body and soul.
 お誕生日おめでとうございます♪\nお誕生日おめでとうございます♪\n何度口にしても言い足りません…\n主さま、おめでとうございます♪=Happy birthday! ♪ Happy birthday! ♪ I just can't say it enough. Happy birthday, my lord. ♪
-主さまの生誕された、この日は、\nわたくしには一年で最も尊い日\n心から祝福させていただきます\nお誕生日おめでとうございます♪=My lord, your special day is my most precious day, too.\nFrom the bottom of my heart, happy birthday. ♪
-主さまとの心のつながりが、\nこの力を生み出したのですね\n主さま…これからもずっと、\nおそばに居させてくださいまし♪=This power must come from the deep bond I share with my lord.\nAh, my lord... Please allow me to remain forever by your side! ♪
-わたくしの想いに、\n精霊たちが応えてくれている…\nこの力があれば、\nもっと主さまにご奉仕できます♪=The spirits are responding to the powerful emotions I feel...\nWith this newfound power, I will be of greater service to my lord!
-なんて優しい風…\nふふっ…まるで精霊たちが、\nわたくしと主さまを\n祝福してくれているようです♪=Ah, the wind feels so tender...\nEheh. It is as though the spirits are bestowing all their blessings upon me, and upon my lord.
-花びらが花嫁のブーケのように…\nわたくしと主さまも…はっ！\nわ、わたくしとしたことが、\nなんて大それたことを…=The petals dance like a bridal bouquet in the wind... Perhaps someday, my lord and I... Ahh!\nI-I must not think of such things...
-この力があれば、\nもっと主さまのお世話ができます\nおはようからおやすみまで、\n全てわたくしにお任せください=As long as I have this strength,\nI can surely guide you without fail, my lord. From the cradle to the grave, I am at your service.
+主さまの生誕された、この日は、\nわたくしには一年で最も尊い日\n心から祝福させていただきます\nお誕生日おめでとうございます♪=My lord, your special day is my most precious day, too. From the bottom of my heart, happy birthday. ♪
+主さまとの心のつながりが、\nこの力を生み出したのですね\n主さま…これからもずっと、\nおそばに居させてくださいまし♪=This power must come from the deep bond I share with my lord. Ah, my lord... Please allow me to remain forever by your side! ♪
+わたくしの想いに、\n精霊たちが応えてくれている…\nこの力があれば、\nもっと主さまにご奉仕できます♪=The spirits are responding to the powerful emotions I feel... With this newfound power, I will be of greater service to my lord!
+なんて優しい風…\nふふっ…まるで精霊たちが、\nわたくしと主さまを\n祝福してくれているようです♪=Ah, the wind feels so tender... Eheh. It is as though the spirits are bestowing all their blessings upon me, and upon my lord.
+花びらが花嫁のブーケのように…\nわたくしと主さまも…はっ！\nわ、わたくしとしたことが、\nなんて大それたことを…=The petals dance like a bridal bouquet in the wind... Perhaps someday, my lord and I... Ahh! I-I must not think of such things...
+この力があれば、\nもっと主さまのお世話ができます\nおはようからおやすみまで、\n全てわたくしにお任せください=As long as I have this strength, I can surely guide you without fail, my lord. From the cradle to the grave, I am at your service.
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -131,3 +131,17 @@
 // (global_master.db_20230330)
 精霊の啓示=Spiritual Epiphany
 精霊の啓示+=Spiritual Epiphany+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_79c9cc061c5b:0c940115408ab634
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ自分のＨＰを(\d+)回復$"=► Increases all allies' P.ATK by $1 and M.ATK by $2.\n► Restores $3 HP to self.
+// mimi:sk=sk_46cdb2340160:a2cb0cf663abfa19
+r:"^味方全体の行動速度20％アップ味方全体の物理攻撃力を(\d+)アップ$"=Cast time: 1.4s.\n► Increases all allies' action speed by 20% and P.ATK by $1.
+// mimi:sk=sk_962b9036bf5e:d41bd68bd05f2fa3
+r:"^自分のＨＰを(\d+)回復味方全体のＨＰを(\d+)回復味方全体の物理・魔法攻撃力を(\d+)アップ味方全体のＴＰ上昇を10アップ自分が物理・魔法攻撃力アップ状態の場合、味方全体の物理・魔法攻撃力を(\d+)アップ$"=► Restores $1 HP to self and $2 HP to all allies.\n► Increases all allies' P.ATK and M.ATK by $3 and TP boost by 10.\n\nIf self already has a P.ATK or M.ATK buff:\n► Also increases all allies' P.ATK and M.ATK by $4.
+// mimi:sk=sk_902d6f759b1b:2b976dbfbec75b87
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ$"=Cast time: 0.66s.\n► Deals $1 P.DMG to the frontmost enemy.\n► Increases own P.ATK by $2 and TP boost by 15.
+// mimi:sk=sk_89fa6549643f:00b3d6dc66a3c815
+r:"^味方全体の行動速度60％アップ味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ味方全体のＴＰを50回復$"=Cast time: 1.4s.\n► Increases all allies' action speed by 60%, P.ATK by $1, and P.CRIT by 100.\n► Increases the P.ATK of the ally with the highest P.ATK by $2 and their P.CRIT by 100.\n► Restores 50 TP to all allies.
+// mimi:sk=sk_35b5b80831b8:6dd2d989268f9a8f
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ自分が物理・魔法攻撃力アップ状態の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリティカルを120アップ対象の味方の物理クリダメを12％アップ対象の味方のＴＰ上昇を5アップ対象の味方のＴＰを150回復$"=Cast time: 0.66s.\n► Deals $1 P.DMG to the frontmost enemy.\n► Increases own P.ATK by $2 and TP boost by 15.\n\nIf self already has a P.ATK or M.ATK buff:\n► Deals $3 P.DMG to that enemy.\n► Increases the P.ATK of the ally with the highest P.ATK by $4, their P.CRIT by 120, P.CRIT damage by 12%, and TP boost by 5.\n► Restores 150 TP to that ally.

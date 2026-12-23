@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=180801 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f202aec96d33:426569c387b5a0e6
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の低い側の防御力で防御する物理ダメージ$"=► Deal $1 P.DMG to one enemy.\n► Deal $2 P.DMG to the enemy, using their lower defense.
+// mimi:sk=sk_aae4733c9128:9829311f7d8fe383
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを60アップ敵単体の物理防御力を(\d+)ダウン自分のＴＰを50回復$"=Cast time: 0.59s.\n► Increase self's P.ATK by $1 and P.CRIT by 60.\n► Reduce the enemy's P.DEF by $2.\n► Restore 50 TP to self.
+// mimi:sk=sk_044a27a772c9:f73782e8c2994d54
+r:"^敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体に(\d+)の低い側の防御力で防御する物理ダメージ敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン自分のＴＰを100回復$"=Cast time: 0.14s.\n► Deal $1 P.DMG to one enemy, ignoring 50 P.DEF.\n► Deal $2 P.DMG to the enemy, using their lower defense.\n► Deal $3 P.DMG to the enemy.\n► Reduce the enemy's P.ATK by $4.\n► Restore 100 TP to self.

@@ -74,3 +74,11 @@
 // --- skill_data.name ---
 24時間☆ちぇるんな子=24-Hour☆Cheru Girl
 24時間☆ちぇるんな子+=24-Hour☆Cheru Girl+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c5ab3f5edc2d:8ec37601e2bec496
+r:"^ちぇるが40貯まっている場合、味方全体の物理攻撃力を(\d+)アップちぇるが40貯まっている場合、自分のＴＰ上昇を10アップちぇるが40貯まっている場合、自分の物理攻撃クリティカル時のダメージを10％アップ敵単体に(\d+)の物理ダメージ$"=►Deals $2 P.DMG to the enemy directly ahead.\n\nIf Cheru is at 40:\n►Massively boosts the P.ATK of all allies by $1, boosts the user's TP Boost by 10, and boosts their P.CRIT DMG by 10%.
+// mimi:sk=sk_7a095348c4e7:6c8d3b26b50ac474
+r:"^チエル（聖学祭）の攻撃が当たるたびにちぇるを１つ得る自分の行動速度75％アップ自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.155s.\n►Grants the user 1 Cheru whenever their attack hits an enemy (max 40).\n►Greatly boosts the user's P.ATK by $1 and action speed by 75%.
+// mimi:sk=sk_f090dbd6a67f:45afd8d396ec35c5
+r:"^敵単体に(\d+)の物理ダメージちぇるが40貯まっている場合、味方全体の物理攻撃力を(\d+)アップちぇるが40貯まっている場合、味方全体の物理クリティカルを200アップ$"=Cast time: 1.155s.\n►Deals $1 P.DMG to the enemy directly ahead. Damage increases with the number of Cheru stacks.\n\nIf Cheru is at 40:\n►Massively boosts the P.ATK of all allies by $2 and their P.CRIT by 200.

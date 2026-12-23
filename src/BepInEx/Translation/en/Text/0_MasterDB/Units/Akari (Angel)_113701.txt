@@ -60,3 +60,11 @@
 // --- skill_data.name ---
 甘々エンジェルハート=Sweet Angel Heart
 甘々エンジェルハート+=Sweet Angel Heart+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e02d211b7e72:2cc1dfac316f2333
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを400アップ自分の魔法攻撃クリティカル時のダメージを24％アップ$"=Cast time: 0.59s.\n► Increase the user's M.ATK by $1, M.CRIT by 400, and M.CRIT damage by 24% for 6s.
+// mimi:sk=sk_d3f8296cdc36:30e7948a3b40109b
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを600アップ自分の魔法攻撃クリティカル時のダメージを24％アップ自分のＴＰを(\d+)回復$"=Cast time: 0.59s.\n► Increase the user's M.ATK by $1, M.CRIT by 600, and M.CRIT damage by 24% for 6s.\n► Restore $2 TP to the user.
+// mimi:sk=sk_497f330b1e91:3c09877f8a241a09
+r:"^自分の魔法攻撃力を(\d+)アップ敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ$"=Cast time: 0.59s.\n► Increase the user's M.ATK by $1 for 6s and deal $2, $3, and $4 M.DMG to one enemy. This skill deals triple critical damage.\n\nOn first activation:\n► Change the user's action pattern.

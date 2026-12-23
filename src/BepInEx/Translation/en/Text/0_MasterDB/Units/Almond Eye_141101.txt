@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=141101 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_32e3a55b51a0:3973e699bcdce3e2
+r:"^敵単体に(\d+)の物理ダメージを３回与える敵単体の物理防御力を(\d+)ダウン敵単体の被クリダメを6％アップ自分より物理攻撃力が高い味方がいる場合、以下の効果が発動する自分の与える物理ダメージを1％アップ自分のＴＰを固定量で150回復$"=► Deal $1 P.DMG to one enemy three times.\n► Reduce the enemy's P.DEF by $2.\n► Increase critical damage taken by the enemy by 6%.\n\nIf an ally has higher P.ATK than self:\n► Increase physical damage dealt by self by 1%.\n► Restore a fixed 150 TP to self.
+// mimi:sk=sk_a63556144798:81a29390a9d57dce
+r:"^敵単体に(\d+)の物理ダメージ毎秒(\d+)の物理ダメージを与えるフィールドを展開するフィールド内の敵の魔法攻撃力(\d+)ダウンフィールド内の敵の物理防御力(\d+)ダウン自分のスタミナが９以上の場合、以下の効果が発動する自分のスタミナを９消費する自分のＴＰを100回復自分より物理攻撃力が高い味方がいる場合、以下の効果が発動する自分のスタミナを最大３消費する自分のＴＰを最大60回復$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Deploy a field that deals $2 P.DMG every second.\n► Reduce the M.ATK of enemies in the field by $3 and P.DEF by $4.\n\nIf self has at least 9 Stamina:\n► Consume 9 Stamina from self.\n► Restore 100 TP to self.\n\nIf an ally has higher P.ATK than self:\n► Consume up to 3 Stamina from self.\n► Restore up to 60 TP to self.
+// mimi:sk=sk_7c7d18710415:b7791356f8c8a85c
+r:"^自分のスタミナを99回復する自分の物理・魔法防御力を(\d+)アップ自分の行動速度100％加算味方がＵＢを使用するたびに自分のスタミナが２回復する状態になる$"=Cast time: 1.05s.\n► Restore 99 Stamina to self.\n► Increase self's P.DEF and M.DEF by $1.\n► Add 100% to self's action speed.\n► Enter a state that restores 2 Stamina to self whenever an ally uses a UB.

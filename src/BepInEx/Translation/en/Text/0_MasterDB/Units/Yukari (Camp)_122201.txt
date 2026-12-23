@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 ブルームーン=Blue Moon
 ブルームーン+=Blue Moon+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e6459dc668f9:635291a7d7bb6659
+r:"^敵単体に(\d+)の物理ダメージ至福のひと時が３以上の場合、味方全体の物理攻撃力を(\d+)アップ至福のひと時が３以上の場合、味方全体の物理クリティカルを100アップ$"=►Deals $1 P.DMG to the enemy directly ahead. This skill deals triple critical damage.\n\nIf Blissful Moments are at 3 or more:\n►Slightly boosts the P.ATK of all allies by $2 and greatly boosts their P.CRIT by 100. Critical damage and the P.ATK and P.CRIT boosts increase with the number of Blissful Moments.
+// mimi:sk=sk_8269f22989b0:b47b8bc3344702ae
+r:"^至福のひと時が３以上の場合、敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ$"=Cast time: 0.85s.\n►Deals $2 P.DMG to a random enemy in front.\n\nIf Blissful Moments are at 3 or more:\n►Deals $1 P.DMG instead. Critical damage is tripled and increases with the number of Blissful Moments.
+// mimi:sk=sk_918719af758c:b7bb9dda15412e55
+r:"^自分のＴＰを150回復対象の味方のＴＰを150回復自分の物理攻撃力を(\d+)アップ至福のひと時が３以上の場合、対象の味方の物理攻撃力を(\d+)アップ$"=Cast time: 0.59s.\n►Grants the user 1 Blissful Moment (max 7), restores 150 TP to them, and moderately boosts their P.ATK by $1. Restores 150 TP to the two allies with the lowest TP, excluding the user.\n\nIf Blissful Moments are at 3 or more:\n►Restores 150 TP to the three allies with the lowest TP, excluding the user, and moderately boosts their P.ATK by $2.
+// mimi:sk=sk_cf15582b4056:b8f0975dec4bf958
+r:"^至福のひと時が３以上の場合、敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ至福のひと時が６以上の場合、敵単体に(\d+)の物理ダメージ$"=Cast time: 0.85s.\n►Deals $2 P.DMG to a random enemy in front.\n\nIf Blissful Moments are at 3 or more:\n►Deals $1 P.DMG instead. Critical damage is tripled and increases with the number of Blissful Moments.\n\nIf Blissful Moments are at 6 or more:\n►Deals an additional $3 P.DMG to a random enemy in front, with quadruple critical damage.

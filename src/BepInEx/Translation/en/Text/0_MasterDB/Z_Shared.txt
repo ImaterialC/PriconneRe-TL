@@ -68,6 +68,9 @@
 シノブ（ハロウィン）=Shinobu (Halloween)
 ミヤコ（ハロウィン）=Miyako (Halloween)
 ミサキ（ハロウィン）=Misaki (Halloween)
+チカ（クリスマス）=Chika (Christmas)
+クルミ（クリスマス）=Kurumi (Christmas)
+アヤネ（クリスマス）=Ayane (Christmas)
 ヒヨリ（ニューイヤー）=Hiyori (New Year)
 ユイ（ニューイヤー）=Yui (New Year)
 レイ（ニューイヤー）=Rei (New Year)
@@ -76,6 +79,8 @@
 アン=Anne
 ルゥ=Lou
 グレア=Grea
+クウカ（オーエド）=Kuuka (Ooedo)
+ニノン（オーエド）=Ninon (Ooedo)
 レム=Rem
 ラム=Ram
 エミリア=Emilia
@@ -92,12 +97,18 @@
 ミミ（ハロウィン）=Mimi (Halloween)
 ルナ=Luna
 カヤ=Kaya
+クリスティーナ（クリスマス）=Christina (Christmas)
+ノゾミ（クリスマス）=Nozomi (Christmas)
+イリヤ（クリスマス）=Illya (Christmas)
 スズメ（ニューイヤー）=Suzume (New Year)
 キャル（ニューイヤー）=Kyaru (New Year)
 コッコロ（ニューイヤー）=Kokkoro (New Year)
 カスミ（マジカル）=Kasumi (Magical)
 シオリ（マジカル）=Shiori (Magical)
 ペコリーヌ（プリンセス）=Pecorine (Princess)
+ウヅキ（デレマス）=Uzuki (Deremas)
+ミオ（デレマス）=Mio (Deremas)
+リン（デレマス）=Rin (Deremas)
 ユニ=Yuni
 チエル=Chieru
 アメス=Ameth
@@ -1047,10 +1058,6 @@ M・A・O=M.A.O
 // (global_master.db_20230330)
 藤田茜=Akane Fujita
 
-// --- unit_profile.catch_copy ---
-// (global_master.db_20230330)
-妖しい微笑で全てを見透かす臥竜の頭領=???????
-
 // --- unit_profile.favorite ---
 // (global_master.db_20230330)
 絵画、読書=art, reading
@@ -1058,10 +1065,6 @@ M・A・O=M.A.O
 // --- unit_profile.voice ---
 // (global_master.db_20230330)
 大西沙織=Saori Onishi
-
-// --- unit_profile.catch_copy ---
-// (global_master.db_20230330)
-秘密結社ラビリンスの『迷宮女王』=？？？？？？？
 
 // --- unit_profile.favorite ---
 // (global_master.db_20230330)
@@ -1294,69 +1297,24 @@ M・A・O=M.A.O
 // --- unit_background.bg_name ---
 ランドソル王城_玉座の間=Landosol Castle_Throne Room
 マルジェン海岸_昼=Marjen Coast_Daytime
+ランドソル_繁華街_クリスマス_夜=Landosol_Downtown_Christmas_Night
 
 // (global_master.db_20230330)
 無人島=Desert Island
 古城 ハロウィン=Ancient Castle (Halloween)
-
-// --- unit_background.unit_name ---
-チカ（クリスマス）=Chika (Christmas)
-
-// --- unit_background.bg_name ---
-// (global_master.db_20230330)
-サレンディア救護院_広間_クリスマス=Sarendia Orphanage - Main Hall (Holiday)
-
-// --- unit_background.unit_name ---
-クルミ（クリスマス）=Kurumi (Christmas)
-アヤネ（クリスマス）=Ayane (Christmas)
-
-// --- unit_background.bg_name ---
-// (global_master.db_20230330)
+サレンディア救護院_広間_クリスマス=Sarendia Orphanage - Main Hall (Christmas)
 お正月神殿=New Year's Temple
 キッチンスタジアム=Kitchen Stadium
-
-// --- unit_background.unit_name ---
-クウカ（オーエド）=Kuuka (Ooedo)
-
-// --- unit_background.bg_name ---
-// (global_master.db_20230330)
 オーエド横丁=Streets of Oedo
-
-// --- unit_background.unit_name ---
-ニノン（オーエド）=Ninon (Ooedo)
-
-// --- unit_background.bg_name ---
-// (global_master.db_20230330)
 海_ステージ=Beach - Stage
 琉球風の海岸=Okinawa-esque Coast
 聖テレサ女学院_正門=St. Theresa's Academy - Main Gate
 屋敷_メインホール=Mansion - Main Hall
-
-// --- unit_background.unit_name ---
-クリスティーナ（クリスマス）=Christina (Christmas)
-
-// --- unit_background.bg_name ---
-ランドソル_繁華街_クリスマス_夜=Landosol_Downtown_Christmas_Night
-
-// --- unit_background.unit_name ---
-ノゾミ（クリスマス）=Nozomi (Christmas)
-イリヤ（クリスマス）=Illya (Christmas)
-
-// --- unit_background.bg_name ---
-// (global_master.db_20230330)
 ランドソル_繁華街_駅伝=Landosol - Business District (Race)
 ランドソル_市街地_昼=Landosol - Residential District (Day)
-
-// --- unit_background.unit_name ---
-ウヅキ（デレマス）=Uzuki (Deremas)
-
-// --- unit_background.bg_name ---
-// (global_master.db_20230330)
 ムーサの町_昼=Musa Town (Day)
 
 // --- unit_background.unit_name ---
-リン（デレマス）=Rin (Deremas)
-ミオ（デレマス）=Mio (Deremas)
 リン（レンジャー）=Rin (Ranger)
 
 // --- unit_background.bg_name ---
@@ -1884,3 +1842,163 @@ M・A・O=M.A.O
 sr:"^(.+)のエピソード第([0-9]+)話$"=$1's Episode ${2}
 r:"^ルナの塔 第([0-9]+)章 第([0-9]+)話$"=Tower of Luna Ch. ${1} Ep. ${2}
 r:"^ルナの塔 第([0-9]+)章 オープニング$"=Tower of Luna Ch. ${1} Opening
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fb5adfde4369:a03a9f80d6b660b5
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ$"=► Deal $1 P.DMG to one enemy.\n► Deal $2 P.DMG to enemies in range.
+// mimi:sk=sk_e8cfa612affc:5e5b324a9da00d5e
+r:"^敵単体に(\d+)の物理ダメージ$"=► Deal $1 P.DMG to one enemy.
+// mimi:sk=sk_f8fe40c34950:0315764cb20248b7
+r:"^自分の物理攻撃力を(\d+)アップ$"=► Increase self's P.ATK by $1.
+// mimi:sk=sk_479ca4a3653f:9633a30f02c25577
+r:"^味方全体のＨＰを(\d+)回復$"=► Restore $1 HP to all allies.
+// mimi:sk=sk_3bdd6a587b39:106c4fe4217734fd
+r:"^敵単体に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to one enemy.
+// mimi:sk=sk_443e21a7a64e:316a93693d36e0c2
+r:"^自分の魔法攻撃力を(\d+)アップ$"=► Increase self's M.ATK by $1.
+// mimi:sk=sk_54a3de7fff3d:c2c0a0e4a36e7475
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=► Increase self's M.ATK by $1 and M.DEF by $2.
+// mimi:sk=sk_2384a3d9bc95:3315d1f58e1c8bcb
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's P.DEF by $2.
+// mimi:sk=sk_18a01c051b33:87664ed044d29f16
+r:"^範囲内の敵に(\d+)の物理ダメージ$"=► Deal $1 P.DMG to enemies in range.
+// mimi:sk=sk_0cc956367aa9:0950032dc6b15c4c
+r:"^自分の物理防御力を(\d+)アップ$"=► Increase self's P.DEF by $1.
+// mimi:sk=sk_b5c02113f534:fbdd645e96669384
+r:"^自分の物理防御力を(\d+)アップ自分の物理攻撃力を(\d+)アップ$"=► Increase self's P.DEF by $1 and P.ATK by $2.
+// mimi:sk=sk_193424b6cf03:a060fbdb9128d634
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする$"=► Deal $1 P.DMG to enemies in range.\n► Disable enemies in range for a time.
+// mimi:sk=sk_2e9eca93fdd4:28a0dd80be5f3244
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理防御力を(\d+)アップ$"=► Increase self's P.ATK by $1 and P.DEF by $2.
+// mimi:sk=sk_bf8c936a09d9:af610841715fd8ab
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン$"=► Deal $1 M.DMG to one enemy.\n► Reduce the enemy's M.DEF by $2.
+// mimi:sk=sk_0730c2f455a2:dac64925fb16c475
+r:"^敵単体に(\d+)の物理ダメージ自分のＨＰを(\d+)回復$"=► Deal $1 P.DMG to one enemy.\n► Restore $2 HP to self.
+// mimi:sk=sk_0d875571d6c9:928782af9c34af5e
+r:"^自分のＨＰを(\d+)回復$"=► Restore $1 HP to self.
+// mimi:sk=sk_947ca69cd0f4:3682f2aa38c67c8b
+r:"^範囲内の敵に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to enemies in range.
+// mimi:sk=sk_89bed35272ec:fca11281240d97f1
+r:"^味方単体のＨＰを(\d+)回復$"=► Restore $1 HP to one ally.
+// mimi:sk=sk_fb40d377155b:8801a3efa06a1732
+r:"^自分の魔法防御力を(\d+)アップ$"=► Increase self's M.DEF by $1.
+// mimi:sk=sk_1a22e2885c02:1e7612681af22038
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ$"=► Increase the M.ATK of allies in range by $1.
+// mimi:sk=sk_f9012b0fe491:764e2384f7cfb390
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ$"=► Deal $1 P.DMG to one enemy.\n► Increase self's P.ATK by $2.
+// mimi:sk=sk_d6bbb48fa2cf:2156fd31c6f204b5
+r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする$"=► Deal $1 P.DMG to one enemy.\n► Disable the enemy for a time.
+// mimi:sk=sk_301f4f444959:c53b3849d2731bf4
+r:"^自分の最大ＨＰを(\d+)アップさせる$"=► Increase self's maximum HP by $1.
+// mimi:sk=sk_741e488afa3e:25f065a44d1ad6d1
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン$"=► Deal $1 P.DMG to enemies in range.\n► Reduce the P.DEF of enemies in range by $2.
+// mimi:sk=sk_7eb75f18183c:6519af13cef8dd2a
+r:"^自分の物理攻撃力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=► Increase self's P.ATK by $1 and M.DEF by $2.
+// mimi:sk=sk_b993156c7e59:7dd43a6ebbb65e46
+r:"^範囲内の味方の魔法防御力を(\d+)アップ$"=► Increase the M.DEF of allies in range by $1.
+// mimi:sk=sk_4085b2df5aed:2d80d605f2aa9b39
+r:"^敵単体に(\d+)の物理ダメージ(\d+)ダメージを与える毒状態にする$"=► Deal $1 P.DMG to one enemy.\n► Inflict Poison, dealing $2 damage.
+// mimi:sk=sk_bffc8c52fa7a:5a6f72cbbfb8636b
+r:"^範囲内の味方のＨＰを(\d+)回復$"=► Restore $1 HP to allies in range.
+// mimi:sk=sk_30baf1e1ba8b:008c5fba90df5a47
+r:"^自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=► Increase self's P.DEF by $1 and M.DEF by $2.
+// mimi:sk=sk_371962908485:61afb8850276cfdf
+r:"^(\d+)ダメージ分の魔法無効バリアを展開する$"=► Deploy a magic damage nullification barrier of $1.
+// mimi:sk=sk_2249c1a2e67e:50bac789e4d9f884
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを(\d+)アップ$"=► Increase self's M.ATK by $1 and M.CRIT by $2.
+// mimi:sk=sk_48a605af4a88:e20a689028c2430b
+r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを(\d+)回復$"=► Deal $1 P.DMG to one enemy.\n► Restore $2 TP to self.
+// mimi:sk=sk_be761615e775:535376724cd9e101
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ$"=► Increase self's P.ATK by $1.\n► Deal $2 P.DMG to one enemy.
+// mimi:sk=sk_6f143a2d6b8f:2f6162e906f4c740
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ$"=► Increase the P.ATK of allies in range by $1.
+// mimi:sk=sk_44d3ab22518f:4a2672d6d175fdb4
+r:"^(\d+)ダメージ分の物理無効バリアを展開する$"=► Deploy a physical damage nullification barrier of $1.
+// mimi:sk=sk_aaf0612530f4:1a6aa1f26b360aa3
+r:"^味方単体のＨＰを(\d+)回復味方単体の物理防御力を(\d+)アップ$"=► Restore $1 HP to one ally.\n► Increase the ally's P.DEF by $2.
+// mimi:sk=sk_b0619b010a96:10e5cb8a725e19bd
+r:"^敵全体に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to all enemies.
+// mimi:sk=sk_bb1224ef2724:7364c6d461973458
+r:"^範囲内の敵に(\d+)の物理ダメージ自分のＨＰを(\d+)回復$"=► Deal $1 P.DMG to enemies in range.\n► Restore $2 HP to self.
+// mimi:sk=sk_386e2ebaceb9:5a1f9afdcb0fe38e
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の行動速度50％アップ$"=► Increase all allies' P.ATK by $1 and M.ATK by $2.\n► Increase all allies' action speed by 50%.
+// mimi:sk=sk_1fb58aafab77:42e55a9614080e28
+r:"^敵全体を挑発する範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン$"=► Taunt all enemies.\n► Deal $1 P.DMG to enemies in range.\n► Reduce the P.DEF of enemies in range by $2.
+// mimi:sk=sk_82fb1691cb8a:22448f9a1aa60981
+r:"^敵単体に(\d+)の物理ダメージCHAINが１つ以上の場合、以下の効果が発動する敵全体に(\d+)の物理ダメージCHAINを全て消費する$"=► Deal $1 P.DMG to one enemy.\n\nIf CHAIN is at 1 or higher:\n► Deal $2 P.DMG to all enemies.\n► Consume all CHAIN.
+// mimi:sk=sk_33e1180afb97:20178550e9eb865b
+r:"^敵単体に(\d+)の物理ダメージ初使用時、味方がＵＢを使用するたびに自分にCHAINが１つ付与される状態にする$"=Cast time: 1.125s.\n► Deal $1 P.DMG to one enemy.\n\nOn first use:\n► Enter a state that grants self 1 CHAIN whenever an ally uses a UB.
+// mimi:sk=sk_c7f8801d51d4:ce51fa949a127f41
+r:"^自分の物理攻撃力を(\d+)アップ自分のＴＰを(\d+)回復$"=► Increase self's P.ATK by $1.\n► Restore $2 TP to self.
+// mimi:sk=sk_a9351bd3cabd:9586154d4b9e0416
+r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを200回復自分以外の味方全体のＴＰを100回復初使用時、味方がＵＢを使用するたびに自分にCHAINが１つ付与される状態にする$"=► Deal $1 P.DMG to one enemy.\n► Restore 200 TP to self and 100 TP to all other allies.\n\nOn first use:\n► Enter a state that grants self 1 CHAIN whenever an ally uses a UB.
+// mimi:sk=sk_a089af3bda2a:a7260957465fd007
+r:"^敵単体に(\d+)の物理ダメージ自分以外の味方全体のＴＰを150回復自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを100アップ自分の物理クリダメを3％アップ自分のＴＰを200回復初使用時、味方がＵＢを使用するたびに自分にCHAINが１つ付与される状態にする$"=► Deal $1 P.DMG to one enemy.\n► Restore 150 TP to all other allies.\n► Increase self's P.ATK by $2, P.CRIT by 100 and physical critical damage by 3%.\n► Restore 200 TP to self.\n\nOn first use:\n► Enter a state that grants self 1 CHAIN whenever an ally uses a UB.
+// mimi:sk=sk_bed9e4f67711:ac62918de96f94d9
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを100アップ$"=► Increase self's P.ATK by $1 and P.CRIT by 100.
+// mimi:sk=sk_c309c802d106:6eed0586d1c09f62
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ$"=► Deal $1 P.DMG to enemies in range.\n► Increase self's P.ATK by $2.
+// mimi:sk=sk_538daf472c5a:fdff255ba06c5f2a
+r:"^味方全体の物理攻撃力を(\d+)アップ$"=► Increase all allies' P.ATK by $1.
+// mimi:sk=sk_859f4aee55d2:c80c7171fc60c802
+r:"^自分の魔法防御力を(\d+)アップ自分の物理防御力を(\d+)アップ$"=► Increase self's M.DEF by $1 and P.DEF by $2.
+// mimi:sk=sk_7883b0a72883:c613653094c91462
+r:"^自分の物理攻撃力を(\d+)アップ自分の行動速度100％アップ$"=► Increase self's P.ATK by $1 and action speed by 100%.
+// mimi:sk=sk_a0be199d83d1:58cb537f66432bac
+r:"^敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン$"=► Reduce one enemy's P.ATK by $1 and M.ATK by $2.
+// mimi:sk=sk_c2e51745d301:2d5b58a82acce9f5
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を誘惑する$"=► Deal $1 M.DMG to one enemy.\n► Tempt the enemy.
+// mimi:sk=sk_bcd9c86357af:3f852dfabe349e7a
+r:"^味方単体の物理攻撃力を(\d+)アップ$"=► Increase one ally's P.ATK by $1.
+// mimi:sk=sk_bbba4e8779ed:ab69b596c3ebc150
+r:"^毎秒(\d+)の魔法ダメージを与えるフィールドを展開する$"=► Deploy a field that deals $1 M.DMG every second.
+// mimi:sk=sk_1af7efefe481:a5105ac9f2125df3
+r:"^味方全体の魔法攻撃力を(\d+)アップ$"=► Increase all allies' M.ATK by $1.
+// mimi:sk=sk_29af4417a92a:647adbe9865c9304
+r:"^敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ$"=► Deal $1 M.DMG to one enemy.\n► Increase self's M.ATK by $2.
+// mimi:sk=sk_48669e989f42:7ccd47d19609106c
+r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to one enemy.\n► Deal $2 M.DMG to the enemy.\n► Deal $3 M.DMG to the enemy.\n► Deal $4 M.DMG to the enemy.
+// mimi:sk=sk_c201d65ab1df:06317a2beea9e379
+r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to one enemy.\n► Deal $2 M.DMG to the enemy.
+// mimi:sk=sk_bd1dfec1ecd6:c06c9d8b55d5492f
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン$"=► Deal $1 M.DMG to enemies in range.\n► Reduce the M.DEF of enemies in range by $2.
+// mimi:sk=sk_a51b7fa16d78:e7795ac4284eceaf
+r:"^範囲内の敵すべてに(\d+)の物理ダメージ$"=► Deal $1 P.DMG to all enemies in range.
+// mimi:sk=sk_ce7d91a3c012:5f136019c763ff3f
+r:"^自分の最大ＨＰを(\d+)アップ$"=► Increase self's maximum HP by $1.
+// mimi:sk=sk_715bd5521429:1a8f56ed6e0c83c4
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする$"=► Deal $1 M.DMG to enemies in range.\n► Disable enemies in range for a time.
+// mimi:sk=sk_4606e2120402:b522ae4cbd499f1f
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ$"=► Increase the P.ATK of allies in range by $1.\n► Deal $2 P.DMG to one enemy.
+// mimi:sk=sk_6438875151b4:843980ee4751bfdd
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の味方の魔法攻撃力を(\d+)アップ$"=► Deal $1 M.DMG to enemies in range.\n► Increase the M.ATK of allies in range by $2.
+// mimi:sk=sk_304f83883409:8dc5705df66ba52e
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰを(\d+)回復$"=► Deal $1 P.DMG to one enemy.\n► Increase self's P.ATK by $2.\n► Restore $3 TP to self.
+// mimi:sk=sk_744ec516e14c:107f81900421b4a3
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを100アップ自分のＴＰを(\d+)回復$"=► Increase self's P.ATK by $1 and P.CRIT by 100.\n► Restore $2 TP to self.
+// mimi:sk=sk_7757f3b62f5b:08cf1b31ae80c21c
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを100アップ$"=► Deal $1 P.DMG to one enemy.\n► Increase self's P.ATK by $2 and P.CRIT by 100.
+// mimi:sk=sk_eda0766711e9:f1470e68c67a3515
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ$"=► Increase the P.ATK of allies in range by $1 and P.CRIT by 50.
+// mimi:sk=sk_09d03f00fee0:37e47aad7b069970
+r:"^味方全体のＴＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ$"=► Restore $1 TP to all allies.\n► Increase all allies' P.ATK by $2.
+// mimi:sk=sk_3d63839a1b84:b0e8d911f49849ec
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ$"=► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's P.DEF by $2.\n► Increase self's P.ATK by $3.
+// mimi:sk=sk_9a135a5bc5e5:3a46cb837a0d0391
+r:"^味方単体のＴＰを(\d+)回復範囲内の味方の魔法攻撃力を(\d+)アップ$"=► Restore $1 TP to one ally.\n► Increase the M.ATK of allies in range by $2.
+// mimi:sk=sk_a8b124a0f23a:160a304a7f2471f1
+r:"^自分を飛行状態にする$"=► Grant self Flight.
+// mimi:sk=sk_6ef18a0ed33c:d00309067659f4a1
+r:"^範囲内の敵に(\d+)の魔法ダメージ味方全体のＨＰを(\d+)回復$"=► Deal $1 M.DMG to enemies in range.\n► Restore $2 HP to all allies.
+// mimi:sk=sk_1db3e9f48bba:78222e37c94a4e4b
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵のＴＰを(\d+)失わせる$"=► Deal $1 P.DMG to enemies in range.\n► Reduce the TP of enemies in range by $2.
+// mimi:sk=sk_f6433c9856d8:f8bfa15343e6b769
+r:"^味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Increase all allies' P.DEF by $1 and M.DEF by $2.\n► Restore $3 HP every second.\n► Deploy a physical and magic damage nullification barrier of $4.
+// mimi:sk=sk_fe96d1a34d22:975839405f0ab748
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン初使用時、敵単体の物理防御力を(\d+)ダウン$"=► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's P.DEF by $2.\n\nOn first use:\n► Reduce the enemy's P.DEF by $3.
+// mimi:sk=sk_91b9e7ace83a:254eb23430c9af54
+r:"^自分の物理クリティカルを(\d+)アップ$"=► Increase self's P.CRIT by $1.
+// mimi:sk=sk_00980052734d:389b5a74f2e9e749
+r:"^自分の魔法クリティカルを(\d+)アップ$"=► Increase self's M.CRIT by $1.
+// mimi:sk=sk_47768836311e:98d829af1119f5db
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分以外の味方全体の物理攻撃力を(\d+)アップCHAINが１つ以上の場合、以下の効果が発動する敵全体に(\d+)の物理ダメージCHAINを全て消費する$"=► Deal $1 P.DMG to one enemy.\n► Increase self's P.ATK by $2.\n► Increase all other allies' P.ATK by $3.\n\nIf CHAIN is at 1 or higher:\n► Deal $4 P.DMG to all enemies.\n► Consume all CHAIN.

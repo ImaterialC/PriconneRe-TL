@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=131701 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_1db0fed479f9:c7e6f05acd09c3e9
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン$"=► Deal $1 M.DMG to one enemy.\n► Lower their P.ATK by $2, M.ATK by $3, and M.DEF by $4.
+// mimi:sk=sk_614ced7d5de1:060f19bf6b58a179
+r:"^(\d+)ダメージ分の物理魔法無効バリアを展開する味方単体のＴＰを50回復毎秒ＴＰを10回復する$"=Cast time: 0.74s.\n► Deploy a physical and magic nullification barrier that nullifies $1 damage for all allies.\n► Restore 50 TP to the ally with the lowest TP.\n► Restore 10 TP every second to allies in range of that ally.
+// mimi:sk=sk_9d75e3f9c54f:e47c9358cbad7ee1
+r:"^味方全体の行動速度100％アップ味方単体のＨＰを(\d+)回復毎秒ＨＰを(\d+)回復する$"=Cast time: 0.74s.\n► Increase all allies' action speed by 100%.\n► Restore $1 HP to the ally with the lowest HP.\n► Restore $2 HP every second to allies in range of that ally.
+// mimi:sk=sk_c498e09b71e4:6c358204f487068f
+r:"^(\d+)ダメージ分の物理魔法無効バリアを展開する味方全体に調和状態を付与する味方単体のＴＰを50回復毎秒ＴＰを10回復する$"=Cast time: 0.74s.\n► Deploy a physical and magic nullification barrier that nullifies $1 damage for all allies.\n► Grant all allies Harmony.\n► Restore 50 TP to the ally with the lowest TP.\n► Restore 10 TP every second to allies in range of that ally.

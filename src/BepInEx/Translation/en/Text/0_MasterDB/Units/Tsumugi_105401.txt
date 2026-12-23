@@ -20,18 +20,18 @@
 もしかして、私の運命の赤い糸は\nレイ様じゃなくて騎士さんと\nつながってたり…して…？\nやだ、私なにを考えてるんだか！=Maybe my red string of fate is tied to Kishi-san, not Rei-sama... Oh no, what am I thinking?!
 
 // (global_master.db_20230330)
-いいですか騎士さん\nレイ様に変なことしたら\nただじゃおきませんよ！=Now listen here, Kishi-san.\nIf you try anything funny with my Rei, I'll make sure you regret it!
+いいですか騎士さん\nレイ様に変なことしたら\nただじゃおきませんよ！=Now listen here, Kishi-san. If you try anything funny with my Rei, I'll make sure you regret it!
 騎士さんがレイ様に\n変なことしないように\n私がしっかり見張ります！=I'm going to keep a close eye on you to make sure you don't try anything with Rei!
 ああ、また服が…\nちょっとこっちに来てください\nすぐに直してあげますから=Oh, just look at your clothes... Come over here a second, and I'll fix them right up for you.
-あの…騎士さんって\nやっぱりレイ様のこと…\nな、なんでもないです！\n忘れてください！=So, um... about you and Rei...\nI'm guessing you do feel something special for...\nN-no, forget it! I said nothing!
+あの…騎士さんって\nやっぱりレイ様のこと…\nな、なんでもないです！\n忘れてください！=So, um... about you and Rei... I'm guessing you do feel something special for... N-no, forget it! I said nothing!
 どうして騎士さんは\nひどいことした私にここまで\n優しくしてくれるんですか？\nまさか…また縛られたいとか！？=Why do you keep being nice to me after I treated you so awfully? Don't tell me... you want me to tie you up again?!
 何匹来ても平気です！\n騎士さんがそばにいてくれるから！\n…変な意味じゃありませんよ！？=I can handle any number of these monsters, as long as you're here by my side! ...Not that I mean anything weird by that!
-そこはさすがに近すぎます\nもう少し下がってください\nさもないと、日頃の鬱憤\nぶつけちゃいますよ？=You're getting a little close there. Back off a little, would you?\nUnless you want to become the new outlet for my daily stress!
-素材が余ったら騎士さんにも\n何か作ってあげましょうか\nそうですね…何がいいですか？=If I have any materials left over,\nI guess I could make a little something for you, too.\nLet's see... What would you like?
-最近も…相変わらずレイ様と\n仲いいんですか…？\nき、聞いてみただけですっ！=Have you been... getting along well with Rei as usual?\n...What?! I was just curious!
-騎士さんは私に何か\n手伝ってほしいことあります？\n報酬は特別になしでいいです=Tell me, is there anything you need me to help you with?\nJust this once, I'll do it for free!
-た、誕生日なんですよね？\n一応おめでとうございます！\n…どこで知ったかなんて\nどうでもいいじゃないですか！=I-it's your birthday today, right?\nI suppose I should wish you a happy one! ...Why do you care how I found out the date?!
-あの、おめでとうございます…\n騎士さんの誕生日ですよ！\nこれ…ハンカチです…え？\nプレゼントですっ！　バカっ！=H-happy birthday, Kishi-san...\nIt's your special day of the year! Here... take this handkerchief. What?! It's a present, obviously!
+そこはさすがに近すぎます\nもう少し下がってください\nさもないと、日頃の鬱憤\nぶつけちゃいますよ？=You're getting a little close there. Back off a little, would you? Unless you want to become the new outlet for my daily stress!
+素材が余ったら騎士さんにも\n何か作ってあげましょうか\nそうですね…何がいいですか？=If I have any materials left over, I guess I could make a little something for you, too. Let's see... What would you like?
+最近も…相変わらずレイ様と\n仲いいんですか…？\nき、聞いてみただけですっ！=Have you been... getting along well with Rei as usual? ...What?! I was just curious!
+騎士さんは私に何か\n手伝ってほしいことあります？\n報酬は特別になしでいいです=Tell me, is there anything you need me to help you with? Just this once, I'll do it for free!
+た、誕生日なんですよね？\n一応おめでとうございます！\n…どこで知ったかなんて\nどうでもいいじゃないですか！=I-it's your birthday today, right? I suppose I should wish you a happy one! ...Why do you care how I found out the date?!
+あの、おめでとうございます…\n騎士さんの誕生日ですよ！\nこれ…ハンカチです…え？\nプレゼントですっ！　バカっ！=H-happy birthday, Kishi-san... It's your special day of the year! Here... take this handkerchief. What?! It's a present, obviously!
 
 // --- room_unit_comments.description ---
 レイ様も格好良いけど\n騎士さんもなかなか…\nって、今の聞こえて\nませんよねっ？=Rei-sama is cool, but Kishi-san is pretty nice too... You didn't hear that just now, did you?!
@@ -99,3 +99,9 @@
 // (global_master.db_20230330)
 テーラーガッツ=Tailor's Grit
 テーラーガッツ+=Tailor's Grit+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_6c33604142d0:da32581635efe445
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の移動速度を一定時間低下させる範囲内の敵の行動速度10％ダウン$"=Cast time: 1.23s.\n► Deals $1 P.DMG to enemies in front and reduces their movement speed and action speed by 10%.
+// mimi:sk=sk_c897433250c9:094d946eb06115d5
+r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする自分の物理攻撃力を(\d+)アップ自分の物理防御力を(\d+)アップ$"=Cast time: 1.23s.\n► Deals $1 P.DMG to the second enemy from the front, slightly pulls them in, and stuns them.\n► Increases own P.ATK by $2 and P.DEF by $3.

@@ -75,3 +75,13 @@
 // --- skill_data.name ---
 ブランニューイリュージョン=Brand New Illusion
 ブランニューイリュージョン+=Brand New Illusion+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_41b052f78214:e9b7efbe33c5458e
+r:"^対象の味方の魔法攻撃力を(\d+)アップ対象の味方の魔法クリティカルを30アップ対象の味方の魔法攻撃クリティカル時のダメージを10％アップ対象の味方のＴＰ上昇を5アップ$"=► Increase the M.ATK of allies who deal magic attacks by $1, M.CRIT by 30, M.CRIT damage by 10%, and TP Boost by 5 for 18s.\n► Increase the M.ATK and M.CRIT buffs based on the user's M.ATK.
+// mimi:sk=sk_aa1f33c708c5:048f914eba2cca2f
+r:"^味方単体の魔法攻撃力を(\d+)アップ味方単体の魔法クリティカルを100アップ味方単体の魔法攻撃クリティカル時のダメージを5％アップ味方単体のＴＰを(\d+)回復$"=Cast time: 0.59s.\n► Increase the M.ATK of the ally with the highest M.ATK by $1, M.CRIT by 100, and M.CRIT damage by 5% for 12s. Restore $2 TP to that ally.
+// mimi:sk=sk_f2c1eda640e9:230ad46e4ab40611
+r:"^味方単体のＨＰを(\d+)回復味方単体の魔法攻撃力を(\d+)アップ$"=Cast time: 0.59s.\n► Restore $1 HP to the ally with the lowest HP and increase their M.ATK by $2 for 12s.
+// mimi:sk=sk_f9b70a1813a0:5009bfb9858ebba7
+r:"^味方単体の魔法攻撃力を(\d+)アップ味方単体の魔法クリティカルを120アップ味方単体の魔法攻撃クリティカル時のダメージを5％アップ味方単体のＴＰを(\d+)回復$"=Cast time: 0.59s.\n► Increase the M.ATK of the ally with the highest M.ATK by $1, M.CRIT by 120, and M.CRIT damage by 5% for 12s. Restore $2 TP to that ally.\n► Increase the M.ATK and M.CRIT buffs by up to 4 times and the M.CRIT damage buff by up to 2 times based on the user's M.ATK.

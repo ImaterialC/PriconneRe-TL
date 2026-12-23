@@ -31,7 +31,7 @@
 うぅ…あまり見つめないでぇ\nあ、えっと…でも、\n見られたくないわけじゃ…=*whimper* Don't stare at me... Oh, umm, but I don't want you to not look at me, either.
 えっと…あのぅ…\n私、お芝居が好きで…\nお兄ちゃんに見てほしい…な=Umm, you see... I like to act out scenes and plays. It'd be nice if you'd watch me.
 おお、お誕生日…\nおめでとうございますぅ…！\nわわ、私からのプレゼント…\nもらって…くれますか…？=H-happy birthday! D-do you mind if I... give you this present?
-お兄ちゃん、お誕生日…\nお、おめでとうございますっ！\nきょ、今日はその…\nい、一緒にお祝いしたいですぅ…=Happy b-birthday!\nUm, it... it'd be nice if we could celebrate together...
+お兄ちゃん、お誕生日…\nお、おめでとうございますっ！\nきょ、今日はその…\nい、一緒にお祝いしたいですぅ…=Happy b-birthday! Um, it... it'd be nice if we could celebrate together...
 
 // --- room_unit_comments.description ---
 お芝居の前に\nお兄ちゃんの顔を\n見ると、とっても\n落ち着きますぅ…♪=Looking at Onii-chan's face before I act calms me down so much...♪
@@ -121,3 +121,15 @@
 
 // --- skill_data.description ---
 バトル開始時に自分の最大ＨＰを大アップ、魔法防御力を小アップする。=At the start of battle, greatly increases own max HP and slightly increases own magic defense.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_3fc21f270deb:61e6d5b2a7bd0ea9
+r:"^味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 1.375s.\n► Increases all allies' P.DEF by $1 and M.DEF by $2.
+// mimi:sk=sk_1925c47fe292:47989307ce3a2347
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする味方全体の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=► Deals $1 P.DMG to enemies in front, reduces their P.DEF by $2, and stuns them.\n► Increases all allies' P.DEF and M.DEF by $3.\n► Restores $4 HP per second to all allies.\n► This skill always deals a critical hit if the frontmost enemy has reduced M.DEF.
+// mimi:sk=sk_58a15bbbd976:df97c733a30d34eb
+r:"^味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＴＰを50回復$"=Cast time: 1.375s.\n► Increases all allies' P.DEF by $1 and M.DEF by $2.\n► Restores 50 TP to all allies.
+// mimi:sk=sk_c88f59aba904:166c7713d0198f07
+r:"^味方全体の物理・魔法防御力を(\d+)アップ味方全体のＴＰを50回復目の前の敵が魔法防御力ダウン状態の場合、以下の効果が発動する味方全体の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する(\d+)ダメージ分の魔法無効バリアを展開する味方全体のＴＰを75回復$"=Cast time: 1.375s.\n► Increases all allies' P.DEF and M.DEF by $1.\n► Restores 50 TP to all allies.\n\nIf the frontmost enemy has reduced M.DEF:\n► Increases all allies' P.ATK by $2.\n► Deploys physical and magic nullification barriers that absorb $3 and $4 damage respectively for all allies.\n► Restores 75 TP to all allies.
+// mimi:sk=sk_957883f81715:176989fc3be99839
+r:"^自分の最大ＨＰを(\d+)アップさせる自分の魔法防御力を(\d+)アップ$"=► At the start of battle, increases own maximum HP by $1 and M.DEF by $2.

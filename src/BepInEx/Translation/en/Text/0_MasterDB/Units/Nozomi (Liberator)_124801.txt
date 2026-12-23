@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 ホープフルスマイル=Hopeful Smile
 ホープフルスマイル+=Hopeful Smile+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_1e32c9490b54:00ccbf2fcc5881ae
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン対象の味方の物理攻撃力を(\d+)アップ$"=►Deals $1 P.DMG to the enemy directly ahead and slightly reduces their P.DEF by $2.\n►Massively boosts the P.ATK of allies who deal physical damage by $3.
+// mimi:sk=sk_1156a68b0927:a91de76aa925da81
+r:"^対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリティカルを125アップ対象の味方の物理攻撃クリティカル時のダメージを10％アップ$"=Cast time: 1.05s.\n►Greatly boosts the P.ATK of allies who deal physical damage by $1 and their P.CRIT by 125, and slightly boosts their P.CRIT DMG by 10%.
+// mimi:sk=sk_a9952e59a3e1:e758de2d5ac5d577
+r:"^対象の味方の物理攻撃力を(\d+)アップ対象の味方のＴＰを65回復初使用時、対象の味方のＴＰを520回復初使用時、敵全体の物理防御力を(\d+)ダウン$"=Cast time: 1.05s.\n►Greatly boosts the P.ATK of allies who deal physical damage by $1 and restores 65 TP to them.\n\nOn first activation:\n►Restores 520 TP instead and slightly reduces the P.DEF of all enemies by $2.
+// mimi:sk=sk_455debefc736:2d66c9592b4e8e4f
+r:"^対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリティカルを150アップ対象の味方の物理攻撃クリティカル時のダメージを12％アップ対象の味方のＴＰ上昇を5アップ$"=Cast time: 1.05s.\n►Massively boosts the P.ATK of allies who deal physical damage by $1, greatly boosts their P.CRIT by 150, and slightly boosts their P.CRIT DMG by 12% and TP Boost by 5.

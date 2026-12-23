@@ -13,13 +13,13 @@
 伝説の吸血鬼の力の結晶により嘗ての力を取り戻したイリヤの装束。その強大な魔力は対面した者を畏怖させると同時に魅了してやまない。=Illya's attire, which restored her former power through the crystallized might of a legendary vampire. Its immense magic inspires both awe and irresistible fascination in those who face her.
 
 // --- unit_comments.description ---
-眷属よ、艶やかな装いじゃろう？\nほれ、思いつく限り\n気の利いた文句を並べてみよ\nわらわが聞いてやろう=My familiar, is this not a splendid outfit?\nCome, shower me with all the clever compliments thou canst muster. I shall hear thee out.
+眷属よ、艶やかな装いじゃろう？\nほれ、思いつく限り\n気の利いた文句を並べてみよ\nわらわが聞いてやろう=My familiar, is this not a splendid outfit? Come, shower me with all the clever compliments thou canst muster. I shall hear thee out.
 なりゆきで手に入った装束じゃが\nわらわは気に入っておる\n夜を統べる者にふさわしい\n意匠じゃからの♪=I came by this outfit through happenstance, yet I rather like it. Its design befits the ruler of the night♪
 この晴れ着を披露するのに\nうってつけの舞台はないかの？\nなに、今から魔物の討伐とな？\nまあそれでもよかろう…ゆくぞ！=Is there no fitting stage on which to show off this finery? What, we are going to subdue monsters now? Very well, that shall do... Let us go!
 眷属よ、どこか大きな会場を\nおさえよ。お主とわらわの\n威風堂々たる姿を\n世界に知らしめてやるのじゃ！=My familiar, secure us a grand venue. Let the whole world behold the majestic figures we cut together!
 わらわの艶姿を隣で楽しめるのは\nお主だけの特権じゃぞ\n特別な眷属であることを\n誇りに思うがよい♪=Thou alone hast the privilege of enjoying my beauty by my side. Be proud to be my special familiar♪
 眷属よ、礼を言うぞ\nこの装束を纏うたび、わらわは\n今宵の景色を思い出すじゃろう…\n湖上の月と…お主の笑顔を=My familiar, thou hast my thanks. Whenever I wear this attire, I shall recall tonight's scenery... the moon over the lake... and thy smile.
-きれいな湖じゃのう…\nじゃが、油断は禁物じゃ\nお主は泳ぎが苦手であろう？\nわらわの傍を離れるでないぞ=What a lovely lake...\nYet we must stay on our guard. Thou art poor at swimming, art thou not? Stay by my side.
+きれいな湖じゃのう…\nじゃが、油断は禁物じゃ\nお主は泳ぎが苦手であろう？\nわらわの傍を離れるでないぞ=What a lovely lake... Yet we must stay on our guard. Thou art poor at swimming, art thou not? Stay by my side.
 眷属よ、お主は夜が好きか？\nもし一日の終わりをさみしく\n思うことがあれば、わらわが\n一緒にいてやらんこともないぞ=My familiar, dost thou like the night? If ever thou feel lonely at the end of the day, I would not be unwilling to keep thee company.
 まったく、お主は大胆じゃのう…\n裳裾が濡れてしまったではないか\n風邪を引いてはならん…\n近う寄れ…く、くっつくのじゃ=Honestly, how bold thou art... My hem has gotten wet, see? We must not catch cold... Come closer... P-Put thine arms around me.
 水面に映る、今宵の月のように\nわらわはきれいなものとして…\nお主の瞳に映っておるか？\nこ、言葉にして、教えるのじゃ=Like tonight's moon reflected on the water, do I look beautiful... in thine eyes? T-Tell me in words, I say.
@@ -83,3 +83,15 @@
 // --- skill_data.name ---
 月下の血盟=Moonlit Blood Pact
 月下の血盟+=Moonlit Blood Pact+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a509de78a2d5:0288bb85b127cfe5
+r:"^敵単体に(\d+)の魔法ダメージ自分のＨＰを(\d+)回復範囲内の味方の魔法攻撃力とＴＰ上昇をアップする眷属を召喚する範囲内の味方の魔法攻撃力と魔法攻撃クリティカル時のダメージをアップする眷属を召喚する$"=►Deals $1 M.DMG to the enemy directly ahead and restores $2 HP to the user. Damage increases with the number of familiars. Summons familiars until there are two allied familiars, one boosting M.ATK and TP Boost for allies in range and the other boosting their M.ATK and M.CRIT DMG.
+// mimi:sk=sk_2403674d4bad:fa0537c0629a86c2
+r:"^敵単体に(\d+)の魔法ダメージ自分のＴＰを100回復$"=Cast time: 1.05s.\n►Deals $1 M.DMG to the enemy directly ahead and restores 100 TP to the user. The more familiars are allied, the greater the effects.
+// mimi:sk=sk_2dc2b7c49d51:fe3f6a5b1e7d8ddc
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを40アップ範囲内の味方の行動速度55％アップ$"=Cast time: 1.05s.\n►Moderately boosts M.ATK by $1 and M.CRIT by 40 and greatly boosts action speed by 55% for allies in a range centered on the user.
+// mimi:sk=sk_4a088b1c0bc7:30b46bf948d33804
+r:"^敵単体に(\d+)の魔法ダメージ自分のＴＰを100回復自分の魔法攻撃クリティカル時のダメージを10％アップ$"=Cast time: 1.05s.\n►Deals $1 M.DMG to the enemy directly ahead, slightly boosts the user's M.CRIT DMG by 10%, and restores 100 TP to them. The more familiars are allied, the greater the damage and TP recovery.
+// mimi:sk=sk_ccb7672dfbae:257fd9f7c8218d27
+r:"^味方単体のＨＰを(\d+)回復自分の残りＨＰの20%を消費$"=Cast time: 1.05s.\n►Restores $1 HP to the ally with the lowest HP other than the user, but consumes 20% of the user's remaining HP.

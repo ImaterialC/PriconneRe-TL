@@ -74,3 +74,11 @@
 // --- skill_data.name ---
 深淵冥魔蒼海呪=Abyssal Dark Magic Blue Sea Curse
 深淵冥魔蒼海呪+=Abyssal Dark Magic Blue Sea Curse+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_6fb0a71e52fd:e4652da29363dddd
+r:"^範囲内の敵に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ自分の魔法攻撃クリティカル時のダメージを2％アップ$"=►Deals $1 M.DMG to enemies in front and greatly boosts the user's M.ATK by $2 and slightly boosts their M.CRIT DMG by 2%.
+// mimi:sk=sk_bfb87d2dad92:9b8ab0e3c295dd14
+r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＴＰ上昇を20アップ自分の残りＨＰの30％を消費$"=Cast time: 0.465s.\n►Deals $1 M.DMG to enemies in front and slightly boosts the user's TP Boost by 20, but consumes 30% of their remaining HP. The higher their M.ATK, the more HP is consumed, up to twice the amount.
+// mimi:sk=sk_a6ace5f5ebf9:834b1f001cc0e05d
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の魔法攻撃力を(\d+)ダウン$"=Cast time: 0.465s.\n►Deals $1 M.DMG to enemies in front, slightly reduces their M.DEF by $2, and massively reduces their M.ATK by $3.

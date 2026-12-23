@@ -1,0 +1,19 @@
+// [mimi:managed] category=Units unit_id=126401 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_6a1d914df9b4:dc303f310ffdd59d
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分の行動速度300％加算$"=►Deals $1 P.DMG to enemies in front, puts the user in Full Charge, and fills all 7 Battery slots. One hit is guaranteed to crit.\n\nIf the user has at least 1 Battery:\n►This skill deals triple critical damage.\n\nIf the user has no Batteries:\n►Massively boosts their P.ATK by $2 and additive action speed by 300%.
+// mimi:sk=sk_c70174e79b4e:bf90d82e7688b9e8
+r:"^敵単体に(\d+)の物理ダメージ敵単体の被クリダメを8％アップ$"=Cast time: 1.18s.\n►Deals $1 P.DMG to the rearmost enemy and increases the critical damage they take by 8%.
+// mimi:sk=sk_1bfc5b016dc0:9b813d51e3360267
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを50アップ$"=Cast time: 2.78s.\n►Moderately boosts the user's P.ATK by $1 and P.CRIT by 50.
+// mimi:sk=sk_f91fe27ce3cb:ef5c725590c2b69b
+r:"^敵単体に(\d+)の物理ダメージ敵単体の被クリダメを8％アップ初使用時、以下の効果が発動する敵単体の物理防御力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを300アップ自分にスーパーギガンティックアームを付与する自分のＴＰを1000回復$"=Cast time: 1.18s.\n►Deals $1 P.DMG to the rearmost enemy and increases the critical damage they take by 8%.\n\nOn first activation:\n►Slightly reduces their P.DEF by $2, massively boosts the user's P.ATK by $3 and P.CRIT by 300, grants them Super Gigantic Arm, and restores 1000 TP to them. While Super Gigantic Arm and Full Charge are active, critical damage for skills other than Overheat increases with the number of Batteries, up to fourfold. Super Gigantic Arm is lost during System Down.
+// mimi:sk=sk_a409fbefbdfb:3bb4e82e7a6c0815
+r:"^敵単体に(\d+)の物理ダメージ敵単体の被クリダメを8％アップバッテリーを１つ消費する$"=Cast time: 1.18s.\n►Consumes 1 Battery to deal $1 P.DMG to the rearmost enemy and increase the critical damage they take by 8%. One hit is guaranteed to crit, and critical damage is tripled.
+// mimi:sk=sk_6fa6eb2290c0:a848d369f39e0c01
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを50アップ範囲内の敵に(\d+)の物理ダメージバッテリーを１つ消費する$"=Cast time: 1.18s.\n►Consumes 1 Battery, moderately boosts the user's P.ATK by $1 and P.CRIT by 50, and deals $2 P.DMG to enemies in front. One hit is guaranteed to crit, and critical damage is tripled.
+// mimi:sk=sk_ecd12fe08cb2:a5c96b7b613db83e
+r:"^範囲内の敵に(\d+)の物理ダメージ自分のＴＰを1000失わせる自分のステータスアップ効果を解除する自分の行動速度300％減算バッテリーを７つ消費する$"=Cast time: 3s.\n►After a set number of actions following the UB, deals $1 P.DMG to enemies in front, consumes 1000 TP and all Batteries, and ends Full Charge. The user enters System Down, removing all their stat boosts and massively reducing their additive action speed by 300%.
+// mimi:sk=sk_b3ed3123776d:379f64ea7c39e4c9
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ敵単体の被クリダメを8％アップバッテリーを１つ消費する$"=Cast time: 1.18s.\n►Consumes 1 Battery, moderately boosts the user's P.ATK by $1, deals $2 P.DMG to the rearmost enemy, and increases the critical damage they take by 8%. One hit is guaranteed to crit, and critical damage is tripled.

@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=118601 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_eabd868e0d8a:3aa9c8147d2a7707
+r:"^敵全体を混乱させる敵全体を恐慌状態にする敵全体を暗闇状態にする敵全体を一定時間行動不能にする一定時間無敵状態になる$"=►Inflicts confusion, panic, blindness, or stun on all enemies and makes the user invincible for a set time.
+// mimi:sk=sk_a05cb8363bb5:7acfcc238d95a302
+r:"^敵単体を執着状態にする自分のＨＰを(\d+)回復一定時間全ての物理攻撃を回避する$"=Cast time: 3s.\n►Inflicts Obsession on the enemy with the highest P.ATK, restores $1 HP to the user, and makes them evade all physical attacks for a set time.\n►Moves the user near a random enemy.
+// mimi:sk=sk_4563f9da316c:5ca5e702441f3e5a
+r:"^敵単体を執着状態にする自分のＨＰを(\d+)回復一定時間全ての魔法攻撃を回避する$"=Cast time: 3s.\n►Inflicts Obsession on the enemy with the highest M.ATK, restores $1 HP to the user, and makes them evade all magic attacks for a set time.\n►Moves the user near a random enemy.

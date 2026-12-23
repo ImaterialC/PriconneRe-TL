@@ -80,3 +80,13 @@
 // --- skill_data.name ---
 海星の小夜歌=Sea Star's Evening Song
 海星の小夜歌+=Sea Star's Evening Song+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c3da69b7ca2f:9987ab5c4742216a
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン霊錨の刻印を８つ消費する$"=►Deals $1 P.DMG to the enemy directly ahead and greatly reduces their P.DEF by $2.\n\nIf the target has Spirit Anchor Imprints:\n►Increases damage based on the number of Imprints, up to 8, and consumes 8 Imprints.
+// mimi:sk=sk_1cf290b3dc99:09e2d189377950a7
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン霊錨の刻印を追加で２つ付与する$"=Cast time: 0.525s.\n►Deals $1 P.DMG to the enemy directly ahead, slightly reduces their P.DEF by $2, and grants them 2 Spirit Anchor Imprints.
+// mimi:sk=sk_314c50f8eb93:5b5bf2c0c1d47014
+r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを75回復自分の物理攻撃力を(\d+)アップ霊錨の刻印を３つ消費する$"=Cast time: 0.525s.\n►Deals $1 P.DMG to the enemy directly ahead, slightly boosts the user's P.ATK by $2, and restores 75 TP to them.\n\nIf the target has Spirit Anchor Imprints:\n►Increases the P.ATK boost and TP recovery based on the number of Imprints, up to 3, and consumes 3 Imprints.
+// mimi:sk=sk_ab88de7d8b25:c2d91a604a5ebac6
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン霊錨の刻印を追加で２つ付与する自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを70アップ$"=Cast time: 0.525s.\n►Deals $1 P.DMG to the enemy directly ahead, moderately reduces their P.DEF by $2, and grants them 2 Spirit Anchor Imprints.\n►Slightly boosts the user's P.ATK by $3 and moderately boosts their P.CRIT by 70.

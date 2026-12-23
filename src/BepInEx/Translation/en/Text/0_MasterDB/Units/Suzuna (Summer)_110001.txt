@@ -23,7 +23,7 @@
 この水着、イケてるっしょ！\nファンのみんなに\n喜んでもらえるといいな～♪=This bikini's off the hook, isn't it? Here's hoping the fans'll be squealing over it! ♪
 んー！　海って最高ー！\nヒデサイといっぱい遊べるし\nマジで来てよかったよー♪\n今は夏の宿題の話はナシでよろ～=Mmm! Being at the beach rocks! And hanging out with you rocks even more! Sure am glad I came. ♪ Summer homework? I'll worry about that later!
 見て見て、うちのモデル姿！\nどう？　いい感じっしょ♪\nこんなに近くで見ていいのは\nヒデサイだけだかんね？=Check it out! I'm in full model mode. Good stuff, right? ♪ But you're the only that gets to see me this up close.
-夏の海って楽しいことが\nマジでいっぱいあるけど…\nヒデサイといるだけで、めっちゃ\nバイブス上がるんだよね～=Spending summer at the beach is great, but...\nbeing with you just gets me extra hype, you know?
+夏の海って楽しいことが\nマジでいっぱいあるけど…\nヒデサイといるだけで、めっちゃ\nバイブス上がるんだよね～=Spending summer at the beach is great, but... being with you just gets me extra hype, you know?
 セクシーってよく分かんないけど\nいまのうち、セクシーかな？\nヒデサイがドキドキ\nしてたら、うれしいな♪=I dunno that much about looking sexy and stuff, so what's the verdict, whiz-boy? Kind of hoping that I've made your heart skip a beat or two. ♪
 夏って気分アガるよね♪\nヒデサイも応援してくれるし、\nもう怖いもんなしって感じだよ☆=The summer hype is real! ♪ Feels like I can take on the whole world when you're cheering me on, whiz-boy. ☆
 日ざしも砂浜もあっついねー！\n今日はめっちゃ\nフィーリングがいいんだ～♪\n超かわいい写真が撮れそう！=Scorching sun and toasty sand! Today's photoshoot is gonna be extra good! I can feel it!
@@ -94,3 +94,13 @@
 // (global_master.db_20230330)
 真夏のバイブス=Midsummer Vibes
 真夏のバイブス+=Midsummer Vibes+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_767eee499082:ff67834dbfc92414
+r:"^敵単体に(\d+)の物理ダメージを３回与える$"=Cast time: 0.9s.\n► Deal $1 P.DMG to one enemy 3 times.
+// mimi:sk=sk_247185d44a72:09b2fbc5a56ccee0
+r:"^自分の物理攻撃力を(\d+)アップ自分のＴＰを全回復$"=Cast time: 0.1s.\n► Increase the user's P.ATK by $1 for 180s and fully restore their TP.
+// mimi:sk=sk_14eb5fea948d:003002164e381993
+r:"^敵単体に(\d+)の物理ダメージを３回与える自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.9s.\n► Deal $1 P.DMG to one enemy 3 times and increase the user's P.ATK by $2 for 12s.\n► This skill always deals critical damage.
+// mimi:sk=sk_aa7867ee96fa:affd0967ae727249
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを28％アップ自分のＴＰを全回復$"=Cast time: 0.1s.\n► Increase the user's P.ATK by $1 and P.CRIT damage by 28% for 180s, and fully restore their TP.\n\nOn first activation:\n► Change the user's action pattern.

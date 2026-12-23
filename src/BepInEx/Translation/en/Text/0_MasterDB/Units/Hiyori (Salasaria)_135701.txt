@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=135701 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_68a890a46b52:57efc023f17c2ca0
+r:"^敵単体に(\d+)の物理ダメージ毎秒ＨＰを(\d+)回復する毎秒ＴＰを10回復するサラサリアンステップが付与されている時、敵単体に(\d+)の物理ダメージ$"=► Deal $1 P.DMG to one enemy. The hit count increases if they are taking continuous damage.\n► Restore $2 HP and 10 TP every second to Dark allies.\n\nWhile Sarasarian Step is active:\n► Deal an additional $3 P.DMG to the enemy.
+// mimi:sk=sk_b885809fbe8c:67783853470b7c53
+r:"^闇属性の味方の物理クリティカルを120アップ闇属性の味方の物理クリダメを10％アップ闇属性の味方のＨＰを(\d+)回復10回ダメージを与えるたびに、闇属性の味方の物理攻撃力を(\d+)アップ100回ダメージを与えた時、サラサリアンステップを付与$"=Cast time: 0.74s.\n► Increase Dark allies' P.CRIT by 120 and physical critical damage by 10%, and restore $1 HP to them.\n► After the first use, increase Dark allies' P.ATK by $2 every 10 times you deal damage, up to 10 times.\n► Grant yourself Sarasarian Step after dealing damage 100 times.
+// mimi:sk=sk_df5fe68f7484:a9ac1bac96bc1293
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウンサラサリアンステップが付与されていない時、闇属性の味方のＴＰを50回復サラサリアンステップが付与されている時、闇属性の味方の物理クリダメを15％アップサラサリアンステップが付与されている時、闇属性の味方のＴＰを200回復$"=Cast time: 0.74s.\n► Deal $1 P.DMG to one enemy and lower their P.DEF by $2. The hit count increases if they are taking continuous damage.\n\nIf Sarasarian Step is inactive:\n► Restore 50 TP to Dark allies.\n\nWhile Sarasarian Step is active:\n► Increase Dark allies' physical critical damage by 15% and restore 200 TP to them.
+// mimi:sk=sk_e799e5a820e9:65cf6c6fe9993469
+r:"^闇属性の味方の物理攻撃力を(\d+)アップ闇属性の味方の物理クリティカルを120アップ闇属性の味方の物理クリダメを10％アップ闇属性の味方のＨＰを(\d+)回復10回ダメージを与えるたびに、闇属性の味方の物理攻撃力を(\d+)アップ100回ダメージを与えた時、サラサリアンステップを付与$"=Cast time: 0.74s.\n► Increase Dark allies' P.ATK by $1, P.CRIT by 120, and physical critical damage by 10%, and restore $2 HP to them.\n► After the first use, increase Dark allies' P.ATK by $3 every 10 times you deal damage, up to 10 times.\n► Grant yourself Sarasarian Step after dealing damage 100 times.

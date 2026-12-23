@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 アオハルアブロード=Youth Abroad
 アオハルアブロード+=Youth Abroad+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_4b60decb5a92:71a82c2d4ef97708
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理攻撃クリティカル時のダメージを10％アップ敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ$"=►Deals $2 P.DMG to the enemy directly ahead and greatly boosts P.ATK by $1 and slightly boosts P.CRIT DMG by 10% for allies in a range centered on the user.\n\nIf the attack crits:\n►Deals an additional $3 P.DMG.
+// mimi:sk=sk_1322bed7d661:f8bd6f202d7abad0
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを45アップ自分のＴＰを200回復$"=Cast time: 1.05s.\n►Deals $1 P.DMG to the enemy directly ahead and restores 200 TP to the user.\n\nIf the attack crits:\n►Greatly boosts P.ATK by $2 and moderately boosts P.CRIT by 45 for allies in a range centered on the user.
+// mimi:sk=sk_326c02ed2ad9:b7f78915f2b2ddd8
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを60アップ自分のＴＰ上昇を10アップ自分のＴＰを80回復$"=Cast time: 1.05s.\n►Moderately boosts the user's P.ATK by $1 and P.CRIT by 60, slightly boosts their TP Boost by 10, and restores 80 TP to them.
+// mimi:sk=sk_a162fdd7dcb4:22b6300a9a12f403
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを90アップ自分のＴＰを200回復$"=Cast time: 1.05s.\n►Deals $1 P.DMG to the enemy directly ahead and restores 200 TP to the user.\n\nIf the attack crits:\n►Massively boosts P.ATK by $2 and greatly boosts P.CRIT by 90 for allies in a range centered on the user.

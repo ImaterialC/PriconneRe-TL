@@ -31,7 +31,7 @@
 防御を捨て、攻撃に特化した\n『撃滅形態』をとくと見よ！\n…ど、どこを見ているのだ！？=By purging my defenses, I achieve the ultimate offensive mode! Annihilation Forme! W-wait, stop staring!
 シグルドよ…貴様のおかげで\nいつも私は自分を貫けている\nだから…ありがとう=Dearest Sigurd... Thanks to you, I have kept sight of my true self. You have... my thanks.
 今日は貴様が転生した日か\n記念に私からこれを授けよう！\n見よ！　暗黒騎士の紋章を！\n…どうだ。かっこいいだろう？=On this, the anniversary of your rebirth, I grant you this gift! Behold: the Sigil of the Darkest Knights! Pretty cool, isn't it?
-シグルドよ、誕生日おめでとう！\n私からは日記をプレゼントだ！\n我らの活動を書き残すがいい！\n…字は書ける、よな？=Ah, Sigurd! Happy birthday! For your present, I bestow upon you a journal to record our exploits!\nYou... can actually write, yes?
+シグルドよ、誕生日おめでとう！\n私からは日記をプレゼントだ！\n我らの活動を書き残すがいい！\n…字は書ける、よな？=Ah, Sigurd! Happy birthday! For your present, I bestow upon you a journal to record our exploits! You... can actually write, yes?
 
 // --- room_unit_comments.description ---
 今回の「冥風戦記」も\nなかなかよく書けたぞ\nふふっ、シグルドも\n喜んでくれるかな？=I've written another pretty good chapter of 'Chronicles of the Nether Gale.' Heh heh, I wonder if Sigurd will like it?
@@ -107,3 +107,9 @@
 羅刹涅槃・無式+=Demonic Salvation: Infinity+
 覇叉冥滅獄炎呪=Hellfire of the Dark Conqueror
 覇叉冥滅獄炎呪+=Hellfire of the Dark Conqueror+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b4352a8363f1:fa71d37bf7787255
+r:"^敵全体に(\d+)の魔法ダメージ自分の物理防御力を0にする自分の魔法防御力を0にする$"=► Deals $1 M.DMG to all enemies.\n► Reduces own P.DEF and M.DEF to 0 until the end of battle. These debuffs cannot be removed.
+// mimi:sk=sk_455328ddca1c:a92f8ade4e3aabba
+r:"^自分の魔法攻撃力を(\d+)アップ敵全体に(\d+)の魔法ダメージ自分の物理防御力を初期値の100%ダウン自分の魔法防御力を初期値の100%ダウン$"=► Increases own M.ATK for 8 seconds by $1.\n► Deals $2 M.DMG to all enemies.\n► Reduces own P.DEF and M.DEF by 100% of their initial values until the end of battle. These debuffs cannot be removed.

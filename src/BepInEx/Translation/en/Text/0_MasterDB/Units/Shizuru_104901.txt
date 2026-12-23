@@ -32,8 +32,8 @@
 お姉ちゃんは、弟くんを\n守るために強くなったんだもん\nお姉ちゃんは、弟くんの盾\n弟くんの剣。弟くんの鎧だよ=I got really strong to protect you, little bro. I'm your sword, shield, and armor.
 弟くんとのひとときを邪魔する\n野暮な奴は許さないよ！\nチョップくらいじゃ\n済まさないんだから！=If any of those slobs give you grief, I'll give them more than just a chop!
 弟くんをいじめるなんて、\n神さまが認めても、\n天が見逃しても、\nお姉ちゃんが許さない！=Even if the heavens and gods themselves allow you to be bullied, I won't.
-キミが一つ歳をとっても、\nお姉ちゃんも歳をとってるから、\n私はずっと弟くんのお姉ちゃんの\nまんまだよ♪　安心した？=Whenever you grow a year older,\nI'll have grown a year older too,\nso I'll always be your big sister!\nIsn't that a comforting thought?
-お誕生日おめでとう！\n弟くんがどれだけ大人になったか\nお姉ちゃんに、しっかり見せて！\nじーーーーーーーーーーーーっ♪=Happy birthday to my little bro!\nGo on, show your big sis just how grown up you've become!\n*staaaaaaare*
+キミが一つ歳をとっても、\nお姉ちゃんも歳をとってるから、\n私はずっと弟くんのお姉ちゃんの\nまんまだよ♪　安心した？=Whenever you grow a year older, I'll have grown a year older too, so I'll always be your big sister! Isn't that a comforting thought?
+お誕生日おめでとう！\n弟くんがどれだけ大人になったか\nお姉ちゃんに、しっかり見せて！\nじーーーーーーーーーーーーっ♪=Happy birthday to my little bro! Go on, show your big sis just how grown up you've become! *staaaaaaare*
 
 // --- room_unit_comments.description ---
 お姉ちゃんの愛\nこのままじゃ\nあふれちゃうよ…♪=Onee-chan's love is about to overflow...♪
@@ -120,3 +120,11 @@
 // (global_master.db_20230330)
 お姉ちゃんパワー=Big Sis Power
 お姉ちゃんパワー+=Big Sis Power+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e25a8d617104:1be34b93768eda94
+r:"^敵単体に(\d+)の物理ダメージ(\d+)ダメージ分の物理吸収バリアを展開する$"=► Deals $1 P.DMG to the frontmost enemy.\n► Deploys a physical absorption barrier that absorbs $2 damage on self.
+// mimi:sk=sk_cda520c4cdad:1f2e9ed4ae099506
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方の物理防御力を(\d+)アップ(\d+)ダメージ分の物理吸収バリアを展開する毎秒ＨＰを(\d+)回復する$"=► Deals $1 P.DMG to the frontmost enemy.\n► Increases the P.DEF of allies within range of self by $2, deploys a physical absorption barrier that absorbs $3 damage on them, and restores $4 HP per second to them.
+// mimi:sk=sk_a12a719a2c75:a7d4482b8f416265
+r:"^(\d+)ダメージ分の物理無効バリアを展開する範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ自分のＨＰを(\d+)回復自分のＴＰを350回復$"=Cast time: 1.375s.\n► Deploys a physical nullification barrier that absorbs $1 damage for allies within range of self and increases their P.ATK by $2 and P.CRIT by 100.\n► Restores $3 HP and 350 TP to self.

@@ -126,3 +126,15 @@
 // --- skill_data.name ---
 // (global_master.db_20230330)
 隻眼の悪魔+=One-Eyed Devil+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_d48a2cc4266e:fb3dc50b10ede531
+r:"^(\d+)ダメージを与える呪い状態にする$"=Cast time: 1.41s.\n► Inflicts Curse, dealing $1 damage to enemies in front.
+// mimi:sk=sk_2b3b0cc89e63:87db27d212e9af41
+r:"^毎秒(\d+)の物理ダメージを与えるフィールドを展開するフィールド内の敵の物理防御力(\d+)ダウン$"=Cast time: 0.28s.\n► Deploys a field around the second enemy from the front that deals $1 P.DMG per second and reduces enemies' P.DEF by $2.
+// mimi:sk=sk_62d9614b3dc4:9a84a934cd9643a1
+r:"^範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の被クリダメを3％アップ範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＨＰを(\d+)回復$"=► Reduces the P.DEF of enemies in front by $1 and increases their received critical damage by 3%.\n► Deals $2 P.DMG to them.\n► Increases own P.ATK by $3 and restores $4 HP to self.\n► HP recovery increases with the number of enemies in range, up to 3 times its value.
+// mimi:sk=sk_e66bcc663e65:6c6706fc4e16a43f
+r:"^(\d+)ダメージを与える呪い状態にする範囲内の敵の行動速度５％ダウン$"=Cast time: 1.41s.\n► Inflicts Curse, dealing $1 damage to enemies in front, and reduces their action speed by 5%.
+// mimi:sk=sk_b7a1022667d6:a2d444ea065514aa
+r:"^(\d+)ダメージを与える呪い状態にする範囲内の敵を一定時間行動不能にする範囲内の敵の物理・魔法攻撃力を(\d+)ダウン範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の行動速度30％ダウン自分のＴＰを250回復$"=Cast time: 1.41s.\n► Inflicts Curse, dealing $1 damage to enemies in front, and paralyzes them.\n► Reduces their P.ATK and M.ATK by $2, P.DEF by $3, and action speed by 30%.\n► Restores 250 TP to self.\n► Curse damage and TP recovery increase with the number of enemies in range, up to 3 times their values.

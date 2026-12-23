@@ -18,18 +18,18 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-お菓子をくれなきゃ\nいたずらしちゃうよ～！\nえっと…どんないたずらをすれば\nいいのかな～？=If you don't give me candy,\nI might have to trick you!\nSo, um... what kind of trick\nwould be fun to play?
-おにいちゃん♪\nハロウィンのパレードで\nぴょんぴょんってしよ～！=Hi, mister! ♪\nLet's go to the Halloween parade and hop like bunnies!
-ハロウィンって楽しいね～\nミミも、みんなが楽しそうだと\nもっとも～っと\n楽しくなってきちゃうんだ～！=Halloween is so much fun!\nAnd you know, seeing everyone else having fun makes me feel super happy too!
-トリックオアトリート～！\nえへへ、おにいちゃん\nお菓子ちょうだい♪=Trick or treat!\nEheheh... So, mister!\nCan I have some candy?
-こちょこちょこちょ…えへへ～\nハロウィンのいたずらだよ～♪\nトリックオアトリート！=Tickle, tickle, tickle... Eheheh!\nThat was a trick for Halloween!\nTrick or treat! ♪
-にこにこ笑顔でおさんぽすれば\nハロウィンの魔法がうまれるの～\nえへへ、ハッピーハロウィン♪=If we go for a happy walk together, we'll find lots of Halloween magic!\nEheheh... Happy Halloween!
-ふぁぁ…ハロウィンって\nとっても楽しいね～！\nねえねえ、おにいちゃんも\nいっしょにパレードしよ～♪=Ahhhh... Isn't Halloween\njust so much fun?\nHey, mister, can we go to the parade together? ♪
-ハッピーハロウィン♪\nおにいちゃん\nミミのハロウィンのおようふく\nにあってるかな～？=Happy Halloween! ♪\nHey, mister, do you think these Halloween clothes look cute?
-おにいちゃんと\nいっしょのハロウィン\nミミず～っとおぼえてるからね♪=Halloween with Mr. Nice Guy...\nI'll never forget these happy times! ♪
-毎日がハロウィンならいいのに…\nだってだって\nそしたらミミ、おにいちゃんと\nず～っといっしょに遊べるもん！=If only it could be Halloween\nevery day... 'Cause I mean,\nif it was, we could keep\nplaying together forever!
-ハッピーハロ…じゃなくて\nハッピーバースデイ！\nおにいちゃん！=Happy Hallo... No, wait!\nHappy birthday, mister!
-おにいちゃん\nお誕生日おめでとう～！\nミミね、おにいちゃんのこと\nだーいすきだよ～♪=Hey, mister, happy birthday!\nListen, did you know?\nI love you a whole lot! ♪
+お菓子をくれなきゃ\nいたずらしちゃうよ～！\nえっと…どんないたずらをすれば\nいいのかな～？=If you don't give me candy, I might have to trick you! So, um... what kind of trick would be fun to play?
+おにいちゃん♪\nハロウィンのパレードで\nぴょんぴょんってしよ～！=Hi, mister! ♪ Let's go to the Halloween parade and hop like bunnies!
+ハロウィンって楽しいね～\nミミも、みんなが楽しそうだと\nもっとも～っと\n楽しくなってきちゃうんだ～！=Halloween is so much fun! And you know, seeing everyone else having fun makes me feel super happy too!
+トリックオアトリート～！\nえへへ、おにいちゃん\nお菓子ちょうだい♪=Trick or treat! Eheheh... So, mister! Can I have some candy?
+こちょこちょこちょ…えへへ～\nハロウィンのいたずらだよ～♪\nトリックオアトリート！=Tickle, tickle, tickle... Eheheh! That was a trick for Halloween! Trick or treat! ♪
+にこにこ笑顔でおさんぽすれば\nハロウィンの魔法がうまれるの～\nえへへ、ハッピーハロウィン♪=If we go for a happy walk together, we'll find lots of Halloween magic! Eheheh... Happy Halloween!
+ふぁぁ…ハロウィンって\nとっても楽しいね～！\nねえねえ、おにいちゃんも\nいっしょにパレードしよ～♪=Ahhhh... Isn't Halloween just so much fun? Hey, mister, can we go to the parade together? ♪
+ハッピーハロウィン♪\nおにいちゃん\nミミのハロウィンのおようふく\nにあってるかな～？=Happy Halloween! ♪ Hey, mister, do you think these Halloween clothes look cute?
+おにいちゃんと\nいっしょのハロウィン\nミミず～っとおぼえてるからね♪=Halloween with Mr. Nice Guy... I'll never forget these happy times! ♪
+毎日がハロウィンならいいのに…\nだってだって\nそしたらミミ、おにいちゃんと\nず～っといっしょに遊べるもん！=If only it could be Halloween every day... 'Cause I mean, if it was, we could keep playing together forever!
+ハッピーハロ…じゃなくて\nハッピーバースデイ！\nおにいちゃん！=Happy Hallo... No, wait! Happy birthday, mister!
+おにいちゃん\nお誕生日おめでとう～！\nミミね、おにいちゃんのこと\nだーいすきだよ～♪=Hey, mister, happy birthday! Listen, did you know? I love you a whole lot! ♪
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -77,3 +77,9 @@
 // (global_master.db_20230330)
 ぐるぐるうさぎさんパワー=Mummy Bunny Power
 ぐるぐるうさぎさんパワー+=Mummy Bunny Power+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fe3b0fd68860:691598aa685251a3
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理防御力を初期値の10％ダウン味方全体の魔法防御力を初期値の10％ダウン$"=Cast time: 2s.\n► Increase all allies' P.ATK by $1 for 18s.\n► Reduce all allies' P.DEF and M.DEF by 10% of their initial values for 18s.
+// mimi:sk=sk_ff6370bba070:456f479f0df40e9f
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体の物理攻撃クリティカル時のダメージを6％アップ自分のＴＰを150回復自分以外の味方全体のＴＰを50回復味方全体の物理防御力を初期値の10％ダウン味方全体の魔法防御力を初期値の10％ダウン$"=Cast time: 2s.\n► Increase all allies' P.ATK by $1, P.CRIT by 100, and P.CRIT damage by 6% for 18s. These buffs last until the end of battle for the user.\n► Restore 150 TP to the user and 50 TP to all other allies.\n► Reduce all allies' P.DEF and M.DEF by 10% of their initial values for 18s.

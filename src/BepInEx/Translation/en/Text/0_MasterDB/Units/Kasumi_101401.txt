@@ -105,3 +105,15 @@
 // (global_master.db_20230330)
 ディテクティブマインド=Detective Mind
 ディテクティブマインド+=Detective Mind+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_d026ad589f31:1ee097a7a4173b19
+r:"^フィールド内の敵の魔法防御力(\d+)ダウンフィールド内の敵のＴＰ上昇10ダウン範囲内の敵の行動速度10％ダウン$"=► Deploys a field around the third enemy from the front that reduces enemies' M.DEF by $1 and TP boost by 10.\n► Reduces enemies' action speed by 10%.
+// mimi:sk=sk_3e5bb304d46b:c7b1c0d31c229e09
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする自分に証拠を１つ付与する$"=► Deals $1 M.DMG to enemies within range and binds them.\n► Grants self 1 Evidence, up to 5.
+// mimi:sk=sk_2a48efbeb1e0:27e0352d3816e376
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を混乱させる証拠が５つの場合、範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.4s.\n► Deals $1 M.DMG to one enemy and confuses them.\n\nIf Evidence is at 5 stacks:\n► Always deals a critical hit and deals $2 M.DMG to enemies within range, with additional damage based on the number of enemies in range.
+// mimi:sk=sk_c09b04d79e33:c9290815602a7071
+r:"^フィールド内の敵の魔法防御力(\d+)ダウンフィールド内の敵のＴＰ上昇10ダウン範囲内の敵の行動速度30％ダウン敵全体に(\d+)の魔法ダメージ$"=► Deploys a field around the third enemy from the front that reduces enemies' M.DEF by $1 and TP boost by 10.\n► Reduces enemies' action speed by 30% and applies Countdown.\n► Deals $2 M.DMG to all enemies after 5 counts. This damage does not restore enemy TP.\n\nIf Evidence is at 5 stacks:\n► This skill always deals a critical hit.
+// mimi:sk=sk_029a635ed0a9:d3d36fbd44c0de77
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする自分に証拠を１つ付与する証拠が５つの場合、以下の効果が発動する範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の被クリダメを8％アップ範囲内の敵の攻撃力アップ効果を解除する$"=Cast time: 1.4s.\n► Deals $1 M.DMG to enemies within range and binds them.\n► Grants self 1 Evidence, up to 5.\n\nIf Evidence is at 5 stacks:\n► Deals $2 M.DMG to enemies within range and increases their received critical damage by 8%.\n► Removes P.ATK and M.ATK buffs from them.

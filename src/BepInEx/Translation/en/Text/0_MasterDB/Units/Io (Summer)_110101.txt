@@ -95,3 +95,11 @@
 // (global_master.db_20230330)
 ラブサマーティーチング=Lovely Summer Lesson
 ラブサマーティーチング+=Lovely Summer Lesson+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_cf85ce26cabf:8878f1c2be0d8e19
+r:"^敵全体に(\d+)の魔法ダメージ味方全体のＨＰを(\d+)回復$"=► Deal $1 M.DMG to all enemies and restore $2 HP to all allies.
+// mimi:sk=sk_cdad215d94bf:e6d93bbe2a1575ae
+r:"^範囲内の敵すべてに(\d+)の魔法ダメージ味方単体のＨＰを(\d+)回復$"=Cast time: 0.74s.\n► Deal $1 M.DMG to all enemies in the forward range and restore $2 HP to the ally with the lowest HP.\n► Increase the HP restored based on the number of enemies targeted.
+// mimi:sk=sk_f52953048fe5:a827d8ae653193a7
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを150アップ$"=Cast time: 0.74s.\n► Increase the user's M.ATK by $3 and M.CRIT by 150 for 180s.\n► Deal $1 M.DMG to enemies in the forward range and reduce their M.DEF by $2 for 18s.\n► Increase the damage and M.DEF reduction based on the number of enemies targeted.

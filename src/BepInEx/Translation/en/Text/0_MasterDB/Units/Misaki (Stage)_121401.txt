@@ -77,3 +77,11 @@
 // --- skill_data.name ---
 看板娘のプライド=Poster Girl's Pride
 看板娘のプライド+=Poster Girl's Pride+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b6d54da2f32b:c448cef36379eaae
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを180アップ$"=►Moderately boosts M.ATK by $1 and massively boosts M.CRIT by 180 for allies in a range centered on the user. The higher the user's M.ATK, the greater the M.ATK boost, up to tenfold.
+// mimi:sk=sk_99381a4b74f5:7cfcf8583c9e3e4d
+r:"^毎秒ＴＰを10回復する(\d+)ダメージ分の魔法無効バリアを展開する$"=Cast time: 0.94s.\n►Grants allies in a range centered on the user continuous TP recovery of 10 per second and deploys a magic nullification barrier of $1 damage.
+// mimi:sk=sk_c3313d1589af:92d0f239fc52abff
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法攻撃クリティカル時のダメージを6%アップ$"=Cast time: 0.94s.\n►Slightly boosts M.ATK by $1 and M.CRIT DMG by 6% for allies in a range centered on the user. The higher the user's M.ATK, the greater the M.ATK boost, up to tenfold.

@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=130901 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_4a19dcd67a3e:c18a1d6f2a433fd3
+r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＨＰを(\d+)回復一定時間無敵状態になるかばばん君が40の場合、味方全体の魔法攻撃クリティカル時のダメージを15％アップ$"=► Deal $1 M.DMG to enemies in front. Damage increases with the number of Kababan-kun, and critical damage is tripled.\n► Restore $2 of your HP.\n► Become invincible for a certain period of time.\n\nIf you have at least 20 Kababan-kun:\n► The attack is guaranteed to be critical.\n\nIf you have 40 Kababan-kun:\n► Increase all allies' magic critical damage by 15%.
+// mimi:sk=sk_8de9358d208e:d3829c88f5f17628
+r:"^範囲内の敵に(\d+)の魔法ダメージ(\d+)ダメージ分の物理魔法吸収バリアを展開する自分のＨＰを(\d+)回復$"=Cast time: 1.05s.\n► Deal $1 M.DMG to enemies in range of the enemy in front. Damage increases with the number of Kababan-kun.\n► Deploy a physical and magic absorption barrier that absorbs $2 damage.\n► Restore $3 of your HP.
+// mimi:sk=sk_a46f6534de3c:53bb65b41ff66176
+r:"^自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップステータスアップ効果を受けるたびに自分にかばばん君を追加する状態になるステータスアップ効果を受けるたびに自分以外の味方の魔法攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Increase your P.DEF by $1 and M.DEF by $2.\n► Whenever you receive a stat buff, add 1 Kababan-kun and increase all other allies' M.ATK by $3 if you have fewer than 40 Kababan-kun. This effect cannot trigger other skills.
+// mimi:sk=sk_b50ffb12cc11:b1a85e1db0b6f72d
+r:"^範囲内の敵に(\d+)の魔法ダメージかばばん君が40の場合、範囲内の敵を一定時間行動不能にする(\d+)ダメージ分の物理魔法吸収バリアを展開する自分のＨＰを(\d+)回復$"=Cast time: 1.05s.\n► Deal $1 M.DMG to enemies in range of the enemy in front. Damage increases with the number of Kababan-kun, and critical damage is tripled.\n► Deploy a physical and magic absorption barrier that absorbs $2 damage.\n► Restore $3 of your HP.\n\nIf you have at least 20 Kababan-kun:\n► The attack is guaranteed to be critical.\n\nIf you have 40 Kababan-kun:\n► Bind the enemies hit.

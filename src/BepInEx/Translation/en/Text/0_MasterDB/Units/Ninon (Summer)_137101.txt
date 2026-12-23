@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=137101 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_3be51d416b15:1640ab8d0a74bcb8
+r:"^敵単体に(\d+)の魔法ダメージ水遁の印が１個以上の場合、以下の効果が発動する水遁の印を１個消費する自分の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の被クリダメを4％アップ$"=► Deal $1 M.DMG to one enemy.\n\nIf there is at least 1 Water Release Seal:\n► Consume 1 Water Release Seal.\n► Increase self's M.ATK by $2.\n► Deal $3 M.DMG to enemies in range.\n► Reduce the M.DEF of enemies in range by $4.\n► Increase critical damage taken by enemies in range by 4%.
+// mimi:sk=sk_e40f9647a6a0:33db03152e879c1c
+r:"^敵単体に(\d+)の魔法ダメージ敵を行動不能にするフィールドを展開する水遁の印が１個以上の場合、以下の効果が発動する水遁の印を１個消費する自分の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.05s.\n► Deal $1 M.DMG to one enemy.\n► Deploy a field that disables enemies.\n\nIf there is at least 1 Water Release Seal:\n► Consume 1 Water Release Seal.\n► Increase self's M.ATK by $2.\n► Deal $3 M.DMG to enemies in range.
+// mimi:sk=sk_4de2206bf834:c4c6c69d639d01d6
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを150アップ自分の魔法クリダメを8％アップ自分のＴＰを250回復敵の数に応じて、水遁の印を獲得$"=Cast time: 1.05s.\n► Increase self's M.ATK by $1.\n► Increase self's M.CRIT by 150.\n► Increase self's magic critical damage by 8%.\n► Restore 250 TP to self.\n► Gain Water Release Seals based on the number of enemies.
+// mimi:sk=sk_fa5fca674574:4596cce9a5155b70
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の行動速度50％ダウン敵を行動不能にするフィールドを展開する水遁の印が１個以上の場合、以下の効果が発動する水遁の印を１個消費する自分の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の被クリダメを3％アップ$"=Cast time: 1.05s.\n► Deal $1 M.DMG to one enemy.\n► Reduce the enemy's action speed by 50%.\n► Deploy a field that disables enemies.\n\nIf there is at least 1 Water Release Seal:\n► Consume 1 Water Release Seal.\n► Increase self's M.ATK by $2.\n► Deal $3 M.DMG to enemies in range.\n► Increase critical damage taken by enemies in range by 3%.

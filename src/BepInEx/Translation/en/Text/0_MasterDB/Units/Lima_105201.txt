@@ -120,3 +120,15 @@
 // (global_master.db_20230330)
 プロテクトファー=Downy Defense
 プロテクトファー+=Downy Defense+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8e52ae47d70f:b9dfce0579687a2b
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理防御力を(\d+)アップ$"=► Deals $1 P.DMG to enemies in front and increases own P.DEF by $2.
+// mimi:sk=sk_b79da5c01cd7:66e610801d6472d2
+r:"^敵単体に(\d+)の物理ダメージ自分の物理防御力を(\d+)アップ$"=► After a short delay at the start of battle, charges toward the frontmost enemy, deals $1 P.DMG to them, and increases own P.DEF by $2.
+// mimi:sk=sk_63adb4169162:37f64715ca5b2140
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理防御力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する$"=► Deals $1 P.DMG to enemies in front and slightly knocks them back.\n► Increases own P.DEF by $2 and deploys a physical nullification barrier that absorbs $3 damage for all allies.\n► Damage increases with each use, up to 2 times.
+// mimi:sk=sk_68f2f085a534:0699659ae135decb
+r:"^敵単体に(\d+)の物理ダメージ自分の物理防御力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する$"=► After a short delay at the start of battle, charges toward the frontmost enemy, deals $1 P.DMG to them, and increases own P.DEF by $2.\n► Deploys a physical nullification barrier that absorbs $3 damage for all allies.
+// mimi:sk=sk_5512812ab51f:f5b2f30fe0ed68b5
+r:"^敵単体に最大200万の物理割合ダメージを与える自分の物理防御力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する５回ダメージを与えるたびに、以下の効果が発動する自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを200アップ自分のＨＰを(\d+)回復$"=► After a short delay at the start of battle, charges toward the frontmost enemy, deals physical percentage damage based on their maximum HP, up to 2000000, and knocks them far back.\n► Increases own P.DEF by $1 and deploys a physical nullification barrier that absorbs $2 damage for all allies.\n\nAfter first use, every 5 times self deals damage:\n► Increases own P.ATK by $3 and P.CRIT by 200, and restores $4 HP to self.

@@ -16,9 +16,9 @@
 思い出ってのは未来に進むのを\n邪魔する時もあるんだよな…でも\nオマエとは進む力になるような\n思い出を作っていきたいぞ！=Memories can get in the way of moving forward sometimes... But with you, I wanna make memories that give us the strength to keep going!
 アタシの望む未来…絶対に\n楽しいに決まってるよな！\nもちろんオマエもそこにいろよ\n約束だからな！=The future I want is gonna be fun, no doubt about it! Of course you'll be there too. That's a promise!
 はーっはっは！　大悪党コンビ\nここにふっかーつ！\n『この感じ、懐かしいね\n柄にもなく心が踊るよ』=Hahaha! The notorious duo is back! 『This takes me back. I can't help getting excited, can I?』
-『ノウェム、連携が乱れてるよ\nもしかして腕落ちた？』\nああ？　それはこっちの台詞だ！\n久々にオマエの本気見せてみろ！=『Noemu, our teamwork's off. Have you gotten rusty?』\nHuh? That's my line! Show me what you've really got for the first time in ages!
+『ノウェム、連携が乱れてるよ\nもしかして腕落ちた？』\nああ？　それはこっちの台詞だ！\n久々にオマエの本気見せてみろ！=『Noemu, our teamwork's off. Have you gotten rusty?』 Huh? That's my line! Show me what you've really got for the first time in ages!
 アタシは一人でも最強だけど\nオクトーとなら超最強だ！\nやっぱりアタシたちは\n二人でひとつってことだ、相棒！=I'm the strongest on my own, but with Octo I'm super strongest! Guess the two of us really are one, partner!
-『ノウェムの隣って妙に落ち\n着くんだよね。言わないけどさ』\nどうしたオクトー？　何か用か？\n『べっつに～』=『It's strangely comforting next to Noemu. Not that I'd say so.』\nWhat's wrong, Octo? Need something?\n『Nothiiing~』
+『ノウェムの隣って妙に落ち\n着くんだよね。言わないけどさ』\nどうしたオクトー？　何か用か？\n『べっつに～』=『It's strangely comforting next to Noemu. Not that I'd say so.』 What's wrong, Octo? Need something? 『Nothiiing~』
 アタシたち３人って\n昔は敵だったよな…でも、今は\nこうやって一緒に戦ってる！\n未来って面白いな！=The three of us used to be enemies... And now we're fighting together like this! The future sure is interesting!
 誕生日おめでとう！\n今日は一日アタシが\n一緒にいてやるよ！\nうれしいだろ？　うれしいよな！=Happy birthday! I'll spend the whole day with you! You're happy, right? Of course you are!
 オマエに誕生日プレゼントを\n用意したぞ！　何かはまだ内緒だ\n悪党ってのは色々秘密がある\nものだからな！=I got you a birthday present! What is it? That's still a secret. Villains have all sorts of secrets, you know!
@@ -72,3 +72,13 @@
 // --- skill_data.name ---
 フューチャーズフォース=Future's Force
 フューチャーズフォース+=Future's Force+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5a53660fd584:fa0e570de4ff79e8
+r:"^自分の行動速度80％加算敵単体に(\d+)の物理ダメージ自分の物理攻撃クリティカル時のダメージを7％アップ$"=►Unleashes Proof of Bonds and enters a fighting state with Octo. While Proof of Bonds is active, the user cannot activate their UB, but gains 7% P.CRIT DMG and 80% additive action speed.\n►Deals $1 P.DMG to the enemy directly ahead.
+// mimi:sk=sk_1e9271a67d77:e6a222dcd0b7cebc
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ$"=Cast time: 0.59s.\n►Deals $1 P.DMG to the enemy directly ahead, moderately reduces their P.DEF by $2, and deals an additional $3 P.DMG.
+// mimi:sk=sk_23f3f2340c9c:10240ba96665046f
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを200アップ敵単体に(\d+)の物理ダメージ$"=Cast time: 0.59s.\n►Massively boosts the user's P.ATK by $2 and P.CRIT by 200, then deals $1 P.DMG and an additional $3 P.DMG to the enemy directly ahead.
+// mimi:sk=sk_c5ade9f558ec:d659b4ac5958e106
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.59s.\n►Deals $1 P.DMG to the enemy directly ahead and moderately reduces their P.DEF by $2.\n►Deals an additional $3 P.DMG and slightly reduces their P.DEF by $4.

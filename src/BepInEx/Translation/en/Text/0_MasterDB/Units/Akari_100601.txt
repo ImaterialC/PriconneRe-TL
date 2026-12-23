@@ -111,3 +111,13 @@
 // (global_master.db_20230330)
 スウィートイグニッション=Sweet Ignition
 スウィートイグニッション+=Sweet Ignition+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_efdf68757638:73250c084fdad4b1
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体のＨＰ吸収を1アップ$"=► Increases all allies' M.ATK by $1 and HP absorption by 1.
+// mimi:sk=sk_65cb444d1f0e:0156d813d9b26842
+r:"^範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の被クリダメを8％アップ$"=Cast time: 1.25s.\n► Reduces the M.DEF of enemies within range of the frontmost enemy by $1 and increases their received critical damage by 8%.
+// mimi:sk=sk_162ffcc9b347:2b6fdc8295791b15
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを150アップ味方全体のＨＰ吸収を2アップ(\d+)ダメージ分の物理吸収バリアを展開する(\d+)ダメージ分の魔法吸収バリアを展開する敵全体の魔法防御力を(\d+)ダウン$"=► Increases all allies' M.ATK by $1, M.CRIT by 150, and HP absorption by 2.\n► Deploys physical and magic absorption barriers that absorb $2 and $3 damage respectively for all allies.\n► Reduces all enemies' M.DEF by $4.
+// mimi:sk=sk_af8de8c02180:5f9ae8a082d65c08
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン(\d+)ダメージを与える呪い状態にする$"=Cast time: 1.18s.\n► Deals $1 M.DMG to enemies within range of the frontmost enemy.\n► Reduces their M.DEF by $2 and inflicts Curse, dealing $3 damage.

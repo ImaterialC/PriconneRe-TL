@@ -19,16 +19,16 @@
 // --- unit_comments.description ---
 // (global_master.db_20230330)
 なに？　あたしと羽根つきで\n勝負したいの？\n手加減しないからね！\n墨まみれにしてあげるわ！=What? You wanna play hanetsuki with me? Sure, but I won't hold back! Your face is gonna be so covered in ink!
-あけましておめでとう\nまぁ今年もよろしくね\nまた騒がしい一年に\nなりそうだけど…=Happy New Year.\nI guess I wish you all the best.\nThough I'm guessing this year will be another bumpy ride...
+あけましておめでとう\nまぁ今年もよろしくね\nまた騒がしい一年に\nなりそうだけど…=Happy New Year. I guess I wish you all the best. Though I'm guessing this year will be another bumpy ride...
 みんな年の始めから元気ね\nあたしは家で静かに過ごしたい…\nい、いや、別にあんたと居るのが\n嫌ってワケじゃないから！=Why's everyone so lively at the start of the year? I just wanna snooze at home... N-no—I'm not saying I hate being around you!
-着物が似合ってる？\nいちいち言わなくていいわよ！\nけど、見る目あるじゃない\nふふん。いい気分だわ♪=This kimono suits me? A-as if I need you to tell me that! Still...\nI guess you've got good taste. Heheh. Feels good to be loved!
+着物が似合ってる？\nいちいち言わなくていいわよ！\nけど、見る目あるじゃない\nふふん。いい気分だわ♪=This kimono suits me? A-as if I need you to tell me that! Still... I guess you've got good taste. Heheh. Feels good to be loved!
 おみくじ引いたんだけど、\n待ち人はすぐそばに、だって\nまさかあんたのこと…？\nあ、あっちいきなさい！=I bought a fortune slip, and it said "The one you seek is already by your side." It doesn't mean... you, does it? G-get away from me!
 せっかくだからいろいろ願い事\nしたいわよね。あんたは何を\n願うの？　あたしのこと？\nふ、ふーん。そ、そう…=It's a once-a-year chance, so let's make tons of wishes! What are you gonna wish for? ...Good fortune for me? H-huh... R-really?
 夜の参道ってのも悪くないわね\n一緒なら怖くないし…って！\n暗いの平気だから！\n勘違いしないでよね！=Temple trails are pretty cool at night. And it's not scary when I'm with you... Wait! I can handle the dark! Don't get the wrong idea!
 ほら、行くわよ\n疲れたっていうなら\n手繋いでやっても…て、本当に\n繋ぐ気？　べ、別にいいけど…=C'mon, hurry up. If you're tired already, I can always hold your hand... Wait, you really want to do that?! W-well, fine, I guess...
-神殿にお参りするだけなのに\n特別な気がするのは\n着物のおかげ？　それとも…\nあんたと一緒だから？=We're just visiting a plain old temple, so why does it feel special? Is it the kimono?\nOr is it... because I'm with you?
+神殿にお参りするだけなのに\n特別な気がするのは\n着物のおかげ？　それとも…\nあんたと一緒だから？=We're just visiting a plain old temple, so why does it feel special? Is it the kimono? Or is it... because I'm with you?
 すごく静かね…まさか道間違えて\nないわよね？　まぁ、のんびり\n行くのも悪くないかもね。二人で\nゆっくり歩きましょ=It's so quiet here... We haven't wandered onto the wrong path, right?! Well, I guess we can take our time. Let's just keep walking.
-ハッピーバースデー\nケーキ買ってきたから\n一緒に食べましょう\n変なモノは入ってないわよ？=Happy birthday!\nI bought you a cake, so let's dig into it together, shall we?\nI didn't poison it or anything.
+ハッピーバースデー\nケーキ買ってきたから\n一緒に食べましょう\n変なモノは入ってないわよ？=Happy birthday! I bought you a cake, so let's dig into it together, shall we? I didn't poison it or anything.
 お誕生日おめでとう\nい、一応プレゼントも用意して\nあるのよ？　\nありがたく受け取りなさい！=Hope you're having a good birthday. I-I did bring a present for the occasion, okay? I'd better see you looking nice and grateful!
 
 // --- room_unit_comments.description ---
@@ -93,3 +93,11 @@
 // (global_master.db_20230330)
 デザイアベール=Veil of Desire
 デザイアベール+=Veil of Desire+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_24267a4facff:44a289c6da8645dc
+r:"^敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ謹賀の羽子が99の場合、１度だけ自分にダメージブースト100％を付与（上限5000000）謹賀の羽子を11消費する謹賀の羽子を11消費した場合、自分のＴＰを1000回復$"=► Deal $1 M.DMG to one enemy and increase the user's M.ATK by $2 for 18s.\n► Increase the M.ATK buff based on the damage dealt.\n\nIf New Year Shuttlecocks are at 99:\n► Once only, grant the user a 100% damage boost for 3s (cap 5,000,000).\n► Thereafter, if the user has at least 11 New Year Shuttlecocks, consume 11 and restore 1,000 TP.
+// mimi:sk=sk_e5c5be783520:9798d05528cb85a4
+r:"^味方全体の魔法攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する自分に謹賀の羽子を５つ付与する$"=Cast time: 0.74s.\n► Increase all allies' M.ATK by $1 for 12s and deploy a physical nullification barrier that absorbs $2 damage.\n► Increase the barrier's strength based on the number of New Year Shuttlecocks.\n► Grant the user 5 New Year Shuttlecocks (max 99).
+// mimi:sk=sk_5d7b80007f63:2687a205aa2d0ec6
+r:"^味方全体の魔法攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する自分のＴＰを全て消費する自分に謹賀の羽子を付与する謹賀の羽子が99の場合、自分のＴＰを1000回復$"=Cast time: 0.74s.\n► Increase all allies' M.ATK by $1 for 12s and deploy a physical nullification barrier that absorbs $2 damage.\n► Increase the barrier's strength based on the number of New Year Shuttlecocks.\n► Consume all the user's TP and grant up to 13 New Year Shuttlecocks (max 99) based on the amount consumed.\n\nIf New Year Shuttlecocks are at 99 afterward:\n► Restore 1,000 TP to the user.

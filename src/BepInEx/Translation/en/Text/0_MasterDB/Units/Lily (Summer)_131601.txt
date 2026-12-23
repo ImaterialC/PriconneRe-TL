@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=131601 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_233b74564fb5:c344094ad133fe0a
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ毎秒ＨＰを(\d+)回復するフィールドを展開する敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン$"=► Increase the P.ATK of allies in range by $1.\n► Deploy a field that restores $2 HP every second.\n► Deal $3 P.DMG to one enemy.\n► Lower their P.ATK by $4 and M.ATK by $5.
+// mimi:sk=sk_11b715c0e239:9f531dff0629de17
+r:"^フィールド展開中、範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の物理防御力を(\d+)アップフィールド展開中、範囲内の味方の魔法防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップフィールド展開中、範囲内の味方の物理攻撃力を(\d+)アップフィールド展開中、範囲内の味方の物理クリダメを5％アップ$"=Cast time: 0.74s.\nIf the field is active:\n► Increase the P.DEF of allies in range by $1.\n\nOtherwise:\n► Increase their P.DEF by $2.\n\nIf the field is active:\n► Increase their M.DEF by $3.\n\nOtherwise:\n► Increase their M.DEF by $4.\n\nIf the field is active:\n► Increase their P.ATK by $5 and physical critical damage by 5%.
+// mimi:sk=sk_276f86c45066:dbb8ae7787546023
+r:"^フィールド展開中、(\d+)ダメージ分の物理魔法無効バリアを展開する(\d+)ダメージ分の物理魔法無効バリアを展開する範囲内の味方のＨＰを(\d+)回復範囲内の味方のＴＰを100回復フィールド展開中、範囲内の味方の物理攻撃力を(\d+)アップフィールド展開中、範囲内の味方の物理クリダメを5％アップ$"=Cast time: 0.74s.\nIf the field is active:\n► Deploy a physical and magic nullification barrier that nullifies $1 damage.\n\nOtherwise:\n► Deploy a physical and magic nullification barrier that nullifies $2 damage.\n\n► Restore $3 HP and 100 TP to allies in range.\n\nIf the field is active:\n► Increase the P.ATK of allies in range by $4 and physical critical damage by 5%.
+// mimi:sk=sk_9f8d406e0aef:d4b182d1c09c2643
+r:"^フィールド展開中、範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の物理防御力を(\d+)アップフィールド展開中、範囲内の味方の魔法防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップフィールド展開中、範囲内の味方の物理攻撃力を(\d+)アップフィールド展開中、範囲内の味方の物理クリダメを12％アップ$"=Cast time: 0.74s.\nIf the field is active:\n► Increase the P.DEF of allies in range by $1.\n\nOtherwise:\n► Increase their P.DEF by $2.\n\nIf the field is active:\n► Increase their M.DEF by $3.\n\nOtherwise:\n► Increase their M.DEF by $4.\n\nIf the field is active:\n► Increase their P.ATK by $5 and physical critical damage by 12%.

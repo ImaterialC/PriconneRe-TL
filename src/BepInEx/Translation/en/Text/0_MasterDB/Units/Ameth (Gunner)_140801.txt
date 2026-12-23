@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=140801 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_d95b0537800f:5bc23971861dda3c
+r:"^敵全体に(\d+)の魔法ダメージを２回与える敵全体の魔法防御力を(\d+)ダウン敵全体の被クリダメを8％アップファータ・ポルヴェレが最大の場合、ファータ・ポルヴェレを30個消費する$"=► Deal $1 M.DMG to all enemies twice.\n► Reduce all enemies' M.DEF by $2.\n► Increase critical damage taken by all enemies by 8%.\n\nIf Fata Polvere is at maximum:\n► Consume 30 Fata Polvere.
+// mimi:sk=sk_ba68e76b6017:dc1e9e11aa656356
+r:"^敵全体に(\d+)の魔法ダメージを２回与える敵全体の物理・魔法攻撃力を(\d+)ダウン敵全体の魔法防御力を(\d+)ダウン$"=Cast time: 1.05s.\n► Deal $1 M.DMG to all enemies twice.\n► Reduce all enemies' P.ATK and M.ATK by $2.\n► Reduce all enemies' M.DEF by $3.
+// mimi:sk=sk_f187d5dcadf6:1d40c13e10916b4d
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを160アップ自分の魔法クリダメを8％アップ自分のＴＰを200回復初回発動時、以下の効果が発動するステータスアップ効果を受けるたびに自分にファータ・ポルヴェレを付与する状態になる10回ダメージを与えるたびに、敵５体に最大20万の魔法割合ダメージを与える状態になる$"=Cast time: 1.05s.\n► Increase self's M.ATK by $1, M.CRIT by 160 and magic critical damage by 8%.\n► Restore 200 TP to self.\n\nOn first activation:\n► Enter a state that grants self Fata Polvere whenever self receives a stat buff.\n► Enter a state that deals up to 200000 magic percentage damage to 5 enemies every 10 times self deals damage.
+// mimi:sk=sk_8f4c6b9100fe:39117a4970a58347
+r:"^攻撃を受けた時、自分にペタロを２個付与する$"=Cast time: 1.05s.\n► Grant self 2 Petalo when attacked.

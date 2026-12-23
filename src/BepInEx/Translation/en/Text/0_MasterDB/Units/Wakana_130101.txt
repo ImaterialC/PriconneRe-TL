@@ -1,0 +1,13 @@
+// [mimi:managed] category=Units unit_id=130101 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8b2611645ab0:9685fee1072a42d3
+r:"^味方全体の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウンスパイクブラザーズのＨＰを(\d+)回復スパイクブラザーズを呼び出す$"=► Increase all allies' P.ATK by $1.\n► Deal $2 P.DMG to one enemy.\n► Lower their P.DEF by $3.\n\nIf your summoned Spike Brothers is an ally:\n► Restore $4 HP to it.\n\nOtherwise:\n► Summon 1 Spike Brothers.
+// mimi:sk=sk_9bde3d42a935:c381bda0404bc64d
+r:"^自分以外の味方全体の物理攻撃力を(\d+)アップ自分以外の味方全体の物理クリティカルを180アップ自分以外の味方全体のＨＰを(\d+)回復自分以外の味方全体のＴＰを150回復自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを90アップ自分のＨＰを(\d+)回復自分のＴＰを75回復$"=Cast time: 1.05s.\n► Increase all other allies' P.ATK by $1.\n► Increase their P.CRIT by 180.\n► Restore $2 HP and 150 TP to them.\n► Increase your P.ATK by $3 and P.CRIT by 90.\n► Restore $4 of your HP and 75 of your TP.
+// mimi:sk=sk_3d396271d811:2842d7913a88279a
+r:"^敵単体に(\d+)の物理ダメージ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=Cast time: 0.66s.\n► Deal $1 P.DMG to one enemy.\n► Deploy a physical and magic nullification barrier that nullifies $2 damage for all allies.
+// mimi:sk=sk_d9030054d136:6d37cb771a95a49d
+r:"^自分以外の味方全体の物理攻撃力を(\d+)アップ自分以外の味方全体の物理クリティカルを180アップ自分以外の味方全体のＨＰを(\d+)回復自分以外の味方全体のＴＰを150回復自分以外の味方全体の物理クリダメを6％アップ自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを90アップ自分のＨＰを(\d+)回復自分のＴＰを75回復自分の物理クリダメを3％アップ$"=Cast time: 1.05s.\n► Increase all other allies' P.ATK by $1.\n► Increase their P.CRIT by 180.\n► Restore $2 HP and 150 TP to them.\n► Increase their physical critical damage by 6%.\n► Increase your P.ATK by $3 and P.CRIT by 90.\n► Restore $4 of your HP and 75 of your TP.\n► Increase your physical critical damage by 3%.
+// mimi:sk=sk_5e8c4346ffd7:4ba96ab0edf41c50
+r:"^スパイクブラザーズを呼び出す$"=► Summon 1 Spike Brothers if your summoned Spike Brothers is not already an ally.

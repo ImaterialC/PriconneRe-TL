@@ -50,3 +50,13 @@
 // --- skill_data.name ---
 フォールンモード（P）=Fallen Mode (P)
 フォールンモード（P）+=Fallen Mode (P)+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_806a47dbf8d0:79e242078f4974ac
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方の物理クリティカルを30アップ範囲内の味方の物理攻撃クリティカル時のダメージを1％アップ$"=►Deals $1 P.DMG to the enemy directly ahead, greatly boosts P.CRIT by 30, and slightly boosts P.CRIT DMG by 1% for allies in a range centered on the user. The more allies are in range, the greater the buffs. This skill combines P.ATK and M.ATK for damage, and P.CRIT and M.CRIT for critical hits.
+// mimi:sk=sk_8605aaf63300:b612e5662c9a884d
+r:"^敵単体に(\d+)の物理ダメージ敵単体の被クリダメを4％アップ範囲内の敵を一定時間行動不能にする$"=Cast time: 0.44s.\n►Deals $1 P.DMG to the enemy directly ahead, increases the critical damage they take by 4%, and binds enemies in a range centered on them. This skill combines P.ATK and M.ATK for damage, and P.CRIT and M.CRIT for critical hits.
+// mimi:sk=sk_0c42c2cca42e:2425856f69f1e45a
+r:"^範囲内の味方の物理クリティカルを10アップ範囲内の味方のＨＰを(\d+)回復敵単体のクリティカルを受けた際のダメージを6％アップ範囲内の味方のＴＰを80回復$"=Cast time: 0.44s.\n►Moderately boosts P.CRIT by 10, restores $1 HP and 80 TP for allies in a range centered on the user, and increases the critical damage the enemy directly ahead takes by 6%. The more allies are in range, the greater the P.CRIT boost. HP recovery combines P.ATK and M.ATK.
+// mimi:sk=sk_49ef9d856b4c:56e7450a7469a61a
+r:"^敵単体に(\d+)の物理ダメージ敵単体の被クリダメを6％アップ範囲内の敵を一定時間行動不能にする自分の物理攻撃力を(\d+)アップ自分の魔法攻撃力を(\d+)アップ$"=Cast time: 0.44s.\n►Moderately boosts the user's P.ATK by $2 and M.ATK by $3, deals $1 P.DMG to the enemy directly ahead, increases the critical damage they take by 6%, and binds enemies in a range centered on them. This skill combines P.ATK and M.ATK for damage, and P.CRIT and M.CRIT for critical hits.

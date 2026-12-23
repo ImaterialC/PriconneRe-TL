@@ -89,3 +89,7 @@
 // --- skill_data.name ---
 夢への階段=Stairway to Dreams
 夢への階段+=Stairway to Dreams+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_895d87365626:59e2419fbd529a6e
+r:"^自分の物理攻撃力を(\d+)アップ自分のＴＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ$"=Cast time: 0.525s.\n►Boosts the user's P.ATK by $1 and restores $2 TP to the user.\n►Boosts the P.ATK of all allies by $3.

@@ -91,3 +91,13 @@
 // (global_master.db_20230330)
 ノーブルバケーション=Noble Vacation
 ノーブルバケーション+=Noble Vacation+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_68bb7c8419a5:c39aadfdc2dd20b0
+r:"^味方全体のＴＰを(\d+)回復$"=Cast time: 0.74s.\n► Restore $1 TP to all allies.
+// mimi:sk=sk_87be86c011e6:b2c320c8746031a9
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の物理クリティカルを20アップ味方全体の魔法クリティカルを20アップ$"=Cast time: 0.74s.\n► Increase all allies' P.ATK by $1, M.ATK by $2, P.CRIT by 20, and M.CRIT by 20 for 12s.
+// mimi:sk=sk_0a551b1051a6:b6c823b13c41737d
+r:"^味方全体のＴＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ$"=Cast time: 0.74s.\n► Restore $1 TP to all allies and increase their P.ATK by $2 and M.ATK by $3 for 20s.
+// mimi:sk=sk_b2ce79c130a8:1b7250cca5eece50
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体の魔法クリティカルを100アップ味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 0.74s.\n► Increase all allies' P.ATK by $1, M.ATK by $2, P.CRIT and M.CRIT by 100, P.DEF by $3, and M.DEF by $4 for 12s.

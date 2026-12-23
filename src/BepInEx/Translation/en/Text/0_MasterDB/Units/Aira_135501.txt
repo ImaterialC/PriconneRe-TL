@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=135501 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b1aa4a40f35f:6a12d4c09a3d3d41
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ攻撃する度にダメージ(\d+)増加$"=► Deal $1 P.DMG and $2 P.DMG to enemies in range of the enemy with the lowest P.DEF.\n► Deal $3 P.DMG to that enemy.\n► After the first use of this Union Burst, increase damage you deal to each enemy by $4 whenever you attack them, up to 100 times. Your action pattern changes. Your enhanced normal attack deals moderate physical damage to the enemy in front and small physical damage to enemies in front twice.
+// mimi:sk=sk_6bf681a15936:686114da0b397b40
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=Cast time: 1.05s.\n► Deal $1 P.DMG and $2 P.DMG to the enemy with the lowest P.DEF.\n► Lower their P.DEF by $3.
+// mimi:sk=sk_cfdb63da8a7a:bcee921d28c4ed1c
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分の物理クリダメを4％アップ$"=Cast time: 1.05s.\n► Deal $1 P.DMG and $2 P.DMG to enemies in front.\n► Increase your P.ATK by $3 and physical critical damage by 4%.
+// mimi:sk=sk_68fed809efc9:cd629dcee8e810b8
+r:"^敵単体に(\d+)の物理ダメージ対象の敵に(\d+)の物理ダメージ対象の敵に(\d+)の物理ダメージ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Deal $2 P.DMG and $3 P.DMG to enemies in front.

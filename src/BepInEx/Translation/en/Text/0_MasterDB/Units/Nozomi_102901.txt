@@ -112,3 +112,11 @@
 // (global_master.db_20230330)
 ルミナススマイル=Radiant Smile
 ルミナススマイル+=Radiant Smile+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_427b4445fd6a:f7ac13f69a15ecfe
+r:"^味方全体の物理攻撃力を(\d+)アップ自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ敵全体を挑発する$"=► Taunts all enemies.\n► Increases all allies' P.ATK by $1 and own P.DEF by $2 and M.DEF by $3.
+// mimi:sk=sk_8cd93408c5a2:e1ccb090691afbef
+r:"^味方全体の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物理魔法無効バリアを展開する自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ敵全体を挑発する敵全体を一定時間行動不能にする$"=► Increases all allies' P.ATK by $1.\n► Deploys a physical/magic nullification barrier that absorbs $2 damage.\n► Increases own P.DEF by $3 and M.DEF by $4.\n► Taunts and stuns all enemies.
+// mimi:sk=sk_6cf8731374c8:5be0389939cef409
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする範囲内の敵の物理攻撃力を(\d+)ダウン$"=Cast time: 1.25s.\n► Deals $1 P.DMG to enemies in front, stuns them, and reduces their P.ATK by $2.

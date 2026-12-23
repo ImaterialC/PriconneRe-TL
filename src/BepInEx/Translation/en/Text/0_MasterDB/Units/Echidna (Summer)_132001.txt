@@ -1,0 +1,13 @@
+// [mimi:managed] category=Units unit_id=132001 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_1e75a20864f5:44a3c70e26890278
+r:"^敵単体に魔法防御力を50無視する(\d+)の魔法ダメージ敵単体に魔法防御力を50無視する(\d+)の魔法ダメージ$"=► Deal $1 M.DMG and $2 M.DMG to one enemy, ignoring 50 M.DEF for each hit.
+// mimi:sk=sk_d3392b25cdda:63405db6b1f0282d
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを120アップ範囲内の味方の魔法クリダメを12％アップ範囲内の味方のＴＰを60回復$"=Cast time: 1.05s.\n► Increase the M.ATK of allies in range by $1, M.CRIT by 120, and magic critical damage by 12%.\n► Restore 60 TP to allies in range.
+// mimi:sk=sk_93c10dd5476d:76a3eb7b6cd506a3
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを6％アップ$"=Cast time: 1.05s.\n► Deal $1 M.DMG to one enemy.\n► Lower their M.DEF by $2.\n► Increase their damage taken from critical hits by 6%.
+// mimi:sk=sk_d8c0721ef928:b6cd684d20d97e30
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを120アップ範囲内の味方の魔法クリダメを12％アップ範囲内の味方の行動速度60％アップ範囲内の味方のＴＰを60回復$"=Cast time: 1.05s.\n► Increase the M.ATK of allies in range by $1, M.CRIT by 120, magic critical damage by 12%, and action speed by 60%.\n► Restore 60 TP to allies in range.
+// mimi:sk=sk_7db2f6985b79:437d5fd4b854371b
+r:"^自分のＨＰを(\d+)回復自分を幻化状態にする$"=Cast time: 1.05s.\n► When your HP reaches 0, restore $1 of your HP without becoming incapacitated and enter Mirage state. Reduce damage taken by 50% while in Mirage. The state ends if no allies are ahead of you. Activates once per battle.

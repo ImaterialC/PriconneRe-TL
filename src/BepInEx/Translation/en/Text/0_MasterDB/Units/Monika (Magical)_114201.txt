@@ -66,3 +66,9 @@
 // --- skill_data.name ---
 マジカルブレイブ=Magical Brave
 マジカルブレイブ+=Magical Brave+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_53f17614b1a4:145a88a3644a43ad
+r:"^敵単体に(\d+)の物理ダメージ味方単体のＨＰを(\d+)回復$"=Cast time: 0.77s.\n► Deal $1 P.DMG to one enemy and restore $2 HP to the ally with the lowest HP.\n► Increase the HP restored based on the damage dealt.
+// mimi:sk=sk_de59e9312dce:861032c375ce1010
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ$"=Cast time: 0.8s.\n► Increase the P.ATK of allies in range around the user by $1 and P.CRIT by 100 for 18s.\n► Increase the P.ATK buff based on the user's P.ATK and the number of targets.

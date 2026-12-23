@@ -65,3 +65,11 @@
 // --- skill_data.name ---
 闇のお姉ちゃんパワー=Dark Big-Sister Power
 闇のお姉ちゃんパワー+=Dark Big-Sister Power+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7ab8bfda7722:058842c85c7d7633
+r:"^範囲内の敵に(\d+)の物理ダメージ味方全体の物理攻撃力を(\d+)アップ自分のＨＰを(\d+)回復$"=►Deals $1 P.DMG to enemies in front, greatly boosts the P.ATK of all allies by $2, and restores $3 HP to the user. The more damage dealt, the greater the P.ATK boost, up to twice its normal amount.
+// mimi:sk=sk_3822c5314e36:713544eb8a9c69ea
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する初使用時、範囲内の味方の受ける行動不能を３回まで無効化する$"=Cast time: 0.94s.\n►Greatly boosts P.ATK by $1 for allies in a range centered on the user and deploys a physical nullification barrier of $2 damage for them.\n\nOn first activation:\n►Nullifies inability to act inflicted by enemies on those allies up to three times.
+// mimi:sk=sk_03f8bb625f12:8fafbe40b43500ce
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する初使用時、範囲内の味方の受ける行動不能を３回まで無効化する範囲内の味方の物理クリティカルを100アップ$"=Cast time: 0.94s.\n►Massively boosts P.ATK by $1 and greatly boosts P.CRIT by 100 for allies in a range centered on the user, and deploys a physical nullification barrier of $2 damage for them.\n\nOn first activation:\n►Nullifies inability to act inflicted by enemies on those allies up to three times.

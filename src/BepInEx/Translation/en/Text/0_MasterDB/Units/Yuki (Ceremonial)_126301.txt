@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 妖艶なボクががんばるよ=My Enchanting Self Will Do My Best
 妖艶なボクががんばるよ+=My Enchanting Self Will Do My Best+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_09f89be6775c:b2bbb6083452eec3
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法攻撃力を(\d+)ダウン範囲内の味方の魔法攻撃力を(\d+)アップ$"=►Deals $1 M.DMG to the enemy directly ahead, greatly reduces their M.ATK by $2, and greatly boosts M.ATK by $3 for allies in a range centered on the user. The effects increase with the number of Beauty stacks.
+// mimi:sk=sk_2558e683ce9c:8cb005aa037dbd4d
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方のＴＰを40回復$"=Cast time: 1.05s.\n►Moderately boosts M.ATK by $1 and restores 40 TP for allies in a range centered on the user. The effects increase with the number of Beauty stacks.
+// mimi:sk=sk_28d75d87fdd8:abaabd8959e6fbf8
+r:"^ステータスアップ効果を受けるたびに【美貌】を付与する状態になる範囲内の味方の魔法防御力を(\d+)アップ(\d+)ダメージ分の魔法無効バリアを展開する$"=Cast time: 0.415s.\n►Grants the user a state that gives them 1 Beauty whenever they receive a stat boost (max 60).\n►Moderately boosts M.DEF by $1 and deploys a magic nullification barrier of $2 damage for allies in a range centered on the user.
+// mimi:sk=sk_fab7500aaef3:2ea90c7395fb37c8
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを20アップ範囲内の味方のＴＰを40回復$"=Cast time: 1.05s.\n►Moderately boosts M.ATK by $1, slightly boosts M.CRIT by 20, and restores 40 TP for allies in a range centered on the user. The effects increase with the number of Beauty stacks.

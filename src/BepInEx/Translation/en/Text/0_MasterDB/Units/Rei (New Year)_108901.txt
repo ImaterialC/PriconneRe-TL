@@ -13,11 +13,11 @@
 年初めに神を迎える神事に用いられた最上の一振り。氷の如き冷たく美しい刀身は、深き夜の闇や禍々しき煩悩をも一刀両断する。=A celebrated sword used in ceremonies greeting the new years' deities. With a blade as cold and elegant as ice, it severs the darkness of night and the curses of impure thoughts.
 
 // --- unit_comments.description ---
-私が私らしく生きるには\n乗り越えなければならない壁が\nいくつもある。でもキミが隣に\nいてくれるなら、何も怖くないよ=There are so many walls I have to overcome\nto live as myself. But with you\nby my side, I'm not afraid of anything.
-この先の人生で新年を祝うことは\n何回だってあるだろうけど…\nあの瞬間、目に焼き付いた光景は\n決して色あせないだろうね…=I'll celebrate New Year's many times\nover the rest of my life, I'm sure...\nBut the sight burned into my eyes\nthat moment will never fade...
-家の束縛から逃れるために、\nキミと一緒にいるわけじゃない\n大切な人だから傍にいたいと\n心から願っている。それだけだよ=I'm not with you just to escape\nthe shackles of my family.\nI want to be by your side because you're\nprecious to me. That's all.
-新たな一歩を踏み出せば、\nきっと何かを変えられる\nそして必ず掴めるはずだよ\nキミと生きる、輝く未来を…！=If I take a new step forward,\nI'm sure I can change something.\nAnd I'll definitely grasp the bright future\nwhere I live together with you...!
-愛の力は偉大だ…なんて\n大真面目に言うことじゃないと、\n以前の私なら考えていただろうね\nでも、確かにその通りだったんだ=The power of love is great...\nMy old self would've thought\nthat was too silly to say so seriously.\nBut it really is true.
+私が私らしく生きるには\n乗り越えなければならない壁が\nいくつもある。でもキミが隣に\nいてくれるなら、何も怖くないよ=There are so many walls I have to overcome to live as myself. But with you by my side, I'm not afraid of anything.
+この先の人生で新年を祝うことは\n何回だってあるだろうけど…\nあの瞬間、目に焼き付いた光景は\n決して色あせないだろうね…=I'll celebrate New Year's many times over the rest of my life, I'm sure... But the sight burned into my eyes that moment will never fade...
+家の束縛から逃れるために、\nキミと一緒にいるわけじゃない\n大切な人だから傍にいたいと\n心から願っている。それだけだよ=I'm not with you just to escape the shackles of my family. I want to be by your side because you're precious to me. That's all.
+新たな一歩を踏み出せば、\nきっと何かを変えられる\nそして必ず掴めるはずだよ\nキミと生きる、輝く未来を…！=If I take a new step forward, I'm sure I can change something. And I'll definitely grasp the bright future where I live together with you...!
+愛の力は偉大だ…なんて\n大真面目に言うことじゃないと、\n以前の私なら考えていただろうね\nでも、確かにその通りだったんだ=The power of love is great... My old self would've thought that was too silly to say so seriously. But it really is true.
 
 // (global_master.db_20230330)
 着物を着ると、いつもより\n歩き方や所作に注意して\n動くようになるんだ=I tend to take extra care when I'm wearing a kimono, particularly with how I walk and move in general.
@@ -91,3 +91,13 @@
 // (global_master.db_20230330)
 氷壁の構え=Glacier Stance
 氷壁の構え+=Glacier Stance+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_15dc7759c23e:f1fbb2d6da771368
+r:"^敵全体に(\d+)の物理ダメージ敵全体を一定時間行動不能にする$"=► Deal $1 P.DMG to all enemies.\n► Stun all enemies for 4s.
+// mimi:sk=sk_d6ca82827307:1a30ecead359cb10
+r:"^(\d+)ダメージ分の魔法無効バリアを展開する自分の魔法防御力を(\d+)アップ$"=► Deploy a magic nullification barrier that absorbs $1 damage for allies in range around the user.\n► Increase the user's M.DEF by $2 for 12s.
+// mimi:sk=sk_3b82ee076548:d71c2bc03bf5533d
+r:"^敵全体の物理防御力を(\d+)ダウン敵全体に(\d+)の物理ダメージ敵全体を一定時間行動不能にする(\d+)ダメージ分の魔法吸収バリアを展開する$"=► Reduce all enemies' P.DEF by $1 for 18s.\n► Deal $2 P.DMG to all enemies.\n► Stun all enemies for 4s.\n► Deploy a magic absorption barrier that absorbs $3 damage for the user.
+// mimi:sk=sk_f46f315fdf1a:8c7883ffe3bbc896
+r:"^敵全体を挑発する範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン自分の魔法防御力を(\d+)アップ範囲内の敵を一定時間行動不能にする$"=Cast time: 1.7325s.\n► Taunt all enemies.\n► Increase the user's M.DEF by $3 for 12s.\n\nIf the user is hit during the motion after the taunt:\n► Deal $1 P.DMG to enemies in the forward range, reduce their P.DEF by $2 for 12s, and stun them for 1.5s.

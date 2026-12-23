@@ -31,7 +31,7 @@
 水浴びは気持ちいいさー！\nキミも一緒に入ろうよ～！\n転ばないように\n手つないであげるよー=The water feels so great! C'mon, you should join me! I'll hold your hand so you don't fall!
 みんなで踊ると楽しいさ～！\nやさやさ、\nキミも一緒に踊るさ～！=Is anything better than dancing together? C'mon, you should join in too!
 おお～！\n今日はキミの誕生日なの～？\nそうと聞いたら\n全力でお祝いするさ～！=Ooh! Is it your birthday today? Then what are we waiting for? Let's get down to celebrating!
-誕生日おめでとうさ～！\nお祝いに私が、\n24時間連続で祝いの踊りを\n踊り続けてあげるさ～！=Happy birthday to you!\nFor your present, I'll perform\na non-stop birthday dance for\n24 hours straight!
+誕生日おめでとうさ～！\nお祝いに私が、\n24時間連続で祝いの踊りを\n踊り続けてあげるさ～！=Happy birthday to you! For your present, I'll perform a non-stop birthday dance for 24 hours straight!
 
 // --- room_unit_comments.description ---
 今日はキミと\nいつまでも歌って\n踊りたい気分さ～♪=I feel like singing and dancing with you all day today~♪
@@ -98,3 +98,7 @@
 正中線突き+=Midline Thrust+
 琉球犬式練気術=Ryukyu-Ken Martial Breathing
 琉球犬式練気術+=Ryukyu-Ken Martial Breathing+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e5dcd96bed46:662da52fb668918f
+r:"^攻撃する度にダメージ(\d+)増加$"=Cast time: 1s.\n► Each time self attacks an enemy, increases subsequent damage dealt to that enemy by $1, stacking up to 5 times.

@@ -98,3 +98,13 @@
 // --- skill_data.name ---
 おしおきしちゃうよっ！=I'm gonna punish you!
 おしおきしちゃうよっ！+=I'm gonna punish you!+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_4d8dc146cff7:a811a344499daf2a
+r:"^敵単体に(\d+)の魔法ダメージ敵単体のＴＰを75失わせる自分のＴＰを75回復$"=Cast time: 0.17s.\n►Deals $1 M.DMG to the enemy directly ahead, drains 75 TP from them, and restores 75 TP to the user.
+// mimi:sk=sk_baa0b2061979:66ae6122b5edea88
+r:"^敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ初使用時、竜の実を５つ獲得味方全体のＨＰを与ダメージの２％回復$"=►Deals $1 M.DMG to the enemy directly ahead and greatly boosts the user's M.ATK by $2. Restores HP to all allies equal to 2% of the damage dealt.\n►Grants the user 5 Dragon Fruits on first activation and 2 on subsequent activations (max 5), and enters a fighting state with Beth until battle ends. During the state, skill activations consume 1 Dragon Fruit to drain TP from the enemy directly ahead and restore TP to the user.
+// mimi:sk=sk_98270574baa4:751aa0bcbea6102e
+r:"^敵単体に(\d+)の魔法ダメージ敵単体のＴＰを75失わせる味方全体の魔法攻撃力を(\d+)アップ自分のＴＰを75回復$"=Cast time: 0.17s.\n►Deals $1 M.DMG to the enemy directly ahead, drains 75 TP from them, greatly boosts the M.ATK of all allies by $2, and restores 75 TP to the user.
+// mimi:sk=sk_0c61dcbdd27f:d56beecc4e1fb300
+r:"^敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ竜の実を２つ獲得味方全体のＨＰを与ダメージの２％回復$"=►Deals $1 M.DMG to the enemy directly ahead and greatly boosts the user's M.ATK by $2. Restores HP to all allies equal to 2% of the damage dealt and grants the user 2 Dragon Fruits (max 5). During the fighting state, skill activations consume 1 Dragon Fruit to drain TP from the enemy directly ahead and restore TP to the user.

@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 アルケミックハーモニー=Alchemic Harmony
 アルケミックハーモニー+=Alchemic Harmony+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_20dab122dc52:8e92ac24a20d4839
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の魔法攻撃力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=►Massively boosts P.ATK by $1 and M.ATK by $2 for allies in front and grants them continuous HP recovery of $3 per second.
+// mimi:sk=sk_bb87d2c4729a:300bf2de4384478a
+r:"^範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵の魔法攻撃力を(\d+)ダウン範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン$"=Cast time: 0.795s.\n►Greatly reduces P.ATK by $1 and M.ATK by $2 and slightly reduces P.DEF by $3 and M.DEF by $4 for enemies in front.
+// mimi:sk=sk_7726d69893f6:8792c3a19da14e3c
+r:"^範囲内の味方のＨＰを(\d+)回復範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ$"=Cast time: 0.435s.\n►Restores $1 HP and moderately boosts P.DEF by $2 and M.DEF by $3 for allies in front.
+// mimi:sk=sk_1f2916ddb3a0:9b54490646f76c2b
+r:"^範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵の魔法攻撃力を(\d+)ダウン範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の行動速度10％ダウン$"=Cast time: 0.795s.\n►Greatly reduces P.ATK by $1 and M.ATK by $2 and slightly reduces P.DEF by $3, M.DEF by $4, and action speed by 10% for enemies in front.

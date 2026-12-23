@@ -28,16 +28,16 @@
 // (global_master.db_20230330)
 日課の定期巡回！\nレアな魔導書なんかあった日には\nwktkが止まりませんぞー！\nさあ、いざ君もこっちの世界へ！=I love doing my regular rounds! There's nothing more hype than discovering a rare spellbook! Come on, join me in my world!
 ヒャッハー！\n推しキャラの抱き枕に顔を埋めて、\n魔力を充電せねばー！=Wahah! Gotta bury my face in dakis of my favorite characters! It's the only way to recharge my energy!
-私はたくさんの人を守る魔法少女\n…老若男女、全ての命を平等に\n…もちろん、大きなお友達もね！=I'm a magical girl who defends the peace! And that means protecting all lives equally...\nEven overgrown kids like us!
+私はたくさんの人を守る魔法少女\n…老若男女、全ての命を平等に\n…もちろん、大きなお友達もね！=I'm a magical girl who defends the peace! And that means protecting all lives equally... Even overgrown kids like us!
 君にはお世話になってるし、\nたまにはナナカちゃんが\nなにか奢ってあげよー！\nよーし、支払いはまかせろー！=You're always helping me out, so I oughtta treat you to a meal once in a while! All righty, you can leave the bill to me!
 私は魔法少女としてみんなを\n笑顔にしたいのだ！\nもちろん、君のこともね！=I just want to bring smiles to everyone's faces like a true magical girl should! And that definitely includes you!
 絶大な力の前に絶望するナナカ\nそんな中、新たな魔導書の力が\nナナカに奇跡をもたらす！\n次回、ナナカ死す！　お楽しみに=Just as despair rears its head, our heroine awakens the power of a new spellbook! Next time: Nanaka Dies in Magma! Don't miss it!
 新しい魔法を使う時って\nすごくドキドキするんだー！\n思った通りに成功すると、\nもうテンションマックス！=When I try a new spell for the first time, it always sets my heart racing! And if the spell actually works, I'm over the moon!
-この魔法は、私自身の命を糧に\n放つ最後の必殺技…えへへ\n君との毎日、楽しかったな\n…っていう展開よくない！？=This spell is my last resort, fueled by my own life force... Haha...\nI'll always live on in your heart...\nAren't scenes like that the best?!
-君と私のバディタッグで挑めば、\nどんな敵だって怖くないよ！\n私たちは同志であり相棒！\n二人で一人の魔法少女なのだー！=If you and me fight in tandem,\nno enemy stands a chance!\nWe're best buds and comrades!\nOne magical girl in two parts!
+この魔法は、私自身の命を糧に\n放つ最後の必殺技…えへへ\n君との毎日、楽しかったな\n…っていう展開よくない！？=This spell is my last resort, fueled by my own life force... Haha... I'll always live on in your heart... Aren't scenes like that the best?!
+君と私のバディタッグで挑めば、\nどんな敵だって怖くないよ！\n私たちは同志であり相棒！\n二人で一人の魔法少女なのだー！=If you and me fight in tandem, no enemy stands a chance! We're best buds and comrades! One magical girl in two parts!
 私の魔法少女物語は、\n君っていう相棒がいてこそ！\n私たち二人で、みんなを守れる\n魔法少女になろうね！=My magical girl story wouldn't be complete without you, my trusty partner! We'll become a legend and protect the world together!
 ハッピーバースデイッ！！\nキミへのプレゼントはこれだっ！\n私のおすすめ作品全185巻！\n…持って帰れるかな？=Happy birthday! This is my present to you! 185 volumes of my top manga recs! ...Um, you think you can carry them home?
-お誕生日おめでとーっ！\n眼鏡をプレゼントだー！\nつけてみて！　…うん！\nパーペキ！　似合ってるよ！=Hey, birthday boy! Take this pair of glasses as a present! Go on,\ntry them on! ...Yep! Perf-tastic!\nYou've never looked sharper!
+お誕生日おめでとーっ！\n眼鏡をプレゼントだー！\nつけてみて！　…うん！\nパーペキ！　似合ってるよ！=Hey, birthday boy! Take this pair of glasses as a present! Go on, try them on! ...Yep! Perf-tastic! You've never looked sharper!
 
 // --- room_unit_comments.description ---
 彼と二人で\n買い物に…って…\nこれってデートに\nなっちゃうのかな！？=Going shopping with him... Wait... does that make it a date?!
@@ -111,3 +111,11 @@
 // (global_master.db_20230330)
 アウェイクニングモード=Awakening Mode
 アウェイクニングモード+=Awakening Mode+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b13b0ebd66ab:7652d81217dacb5d
+r:"^範囲内の敵の魔法防御力を(\d+)ダウン$"=Cast time: 1.4s.\n► Reduces the M.DEF of enemies within range of the frontmost enemy by $1.
+// mimi:sk=sk_4e5d78cf9597:4df3c703d5d595df
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を一定時間行動不能にする$"=Cast time: 1.4s.\n► Deals $1 M.DMG to the enemy with the highest HP percentage and stuns them.
+// mimi:sk=sk_d9df1bffc0c2:c006b73e1b49f2a8
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を一定時間行動不能にする敵単体のＨＰ回復量を90％ダウン$"=Cast time: 1.4s.\n► Deals $1 M.DMG to the enemy with the highest HP percentage, stuns them, and reduces their HP recovery by 90%.

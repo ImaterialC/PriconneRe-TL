@@ -15,16 +15,16 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-へ、変身したら、\n髪型まで変わってる！？\n一体どういう理論で…はあ\nもう、考えないようにしよう…=W-wait, when I transform,\neven my hairstyle is different?\nWhat's the logic behind this?!\n*sigh* Best not to think about it...
-魔法探偵ミスティ★カスミか…\nちょっとだけ楽しいかも♪\n…って、助手くん！？　\nい、今のは忘れてくれたまえ！=Magical Detective Misty★\nKasumi...This is actually kind\nof fun! ...Wait—dear assistant?!\nF-forget you heard that just now!
-うぅ、周りの視線が気になる…\nん…助手くん、前に立ってくれる\nのかい？　ありがたいよ\nふふ。お姫様気分だね=Urgh... I can feel people staring...\nOh—are you guarding me from their gazes, my assistant? Thank\nyou. Heh... It's like I'm a princess.
-ミスティ、セオリー、\nトゥルーリィ！\n…はぁ。だんだんと\n慣れてきているのが複雑だね…=Misty, Theory, Truly!\n*sigh*... I don't know how\nto feel about the fact that\nI'm getting used to this.
+へ、変身したら、\n髪型まで変わってる！？\n一体どういう理論で…はあ\nもう、考えないようにしよう…=W-wait, when I transform, even my hairstyle is different? What's the logic behind this?! *sigh* Best not to think about it...
+魔法探偵ミスティ★カスミか…\nちょっとだけ楽しいかも♪\n…って、助手くん！？　\nい、今のは忘れてくれたまえ！=Magical Detective Misty★ Kasumi...This is actually kind of fun! ...Wait—dear assistant?! F-forget you heard that just now!
+うぅ、周りの視線が気になる…\nん…助手くん、前に立ってくれる\nのかい？　ありがたいよ\nふふ。お姫様気分だね=Urgh... I can feel people staring... Oh—are you guarding me from their gazes, my assistant? Thank you. Heh... It's like I'm a princess.
+ミスティ、セオリー、\nトゥルーリィ！\n…はぁ。だんだんと\n慣れてきているのが複雑だね…=Misty, Theory, Truly! *sigh*... I don't know how to feel about the fact that I'm getting used to this.
 歩いているだけで子供に囲まれる\nなんて…魔法少女って人気なんだ\n助手くん、君も魔法少女のこと\n好きだったりするのかな？=Just walking down the street gets me surrounded by kids... Magical girls sure are popular. Tell me, my assistant, are you a fan of them?
 ミスティセオリートゥルーリィ！\nマジカルリボン、スパイラル！\n魔法探偵ミスティ★カスミ\n魔法の力で捜査開始！=Misty, Theory, Truly! Magical Ribbon, Spiral! Magical Detective Misty★Kasumi! With a wave of my wand, I'm on the case!
-…や、やっぱり恥ずかしいね\nあまりジロジロ見てはダメだよ？\nこ、こら！　近い、近いったら！\nもう、これは現行犯で確保だね！=Th-this really is embarrassing...\nPlease try not to stare too much.\nH-hey! Get back! Not so close!\nUrgh... Do I need to arrest you?!
+…や、やっぱり恥ずかしいね\nあまりジロジロ見てはダメだよ？\nこ、こら！　近い、近いったら！\nもう、これは現行犯で確保だね！=Th-this really is embarrassing... Please try not to stare too much. H-hey! Get back! Not so close! Urgh... Do I need to arrest you?!
 体の奥からすごい力を感じるよ\nけれど、この格好で動き回ると\nその、スカートとかヒラヒラして\n落ち着かないんだよね…=I feel a great power welling from within me. But fighting in this costume feels... unsettling, with the skirt flapping around and all...
-助手くん、どうかな？\n魔法少女らしく見えるかね？\nこんなはじけた姿、君の前でしか\n見せられないよ。まったく…=Your verdict, my dear assistant?\nDo I look the part of a magical girl? I could never go all out like this in front of anyone but you...
-魔法少女と、パートナー\n探偵と、助手\n私たちはどうやら、離れられない\n運命のようだね。…ふふっ♪=A magical girl and her partner...\nA detective and her assistant...\nIt seems the tides of destiny don't want us to stay apart. Heheh! ♪
+助手くん、どうかな？\n魔法少女らしく見えるかね？\nこんなはじけた姿、君の前でしか\n見せられないよ。まったく…=Your verdict, my dear assistant? Do I look the part of a magical girl? I could never go all out like this in front of anyone but you...
+魔法少女と、パートナー\n探偵と、助手\n私たちはどうやら、離れられない\n運命のようだね。…ふふっ♪=A magical girl and her partner... A detective and her assistant... It seems the tides of destiny don't want us to stay apart. Heheh! ♪
 今日は助手くんの誕生日だよね\n魔法少女の役目を\n早く終わらせてくるから、二人で\n一緒にお祝いしようじゃないか♪=Isn't it your birthday, my dear assistant? I'll finish my magical girl duties in no time, so let's celebrate together afterwards! ♪
 …魔法の力で捜査開始！\nた、誕生日のお祝いとして、\n君のためだけに変身して\nみたんだけど…ど、どうかな？=With a wave of my wand, I'm on the case! ...I-I thought I'd give you a private transformation for your birthday. D-did you like it?
 
@@ -92,3 +92,15 @@
 // (global_master.db_20230330)
 マジカルディテクティブ=Magical Sleuth
 マジカルディテクティブ+=Magical Sleuth+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_3c1482ed0489:cb77787dc6fde4c6
+r:"^敵全体に(\d+)の魔法ダメージ敵全体のＴＰを(\d+)失わせる$"=► Deal $1 M.DMG to all enemies and reduce their TP by $2.
+// mimi:sk=sk_4f940e0a7a96:ee95b95d1e9c297d
+r:"^敵単体のＴＰを(\d+)失わせる$"=Cast time: 1.27s.\n► Reduce the TP of the enemy with the most TP, excluding enemies at maximum TP, by $1.
+// mimi:sk=sk_e07b3aa698ba:6330bffc365be953
+r:"^敵単体のＴＰを(\d+)失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体の物理クリティカルを150ダウン敵単体の魔法クリティカルを150ダウン$"=Cast time: 1.27s.\n► Reduce the TP of the enemy with the most TP, excluding enemies at maximum TP, by $1.\n► Briefly reduce that enemy's P.ATK by $2, M.ATK by $3, P.CRIT and M.CRIT by 150 for 8s.
+// mimi:sk=sk_fcf54fbff64d:98204f0dbbbce971
+r:"^範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする範囲内の味方のＴＰを60回復$"=Cast time: 0.97s.\n► Reduce the M.DEF of enemies in range around the farthest enemy by $1 for 12s, deal $2 M.DMG to them, and bind them for 2.5s.\n► Restore 60 TP to allies in range around the user. Increase the TP restored by up to 5 times based on the number of enemies hit.
+// mimi:sk=sk_e00b9ae53a24:ba8fc7756dd9c277
+r:"^敵単体のＴＰを540失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン$"=Cast time: 1.27s.\n► Reduce the TP of the enemy with the most TP, excluding enemies at maximum TP, by 540.\n► Briefly reduce that enemy's P.ATK by $1 and M.ATK by $2 for 8s.

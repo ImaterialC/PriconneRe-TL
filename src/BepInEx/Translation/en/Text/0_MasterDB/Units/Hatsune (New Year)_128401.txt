@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 ニューイヤー☆ドリーム=New Year☆Dream
 ニューイヤー☆ドリーム+=New Year☆Dream+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_53ea95e3467d:f34d7c36fe80afe2
+r:"^対象が魔法攻撃をする敵だった場合、味方全体の魔法攻撃力を(\d+)アップ対象が物理攻撃をする敵だった場合、味方全体の魔法攻撃力を(\d+)アップ対象の敵単体に(\d+)の魔法ダメージ対象の敵単体に(\d+)の魔法ダメージ対象が物理攻撃をする敵だった場合、物理攻撃力を(\d+)ダウン$"=► Increase all allies' M.ATK by $1 if the target deals magic attacks.\n► Increase all allies' M.ATK by $2 if the target deals physical attacks.\n► Deal $3 M.DMG to the target if they deal magic attacks.\n► Deal $4 M.DMG to the target if they deal physical attacks.\n► Lower the target's P.ATK by $5 if they deal physical attacks.
+// mimi:sk=sk_9f2e5e468065:80d837ce0d4a90fd
+r:"^対象の敵単体に(\d+)の魔法ダメージ対象の敵単体に(\d+)の魔法ダメージ対象が物理攻撃をする敵だった場合、物理攻撃力を(\d+)ダウン対象が物理攻撃をする敵だった場合、魔法防御力を(\d+)ダウン対象が物理攻撃をする敵だった場合、クリティカルを受けた際のダメージを5％アップ$"=Cast time: 0.44s.\n► Deal $1 M.DMG to the target if they deal magic attacks.\n► Deal $2 M.DMG to the target if they deal physical attacks.\n► Lower their P.ATK by $3 if they deal physical attacks.\n► Lower their M.DEF by $4 if they deal physical attacks.\n► Increase their damage taken from critical hits by 5% if they deal physical attacks.
+// mimi:sk=sk_a6cdac71922e:419097086edf7f67
+r:"^対象が魔法攻撃をする敵だった場合、味方全体の魔法攻撃力を(\d+)アップ対象が物理攻撃をする敵だった場合、味方全体の魔法攻撃力を(\d+)アップ対象の敵単体に(\d+)の魔法ダメージ対象の敵単体に(\d+)の魔法ダメージ対象が物理攻撃をする敵だった場合(\d+)ダメージ分の物理無効バリアを展開する$"=Cast time: 0.44s.\n► Increase all allies' M.ATK by $1 if the target deals magic attacks.\n► Increase all allies' M.ATK by $2 if the target deals physical attacks.\n► Deal $3 M.DMG to the target if they deal magic attacks.\n► Deal $4 M.DMG to the target if they deal physical attacks.\n► Deploy a physical nullification barrier that nullifies $5 damage if the target deals physical attacks.
+// mimi:sk=sk_1692f1737757:d2f1806234c283c8
+r:"^対象の敵単体に(\d+)の魔法ダメージ対象の敵単体に(\d+)の魔法ダメージ対象が物理攻撃をする敵だった場合、物理攻撃力を(\d+)ダウン対象が物理攻撃をする敵だった場合、魔法防御力を(\d+)ダウン対象が物理攻撃をする敵だった場合、被クリダメを5％アップ対象の敵単体に(\d+)の魔法ダメージ$"=Cast time: 0.44s.\n► Deal $1 M.DMG to the target if they deal magic attacks.\n► Deal $2 M.DMG to the target if they deal physical attacks.\n► Lower their P.ATK by $3 if they deal physical attacks.\n► Lower their M.DEF by $4 if they deal physical attacks.\n► Increase their damage taken from critical hits by 5% if they deal physical attacks.\n► Deal an additional $5 M.DMG if they deal physical attacks.

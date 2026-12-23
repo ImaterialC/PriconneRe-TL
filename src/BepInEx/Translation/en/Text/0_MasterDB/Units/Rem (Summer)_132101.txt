@@ -1,0 +1,13 @@
+// [mimi:managed] category=Units unit_id=132101 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_ed2a55e17505:df603a2ce672329c
+r:"^自分に狂騒を付与する敵単体に(\d+)の物理ダメージ鬼化状態でない場合、鬼化状態になり以下の効果が発動する自分の物理攻撃力を(\d+)アップ自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ自分のＨＰ吸収を10アップ$"=► Grant yourself 1 Frenzy stack (max 5).\n► Deal $1 P.DMG to one enemy.\n\nIf you are not in Oni state:\n► Enter Oni state.\n► Increase your P.ATK by $2, P.DEF by $3, M.DEF by $4, and HP Absorption by 10.
+// mimi:sk=sk_eb6e57e19f87:548387e325156663
+r:"^自分に狂騒を付与する敵単体に(\d+)の物理ダメージ$"=► Grant yourself 1 Frenzy stack.\n► Deal $1 P.DMG to one enemy.
+// mimi:sk=sk_3592ea1dbd96:2dd0c43ae4fc03f4
+r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを200回復自分以外の味方全体に最大ＨＰの１％の物理割合ダメージ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy. Damage increases with your Frenzy stacks.\n► Restore 200 of your TP.\n► Deal physical damage equal to 1% of max HP to all other allies. This damage does not restore their TP.
+// mimi:sk=sk_a3871eb9d541:68777e3b5875a3c6
+r:"^敵単体に(\d+)の物理ダメージ自分のＨＰを(\d+)回復自分以外の味方全体に最大ＨＰの１％の物理割合ダメージ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy. Damage increases with your Frenzy stacks.\n► Restore $2 of your HP.\n► Deal physical damage equal to 1% of max HP to all other allies. This damage does not restore their TP.
+// mimi:sk=sk_31e2180a75c8:263f8a2f9949f22b
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＴＰを200回復自分以外の味方全体に最大ＨＰの１％の物理割合ダメージ$"=Cast time: 1.05s.\n► Deal $1 P.DMG and $2 P.DMG to one enemy. Damage increases with your Frenzy stacks.\n► Lower their P.DEF by $3.\n► Restore 200 of your TP.\n► Deal physical damage equal to 1% of max HP to all other allies. This damage does not restore their TP.

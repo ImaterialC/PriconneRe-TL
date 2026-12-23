@@ -20,18 +20,18 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-アイドルに向いてるのかどうか\n自分じゃよく分からないけど…\nやると決めたからには頑張るよ=I still don't really know if I'm cut out for this whole idol thing...\nbut I've decided I'm doing it,\nso I won't hold anything back.
+アイドルに向いてるのかどうか\n自分じゃよく分からないけど…\nやると決めたからには頑張るよ=I still don't really know if I'm cut out for this whole idol thing... but I've decided I'm doing it, so I won't hold anything back.
 冒険者としての腕なら\n結構自信があるんだけどね\nアイドルって全然違うことだし\n今後どうなるか想像できないな=I'm pretty confident in my skills as an adventurer. But being an idol is completely different, so I can't predict how this will go.
-アイドルは体力も必要…\nなら、剣の素振りでもすれば\n冒険者としての修行にもなるよね=If idols need plenty of stamina...\ndoing practice swings with my sword should be good training as an idol and an adventurer, right?
-ラズール・レオ！　…違うかな？\nもっとこう、相手を貫くように…\nもう一回！　ラズール・レオ！=Lazuli Leo! ...No, wait a minute.\nI need to focus on the image of my blade piercing the enemy...\nOne more time! Lazuli Leo!
+アイドルは体力も必要…\nなら、剣の素振りでもすれば\n冒険者としての修行にもなるよね=If idols need plenty of stamina... doing practice swings with my sword should be good training as an idol and an adventurer, right?
+ラズール・レオ！　…違うかな？\nもっとこう、相手を貫くように…\nもう一回！　ラズール・レオ！=Lazuli Leo! ...No, wait a minute. I need to focus on the image of my blade piercing the enemy... One more time! Lazuli Leo!
 ちょっと疲れたし休もうかな…\nキミもチョコレート食べる？\n甘いものを食べると\n元気が出てくるよね=I'm a little tired, so maybe I need to rest... Would you like some of this chocolate too? Eating candy helps you recover lost energy.
 誰が相手だろうと退かないよ\n私は立ち止まらないって決めた…\nだから、倒して先に進むだけ！\n蒼の剣を受けよ！　はぁーっ！！=I won't falter, no matter who's in my way. I decided I'm not turning back, so I'll strike down any foe! Taste my Violet Blade! Hahhh!
 私と戦ったのが失敗だったね\n見た目で油断したんだろうけど…\nこう見えても私、結構強いんだ\n自分の甘い判断を恨むんだね=Your mistake was taking me on. Maybe I didn't look like much to you... but I'm stronger than you'd think. An unlucky misjudgment.
-…アイドルを目指してるのに\nこんなことしてて大丈夫かな？\nえ、それはそれで需要がある？\n本当かな、だといいんだけど…=Should I really be doing this\nwhen I'm aiming to be an idol?\n...Huh? Some people are fans of this too? I guess if you're sure...
-そろそろ、何か新しい魔法を\n考えてみるのもアリかもね\n名前は…ラピス、ターコイズ…\nうーん、どういうのがいいかな…=Maybe it's time I tried coming up with a brand-new magic spell.\nI'll call it... Lapis... Turquoise...\nHmm, it's so tricky to choose...
+…アイドルを目指してるのに\nこんなことしてて大丈夫かな？\nえ、それはそれで需要がある？\n本当かな、だといいんだけど…=Should I really be doing this when I'm aiming to be an idol? ...Huh? Some people are fans of this too? I guess if you're sure...
+そろそろ、何か新しい魔法を\n考えてみるのもアリかもね\n名前は…ラピス、ターコイズ…\nうーん、どういうのがいいかな…=Maybe it's time I tried coming up with a brand-new magic spell. I'll call it... Lapis... Turquoise... Hmm, it's so tricky to choose...
 呪文を唱えてる理由が知りたい？\nなんていうんだろう、魔法の形を\nイメージしやすくなるんだよね\n…それにほら、カッコいいでしょ=You want to know why I chant these incantations? I suppose it just helps me visualize the magic. And, you know... it sounds cool.
-今日、キミの誕生日なんだって？\nみんなから聞いたよ、おめでとう\n今からお祝いするって言ってたし\n一緒に行こうか=So I hear it's your birthday today?\nThe others told me. Congrats.\nThey were planning celebrations too, so shall we join them?
-今日はキミの誕生日だよね\nはいこれ、プレゼント\nあんまり大した物じゃないけど…\nお世話になったお礼ってことで=Your birthday's today, isn't it?\nHere, have this present. It's not\nanything special, but... I wanted\nto thank you for all your help.
+今日、キミの誕生日なんだって？\nみんなから聞いたよ、おめでとう\n今からお祝いするって言ってたし\n一緒に行こうか=So I hear it's your birthday today? The others told me. Congrats. They were planning celebrations too, so shall we join them?
+今日はキミの誕生日だよね\nはいこれ、プレゼント\nあんまり大した物じゃないけど…\nお世話になったお礼ってことで=Your birthday's today, isn't it? Here, have this present. It's not anything special, but... I wanted to thank you for all your help.
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -95,3 +95,15 @@
 // (global_master.db_20230330)
 蒼穹の鼓動=Azure Pulse
 蒼穹の鼓動+=Azure Pulse+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_414b7bf84a62:cefb674b348f3fc3
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする自分のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=► Deal $1 M.DMG to enemies in the forward range, reduce their P.DEF by $2 and M.DEF by $3 for 18s, and freeze them for 3s.\n► Restore $4 HP to the user and deploy a physical and magic absorption barrier that absorbs $5 damage.
+// mimi:sk=sk_98e4c7c74c24:8d2cec69b0127322
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン敵全体を挑発する$"=Cast time: 0.59s.\n► Deal $1 P.DMG to enemies in the forward range, reduce their P.DEF by $2 and M.DEF by $3 for 12s, and taunt all enemies.
+// mimi:sk=sk_22492c278403:d87e49b8cfac348e
+r:"^範囲内の敵を一定時間行動不能にする範囲内の敵に(\d+)の物理ダメージ自分のＴＰを100回復$"=Cast time: 0.59s.\n► Bind enemies in the forward range for 2.5s, deal $1 P.DMG to them, and restore 100 TP to the user.
+// mimi:sk=sk_bc74b058bd46:6a40ca255d4df6d3
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵の魔法攻撃力を(\d+)ダウン範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン敵全体を挑発する自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=Cast time: 0.59s.\n► Deal $1 P.DMG to enemies in the forward range, reduce their P.ATK by $2, M.ATK by $3, P.DEF by $4, and M.DEF by $5 for 12s.\n► Taunt all enemies and increase the user's P.DEF by $6 and M.DEF by $7 for 12s.
+// mimi:sk=sk_ad2d142b1649:6781187c6e38b122
+r:"^範囲内の敵を一定時間行動不能にする範囲内の敵に(\d+)の物理ダメージ自分のＴＰを100回復敵が蒼の鎖状態でない時、敵単体を蒼の鎖状態にする敵が蒼の鎖状態の時、敵単体の被クリダメを6％アップ$"=Cast time: 0.59s.\n► Bind enemies in the forward range for 2.5s, deal $1 P.DMG to them, and restore 100 TP to the user.\n\nIf the enemy in front does not have Azure Chains:\n► Inflict Azure Chains. Increase its damage taken by up to 24% based on the number of different debuffs on it.\n\nIf the enemy already has Azure Chains:\n► Increase its critical damage taken by 6% for 12s.

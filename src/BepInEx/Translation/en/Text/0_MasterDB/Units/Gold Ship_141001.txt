@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=141001 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_932e4dedbbce:b41f024c25b6079c
+r:"^バトルの残り時間が30秒以上の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウンバトルの残り時間が30秒未満の場合、以下の効果が発動する敵全体に(\d+)の物理ダメージ敵全体の物理防御力を(\d+)ダウンバトルの残り時間が10秒未満の場合、自分のスタミナを半分消費する$"=► If 30s or more remain in battle:\n► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's P.DEF by $2.\n\nIf less than 30s remain in battle:\n► Deal $3 P.DMG to all enemies.\n► Reduce all enemies' P.DEF by $4.\n\nIf less than 10s remain in battle:\n► Consume half of self's Stamina.
+// mimi:sk=sk_1de5a7a78c9e:c7f9013410acb547
+r:"^自分のスタミナを回復するバトルの残り時間が30秒以上の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体の被クリダメを6％アップバトルの残り時間が30秒未満の場合、以下の効果が発動する範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の被クリダメを6％アップバトルの残り時間が10秒未満の場合、自分のＴＰを1000回復$"=Cast time: 1.05s.\n► Restore self's Stamina.\n\nIf 30s or more remain in battle:\n► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's P.DEF by $2.\n► Increase critical damage taken by the enemy by 6%.\n\nIf less than 30s remain in battle:\n► Deal $3 P.DMG to enemies in range.\n► Reduce the P.DEF of enemies in range by $4.\n► Increase critical damage taken by enemies in range by 6%.\n\nIf less than 10s remain in battle:\n► Restore 1000 TP to self.
+// mimi:sk=sk_da7c605853b7:42bc7433d86770a5
+r:"^自分のスタミナを99回復する自分の物理・魔法防御力を(\d+)アップ自分の行動速度100％加算バトルの残り時間が30秒未満の場合、自分のスタミナを最大まで回復する$"=Cast time: 1.05s.\n► Restore 99 Stamina to self.\n► Increase self's P.DEF and M.DEF by $1.\n► Add 100% to self's action speed.\n\nIf less than 30s remain in battle:\n► Fully restore self's Stamina.

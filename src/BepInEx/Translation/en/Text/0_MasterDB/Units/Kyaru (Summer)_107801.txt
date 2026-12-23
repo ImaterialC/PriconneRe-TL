@@ -19,11 +19,11 @@
 キャルが選んだビキニコーデ。真剣だからこそ「ちゃんと見なさいよ」「見つめんな変態！」と、相反する気持ちに本人が一番振り回された。=A bikini outfit chosen by Kyaru. Because she was serious about it, she got all flustered between 'Make sure you look!' and 'Quit staring, you pervert!'
 
 // --- unit_comments.description ---
-こんな楽園みたいな所に\n来れるなんて夢みたいだわ！\nあーもう最っ高！\nさあ、楽しみつくすわよ！=I can't believe we got to come\nto a place like paradise!\nAh, this is the best!\nCome on, let's enjoy every minute!
-せっかくの穏やかな時間なのよ？\nあくせくしないで波に身を任せて\nのんびり過ごすの。こういうのも\nたまにはいいでしょ♪=We've got this precious time to relax, right?\nLet's not rush around. Just drift with the waves\nand take it easy. It's nice to do this\nevery once in a while, isn't it?♪
-キレイな海もまばゆい太陽も\n別に初めてじゃないのに\n何倍も心地よく感じるわ\nこれもあんたのおかげかしら？=It's not my first time seeing\na beautiful ocean or dazzling sun,\nbut they feel so much nicer today.\nMaybe that's thanks to you?
-なに、あんたもこの浮き輪\n使いたいの？　仕方ないわね\nこっち来なさ…ちょ、近い！\n顔が近いってもう！=What, you wanna use this float, too?\nFine, come over he— Hey, too close!\nYour face is way too close!
-このままあんたとどこかに\n流れていっちゃうのも悪くな…\nや、やっぱ今のなし！\n忘れろばかぁ！=I wouldn't mind drifting off somewhere\nwith you like this...\nN-no, forget I said that!\nForget it, dummy!
+こんな楽園みたいな所に\n来れるなんて夢みたいだわ！\nあーもう最っ高！\nさあ、楽しみつくすわよ！=I can't believe we got to come to a place like paradise! Ah, this is the best! Come on, let's enjoy every minute!
+せっかくの穏やかな時間なのよ？\nあくせくしないで波に身を任せて\nのんびり過ごすの。こういうのも\nたまにはいいでしょ♪=We've got this precious time to relax, right? Let's not rush around. Just drift with the waves and take it easy. It's nice to do this every once in a while, isn't it?♪
+キレイな海もまばゆい太陽も\n別に初めてじゃないのに\n何倍も心地よく感じるわ\nこれもあんたのおかげかしら？=It's not my first time seeing a beautiful ocean or dazzling sun, but they feel so much nicer today. Maybe that's thanks to you?
+なに、あんたもこの浮き輪\n使いたいの？　仕方ないわね\nこっち来なさ…ちょ、近い！\n顔が近いってもう！=What, you wanna use this float, too? Fine, come over he— Hey, too close! Your face is way too close!
+このままあんたとどこかに\n流れていっちゃうのも悪くな…\nや、やっぱ今のなし！\n忘れろばかぁ！=I wouldn't mind drifting off somewhere with you like this... N-no, forget I said that! Forget it, dummy!
 
 // (global_master.db_20230330)
 水着が似合ってるって？\nあんたに褒められてもねぇ～\nで、でも…ありがと=You think this suits me? I don't remember asking for your opinion. But, well... Thanks.
@@ -90,3 +90,9 @@
 // (global_master.db_20230330)
 ハイドロリンク=Hydro Link
 ハイドロリンク+=Hydro Link+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b95cd0bb8c9c:6414f0c027750f68
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン対象が魔法防御力ダウン状態の時、敵単体に(\d+)の魔法ダメージ$"=► Deals $1 M.DMG to the frontmost enemy and reduces their M.DEF by $2.\n\nIf the target already has reduced M.DEF:\n► Deals an additional $3 M.DMG to them.
+// mimi:sk=sk_f96bb0280bc6:84a0ab5287ca1e40
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを200アップ自分の魔法クリダメを16％アップ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン対象が魔法防御力ダウン状態の場合、以下の効果が発動する敵単体に(\d+)の魔法ダメージ敵単体の被クリダメを4％アップ$"=Cast time: 1.14s.\n► Increases own M.ATK by $1, M.CRIT by 200, and M.CRIT damage by 16%.\n► Deals $2 M.DMG to the frontmost enemy and reduces their M.DEF by $3.\n\nIf the target already has reduced M.DEF:\n► Deals an additional $4 M.DMG to them and increases their received critical damage by 4%.

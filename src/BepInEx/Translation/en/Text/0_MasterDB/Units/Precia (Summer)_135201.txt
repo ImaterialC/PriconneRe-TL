@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=135201 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_40903c314bf1:75de46f290fb1a89
+r:"^敵単体に(\d+)の低い側の防御力で防御する魔法ダメージ敵単体に(\d+)の物理ダメージ味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ$"=► Deal $1 M.DMG to one enemy, using their lower defense. This counts as physical damage if their P.DEF is lower than their M.DEF.\n► Deal an additional $2 P.DMG to them.\n► Increase all allies' P.ATK by $3 and P.CRIT by 100. The increases vary with the number of allies.
+// mimi:sk=sk_57cd8c4ddf5a:2c12092dc5ecdbf8
+r:"^敵単体に(\d+)の低い側の防御力で防御する魔法ダメージ味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリダメを8％アップ(\d+)ダメージ分の物理無効バリアを展開する$"=Cast time: 1.05s.\n► Deal $1 M.DMG to one enemy, using their lower defense. This counts as physical damage if their P.DEF is lower than their M.DEF.\n► Increase all allies' P.ATK by $2 and physical critical damage by 8%.\n► Deploy a physical nullification barrier that nullifies $3 damage. The increases and barrier strength vary with the number of allies.
+// mimi:sk=sk_0c5b865a43d3:865bd807d102ccec
+r:"^自分の魔法攻撃力を(\d+)アップ味方全体の物理クリダメを8％アップ味方全体のＨＰを(\d+)回復自分のＴＰを30回復自分以外の味方全体のＴＰを20回復$"=Cast time: 1.05s.\n► Increase your M.ATK by $1 and all allies' physical critical damage by 8%.\n► Restore $2 HP to all allies.\n► Restore 30 of your TP and 20 TP to all other allies. The M.ATK and critical damage increases and TP restored vary with the number of allies.
+// mimi:sk=sk_e03068fada99:176c7c14a4ff1cc1
+r:"^ダメージとＨＰ回復は物理攻撃力と魔法攻撃力を合わせるクリティカルは物理クリティカルと魔法クリティカルを合わせる$"=Cast time: 1.05s.\n► Your Union Burst and skill damage and HP recovery use your combined P.ATK and M.ATK. Critical hits use your combined P.CRIT and M.CRIT.

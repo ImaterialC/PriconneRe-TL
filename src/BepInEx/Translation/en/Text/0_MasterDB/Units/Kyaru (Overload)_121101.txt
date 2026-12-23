@@ -74,3 +74,11 @@
 // --- skill_data.name ---
 ダークアブソリュート=Dark Absolute
 ダークアブソリュート+=Dark Absolute+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_038bca29f38b:6f2caa45a37e0804
+r:"^敵全体に(\d+)の魔法ダメージ敵全体を恐慌状態にする敵が恐慌状態の時、対象のＴＰを(\d+)失わせる$"=►Deals $1 M.DMG to all enemies and inflicts panic. Damage from this skill does not restore enemy TP.\n\nIf an enemy is already panicked:\n►Drains $2 TP from them.
+// mimi:sk=sk_02ac8cb5d856:2a94a27756c0372c
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵のＴＰを(\d+)失わせる$"=Cast time: 0.74s.\n►Deals $1 M.DMG to enemies in a range centered on the enemy directly ahead and drains $2 TP from them.
+// mimi:sk=sk_af5e5396b1be:6fa97796ed3ed23b
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵のＴＰを180失わせる敵が恐慌状態の時、対象のＴＰを180失わせる$"=Cast time: 0.74s.\n►Deals $1 M.DMG to enemies in a range centered on the enemy directly ahead and drains 180 TP from them.\n\nIf a target is panicked:\n►Drains an additional 180 TP from them.

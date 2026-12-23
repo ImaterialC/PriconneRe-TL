@@ -31,7 +31,7 @@
 えへへ。キミといられるなら…\n家猫になっちゃっても\nいいかにゃ～\nにゃんてにゃ？=Eheheh. If I can be with you, maybe I wouldn't myind being a housecat. ...Kidding, kidding!
 あとで、キミと二人で\n食べようと思って\nたい焼きを取ってあるのにゃ\n半分こして食べようにゃ～=I saved the purr-fect snack to share with you—taiyaki! Let's split it.
 今日はキミの誕生日みたいにゃ！\nだから今日だけ特別に\nたい焼き食べ放題に\nしてあげるにゃ～=Aren't you celebrating your birthday right nyow? As a special treat, I'll give you as much taiyaki as you can eat... for free!
-お誕生日、おめでとうにゃ！\n気まぐれなあたしでも、\n今日ぐらいは…キミだけの\n猫になってあげてもいいにゃ♪=Happy birthday! I knyow I'm usually a capricious and unruly sort of cat, but just for today,\nI can be a sweet kitty for you! ♪
+お誕生日、おめでとうにゃ！\n気まぐれなあたしでも、\n今日ぐらいは…キミだけの\n猫になってあげてもいいにゃ♪=Happy birthday! I knyow I'm usually a capricious and unruly sort of cat, but just for today, I can be a sweet kitty for you! ♪
 
 // --- room_unit_comments.description ---
 あたしの作った\nオリジナルたい焼き…\nあいつ、\n喜んでくれるかにゃ？=I wonder if he'll like the original taiyaki I made... nya?
@@ -124,3 +124,15 @@
 // (global_master.db_20230330)
 マーベラスキャッツ=One Myarvelous Cat
 マーベラスキャッツ+=One Myarvelous Cat+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7e1f5121738e:f11e780073bafd23
+r:"^敵単体に(\d+)の物理ダメージ敵単体の魔法攻撃力を(\d+)ダウン$"=Cast time: 1.325s.\n► Deals $1 P.DMG to the enemy with the highest M.ATK and reduces their M.ATK by $2.
+// mimi:sk=sk_b19947852981:15f9351afd781fc7
+r:"^敵単体のＴＰを(\d+)失わせる自分のＴＰを(\d+)回復$"=Cast time: 1.325s.\n► Drains $1 TP from the enemy with the highest M.ATK and restores $2 TP to self.
+// mimi:sk=sk_07f1837275c9:cbf67522edccd475
+r:"^対象が物理攻撃をする敵だった場合(\d+)の物理ダメージ対象が魔法攻撃をする敵だった場合(\d+)の物理ダメージ対象が魔法攻撃をする敵だった場合物理防御力を(\d+)ダウン$"=► Deals $1 P.DMG to the enemy with the highest M.ATK if they use physical attacks.\n\nIf the target uses magic attacks:\n► Deals $2 P.DMG and reduces their P.DEF by $3.
+// mimi:sk=sk_ed4bbec4d92b:87495b7bca10aea0
+r:"^敵単体に(\d+)の物理ダメージ敵単体の魔法攻撃力を(\d+)ダウン敵単体を一定時間行動不能にする$"=Cast time: 1.325s.\n► Deals $1 P.DMG to the enemy with the highest M.ATK, reduces their M.ATK by $2, and stuns them.
+// mimi:sk=sk_0facaa0c8c8e:fc865e47670e28ce
+r:"^敵単体のＴＰを365失わせる自分のＴＰを365回復自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.325s.\n► Drains 365 TP from the enemy with the highest M.ATK, restores 365 TP to self, and increases own P.ATK by $1.

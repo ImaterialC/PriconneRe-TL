@@ -69,3 +69,9 @@
 // --- skill_data.name ---
 下剋上ですよ！=It's Time for a Coup!
 下剋上ですよ！+=It's Time for a Coup!+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_1b08878d4dac:4e97e0761d2e6c61
+r:"^味方全体の物理攻撃力を(\d+)アップ自分以外の味方の物理防御力を初期値の20%ダウン自分以外の味方の魔法防御力を初期値の20%ダウン$"=►Massively boosts the P.ATK of all allies by $1, but moderately reduces the P.DEF and M.DEF of all allies except the user by 20% of their initial values. The higher the user's HP, the greater the P.ATK boost.
+// mimi:sk=sk_6727bd7b318f:2a8b7ca83008aead
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン味方全体の物理攻撃力を(\d+)アップ$"=Cast time: 0.525s.\n►Deals $1 P.DMG to the enemy directly ahead and greatly reduces their P.DEF by $2. The higher the user's HP, the greater the damage.\n►Greatly boosts the P.ATK of all allies by $3.

@@ -88,3 +88,15 @@
 // --- skill_data.name ---
 サイレントブレイズ=Silent Blaze
 サイレントブレイズ+=Silent Blaze+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_794e5ae9758c:ca74999a52ca811d
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ攻撃してきた敵に(\d+)ダメージを与えて消失する光の盾を最大５つまで付与する$"=► Deal $1, $2, and $3 P.DMG to random enemies in front.\n► Increase all allies' P.ATK by $4 and M.ATK by $5 for 18s.\n► Grant the user 3 Light Shields (max 5). Each hit breaks one shield instead of damaging the user and deals $6 damage to the attacker.
+// mimi:sk=sk_48c8cd7c2f17:905830e4b9739879
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ$"=Cast time: 0.8s.\n► Increase the P.ATK of allies in range around the user by $1, M.ATK by $2, P.DEF by $3, and M.DEF by $4 for 12s.
+// mimi:sk=sk_3d6d77640d5a:54188f27975b9613
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ味方単体のＨＰを(\d+)回復$"=Cast time: 0.8s.\n► Deal $1, $2, and $3 P.DMG to random enemies in front.\n► Restore $4 HP to the ally with the lowest HP.
+// mimi:sk=sk_adb28e56901d:ed6a7486a9333dd2
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方の魔法クリティカルを100アップ$"=Cast time: 0.8s.\n► Increase the P.ATK of allies in range around the user by $1, M.ATK by $2, P.DEF by $3, M.DEF by $4, P.CRIT and M.CRIT by 100 for 12s.
+// mimi:sk=sk_b85cdf0c2360:374da61701c58996
+r:"^１番目に近い敵単体に(\d+)の物理ダメージ１番目に近い敵単体の物理防御力を(\d+)ダウン２番目に近い敵単体に(\d+)の物理ダメージ２番目に近い敵単体の物理防御力を(\d+)ダウン３番目に近い敵単体に(\d+)の物理ダメージ３番目に近い敵単体の物理防御力を(\d+)ダウン味方単体のＨＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体の物理クリダメを3％アップ$"=Cast time: 0.8s.\n► Deal $1 P.DMG to the nearest enemy and reduce its P.DEF by $2 for 12s.\n► Deal $3 P.DMG to the second nearest enemy and reduce its P.DEF by $4 for 12s.\n► Deal $5 P.DMG to the third nearest enemy and reduce its P.DEF by $6 for 12s.\n► Restore $7 HP to the ally with the lowest HP.\n► Increase all allies' P.ATK by $8, P.CRIT by 100, and P.CRIT damage by 3% for 180s.

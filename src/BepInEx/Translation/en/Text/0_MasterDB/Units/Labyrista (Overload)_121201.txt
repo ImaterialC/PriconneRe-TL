@@ -75,3 +75,11 @@
 // --- skill_data.name ---
 エンスローンメント=Enthronement
 エンスローンメント+=Enthronement+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_19dfe9cf8467:86f9921f06ff98ad
+r:"^敵単体に(\d+)の物理ダメージその敵の受ける物理ダメージを8％アップ自分の物理攻撃力を(\d+)アップ$"=►Deals $1 P.DMG to the enemy directly ahead and increases the physical damage they take by 8%.\n►Unleashes the authority of the Seven Crowns to greatly boost the user's P.ATK by $2.
+// mimi:sk=sk_50c653e61b05:882787c12e2460be
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを45アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 0.525s.\n►Moderately boosts the P.ATK of all allies by $1 and their P.CRIT by 45, and grants them continuous HP recovery of $2 per second.
+// mimi:sk=sk_e91238a48be8:594ff31089f603d5
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを80アップ(\d+)ダメージ分の物理無効バリアを展開する毎秒ＨＰを(\d+)回復する$"=Cast time: 0.525s.\n►Greatly boosts the P.ATK of all allies by $1 and their P.CRIT by 80, deploys a physical nullification barrier of $2 damage, and grants continuous HP recovery of $3 per second.

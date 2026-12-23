@@ -19,18 +19,18 @@
 私、あなたの隣でちゃんと\n戦えてますよね？\nこれからはもっと、あなたと\n一緒にいられますよね…♪=I'm keeping up with you in battle, right? From now on, I can stay with you even more...♪
 
 // (global_master.db_20230330)
-今は、勉強の時間です\n話しかけないでくださ…\nもう、そんな顔しないでください\n遊んであげますから！=It's study time right now, so please don't talk to m—\n...Oh, don't look so crestfallen!\nFine, I'll play with you!
-ピーマンとにんじんを食べないと\n大きくなれない…？\nううっ…大きくはなりたい\nですけれどぉ～っ=I'll never grow up if I don't eat my carrots and peppers? Urgh...\nI really do want to grow, but...
-聞いてください\n身長が伸びていました！\n一ミリも！=Listen to this! I grew!\nI'm a whole millimeter taller!
+今は、勉強の時間です\n話しかけないでくださ…\nもう、そんな顔しないでください\n遊んであげますから！=It's study time right now, so please don't talk to m— ...Oh, don't look so crestfallen! Fine, I'll play with you!
+ピーマンとにんじんを食べないと\n大きくなれない…？\nううっ…大きくはなりたい\nですけれどぉ～っ=I'll never grow up if I don't eat my carrots and peppers? Urgh... I really do want to grow, but...
+聞いてください\n身長が伸びていました！\n一ミリも！=Listen to this! I grew! I'm a whole millimeter taller!
 今は子供ですけど、\nすぐに大きくなりますから\nその時には…その…=I may be a child now, but I'll be grown up in no time. When I am, maybe we can, umm...
 ふふっ。とても頑張りましたね\n今日はほめてあげます\n頭をナデナデしてあげましょう=Heheh. You've been working pretty hard. Just this once, I'll give you a pat on the head.
-私を守ってあげる？　\n余計なお世話です！\nで、ですが…\nありがとうございます=You'll protect me?\nI don't need your assistance!\nB-but thank you all the same.
+私を守ってあげる？　\n余計なお世話です！\nで、ですが…\nありがとうございます=You'll protect me? I don't need your assistance! B-but thank you all the same.
 こ、腰が抜けちゃいました…\nは、恥ずかしい…=M-my legs have gone all wobbly... This is embarrassing...
 うぅ…どうして\nこの人がいる時に限って、\nかっこ悪くなっちゃうのかな…=Urgh... Why does he always have to see me at the most embarrassing moments?
-ま、魔物なんてこわくないです！\nで、でもその…守ってくれて\n助かりました…=I... I'm not scared of monsters!\nB-but it was nice of you...\nto protect me...
-街の外は魔物が出て危ないです\nですから、私が守ってあげますよ=It's not safe outside the city.\nThere are monsters out there.\nSo I'll just have to protect you.
-今日、お誕生日なんですよね\nおこづかいを貯めて、\nカップケーキを買ってきたので、\n召し上がってください=It's your birthday today, isn't it?\nI saved up my allowance to buy a cupcake for you. Here you go.
-お誕生日おめでとうございます\nどんどん大人になっちゃう…\n私も早く追いつかないと…\nな、なんでもないです！=Happy birthday to you. You're getting even more grown-up...\nI'll have to work hard to catch up.\n...N-no, I didn't say anything!
+ま、魔物なんてこわくないです！\nで、でもその…守ってくれて\n助かりました…=I... I'm not scared of monsters! B-but it was nice of you... to protect me...
+街の外は魔物が出て危ないです\nですから、私が守ってあげますよ=It's not safe outside the city. There are monsters out there. So I'll just have to protect you.
+今日、お誕生日なんですよね\nおこづかいを貯めて、\nカップケーキを買ってきたので、\n召し上がってください=It's your birthday today, isn't it? I saved up my allowance to buy a cupcake for you. Here you go.
+お誕生日おめでとうございます\nどんどん大人になっちゃう…\n私も早く追いつかないと…\nな、なんでもないです！=Happy birthday to you. You're getting even more grown-up... I'll have to work hard to catch up. ...N-no, I didn't say anything!
 
 // --- room_unit_comments.description ---
 大人になったら、\nあの人と何しようかな\n…楽しみだなぁ=When I grow up, I wonder what I'll do with that person... I can't wait.
@@ -92,3 +92,9 @@
 // (global_master.db_20230330)
 小さな勇気=Pinch of Bravery
 小さな勇気+=Pinch of Bravery+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5372c6924f96:7a47e80c035304b2
+r:"^目の前の敵がマルチターゲットでない場合、敵単体に(\d+)の魔法ダメージ目の前の敵がマルチターゲットでない場合、敵単体に(\d+)の魔法ダメージ目の前の敵がマルチターゲットの場合、敵全体に(\d+)の魔法ダメージ目の前の敵がマルチターゲットの場合、敵全体に(\d+)の魔法ダメージ$"=► If the frontmost enemy is not a multi-target enemy, deals $1 M.DMG and $2 M.DMG to them.\n\nIf the frontmost enemy is a multi-target enemy:\n► Deals $3 M.DMG and $4 M.DMG to all enemies.\n► Damage to all enemies decreases with the number of targets. This skill deals 4 times critical damage.
+// mimi:sk=sk_be6a08d6b4c9:8eecb9125adcac79
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を一定時間行動不能にする目の前の敵がマルチターゲットの場合、範囲内の敵に(\d+)の魔法ダメージ目の前の敵がマルチターゲットの場合、自分のＴＰを500回復$"=Cast time: 1.83s.\n► Deals $1 M.DMG to the frontmost enemy and freezes them.\n\nIf the frontmost enemy is a multi-target enemy:\n► Deals $2 M.DMG to enemies in front and restores 500 TP to self.\n► This skill deals 4 times critical damage.

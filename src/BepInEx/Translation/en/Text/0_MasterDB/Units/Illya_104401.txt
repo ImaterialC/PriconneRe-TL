@@ -20,17 +20,17 @@
 なんじゃ？\nそのように見つめられると\nうっかり魅了して\nしまいそうじゃのう=What is it? If thou keepest staring at me like that, I might accidentally charm thee.
 
 // (global_master.db_20230330)
-お主…わらわと何処かで\n会ったことはないか？\nお主を見ていると、何故か\nなつかしさを覚えるのじゃが…=Have we met before?\nI have the oddest sense of nostalgia when I look at you.
-むう…どういうわけか\n無性にトマトジュースが\n飲みたい気分じゃの…\nお主、どこぞで求めてまいれ=Urgh... I have the most intense craving for tomato juice.\nGo and fetch me some!
+お主…わらわと何処かで\n会ったことはないか？\nお主を見ていると、何故か\nなつかしさを覚えるのじゃが…=Have we met before? I have the oddest sense of nostalgia when I look at you.
+むう…どういうわけか\n無性にトマトジュースが\n飲みたい気分じゃの…\nお主、どこぞで求めてまいれ=Urgh... I have the most intense craving for tomato juice. Go and fetch me some!
 昼間は思うように動けぬ…\n夜になるまで、じっとしておこう\nそれまでお主は、わらわの\n話し相手になるのじゃぞ=Moving around during the day is quite the struggle. Thus, you must stay here and speak with me until night falls.
-お主はちっとも、わらわを\n恐れないのじゃな？\nな？　可愛らしいじゃと？\n眷属の分際で何を申すー！=Do you not find me at all terrifying? Wha—? "Cute"?!\nDon't overstep your bounds, minion!
+お主はちっとも、わらわを\n恐れないのじゃな？\nな？　可愛らしいじゃと？\n眷属の分際で何を申すー！=Do you not find me at all terrifying? Wha—? "Cute"?! Don't overstep your bounds, minion!
 お主は、特別な眷属じゃ\n今より「昼を総べる者」を\n名乗るが良いぞ=You are my most special minion. Henceforth you should refer to yourself as "Ruler of the Day."
 わらわの真の姿は美しかろう？\nなに？　見慣れてないから\nいつもの方が良い？　なんと\n張り合いのないことを…！=Is my true form not breathtaking? Hmm? You prefer my usual form? How boring of you!
-わらわの野望を聞きたいのか？\nもちろん世界征服じゃ！\n女と生まれたからには\n一度は目指したいものよの♪=What is my goal, you ask? Nothing other than world domination! As a woman,\nI won't accept anything less! ♪
+わらわの野望を聞きたいのか？\nもちろん世界征服じゃ！\n女と生まれたからには\n一度は目指したいものよの♪=What is my goal, you ask? Nothing other than world domination! As a woman, I won't accept anything less! ♪
 わらわは伝説の吸血鬼\nお主の命を奪うなど\nたやすいことじゃが…まあ、\n眷属ゆえ生かしておいてやろうぞ=The vampire of legends herself stands before you! I could snatch away your life with ease, but I do prefer to have you as my minion.
-世界を征服した暁には\nその半分をお主に分け与えよう\nど、どういう意味かわかるな？=Once the world is mine,\nI shall grant half of it to you.\nY-you understand what that implies, yes?
+世界を征服した暁には\nその半分をお主に分け与えよう\nど、どういう意味かわかるな？=Once the world is mine, I shall grant half of it to you. Y-you understand what that implies, yes?
 昼間にお主と会うために、\n最近は昼夜逆転してしまった…\n昼ふかしは、美容によくないの\nじゃが…=Lately I have been seeing you so often, it is disturbing my sleep patterns. Staying up all day is not good for my skin, but...
-今日は誕生日か？　めでたいな！\nいくつになったのじゃ？\nそうか。わらわがその歳の頃は…\nはて？　何をしていたかのう？=Tis your birthday today? A fine occasion! How old are you now?\nAh, yes... When I was that age... What was I doing again?
+今日は誕生日か？　めでたいな！\nいくつになったのじゃ？\nそうか。わらわがその歳の頃は…\nはて？　何をしていたかのう？=Tis your birthday today? A fine occasion! How old are you now? Ah, yes... When I was that age... What was I doing again?
 眷属の誕生日を祝して、\nわらわの膝枕を贈呈しようぞ\nどうじゃ、心地よいじゃろう？\n腕枕でも胸枕でも良いのじゃぞ？=As a birthday treat, I will allow you to rest your head on my lap. Comfortable, eh? Any other parts of my body you'd like to rest on?
 
 // --- room_unit_comments.description ---
@@ -105,3 +105,15 @@
 // (global_master.db_20230330)
 血の契約=Blood Pact
 血の契約+=Blood Pact+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_30abf94e681e:e0f43e2c4dcc8308
+r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＨＰを20％回復$"=► Deals $1 M.DMG to enemies within range of the frontmost enemy and restores 20% of own HP.
+// mimi:sk=sk_08ff3803b7b7:f9e4ce8ff6fd20f0
+r:"^自分の残りＨＰの90％を消費敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.125s.\n► Consumes 90% of own remaining HP, deals $1 M.DMG to the frontmost enemy, increases own M.ATK by $2, and restores 300 TP to self.\n► TP recovery grows with HP consumed, up to 3 times its value. This HP consumption does not restore own TP.
+// mimi:sk=sk_a4f2e4e5f860:7bcce4b3d0947424
+r:"^自分の残りＨＰの90％を消費範囲内の敵に(\d+)の魔法ダメージ自分のＴＰを100回復$"=Cast time: 0.865s.\n► Consumes 90% of own remaining HP, deals $1 M.DMG to enemies in front, and restores 100 TP to self.\n► TP recovery grows with HP consumed, up to 3 times its value. This HP consumption does not restore own TP.
+// mimi:sk=sk_31913f839e3f:78f75c4aba508b53
+r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＨＰを20％回復自分に宵闇の加護を１つ付与する$"=► Deals $1 M.DMG to enemies within range of the frontmost enemy, restores 20% of own HP, and grants self 1 Twilight Blessing, up to 1.\n► Twilight Blessing is consumed to nullify one instance of magic damage received.
+// mimi:sk=sk_67aa2daafdad:aee70ff5058c0181
+r:"^自分の残りＨＰの90％を消費範囲内の敵に(\d+)の魔法ダメージ敵が呪い状態の時、一定時間全ての物理攻撃を回避する闇属性の味方の行動速度55％アップ自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.125s.\n► Consumes 90% of own remaining HP and deals $1 M.DMG to enemies within range of the frontmost enemy.\n\nIf the frontmost enemy is cursed:\n► Grants self brief physical evasion.\n\n► Increases Dark allies' action speed by 55% and own M.ATK by $2, and restores 300 TP to self.\n► Evasion duration, M.ATK increase, and TP recovery grow with HP consumed, up to 3 times their values. This HP consumption does not restore own TP.

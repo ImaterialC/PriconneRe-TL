@@ -82,3 +82,13 @@
 // (global_master.db_20230330)
 レイディアントコーリング=Radiant Calling
 レイディアントコーリング+=Radiant Calling+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e320a751eebf:d21c10be4301e739
+r:"^敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ$"=► Deal $1 M.DMG to one enemy and $2 M.DMG to enemies in range around that enemy.\n► Increase all allies' M.ATK by $3 for 18s.
+// mimi:sk=sk_e09377cb892f:cb3b887c7f32dcd6
+r:"^味方全体に英霊の加護を３つ付与する味方全体の魔法攻撃力を(\d+)アップ味方全体の行動速度10％アップ対象の味方の魔法攻撃力を(\d+)アップ対象の味方の行動速度50％アップ$"=Cast time: 1.065s.\n► Grant all allies 3 Heroic Blessing stacks (max 3). Each hit removes 1 stack.\n► Increase all allies' M.ATK by $1 and action speed by 10% for 18s.\n\nIf allies already have Heroic Blessing on activation:\n► Increase their M.ATK by $2 and action speed by 50% for 18s.
+// mimi:sk=sk_e926306f630e:d913bcdc46c2141b
+r:"^敵単体に(\d+)の魔法ダメージ味方全体のＴＰを100回復自分の行動速度25％アップ$"=Cast time: 0.925s.\n► Deal $1 M.DMG to one enemy.\n\nIf the user has Heroic Blessing:\n► Restore 100 TP to all allies.\n\nIf the user does not have Heroic Blessing:\n► Increase the user's action speed by 25% for 12s.
+// mimi:sk=sk_d925566b4249:124693b874591922
+r:"^範囲内の敵に(\d+)の魔法ダメージ英霊の加護付与中、味方全体のＴＰを100回復初使用時、グレアがいない場合、グレアが駆け付ける$"=Cast time: 0.925s.\n► Deal $1 M.DMG to enemies in range around the enemy in front.\n\nIf the user has Heroic Blessing:\n► Restore 100 TP to all allies.\n\nOn first activation, if Grea (including other versions) is not an ally:\n► Light element Grea joins the battle.

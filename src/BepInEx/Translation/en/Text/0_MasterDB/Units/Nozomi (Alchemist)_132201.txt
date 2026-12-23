@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=132201 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_aedecfefb63e:e4be43ae4d64bf4c
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを180アップ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分の魔法攻撃力を(\d+)アップ錬金素材を３つ消費してパフュームを１つ錬成$"=► Increase all allies' M.ATK by $1 and M.CRIT by 180.\n► Deal $2 M.DMG to one enemy.\n► Lower their M.DEF by $3.\n\nIf you have at least 3 Alchemical Material stacks:\n► Consume 3 Alchemical Material stacks.\n► Increase your M.ATK by $4.\n► Grant yourself 1 Perfume stack (max 4).
+// mimi:sk=sk_e14ffd4127ee:f177efe25ed56694
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体のＴＰを30回復自分の魔法攻撃力を(\d+)アップ自分のＴＰを40回復錬金素材を１つ獲得$"=Cast time: 0.795s.\n► Increase all allies' M.ATK by $1 and restore 30 TP to them.\n► Increase your M.ATK by $2 and restore 40 of your TP.\n► Grant yourself 1 Alchemical Material stack (max 5). Effects grow stronger with your Perfume stacks.
+// mimi:sk=sk_0803df09c957:4031757efd1ddd35
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを5％アップ錬金素材を１つ獲得$"=Cast time: 0.74s.\n► Deal $1 M.DMG to one enemy.\n► Lower their M.DEF by $2.\n► Increase their damage taken from critical hits by 5%.\n► Grant yourself 1 Alchemical Material stack (max 5). Effects grow stronger with your Perfume stacks.
+// mimi:sk=sk_c3e87552f759:e47890315f1924c4
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリダメを8％アップ味方全体のＴＰを30回復自分の魔法攻撃力を(\d+)アップ自分のＴＰを40回復錬金素材を１つ獲得$"=Cast time: 0.795s.\n► Increase all allies' M.ATK by $1 and magic critical damage by 8%.\n► Restore 30 TP to all allies.\n► Increase your M.ATK by $2 and restore 40 of your TP.\n► Grant yourself 1 Alchemical Material stack (max 5). The M.ATK increase and TP restored grow with your Perfume stacks.

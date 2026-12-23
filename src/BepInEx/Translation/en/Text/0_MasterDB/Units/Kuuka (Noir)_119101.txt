@@ -58,3 +58,11 @@
 // --- skill_data.name ---
 ドＭ・フィールド=Do-SM Field
 ドＭ・フィールド+=Do-SM Field+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_64552a386b4e:3aea063b528aa967
+r:"^味方単体の魔法攻撃力を(\d+)アップ味方単体の魔法クリティカルを150アップ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=Cast time: 0.715s.\n►Deploys a physical and magic nullification barrier of $2 damage on the user.\n►Greatly boosts the M.ATK of the ally with the highest M.ATK by $1 and their M.CRIT by 150.
+// mimi:sk=sk_4bfa07f772b5:f91253fce4d29345
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分のＨＰを(\d+)回復自分の物理防御力を(\d+)アップ$"=Cast time: 0.715s.\n►Deals $1 M.DMG to the enemy directly ahead and slightly reduces their M.DEF by $2.\n►Restores $3 HP to the user and greatly boosts their P.DEF by $4.
+// mimi:sk=sk_048de7cf9e11:bf84c9ff0d4fe7d0
+r:"^味方単体の魔法攻撃力を(\d+)アップ味方単体の魔法クリティカルを250アップ味方単体の魔法攻撃クリティカル時のダメージを10%アップ(\d+)ダメージ分の物理魔法吸収バリアを展開する毎秒ＨＰを(\d+)回復する$"=Cast time: 0.715s.\n►Deploys a physical and magic absorption barrier of $2 damage on the user and grants them continuous HP recovery of $3 per second.\n►Massively boosts the M.ATK of the ally with the highest M.ATK by $1 and their M.CRIT by 250, and slightly boosts their M.CRIT DMG by 10%.

@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=131001 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8e6157bc876c:250c8dc4e67d5ff1
+r:"^範囲内の敵の魔法防御力を(\d+)ダウン味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを150アップ自分の魔法クリダメを15％アップ自分にカーテンコールを付与する$"=► Lower the M.DEF of enemies in front by $1.\n► Increase all allies' M.ATK by $2 and M.CRIT by 150.\n► Increase your magic critical damage by 15%.\n► Grant yourself Curtain Call.
+// mimi:sk=sk_0b8f14153764:6c1949de88126c00
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウンカーテンコール付与中、範囲内の敵に(\d+)の追加魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 0.59s.\n► Deal $1 M.DMG to enemies in front.\n► Lower their M.DEF by $2.\n► Increase all allies' M.ATK by $4, M.CRIT by 100, P.DEF by $5, and M.DEF by $6.\n\nWhile Curtain Call is active:\n► Deal an additional $3 M.DMG to enemies in front.
+// mimi:sk=sk_5ff8faca625d:0e4ad661845cfbf8
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵の魔法攻撃力を(\d+)ダウンカーテンコール付与中、範囲内の敵に(\d+)の追加魔法ダメージ味方全体のＴＰ上昇を5アップ味方全体のＴＰを80回復$"=Cast time: 0.59s.\n► Deal $1 M.DMG to enemies in front.\n► Lower their P.ATK by $2 and M.ATK by $3.\n► Increase all allies' TP Boost by 5.\n► Restore 80 TP to all allies.\n\nWhile Curtain Call is active:\n► Deal an additional $4 M.DMG to enemies in front.
+// mimi:sk=sk_a7267ce3cc86:c2ac9aaf693ffa8b
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウンカーテンコール付与中、範囲内の敵に(\d+)の追加魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ味方全体の魔法クリダメを10％アップ味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 0.59s.\n► Deal $1 M.DMG to enemies in front.\n► Lower their M.DEF by $2.\n► Increase all allies' M.ATK by $4, M.CRIT by 100, magic critical damage by 10%, P.DEF by $5, and M.DEF by $6.\n\nWhile Curtain Call is active:\n► Deal an additional $3 M.DMG to enemies in front.

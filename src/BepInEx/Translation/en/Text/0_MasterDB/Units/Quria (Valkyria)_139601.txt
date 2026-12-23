@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=139601 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c819c0a408d5:15f216835f222f78
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン(\d+)ダメージを与える聖浄の光状態にする味方全体の物理・魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復目の前の敵が継続ダメージ状態の場合、敵単体の被クリダメを6％アップ$"=► Deal $1 M.DMG to one enemy.\n► Reduce the enemy's M.DEF by $2.\n► Inflict Holy Purifying Light, dealing $3 damage.\n► Increase all allies' P.DEF and M.DEF by $4.\n► Restore $5 HP to all allies.\n\nIf the enemy in front has a damage-over-time effect:\n► Increase critical damage taken by the enemy by 6%.
+// mimi:sk=sk_c909ccdcca85:5ec82954a698e37c
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン自分に戦乙女の聖槍・愛を１個付与する目の前の敵が継続ダメージ状態の場合、自分のＨＰを(\d+)回復$"=Cast time: 0.59s.\n► Deal $1 M.DMG to one enemy.\n► Reduce the enemy's P.ATK by $2 and M.DEF by $3.\n► Grant self 1 Valkyrie's Holy Spear: Love.\n\nIf the enemy in front has a damage-over-time effect:\n► Restore $4 HP to self.
+// mimi:sk=sk_83f11dd1f13c:0d432f6713cab0db
+r:"^(\d+)ダメージ分の物理無効バリアを展開する味方全体の受ける物理ダメージを4000減少自分に戦乙女の聖槍・愛を１個付与する$"=Cast time: 0.59s.\n► Deploy a physical damage nullification barrier of $1.\n► Reduce physical damage taken by all allies by 4000.\n► Grant self 1 Valkyrie's Holy Spear: Love.
+// mimi:sk=sk_381ca903a121:0ef53f5e294bf004
+r:"^自分の戦乙女の聖槍・愛を２個消費する敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン$"=Cast time: 0.59s.\n► Consume 2 Valkyrie's Holy Spear: Love from self.\n► Deal $1 M.DMG to one enemy.\n► Reduce the enemy's M.DEF by $2.

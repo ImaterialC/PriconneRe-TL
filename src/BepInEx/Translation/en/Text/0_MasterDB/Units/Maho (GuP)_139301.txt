@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=139301 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c9d704e98931:8875dc8c3cd237ca
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に最大200万の物理割合ダメージを与える榴弾が付与されている場合、以下の効果が発動する榴弾を消費する敵を(\d+)ダメージを与える火傷状態にするフィールドを展開する$"=► Deal $1 P.DMG to one enemy.\n► Deal up to 2000000 physical percentage damage to enemies in range.\n\nIf self has a High-Explosive Shell:\n► Consume the High-Explosive Shell.\n► Deploy a field that inflicts Burn on enemies, dealing $2 damage.
+// mimi:sk=sk_a9a8245f605b:340efe43e6219166
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン敵が火傷状態の場合、範囲内の敵に最大100万の物理割合ダメージを与える$"=Cast time: 1.05s.\n► Deal $1 P.DMG to enemies in range.\n► Deal $2 P.DMG to enemies in range.\n► Reduce the P.DEF of enemies in range by $3.\n\nIf enemies are Burned:\n► Deal up to 1000000 physical percentage damage to enemies in range.
+// mimi:sk=sk_6440164171ff:0be2f907009c66f0
+r:"^自分の物理攻撃力を(\d+)アップ自分に榴弾を付与する一定時間すべての物理攻撃を回避する自分のＴＰを1000回復$"=Cast time: 1.05s.\n► Increase self's P.ATK by $1.\n► Grant self a High-Explosive Shell.\n► Evade all physical attacks for a time.\n► Restore 1000 TP to self.

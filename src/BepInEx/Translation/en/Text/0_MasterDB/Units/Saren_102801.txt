@@ -111,3 +111,11 @@
 // (global_master.db_20230330)
 ノーブルエレガントソウル=Aristocratic Spirit
 ノーブルエレガントソウル+=Aristocratic Spirit+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_44ab84ddb976:c7be3f945d4df3e7
+r:"^アキノがいない場合、味方単体の物理・魔法攻撃力を(\d+)アップアキノがいない場合、味方単体のＴＰを725回復アキノがいる場合、範囲内の火属性の味方の物理・魔法攻撃力を(\d+)アップアキノがいる場合、範囲内の火属性の味方のＴＰを500回復$"=Cast time: 1.25s.\n► If Akino is not present, increases one ally's P.ATK and M.ATK by $1 and restores 725 TP to them.\n\nIf Akino is present:\n► Increases the P.ATK and M.ATK of Fire allies within range by $2.\n► Restores 500 TP to those allies.
+// mimi:sk=sk_2c6a899973f8:2bd465b4225e7168
+r:"^範囲内の敵に(\d+)の物理ダメージ味方全体の物理・魔法攻撃力を(\d+)アップアキノがいる場合、範囲内の敵の物理防御力を(\d+)ダウン$"=► Deals $1 P.DMG to enemies in front.\n► Increases all allies' P.ATK and M.ATK by $2.\n\nIf Akino is present:\n► Reduces the P.DEF of enemies in front by $3.\n► Damage and the ATK increase grow as own HP percentage decreases, up to 2 times their values.
+// mimi:sk=sk_f52d99d611af:435f9f05d37671b7
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウンアキノがいる場合、以下の効果が発動する競争心付与中にＨＰが0になった場合、ＨＰ1で耐える範囲内の火属性の味方の物理攻撃力を(\d+)アップ自分のＨＰ回復量を100％ダウン自分の物理・魔法防御力を現在値の50%ダウン$"=Cast time: 1.45s.\n► Deals $1 P.DMG to enemies in front and reduces their P.DEF by $2.\n► Damage increases as own HP percentage decreases, up to 2 times its value.\n\nIf Akino is present:\n► Grants self Rivalry, allowing self to survive lethal damage with 1 HP.\n► Increases the P.ATK of Fire allies in front by $3.\n► Reduces own HP recovery by 100% and own P.DEF and M.DEF by 50% of their current values.

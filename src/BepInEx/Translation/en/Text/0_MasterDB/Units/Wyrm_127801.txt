@@ -75,3 +75,17 @@
 // --- skill_data.name ---
 つまみ食いマイスター=Snack Meister
 つまみ食いマイスター+=Snack Meister+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_cf97def441b3:d11b0c57b50f57b9
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを12％アップ$"=► Deal $1 M.DMG to one enemy.\n► Lower that enemy's M.DEF by $2.\n► Increase their damage taken from critical hits by 12%.
+// mimi:sk=sk_6d27ab856482:a6644f7377430e11
+r:"^サボりの誘惑が39以下の場合敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分にサボりの誘惑を20付与するサボりの誘惑が40以上の場合敵単体に(\d+)の魔法ダメージサボりの誘惑を10消費する$"=Cast time: 1.05s.\nIf you have 39 or fewer Temptation to Slough stacks:\n► Deal $1 M.DMG to one enemy.\n► Lower their M.DEF by $2.\n► Grant yourself 20 Temptation to Slough stacks.\n\nIf you have 40 or more stacks:\n► Deal $3 M.DMG to one enemy.\n► Consume 10 Temptation to Slough stacks.
+// mimi:sk=sk_3fb3ff7c2794:868f454b56bc1045
+r:"^サボりの誘惑を５つ消費する自分のＴＰを250回復(\d+)ダメージ分の物理無効バリアを展開する$"=Cast time: 1.05s.\n► Consume 5 Temptation to Slough stacks.\n► Restore 250 of your TP.\n► Deploy a physical nullification barrier that nullifies $1 damage for all allies.
+// mimi:sk=sk_e724e665e9c1:56c217e3f665ca7e
+r:"^サボりの誘惑が39以下の場合敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを3％アップ自分にサボりの誘惑を20付与するサボりの誘惑が40以上の場合敵単体に(\d+)の魔法ダメージサボりの誘惑を10消費する$"=Cast time: 1.05s.\nIf you have 39 or fewer Temptation to Slough stacks:\n► Deal $1 M.DMG to one enemy.\n► Lower their M.DEF by $2.\n► Increase their damage taken from critical hits by 3%.\n► Grant yourself 20 Temptation to Slough stacks.\n\nIf you have 40 or more stacks:\n► Deal $3 M.DMG to one enemy.\n► Consume 10 Temptation to Slough stacks.
+// mimi:sk=sk_abc784ce3b5e:4e3e5c91256d288b
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分にサボりの誘惑を20付与する$"=Cast time: 1.05s.\n► Deal $1 M.DMG to one enemy.\n► Lower their M.DEF by $2.\n► Grant yourself 20 Temptation to Slough stacks.
+// mimi:sk=sk_78b4ec171269:9b3dca66b3ba5e66
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを3％アップ自分にサボりの誘惑を20付与する$"=Cast time: 1.05s.\n► Deal $1 M.DMG to one enemy.\n► Lower their M.DEF by $2.\n► Increase their damage taken from critical hits by 3%.\n► Grant yourself 20 Temptation to Slough stacks.

@@ -89,3 +89,13 @@
 // --- skill_data.name ---
 ハッピー☆チアボイス=Happy☆Cheer Voice
 ハッピー☆チアボイス+=Happy☆Cheer Voice+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f77d0703132c:642dc69e29f53536
+r:"^敵全体に(\d+)の魔法ダメージ自分を行動不能にする$"=► Deal $1 M.DMG to all enemies.\n► Put the user to sleep for 180s. This sleep is removed only when the user is hit.
+// mimi:sk=sk_e2801c82cda9:3d6b3b5786e37c3e
+r:"^敵全体に(\d+)の魔法ダメージ自分のＴＰを(\d+)回復$"=Cast time: 0.59s.\n► Deal $1 M.DMG to all enemies and restore $2 TP to the user.\n► Increase the TP restored based on the number of enemies.
+// mimi:sk=sk_f8320cc7e42b:2d5e231c51f8abaf
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを50アップ$"=Cast time: 0.59s.\n► Increase the M.ATK of allies in range around the user by $1 and M.CRIT by 50 for 12s.
+// mimi:sk=sk_d8500cff8e0f:c027e080c76a27e2
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを80アップ初使用時、範囲内の味方のＴＰを500回復$"=Cast time: 0.59s.\n► Increase the M.ATK of allies in range around the user by $1 and M.CRIT by 80 for 12s.\n\nOn first activation:\n► Restore 500 TP to allies in range.

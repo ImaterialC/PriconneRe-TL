@@ -77,3 +77,13 @@
 // --- skill_data.name ---
 デザートベール=Desert Veil
 デザートベール+=Desert Veil+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7c8792549628:5968223c0956b87d
+r:"^自分に炎舞の刻印を付与する範囲内の味方の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ$"=►Massively boosts P.ATK by $1 for allies in a range centered on the user, deals $2 P.DMG to the enemy directly ahead, and grants the user 1 Flame Dance Imprint (max 3). The more Flame Dance Imprints the user has, the greater the P.ATK boost and damage.
+// mimi:sk=sk_ce403403a3e6:1fe2fb857e271802
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方のＴＰを60回復$"=Cast time: 0.59s.\n►Deals $1 P.DMG to the enemy directly ahead and restores 60 TP to allies in a range centered on the user. TP recovery increases with the number of Flame Dance Imprints.
+// mimi:sk=sk_c505868e87ce:5ff5e78a19aa842e
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理防御力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する$"=Cast time: 0.59s.\n►Greatly boosts P.ATK by $1 and P.DEF by $2 and deploys a physical nullification barrier of $3 damage for allies in a range centered on the user.
+// mimi:sk=sk_2cacb2958cc7:4401c7151e1210a5
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方のＴＰを60回復範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 0.59s.\n►Moderately boosts P.ATK by $2 for allies in a range centered on the user, deals $1 P.DMG to the enemy directly ahead, and restores 60 TP to those allies. The effects increase with the number of Flame Dance Imprints.

@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 キャッツチルアウト=Cat's Chillout
 キャッツチルアウト+=Cat's Chillout+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_af95ccd4283c:40e08372de540f57
+r:"^敵全体に(\d+)の物理ダメージ範囲内の味方のＨＰを(\d+)回復自分の物理攻撃力を(\d+)アップ$"=►Deals $1 P.DMG to all enemies and moderately boosts the user's P.ATK by $3.\n►Restores $2 HP to allies in a range centered on the user. The more allies are in range, the greater the damage and P.ATK boost.
+// mimi:sk=sk_7ee9e8a07e3a:c799de9ac81a648f
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の味方のＴＰを75回復自分のＴＰを100回復$"=Cast time: 1.05s.\n►Deals $1 P.DMG to enemies in front and restores 75 TP to allies in a range centered on the user and 100 TP to the user. The more allies are in range, the greater the damage and TP recovery for the user.
+// mimi:sk=sk_9247f2822fd9:7a2c3ed3e663417f
+r:"^物理攻撃力を(\d+)アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.05s.\n►Moves near the ally with the highest P.ATK and deploys a field centered on them that greatly boosts P.ATK by $1 and restores $2 HP per second to allies in range.
+// mimi:sk=sk_279d6d984dca:43648274146dc22e
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の味方のＴＰを75回復自分のＴＰを100回復範囲内の味方の物理攻撃力を(\d+)アップ$"=►Deals $1 P.DMG to enemies in front and greatly boosts P.ATK by $2 and restores 75 TP for allies in a range centered on the user. Restores 100 TP to the user. The more allies are in range, the greater the damage, P.ATK boost, and TP recovery for the user.

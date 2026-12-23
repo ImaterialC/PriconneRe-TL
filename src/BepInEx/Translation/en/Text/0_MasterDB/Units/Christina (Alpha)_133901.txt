@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=133901 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_bf39116fb6bd:22655a99228d2df4
+r:"^自分の物理攻撃力を(\d+)アップ敵全体に(\d+)の物理ダメージ敵全体の物理防御力を(\d+)ダウン虚数付与中、敵単体に(\d+)の物理ダメージ$"=► Increase your P.ATK by $1.\n► Deal $2 P.DMG to all enemies.\n► Lower their P.DEF by $3.\n\nWhile Imaginary Number is active:\n► Deal an additional $4 P.DMG to the enemy with the lowest P.DEF.
+// mimi:sk=sk_d39d0541a110:02a67c1720eda36e
+r:"^範囲内の敵に(\d+)の物理ダメージ虚数付与中、敵単体に(\d+)の物理ダメージ虚数付与中、自分のＴＰを150回復$"=Cast time: 1.05s.\n► Deal $1 P.DMG to enemies in front.\n\nWhile Imaginary Number is active:\n► Deal an additional $2 P.DMG to the enemy in front with the lowest P.DEF.\n► Restore 150 of your TP.
+// mimi:sk=sk_9d5d318d6b7a:a4ab8b7ea1afd4c7
+r:"^自分に虚数を付与する自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを10％アップ自分のＴＰ上昇を15アップ全ての物理攻撃を回避する$"=► Grant yourself Imaginary Number.\n► Increase your P.ATK by $1, physical critical damage by 10%, and TP Boost by 15. The P.ATK and critical damage increases grow with the number of Dark allies, up to 4 times.\n► Evade all physical attacks. While Imaginary Number is active, your Union Burst and skills always hit and critically strike.
+// mimi:sk=sk_0764c34689be:6bde38c9638d897b
+r:"^虚数がない時、範囲内の敵に(\d+)の物理ダメージ虚数付与中、範囲内の敵に(\d+)の物理ダメージ虚数付与中、敵単体に(\d+)の物理ダメージ虚数付与中、自分のＴＰを150回復$"=Cast time: 1.05s.\nIf Imaginary Number is inactive:\n► Deal $1 P.DMG to enemies in front.\n\nWhile Imaginary Number is active:\n► Deal $2 P.DMG to enemies in front.\n► Deal an additional $3 P.DMG to the enemy in front with the lowest P.DEF.\n► Restore 150 of your TP.

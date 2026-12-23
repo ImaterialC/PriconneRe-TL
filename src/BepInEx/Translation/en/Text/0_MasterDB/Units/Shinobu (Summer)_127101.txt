@@ -74,3 +74,11 @@
 // --- skill_data.name ---
 深淵の狂騒歌=Rhapsody of the Abyss
 深淵の狂騒歌+=Rhapsody of the Abyss+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_bc965dda9eff:09c0055e9a2ffe65
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを150アップ敵単体に(\d+)の物理ダメージ敵単体のクリティカルを受けた際のダメージを6％アップ$"=►Greatly boosts the user's P.ATK by $1 and P.CRIT by 150, deals $2 P.DMG to the enemy directly ahead, and increases the critical damage they take by 6%.
+// mimi:sk=sk_c561cbc10b1a:d93fd7067715644d
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを40アップドクロ親父を召喚するドクロ親父のＨＰを(\d+)回復$"=Cast time: 1.05s.\n►Moderately boosts the user's P.ATK by $1 and P.CRIT by 40.\n\nIf the user's Skull Daddy is allied:\n►Restores $2 HP to it.\n\nIf it is absent:\n►Summons Skull Daddy.
+// mimi:sk=sk_d475aeb3450c:d0f3bf3603e9b2a6
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウンドクロ親父が受ける物理ダメージを10％カットドクロ親父が受ける魔法ダメージを10％カット$"=Cast time: 1.05s.\n►Deals $1 P.DMG to the enemy directly ahead and slightly reduces their P.DEF by $2.\n\nIf the user's Skull Daddy is allied:\n►Reduces the physical and magic damage it takes by 10% each.

@@ -104,3 +104,15 @@
 // (global_master.db_20230330)
 トロピカルメイド=Tropical Maid
 トロピカルメイド+=Tropical Maid+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_ea6f36d1a9b9:9efb28fb4cc9ee07
+r:"^味方全体の物理・魔法攻撃力を(\d+)アップ味方全体の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Increases all allies' P.ATK and M.ATK by $1, P.DEF and M.DEF by $2, and restores $3 HP per second to them.\n► Deploys a physical/magic nullification barrier that absorbs $4 damage for all allies.
+// mimi:sk=sk_b3cf6b705e66:3e2b455ff2a41e66
+r:"^ぷちゴーレムを召喚する$"=Cast time: 0.85s.\n► Summons a Petit Golem in front of self to attack the frontmost enemy.
+// mimi:sk=sk_b86705f3d025:b48a92ea5d036c4e
+r:"^ぷちゴーレムを召喚する物理防御力を(\d+)アップさせるフィールドを展開する魔法防御力を(\d+)アップさせるフィールドを展開する$"=Cast time: 0.85s.\n► Summons a Petit Golem in front of self to attack the frontmost enemy.\n► Deploys fields around the frontmost ally that increase allies' P.DEF by $1 and M.DEF by $2.
+// mimi:sk=sk_c33e4ae68431:b3ce639e85db671c
+r:"^範囲内の味方の魔法防御力を(\d+)アップ範囲内の味方の物理・魔法攻撃力を(\d+)アップ範囲内の味方のＨＰを(\d+)回復(\d+)ダメージ分の魔法吸収バリアを展開する$"=Cast time: 0.92s.\n► Increases the M.DEF of allies within range of self by $1 and their P.ATK and M.ATK by $2.\n► Restores $3 HP to them and deploys a magic absorption barrier that absorbs $4 damage on them.
+// mimi:sk=sk_a919ba55c9df:fb8ffdbec42df2d1
+r:"^ぷちゴーレムのＨＰを(\d+)回復ぷちゴーレムを召喚する物理・魔法防御力を(\d+)アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する毎秒ＴＰを10回復するフィールドを展開する$"=Cast time: 0.85s.\n► If self's Petit Golem is present, restores $1 HP to it. Otherwise, summons a Petit Golem in front of self.\n► Deploys fields around self that increase allies' P.DEF and M.DEF by $2 and restore $3 HP and 10 TP per second.

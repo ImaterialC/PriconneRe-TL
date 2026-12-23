@@ -64,3 +64,9 @@
 // --- skill_data.name ---
 吹き荒ぶ颪=Raging Downburst
 吹き荒ぶ颪+=Raging Downburst+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_bd501facbce8:900554beac5a0917
+r:"^自分の物理攻撃力を(\d+)アップ敵単体の物理防御力を(\d+)ダウン49回ダメージを与えるたびに、自分のＴＰを1000回復$"=Cast time: 0.465s.\n►Moderately boosts the user's P.ATK by $1 and reduces the P.DEF of the enemy directly ahead by $2.\n►On first activation, grants the user a state that restores 1000 TP every time they deal damage 49 times.
+// mimi:sk=sk_1ad92f624369:dc85ae8ae53c238c
+r:"^自分の物理攻撃力を(\d+)アップ敵単体の物理防御力を(\d+)ダウン13回ダメージを与えるたびに、自分のＴＰを1000回復$"=Cast time: 0.465s.\n►Greatly boosts the user's P.ATK by $1 and greatly reduces the P.DEF of the enemy directly ahead by $2.\n►On first activation, grants the user a state that restores 1000 TP every time they deal damage 13 times.

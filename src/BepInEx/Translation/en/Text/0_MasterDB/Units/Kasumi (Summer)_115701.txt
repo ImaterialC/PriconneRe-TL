@@ -58,3 +58,13 @@
 // --- skill_data.name ---
 ミスティックサマー=Mystic Summer
 ミスティックサマー+=Mystic Summer+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8d5395a1e4cf:123ddbd9b95b2670
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の物理クリティカルを225ダウン敵単体の魔法クリティカルを225ダウン$"=►Deals $1 M.DMG to the enemy with the highest ATK, reduces their M.DEF by $2, and reduces their P.CRIT and M.CRIT by 225.
+// mimi:sk=sk_1fd0b5ac485e:011fe5c59861c30a
+r:"^敵単体の魔法防御力を(\d+)ダウンクリティカルを受けた際のダメージを12％アップ$"=Cast time: 0.94s.\n►Reduces the M.DEF of the enemy with the highest ATK by $1 and increases the critical damage they take by 12%.
+// mimi:sk=sk_48a36d1c0384:3cf7699ef3a5902c
+r:"^対象の味方の魔法攻撃力を(\d+)アップ対象の味方の魔法クリティカルを100アップ$"=Cast time: 0.94s.\n►Boosts M.ATK by $1 and M.CRIT by 100 for all allies except the user. The higher the user's M.ATK, the greater the M.ATK boost.
+// mimi:sk=sk_584e03d4297f:bc62e8b830b597cd
+r:"^敵単体の魔法防御力を(\d+)ダウンクリティカルを受けた際のダメージを16％アップ敵単体に(\d+)の魔法ダメージ$"=Cast time: 0.94s.\n►Reduces the M.DEF of the enemy with the highest ATK by $1, increases the critical damage they take by 16%, and deals $2 M.DMG. This skill always deals a critical hit.

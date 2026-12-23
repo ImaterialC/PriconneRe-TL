@@ -1,0 +1,13 @@
+// [mimi:managed] category=Units unit_id=135101 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_bd925871ce07:6df3915c71948709
+r:"^敵単体の物理防御力を(\d+)ダウンぐずぐずが４個未満の場合、敵単体に(\d+)の物理ダメージ自分のＨＰを(\d+)回復ぐずぐずが４個以上の場合、以下の効果が発動するぐずぐずを４個消費する範囲内の味方の物理攻撃力を(\d+)アップ敵単体に物理防御力を50無視する(\d+)の物理ダメージを２回与える$"=► Lower one enemy's P.DEF by $1.\n\nIf you have fewer than 4 Fuss stacks:\n► Deal $2 P.DMG to them.\n► Restore $3 of your HP.\n\nIf you have at least 4 Fuss stacks:\n► Consume 4 Fuss stacks.\n► Increase the P.ATK of allies in range by $4.\n► Deal $5 P.DMG to the enemy twice, ignoring 50 P.DEF. The damage increases and is guaranteed to be critical.
+// mimi:sk=sk_4db5e274ee4c:96dddfcc7248625a
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Lower their P.ATK and M.ATK by $2 and P.DEF by $3.\n► Increase the P.ATK of allies in range by $4.
+// mimi:sk=sk_47d8cd73103a:7da1a498ca7da767
+r:"^敵全体を挑発する自分が受ける物理ダメージを15％カット自分が受ける魔法ダメージを15％カット物理攻撃力を(\d+)アップさせるフィールドを展開する物理防御力を(\d+)アップさせるフィールドを展開する魔法防御力を(\d+)アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する毎秒ＴＰを10回復するフィールドを展開する$"=Cast time: 1.05s.\n► Taunt all enemies.\n► Reduce your physical and magic damage taken by 15%.\n► Deploy a field that increases the P.ATK of allies in range by $1, P.DEF by $2, M.DEF by $3, and restores $4 HP and 10 TP every second.
+// mimi:sk=sk_474a661562fa:caac79512967c2c0
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン敵単体の被クリダメを3％アップ範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Lower their P.ATK and M.ATK by $2 and P.DEF by $3.\n► Increase their damage taken from critical hits by 3%.\n► Increase the P.ATK of allies in range by $4.
+// mimi:sk=sk_ebafc8038c70:c18c86acd3a4ff18
+r:"^攻撃を受けた時、自分にぐずぐずを１個付与する$"=Cast time: 1.05s.\n► Whenever an enemy attacks you, grant yourself 1 Fuss stack (max 8).

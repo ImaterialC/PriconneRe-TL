@@ -27,11 +27,11 @@
 スヤスヤ…\nキミがいると、気持ちいい…\nいい夢見られそう…=*mumble* Feels nice when you're here... Good dreams tonight...
 なんだか、いい夢\n見てた気がする\nキミと一緒に…\nえへへ、予知夢だったらいいな=I think I must've had a good dream. You were there. Maybe I saw our future? Hee hee.
 お誕生日のお祝いに、\nハツネ膝枕をプレゼント！\n寝心地いいよ～☆\nん～なんだか私も眠く…すやぁ～=I can't think of a better present than letting you sleep on my super comfy lap! ☆ Hm? Weird. I'm feeling bit tired myse— Zzz...
-いっくよー☆　きらーん☆\nきっらきらのお星さま、\nみ～んなにプレゼントだよ☆=Here I go! ☆ Sha-shing! ☆\nI'm giving a gift to the world\nof twinkling stars galore! ☆
-今日のハツネちゃんは\n絶好調なのだ！\nキミと一緒なら、\n何でもできちゃう気がするよ☆=Today, I'm feeling more full of energy than ever!\nWhen I'm with you, it feels like I can do just about anything! ☆
-それー！　ハツネちゃんの\nスターライト☆ショーだよ～！\nキミには一番の特等席で\n見せてあげちゃうね☆=Watch this! It's Hatsune's\nspecial Starlight Show!\nI want you to see it from the\nbest seats in the house! ☆
-それ！　きらーん☆\nキレイだからって、\n星ばかり見てちゃダメだからね☆=Take this! Sha-shing! ☆\nI know they're pretty,\nbut you can't give the stars\nall your attention, OK? ☆
-見て見て☆\nハツネちゃんのとっておき\nキミだけに見せちゃうぞ☆=Check this out! ☆\nI wanna show you something\nI've never shown anyone\nelse before! ☆
+いっくよー☆　きらーん☆\nきっらきらのお星さま、\nみ～んなにプレゼントだよ☆=Here I go! ☆ Sha-shing! ☆ I'm giving a gift to the world of twinkling stars galore! ☆
+今日のハツネちゃんは\n絶好調なのだ！\nキミと一緒なら、\n何でもできちゃう気がするよ☆=Today, I'm feeling more full of energy than ever! When I'm with you, it feels like I can do just about anything! ☆
+それー！　ハツネちゃんの\nスターライト☆ショーだよ～！\nキミには一番の特等席で\n見せてあげちゃうね☆=Watch this! It's Hatsune's special Starlight Show! I want you to see it from the best seats in the house! ☆
+それ！　きらーん☆\nキレイだからって、\n星ばかり見てちゃダメだからね☆=Take this! Sha-shing! ☆ I know they're pretty, but you can't give the stars all your attention, OK? ☆
+見て見て☆\nハツネちゃんのとっておき\nキミだけに見せちゃうぞ☆=Check this out! ☆ I wanna show you something I've never shown anyone else before! ☆
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -120,3 +120,13 @@
 // (global_master.db_20230330)
 ハピネス☆エナジー=Happy☆Energy
 ハピネス☆エナジー+=Happy☆Energy+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_1c5b92c95dbb:35cbf507aca8ee2c
+r:"^物理攻撃をする敵に(\d+)の魔法ダメージ敵全体に(\d+)の魔法ダメージ$"=► Deals $1 M.DMG to enemies who use physical attacks.\n► Deals $2 M.DMG to all enemies.
+// mimi:sk=sk_f5daa57212af:59faa8c0e4f91c08
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を一定時間行動不能にする範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.4s.\n► Deals $1 M.DMG to the enemy with the highest P.ATK and stuns them.\n► Deals $2 M.DMG to enemies within range of that target.
+// mimi:sk=sk_d61e99782a71:c771942126ea098a
+r:"^物理攻撃をする敵に(\d+)の魔法ダメージ物理攻撃をする敵の魔法防御力を(\d+)ダウン物理攻撃をする敵を一定時間行動不能にする敵全体に(\d+)の魔法ダメージ魔法攻撃をする敵がいない場合、敵全体に(\d+)の魔法ダメージ$"=► Deals $1 M.DMG to enemies who use physical attacks, reduces their M.DEF by $2, and stuns them.\n► Deals $3 M.DMG to all enemies.\n\nIf no enemies use magic attacks:\n► Deals $4 M.DMG to all enemies.
+// mimi:sk=sk_bdde945c331e:36034674c357b671
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン魔法攻撃をする敵がいない場合、以下の効果が発動敵全体に(\d+)の魔法ダメージ敵全体の物理攻撃力を(\d+)ダウン自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.4s.\n► Deals $1 M.DMG to enemies within range of the enemy with the highest P.ATK and reduces their M.DEF by $2.\n\nIf no enemies use magic attacks:\n► Deals $3 M.DMG to all enemies and reduces their P.ATK by $4.\n► Increases own M.ATK by $5 and restores 300 TP to self.

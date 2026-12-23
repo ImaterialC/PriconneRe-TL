@@ -76,3 +76,13 @@
 // --- skill_data.name ---
 サマー・パナシェ=Summer Panaché
 サマー・パナシェ+=Summer Panaché+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a2659dff7c4f:1bde338d554033d0
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ自分のＨＰを(\d+)回復(\d+)ダメージ分の魔法無効バリアを展開する$"=►Greatly boosts the user's P.ATK by $1, deals $2 P.DMG to the enemy directly ahead, restores $3 HP to the user, and deploys a magic nullification barrier of $4 damage for allies in a range centered on the user.
+// mimi:sk=sk_dce054ea22c8:70e7ce52fc420cd4
+r:"^範囲内の味方の魔法防御力を(\d+)アップ自分のＴＰを100回復$"=Cast time: 1.05s.\n►Moderately boosts M.DEF by $1 for allies in a range centered on the user and restores 100 TP to the user.
+// mimi:sk=sk_81b3061eea60:3b1d8e57aa4b9798
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 0.795s.\n►Deals $1 P.DMG to the enemy directly ahead and greatly boosts P.ATK by $2 for allies in a range centered on the user.
+// mimi:sk=sk_52608afa9f26:bd6cf3871df30b67
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ敵単体の魔法攻撃力を(\d+)ダウン自分のＴＰを200回復$"=Cast time: 1.05s.\n►Greatly boosts P.ATK by $1 and moderately boosts M.DEF by $2 for allies in a range centered on the user, massively reduces the M.ATK of the enemy directly ahead by $3, and restores 200 TP to the user.

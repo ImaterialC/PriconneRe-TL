@@ -50,3 +50,13 @@
 // --- skill_data.name ---
 ハードコアオーダー=Hardcore Order
 ハードコアオーダー+=Hardcore Order+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_435119744bc1:37b7ab2a43aa5d49
+r:"^敵単体に(\d+)の物理ダメージ味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを125アップ$"=► Deal $1 P.DMG to one enemy.\n► Increase all allies' P.ATK by $2.\n► Increase all allies' P.CRIT by 125.
+// mimi:sk=sk_fe077d6d5fe1:52515da461c11350
+r:"^味方全体の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ$"=Cast time: 0.66s.\n► Increase all allies' P.ATK by $1.\n► Deal $2 P.DMG to one enemy.
+// mimi:sk=sk_4bcd474e8e72:a680047c8b28d28a
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを85アップ味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ自分のＴＰを300回復自分以外の味方全員のＴＰを80回復$"=Cast time: 0.66s.\n► Increase all allies' P.ATK by $1.\n► Increase their P.CRIT by 85.\n► Increase their P.DEF by $2.\n► Increase their M.DEF by $3.\n► Restore 300 of your TP.\n► Restore 80 TP to all other allies.
+// mimi:sk=sk_11e270bce1f3:94651a6c53d1417d
+r:"^味方全体の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ味方全体の物理攻撃クリティカル時のダメージを1％アップ$"=Cast time: 0.66s.\n► Increase all allies' P.ATK by $1.\n► Deal $2 P.DMG to one enemy.\n► Increase all allies' physical critical damage by 1%.

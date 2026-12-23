@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=138901 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e347b21bb606:d111392db71f700b
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分にブラックうさ耳を付与する$"=► Deal $1 P.DMG to one enemy.\n► Deal $2 P.DMG to the enemy.\n► Grant self Black Rabbit Ears.
+// mimi:sk=sk_c0bb1509a620:359bff64cee36f7b
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分のＴＰを150回復$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Deal $2 P.DMG to the enemy.\n► Restore 150 TP to self.
+// mimi:sk=sk_4e494b76c08b:87f74fc56a1ecee3
+r:"^自分の物理攻撃力を現在値の40％ダウン自分の物理クリダメを100％アップ敵全体を一定時間行動不能にする自分のＴＰを1000回復自分以外の味方全体のＴＰを100回復初使用時、クリティカルでダメージを与えるたびに敵単体に最大50万の物理割合ダメージを与える状態になる$"=Cast time: 1.05s.\n► Reduce self's current P.ATK by 40%.\n► Increase self's physical critical damage by 100%.\n► Disable all enemies for a time.\n► Restore 1000 TP to self.\n► Restore 100 TP to all other allies.\n\nOn first use:\n► Enter a state that deals up to 500000 physical percentage damage to one enemy whenever self deals a critical hit.

@@ -10,10 +10,10 @@
 クマクマサファリドレス=Bear Bear Safari Dress
 
 // --- unit_comments.description ---
-『いいかげん荷物が多いのによ\nすまねぇな、俺まで担がせて』\nぷうきちは荷物じゃないよ？\nぷうきちはぷうきちだもん♪='Sorry to make you carry me, even though you've already got so much luggage.'\nPuukichi isn't luggage, okay?\nPuukichi is Puukichi♪
-見て見てお兄ちゃん！\n旅のしおりを作ったの♪\nえ？　絵しか描いてないよって？\nいいの～こういうのは気分なの～=Look, look, Onii-chan!\nI made a travel itinerary♪\nHuh? You say it's all just pictures?\nThat's okay~ It's the thought that counts~
+『いいかげん荷物が多いのによ\nすまねぇな、俺まで担がせて』\nぷうきちは荷物じゃないよ？\nぷうきちはぷうきちだもん♪='Sorry to make you carry me, even though you've already got so much luggage.' Puukichi isn't luggage, okay? Puukichi is Puukichi♪
+見て見てお兄ちゃん！\n旅のしおりを作ったの♪\nえ？　絵しか描いてないよって？\nいいの～こういうのは気分なの～=Look, look, Onii-chan! I made a travel itinerary♪ Huh? You say it's all just pictures? That's okay~ It's the thought that counts~
 地図をグルグル回すのはね\n方向音痴の証拠なんだって\nってことは、私もお兄ちゃんも\n方向音痴で…おそろいだね～♪=I heard that spinning a map around is a sign you have no sense of direction. So that means Onii-chan and I both get lost... We're just alike~♪
-じゃ～ん、旅のお洋服だよ♪\n『おお…完璧装備じゃねぇか！\n何が起きても大丈夫だな』\n…でもお兄ちゃんは側にいてね？=Ta-da! These are my travel clothes♪\n'Wow... You're fully equipped!\nYou can handle anything now.'\n...But Onii-chan, stay by my side, okay?
+じゃ～ん、旅のお洋服だよ♪\n『おお…完璧装備じゃねぇか！\n何が起きても大丈夫だな』\n…でもお兄ちゃんは側にいてね？=Ta-da! These are my travel clothes♪ 'Wow... You're fully equipped! You can handle anything now.' ...But Onii-chan, stay by my side, okay?
 私の冒険に終わりはないの\nお兄ちゃんとぷうきちと\nどこまでもどこまでもずーっと\n一緒に進むんだもん♪=My adventures will never end. Onii-chan, Puukichi, and I will keep going together, forever and ever♪
 近道より、遠回りがしたいな～\nだってせっかくのお兄ちゃんと\n一緒の冒険なんだもん♪\nね、あっちにも行ってみようよ！=I'd rather take the long way than a shortcut~ This is an adventure with Onii-chan, after all♪ Hey, let's go over there, too!
 海のむこうには何があるのかな？\n空のむこうは？　…お兄ちゃんも\n知らないんだ。…じゃあじゃあ、\n想像で言い合いっこしよ？=I wonder what's across the sea? What about beyond the sky? ...Onii-chan doesn't know, either. ...Then let's take turns imagining what might be there!
@@ -69,3 +69,11 @@
 // --- skill_data.name ---
 ブレイブフルジャーニー=Braveful Journey
 ブレイブフルジャーニー+=Braveful Journey+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8776385ff2ed:30e19a641d76ce59
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ$"=►Deals $1 P.DMG to enemies in front and massively boosts P.ATK by $2 for allies in a range centered on the user.
+// mimi:sk=sk_47b7b4b239af:c4db5003aa093758
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを80アップ$"=Cast time: 0.59s.\n►Greatly boosts P.ATK by $1 and P.CRIT by 80 for allies in a range centered on the user.
+// mimi:sk=sk_530df7494fd5:d1a2d5acef2d5059
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを120アップ$"=Cast time: 0.75s.\n►Deals $1 P.DMG to enemies in front and massively boosts P.ATK by $2 and greatly boosts P.CRIT by 120 for allies in a range centered on the user.

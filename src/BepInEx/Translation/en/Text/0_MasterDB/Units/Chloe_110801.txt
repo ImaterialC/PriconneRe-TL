@@ -12,13 +12,13 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-いいけど、\nなんかガッコーとかだと\nうち謎に恐がられてンだよね\nあんたは違うみたいだけどさ=You know what's weird?\nAround school, a lotta people seem to think I'm scary. At least you're not like that, I guess.
-ちょっと小耳に挟んだんだけど、\nあんたお金食べようとしたこと\nあんだって？　ウケる\nアレあんま美味しくないよね=So I heard this dumb rumor\nthe other day that you tried to\neat money. Hilarious, right?\nThat stuff's not even tasty.
-いらっしゃいませぇ～！\n…や、なんかバイト先で愛想よく\nしろとか言われて。はーマジだる=How can I help you today~?!\n...Uh, yeah. The manager at my job told me I gotta act cheerful. Ugh, what a drag.
-なんてーか、あんたのバイブス\nわりと悪くないんじゃない\n知んないけど=So, like, uh.\nThe vibes you're giving off?\nThey're not all that bad.\nI guess.
-うわ、きも…\n何カッコつけてんの\n不覚にも一瞬キュンって\n来ちゃったじゃん…うち、きもっ=Ew, gross...\nWas that you trying to act cool?\nMy heart skipped a literal beat for a second. I'm creeping myself out.
-夜っていいよね。なんてゆか…\n色々見えすぎないカンジとか\n言えないこと言えちゃうノリとか\nあと…なんかカッコいいじゃん=Night? I like the night. It kinda... gives you a bit more privacy.\nLets you say stuff you normally wouldn't. And... y'know, it's cool.
-何。あんたまた道に迷ってんの\nしゃーないなー、送ってくよ\nいや、礼とかいいって、べつに\nなんかそんな気分なんだよね=Really. You're actually lost again? Fine, I'll walk you where you're going. Uh, no, don't thank me.\nI needed the fresh air anyway.
+いいけど、\nなんかガッコーとかだと\nうち謎に恐がられてンだよね\nあんたは違うみたいだけどさ=You know what's weird? Around school, a lotta people seem to think I'm scary. At least you're not like that, I guess.
+ちょっと小耳に挟んだんだけど、\nあんたお金食べようとしたこと\nあんだって？　ウケる\nアレあんま美味しくないよね=So I heard this dumb rumor the other day that you tried to eat money. Hilarious, right? That stuff's not even tasty.
+いらっしゃいませぇ～！\n…や、なんかバイト先で愛想よく\nしろとか言われて。はーマジだる=How can I help you today~?! ...Uh, yeah. The manager at my job told me I gotta act cheerful. Ugh, what a drag.
+なんてーか、あんたのバイブス\nわりと悪くないんじゃない\n知んないけど=So, like, uh. The vibes you're giving off? They're not all that bad. I guess.
+うわ、きも…\n何カッコつけてんの\n不覚にも一瞬キュンって\n来ちゃったじゃん…うち、きもっ=Ew, gross... Was that you trying to act cool? My heart skipped a literal beat for a second. I'm creeping myself out.
+夜っていいよね。なんてゆか…\n色々見えすぎないカンジとか\n言えないこと言えちゃうノリとか\nあと…なんかカッコいいじゃん=Night? I like the night. It kinda... gives you a bit more privacy. Lets you say stuff you normally wouldn't. And... y'know, it's cool.
+何。あんたまた道に迷ってんの\nしゃーないなー、送ってくよ\nいや、礼とかいいって、べつに\nなんかそんな気分なんだよね=Really. You're actually lost again? Fine, I'll walk you where you're going. Uh, no, don't thank me. I needed the fresh air anyway.
 夜に佇むミステリアスな少女…\nどーよコレ。カンジ出てない？\nただの夜勤休憩中なんだけどさ\nいいの、こういうのは気分だから=A mysterious girl lurking in a dark alley... How's that for a vibe, huh? Like, I'm just here for work, but still. It's all about the feeling.
 あのさ。あんたのことだから\nべつに意味とか無いンだろうけど\n無言で人のカオ見んのやめて\nなんか謎にモジついて来るから=Uh, listen. I know you don't mean anything by it, but do you gotta keep staring at my face? 'Cause it gives me the weirdest feeling.
 あんたが？　送ってくれんの？\n何ソレ、誰が誰に言ってんのよ\n夜道は危ないって？　ウケる\nちょっとカッコいいじゃん=You? Walk me home? Now that's a reversal and a half. The streets aren't safe at night? Hah. When'd you learn to sound so cool.
@@ -75,3 +75,7 @@
 // (global_master.db_20230330)
 更け征く夜=Deepening Night
 更け征く夜+=Deepening Night+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_3753154e178e:a7d802398c1e61ae
+r:"^攻撃が当たるたびに畏縮を付与する状態になる自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.73s.\n► Make the user inflict 1 stack of Dread (max 66) on an enemy whenever their attack hits it.\n► Increase the user's P.ATK by $1.

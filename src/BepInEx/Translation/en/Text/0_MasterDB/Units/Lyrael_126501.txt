@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=126501 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_dc2b16445dfd:6281b690357cdb32
+r:"^敵単体に(\d+)の魔法ダメージ界雷中、敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン$"=►Deals $1 M.DMG to the enemy directly ahead and slightly reduces their M.DEF by $3.\n\nWhile World Thunder is active:\n►Deals $2 M.DMG instead.
+// mimi:sk=sk_1d5ca8bfdd65:061484481a9ad8ee
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ界雷中、範囲内の味方の魔法攻撃力を(\d+)アップ敵単体に(\d+)の魔法ダメージ界雷中、敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン$"=Cast time: 0.66s.\n►Greatly boosts M.ATK by $1 for allies in a range centered on the user, deals $3 M.DMG to the enemy directly ahead, and slightly reduces their M.DEF by $5.\n\nWhile World Thunder is active:\n►Boosts M.ATK by $2 and deals $4 M.DMG instead.
+// mimi:sk=sk_793cef38c20e:54949b3768e11e9e
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ界雷中、範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法攻撃クリティカル時のダメージを10％アップ界雷中、範囲内の味方の魔法攻撃クリティカル時のダメージを20％アップ$"=Cast time: 0.66s.\n►Greatly boosts M.ATK by $1 and slightly boosts M.CRIT DMG by 10% for allies in a range centered on the user.\n\nWhile World Thunder is active:\n►Boosts M.ATK by $2 and M.CRIT DMG by 20% instead.
+// mimi:sk=sk_0d9ab584f985:6bc2f203d3939669
+r:"^環境を界雷にする敵味方が与える魔法ダメージを10％アップ物理攻撃をする敵味方が行動する度に最大99999の割合ダメージを与える$"=►Activates the World Thunder environment for enemies and allies. Increases magic damage dealt by 10%. Whenever a character who deals physical damage acts, they take damage proportional to their max HP, up to 99,999.

@@ -90,3 +90,11 @@
 // --- skill_data.name ---
 セイント・オブリージュ=Saint Oblige
 セイント・オブリージュ+=Saint Oblige+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_049544920b96:48322f340122fc7b
+r:"^ステータスアップ効果を受けるたびに聖夜の煌きを付与する状態になる自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを100アップ自分のＴＰ上昇を10アップ$"=Cast time: 0.4s.\n► Grant the user 1 Christmas Sparkle (max 25) whenever they receive a stat buff.\n► Increase the user's P.ATK by $1, P.CRIT by 100, and TP Boost by 10 for 30s.
+// mimi:sk=sk_0e694b1f082c:c791f913dea62cff
+r:"^ステータスアップ効果を受けるたびに聖夜の煌きを付与する状態になる自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを150アップ味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ自分のＴＰ上昇を15アップ$"=Cast time: 0.4s.\n► Grant the user 1 Christmas Sparkle (max 50) whenever they receive a stat buff.\n► Increase the user's P.ATK by $1, P.CRIT by 150, and TP Boost by 15 for 180s.\n► Increase all allies' P.ATK by $2 and P.CRIT by 100 for 180s.
+// mimi:sk=sk_9c908200eac2:2c90fb507fc82507
+r:"^聖夜の煌きを10消費する敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰを1000回復$"=Cast time: 0.4s.\n► Consume 10 Christmas Sparkles and deal $1 and $2 P.DMG to one enemy.\n► Increase the user's P.ATK by $3 for 180s and restore 1,000 TP to them.\n\nIf the user has 20 or fewer Christmas Sparkles afterward:\n► Revert their action pattern.

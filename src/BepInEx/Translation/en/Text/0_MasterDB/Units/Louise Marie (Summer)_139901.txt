@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=139901 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_abfd3ea0cb22:8d7ec2216e572bbf
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリダメを8％アップ敵単体に(\d+)の魔法ダメージ５回目以降発動時、敵単体に(\d+)の魔法ダメージ$"=► Increase all allies' M.ATK by $1.\n► Increase all allies' magic critical damage by 8%.\n► Deal $2 M.DMG to one enemy.\n\nFrom the fifth activation onward:\n► Deal $3 M.DMG to the enemy.
+// mimi:sk=sk_489f7bcb3f60:1d32ce2deef8e735
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリダメを8％アップ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン５回目以降発動時、敵単体に(\d+)の魔法ダメージ$"=Cast time: 0.59s.\n► Increase all allies' M.ATK by $1.\n► Increase all allies' magic critical damage by 8%.\n► Deal $2 M.DMG to one enemy.\n► Reduce the enemy's M.DEF by $3.\n\nFrom the fifth activation onward:\n► Deal $4 M.DMG to the enemy.
+// mimi:sk=sk_3ca9276ec678:73a88e76f02ec655
+r:"^味方全体の物理・魔法防御力を(\d+)アップ(\d+)ダメージ分の物理魔法無効バリアを展開する味方全体に調和状態を付与する味方全体のＨＰを(\d+)回復味方全体のＴＰを100回復３回目以降発動時、毎秒ＨＰを(\d+)回復する$"=Cast time: 0.59s.\n► Increase all allies' P.DEF and M.DEF by $1.\n► Deploy a physical and magic damage nullification barrier of $2.\n► Grant all allies Harmony.\n► Restore $3 HP and 100 TP to all allies.\n\nFrom the third activation onward:\n► Restore $4 HP every second.

@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 スクールデイズシャイネス=School Days Shyness
 スクールデイズシャイネス+=School Days Shyness+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_850ec3ad722e:b25da151edd3e94f
+r:"^対象の味方の魔法攻撃力を(\d+)アップ対象の味方の魔法クリティカルを150アップ敵単体に(\d+)の魔法ダメージ$"=►Massively boosts the M.ATK of allies who deal magic damage by $1 and greatly boosts their M.CRIT by 150, then deals $2 M.DMG to the farthest enemy.
+// mimi:sk=sk_49be3080a029:1f9a85ac9a2a4009
+r:"^対象の味方の魔法攻撃力を(\d+)アップ対象の味方の行動速度60％アップ$"=Cast time: 0.59s.\n►Massively boosts the M.ATK of allies who deal magic damage by $1 and greatly boosts their action speed by 60%.
+// mimi:sk=sk_51d40b53e093:4c611ac82b6d2e11
+r:"^範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ範囲内の味方のＴＰを70回復$"=Cast time: 0.59s.\n►Moderately boosts P.DEF by $1 and M.DEF by $2 and restores 70 TP for allies in a range centered on the farthest ally.
+// mimi:sk=sk_979c45c152a6:ac10248aeda436c4
+r:"^対象の味方の魔法攻撃力を(\d+)アップ対象の味方の魔法クリティカルを120アップ対象の味方の行動速度60％アップ$"=Cast time: 0.59s.\n►Massively boosts the M.ATK of allies who deal magic damage by $1 and greatly boosts their M.CRIT by 120 and action speed by 60%.

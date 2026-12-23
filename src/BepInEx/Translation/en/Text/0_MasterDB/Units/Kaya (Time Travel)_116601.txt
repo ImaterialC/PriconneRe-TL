@@ -70,3 +70,11 @@
 // --- skill_data.name ---
 フルバーストドラゴン=Full-Burst Dragon
 フルバーストドラゴン+=Full-Burst Dragon+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_ded35e353fbe:aec605caa899867e
+r:"^敵単体に(\d+)の物理ダメージ自分の行動速度400％アップ自分のＴＰ上昇を15アップ$"=►Deals $1 P.DMG to the enemy directly ahead.\n►Massively boosts the user's action speed by 400% and slightly boosts their TP Boost by 15.
+// mimi:sk=sk_6b1f7e75c47e:3ab6bd87f9ddd000
+r:"^自分の物理攻撃力を(\d+)アップ行動速度アップ状態の場合、自分のＴＰを(\d+)回復行動速度アップ状態でない場合、自分の行動速度150％アップ$"=Cast time: 0.625s.\n►Greatly boosts the user's P.ATK by $1.\n\nIf the user's action speed is already boosted:\n►Restores $2 TP to the user.\n\nIf the user's action speed is not boosted:\n►Massively boosts their action speed by 150%.
+// mimi:sk=sk_55b72102f983:aa0582d290f4a7f9
+r:"^敵単体に(\d+)の物理ダメージ行動速度アップ状態の場合、敵単体に(\d+)の物理ダメージ行動速度アップ状態の場合、自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.295s.\n►Deals $1 P.DMG to the enemy directly ahead.\n\nIf the user's action speed is boosted:\n►Deals an additional $2 P.DMG to the enemy directly ahead and greatly boosts the user's P.ATK by $3.

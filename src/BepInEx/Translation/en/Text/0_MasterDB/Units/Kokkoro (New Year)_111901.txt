@@ -20,16 +20,16 @@
 // (global_master.db_20230330)
 主さま、新年あけまして\nおめでとうございます\n今年も主さまと一緒に\n歩めることを幸せに思います=My lord, I wish you a wonderful new year. It brings me joy to be able to accompany you through its joys and hardships alike.
 まだまだ寒い日が続きますね\n主さま、お手手を繋ぎ\n暖めあって歩くといたしましょう\nぎゅっと握ってくださいまし=The cold weather may continue for some time. Let us hold hands to share a little warmth, my lord. Try to hold mine nice and tightly.
-たまの里帰りもいいものですが\n主さまと離れるのは心細いです\n次の里帰りは一緒に、というのは\n欲張りでしょうか…？=While I enjoy visiting my home,\nit pains me to leave your side, my lord. Would it be too much to ask you to accompany me next time?
+たまの里帰りもいいものですが\n主さまと離れるのは心細いです\n次の里帰りは一緒に、というのは\n欲張りでしょうか…？=While I enjoy visiting my home, it pains me to leave your side, my lord. Would it be too much to ask you to accompany me next time?
 甘酒には疲労回復の効果が\nあるとのことです。お疲れの際は\nわたくしがいつでもフーフーして\n飲ませて差し上げます=The New Year's drink of amazake is said to heal fatigue. If you ever feel tired, I will blow on a cup so that you may drink it comfortably.
 主さまにお仕えするという至高の\n初夢を見ることができました\n主さまの初夢にも、わたくしが\n出ていたならいいのですが…=I had a lucky first dream of the year in which I was serving you, my lord. It would make me happy if I appeared in yours as well...
-一つ一つの動きに、主さまへの\n想いを込めております\n拙い舞ではございますが\n見守っていてくださいまし=Each motion of this dance expresses my feelings for you,\nmy lord. I am an amateur in this art, but I hope you will watch me.
+一つ一つの動きに、主さまへの\n想いを込めております\n拙い舞ではございますが\n見守っていてくださいまし=Each motion of this dance expresses my feelings for you, my lord. I am an amateur in this art, but I hope you will watch me.
 わたくしの想いに反応して\n精霊たちも楽しそうに\n舞っておりますね。主さまも\nお楽しみいただけておりますか？=I see the spirits are dancing happily in response to the feelings I expressed. Did you also enjoy the performance, my lord?
-風情のある舞台で主さまと\n二人きりで過ごせる…\nわたくしにとって最高の\nお年玉でございます=Spending a private moment\nwith my lord upon this beautiful stage... I could not ask for a more wonderful New Year's gift.
+風情のある舞台で主さまと\n二人きりで過ごせる…\nわたくしにとって最高の\nお年玉でございます=Spending a private moment with my lord upon this beautiful stage... I could not ask for a more wonderful New Year's gift.
 今年の抱負でございますか？\nそれはもちろんこれまで通り…\nいえ、これまで以上に主さまを\nお導きすることでございます=My New Year's resolution, you ask? Naturally, I am resolved to guide my lord just as faithfully... no, more so than ever before.
 主さまを想って舞っていると\n心も体も暖かくなります\nこの熱を主さまと分け合うことが\nできればいいのに…=When I dance while thinking of you, my lord, it warms my heart and body alike. I only wish that I could share this warmth with you.
-お誕生日おめでとうございます\nもし…もし主さまがよろしければ\n二人きりで過ごすことを\nお許しいただきたく…=Happy birthday to you, my lord.\nIf... if I may be so presumptuous,\nI would be honored if we could spend this special day together...
-今日は主さまにとって\nおめでたい一日。祝いの舞を\n奉納させてくださいまし\n心からの祝福をお贈りいたします=Today is an auspicious day for you, my lord. Please allow me to celebrate it through this dance.\nI wish you all the joy in the world.
+お誕生日おめでとうございます\nもし…もし主さまがよろしければ\n二人きりで過ごすことを\nお許しいただきたく…=Happy birthday to you, my lord. If... if I may be so presumptuous, I would be honored if we could spend this special day together...
+今日は主さまにとって\nおめでたい一日。祝いの舞を\n奉納させてくださいまし\n心からの祝福をお贈りいたします=Today is an auspicious day for you, my lord. Please allow me to celebrate it through this dance. I wish you all the joy in the world.
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -89,3 +89,17 @@
 // (global_master.db_20230330)
 祝福の新風=Auspicious Wind
 祝福の新風+=Ausipicious Wind+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a015d384d53c:e531f6e57527e428
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリダメを6％アップ自分のＨＰを(\d+)回復味方全体のＨＰを(\d+)回復毎秒ＨＰを(\d+)回復する(\d+)ダメージ分の物理吸収バリアを展開する(\d+)ダメージ分の魔法吸収バリアを展開する敵全体の物理防御力を(\d+)ダウン$"=► Increase all allies' P.ATK by $1 and P.CRIT damage by 6% for 18s.\n► Restore $2 HP to the user and $3 HP to all allies.\n► Restore $4 HP per second to all allies for 10.5s and deploy physical and magic absorption barriers that absorb $5 and $6 damage respectively.\n► Reduce all enemies' P.DEF by $7 for 18s.
+// mimi:sk=sk_9f7070cb4228:99f01256df60a568
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する敵全体を挑発する$"=Cast time: 0.375s.\n► Deploy a physical and magic absorption barrier that absorbs $1 damage for the user and taunt all enemies.
+// mimi:sk=sk_e1cf9b4afc6c:f361b249b284e1e4
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ味方単体の物理クリダメを30％アップ$"=Cast time: 0.715s.\n► Increase the P.ATK of the ally with the highest P.ATK by $1, P.CRIT by 100, and P.CRIT damage by 30% for 12s.
+// mimi:sk=sk_852b2a6610aa:8f6bcd24ff565452
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する味方全体の物理攻撃力を(\d+)アップ味方全体の物理・魔法防御力を(\d+)アップ敵全体を挑発する$"=Cast time: 0.375s.\n► Deploy a physical and magic absorption barrier that absorbs $1 damage for all allies.\n► Increase all allies' P.ATK by $2, P.DEF and M.DEF by $3 for 12s, and taunt all enemies.
+// mimi:sk=sk_146f2ab6c600:357c9a23c9ba3572
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ味方単体の物理クリダメを30％アップバリアが展開されている味方のＴＰを100回復$"=Cast time: 0.715s.\n► Increase the P.ATK of the ally with the highest P.ATK by $1, P.CRIT by 100, and P.CRIT damage by 30% for 12s.\n► Restore 100 TP to allies with a barrier active.
+// mimi:sk=sk_2ac19ed44591:4a655f22b44d88bf
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する味方全体の物理攻撃力を(\d+)アップ敵全体を挑発する$"=Cast time: 0.375s.\n► Deploy a physical and magic absorption barrier that absorbs $1 damage for the user.\n► Increase all allies' P.ATK by $2 for 12s and taunt all enemies.

@@ -37,7 +37,7 @@
 オラのギャグ、おもしろいべか？\nなんつってもあんちゃんは、\nオラの初めてのファンだ\nきっとオラたち波長が合うだよ！=Ain't my jokes a lark? Yer my first fan 'n all, so we must think alike!
 な、なあ…あんちゃんのこと\n相方って呼んでもいいべか？\nそれがダメなら婿さんに…\nあ、逆だ！　こっぱずかしー！=C-can I call ya my pardner, pal? Or if not, my hubby? Whoops! Other way around!
 ひょうたん、常備してっか？\nなにキョトンとしてんだべ？\n今日誕生日のあんちゃんのための\nギャグだべ！　おめでとう～♪=Better give ya a wide "berth" today! ...C'mon, why the blank face? That was a special birthday joke I thought up just for you!
-ハッピーバースデーだべ！\n今日はあんちゃんのためだけに\n渾身ネタを、飛ばーすでー！\nいっぱい笑ってほしいべよ♪=Happy birthday to ya! I reckon this "presents" an opportunity for me to "cake" you with gags!\nYou knew it was in the "cards"!
+ハッピーバースデーだべ！\n今日はあんちゃんのためだけに\n渾身ネタを、飛ばーすでー！\nいっぱい笑ってほしいべよ♪=Happy birthday to ya! I reckon this "presents" an opportunity for me to "cake" you with gags! You knew it was in the "cards"!
 
 // --- room_unit_comments.description ---
 オラとあんちゃんは\nボケもツッコミも\nあうんの呼吸だべ♪=An-chan and I work together like we can read each other's minds, whether I'm the straight man or the funny one♪
@@ -126,3 +126,11 @@
 // (global_master.db_20230330)
 つかみの鉄板ネタ=Opening One-Liner
 つかみの鉄板ネタ+=Opening One-Liner+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8b1e92418b01:a0c5c083a45e6258
+r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする範囲内の敵に(\d+)の物理ダメージ範囲内の敵を混乱させる$"=► Deals $1 P.DMG to the frontmost enemy, stuns them, and knocks them far back.\n► Deals $2 P.DMG to enemies within range of that enemy and confuses them.
+// mimi:sk=sk_5ad1a92cc257:86185336eceb6da2
+r:"^敵単体に(\d+)の物理ダメージ敵単体を混乱させる$"=Cast time: 1.4s.\n► Deals $1 P.DMG to the frontmost enemy, confuses them, and knocks them far back.
+// mimi:sk=sk_c198e53e0e29:d84a3b0fc37c007a
+r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.4s.\n► Deals $1 P.DMG to the frontmost enemy and stuns them.\n► Increases own P.ATK by $2.

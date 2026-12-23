@@ -83,3 +83,13 @@
 // --- skill_data.name ---
 お洗濯マイスター=Laundry Meister
 お洗濯マイスター+=Laundry Meister+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f86978c246f2:878ee66b26a8addc
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを100アップ範囲内の味方の魔法クリダメを10％アップ範囲内の味方のＨＰを(\d+)回復毎秒ＨＰを(\d+)回復するフィールドを展開する$"=► Increase the M.ATK of allies in range by $1.\n► Increase the M.CRIT of allies in range by 100.\n► Increase the magic critical damage of allies in range by 10%.\n► Restore $2 of the HP of allies in range.\n► Deploy a field that restores $3 HP every second.
+// mimi:sk=sk_b9283ac8f5fd:3861e26c3067d342
+r:"^フィールド展開中、以下の効果がもう一度発動する範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを50アップ範囲内の味方の魔法クリダメを4％アップ$"=Cast time: 1.05s.\n► The following effects activate again while the field is active.\n► Increase the M.ATK of allies in range by $1.\n► Increase the M.CRIT of allies in range by 50.\n► Increase the magic critical damage of allies in range by 4%.
+// mimi:sk=sk_91508e112935:a439fea535dc94ff
+r:"^フィールド展開中、以下の効果がもう一度発動する範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ(\d+)ダメージ分の魔法無効バリアを展開する範囲内の味方のＴＰを60回復$"=Cast time: 1.05s.\n► The following effects activate again while the field is active.\n► Increase the M.ATK of allies in range by $1.\n► Increase the M.DEF of allies in range by $2.\n► Deploy a magic nullification barrier that nullifies $3 damage.\n► Restore 60 TP to allies in range.
+// mimi:sk=sk_af007e4c46b2:1c56e057b93fd1b7
+r:"^フィールド展開中、以下の効果がもう一度発動する範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを50アップ範囲内の味方の魔法クリダメを6％アップ$"=Cast time: 1.05s.\n► The following effects activate again while the field is active.\n► Increase the M.ATK of allies in range by $1.\n► Increase the M.CRIT of allies in range by 50.\n► Increase the magic critical damage of allies in range by 6%.

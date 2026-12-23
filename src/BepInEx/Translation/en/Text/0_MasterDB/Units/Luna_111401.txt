@@ -94,3 +94,17 @@
 // --- skill_data.name ---
 // (global_master.db_20230330)
 おともだちになってくれる？+=Will You Join My Adventure?+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_69dd242978eb:cc2cdbc6c1571b8f
+r:"^敵単体に(\d+)の魔法ダメージおともだちを最大５人減らす$"=► Deal $1 M.DMG to one enemy.\n► If the user has Friends, consume up to 5 to increase the damage.
+// mimi:sk=sk_7305c677bfba:0c76a1b5d873f30d
+r:"^味方単体に(\d+)の魔法ダメージ味方単体のＴＰを(\d+)回復おともだちを追加で１人増やす$"=Cast time: 0.74s.\n► Deal $1 M.DMG to the ally with the highest HP and restore $2 TP to that ally.\n► Grant the user 1 Friend (max 99).
+// mimi:sk=sk_f782a175409b:12895c393725cf92
+r:"^おともだちが２人以上いない時敵単体に(\d+)の魔法ダメージおともだちが２人以上いる時敵単体に(\d+)の魔法ダメージおともだちが２人以上いる時おともだちを２人減らす$"=Cast time: 0.74s.\n► Deal $1 M.DMG to one enemy.\n\nIf the user has at least 2 Friends:\n► Deal $2 M.DMG to that enemy instead and consume 2 Friends.
+// mimi:sk=sk_5046e76d1e71:7cdbc2dfd9843aa4
+r:"^味方単体に(\d+)の魔法ダメージ味方単体のＴＰを(\d+)回復おともだちを追加で１人増やす味方単体の魔法攻撃力を(\d+)アップ味方単体の魔法クリティカルを100アップ自分のＴＰを(\d+)回復$"=Cast time: 0.74s.\n► Deal $1 M.DMG to the ally with the highest HP and restore $2 TP to that ally.\n► Grant the user 1 Friend (max 99).\n► Increase that ally's M.ATK by $3 and M.CRIT by 100 for 12s.\n► Restore $4 TP to the user.
+// mimi:sk=sk_53304373bdb5:57906673a1079dee
+r:"^ダメージを与えるたびにおともだちが１人増える状態になる$"=► Grant the user 1 Friend (max 99) whenever they deal damage.
+// mimi:sk=sk_9a58079aa322:5c63d56029282957
+r:"^味方単体に(\d+)の魔法ダメージ味方単体のＴＰを800回復おともだちを追加で１人増やす味方単体の魔法攻撃力を(\d+)アップ$"=Cast time: 0.74s.\n► Deal $1 M.DMG to the ally with the highest HP and restore 800 TP to that ally.\n► Grant the user 1 Friend (max 99).\n► Increase that ally's M.ATK by $2 for 12s.

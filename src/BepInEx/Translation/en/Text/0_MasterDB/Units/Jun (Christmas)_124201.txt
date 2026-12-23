@@ -75,3 +75,13 @@
 // --- skill_data.name ---
 セイントジャスティス=Saint Justice
 セイントジャスティス+=Saint Justice+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5bb8f4160b9a:8139c2abea957515
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＨＰを(\d+)回復$"=►Deals $1 P.DMG to the enemy directly ahead and greatly reduces their P.DEF by $2.\n►Restores $3 HP to the user.
+// mimi:sk=sk_b467de130e67:8c72f58c14349947
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ範囲内の味方のＴＰを80回復$"=Cast time: 1.795s.\n►Greatly boosts P.ATK by $1 and moderately boosts P.CRIT by 50 for allies in a forward range from the rearmost ally, and restores 80 TP to them.
+// mimi:sk=sk_2bfd1804675e:dcf095c253414b75
+r:"^敵単体に(\d+)の物理ダメージ(\d+)ダメージ分の物理魔法吸収バリアを展開する範囲内の味方の物理攻撃クリティカル時のダメージを8％アップ$"=Cast time: 1.795s.\n►Deals $1 P.DMG to the enemy directly ahead and deploys a physical and magic absorption barrier of $2 damage on the user.\n►Slightly boosts P.CRIT DMG by 8% for allies in a forward range from the rearmost ally.
+// mimi:sk=sk_f7389fbb19f2:8bdefc1af686563f
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方のＴＰを100回復$"=Cast time: 1.795s.\n►Massively boosts P.ATK by $1 and greatly boosts P.CRIT by 100 for allies in a forward range from the rearmost ally, and restores 100 TP to them.

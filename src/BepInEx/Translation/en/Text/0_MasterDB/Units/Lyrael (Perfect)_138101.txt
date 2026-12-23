@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=138101 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_191aa7a1eb9d:d527e4afab0f9116
+r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン$"=► Deal $1 M.DMG to one enemy.\n► Deal $2 M.DMG to the enemy.\n► Reduce the enemy's M.DEF by $3.
+// mimi:sk=sk_8abfde1aa537:ab3918c48a18ac4d
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリダメを12％アップステータスアップ効果を受けるたびに自分にエクスマキナを１つ追加する状態になる$"=Cast time: 1.05s.\n► Increase all allies' M.ATK by $1.\n► Increase all allies' magic critical damage by 12%.\n► Enter a state that grants self 1 Ex Machina whenever self receives a stat buff.
+// mimi:sk=sk_815b9fbccfdd:4518292afd9ffd18
+r:"^エクスマキナを10消費する味方全体が与える魔法ダメージを6％アップ味方全体の魔法クリダメを12％アップ自分の魔法攻撃力を(\d+)アップ自分のＴＰを125回復$"=Cast time: 1.05s.\n► Consume 10 Ex Machina.\n► Increase magic damage dealt by all allies by 6%.\n► Increase all allies' magic critical damage by 12%.\n► Increase self's M.ATK by $1.\n► Restore 125 TP to self.
+// mimi:sk=sk_62d8a694caa5:02a76f2d373e1ef6
+r:"^エクスマキナを10消費する敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分の魔法攻撃力を(\d+)アップ自分のＴＰを125回復$"=Cast time: 1.05s.\n► Consume 10 Ex Machina.\n► Deal $1 M.DMG to one enemy.\n► Deal $2 M.DMG to the enemy.\n► Reduce the enemy's M.DEF by $3.\n► Increase self's M.ATK by $4.\n► Restore 125 TP to self.

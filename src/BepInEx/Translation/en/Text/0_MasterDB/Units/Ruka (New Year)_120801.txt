@@ -73,3 +73,9 @@
 // --- skill_data.name ---
 極月の到り=Arrival of the Final Moon
 極月の到り+=Arrival of the Final Moon+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f6380501607b:0d06612ca8b0ae54
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを100アップ敵単体に(\d+)の物理ダメージ$"=►Greatly boosts the user's P.ATK by $1 and P.CRIT by 100, then deals $2 P.DMG to the enemy directly ahead. Damage increases with the number of Sword Imprints.
+// mimi:sk=sk_8c51b461671e:e1e1a262396bcefe
+r:"^敵単体に(\d+)の物理ダメージ【剣の刻印】が35の時、敵単体に(\d+)の物理ダメージ【剣の刻印】が35の時、自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.275s.\n►Deals $1 P.DMG to the enemy directly ahead.\n\nIf Sword Imprints are at 35:\n►Consumes all Sword Imprints to deal $2 P.DMG to the enemy directly ahead and massively boost the user's P.ATK by $3.

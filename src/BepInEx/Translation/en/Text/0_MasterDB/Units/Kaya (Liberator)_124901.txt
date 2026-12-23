@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 リベレイトドラゴン=Liberate Dragon
 リベレイトドラゴン+=Liberate Dragon+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_1eaed3ba768b:4f99cc779cdd9ceb
+r:"^範囲内の敵に(\d+)の物理ダメージ初使用時、範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ$"=►Deals $1 P.DMG to enemies in front and pushes them far back.\n►Massively boosts the user's P.ATK by $3 for a short time.\n\nOn first activation:\n►Deals $2 P.DMG to enemies in front instead.
+// mimi:sk=sk_f827b34c6886:c71cb742448989fb
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理クリティカルを100アップ初使用時、自分の物理クリティカルを250アップ$"=Cast time: 1.875s.\n►Deals $1 P.DMG to enemies in front and greatly boosts the user's P.CRIT by 100.\n\nOn first activation:\n►Boosts their P.CRIT by 250 instead.
+// mimi:sk=sk_161b109e7809:acc1bd265d10b232
+r:"^自分の物理攻撃力を(\d+)アップ初使用時、自分の物理攻撃力を(\d+)アップ自分のＴＰを200回復初使用時、自分のＴＰを1000回復$"=Cast time: 1.965s.\n►Greatly boosts the user's P.ATK by $1 and restores 200 TP to them.\n\nOn first activation:\n►Boosts their P.ATK by $2 and restores 1000 TP instead.
+// mimi:sk=sk_513612893ee3:315bb240af54a602
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理クリティカルを100アップ初使用時、自分の物理クリティカルを250アップ初使用時、自分のＴＰを1000回復$"=Cast time: 1.875s.\n►Deals $1 P.DMG to enemies in front and greatly boosts the user's P.CRIT by 100.\n\nOn first activation:\n►Boosts their P.CRIT by 250 instead and restores 1000 TP to them.

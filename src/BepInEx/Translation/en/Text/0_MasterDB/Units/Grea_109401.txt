@@ -30,18 +30,18 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-私のこの姿や、竜の力…\nあなたは、\n怖がらないでいてくれる…？=The way I look,\nthe dragon powers I wield...\nDoes none of it scare you?
-私はみんなみたいに\nはしゃげないけど…\nこれでも楽しんでるつもり=I can't cut loose\nlike everyone else, but...\nI am having fun, I think.
-アンは、ずっと一人だった私の\nそばにいてくれて…\n私の世界を照らしてくれたんだ=I used to be alone,\nbut then I met Anne.\nShe's the light in my life.
-違う世界に来てしまうなんて…\nでも、あなたたちみたいな\n優しい人に出会えて、よかった=I never dreamed we'd end up\nin a whole other world.\nBut I'm glad we met such wonderful people here.
-あなたには本当に感謝してる…\nもし私に手伝えることがあれば\n何でもいってね、頑張るから=I'm so grateful to you for all you've done. If there's anything\nI can do to help you in return, please ask.
-皆を護るためなら、\nいくらでも力が出せるよ…！\n竜の炎を見せてあげる！=If it'll keep my friends safe,\nI'm not afraid to use this power. I'll show you the flames of a dragon!
+私のこの姿や、竜の力…\nあなたは、\n怖がらないでいてくれる…？=The way I look, the dragon powers I wield... Does none of it scare you?
+私はみんなみたいに\nはしゃげないけど…\nこれでも楽しんでるつもり=I can't cut loose like everyone else, but... I am having fun, I think.
+アンは、ずっと一人だった私の\nそばにいてくれて…\n私の世界を照らしてくれたんだ=I used to be alone, but then I met Anne. She's the light in my life.
+違う世界に来てしまうなんて…\nでも、あなたたちみたいな\n優しい人に出会えて、よかった=I never dreamed we'd end up in a whole other world. But I'm glad we met such wonderful people here.
+あなたには本当に感謝してる…\nもし私に手伝えることがあれば\n何でもいってね、頑張るから=I'm so grateful to you for all you've done. If there's anything I can do to help you in return, please ask.
+皆を護るためなら、\nいくらでも力が出せるよ…！\n竜の炎を見せてあげる！=If it'll keep my friends safe, I'm not afraid to use this power. I'll show you the flames of a dragon!
 皆のことは…\n絶対に傷つけさせない\n私の炎は、そのためにあるの…！=I won't let anyone harm the people I care about. I've decided that's what my flames are for!
-私に足りなかったのは、\n自分に負けない強さ…\nでも今は、もう大丈夫！=What I was missing before was the strength to face myself.\nBut I'm stronger now!
+私に足りなかったのは、\n自分に負けない強さ…\nでも今は、もう大丈夫！=What I was missing before was the strength to face myself. But I'm stronger now!
 こんな力、いらないって\n思ったこともあるけれど…\n今は少し誇れる気がするんだ=There've been times when I wished I didn't have this power. But now... I can take a little pride in it.
-私、結構丈夫なんだ\nだから…任せて！=I'm tougher than I look.\nSo leave this to me!
-今日はあなたの誕生日なんだね\nその…おめでとう\nなにか欲しいものとかある？=I heard that it's your birthday today. So... let's celebrate it.\nIs there anything you really want?
-ハッピーバースデー\nあなたのお祝いの日なのに、\n私までうれしいんだ。不思議だね=Happy birthday.\nThis is your special day,\nyet somehow even I feel happy. Isn't that strange?
+私、結構丈夫なんだ\nだから…任せて！=I'm tougher than I look. So leave this to me!
+今日はあなたの誕生日なんだね\nその…おめでとう\nなにか欲しいものとかある？=I heard that it's your birthday today. So... let's celebrate it. Is there anything you really want?
+ハッピーバースデー\nあなたのお祝いの日なのに、\n私までうれしいんだ。不思議だね=Happy birthday. This is your special day, yet somehow even I feel happy. Isn't that strange?
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -91,3 +91,13 @@
 // (global_master.db_20230330)
 ドラグハート=Dragonheart
 ドラグハート+=Dragonheart+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8a131de74e51:4c450a171c2e54b2
+r:"^範囲内の敵に(\d+)の魔法ダメージフィールド展開中、範囲内の敵に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to enemies in the forward range.\n\nIf the field is active:\n► Deal an additional $2 M.DMG to enemies in range.
+// mimi:sk=sk_94c35420889d:ca2b20c785a662e2
+r:"^一定時間無敵状態になる敵単体に(\d+)の魔法ダメージ$"=Cast time: 1.05s.\n► Rush to the enemy in front, becoming invincible for 2.2s.\n► Deal $1 M.DMG to that enemy.
+// mimi:sk=sk_85cc959e9146:b7d93af2c740c697
+r:"^一定時間無敵状態になる敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.05s.\n► Rush to the enemy in front, becoming invincible for 2.2s.\n► Deal $1 M.DMG to that enemy and $2 M.DMG to enemies in range around it.
+// mimi:sk=sk_e587ead58a2b:d262a4f98ad6bcc2
+r:"^一定時間無敵状態になる敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ初使用時、アンがいない場合、アンが駆け付ける$"=Cast time: 1.05s.\n► Rush to the enemy with the lowest M.DEF in the forward range, becoming invincible for 2.2s.\n► Deal $1 M.DMG to that enemy and $2 M.DMG to enemies in range around it.\n\nOn first activation, if Anne (including other versions) is not an ally:\n► Fire element Anne joins the battle.

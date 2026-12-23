@@ -57,3 +57,13 @@
 // --- skill_data.name ---
 サマージャスティス=Summer Justice
 サマージャスティス+=Summer Justice+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_309a311a65bd:8580998624386702
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分の行動速度60％アップ$"=► Deal $1 P.DMG to one enemy and increase the user's P.ATK by $2 and action speed by 60% for 18s.
+// mimi:sk=sk_1f2d6efc2d83:6d754c5c14d6b577
+r:"^敵単体に(\d+)の物理ダメージ(\d+)ダメージを与える火傷状態にする$"=Cast time: 0.66s.\n► Deal $1 P.DMG to one enemy and burn it, dealing $2 damage.\n► Increase the burn damage based on the user's P.ATK.
+// mimi:sk=sk_ba684e767b55:e6b34ca3f496c145
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ(\d+)ダメージを与える火傷状態にする$"=Cast time: 0.66s.\n► Increase the user's P.ATK by $1 for 180s.\n► Deal $2 P.DMG to one enemy and burn it, dealing $3 damage. Increase the burn damage based on the user's P.ATK.
+// mimi:sk=sk_bd2afdde71f4:12b1b2f7c4f2d2c5
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする敵が火傷状態の時、敵単体に最大200万の物理割合ダメージを与える$"=Cast time: 0.66s.\n► Increase the user's P.ATK by $1 for 12s, deal $2 P.DMG to one enemy, and stun it for 2.5s.\n\nIf the enemy is burned:\n► Deal additional percentage-based P.DMG based on its max HP, up to 2,000,000.

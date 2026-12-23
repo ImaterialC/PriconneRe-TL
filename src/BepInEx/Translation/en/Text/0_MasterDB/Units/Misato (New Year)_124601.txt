@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 ニューイヤーズスマイル=New Year's Smile
 ニューイヤーズスマイル+=New Year's Smile+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_4d530a73cbae:0c281b16c1d604b7
+r:"^味方全体の毎秒ＨＰを(\d+)回復する対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリティカルを80アップ対象の味方のＴＰ上昇を10アップ$"=►Grants all allies continuous HP recovery of $1 per second.\n►Massively boosts the P.ATK of allies who deal physical damage by $2, greatly boosts their P.CRIT by 80, and slightly boosts their TP Boost by 10.
+// mimi:sk=sk_fc90732c8d0e:288ce4e01b5b1996
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを50アップ味方全体のＴＰを100回復$"=Cast time: 0.59s.\n►Greatly boosts the P.ATK of all allies by $1 and their P.CRIT by 50, and restores 100 TP to them.
+// mimi:sk=sk_18e56050cbdb:1aaf8a3e13849717
+r:"^味方単体のＨＰを(\d+)回復範囲内の味方の物理攻撃クリティカル時のダメージを16％アップ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ$"=Cast time: 0.59s.\n►Restores $1 HP to the ally with the lowest HP.\n►Greatly boosts P.ATK by $2 and M.DEF by $3, and slightly boosts P.CRIT DMG by 16% for allies in a range centered on that ally.
+// mimi:sk=sk_926c51e3b50f:78110dee129829ce
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを80アップ味方全体のＴＰを100回復(\d+)ダメージ分の魔法無効バリアを展開する$"=Cast time: 0.59s.\n►Massively boosts the P.ATK of all allies by $1 and greatly boosts their P.CRIT by 80, restores 100 TP to them, and deploys a magic nullification barrier of $2 damage.

@@ -81,3 +81,11 @@
 
 // --- skill_data.description ---
 バトル開始時に自分の魔法攻撃力を中アップ、魔法クリティカルを小アップする。=At the start of battle, moderately increases own magic attack and slightly increases magic critical rate.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_964289426d58:8a3eb21de7c7a6c5
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ$"=►Greatly boosts M.ATK by $1 for allies in a range centered on the ally with the highest M.ATK. Deals $2 M.DMG to the enemy directly ahead and an additional $3 M.DMG based on the highest M.ATK among allies.
+// mimi:sk=sk_a2f9f20631ea:29b82abcf93adc95
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方のＴＰ上昇を5アップ毎秒ＨＰを(\d+)回復するフィールドを展開する毎秒ＴＰを10回復するフィールドを展開する$"=Cast time: 1.05s.\n►Greatly boosts M.ATK by $1 and slightly boosts TP Boost by 5 for allies in a range centered on the ally with the highest M.ATK. Deploys a field centered on that ally that restores $2 HP and 10 TP per second to allies in range.
+// mimi:sk=sk_882e91a14f97:fe1b09a30c76fc1c
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法攻撃クリティカル時のダメージを8％アップ範囲内の味方の物理防御力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する$"=Cast time: 1.05s.\n►Greatly boosts M.ATK by $1, slightly boosts M.CRIT DMG by 8%, and moderately boosts P.DEF by $2 for allies in a range centered on the ally with the highest M.ATK. Deploys a physical nullification barrier of $3 damage for them.

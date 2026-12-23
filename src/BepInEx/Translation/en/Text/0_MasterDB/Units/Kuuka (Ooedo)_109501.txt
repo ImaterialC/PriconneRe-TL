@@ -20,15 +20,15 @@
 // (global_master.db_20230330)
 これが噂の着物ですね…\n見てよし、\n脱がせてよし、\n回してよしの魔性の服…！=So this is the "kimono" I've heard so much about... A beautiful garment that's far easier to remove than it is to put on...!
 あ～れ～～～～～！\nドＳさん、見ていたのですか！？\nクウカの回る姿を楽しんでいたの\nですね…やはり人格破綻者…！=Ohhhh myyyyy~! Mr. Sadist, were you watching just now?! I know you enjoyed seeing me spin out of control... You sick degenerate...
-噂によると、着物では\n履かないものなのだとか…\nドッ、ドＳさん…確かめさせろ\nだなんていけませんよぉ…ぐふふ=I heard it's a faux pas to wear underwear beneath a kimono...\nM-Mr. Sadist? You're not going to check, are you? Gueheheh...
+噂によると、着物では\n履かないものなのだとか…\nドッ、ドＳさん…確かめさせろ\nだなんていけませんよぉ…ぐふふ=I heard it's a faux pas to wear underwear beneath a kimono... M-Mr. Sadist? You're not going to check, are you? Gueheheh...
 あっ、帯が緩んでしまいました…\nドＳさん、締めなおしてくれるの\nですか？　…じゅるり。いい…\nいいですっ！　もっときつく～！=Oh... My belt seems to have come loose... Mr. Sadist, can you make it tighter for me? ...*drool* Yes... Just like that! Tighten it more!
-ドＳさん…いえ、今はドS様と\n呼んだ方がいいでしょうか…\nクウカはドＳ様にお仕えする\n従順な…じゅるり=Mr. Sadist... No, perhaps I should call you Lord Sadist today...\nI am a humble servant for you to do with as you will... *drool*
-この着物、露出が多くて\n少し恥ずかしいです…でも、\nドＳさんに見られていると思うと\nなんだか気持ちが…じゅるり=This kimono is so revealing,\nit embarrasses me a little...\nBut when I imagine Mr. Sadist seeing me in it... *drool*
-あ～～～れ～～～～～！\nこの回転がクセになりそうです\nもっと、もっと回ります～！\nぐふ、ぐふふふ～～～！=Ohhhhhh myyyyy~!\nAll this spinning is starting to get addictive... I have to spin more! More! I can't stop! Gueheheheh!
+ドＳさん…いえ、今はドS様と\n呼んだ方がいいでしょうか…\nクウカはドＳ様にお仕えする\n従順な…じゅるり=Mr. Sadist... No, perhaps I should call you Lord Sadist today... I am a humble servant for you to do with as you will... *drool*
+この着物、露出が多くて\n少し恥ずかしいです…でも、\nドＳさんに見られていると思うと\nなんだか気持ちが…じゅるり=This kimono is so revealing, it embarrasses me a little... But when I imagine Mr. Sadist seeing me in it... *drool*
+あ～～～れ～～～～～！\nこの回転がクセになりそうです\nもっと、もっと回ります～！\nぐふ、ぐふふふ～～～！=Ohhhhhh myyyyy~! All this spinning is starting to get addictive... I have to spin more! More! I can't stop! Gueheheheh!
 この衣装で踊ると、いつもより\nきれいに踊れている気がします…\n蝶のように舞うクウカを、\n蜘蛛のようにドＳさんが…ぐふふ=When I dance in this outfit, I feel more elegant somehow. It's like I'm a butterfly, and you must be the spider waiting to... Gueheheh.
 「クウカの着物を剥ぎ取り、\nドＳさんは野獣のように…」\nぐふふ…はっ！　ドSさんに\n見られている気配がします…！=Roughly tearing at her kimono, Do-S-san closed in with a feral gleam in his eyes... Guehe... Ah?! I feel his eyes on me right now!
 この帯が気になるんですか？\nつ、つまりクウカを回したいと…！\nそして着物のはだけたクウカを\nそのまま美味しく…ぐふふ=Were you looking at my belt just now? S-so, you want to spin me around... Until my kimono gets so loose that you can... Gueheheh...
-今日は大切な日ですね…\nドＳさんが生まれた日…じゅるり\nつまりクウカの体でお祝いしろと\nいうのですね！？=It's a very special day today...\nThe day a true sadist was born...\n*drool* You're plotting to take my body as your present, aren't you?!
+今日は大切な日ですね…\nドＳさんが生まれた日…じゅるり\nつまりクウカの体でお祝いしろと\nいうのですね！？=It's a very special day today... The day a true sadist was born... *drool* You're plotting to take my body as your present, aren't you?!
 お誕生日おめでとうございます\nところでドＳさん、和服の帯って\nラッピングしてるみたいですよね\nプレゼントは私、なんて…ぐふふ=Happy birthday, Mr. Sadist. Don't you think kimono belts look like a present's wrapping? That would mean your present is... Gueheheh!
 
 // --- room_unit_comments.description ---
@@ -87,3 +87,11 @@
 // (global_master.db_20230330)
 絢爛トリップゾーン=Opulent Trip Zone
 絢爛トリップゾーン+=Opulent Trip Zone+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_211e86422978:0d8886bc49b3a306
+r:"^自分のＨＰを(\d+)回復範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ$"=► Restore $1 HP to the user.\n► Increase the P.DEF of allies in range around the user by $2 and M.DEF by $3 for 18s.
+// mimi:sk=sk_0695232113cd:617bf11c8498ca53
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを75アップ味方全体の行動速度25％アップ$"=Cast time: 0.675s.\n► Increase all allies' M.ATK by $1, M.CRIT by 75, and action speed by 25% for 12s.
+// mimi:sk=sk_54b4012c34bb:bf3100eaa62bc07f
+r:"^(\d+)ダメージ分の物理魔法無効バリアを展開する自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン$"=Cast time: 0.715s.\n► Deploy a physical and magic nullification barrier that absorbs $1 damage for the user.\n► Increase the user's P.DEF by $2 and M.DEF by $3 for 18s.\n► Deal $4 M.DMG to one enemy and reduce its M.DEF by $5 for 18s.

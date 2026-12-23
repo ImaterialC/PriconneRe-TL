@@ -20,18 +20,18 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-あなた様。手作りのチョコです\n受け取ってくださいますか…？\n愛情がいっぱい入っていますわ\nさぁ、お口を開けてください…=My love, I made these chocolates myself. Will you accept my gift?\nThey are filled with my affection.\nNow, open your mouth for me...
-いい香りでしょう…？\nハーブを混ぜてあるんです\nどんな効能か？\nクスクス…なんでしょうね…？=It's a wonderful scent, isn't it?\nI used a special blend of herbs.\nWhat effects do they have, you ask? Teeheehee... Let's find out.
+あなた様。手作りのチョコです\n受け取ってくださいますか…？\n愛情がいっぱい入っていますわ\nさぁ、お口を開けてください…=My love, I made these chocolates myself. Will you accept my gift? They are filled with my affection. Now, open your mouth for me...
+いい香りでしょう…？\nハーブを混ぜてあるんです\nどんな効能か？\nクスクス…なんでしょうね…？=It's a wonderful scent, isn't it? I used a special blend of herbs. What effects do they have, you ask? Teeheehee... Let's find out.
 周りのビンが気になりますか？\nご安心を、すべて調味料です\n料理するときは手になじむものを\n使いたいという、乙女心ですわ=You're wondering about all these bottles? Don't worry, they're only flavorings. I just prefer to use my usual equipment when cooking.
-不思議なものですね\nチョコを作っているとき、\nあなた様の喜ぶ顔が見たくて\n一生懸命になってしまいました=It's ever so strange... Somehow when I'm making chocolates,\nthe thought of your face seems to spur me to greater heights.
+不思議なものですね\nチョコを作っているとき、\nあなた様の喜ぶ顔が見たくて\n一生懸命になってしまいました=It's ever so strange... Somehow when I'm making chocolates, the thought of your face seems to spur me to greater heights.
 こうして料理をしていると、\n本当の伴侶のようですわね\nもちろん、いずれは本当に\nなるのですけれど…クスクス=Standing together in the kitchen like this, we look like a married couple. Of course, that will be a reality soon enough... Teehee...
 バレンタインデーとは\n愛する方にチョコレートを\nお贈りする日…私の甘い愛で\nお腹を満たして差し上げましょう=Valentine's Day is an occasion for giving sweet treats to someone special. Let me fill your stomach with my boundless love...
-運命で結ばれたあなた様への想い\nチョコだけでは表現しきれません\n三日三晩かけて想いを綴った\nお手紙も一緒にお付けしますわ…=Chocolates alone cannot express the bliss our destined bond has brought me. I should write a 100-\npage letter to accompany them...
+運命で結ばれたあなた様への想い\nチョコだけでは表現しきれません\n三日三晩かけて想いを綴った\nお手紙も一緒にお付けしますわ…=Chocolates alone cannot express the bliss our destined bond has brought me. I should write a 100- page letter to accompany them...
 エプロン、似合っていますか？\nクスクス…うれしいですわ\nでしたら毎日お見せしますね\nどんな時間、どんな場所でも…=Does this apron suit me? Teehee. I'm glad to hear that. Then I will wear it for you every day, no matter what the situation...
 バレンタインデーでは、チョコと\n一緒に告白する方もいるみたい\nですが…特別な日じゃなくても\n私は毎日愛をお伝えしますわ=Many people use Valentine's Day as an excuse to confess their affections, but I already tell you how I feel every day regardless...
 調合した薬を混ぜるのもいいです\nけれど、やっぱりチョコレートを\n甘くするのは、込めた想いですわ\n愛しています…あなた様=Mixing in my special concoctions helps as well, but the main source of these chocolates' sweetness is my affection. Ah, I do love you so.
 あなた様が生まれた日…つまり\n私たちの運命が始まった日ですわ\n祝杯をあげましょう\nさぁ、これをお飲みになって…=So this is the day you were born... the day our shared destiny began. We should make a toast! Here's a little something for you to drink...
-誕生日おめでとうございます\nふたりきりでお祝いする準備は\nできていますわ\nそのあとは…クスクス=Happy birthday, my love.\nI've prepared everything we need for an intimate celebration.\nAnd after the meal... Teehee.
+誕生日おめでとうございます\nふたりきりでお祝いする準備は\nできていますわ\nそのあとは…クスクス=Happy birthday, my love. I've prepared everything we need for an intimate celebration. And after the meal... Teehee.
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -96,3 +96,9 @@
 // (global_master.db_20230330)
 ディープスピリット=Deep Spirit
 ディープスピリット+=Deep Spirit+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_2d61300016cb:8ec57e8be11d2ba6
+r:"^自分のＨＰを(\d+)消費自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.065s.\n► Consume $1 of the user's HP and increase their P.ATK by $2 for 12s.\n► Increase the P.ATK buff as the user's HP decreases.
+// mimi:sk=sk_07bb7f819151:58f4ae5a5ad7139c
+r:"^自分の残りＨＰの50%を消費一定時間無敵状態になる自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを300アップ自分の物理攻撃クリティカル時のダメージを25％アップ自分のＴＰを500回復$"=Cast time: 1.065s.\n► Consume 50% of the user's remaining HP and make them invincible for 6s.\n► Increase the user's P.ATK by $1, P.CRIT by 300, and P.CRIT damage by 25% for 12s.\n► Restore 500 TP to the user.\n► Increase the P.ATK, P.CRIT, and P.CRIT damage buffs as the user's HP decreases.

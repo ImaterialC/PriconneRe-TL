@@ -13,11 +13,11 @@
 猫に縁のある神社に祀られていた由緒正しき籠手。装着者に勝利を招くとされ、ヒヨリの正しい心と呼応しそのご利益は絶大である。=A gauntlet passed down in a shrine dedicated to feline deities. Said to lead its wearer to victory, it resonates with Hiyori's pure heart to summon countless blessings.
 
 // --- unit_comments.description ---
-あはっ、すっごくきもちいい！\n騎士くんもおいでよ！\n一緒に風になろ♪=Ahaha, this feels amazing!\nKishi-kun, come on over!\nLet's become one with the wind♪
-おっとっとぉ…\nうん、だいぶ慣れてきた♪\nよーし、もっとスピードだすぞ！=Whoa...\nYeah, I'm getting the hang of it♪\nOkay, let's pick up the speed!
-やっほー騎士くーん！\nニューイヤートリック！\nなんちゃって♪=Hey, Kishi-kuuun!\nNew Year's trick!\nJust kidding♪
-騎士くんが見ててくれるなら…\nどんな大技でも\nきめられちゃうかも♪=With Kishi-kun watching me...\nI might be able to pull off\nany amazing trick♪
-大丈夫だよ？\nだって何かあっても、騎士くんが\n抱っこして助けてくれるもんね♪=It's okay, right?\nIf anything happens, Kishi-kun will\npick me up and save me♪
+あはっ、すっごくきもちいい！\n騎士くんもおいでよ！\n一緒に風になろ♪=Ahaha, this feels amazing! Kishi-kun, come on over! Let's become one with the wind♪
+おっとっとぉ…\nうん、だいぶ慣れてきた♪\nよーし、もっとスピードだすぞ！=Whoa... Yeah, I'm getting the hang of it♪ Okay, let's pick up the speed!
+やっほー騎士くーん！\nニューイヤートリック！\nなんちゃって♪=Hey, Kishi-kuuun! New Year's trick! Just kidding♪
+騎士くんが見ててくれるなら…\nどんな大技でも\nきめられちゃうかも♪=With Kishi-kun watching me... I might be able to pull off any amazing trick♪
+大丈夫だよ？\nだって何かあっても、騎士くんが\n抱っこして助けてくれるもんね♪=It's okay, right? If anything happens, Kishi-kun will pick me up and save me♪
 
 // (global_master.db_20230330)
 年末年始はみんな忙しそう！\n騎士くん。あたしの手なら\nいくらでも貸しちゃうよ！=New Year's is a busy time for everyone! But don't worry! I'll help out as much as you need!
@@ -92,3 +92,13 @@
 // (global_master.db_20230330)
 ハッピーストレングス=Strength of Happiness
 ハッピーストレングス+=Strength of Happiness+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_82a9377cd02a:a224fc3dead1a965
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体のＴＰ上昇を20ダウン$"=► Deal $1 P.DMG to one enemy.\n► Reduce that enemy's P.DEF by $2 and TP Boost by 20 for 18s.
+// mimi:sk=sk_0784188f2ecd:4f220c1f9ec3d654
+r:"^自分の物理攻撃力を(\d+)アップ対象の味方の物理攻撃力を(\d+)アップ$"=Cast time: 0.8s.\n► Increase the user's P.ATK by $1 for 12s.\n► Increase the P.ATK of allies who deal physical attacks by $2 for 12s.
+// mimi:sk=sk_df44ad1dcd4a:14dbb42fc090c098
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体のＴＰ上昇を20ダウン対象の味方の物理防御力を(\d+)アップ$"=► Deal $1 P.DMG to one enemy.\n► Reduce that enemy's P.DEF by $2 and TP Boost by 20 for 18s.\n► Increase the P.DEF of allies who deal physical attacks by $3 for 18s.
+// mimi:sk=sk_4a2cd7c9e273:e2ac981cd1828158
+r:"^自分の物理攻撃力を(\d+)アップ対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリティカルを60アップ$"=Cast time: 0.8s.\n► Increase the user's P.ATK by $1 for 12s.\n► Increase the P.ATK of allies who deal physical attacks by $2 and P.CRIT by 60 for 12s.

@@ -13,17 +13,17 @@
 // --- unit_comments.description ---
 // (global_master.db_20230330)
 敵の敵は味方…\n今回は貴方に協力しましょう\nよろしく頼みます=The enemy of my enemy is my friend... It seems logical for us to cooperate in this particular struggle. I'll be counting on you.
-プリンセスナイトとしてではなく\n貴方だけが持つ可能性\nそれに賭けさせてもらいます=I'm staking my bets on you.\nNot because of your Princess Knight powers, but due to your personal potential.
+プリンセスナイトとしてではなく\n貴方だけが持つ可能性\nそれに賭けさせてもらいます=I'm staking my bets on you. Not because of your Princess Knight powers, but due to your personal potential.
 今の私？　ええ、私本人ですよ\n今の貴方に自分を偽っても\n意味がありませんから=Right now? Yes, you're talking to the real me. There wouldn't be much point deceiving you in your current state.
-貴方といると、犬を\nもう一匹飼い始めた気分です\n飼ったこと？　ありませんよ？=When you're around, it feels almost as though I have another dog to take care of. What?\nNo, I haven't had a dog before.
+貴方といると、犬を\nもう一匹飼い始めた気分です\n飼ったこと？　ありませんよ？=When you're around, it feels almost as though I have another dog to take care of. What? No, I haven't had a dog before.
 貴方の好みのタイプを\n教えなさい。再現してあげます\n妹系？　姉系？　幼馴染？=Tell me your preferred type, and I'll replicate it for you. Do you prefer little sisters? Big sisters? Childhood friends?
-自分の目に映った私が\n本当の私だと思いますか…？\n私は変貌大妃\n千変万化の女ですよ=Are you so naive that you would believe what your eyes tell you? I'm the Metamorph Monarch—\nthere is no form I can't take.
+自分の目に映った私が\n本当の私だと思いますか…？\n私は変貌大妃\n千変万化の女ですよ=Are you so naive that you would believe what your eyes tell you? I'm the Metamorph Monarch— there is no form I can't take.
 私の『冠』が偽物ではないと\nその身に刻み込んであげます\nもっとも全ての敵は私に模倣され\n消えて無くなりますが=I'll teach you that the Crown I bear is no joke. Though once I do, all enemies will be swiftly replicated and then destroyed.
-鏡よ鏡…世界で最も\n賢く強いのは誰ですか？\n…ええその通り。当然私です=Mirror, mirror on the wall.\nWho is the wisest and most powerful of them all?\n...Yes, of course it's me.
-私に仕えたくなりましたか？\n私の中にデータさえあれば\n本人は不要なのです\n…彼以外は=Do you wish to serve me now?\nAs long as I have a person's data,\nI have little need for the actual individual. ...Except for him.
+鏡よ鏡…世界で最も\n賢く強いのは誰ですか？\n…ええその通り。当然私です=Mirror, mirror on the wall. Who is the wisest and most powerful of them all? ...Yes, of course it's me.
+私に仕えたくなりましたか？\n私の中にデータさえあれば\n本人は不要なのです\n…彼以外は=Do you wish to serve me now? As long as I have a person's data, I have little need for the actual individual. ...Except for him.
 こそこそ隠れるのは終わりです\nこれから先は打って出ます\n貴方とその仲間たち…\n戦力として当てにしていますよ=The time for hiding away is over. From this point on, I'll be taking action. I hope you and your friends won't fail me in battle.
-今日が誕生日ですか\nおめでとうございます\n…これ以上何か必要ですか？=It's your birthday today, is it?\nWell, have a happy one.\n...Did you want something else?
-誕生日おめでとうございます\n贈り物は何にしましょう…\n計算問題集ではどうですか？=Happy birthday to you.\nLet's see, what would make a good present... This collection of math problems, perhaps?
+今日が誕生日ですか\nおめでとうございます\n…これ以上何か必要ですか？=It's your birthday today, is it? Well, have a happy one. ...Did you want something else?
+誕生日おめでとうございます\n贈り物は何にしましょう…\n計算問題集ではどうですか？=Happy birthday to you. Let's see, what would make a good present... This collection of math problems, perhaps?
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -77,3 +77,11 @@
 // (global_master.db_20230330)
 ファンタズマゴリア=Phantasmagoria
 ファンタズマゴリア+=Phantasmagoria+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_66beec95fcdc:0fe0415e3780fcd0
+r:"^分身を生成する魔法攻撃力を(\d+)アップさせるフィールドを展開するＴＰ上昇を15アップさせるフィールドを展開する$"=► Summons a clone of self without activating a Union Burst.\n► Deploys a field around self that increases allies' M.ATK by $1 and TP boost by 15.
+// mimi:sk=sk_7eb00ad8a50e:0ddc1104c8067d48
+r:"^範囲内の敵すべてに(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする$"=Cast time: 0.75s.\n► Deals $1 M.DMG to enemies within range of the frontmost enemy and briefly stuns them.
+// mimi:sk=sk_9e7fbee16b91:ca8dea3a72712a01
+r:"^範囲内の敵すべてに(\d+)の魔法ダメージ範囲内の敵すべての魔法防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする$"=Cast time: 0.75s.\n► Deals $1 M.DMG to enemies within range of the frontmost enemy, reduces their M.DEF by $2, and stuns them.

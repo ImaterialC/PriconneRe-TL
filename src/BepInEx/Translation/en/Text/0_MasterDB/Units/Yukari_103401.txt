@@ -26,11 +26,11 @@
 ねぇ…今度、一緒に\nデートしない？\nそれとも、私みたいなのが\n相手じゃ、いやかな…？=What'cha say we go out on a date? Or would you rather not be seen with me?
 誕生日おめでとう！\n今日はいっぱい\nお祝いしてあげるね！=Happy birthday! Today's all about you, so let's celebrate!
 キミの誕生日というわけで\nまずは…かんぱーい！\nねえ、今日はずっと\n一緒にいてもいいかな…？=It's your birthday, so... Cheers! Can I... Can I spend the whole day with you?
-んふふ～気持ちいい～♪\nほら、キミも飲も飲も！\nもちろんキミはジュースだからね！\nはい、かんぱーいっ！=Weheheh! This feelsh good... ♪\nC'mon—you drink up too!\nThough it's just soft drinks for you, of course! Ready... Cheers!
-あぁ～染み渡るわぁ～\n仕事の後はこれに限るわよね～！\nそうだキミ、肩揉んでくれない？\nんっ、あ～っ、上手ね、キミ…=Ahh, that hits the spot! Nothing better after a hard day's work!\nHey—can you rub my shoulders?\nMm... Ooh, you're good at this!
+んふふ～気持ちいい～♪\nほら、キミも飲も飲も！\nもちろんキミはジュースだからね！\nはい、かんぱーいっ！=Weheheh! This feelsh good... ♪ C'mon—you drink up too! Though it's just soft drinks for you, of course! Ready... Cheers!
+あぁ～染み渡るわぁ～\n仕事の後はこれに限るわよね～！\nそうだキミ、肩揉んでくれない？\nんっ、あ～っ、上手ね、キミ…=Ahh, that hits the spot! Nothing better after a hard day's work! Hey—can you rub my shoulders? Mm... Ooh, you're good at this!
 今日はお姉さんのおごりよぉ\nたくさん食べていいわよぉ～\n本当は手料理とかご馳走して\nあげたいんだけど…今度ね=It's my treat today! Eat as much as you like! ...I'd rather treat you to my home cooking if I could, but... maybe another time.
 私がこんな風にリラックス\nできるのはキミの前だけよ～\n迷惑かけちゃうかもしれないけど\nキミは許してくれるわよね…♪=I never feel quite this relaxed except when I'm with you! I know I'm probably a total nuisance, but you'll forgive me, won't you?
-よぉ～っし言っちゃおうかな～！\n私ねぇ～、キミのことが～…！\nふふ、や～っぱ秘密～！\n…あ、危なかったわ…=Yeah... I'm just gonna say it!\nThe truth is... I'm crazy for...\n...Eheheh, nope, that's a secret!\n(Urgh... That was a close one...)
+よぉ～っし言っちゃおうかな～！\n私ねぇ～、キミのことが～…！\nふふ、や～っぱ秘密～！\n…あ、危なかったわ…=Yeah... I'm just gonna say it! The truth is... I'm crazy for... ...Eheheh, nope, that's a secret! (Urgh... That was a close one...)
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -124,3 +124,15 @@
 
 // --- skill_data.description ---
 バトル開始時に自分の魔法防御力を中アップ、物理攻撃力を小アップする。=At the start of battle, moderately increases own magic defense and slightly increases own physical attack.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_020285ce17cc:598f3308d2a306be
+r:"^味方単体のＨＰを(\d+)回復乾杯！する$"=Cast time: 1.4s.\n► Restores $1 HP to the ally with the lowest HP percentage.\n► Cheers! up to 1 time.
+// mimi:sk=sk_06b6ed4f6cc3:d3c4a5aa68403872
+r:"^味方単体のＴＰを725回復味方全体の物理・魔法攻撃力を(\d+)アップ乾杯！した数と同じ人数まで、範囲内の味方のＴＰを250回復$"=Cast time: 1.13s.\n► Restores 725 TP to the ally with the least TP.\n► Increases all allies' P.ATK and M.ATK by $1.\n► Restores 250 TP to as many allies within range of self as the number of Cheers! performed.
+// mimi:sk=sk_4b65460e654b:ec505b5e1c6840e8
+r:"^(\d+)ダメージ分の魔法無効バリアを展開する味方全体の物理・魔法攻撃力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復$"=► Deploys a magic nullification barrier that absorbs $1 damage for all allies.\n► Increases all allies' P.ATK and M.ATK by $2 and M.DEF by $3.\n► Restores $4 HP to all allies.\n► Effect values increase with the number of Cheers! performed.
+// mimi:sk=sk_cb18f50da626:9eedd625fd13ea91
+r:"^味方単体のＨＰを(\d+)回復味方単体の魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する乾杯！する$"=Cast time: 1.4s.\n► Restores $1 HP to the ally with the lowest HP percentage, increases their M.DEF by $2, and restores $3 HP per second to them.\n► Cheers! up to 2 times.
+// mimi:sk=sk_7a8db7b22454:754da4db05944270
+r:"^自分の魔法防御力を(\d+)アップ自分の物理攻撃力を(\d+)アップ$"=► At the start of battle, increases own M.DEF by $1 and P.ATK by $2.

@@ -25,11 +25,11 @@
 アリサが愛用している大弓。エルフの間に伝わる伝説の弓であり、構えるだけで標的の動きは止まり、放たれる矢はあらゆる物質を射貫く。=The longbow Arisa wields in battle. A legendary elven artifact, merely aiming it at a target is enough to halt their motion, and the arrows it fires can penetrate any obstacle.
 
 // --- unit_comments.description ---
-力と、想い…大切なこと\n少しだけ、分かった気がするよ\n私、ちょっとは成長できたかな？\nえへへ…あなたのおかげだね=Strength and feelings... I think\nI've figured out a little of what's important.\nDo you think I've grown at least a bit?\nHehe... it's thanks to you!
-ランドソルに来てよかったなぁ\nいろんな思い出が出来て、\nいろんな人と話せて…\n何より、あなたと出会えたから！=I'm glad I came to Landosol.\nI've made so many memories\nand talked with so many people...\nAnd most of all, I got to meet you!
-森番の試練…大変だったな\nだけどおかげで、一歩ずつでも\n前に進めてる気がするんだ\n大人になるってこういう事かな？=The forest keeper's trial... that was tough.\nBut thanks to it, I feel like I'm moving\nforward, even if it's one step at a time.\nIs this what growing up means?
-ロザリアみたいに、じゃない。\n私は私らしく、頑張るんだ\nこの想いも、いつか私らしく…\n…ひゃあ！？　き、聞いてた！？=It's not about being like Rosalia.\nI'll do my best in my own way.\nSomeday, these feelings will be mine too...\n...Eek!? W-were you listening!?
-最初に会った時から、\nあなたはずっと優しいね\nそういうところが…す、す…\nす、素敵だと思うな！　うん！=You've been so kind to me\never since we first met.\nThat part of you is... s-so...\nI think you're wonderful! Yeah!
+力と、想い…大切なこと\n少しだけ、分かった気がするよ\n私、ちょっとは成長できたかな？\nえへへ…あなたのおかげだね=Strength and feelings... I think I've figured out a little of what's important. Do you think I've grown at least a bit? Hehe... it's thanks to you!
+ランドソルに来てよかったなぁ\nいろんな思い出が出来て、\nいろんな人と話せて…\n何より、あなたと出会えたから！=I'm glad I came to Landosol. I've made so many memories and talked with so many people... And most of all, I got to meet you!
+森番の試練…大変だったな\nだけどおかげで、一歩ずつでも\n前に進めてる気がするんだ\n大人になるってこういう事かな？=The forest keeper's trial... that was tough. But thanks to it, I feel like I'm moving forward, even if it's one step at a time. Is this what growing up means?
+ロザリアみたいに、じゃない。\n私は私らしく、頑張るんだ\nこの想いも、いつか私らしく…\n…ひゃあ！？　き、聞いてた！？=It's not about being like Rosalia. I'll do my best in my own way. Someday, these feelings will be mine too... ...Eek!? W-were you listening!?
+最初に会った時から、\nあなたはずっと優しいね\nそういうところが…す、す…\nす、素敵だと思うな！　うん！=You've been so kind to me ever since we first met. That part of you is... s-so... I think you're wonderful! Yeah!
 
 // (global_master.db_20230330)
 ランドソルってすごいなぁ…\n色々あって、大きいし…\n私の里とは全然違うや=Landosol's amazing. It's so huge, with so much to do! Totally the opposite of my village.
@@ -108,3 +108,15 @@
 // --- skill_data.name ---
 // (global_master.db_20230330)
 エルフの弓術+=Elven Archery+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fe7eda2d67e9:f1cbb70dbb554fd2
+r:"^敵単体に(\d+)の物理ダメージ敵単体の行動速度20％ダウンステータスアップ効果を受けるたびに自分に妖精の導きを付与する状態になる$"=Cast time: 0.75s.\n► Deals $1 P.DMG to the enemy with the highest M.ATK and reduces their action speed by 20%.\n► On first use, grants self a state that adds 1 Fairy's Guidance whenever self receives a stat buff, up to 3.
+// mimi:sk=sk_f66ad84f4b97:03a3975d8e45e5c3
+r:"^自分のＴＰを450回復ユニオンバースト使用後、自分のＴＰを720回復自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.35s.\n► Increases own P.ATK by $1 and restores 450 TP to self.\n► Restores 720 TP instead if a Union Burst has already been used.
+// mimi:sk=sk_a87273513783:0eaab8bee891814c
+r:"^敵単体に(\d+)の物理ダメージ妖精の導きが３つ以上の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ$"=► Deals $1 P.DMG to the frontmost enemy. Damage increases with the number of Fairy's Guidance stacks.\n\nIf Fairy's Guidance is at 3 or more stacks:\n► Deals $2 P.DMG and $3 P.DMG to that enemy.
+// mimi:sk=sk_b1d78774aa20:2c6f8048c56def4a
+r:"^敵単体に(\d+)の物理ダメージ敵単体の行動速度20％ダウン敵単体の魔法攻撃力を(\d+)ダウンステータスアップ効果を受けるたびに自分に妖精の導きを付与する状態になる$"=Cast time: 1.27s.\n► Deals $1 P.DMG to the enemy with the highest M.ATK and reduces their action speed by 20% and M.ATK by $2.\n► On first use, grants self a state that adds 1 Fairy's Guidance whenever self receives a stat buff, up to 5.
+// mimi:sk=sk_c898b0b4b1ad:b1c689362fbd907d
+r:"^敵単体に(\d+)の物理ダメージ敵単体の行動速度50％ダウン敵単体の魔法攻撃力を(\d+)ダウンステータスアップ効果を受けるたびに自分に妖精の導きを付与する状態になる$"=Cast time: 1.27s.\n► Deals $1 P.DMG to the enemy with the highest M.ATK and reduces their action speed by 50% and M.ATK by $2.\n► On first use, grants self a state that adds 1 Fairy's Guidance whenever self receives a stat buff, up to 10.

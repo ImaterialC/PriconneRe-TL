@@ -104,3 +104,15 @@
 // (global_master.db_20230330)
 ギフテッドアンセム=Gifted Anthem
 ギフテッドアンセム+=Gifted Anthem+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_db6ea7857bed:72c79730fd40869c
+r:"^対象の味方の行動速度50％アップ精霊がいない場合、精霊を唱喚する精霊がいる場合、以下の効果が発動する精霊の魔法攻撃力を(\d+)アップ対象の味方の行動速度100％アップ$"=► Increase the action speed of allies who deal physical attacks by 50% for 18s.\n\nIf the user has not summoned a Spirit:\n► Summon a Spirit in front of the user.\n\nIf the user's Spirit is present:\n► Increase the Spirit's M.ATK by $1 for 18s and the action speed of allies who deal physical attacks by 100% for 18s.\n► Increase the M.ATK buff by up to 2 times based on the user's M.ATK.
+// mimi:sk=sk_baff64b230b4:09534f7aa072c5c9
+r:"^範囲内の味方の物理防御力を(\d+)アップ範囲内の味方のＴＰを108回復$"=Cast time: 1.19s.\n► Increase the P.DEF of allies in range around the user by $1 for 12s.\n► Restore 108 TP to those allies.
+// mimi:sk=sk_e2135e63eec6:b8a0f6be8f2bd97b
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ対象が水属性かつ精霊がいる場合、以上の効果が追加で２回発動する$"=Cast time: 1.05s.\n► Increase the P.ATK of the ally with the highest P.ATK by $1 and P.CRIT by 100 for 12s.\n\nIf the target is a Water element ally and the user's Spirit is present:\n► Activate the above effects 2 additional times.
+// mimi:sk=sk_c465d95c7c4e:c1743aefff57f19c
+r:"^自分の魔法攻撃力を(\d+)アップ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理防御力を(\d+)アップ範囲内の味方のＴＰを108回復精霊がいる場合、以下の効果が発動する味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ$"=Cast time: 1.19s.\n► Increase the user's M.ATK by $1 for 18s.\n► Increase the P.ATK of allies in range around the ally with the highest P.ATK by $2 and P.DEF by $3 for 18s.\n► Restore 108 TP to those allies.\n\nIf the user's Spirit is present:\n► Increase the P.ATK of the ally with the highest P.ATK by $4 and P.CRIT by 100 for 18s.
+// mimi:sk=sk_824a425a42e8:ab66e43f9cc81080
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ対象が水属性かつ精霊がいる場合、以上の効果が追加で５回発動する対象が水属性かつ精霊がいる場合、味方単体にダメージブースト50％を付与（上限250万）初回発動時、自分のＴＰを1000回復$"=Cast time: 1.05s.\n► Increase the P.ATK of the ally with the highest P.ATK by $1 and P.CRIT by 100 for 18s.\n\nIf the target is a Water element ally and the user's Spirit is present:\n► Activate the above effects 5 additional times.\n► Grant the target a 50% damage boost, up to 2,500,000.\n\nOn the first activation:\n► Restore 1,000 TP to the user.

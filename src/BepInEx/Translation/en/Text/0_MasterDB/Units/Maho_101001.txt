@@ -26,11 +26,11 @@
 ずーっと一緒に歩きまひょ\nたまぁに足踏み外したかて\n二人でいてたら心配あらへんよ\nせやろ？　マホ姫の王子はん♪=Let's just keep on walkin'! Even if one of us trips up, we'll be fine as long as we're together—right, my prince?
 誕生日、おめでとうさん♪\n王子はんの誕生日を\n一緒にお祝いできて幸せやわぁ♪\nこれからもほっこりしようなぁ～=Happy birthday, my prince! Ain't nothin' that makes me happier than spending such an important day together with you. ♪
 今日が誕生日なんどすか？\nそれは、ほんにめでたいなあ～\n今日をマホマホ王国の\n記念日にしたいぐらいやわあ♪=It's your birthday? Well, ain't that a big event! Big enough that I wanna make today a national holiday in the Maho-Maho Kingdom!
-さ～て、みんなを\nマホマホ王国にご招待や～\nみらくるまほりんくるりんぱ♪\nも一つおまけにくるりんぱ～♪=Come one, come all, to the\nMaho-Maho Kingdom! Miracle\nMahorin, twinkle twinkle hoy! ♪\nAnd one more hoy for luck! ♪
-マホマホ王国のパレード開始や～\n王子はんも、\nマホマホ王国の王子として、\nみんなと一緒に楽しんでな♪=Gather 'round, everyone, for the\nMaho-Maho Kingdom parade!\nAs the prince of our kingdom,\nI hope you'll join in the fun! ♪
+さ～て、みんなを\nマホマホ王国にご招待や～\nみらくるまほりんくるりんぱ♪\nも一つおまけにくるりんぱ～♪=Come one, come all, to the Maho-Maho Kingdom! Miracle Mahorin, twinkle twinkle hoy! ♪ And one more hoy for luck! ♪
+マホマホ王国のパレード開始や～\n王子はんも、\nマホマホ王国の王子として、\nみんなと一緒に楽しんでな♪=Gather 'round, everyone, for the Maho-Maho Kingdom parade! As the prince of our kingdom, I hope you'll join in the fun! ♪
 これがうちと王子はんの力…\nこないなことができるなんて、\nやっぱり王子はんとうちは\n運命の相手なんやね～♪=So this is the power of me an' my prince together... If we can make miracles like this, we really must be destined for each other! ♪
-王子はんがそばにおってくれたら\nうち、なんでもできる気がする…\n王子はん、\nこれからもずっとそばにいてな♪=With you by my side, my prince,\nI think I can do most anythin'.\nSo, my prince... you won't be\ngoin' anywhere, will you? ♪
-王子と姫がそろうとき、\nマホマホ王国への扉が開かれる…\nさあ、王子はん\n二人でマホマホ王国に凱旋や～♪=When prince and princess arrive,\nthe gates to the Maho-Maho\nKingdom are opened... My prince,\nthis'll be our grand homecoming!
+王子はんがそばにおってくれたら\nうち、なんでもできる気がする…\n王子はん、\nこれからもずっとそばにいてな♪=With you by my side, my prince, I think I can do most anythin'. So, my prince... you won't be goin' anywhere, will you? ♪
+王子と姫がそろうとき、\nマホマホ王国への扉が開かれる…\nさあ、王子はん\n二人でマホマホ王国に凱旋や～♪=When prince and princess arrive, the gates to the Maho-Maho Kingdom are opened... My prince, this'll be our grand homecoming!
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -126,3 +126,17 @@
 
 // --- skill_data.description ---
 バトル開始時に自分の物理防御力を中アップ、魔法攻撃力を小アップする。=At the start of battle, moderately increases own physical defense and slightly increases own magic attack.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_093aadc04adb:3c812ce1177ae9ca
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の物理防御力を(\d+)アップ味方全体のＴＰを固定量で50回復$"=► Increases all allies' M.ATK by $1 and P.DEF by $2.\n► Restores a fixed 50 TP to all allies.
+// mimi:sk=sk_5a45547ba185:8435a11f9778e964
+r:"^敵単体を暗闇状態にする敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理・魔法クリティカルを150ダウン$"=Cast time: 2.13s.\n► Blinds the second enemy from the front.\n► Reduces their P.ATK and M.ATK by $1 and P.CRIT and M.CRIT by 150.
+// mimi:sk=sk_2b3205dd2fe1:9d5bda8b3461cb0c
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ味方全体の魔法クリダメを5％アップ味方全体の物理防御力を(\d+)アップ味方全体のＴＰを固定量で120回復毎秒ＴＰを10回復する$"=► Increases all allies' M.ATK by $1, M.CRIT by 100, and M.CRIT damage by 5%.\n► Increases all allies' P.DEF by $2.\n► Restores a fixed 120 TP to all allies.\n► Restores 10 TP per second to all allies.
+// mimi:sk=sk_575ec5ca8da3:a783850a9b3558d9
+r:"^味方単体のＨＰを(\d+)回復味方単体の物理防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 1.53s.\n► Restores $1 HP to the ally with the lowest HP percentage.\n► Increases that ally's P.DEF by $2.\n► Restores $3 HP per second to that ally.
+// mimi:sk=sk_b964d6bd8a5e:debe1d29bea0b3a1
+r:"^味方単体のＨＰを(\d+)回復味方単体の物理防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する味方単体の物理・魔法攻撃力を(\d+)アップ味方単体の物理・魔法クリダメを12％アップ味方単体の行動速度50%加算味方単体のＴＰを1000回復$"=Cast time: 1.53s.\n► Restores $1 HP to the ally with the lowest HP percentage.\n► Increases that ally's P.DEF by $2 and restores $3 HP per second.\n► Increases the P.ATK and M.ATK of the ally with the highest ATK by $4, their P.CRIT and M.CRIT damage by 12%, and their additive action speed by 50%.\n► Restores 1000 TP to that ally.
+// mimi:sk=sk_1d476f278bd2:91ec803d9c25de3d
+r:"^自分の物理防御力を(\d+)アップ自分の魔法攻撃力を(\d+)アップ$"=► At the start of battle, increases own P.DEF by $1 and M.ATK by $2.

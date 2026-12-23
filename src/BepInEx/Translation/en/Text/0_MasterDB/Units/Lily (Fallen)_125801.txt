@@ -69,3 +69,7 @@
 // --- skill_data.name ---
 フォールンモード（R）=Fallen Mode (R)
 フォールンモード（R）+=Fallen Mode (R)+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_76084505016a:644b99cb54af0f23
+r:"^敵単体に(\d+)の物理ダメージシャドウを２体生成する$"=►Deals $1 P.DMG to the enemy directly ahead. Damage increases with the number of the user's Shadows.\n►Creates 2 Shadows of the user that cannot activate UBs.

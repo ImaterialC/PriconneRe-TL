@@ -82,3 +82,11 @@
 // --- skill_data.name ---
 サマーリトルブレイブ=Summer Little Brave
 サマーリトルブレイブ+=Summer Little Brave+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_be352652980d:c5bde6a2378bcce0
+r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ$"=►Deals $1, $2, and $3 M.DMG to random enemies over three hits. Damage increases with the number of Butterfly Seals on the target.
+// mimi:sk=sk_5c6e635d254e:eb84c2503cc9de2c
+r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン$"=Cast time: 0.59s.\n►Deals $1 and $2 M.DMG to random enemies over two hits and slightly reduces their M.DEF by $3 and $4, respectively. Damage increases with the number of Butterfly Seals on the target.
+// mimi:sk=sk_e172d2abe535:41c4d990e496fc31
+r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン自分の魔法攻撃力を(\d+)アップ$"=Cast time: 0.59s.\n►Deals $1 and $2 M.DMG to random enemies over two hits and slightly reduces their M.DEF by $3 and $4, respectively. Damage increases with the number of Butterfly Seals on the target.\n►Greatly boosts the user's M.ATK by $5.

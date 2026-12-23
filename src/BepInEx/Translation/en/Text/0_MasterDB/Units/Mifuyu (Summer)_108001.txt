@@ -21,15 +21,15 @@
 // --- unit_comments.description ---
 // (global_master.db_20230330)
 有能な弟子がいてくれて助かるわ\nえ？　お給料がほしい？\nそうねぇ…あぁ、あのさ\nこの水着姿がお代じゃダメ？=I'm lucky to have a fine student to help me. What's that? Payment? Hmmm... Isn't seeing me in this swimsuit payment enough?
-忘れ物はない？\n装備は万全？\nさぁ、冒険に出発するわよ！=Have you forgotten anything?\nAre you fully prepared?\nThen let's head out and have ourselves an adventure!
+忘れ物はない？\n装備は万全？\nさぁ、冒険に出発するわよ！=Have you forgotten anything? Are you fully prepared? Then let's head out and have ourselves an adventure!
 どうして水着なのかって？\n夏の海で過ごすのに\nとっても効率的だからよ！=Why am I wearing a swimsuit, you ask? Because it's the most efficient attire for beach work!
-せっかくこんな格好を\nしてるんだもの…\nキミにも見てもらわないと\nもったいないわよね=It's not every day I get to wear\na special outfit like this...\nSo it would be a waste not to show it off to you, really.
-海のバイトって割がいいから\n助かっちゃうわ！\nキミと一緒にいられるのも\nポイント高いわねっ♪=Beachside jobs pay surprisingly well, don't they?\nAnd I get to spend time with you, so that's a bonus, too!
-キミの前だと\nなんだか落ち着くわ…\nあ、でもジロジロ見るのは\nダメよ？　恥ずかしいもの=Somehow I can always relax\nwhen I'm around you...\nOh, but that isn't an invitation\nto stare! It's still embarrassing...
+せっかくこんな格好を\nしてるんだもの…\nキミにも見てもらわないと\nもったいないわよね=It's not every day I get to wear a special outfit like this... So it would be a waste not to show it off to you, really.
+海のバイトって割がいいから\n助かっちゃうわ！\nキミと一緒にいられるのも\nポイント高いわねっ♪=Beachside jobs pay surprisingly well, don't they? And I get to spend time with you, so that's a bonus, too!
+キミの前だと\nなんだか落ち着くわ…\nあ、でもジロジロ見るのは\nダメよ？　恥ずかしいもの=Somehow I can always relax when I'm around you... Oh, but that isn't an invitation to stare! It's still embarrassing...
 海ってのんびりできていいわね\n戦いかたを忘れちゃいそう…\nふふ、なーんてね=The beach is such a relaxing place, I might even forget how to fight... Haha, just kidding.
-こういう海でのすごし方って\n経験がなかったけど…\n楽しいものね\nキミといるからかしら？=I've never spent much time\nat the beach in the past...\nIt's more fun than I realized.\nOr is that because I'm with you?
+こういう海でのすごし方って\n経験がなかったけど…\n楽しいものね\nキミといるからかしら？=I've never spent much time at the beach in the past... It's more fun than I realized. Or is that because I'm with you?
 バイトばっかりな私だけど\n最近はキミとの時間も\n大事にしたいなって\n思ってるんだからね？=I'm always busy with part-time jobs, but lately, I've been thinking I'd like to try making more time for you as well.
-師匠と弟子の関係だったのに\n気がついたらキミに\n頼りっぱなしになってたわね…\nふふ、恥ずかしいな=We're teacher and student,\nbut somehow I seem to find myself relying on you...\nHaha, how embarrassing.
+師匠と弟子の関係だったのに\n気がついたらキミに\n頼りっぱなしになってたわね…\nふふ、恥ずかしいな=We're teacher and student, but somehow I seem to find myself relying on you... Haha, how embarrassing.
 今日がキミの誕生日だったのね\nだったらお祝いをしないと！\nさあ、海でパーティーの食材を\nゲットしてくるわよ！=It's your birthday today, is it? Then we'd better celebrate in style! Let's go catch some fresh fish and throw a party!
 誕生日おめでとう\n今日は二人で海を見ながら\n散歩したり…たまには非効率的に\n過ごしてみない？=Happy birthday. Since it's a special day, why don't we forget about efficiency and take a leisurely walk along the beach?
 
@@ -104,3 +104,11 @@
 // (global_master.db_20230330)
 サマーマーセナリー=Summer Mercenary
 サマーマーセナリー+=Summer Mercenary+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5533b8e6b93d:0358f72c8364c6d7
+r:"^範囲内の敵に(\d+)の物理ダメージ味方全体の物理攻撃力を(\d+)アップ$"=► Deal $1 P.DMG to enemies in range.\n► Increase all allies' P.ATK by $2 for 18s.
+// mimi:sk=sk_ab5858369794:b3ea817ed19627f5
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを150アップ自分の物理クリティカルを400アップ自分の物理攻撃クリティカル時のダメージを24％アップ$"=Cast time: 1.19s.\n► Increase the user's P.ATK by $1 for 12s.\n► Increase the user's P.CRIT by 150 for 12s.\n► Increase the user's P.CRIT by 400 for 6s.\n► Increase the user's P.CRIT damage by 24% for 6s.
+// mimi:sk=sk_21ea875beda3:2d6cd32936c5b60d
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分のＴＰを150回復$"=Cast time: 1.05s.\n► Deal $1 P.DMG to the enemy with the lowest P.DEF.\n► Deal $2 P.DMG to enemies in a range around that enemy.\n► Restore 150 TP to the user.\n► Restore additional TP to the user based on the number of enemies hit.

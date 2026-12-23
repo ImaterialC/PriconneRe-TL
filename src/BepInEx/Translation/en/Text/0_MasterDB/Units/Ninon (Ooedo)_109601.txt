@@ -18,14 +18,14 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-オシノビでお出かけするなら\nいいところを知ってマス\n今度ワタシが案内するデス！\nきっと楽しいデスよー！=If you want to go out incognito, Shogun, I know just the place!\nLet me take you there sometime! It'll be so much fun!
+オシノビでお出かけするなら\nいいところを知ってマス\n今度ワタシが案内するデス！\nきっと楽しいデスよー！=If you want to go out incognito, Shogun, I know just the place! Let me take you there sometime! It'll be so much fun!
 もみじも好きデスけど\nもみじマンジュウも好きデスよ\n考えてたらお腹が空きまシタ…\nハナヨリダンゴデス！=Autumn maple leaves are beautiful, but maple manju buns are even better! Just thinking about them is making me hungry!
-ヒトツ投げては天下統一のため…\nフタツ投げても天下統一のため…\nショーグンも手裏剣投げの特訓を\nしまセンか？　投げ放題デス！=One throw to conquer the lands!\nTwo throws to conquer the lands!\nWill you try shuriken training too, Shogun? It's all-you-can-throw!
-このキツネのお面はオーエド町の\n縁日で買いまシタ。歩くと鈴が\n鳴って、とてもかわいいデス\nコンコンデース！=I bought this fox mask at a festival in Oedo Town!\nThe bells on it even jingle as I walk! Isn't that the cutest?!
+ヒトツ投げては天下統一のため…\nフタツ投げても天下統一のため…\nショーグンも手裏剣投げの特訓を\nしまセンか？　投げ放題デス！=One throw to conquer the lands! Two throws to conquer the lands! Will you try shuriken training too, Shogun? It's all-you-can-throw!
+このキツネのお面はオーエド町の\n縁日で買いまシタ。歩くと鈴が\n鳴って、とてもかわいいデス\nコンコンデース！=I bought this fox mask at a festival in Oedo Town! The bells on it even jingle as I walk! Isn't that the cutest?!
 忍法・氷結地獄を思いつきまシタ\n冷たいカキ氷を\n敵に無理やり食べさせて\n頭をキーーーンとさせる技デス！=I thought up a new ninja skill: the Ice Inferno! You just feed your foes shaved ice very very fast and wait for their brains to freeze!
 ショーグンに仇名す敵に\n天誅デス！　天下統一するまで\n立ち止まりまセン！\n必殺忍法で勝ち進みマス！=All who would harm the shogun will be severely smited! Nothing can stop his conquest! My ninja skills will make sure of that!
 フッフッフ…とっておきの\n新忍法の見せどころデース！\nムム、まだ使っちゃダメデスか？\nショーグンのイケズデス～…=Heh heh heh... You're about to witness my latest ninja spectacle! What's that? I shouldn't use this one yet? Aw, but Shogun...!
-ショーグンは天下泰平の世を\n築いてくれるでショウ！\nワタシはそんな城下町を\nずっとお守りいたソウロウ！=My shogun will surely bring peace and unity to all the lands!\nAnd I shall defend his proud city for as long as it flourishes!
+ショーグンは天下泰平の世を\n築いてくれるでショウ！\nワタシはそんな城下町を\nずっとお守りいたソウロウ！=My shogun will surely bring peace and unity to all the lands! And I shall defend his proud city for as long as it flourishes!
 ワタシのカチュヤク、しっかり\n見ていてクダサイ！　いつか\nチューシンと呼ばれるその日まで\nシロクジチュウおそばにいマス=Don't take your eyes off my ninja techniquery for a second! I won't leave your side until I go down in history as your right-hand ninja!
 ショーグンのためならどんな\n敵とだって戦うデス！\nチューセーシンこそ天下統一の\n切り札だと信じていマス！=For my shogun's honor, no foe is too fearsome for me to handle! The greatest key to conquering the lands is a ninja's loyalty!
 誕生日おめでとうデス！\nプレゼントはショーグン専用の\nマイ手裏剣デース！\nいっぱい投げ込んでクダサーイ！=Congratulations on growing a year older, Shogun! For your present, I made you a personal shuriken! Throw it lots and lots!
@@ -83,3 +83,7 @@
 // (global_master.db_20230330)
 忍法・剛力ハッスルの極み=Ninpo: Ultra Superstrength
 忍法・剛力ハッスルの極み+=Ninpo: Ultra Superstrength+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fac2d33f9fbf:e81255b2bc9be492
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを10％アップ自分の行動速度100％アップ自分のＴＰを500回復$"=Cast time: 0.34s.\n► Increase the user's P.ATK by $1 and P.CRIT damage by 10% for 180s.\n► Increase the user's action speed by 100% for 12s.\n► Restore 500 TP to the user.

@@ -1,0 +1,13 @@
+// [mimi:managed] category=Units unit_id=135901 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c048a7d9b4c1:f9db4f62c999fabf
+r:"^敵単体に(\d+)の物理ダメージ敵単体のバリアを解除する自分を毎秒ダメージが初期値(\d+)の60％ずつアップするダメージを与える呪詛状態にする敵単体を毎秒ダメージが初期値(\d+)の30％ずつアップするダメージを与える呪詛状態にする自分が呪詛状態の場合、敵単体に(\d+)の物理ダメージを２回与える$"=► Deal $1 P.DMG to one enemy.\n► Remove the enemy's barrier.\n► Inflict Curse on self, dealing damage every second starting at $2 and increasing by 60% of the initial value each second.\n► Inflict Curse on the enemy, dealing damage every second starting at $3 and increasing by 30% of the initial value each second.\n\nIf self is Cursed:\n► Deal $4 P.DMG to the enemy twice.
+// mimi:sk=sk_54fe40e8fc05:d649b8556b8b50f3
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＴＰを180回復自分が呪詛状態の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ自分の与える物理ダメージを6％アップ$"=Cast time: 0.74s.\n► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's P.DEF by $2.\n► Restore 180 TP to self.\n\nIf self is Cursed:\n► Deal $3 P.DMG to the enemy.\n► Increase self's physical damage dealt by 6%.
+// mimi:sk=sk_50fc400fa204:f96f0472a622f061
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリダメを7％アップ自分の物理・魔法防御力を(\d+)アップ自分が呪詛状態の場合、自分のＨＰ吸収を6アップ$"=Cast time: 0.74s.\n► Increase self's P.ATK by $1.\n► Increase self's physical critical damage by 7%.\n► Increase self's P.DEF and M.DEF by $2.\n\nIf self is Cursed:\n► Increase self's HP Absorb by 6.
+// mimi:sk=sk_8d7f248be992:4ca99bb3c8aec520
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＴＰを180回復自分が呪詛状態の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分の受ける物理ダメージを50000減少自分の受ける魔法ダメージを50000減少自分の与える物理ダメージを6％アップ$"=Cast time: 0.74s.\n► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's P.DEF by $2.\n► Restore 180 TP to self.\n\nIf self is Cursed:\n► Deal $3 P.DMG to the enemy.\n► Reduce the enemy's P.DEF by $4.\n► Reduce physical damage taken by self by 50000.\n► Reduce magic damage taken by self by 50000.\n► Increase self's physical damage dealt by 6%.
+// mimi:sk=sk_684302b7a7c7:0ace98cfdbcd8d3c
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを700アップ自分の物理クリダメを14％アップ自分の物理・魔法防御力を(\d+)アップ自分が呪詛状態の場合、自分のＨＰ吸収を6アップ自分が敵から受ける行動不能を無効化する自分のＴＰを520回復$"=Cast time: 0.74s.\n► Increase self's P.ATK by $1.\n► Increase self's P.CRIT by 700.\n► Increase self's physical critical damage by 14%.\n► Increase self's P.DEF and M.DEF by $2.\n\nIf self is Cursed:\n► Increase self's HP Absorb by 6.\n► Grant self immunity to action disable from enemies.\n► Restore 520 TP to self.

@@ -63,3 +63,15 @@
 // --- skill_data.name ---
 不器用なエンジェルハート=Awkward Angel Heart
 不器用なエンジェルハート+=Awkward Angel Heart+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_53f497eb17a3:84c2dc2bf9e289fb
+r:"^敵単体に(\d+)の魔法ダメージ敵単体のＴＰを(\d+)失わせる敵単体の魔法防御力を(\d+)ダウン$"=► Deal $1 M.DMG to the enemy with the most TP, reduce its TP by $2, and reduce its M.DEF by $3 for 18s.
+// mimi:sk=sk_c25027c3a663:8e1e2b245dd4a0d6
+r:"^対象の味方を挑発状態にする対象の味方の物理防御力を(\d+)アップ対象の味方の魔法防御力を(\d+)アップ$"=Cast time: 0.74s.\n► Have the ally with the highest HP among those not behind the user taunt all enemies.\n► Increase that ally's P.DEF by $1 and M.DEF by $2 for 12s.
+// mimi:sk=sk_8aa01ddc841f:565a5331fb46c7bc
+r:"^味方全体の物理クリティカルを125アップ味方全体の魔法クリティカルを125アップ味方全体のＨＰを(\d+)回復$"=Cast time: 0.74s.\n► Increase all allies' P.CRIT and M.CRIT by 125 for 12s and restore $1 HP to them.
+// mimi:sk=sk_67f622a6768f:7eeb06588ee78565
+r:"^対象の味方を挑発状態にする対象の味方の物理防御力を(\d+)アップ対象の味方の魔法防御力を(\d+)アップ対象の味方の物理攻撃力を(\d+)アップ対象の味方の魔法攻撃力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 0.74s.\n► Have the ally with the highest HP among those not behind the user taunt all enemies.\n► Increase that ally's P.DEF by $1, M.DEF by $2, P.ATK by $3, and M.ATK by $4 for 12s, and restore $5 HP per second for 12.5s.
+// mimi:sk=sk_c1fae2c4db50:488f58763f12431e
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の物理クリティカルを125アップ味方全体の魔法クリティカルを125アップ味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復自分のＴＰを150回復$"=Cast time: 0.74s.\n► Increase all allies' M.ATK by $1, P.CRIT and M.CRIT by 125, P.DEF by $2, and M.DEF by $3 for 12s.\n► Restore $4 HP to all allies and 150 TP to the user.

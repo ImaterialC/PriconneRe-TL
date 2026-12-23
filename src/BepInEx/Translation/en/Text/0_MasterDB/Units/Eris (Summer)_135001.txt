@@ -1,0 +1,15 @@
+// [mimi:managed] category=Units unit_id=135001 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5624a159c694:b2e62240635172c2
+r:"^(\d+)ダメージ分の魔法無効バリアを展開する敵単体に(\d+)の魔法ダメージを２回与えるいばらの冠付与中、自分のスキル発動時の最大ＨＰの10％を消費$"=► Deploy a magic nullification barrier that nullifies $1 damage for all allies.\n► Deal $2 M.DMG to one enemy twice.\n\nWhile Crown of Thorns is active:\n► Effects are greatly reduced. Consume 10% of your max HP at the time of activation. This cost increases each time you use a skill other than a special skill. It does not restore your TP.
+// mimi:sk=sk_85e4ffc8a639:56440af9d8695c1c
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体のＨＰを(\d+)回復味方全体のＴＰを50回復いばらの冠付与中、自分のスキル発動時の最大ＨＰの10％を消費$"=Cast time: 1.05s.\n► Increase all allies' M.ATK by $1 and restore $2 HP and 50 TP to them.\n\nWhile Crown of Thorns is active:\n► Effects are greatly reduced. Consume 10% of your max HP at the time of activation. This cost increases each time you use a skill other than a special skill. It does not restore your TP.
+// mimi:sk=sk_6bfb32cc5a48:18b707245bc27b4f
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の物理・魔法攻撃力を(\d+)ダウンいばらの冠付与中、自分のスキル発動時の最大ＨＰの10％を消費$"=Cast time: 1.05s.\n► Deal $1 M.DMG to one enemy and lower their P.ATK and M.ATK by $2.\n\nWhile Crown of Thorns is active:\n► Effects are greatly reduced. Consume 10% of your max HP at the time of activation. This cost increases each time you use a skill other than a special skill. It does not restore your TP.
+// mimi:sk=sk_a788485678d9:a80d71991a39e572
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリダメを6％アップ味方全体のＨＰを(\d+)回復味方全体のＴＰを50回復いばらの冠付与中、自分のスキル発動時の最大ＨＰの10％を消費$"=► Increase all allies' M.ATK by $1 and magic critical damage by 6%.\n► Restore $2 HP and 50 TP to all allies.\n\nWhile Crown of Thorns is active:\n► Effects are greatly reduced. Consume 10% of your max HP at the time of activation. This cost increases each time you use a skill other than a special skill. It does not restore your TP.
+// mimi:sk=sk_16da7228400d:874e12382e89ac83
+r:"^自分のＨＰを(\d+)回復自分のいばらの冠を解除する自分のステータスダウン効果を解除する味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体の魔法クリティカルを300アップ味方全体の魔法クリダメを30％アップ味方全体が与える魔法ダメージを10％アップ味方全体に調和状態を付与する$"=Cast time: 1.05s.\n► When your HP reaches 0, remove Crown of Thorns and all stat debuffs from yourself and restore $1 HP without becoming incapacitated.\n► Until the battle ends, increase all allies' M.ATK by $2, M.DEF by $3, M.CRIT by 300, magic critical damage by 30%, and magic damage dealt by 10%, and grant them Harmony. Activates once per battle.
+// mimi:sk=sk_fa0c81c164f5:e32a2b6c2b586335
+r:"^自分にいばらの冠を付与する自分の物理防御力を9999ダウン自分の魔法防御力を9999ダウン自分のＴＰ上昇を9999ダウン$"=Cast time: 1.05s.\n► Grant yourself Crown of Thorns until the battle ends.\n► Lower your P.DEF, M.DEF, and TP Boost by 9999 until the battle ends.

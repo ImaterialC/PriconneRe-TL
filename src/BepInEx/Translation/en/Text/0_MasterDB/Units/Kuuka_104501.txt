@@ -121,3 +121,13 @@
 // (global_master.db_20230330)
 妄想プロテクション=Sheltered by Fantasy
 妄想プロテクション+=Sheltered by Fantasy+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_99be32d658e6:308554110ad2a5d3
+r:"^(\d+)ダメージ分の魔法吸収バリアを展開する自分のＨＰを(\d+)回復$"=► Deploys a magic absorption barrier that absorbs $1 damage on self and restores $2 HP to self.
+// mimi:sk=sk_4243387cc2db:47774a2667e7f2d2
+r:"^敵全体を挑発する自分の物理防御力を(\d+)アップ$"=Cast time: 0.375s.\n► Taunts all enemies and increases own P.DEF by $1.
+// mimi:sk=sk_b35bf6a3c971:49d8c4067203cbae
+r:"^(\d+)ダメージ分の魔法吸収バリアを展開する自分のＨＰを(\d+)回復自分が受ける魔法ダメージを25％カット$"=► Deploys a magic absorption barrier that absorbs $1 damage on self, restores $2 HP to self, and reduces incoming M.DMG by 25%.
+// mimi:sk=sk_594135c49fe0:8c3477622d87d73a
+r:"^敵全体を挑発する自分の物理防御力を(\d+)アップ自分のＨＰを(\d+)回復$"=Cast time: 0.375s.\n► Taunts all enemies, increases own P.DEF by $1, and restores $2 HP to self.

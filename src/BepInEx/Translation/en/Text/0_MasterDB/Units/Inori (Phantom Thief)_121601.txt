@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 いただくですよ！=I'm taking it, yeah!
 いただくですよ！+=I'm taking it, yeah!+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_96b9a9548b87:30ad5cdcc9638cef
+r:"^敵単体に(\d+)の物理ダメージ自分が隠密状態の時、敵単体に(\d+)の物理ダメージ自分が隠密状態の時、自分の物理攻撃クリティカル時のダメージを30％アップ$"=►Deals $1 P.DMG to the enemy directly ahead.\n\nIf the user is in Stealth:\n►Deals $2 P.DMG instead and moderately boosts the user's P.CRIT DMG by 30%. One hit is guaranteed to crit, dealing four times the damage.
+// mimi:sk=sk_44e1ba283867:05acd29133795212
+r:"^敵単体に(\d+)の物理ダメージ自分が隠密状態の時、敵単体に(\d+)の物理ダメージ自分が隠密状態の時、自分のＴＰを80回復$"=Cast time: 0.465s.\n►Deals $1 P.DMG to the enemy directly ahead.\n\nIf the user is in Stealth:\n►Deals $2 P.DMG instead and restores 80 TP to the user. The hit is guaranteed to crit, dealing four times the damage.
+// mimi:sk=sk_25d092cead07:cbb745b73d892c51
+r:"^自分を隠密状態にする自分の行動速度100％アップ自分の物理攻撃力を(\d+)アップ自分のＴＰを350回復$"=Cast time: 0.465s.\n►Puts the user in Stealth, greatly boosts their action speed by 100%, massively boosts their P.ATK by $1, and restores 350 TP to them.
+// mimi:sk=sk_a47b5cf4800f:932f4595a4ae3b95
+r:"^敵単体に(\d+)の物理ダメージ自分が隠密状態の時、敵単体に(\d+)の物理ダメージ自分が隠密状態の時、敵単体に(\d+)の物理ダメージ自分が隠密状態の時、自分のＴＰを150回復$"=Cast time: 0.465s.\n►Deals $1 P.DMG to the enemy directly ahead.\n\nIf the user is in Stealth:\n►Deals $2 P.DMG instead, deals an additional $3 P.DMG, and restores 150 TP to the user. This skill is guaranteed to crit, dealing four times the damage.

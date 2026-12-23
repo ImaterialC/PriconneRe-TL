@@ -77,3 +77,15 @@
 // --- skill_data.name ---
 春夏秋冬☆ちぇるんな子=Four Seasons☆Chieru-rific Girl
 春夏秋冬☆ちぇるんな子+=Four Seasons☆Chieru-rific Girl+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f3d1f08a392a:2b85d6107dc0b715
+r:"^味方全体の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する(\d+)ダメージ分の魔法無効バリアを展開する敵単体に(\d+)の物理ダメージを２回与えるちぇるが30以上の時、味方全体の物理攻撃力を(\d+)アップ、物理クリダメを８％アップ$"=► Increase all allies' P.ATK by $1.\n► Deploy a physical nullification barrier that nullifies $2 damage.\n► Deploy a magic nullification barrier that nullifies $3 damage.\n► Deal $4 P.DMG to one enemy twice.\n\nIf you have 30 or more Cheru stacks:\n► Increase all allies' P.ATK by $5.\n► Increase their physical critical damage by 8%.
+// mimi:sk=sk_3062c6275644:0cfdbdab19ed771c
+r:"^味方全体の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージちぇるが30以上の時、味方全体の物理攻撃力を(\d+)アップちぇるが30以上の時、味方全体の物理クリティカルを100アップ$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1.\n► Deal $2 P.DMG to one enemy.\n\nIf you have 30 or more Cheru stacks:\n► Increase all allies' P.ATK by $3.\n► Increase their P.CRIT by 100.
+// mimi:sk=sk_f38e07a1958f:2c56836ce61e4075
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体のＴＰ上昇を5アップちぇるが30以上の時、味方全体のＴＰを150回復ちぇるが60の時、味方全体のＴＰを520回復ちぇるが60の時、ちぇるを30消費する$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1.\n► Increase all allies' TP Boost by 5.\n\nIf you have 30 or more Cheru stacks:\n► Restore 150 TP to all allies.\n\nIf you have 60 Cheru stacks:\n► Restore 520 TP to all allies.\n► Consume 30 Cheru stacks.
+// mimi:sk=sk_34d6121b85cc:efc2ad272a3a672e
+r:"^味方全体の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウンちぇるが30以上の時、味方全体の物理攻撃力を(\d+)アップちぇるが30以上の時、味方全体の物理クリティカルを100アップ$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1.\n► Deal $2 P.DMG to one enemy.\n► Lower their P.DEF by $3.\n\nIf you have 30 or more Cheru stacks:\n► Increase all allies' P.ATK by $4.\n► Increase their P.CRIT by 100.
+// mimi:sk=sk_7310abeb6b69:acf1c09c4d3ed833
+r:"^ステータスアップ効果を受けるたびに自分にちぇるを付与する状態になる味方全体の物理攻撃力を(\d+)アップ味方全体のＴＰ上昇を5アップ$"=Cast time: 1.05s.\n► Grant yourself 1 Cheru stack (max 60) whenever you receive a stat buff.\n► Increase all allies' P.ATK by $1.\n► Increase all allies' TP Boost by 5.

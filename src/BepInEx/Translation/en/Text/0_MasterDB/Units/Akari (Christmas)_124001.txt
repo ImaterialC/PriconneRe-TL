@@ -73,3 +73,11 @@
 // --- skill_data.name ---
 エンジェルスウィング=Angel Swing
 エンジェルスウィング+=Angel Swing+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_08f367a0a522:f172b32f9c787466
+r:"^敵単体に(\d+)の魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ$"=►Deals $1 M.DMG to the enemy directly ahead and greatly boosts the M.ATK of all allies by $2. The higher the user's M.ATK, the greater the boost, up to fivefold.
+// mimi:sk=sk_fd45766c1168:a76fb1aa5bbb10df
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを200アップ自分のＴＰ上昇を15アップ$"=Cast time: 0.45s.\n►Massively boosts the M.ATK of all allies by $1 and their M.CRIT by 200, and slightly boosts the user's TP Boost by 15.
+// mimi:sk=sk_c6b0e7f23d0b:d196437e8b8faeea
+r:"^敵単体に(\d+)の魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法攻撃クリティカル時のダメージを1％アップ$"=Cast time: 0.45s.\n►Deals $1 M.DMG to the enemy directly ahead, moderately boosts the M.ATK of all allies by $2, and slightly boosts their M.CRIT DMG by 1%. The higher the user's M.ATK, the greater the M.ATK and M.CRIT DMG boosts, up to fivefold.

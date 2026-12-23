@@ -69,3 +69,7 @@
 // --- skill_data.name ---
 ニューイヤーテンション=New Year Tension
 ニューイヤーテンション+=New Year Tension+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_36727eea7cb2:f61758a6272224ce
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン一定時間無敵状態になる$"=Cast time: 1.14s.\n► Shortly after battle begins, rush to the frontmost enemy, deal $1 P.DMG to it, reduce its P.DEF by $2 for 18s, and knock it back a short distance.\n► Make the user invincible for 7s.

@@ -15,18 +15,18 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-私、魔法少女になったんです\n私もお姉ちゃんみたいに\nたくさん人助けできたらいいな\nなんて…えへへ=I've become a real magical girl!\nDoes this mean I'll be able to help lots of people just like my sister?\nI hope so... Eheheh...
-魔法少女になってから\nあまり体力のことで\n悩まなくなったんです\nなんだか出来すぎた物語みたい…=Since becoming a magical girl,\nmy health has been much less of a problem for me. It's like a miracle out of a fantasy novel...
+私、魔法少女になったんです\n私もお姉ちゃんみたいに\nたくさん人助けできたらいいな\nなんて…えへへ=I've become a real magical girl! Does this mean I'll be able to help lots of people just like my sister? I hope so... Eheheh...
+魔法少女になってから\nあまり体力のことで\n悩まなくなったんです\nなんだか出来すぎた物語みたい…=Since becoming a magical girl, my health has been much less of a problem for me. It's like a miracle out of a fantasy novel...
 魔法少女って憧れだったんです\n見た目は、その…\nちょっと恥ずかしいですけど=I've always looked up to magical girls. Even if their costumes can be, um... a little bit embarrassing.
 早く一人前の魔法少女に\nならなきゃって思うんですけど…\n読書の時間がなくなっちゃう…！=I know I have to work hard to become a capable magical girl... but I don't want to sacrifice my precious reading time...!
 ランドソルの街を歩いてたら\n子供たちに囲まれちゃいました\nあの子たちを守るためにも\nもっともっと頑張らなくちゃ…=I was just walking through Landosol, and I found myself surrounded by children. I have to work hard to keep them all safe...
 ピュアなハートにロックオン\nマジカルアロー、クリティカル！\n魔法狩人ピュアリー★シオリ\nあなたの心に愛の矢を！=Pure Heart Lock-On! Magical Arrow: Critical! Magical Huntress Purely★Shiori! My arrows of love won't miss your heart!
-ランドソルの平和は私が守ります\n体からあふれる愛と希望の力…\nこの一射に愛をこめて！=I will defend peace in Landosol.\nWith the power of love and hope welling up from deep within me... my arrows of love can't fail!
-ここは私に任せてください！\nアンチビーストを倒して\nみなさんに笑顔を取り戻します！=Leave this to me!\nI'll defeat the Antibeasts and rescue everyone's smiles!
+ランドソルの平和は私が守ります\n体からあふれる愛と希望の力…\nこの一射に愛をこめて！=I will defend peace in Landosol. With the power of love and hope welling up from deep within me... my arrows of love can't fail!
+ここは私に任せてください！\nアンチビーストを倒して\nみなさんに笑顔を取り戻します！=Leave this to me! I'll defeat the Antibeasts and rescue everyone's smiles!
 魔法少女になったおかげで、少し\n自信がついたかもしれません\nこの街を守る覚悟ができました\nあなたのことも…=I think becoming a magical girl has given me a little more confidence. I'm ready to protect this city. And that includes you...
 アンチビーストが街を襲うかぎり\n魔法少女は戦い続けます\nそばにいてくださいね…あなたの\n存在が、私の力になりますから！=As long as the Antibeasts keep attacking, we magical girls will fight on. Please stay by my side... Your presence gives me strength!
-今日、お誕生日ですよね\nふふ、ちゃんと覚えてますよ\n魔法で盛大にお祝いしなきゃ=It's your birthday today, isn't it?\nEheh... Of course I remember.\nI should cast some special magic to celebrate!
-お誕生日おめでとうございます\n今後もお祝いさせてくださいね\nこれからも、ずっと…=Happy birthday to you.\nI hope this isn't the last time we celebrate it together. I want to do this every year...
+今日、お誕生日ですよね\nふふ、ちゃんと覚えてますよ\n魔法で盛大にお祝いしなきゃ=It's your birthday today, isn't it? Eheh... Of course I remember. I should cast some special magic to celebrate!
+お誕生日おめでとうございます\n今後もお祝いさせてくださいね\nこれからも、ずっと…=Happy birthday to you. I hope this isn't the last time we celebrate it together. I want to do this every year...
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -84,3 +84,11 @@
 // (global_master.db_20230330)
 ピュアリーブレイブ=Purely Courage
 ピュアリーブレイブ+=Purely Courage+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c6002de6365f:8ad1bbe84bb657d7
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを60アップ$"=Cast time: 1.27s.\n► Increase the P.ATK of allies in range around the user by $1 and P.CRIT by 60 for 12s.
+// mimi:sk=sk_f080d0c40d17:cac0f8f2a6f99afd
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを75アップ範囲内の味方の物理攻撃クリティカル時のダメージを10％アップ$"=Cast time: 1.27s.\n► Increase the P.ATK of allies in range around the user by $1, P.CRIT by 75, and P.CRIT damage by 10% for 18s.
+// mimi:sk=sk_64d8618e2216:c4325b248a552eba
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物魔無効バリアを展開する自分の物理攻撃力を(\d+)アップ対象の敵に(\d+)の物理ダメージ\(バリア展開中、物理防御力を50無視する\)対象の敵の物理防御力を(\d+)ダウン対象の敵を一定時間行動不能にする$"=Cast time: 0.77s.\n► Increase the P.ATK of allies in range around the user by $1 for 12s and deploy a physical and magic nullification barrier that absorbs $2 damage for the user.\n► Deal $4 P.DMG to one enemy and reduce its P.DEF by $5 for 12s.\n\nIf the user has a barrier when attacking:\n► Increase the user's P.ATK by $3 for 12s. Target enemies in front, ignore 50 P.DEF, and stun them for 3s.

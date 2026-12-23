@@ -78,3 +78,15 @@
 // --- skill_data.name ---
 スピリットグレイス=Spirit Grace
 スピリットグレイス+=Spirit Grace+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_41e397cc7b4f:38341ec8be1f9a59
+r:"^味方全体のＨＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=►Restores $1 HP and boosts the P.ATK of all allies by $2.\n►Grants the foremost ally continuous HP recovery of $3 per second.
+// mimi:sk=sk_db4b7a34cd56:a5aecc6b5352fd20
+r:"^範囲内の味方のＴＰを(\d+)回復$"=Cast time: 0.5s.\n►Restores $1 TP to allies in a range centered on the ally with the highest P.ATK.
+// mimi:sk=sk_4078a820af33:b6e1be18f7056aa6
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方のＴＰ上昇を5アップ$"=Cast time: 0.7s.\n►Boosts P.ATK by $1, P.CRIT by 100, and TP Boost by 5 for allies in a range centered on the ally with the highest P.ATK.
+// mimi:sk=sk_06085f9aec4d:5436b25aa28363c1
+r:"^自分の魔法攻撃力を(\d+)アップ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリダメを6％アップ(\d+)ダメージ分の物理無効バリアを展開する(\d+)ダメージ分の魔法無効バリアを展開する範囲内の味方のＴＰを160回復$"=Cast time: 0.5s.\n►Boosts the user's M.ATK by $1.\n►Boosts P.ATK by $2 and P.CRIT DMG by 6% for allies in a range centered on the ally with the highest P.ATK.\n►Deploys physical and magic nullification barriers of $3 and $4 damage, respectively, and restores 160 TP to those allies. The more allies are in range, the greater the P.ATK and P.CRIT DMG boosts and barrier strength, up to fourfold.
+// mimi:sk=sk_c696ac171108:f0891ec8db65c712
+r:"^範囲内の味方のＴＰを154回復範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 0.5s.\n►Restores 154 TP and boosts P.ATK by $1 for allies in a range centered on the ally with the highest P.ATK.

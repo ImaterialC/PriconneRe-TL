@@ -120,3 +120,15 @@
 // (global_master.db_20230330)
 ギフテッドボイス=Gifted Voice
 ギフテッドボイス+=Gifted Voice+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_44eb198f0948:eb14ecd5730fb202
+r:"^範囲内の味方のＨＰを(\d+)回復精霊を唱喚する$"=► Restores $1 HP to allies in front.\n► Summons a spirit in front of self. Its skill increases the M.ATK of the Chika who summoned it.
+// mimi:sk=sk_027a66495108:649ecb5fc8ee7b61
+r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン精霊がいる場合、以上の効果がもう一度発動する$"=Cast time: 2.03s.\n► Reduces the frontmost enemy's P.ATK and M.ATK by $1 and P.DEF by $2.\n\nIf the spirit is present:\n► Applies these effects again.
+// mimi:sk=sk_de873e9764cc:166f6a3ff9daf234
+r:"^味方全体のＨＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリダメを14％アップ毎秒ＨＰを(\d+)回復する精霊がいる場合、以上の効果がもう一度発動する精霊がいない場合、精霊を唱喚する$"=► Restores $1 HP to all allies and increases their P.ATK by $2 and P.CRIT damage by 14%.\n► Restores $3 HP per second to all allies.\n\nIf the spirit is present:\n► Applies these effects again.\n\nIf the spirit is absent:\n► Summons a spirit in front of self. Its skill increases the M.ATK of the Chika who summoned it.
+// mimi:sk=sk_ef26af29339d:2735bc230240fa3c
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.5s.\n► Deploys a field around the frontmost ally that increases allies' P.ATK by $1 and P.CRIT by 50 and restores $2 HP per second.
+// mimi:sk=sk_1bbc1fbdfacc:0ccf0304dd2fc141
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方のＴＰを75回復毎秒ＨＰを(\d+)回復するフィールドを展開する精霊がいる場合、以上の効果がもう一度発動する初回発動時、自分のＴＰを1000回復$"=Cast time: 1.5s.\n► Deploys a field around the frontmost ally that increases allies' P.ATK by $1 and P.CRIT by 100 and restores $2 HP per second.\n► Restores 75 TP to allies within range.\n\nIf the spirit is present:\n► Applies these effects again.\n\nOn first use:\n► Restores 1000 TP to self.

@@ -1,0 +1,15 @@
+// [mimi:managed] category=Units unit_id=137401 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_948e5e4c859b:29d6354980ad002c
+r:"^敵全体の魔法防御力を(\d+)ダウン敵全体のＴＰを200失わせる１番目に近い敵単体に(\d+)の魔法ダメージ２番目に近い敵単体に(\d+)の魔法ダメージ真実の導きが最大の場合、以下の効果が発動する最も魔法防御力の低い敵に(\d+)の魔法ダメージを２回与える最も魔法防御力の低い敵に(\d+)の魔法ダメージ$"=► Reduce all enemies' M.DEF by $1.\n► Reduce all enemies' TP by 200.\n► Deal $2 M.DMG to the closest enemy.\n► Deal $3 M.DMG to the second-closest enemy.\n\nIf Guidance of Truth is at maximum:\n► Deal $4 M.DMG to the enemy with the lowest M.DEF twice.\n► Deal $5 M.DMG to the enemy with the lowest M.DEF.
+// mimi:sk=sk_b07e2a5eaa06:98f5b0f9159d6318
+r:"^敵全体の魔法防御力を(\d+)ダウン敵全体の魔法攻撃力を(\d+)ダウン１番目に近い敵単体に(\d+)の魔法ダメージ２番目に近い敵単体に(\d+)の魔法ダメージ３番目に近い敵単体に(\d+)の魔法ダメージ$"=Cast time: 1.05s.\n► Reduce all enemies' M.DEF by $1.\n► Reduce all enemies' M.ATK by $2.\n► Deal $3 M.DMG to the closest enemy.\n► Deal $4 M.DMG to the second-closest enemy.\n► Deal $5 M.DMG to the third-closest enemy.
+// mimi:sk=sk_3457ba42650d:42367e61565adf6c
+r:"^カスミ（シスター）の攻撃が当たるたびに真実の導きを１個獲得真実の導きを６個獲得味方全体の魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復(\d+)ダメージ分の魔法無効バリアを展開する$"=Cast time: 1.05s.\n► Gain 1 Guidance of Truth whenever Kasumi (Sister) lands an attack.\n► Gain 6 Guidance of Truth.\n► Increase all allies' M.DEF by $1.\n► Restore $2 HP to all allies.\n► Deploy a magic damage nullification barrier of $3.
+// mimi:sk=sk_b84ba2347c62:3134f6175d9dfe7d
+r:"^敵全体の魔法防御力を(\d+)ダウン敵全体の魔法攻撃力を(\d+)ダウン最も魔法防御力の低い敵に(\d+)の魔法ダメージを３回与える$"=Cast time: 0.59s.\n► Reduce all enemies' M.DEF by $1.\n► Reduce all enemies' M.ATK by $2.\n► Deal $3 M.DMG to the enemy with the lowest M.DEF three times.
+// mimi:sk=sk_4b8bedffd9ea:d0a397455338c110
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを75アップ自分の魔法クリダメを3％アップ味方全体の魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復(\d+)ダメージ分の魔法無効バリアを展開する$"=Cast time: 0.59s.\n► Increase self's M.ATK by $1.\n► Increase self's M.CRIT by 75.\n► Increase self's magic critical damage by 3%.\n► Increase all allies' M.DEF by $2.\n► Restore $3 HP to all allies.\n► Deploy a magic damage nullification barrier of $4.
+// mimi:sk=sk_c8aae0743ab1:635e35156396634c
+r:"^敵全体の魔法防御力を(\d+)ダウン敵全体の魔法攻撃力を(\d+)ダウン最も魔法防御力の低い敵に(\d+)の魔法ダメージ最も魔法防御力の低い敵に(\d+)の魔法ダメージ最も魔法防御力の低い敵に(\d+)の魔法ダメージ$"=Cast time: 0.59s.\n► Reduce all enemies' M.DEF by $1.\n► Reduce all enemies' M.ATK by $2.\n► Deal $3 M.DMG to the enemy with the lowest M.DEF.\n► Deal $4 M.DMG to the enemy with the lowest M.DEF.\n► Deal $5 M.DMG to the enemy with the lowest M.DEF.

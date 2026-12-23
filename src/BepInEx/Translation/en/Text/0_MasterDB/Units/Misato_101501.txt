@@ -99,3 +99,13 @@
 // (global_master.db_20230330)
 天女の威光=Angelic Majesty
 天女の威光+=Angelic Majesty+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_24c951f1a1ff:4ebc76bc026f5dec
+r:"^味方全体のＨＰを(\d+)回復味方全体の魔法防御力を(\d+)アップ$"=► Restores $1 HP to all allies.\n► Increases all allies' M.DEF by $2.
+// mimi:sk=sk_00aea3dab9dd:10687fe0a5327081
+r:"^毎秒ＨＰを(\d+)回復する$"=Cast time: 1.6s.\n► Restores $1 HP per second to the frontmost ally.
+// mimi:sk=sk_1129e671530b:316febefb765ff7d
+r:"^味方全体のＨＰを(\d+)回復味方全体の魔法防御力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを50アップ味方全体の魔法攻撃クリティカル時のダメージを25％アップ毎秒ＨＰを(\d+)回復する$"=► Restores $1 HP to all allies.\n► Increases all allies' M.DEF by $2, M.ATK by $3, M.CRIT by 50, and M.CRIT damage by 25%.\n► Restores $4 HP per second to all allies.
+// mimi:sk=sk_79a4ae393fed:f35cfb3f3b5e27ef
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを40アップ$"=Cast time: 1.17s.\n► Increases the M.ATK of allies within range of self by $1 and their M.CRIT by 40.

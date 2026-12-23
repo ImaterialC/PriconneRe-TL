@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=134601 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b87153056edb:4ace670265e08971
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージフィールド内の敵の物理攻撃力(\d+)ダウンフィールド内の敵の物理防御力(\d+)ダウン毎秒(\d+)の物理ダメージを与えるフィールドを展開する$"=► Increase your P.ATK by $1.\n► Deal $2 P.DMG to one enemy.\n► Deploy a field centered on that enemy that deals $5 P.DMG every second and lowers enemies' P.ATK by $3 and P.DEF by $4.
+// mimi:sk=sk_2b0c6d5c6067:01a751bb25a90abd
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵の物理防御力を(\d+)ダウンフィールド展開中、範囲内の敵の被クリダメを8％アップ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Deal $2 P.DMG to enemies in range of that enemy and lower their P.ATK by $3 and P.DEF by $4.\n\nWhile the field is active:\n► Damage increases, and the enemies' damage taken from critical hits increases by 8%.
+// mimi:sk=sk_df4ee7a8128f:a6282b846255d30f
+r:"^(\d+)ダメージ分の物理無効バリアを展開する自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を5アップ自分のＴＰを200回復フィールド展開中、以下の効果が発動する(\d+)ダメージ分の物理魔法吸収バリアを展開する味方全体の物理攻撃力を(\d+)アップ味方全体のＴＰを100回復$"=Cast time: 1.05s.\n► Deploy a physical nullification barrier that nullifies $1 damage for yourself.\n► Increase your P.ATK by $2 and TP Boost by 5.\n► Restore 200 of your TP.\n\nWhile the field is active:\n► Deploy a physical and magic absorption barrier that absorbs $3 damage for all allies.\n► Increase all allies' P.ATK by $4 and restore 100 TP to them.
+// mimi:sk=sk_fcb9a3f84a36:013add7f27abc9aa
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵の物理防御力を(\d+)ダウンフィールド展開中、範囲内の敵の被クリダメを8％アップ$"=Cast time: 1.05s.\n► Increase your P.ATK by $1.\n► Deal $2 P.DMG to one enemy.\n► Deal $3 P.DMG to enemies in range of that enemy and lower their P.ATK by $4 and P.DEF by $5.\n\nWhile the field is active:\n► Damage increases, and the enemies' damage taken from critical hits increases by 8%.

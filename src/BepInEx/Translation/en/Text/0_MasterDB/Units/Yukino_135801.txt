@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=135801 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fc1231112604:baca0b62d49ec270
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン対象の敵が魔法攻撃力ダウン状態の場合、敵単体の被クリダメを6％アップ対象の敵がＴＰ上昇ダウン状態の場合、以下の効果が発動する敵単体に(\d+)の魔法ダメージ敵単体の受ける魔法ダメージを3％アップ$"=► Deal $1 M.DMG to enemies in range.\n► Reduce the M.DEF of enemies in range by $2.\n\nIf the target has reduced magic defense:\n► Increase the critical damage the enemy takes by 6%.\n\nIf the target has reduced TP Boost:\n► Deal $3 M.DMG to the enemy.\n► Increase the magic damage the enemy takes by 3%.
+// mimi:sk=sk_a591ac648c27:343d8e997fa0d257
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン対象の敵が魔法防御力ダウン状態の場合、敵単体の魔法攻撃力を(\d+)ダウン対象の敵が魔法攻撃力ダウン状態の場合、以下の効果が発動する敵単体に(\d+)の魔法ダメージ敵単体のＴＰ上昇を10ダウン味方全体のＨＰを(\d+)回復$"=Cast time: 1.05s.\n► Deal $1 M.DMG to enemies in range.\n► Reduce the M.DEF of enemies in range by $2.\n\nIf the target has reduced magic defense:\n► Reduce the enemy's M.ATK by $3.\n\nIf the target has reduced magic attack:\n► Deal $4 M.DMG to the enemy.\n► Reduce the enemy's TP Boost by 10.\n► Restore $5 HP to all allies.
+// mimi:sk=sk_d0a1f3acce2b:b9cdc9142588bc6e
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを120アップ味方全体の魔法クリダメを8％アップ敵全体の行動速度50％ダウン敵全体の移動速度を一定時間低下させる対象の敵がＴＰ上昇ダウン状態の場合、以下の効果が発動する敵全体に(\d+)の魔法ダメージ敵全体のＴＰを150失わせる$"=Cast time: 1.05s.\n► Increase all allies' M.ATK by $1.\n► Increase all allies' M.CRIT by 120.\n► Increase all allies' magic critical damage by 8%.\n► Reduce all enemies' action speed by 50%.\n► Reduce all enemies' movement speed for 18s.\n\nIf the target has reduced TP Boost:\n► Deal $2 M.DMG to all enemies.\n► Reduce all enemies' TP by 150.
+// mimi:sk=sk_ac3eef302a78:79d3a0d88fd2d022
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン対象の敵が魔法防御力ダウン状態の場合、敵単体の魔法攻撃力を(\d+)ダウン対象の敵が魔法攻撃力ダウン状態の場合、以下の効果が発動する敵単体に(\d+)の魔法ダメージ敵単体のＴＰ上昇を10ダウン味方全体のＨＰを(\d+)回復対象の敵がＴＰ上昇ダウン状態の場合、敵単体の被クリダメを4％アップ$"=Cast time: 1.05s.\n► Deal $1 M.DMG to enemies in range.\n► Reduce the M.DEF of enemies in range by $2.\n\nIf the target has reduced magic defense:\n► Reduce the enemy's M.ATK by $3.\n\nIf the target has reduced magic attack:\n► Deal $4 M.DMG to the enemy.\n► Reduce the enemy's TP Boost by 10.\n► Restore $5 HP to all allies.\n\nIf the target has reduced TP Boost:\n► Increase the critical damage the enemy takes by 4%.

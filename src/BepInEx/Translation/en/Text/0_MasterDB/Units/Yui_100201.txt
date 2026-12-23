@@ -28,9 +28,9 @@
 誕生日おめでとう、騎士クン\n今日はケーキの他にも\nいろんな料理を用意したから\nみんなでお祝いしようね！=Happy birthday, Mr. Knight! I made a cake, and lots of other treats so we can all celebrate together!
 騎士クンが、大切な人が\n傷ついた時は癒してあげたい…\nそれが今の、わたしの願い=When Mr. Knight... when people I care about get hurt, I want to take away their pain... That's the biggest wish I have right now.
 騎士クン、痛いところはない？\n傷はちゃんと治ってる？\n…よかった。もう大丈夫だね=Mr. Knight, you're not hurt at all, are you? Are your wounds all healed up? ...Thank goodness. Looks like you're okay now.
-お願い騎士クン。これからも\nわたしに、勇気をください…\nもっと強く、優しくなるために！=Please, Mr. Knight... Will you stay close and give me courage?\nI want to be able to grow stronger and kinder!
+お願い騎士クン。これからも\nわたしに、勇気をください…\nもっと強く、優しくなるために！=Please, Mr. Knight... Will you stay close and give me courage? I want to be able to grow stronger and kinder!
 思いの強さなら、わたしだって…\nでも、気持ちだけじゃダメだよね\nちゃんと行動で示さないと！=My feelings are as strong as anyone's... but feelings alone aren't enough, are they? I have to prove myself by taking action!
-騎士クンを好きな気持ちが\nいつもわたしに勇気をくれる…\n騎士クン！？　今の聞いて…！？=My feelings for Mr. Knight always fill me with courage...\n...Wait, Mr. Knight?!\nYou didn't hear that, did you...?!
+騎士クンを好きな気持ちが\nいつもわたしに勇気をくれる…\n騎士クン！？　今の聞いて…！？=My feelings for Mr. Knight always fill me with courage... ...Wait, Mr. Knight?! You didn't hear that, did you...?!
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -117,3 +117,13 @@
 // (global_master.db_20230330)
 フラワーオーラ=Floral Aura
 フラワーオーラ+=Floral Aura+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_de5458a7d26d:cec42c7f0d9144cf
+r:"^味方全体の物理・魔法防御力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する自分にバリアが展開されている場合、味方全体のＴＰを100回復$"=Cast time: 1.46s.\n► Increases all allies' P.DEF and M.DEF by $1.\n► Deploys a physical nullification barrier that absorbs $2 damage for all allies.\n\nIf a barrier is active on self:\n► Restores 100 TP to all allies.
+// mimi:sk=sk_13e782d1348d:60077745912ef9d3
+r:"^味方全体のＨＰを(\d+)回復味方全体の物理・魔法防御力を(\d+)アップ味方全体の魔法クリダメを12％アップ(\d+)ダメージ分の物理吸収バリアを展開する味方全体の行動速度100％アップ自分にバリアが展開されている場合、以下の効果が発動する(\d+)ダメージ分の魔法無効バリアを展開する(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Restores $1 HP to all allies.\n► Increases all allies' P.DEF and M.DEF by $2.\n► Increases all allies' M.CRIT damage by 12%.\n► Deploys a physical absorption barrier that absorbs $3 damage for all allies.\n► Increases all allies' action speed by 100%.\n\nIf a barrier is active on self:\n► Deploys a magic nullification barrier that absorbs $4 damage for all allies.\n► Deploys a physical/magic nullification barrier that absorbs $5 damage for all allies.
+// mimi:sk=sk_6f2adfbca00e:0b9da7e0669ee28c
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の物理攻撃力を(\d+)ダウン$"=Cast time: 1.6s.\n► Deals $1 M.DMG to one enemy.\n► Reduces that enemy's P.ATK by $2.
+// mimi:sk=sk_cd0baa7a1ac4:16a9cc0e76f4420b
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン自分にバリアが展開されている場合、自分のＴＰを500回復$"=Cast time: 1.6s.\n► Deals $1 M.DMG to one enemy.\n► Reduces that enemy's P.ATK and M.ATK by $2.\n► Reduces that enemy's M.DEF by $3.\n\nIf a barrier is active on self:\n► Restores 500 TP to self.

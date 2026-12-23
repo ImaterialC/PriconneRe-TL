@@ -21,16 +21,16 @@
 // --- unit_comments.description ---
 // (global_master.db_20230330)
 いまのミヤコは、血も涙もない\n獰猛な狼女なの！\n食べられたくなければ、\nプリンをよこすの～！=Today, Miyako is the wolfy terror that terrorizes! If you don't want to be dinner, hand over pudding!
-カボチャプリン？\nそんなの邪道なの、認めないの！\n…ぱくっ…お、美味しいの～♪\nさっきの言葉は取り消すの～=Pumpkin pudding? Sounds like an insult to the name of pudding!\n*munch* W-whoa, tasty!\nMiyako takes back that last thing!
-子どもたちの仮装にまじって、\nお菓子をもらいに来てる\n幽霊がたくさんいるの～\nほら、オマエの後ろにも！=With all these costume people, ghosts can come and get candy without any suspiciousing!\nSee, there's one behind you!
-トリックオアプリンなの～\nプリンをくれなきゃ、\n死ぬまで取り憑くの～=Trick or pudding!\nIf you don't gimme pudding,\nMiyako will haunt you forever!
+カボチャプリン？\nそんなの邪道なの、認めないの！\n…ぱくっ…お、美味しいの～♪\nさっきの言葉は取り消すの～=Pumpkin pudding? Sounds like an insult to the name of pudding! *munch* W-whoa, tasty! Miyako takes back that last thing!
+子どもたちの仮装にまじって、\nお菓子をもらいに来てる\n幽霊がたくさんいるの～\nほら、オマエの後ろにも！=With all these costume people, ghosts can come and get candy without any suspiciousing! See, there's one behind you!
+トリックオアプリンなの～\nプリンをくれなきゃ、\n死ぬまで取り憑くの～=Trick or pudding! If you don't gimme pudding, Miyako will haunt you forever!
 ミヤコのハロウィンパーティーに\nオマエも招待してやるの！\n参加費はプリン10個で\n手を打ってやるの～=Miyako invites you to a special Halloween party! Fee for entry is, ummm... Ten puddings will do!
-幽霊大集合なの～\nみんなでハロウィンを\n盛り上げるの！\nパーティーのはじまりなの～=Ghosties, ghosties, everywhere!\nSo many ghosts make Halloween funner than the funnest of fun!\nParty time is here!
+幽霊大集合なの～\nみんなでハロウィンを\n盛り上げるの！\nパーティーのはじまりなの～=Ghosties, ghosties, everywhere! So many ghosts make Halloween funner than the funnest of fun! Party time is here!
 生きてても死んでても、\nハロウィンはみんなが楽しい\n最高のイベントなの！\nミヤコ、ハロウィン大好きなの！=Alive people, dead people, everyone can have fun at Halloween! Miyako thinks Halloween is the bestestest!
-トリックオアプリーン！\nプリンがあるところに\nミヤコありなの！=Trick or pudding!\nWhere there's pudding,\nthere's Miyako!
-オマエと一緒にハロウィンが\nできて、とっても嬉しいの！\nプリンが食べられてオマエもいて、\nミヤコの幽霊人生はバラ色なの～=Having Halloween times with you makes Miyako super happy!\nWith pudding to eat, and you to haunt, it's the bestest afterlife!
+トリックオアプリーン！\nプリンがあるところに\nミヤコありなの！=Trick or pudding! Where there's pudding, there's Miyako!
+オマエと一緒にハロウィンが\nできて、とっても嬉しいの！\nプリンが食べられてオマエもいて、\nミヤコの幽霊人生はバラ色なの～=Having Halloween times with you makes Miyako super happy! With pudding to eat, and you to haunt, it's the bestest afterlife!
 今夜のミヤコは、きっと\n生きていた時より輝いてるの！\nオマエとのハロウィン、\nミヤコの大切な思い出にするの～=Tonight, Miyako's life is even betterer than when Miyako was living! Halloween with you is Miyako's favoritest time!
-ひゅ～どろろろ～\nお誕生日～\nおめでとうなの～～♪=Woooo, spooky-spooky!\nHappy birthday... to yooooou! ♪
+ひゅ～どろろろ～\nお誕生日～\nおめでとうなの～～♪=Woooo, spooky-spooky! Happy birthday... to yooooou! ♪
 オマエの誕生日パーティーに、\nミヤコの友達の幽霊さんを\nたくさんつれてきたの～！\nどろろろ～おめでとうなの～♪=Miyako brought lots of ghosties to make your special day happy! Spooky-spooky birthday... to you!
 
 // --- room_unit_comments.description ---
@@ -98,3 +98,17 @@
 // (global_master.db_20230330)
 がおがお～なの～=Growly-Growl!
 がおがお～なの～+=Growly-Growl!+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_173b51d83b86:af32a21115a982a6
+r:"^敵単体に(\d+)の物理ダメージ(\d+)ダメージを与える呪い状態にする$"=► Deal $1 P.DMG to the farthest enemy.\n► Inflict Curse, dealing $2 damage.
+// mimi:sk=sk_df5ee7c29e31:0c5ef31818e78477
+r:"^敵単体のＴＰを(\d+)失わせる敵単体を一定時間行動不能にする$"=Cast time: 0.75s.\n► Reduce the farthest enemy in the forward range's TP by $1.\n► Stun that enemy for 1.8s.
+// mimi:sk=sk_f5e9e3f1aa87:1dc760307cc00239
+r:"^敵単体のＴＰを(\d+)失わせる敵単体を一定時間行動不能にする敵単体を恐慌状態にする$"=Cast time: 0.75s.\n► Reduce the farthest enemy in the forward range's TP by $1.\n► Stun that enemy for 1.8s.\n► Inflict Panic on that enemy for 8s.
+// mimi:sk=sk_a8601ad620c8:7cf44a314dfaf7a7
+r:"^敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体に(\d+)の物理ダメージ対象の敵が呪いまたは呪詛状態の場合、敵単体に(\d+)の物理ダメージ$"=Cast time: 0.55s.\n► Reduce the farthest enemy's P.ATK by $1 and M.ATK by $2 for 12s.\n► Deal $3 P.DMG to that enemy.\n\nIf the target is afflicted with Curse or Curse of Death:\n► Deal $4 P.DMG to that enemy.
+// mimi:sk=sk_8ad315461dc0:aee1c5058e212c2d
+r:"^敵単体のＴＰを528失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体を一定時間行動不能にする$"=Cast time: 0.75s.\n► Reduce the farthest enemy in the forward range's TP by 528, P.ATK by $1, and M.ATK by $2 for 12s.\n► Stun that enemy for 1.8s.
+// mimi:sk=sk_a660451056c5:6a4eb24d44f6bd42
+r:"^敵単体のＴＰを528失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体を一定時間行動不能にする敵単体を恐慌状態にする$"=Cast time: 0.75s.\n► Reduce the farthest enemy in the forward range's TP by 528, P.ATK by $1, and M.ATK by $2 for 12s.\n► Stun that enemy for 1.8s.\n► Inflict Panic on that enemy for 8s.

@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 わんわんコンビネーション=Puppy Combination
 わんわんコンビネーション+=Puppy Combination+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c002d094f0a2:2eaca1b2a5df663e
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを55アップ$"=►Massively boosts P.ATK by $1 and moderately boosts P.CRIT by 55 for allies in a range centered on the user. The higher the user's P.ATK, the greater both boosts, up to fivefold.
+// mimi:sk=sk_b8a9a7a66a42:410670af0454151b
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理攻撃クリティカル時のダメージを5％アップ$"=Cast time: 1.05s.\n►Greatly boosts P.ATK by $1 and slightly boosts P.CRIT DMG by 5% for allies in a range centered on the user. The higher the user's P.ATK, the greater the P.ATK boost, up to fivefold.
+// mimi:sk=sk_9a7a9e8b00dd:0c460db736693f4d
+r:"^毎秒ＨＰを(\d+)回復する(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=Cast time: 1.05s.\n►Grants allies in a range centered on the user continuous HP recovery of $1 per second and deploys a physical and magic absorption barrier of $2 damage for them.
+// mimi:sk=sk_c1d6984343be:1da9a33bd15f0ef5
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理攻撃クリティカル時のダメージを5％アップ範囲内の味方の物理防御力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ範囲内の味方のＴＰを80回復$"=Cast time: 1.05s.\n►Greatly boosts P.ATK by $1, slightly boosts P.CRIT DMG by 5%, P.DEF by $2, and M.DEF by $3, and restores 80 TP for allies in a range centered on the user. The higher the user's P.ATK, the greater the P.ATK boost, up to fivefold.

@@ -30,7 +30,7 @@
 もしもあなた様の偽物が現れたら\nいっそ縛り上げて観賞用に…\nいえ、偽物は所詮偽物ですわ\n私に必要なのはあなた様だけ…=If an impostor of you showed up, I'd hang him up like a decoration. I need the real you.
 どんな私をお望みですか？\nあなた様が望むなら、\nその通りに私は変わります\n愛していますから…=What would you like me to be, my love? I can be your ideal woman. I love you to death.
 お誕生日を祝して、バースデー\nケーキをつくりましたわ\n隠し味は、睡眠薬としびれ薬と\n惚れ薬と媚薬と…私の愛情です=I've baked a special cake for your birthday. The secret ingredient is sedatives, a dash of aphrodisiac... and of course, my undying love.
-お誕生日おめでとうございます\nプレゼントを用意しましたわ\n婚姻届と、結婚指輪と、\n二人の新居です=Happy birthday, my love. I got a few presents for you! A marriage application, a wedding ring, and\na lovely new home for two.
+お誕生日おめでとうございます\nプレゼントを用意しましたわ\n婚姻届と、結婚指輪と、\n二人の新居です=Happy birthday, my love. I got a few presents for you! A marriage application, a wedding ring, and a lovely new home for two.
 
 // --- room_unit_comments.description ---
 あなた様と私の愛を\n周りに見せつけて\n差し上げましょう♪=Let us show everyone the love between you and me♪
@@ -109,3 +109,11 @@
 // (global_master.db_20230330)
 狂愛の力=Unrelenting Obsession
 狂愛の力+=Unrelenting Obsession+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e72df337438c:48b037b7a875ce2e
+r:"^敵単体に(\d+)の物理ダメージとどめを刺した時、自分の物理攻撃力を(\d+)アップ$"=► Deals $1 P.DMG to one enemy.\n\nIf this attack defeats the enemy:\n► Increases own P.ATK by $2.
+// mimi:sk=sk_c26a97c59755:ec3a3645ac49ba9e
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体のクリティカルを受けた際のダメージを6％アップ自分の物理攻撃力を(\d+)アップとどめを刺せなかった時、自分の物理攻撃クリティカル時のダメージを40％アップ$"=► Deals $1 P.DMG and $2 P.DMG to one enemy.\n► Increases their received critical damage by 6% and own P.ATK by $3.\n\nIf the enemy is not defeated:\n► Increases own P.CRIT damage by 40%.
+// mimi:sk=sk_94f7bc39ce82:17c5b67e70146904
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを400アップ$"=Cast time: 1.125s.\n► Increases own P.ATK by $1.\n► Briefly increases own P.ATK by $2 and P.CRIT by 400.

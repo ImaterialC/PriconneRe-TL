@@ -32,11 +32,11 @@
 回復魔法もそこそこ使えるのよ\n万一のことがあったら、まあ\n助けてあげなくもないわ\n万一なんて無い方がいいけどね=I'm decent at healing magic, too. If by some chance you get hurt, I can probably save you.
 へ～、あんた、誕生日なんだ～\nあ、たまたまケーキ持ってるから\n一緒に食べましょ？\n…たまたまよ！　本当だからね！=Oh, it's your birthday? Talk about a weird coincidence. I've got a cake here, so let's eat it together. It really is a coincidence! I swear!
 はい、バースデープレゼント\n感謝しなさいよ！\nこんなものあげてるって、\n本当はバレたらマズいんだから…=You better appreciate that birthday present! Especially because I'll be dead meat if word gets out that I gave you one...
-あたしの魔力とあんたの力が\n一つになっていく…！\nさあ、かかってきなさい！\n今日のあたしは一味違うわよ！=My magic and your power are fusing together completely...!\nAll right, here goes! You're gonna be blown away by the new me!
-これがあんたとあたしの\n真の力なのね…！\nあんたと一緒なら\n負ける気がしないわ！=So this is our true power when we really fight together...!\nAs long as I've got you, no dumb enemy will stand a chance!
-ふっふっふっ…どうよこの力！\nもっと褒めても…うひゃあ！\nきゅ、急に頭なでんな！\nぶ、ぶっ殺すぞ！=Hahahah... How d'you like that?!\nGo on, lay on the praise... Wahhh!\nD-don't pat my head out of nowhere! I'll murder you dead!
-あいつとの心のつながりが力に…\nこういうのも悪くないわね\nなっ！　あんた聞いてたの！？\nい、今すぐ忘れろばかぁぁ～！=Power from my bond with him...\nI guess it's not the worst feeling.\n...Wait, wha—?! You heard that?!\nW-wipe it clean outta your brain!
-この新しい力であんたを\n守ってあげるから…その…\nあ、あたしのそばから\n離れるんじゃないわよ！=I'm gonna use this new power to protect you, so... uh...\nJ-just don't go wandering off anywhere, you got that?!
+あたしの魔力とあんたの力が\n一つになっていく…！\nさあ、かかってきなさい！\n今日のあたしは一味違うわよ！=My magic and your power are fusing together completely...! All right, here goes! You're gonna be blown away by the new me!
+これがあんたとあたしの\n真の力なのね…！\nあんたと一緒なら\n負ける気がしないわ！=So this is our true power when we really fight together...! As long as I've got you, no dumb enemy will stand a chance!
+ふっふっふっ…どうよこの力！\nもっと褒めても…うひゃあ！\nきゅ、急に頭なでんな！\nぶ、ぶっ殺すぞ！=Hahahah... How d'you like that?! Go on, lay on the praise... Wahhh! D-don't pat my head out of nowhere! I'll murder you dead!
+あいつとの心のつながりが力に…\nこういうのも悪くないわね\nなっ！　あんた聞いてたの！？\nい、今すぐ忘れろばかぁぁ～！=Power from my bond with him... I guess it's not the worst feeling. ...Wait, wha—?! You heard that?! W-wipe it clean outta your brain!
+この新しい力であんたを\n守ってあげるから…その…\nあ、あたしのそばから\n離れるんじゃないわよ！=I'm gonna use this new power to protect you, so... uh... J-just don't go wandering off anywhere, you got that?!
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -119,3 +119,15 @@
 // (global_master.db_20230330)
 ダークエクリプス=Dark Eclipse
 ダークエクリプス+=Dark Eclipse+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5c596b366e2a:d7b46ef156deb96f
+r:"^敵単体の物理・魔法防御力を(\d+)ダウン$"=Cast time: 0.83s.\n► Reduces the frontmost enemy's P.DEF and M.DEF by $1.
+// mimi:sk=sk_d71ae7e2a79f:55f71b6ce2c1aa35
+r:"^敵全体に(\d+)の魔法ダメージ敵全体の物理・魔法防御力を(\d+)ダウン敵全体を恐慌状態にする$"=► Deals $1 M.DMG to all enemies, reduces their P.DEF and M.DEF by $2, and inflicts Panic.
+// mimi:sk=sk_cdc9bed2c3ce:14cc8ebb819b1bcc
+r:"^敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン$"=Cast time: 1.27s.\n► Deals $1 M.DMG to the frontmost enemy.\n► Deals $2 M.DMG to enemies in front within range of that enemy and reduces their M.DEF by $3.
+// mimi:sk=sk_0489a656769a:35a6d2f625e19581
+r:"^範囲内の敵を一定時間行動不能にする範囲内の敵の被クリダメを20％アップ範囲内の敵の物理・魔法防御力を(\d+)ダウン$"=Cast time: 0.83s.\n► Paralyzes enemies within range of the frontmost enemy, increases their received critical damage by 20%, and reduces their P.DEF and M.DEF by $1.
+// mimi:sk=sk_09d37432dabb:959887ffef272f06
+r:"^敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の物理・魔法防御力を(\d+)ダウン$"=Cast time: 1.27s.\n► Deals $1 M.DMG to the frontmost enemy.\n► Deals $2 M.DMG to enemies within range of that enemy and reduces their P.DEF and M.DEF by $3.

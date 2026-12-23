@@ -31,11 +31,11 @@
 何でもいうことを聞くとは\nいったけど…破廉恥なのは\nなしだからね…？=I know I said I would do anything you asked... But nothing indecent, all right?
 誕生日おめでとう\n実は何を渡せば喜んでくれるか\n分からなくて…良ければ\n一緒に選びにいかない？=Happy birthday. I'm afraid I wasn't sure what to get you for a present... How about we go out somewhere instead?
 キミの誕生日か。おめでとう\nせっかくだし今日の修業は\nなしにしよう。…あれ？\nどうして不満そうなの？=I hear it's your birthday, so let's take a break from training today. ...Hmm? Does that not make you happy?
-キミの思いが、私を\n強くしてくれているんだね…\n私もその思いに応えよう！=Your emotions are granting me incredible strength...\nI'll have to make sure I live up to those feelings!
+キミの思いが、私を\n強くしてくれているんだね…\n私もその思いに応えよう！=Your emotions are granting me incredible strength... I'll have to make sure I live up to those feelings!
 驚くほど体が軽い…\nこれなら剣技も、いつも以上に\n冴え渡る！　いくよ！=My body feels amazingly light... With this strength, I'll be able to refine my sword techniques even further! Here I go!
 この力は、私とキミの絆の力…\nこれからも二人一緒に、\nどこまでも強くなりたい！=This power comes from the bond I share with you... I hope the two of us can keep getting stronger and stronger together!
 私にとってキミは、\nかけがえのない存在だよ\n今までも、この先も…=You have a special place in my life that nobody else can fill. That's how it's always been, and that's how it will stay...
-私が自分を信じられるのは\nキミが私を信じてくれるから…\nお願い…ずっと私を信じていて=It's your faith that gave me the strength to believe in myself.\nSo please... I hope you'll never stop believing in me.
+私が自分を信じられるのは\nキミが私を信じてくれるから…\nお願い…ずっと私を信じていて=It's your faith that gave me the strength to believe in myself. So please... I hope you'll never stop believing in me.
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -114,3 +114,11 @@
 
 // --- skill_data.description ---
 バトル開始時に自分の物理攻撃力を中アップ、最大ＨＰを小アップする。=At the start of battle, moderately increases own physical attack and slightly increases own max HP.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_6e10cd1e9f10:2facab1c9ddeecbe
+r:"^敵単体に(\d+)の物理ダメージ一定時間風の刃を纏う$"=► Deals $1 P.DMG to one enemy.\n► Grants self Wind Blade for 18 seconds.\n► Doubles skill effect values while Wind Blade is active.
+// mimi:sk=sk_e2b2cccc54e2:79e7c3cdbf43d1ca
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分の受ける行動不能を１回まで無効化する$"=► Deals $1 P.DMG and $2 P.DMG to one enemy.\n► Nullifies incoming action disable effects on self up to 1 time.\n► Changes own action pattern.
+// mimi:sk=sk_c3869bec55b2:7c5577f9385814b4
+r:"^自分の物理攻撃力を(\d+)アップ自分の最大ＨＰを(\d+)アップさせる$"=► At the start of battle, increases own P.ATK by $1.\n► Increases own maximum HP by $2.

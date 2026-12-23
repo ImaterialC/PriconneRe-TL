@@ -94,3 +94,11 @@
 // (global_master.db_20230330)
 プリティスラッガー=Pretty Pulverizer
 プリティスラッガー+=Pretty Pulverizer+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_2125318ea0fb:e8c0bd75c6bf1816
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする$"=► Deals $1 P.DMG to enemies in front, reduces their P.DEF by $2, knocks them back, and stuns them.\n► This skill always deals a critical hit if the frontmost enemy has reduced M.DEF.
+// mimi:sk=sk_f1bfdea4cb65:9f869124f9e13a4d
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする目の前の敵に(\d+)の物理ダメージ敵単体の行動速度20％ダウン$"=Cast time: 1.125s.\n► Deals $1 P.DMG to enemies in front and stuns them.\n► Deals $2 P.DMG to the frontmost enemy and reduces their action speed by 20%.
+// mimi:sk=sk_b3e367d5d81e:d056fff6d00bfee5
+r:"^自分の物理攻撃力を(\d+)アップ範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする範囲内の敵に(\d+)の物理ダメージ範囲内の敵の行動速度20％ダウン目の前の敵が魔法防御力ダウン状態の場合、自分のＴＰを500回復$"=Cast time: 1.125s.\n► Increases own P.ATK by $1.\n► Deals $2 P.DMG to enemies within range, reduces their P.DEF by $3, and stuns them.\n► Deals $4 P.DMG to enemies within range and reduces their action speed by 20%.\n\nIf the frontmost enemy has reduced M.DEF:\n► This skill always deals a critical hit.\n► Restores 500 TP to self.

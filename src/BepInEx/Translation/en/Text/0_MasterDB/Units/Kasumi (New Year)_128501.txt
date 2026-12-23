@@ -74,3 +74,11 @@
 // --- skill_data.name ---
 ニューイヤートゥルース=New Year Truth
 ニューイヤートゥルース+=New Year Truth+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_227e3acee4db:5960d22776f9f4bf
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方のＨＰを(\d+)回復$"=► Deal $1 M.DMG to enemies in range.\n► Increase the M.ATK of allies in range by $2.\n► Restore $3 HP to allies in range.
+// mimi:sk=sk_d89ba64953c1:eff4bfaa8b85d460
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.05s.\n► Increase the M.ATK of allies in range by $1.\n► Deal $2 M.DMG to enemies in range.
+// mimi:sk=sk_96b799ef0418:c854b43f8ab8193d
+r:"^味方単体のＴＰを25回復味方単体の魔法攻撃力を(\d+)アップ味方単体の魔法攻撃クリティカル時のダメージを5％アップ範囲内の味方の魔法攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Restore 25 TP to the ally with the highest M.ATK.\n► Increase their M.ATK by $1.\n► Increase their magic critical damage by 5%.\n► Increase the M.ATK of allies in range of that ally by $2.

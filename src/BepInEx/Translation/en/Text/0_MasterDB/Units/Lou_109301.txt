@@ -103,3 +103,15 @@
 // (global_master.db_20230330)
 ネバーギブアップ=Never Give Up
 ネバーギブアップ+=Never Give Up+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_3e6457535d54:3702270833583015
+r:"^範囲内の敵に(\d+)の魔法ダメージを５回与える$"=► Deal $1 M.DMG 5 times to enemies in range around the enemy in front.\n► Increase the damage based on the number of Omeme-chans.
+// mimi:sk=sk_a4c45b07bfce:604eb313efee93fa
+r:"^攻撃してきた敵に(\d+)ダメージを与えて逃げ出すオメメちゃんを最大５体呼び出す$"=Cast time: 1.7325s.\n► Summon 1 Omeme-chan (max 5). Each time the user takes damage, one Omeme-chan flees, nullifies the damage, and deals $1 damage to the attacker.
+// mimi:sk=sk_920d91627a51:84b188efce3839e3
+r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＴＰを200回復$"=Cast time: 1.19s.\n► Deal $1 M.DMG to enemies in range around the enemy in front and restore 200 TP to the user.\n► Increase the effects based on the number of Omeme-chans.
+// mimi:sk=sk_576add3803af:ba9f61e9d0e5b513
+r:"^攻撃してきた敵に(\d+)ダメージを与えて逃げ出すオメメちゃんを最大５体呼び出す自分の魔法攻撃力を(\d+)アップ$"=Cast time: 1.7325s.\n► Summon 2 Omeme-chans (max 5) and increase the user's M.ATK by $2 for 90s.\n► Each time the user takes damage, one Omeme-chan flees, nullifies the damage, and deals $1 damage to the attacker.
+// mimi:sk=sk_7521ef3cb746:475271f46b582777
+r:"^攻撃してきた敵に(\d+)の魔法ダメージを与えて逃げ出すオメメちゃんを最大５体呼び出す自分の魔法攻撃力を(\d+)アップ$"=Cast time: 1.7325s.\n► Summon 5 Omeme-chans (max 5) and increase the user's M.ATK by $2 for 180s.\n► Each time the user takes damage, one Omeme-chan flees, nullifies the damage, and deals $1 M.DMG to the attacker. This damage does not restore the attacker's TP.

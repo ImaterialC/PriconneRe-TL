@@ -82,3 +82,15 @@
 // --- skill_data.name ---
 奈落の悟り=Abyssal Enlightenment
 奈落の悟り+=Abyssal Enlightenment+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a61ef13825fc:d89b4200f5af8ecf
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体の物理攻撃クリティカル時のダメージを10％アップ味方全体のＨＰを(\d+)回復自分に水際の安寧を３つ付与する$"=► Increase all allies' P.ATK by $1.\n► Increase all allies' P.CRIT by 100.\n► Increase all allies' physical critical damage by 10%.\n► Restore $2 HP to all allies.\n► Grant yourself 3 stacks of Serenity at the Water's Edge (max 3).
+// mimi:sk=sk_7892af65aaab:3901d2f356841d64
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の行動速度50％アップ水際の安寧付与中、味方全体の物理攻撃力を(\d+)アップ水際の安寧付与中、味方全体の物理クリティカルを80アップ$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1.\n► Increase all allies' action speed by 50%.\n\nWhile Serenity at the Water's Edge is active:\n► Increase all allies' P.ATK by $2.\n► Increase all allies' P.CRIT by 80%.
+// mimi:sk=sk_35ca2610b7d5:e516a949d9edfe47
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理攻撃クリティカル時のダメージを8％アップ毎秒ＨＰを(\d+)回復するフィールドを展開する水際の安寧付与中、味方全体の物理攻撃力を(\d+)アップ水際の安寧付与中、味方全体のＴＰ上昇を5アップ$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1.\n► Increase all allies' physical critical damage by 8%.\n► Deploy a field that restores $2 HP every second.\n\nWhile Serenity at the Water's Edge is active:\n► Increase all allies' P.ATK by $3.\n► Increase all allies' TP Boost by 5.
+// mimi:sk=sk_1928b03fedb5:dac76dea241141eb
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の行動速度50％アップ水際の安寧付与中、味方全体の行動速度100％アップ水際の安寧付与中、味方全体の物理攻撃力を(\d+)アップ水際の安寧付与中、味方全体の物理クリティカルを120アップ水際の安寧付与中、味方全体の物理攻撃クリティカル時のダメージを6％アップ水際の安寧付与中、自分のＴＰを150回復$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1.\n► Increase all allies' action speed by 50%.\n\nWhile Serenity at the Water's Edge is active:\n► Increase all allies' action speed by 100%.\n► Increase all allies' P.ATK by $2.\n► Increase all allies' P.CRIT by 120.\n► Increase all allies' physical critical damage by 6%.\n► Restore 150 of your TP.
+// mimi:sk=sk_f6454a208909:b12b8e24f0806b36
+r:"^味方全体の物理攻撃力を(\d+)アップ自分のＴＰを50回復水際の安寧付与中、敵単体に(\d+)の物理ダメージ$"=Cast time: 2.04s.\n► Increase all allies' P.ATK by $1.\n► Restore 50 of your TP.\n\nWhile Serenity at the Water's Edge is active:\n► Deal $2 P.DMG to one enemy.

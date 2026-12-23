@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=135401 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e73ac9342942:6fde0c066f994339
+r:"^敵単体に(\d+)の低い側の防御力で防御する魔法ダメージ敵単体の魔法防御力を(\d+)ダウン味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ味方全体の魔法クリダメを3％アップ毎秒ＨＰを(\d+)回復する$"=► Deal $1 M.DMG to one enemy, using their lower defense. This counts as physical damage if their P.DEF is lower than their M.DEF.\n► Lower their M.DEF by $2.\n► Increase all allies' M.ATK by $3 and M.CRIT by 100 and magic critical damage by 3%.\n► Restore $4 HP to all allies every second.
+// mimi:sk=sk_febbefbabb93:504b4b2df0133d3d
+r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン初回発動時、敵単体の与える物理・魔法ダメージを5％ダウン$"=Cast time: 1.05s.\n► Lower one enemy's P.ATK and M.ATK by $1 and M.DEF by $2.\n\nOn first use:\n► Reduce their physical and magic damage dealt by 5%.
+// mimi:sk=sk_00509a912f79:2feb09cca032ca68
+r:"^味方全体の物理・魔法防御力を(\d+)アップ味方全体の行動速度100％アップ光属性の味方のＨＰを(\d+)回復光属性の味方のＴＰを100回復$"=Cast time: 1.05s.\n► Increase all allies' P.DEF and M.DEF by $1 and action speed by 100%.\n► Restore $2 HP and 100 TP to Light allies.\n\nOn first use:\n► TP recovery increases with the number of Light allies, up to 5 times.
+// mimi:sk=sk_583a8359f34b:f10bfb06f851cb60
+r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを3％アップ初回発動時、敵単体の与える物理・魔法ダメージを5％ダウン$"=Cast time: 1.05s.\n► Lower one enemy's P.ATK and M.ATK by $1 and M.DEF by $2.\n► Increase their damage taken from critical hits by 3%.\n\nOn first use:\n► Reduce their physical and magic damage dealt by 5%.

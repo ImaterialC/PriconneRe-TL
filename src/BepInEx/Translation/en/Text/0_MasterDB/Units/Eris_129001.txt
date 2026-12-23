@@ -68,3 +68,13 @@
 // --- skill_data.name ---
 プレネーシス=Phronesis
 プレネーシス+=Phronesis+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_58e2d1b84daa:3e95116741da6870
+r:"^毎秒ＨＰを(\d+)回復する味方全体の行動速度100％アップ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Restore $1 HP every second to all allies.\n► Increase all allies' action speed by 100%.\n► Deploy a physical and magic nullification barrier that nullifies $2 damage for all allies.
+// mimi:sk=sk_e5fddd76b53b:2dd214a37e099e75
+r:"^味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復味方全体のＴＰを50回復$"=Cast time: 1.6s.\n► Increase all allies' P.DEF by $1.\n► Increase all allies' M.DEF by $2.\n► Restore $3 HP to all allies.\n► Restore 50 TP to all allies.
+// mimi:sk=sk_912f331dfd32:d6c58aae38d4fcb9
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の物理攻撃クリティカル時のダメージを5％アップ味方全体の魔法攻撃クリティカル時のダメージを5％アップ$"=Cast time: 1.6s.\n► Increase all allies' P.ATK by $1.\n► Increase all allies' M.ATK by $2.\n► Increase all allies' physical critical damage by 5%.\n► Increase all allies' magic critical damage by 5%.
+// mimi:sk=sk_8a738544fab5:248be8b29f6aac31
+r:"^回帰の薔薇付与中にＨＰが0になった場合、戦闘不能になる前に回帰の薔薇を消費してＨＰを(\d+)回復する$"=Cast time: 1.6s.\n► Grant all allies Return Rose.\n\nIf HP reaches 0 while Return Rose is active:\n► Consume Return Rose and restore $1 HP before becoming incapacitated.

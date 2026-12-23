@@ -76,3 +76,11 @@
 // --- skill_data.name ---
 聖夜のデラックスコース=Holy Night Deluxe Course
 聖夜のデラックスコース+=Holy Night Deluxe Course+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_649fe40e2d11:330a504d72333c02
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン初使用時、範囲内の味方の物理攻撃力を(\d+)アップ初使用時、範囲内の味方の物理防御力を(\d+)アップ$"=► Deal $1 P.DMG to one enemy.\n► Lower their P.ATK by $2.\n► Lower their P.DEF by $3.\n\nOn first use:\n► Increase the P.ATK of allies in range by $4.\n► Increase their P.DEF by $5.
+// mimi:sk=sk_05272175efcc:a029a158c326761e
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ毎秒ＴＰを10回復する味方単体のＴＰを100回復$"=Cast time: 1.05s.\n► Increase the P.ATK of allies in range by $1.\n► Restore 10 TP every second.\n► Restore 100 TP to the farthest ally.
+// mimi:sk=sk_8036473bf261:1398b2a3e40c1dbd
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを150アップ初使用時、範囲内の味方の物理攻撃力を(\d+)アップ初使用時、範囲内の味方の物理防御力を(\d+)アップ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Lower their P.ATK by $2.\n► Lower their P.DEF by $3.\n► Increase the farthest ally's P.ATK by $4.\n► Increase their P.CRIT by 150.\n\nOn first use:\n► Increase the P.ATK of allies in range by $5.\n► Increase their P.DEF by $6.

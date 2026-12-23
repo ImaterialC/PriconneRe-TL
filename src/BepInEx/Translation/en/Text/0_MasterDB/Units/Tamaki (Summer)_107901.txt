@@ -20,18 +20,18 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-どうしたにゃ？\nあたしの水着姿に\nドキドキしたかにゃ？=What's up?\nDoes the sight of my swimsuit make your heart start purring?
-何してるのって、\n見てのとおり屋台の準備にゃ！\nいっぱい稼ぐにゃ～！=What am I doing? Getting ready to make taiyaki, of course!\nWe've got a business to run here!
-手伝ってくれるのかにゃ？\nありがとにゃ！\nお礼はあたしで…\nなんて冗談にゃ～=You want to lend a paw?\nMuch a-purr-eciated!\nAs thanks, I'll let you touch... Myahaha! Just kidding!
-水は嫌いだから\n砂浜で遊ぶにゃ～！\nにゃ！？　波が来るにゃ～！=I can't stand the water,\nso let's play on the sand!\nMyah?! The waves are closing in!
+どうしたにゃ？\nあたしの水着姿に\nドキドキしたかにゃ？=What's up? Does the sight of my swimsuit make your heart start purring?
+何してるのって、\n見てのとおり屋台の準備にゃ！\nいっぱい稼ぐにゃ～！=What am I doing? Getting ready to make taiyaki, of course! We've got a business to run here!
+手伝ってくれるのかにゃ？\nありがとにゃ！\nお礼はあたしで…\nなんて冗談にゃ～=You want to lend a paw? Much a-purr-eciated! As thanks, I'll let you touch... Myahaha! Just kidding!
+水は嫌いだから\n砂浜で遊ぶにゃ～！\nにゃ！？　波が来るにゃ～！=I can't stand the water, so let's play on the sand! Myah?! The waves are closing in!
 海には美味しいものが\nいっぱいあるから嬉しいにゃ！\nうぅ…でも、水は嫌いにゃ…=You can't beat the sea as a source of tasty treats! If only it didn't have... all that nyasty water...
 焼きそば、かき氷、たい焼き…\n海の家には美味しいものが\nたくさんあるにゃ！=Yakisoba noodles, shaved ice, taiyaki... Beach cafes are a treasure trove of tasty snyacks!
-よってらっしゃい\n見てらっしゃいにゃ！\nここにしかないスイーツが\n看板メニューにゃ！=Come one, come all,\nto our beach cafe!\nNyow with a new sweet treat\nyou won't find anywhere else!
+よってらっしゃい\n見てらっしゃいにゃ！\nここにしかないスイーツが\n看板メニューにゃ！=Come one, come all, to our beach cafe! Nyow with a new sweet treat you won't find anywhere else!
 このスイーツを海で食べなきゃ\n夏は始まらないにゃ！\n誰も知らない\n未知の味を約束するにゃ！=You don't want to miss out on this summer's exclusive dessert! Experience a flavor like you've nyever tasted before!
-一口食べるにゃ？\nほら、あーんするにゃ！=You want to try a bite?\nGo on, say "myaaaah"!
-今年の夏もキミにはいつも\n助けてもらって感謝してるにゃ\nこれからもよろしくにゃ！=You've done nyothing but help\nme out this whole summer.\nYou're the world's best partner!
-今日はキミの誕生日にゃ！\nキャットコインを献上してくれたら\nデートくらいは\n考えてやらなくもないにゃ♪=It's your birthday today!\nIf you give me a CatCoin or two,\nI might go on a date with you\nas a special birthday treat!
-ハッピーバースデー！\n今日は特別にキミのお願い事を\n聞いてあげるにゃ！　たとえば、\n無人島で二人っきり…なんてにゃ♪=Happy birthday! For your present, I'll grant you any one wish!\nDo you want to have a desert island rendezvous...? Myahaha!
+一口食べるにゃ？\nほら、あーんするにゃ！=You want to try a bite? Go on, say "myaaaah"!
+今年の夏もキミにはいつも\n助けてもらって感謝してるにゃ\nこれからもよろしくにゃ！=You've done nyothing but help me out this whole summer. You're the world's best partner!
+今日はキミの誕生日にゃ！\nキャットコインを献上してくれたら\nデートくらいは\n考えてやらなくもないにゃ♪=It's your birthday today! If you give me a CatCoin or two, I might go on a date with you as a special birthday treat!
+ハッピーバースデー！\n今日は特別にキミのお願い事を\n聞いてあげるにゃ！　たとえば、\n無人島で二人っきり…なんてにゃ♪=Happy birthday! For your present, I'll grant you any one wish! Do you want to have a desert island rendezvous...? Myahaha!
 
 // --- room_unit_comments.description ---
 // (global_master.db_20230330)
@@ -98,3 +98,15 @@
 // (global_master.db_20230330)
 キャッツインパラダイス=Kitty in Paradise
 キャッツインパラダイス+=Kitty in Paradise+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_29fb9bb1d561:1ea94d949e8dc3a0
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=► Deals $1 P.DMG and $3 P.DMG to random enemies in front and reduces their P.DEF by $2 and $4, respectively.\n► Deals $5 P.DMG and $7 P.DMG to random enemies in front and reduces their P.DEF by $6 and $8, respectively.
+// mimi:sk=sk_6901dd52b817:3c587f30c21b35bd
+r:"^敵単体のＴＰを190失わせる自分のＴＰを365回復敵単体の物理攻撃力を(\d+)ダウン$"=Cast time: 0.5s.\n► Drains 190 TP from the frontmost enemy, restores 365 TP to self, and reduces their P.ATK by $1.
+// mimi:sk=sk_5937d653ea60:34bcb7fbca169ad4
+r:"^敵単体のＴＰを220失わせる自分のＴＰを440回復敵単体の物理攻撃力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.5s.\n► Drains 220 TP from the frontmost enemy, restores 440 TP to self, and reduces their P.ATK by $1.\n► Increases own P.ATK by $2.
+// mimi:sk=sk_307baa0dfc48:315a3d3069f01d97
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを10％アップ自分の行動速度100％アップ$"=Cast time: 1.1s.\n► Increases own P.ATK by $1, P.CRIT damage by 10%, and action speed by 100%.
+// mimi:sk=sk_52bf3702cb8b:01c159ccafc9c4f1
+r:"^敵単体に(\d+)の物理ダメージ敵単体のＴＰを220失わせる自分のＴＰを500回復敵単体の物理攻撃力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.5s.\n► Deal $1 P.DMG to one enemy.\n► Reduce the enemy's TP by 220.\n► Restore 500 TP to the user.\n► Reduce the enemy's P.ATK by $2 for 12s.\n► Increase the user's P.ATK by $3 for 180s.

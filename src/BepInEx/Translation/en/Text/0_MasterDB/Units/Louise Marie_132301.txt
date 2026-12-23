@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=132301 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_bf72a2388660:b09a87d5ce283c7c
+r:"^敵単体に(\d+)の低い側の防御力で防御する魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ味方全体の魔法クリダメを5％アップ$"=► Deal $1 M.DMG to one enemy, using their lower defense. This counts as physical damage if their P.DEF is lower than their M.DEF.\n► Increase all allies' M.ATK by $2, M.CRIT by 100, and magic critical damage by 5%. Each use increases damage up to the second use. From the third use onward, the stat buffs last longer.
+// mimi:sk=sk_a87c4b7ce1cb:e205466cbaa18ae4
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体のＴＰ上昇を5アップ敵単体に(\d+)の低い側の防御力で防御する魔法ダメージ敵単体の魔法防御力を(\d+)ダウン$"=Cast time: 0.59s.\n► Increase all allies' M.ATK by $1 and TP Boost by 5.\n► Deal $2 M.DMG to one enemy, using their lower defense. This counts as physical damage if their P.DEF is lower than their M.DEF.\n► Lower their M.DEF by $3.
+// mimi:sk=sk_a9d7662464e7:8127e6baa47f13e6
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体に調和状態を付与する味方全体のＨＰを(\d+)回復味方全体のＴＰを80回復$"=Cast time: 0.59s.\n► Increase all allies' M.ATK by $1 and M.DEF by $2.\n► Grant all allies Harmony.\n► Restore $3 HP and 80 TP to all allies.
+// mimi:sk=sk_c1c545d12280:5742e90247236976
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリダメを3％アップ味方全体のＴＰ上昇を5アップ敵単体に(\d+)の低い側の防御力で防御する魔法ダメージ敵単体の魔法防御力を(\d+)ダウン$"=Cast time: 0.59s.\n► Increase all allies' M.ATK by $1, magic critical damage by 3%, and TP Boost by 5. The magic critical damage increase grows with each use, up to 2 times.\n► Deal $2 M.DMG to one enemy, using their lower defense. This counts as physical damage if their P.DEF is lower than their M.DEF.\n► Lower their M.DEF by $3.

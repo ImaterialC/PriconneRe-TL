@@ -69,3 +69,11 @@
 // --- skill_data.name ---
 コンビネーションハント=Combination Hunt
 コンビネーションハント+=Combination Hunt+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_0cf76d9fd789:dfa1897cb47ef274
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＴＰを150回復$"=Cast time: 0.44s.\n►Deals $1 P.DMG to the enemy directly ahead, slightly reduces their P.DEF by $2, and restores 150 TP to the user.
+// mimi:sk=sk_eeeea539e363:f25efb2d0c4d3f87
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを8％アップ自分のＴＰを150回復$"=Cast time: 0.44s.\n►Greatly boosts the user's P.ATK by $1, slightly boosts their P.CRIT DMG by 8%, and restores 150 TP to them.
+// mimi:sk=sk_5545d3507e96:cd1fc9722a1da9b3
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＴＰを150回復$"=Cast time: 0.44s.\n►Greatly boosts the user's P.ATK by $1, deals $2 P.DMG to the enemy directly ahead, slightly reduces their P.DEF by $3, and restores 150 TP to the user.

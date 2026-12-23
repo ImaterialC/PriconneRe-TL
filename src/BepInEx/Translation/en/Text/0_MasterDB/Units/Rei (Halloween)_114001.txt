@@ -74,3 +74,9 @@
 // --- skill_data.name ---
 ハロウィンフェンサー=Halloween Fencer
 ハロウィンフェンサー+=Halloween Fencer+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_33aca328a5be:9e19d5cf3c5fe336
+r:"^対象の残りＨＰが50％未満の場合、範囲内の敵に(\d+)の物理ダメージ対象の残りＨＰが50％以上の場合、範囲内の敵に(\d+)の物理ダメージ$"=► Deal $1 P.DMG to enemies in the forward range whose HP is below 50% and $2 P.DMG to those whose HP is at least 50%.
+// mimi:sk=sk_9342ce3d639e:940621b0fb0b3ccc
+r:"^対象の残りＨＰが50％未満の場合、範囲内の敵に(\d+)の物理ダメージ対象の残りＨＰが50％以上の場合、範囲内の敵に(\d+)の物理ダメージ対象の残りＨＰが50％未満の場合、範囲内の敵の物理防御力を(\d+)ダウン$"=Cast time: 0.59s.\n► Deal $1 P.DMG to enemies in the forward range whose HP is below 50% and $2 P.DMG to those whose HP is at least 50%.\n► Reduce the P.DEF of enemies whose HP is below 50% by $3 for 12s.

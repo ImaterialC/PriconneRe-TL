@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=131101 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8018161facca:30d6e49a3f7ed5c8
+r:"^敵単体に(\d+)の物理ダメージ敵単体にネバネバを２つ付与する敵単体の物理防御力を(\d+)ダウン敵単体の物理・魔法攻撃力を(\d+)ダウン自分のＨＰを(\d+)回復ネバネバが４つ以上の場合、(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Deal $1 P.DMG to one enemy.\n► Grant them 2 Sticky stacks (max 6).\n► Lower their P.DEF by $2 and P.ATK and M.ATK by $3, based on their Sticky stacks.\n► Restore $4 of your HP.\n\nIf the target has at least 4 Sticky stacks:\n► Deploy a physical and magic nullification barrier that nullifies $5 damage for yourself.
+// mimi:sk=sk_3b574215a6c7:893e05178b5ff8fc
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを80アップネバネバが４つ以上の場合、味方全体のＴＰを30回復$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Lower their P.DEF by $2.\n► Increase all allies' P.ATK by $3 and P.CRIT by 80.\n\nIf the target has at least 4 Sticky stacks:\n► Restore 30 TP to all allies.
+// mimi:sk=sk_a2f58d4bcc3b:1fb4bf095ffc7615
+r:"^自分を攻撃した敵にネバネバを１つ付与する敵単体の物理・魔法攻撃力を(\d+)ダウン自分を攻撃した敵のネバネバが６つの場合、以下の効果が発動するその敵のネバネバを２つ消費するその敵に(\d+)の物理ダメージその敵を一定時間行動不能にする自分のＨＰを(\d+)回復$"=Cast time: 1.05s.\n► Whenever an enemy attacks you, grant them 1 Sticky stack (max 6).\n► Lower their P.ATK and M.ATK by $1 based on their Sticky stacks.\n\nIf an enemy with 6 Sticky stacks attacks you:\n► Consume 2 of their Sticky stacks.\n► Deal $2 P.DMG to them and bind them for a certain period of time.\n► Restore $3 of your HP.
+// mimi:sk=sk_78e55480557e:82949d4ffb8e14ce
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを80アップネバネバが２つ以上の場合、味方全体の物理クリダメを8％アップネバネバが４つ以上の場合、味方全体のＴＰを30回復$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Lower their P.DEF by $2.\n► Increase all allies' P.ATK by $3 and P.CRIT by 80.\n\nIf the target has at least 2 Sticky stacks:\n► Increase all allies' physical critical damage by 8%.\n\nIf the target has at least 4 Sticky stacks:\n► Restore 30 TP to all allies.

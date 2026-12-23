@@ -19,11 +19,11 @@
 ペコリーヌ愛用の夏を楽しむ水着。見た目がキュートな上に動きやすい逸品。気になるあの人の視線も夏のレジャーも、全部楽しみ尽くそう。=A swimsuit Pecorine loves to wear for summer fun. Not only is it cute, but it's also easy to move around in. Enjoy every bit of summer fun, and the attention of that special someone, too.
 
 // --- unit_comments.description ---
-夏の海に二人きり…\nなんだかドキドキしちゃいます！\nせっかくなので、雰囲気を出して\nダーリンって呼んでいいですか☆=Just the two of us at the beach...\nIt's making my heart race!\nSince we're setting the mood, can I\ncall you Darling?☆
-不思議ですね…\n毎日見ているはずなのに\nあなたと眺める夕日は、なんだか\nロマンチックな感じがします♪=It's strange...\nEven though I see it every day,\nwatching the sunset with you\nsomehow feels so romantic♪
-周りはカップルだらけ…\n郷に入っては郷に従え！\nということで、その…\n二人で手を繋いでみませんか♪=There are couples everywhere...\nWhen in Rome, do as the Romans do!\nSo, um...\nshall we hold hands?♪
-海、楽しかったですね！\nなので、今日が終わることが\nすごくさみしいです。あの…\nまたあなたを誘っていいですか？=We had so much fun at the beach!\nSo I'm really sad that\ntoday's coming to an end. Um...\ncan I ask you out again sometime?
-あなたと過ごした夏は\nわたしにとってキラキラした\n青春で、大切な宝物です！\n…ずっと、忘れませんから☆=The summer I spent with you\nwas a sparkling youth,\na precious treasure to me!\n...I'll never forget it☆
+夏の海に二人きり…\nなんだかドキドキしちゃいます！\nせっかくなので、雰囲気を出して\nダーリンって呼んでいいですか☆=Just the two of us at the beach... It's making my heart race! Since we're setting the mood, can I call you Darling?☆
+不思議ですね…\n毎日見ているはずなのに\nあなたと眺める夕日は、なんだか\nロマンチックな感じがします♪=It's strange... Even though I see it every day, watching the sunset with you somehow feels so romantic♪
+周りはカップルだらけ…\n郷に入っては郷に従え！\nということで、その…\n二人で手を繋いでみませんか♪=There are couples everywhere... When in Rome, do as the Romans do! So, um... shall we hold hands?♪
+海、楽しかったですね！\nなので、今日が終わることが\nすごくさみしいです。あの…\nまたあなたを誘っていいですか？=We had so much fun at the beach! So I'm really sad that today's coming to an end. Um... can I ask you out again sometime?
+あなたと過ごした夏は\nわたしにとってキラキラした\n青春で、大切な宝物です！\n…ずっと、忘れませんから☆=The summer I spent with you was a sparkling youth, a precious treasure to me! ...I'll never forget it☆
 
 // (global_master.db_20230330)
 水着買っちゃいました～！\nどうですどうです？\n似合ってますか～？=I got myself a new swimsuit! Well? Does it suit me?
@@ -100,3 +100,11 @@
 // (global_master.db_20230330)
 海の幸パワー=Seafood Power
 海の幸パワー+=Seafood Power+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b8d18817f285:708c6555a3c75f40
+r:"^自分の物理攻撃力を(\d+)アップ自分の魔法防御力を初期値の20%ダウン$"=Cast time: 0.065s.\n► Increases own P.ATK by $1 and reduces own M.DEF by 20% of its initial value.
+// mimi:sk=sk_291d13e9de2b:7687d319318f5770
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを100アップ自分の魔法防御力を初期値の20%ダウン$"=Cast time: 0.065s.\n► Increases own P.ATK by $1 and P.CRIT by 100, but reduces own M.DEF by 20% of its initial value.
+// mimi:sk=sk_6aa6aa9e6834:b5804635518f51d6
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理クリダメを12％アップ自分におかわり券を１枚付与し、ＴＰを1000回復ＵＢを使用した時におかわり券が１枚以上の場合、おかわり券を１枚消費し、ＴＰを1000回復$"=Cast time: 1.125s.\n► Deals $1 P.DMG to enemies in front and slightly knocks the frontmost enemy back.\n► Increases own P.CRIT damage by 12%, grants self 1 Second Serving Ticket, up to 2, and restores 1000 TP to self.\n\nIf self has at least 1 Second Serving Ticket when using a Union Burst:\n► Consumes 1 ticket and restores 1000 TP to self.

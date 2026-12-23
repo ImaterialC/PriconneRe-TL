@@ -92,3 +92,13 @@
 // (global_master.db_20230330)
 海狼の闘気=Sea Wolf's Vigor
 海狼の闘気+=Sea Wolf's Vigor+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_85f0cd123e04:7a5cec02c8eeb2ac
+r:"^残りの攻撃対象が１つの場合、敵単体に(\d+)の物理ダメージ残りの攻撃対象が２つ以上の場合、敵単体に(\d+)の物理ダメージ残りの攻撃対象が１つの場合、敵単体の物理防御力を(\d+)ダウン$"=► Deal $2 P.DMG to one enemy.\n\nIf only one target remains:\n► Deal $1 P.DMG to that enemy instead and reduce its P.DEF by $3 for 18s.
+// mimi:sk=sk_d8739c8af598:3084527df74e84f5
+r:"^敵単体に(\d+)の物理ダメージ残りの攻撃対象が１つの場合、敵単体に(\d+)の追加物理ダメージ残りの攻撃対象が１つの場合、敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.465s.\n► Deal $1 P.DMG to one enemy.\n\nIf only one target remains:\n► Deal an additional $2 P.DMG to that enemy and reduce its P.DEF by $3 for 12s.
+// mimi:sk=sk_666560f9a64f:5944992c07bfcbbc
+r:"^敵単体に(\d+)の物理ダメージ残りの攻撃対象が１つの場合、敵単体に(\d+)の追加物理ダメージ残りの攻撃対象が１つの場合、敵単体の物理防御力を(\d+)ダウン残りの攻撃対象が１つの場合、自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.465s.\n► Deal $1 P.DMG to one enemy.\n\nIf only one target remains:\n► Deal an additional $2 P.DMG to that enemy and reduce its P.DEF by $3 for 12s.\n► Increase the user's P.ATK by $4 for 180s.
+// mimi:sk=sk_d83a103decc7:e6806dacbf5fe958
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを9％アップ自分のＴＰを150回復$"=Cast time: 0.765s.\n► Increase the user's P.ATK by $1 and P.CRIT damage by 9% for 180s, and restore 150 TP.\n\nIf only one enemy remains:\n► The P.ATK and P.CRIT damage buffs last until the end of battle.

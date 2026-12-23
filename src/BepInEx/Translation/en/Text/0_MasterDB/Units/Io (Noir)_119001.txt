@@ -54,3 +54,11 @@
 // --- skill_data.name ---
 シークレットエトセトララブ=Secret Etcetera Love
 シークレットエトセトララブ+=Secret Etcetera Love+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_0e70a3962036:d3eb90f93617fa1b
+r:"^敵単体のＴＰを(\d+)失わせる味方単体のＴＰを(\d+)回復$"=Cast time: 1s.\n►Drains $1 TP from the enemy with the highest M.ATK in front and restores $2 TP to the ally with the highest M.ATK.
+// mimi:sk=sk_73425bf28f72:38024e31c0084885
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を誘惑する敵単体のＴＰを150失わせる$"=Cast time: 1.27s.\n►Deals $1 M.DMG to the enemy with the highest M.ATK in front, charms them, and drains 150 TP.
+// mimi:sk=sk_b38008757e3a:baad9d0bcab9814c
+r:"^敵単体のＴＰを288失わせる味方単体のＴＰを288回復味方単体の魔法攻撃力を(\d+)アップ$"=Cast time: 1s.\n►Drains 288 TP from the enemy with the highest M.ATK in front, restores 288 TP to the ally with the highest M.ATK, and slightly boosts that ally's M.ATK by $1.

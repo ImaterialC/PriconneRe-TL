@@ -74,3 +74,11 @@
 // --- skill_data.name ---
 魔導の達士=Master of Magic
 魔導の達士+=Master of Magic+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_eaebd50d5fd7:595840ce6136055e
+r:"^自分の魔法攻撃力を(\d+)アップ敵単体に(\d+)の魔法ダメージ自分に万象の刻印を付与する$"=►Greatly boosts the user's M.ATK by $1, deals $2 M.DMG to the enemy directly ahead, and grants the user All Creation Imprint.
+// mimi:sk=sk_69b755c5793c:8cd28aaeaf78b168
+r:"^毎秒(\d+)の魔法ダメージを与えるフィールドを展開するフィールド内の敵の魔法攻撃力(\d+)ダウンフィールド内の敵の魔法防御力(\d+)ダウン$"=Cast time: 0.59s.\n►Deploys fields centered on the enemy directly ahead that deal $1 M.DMG per second and moderately reduce M.ATK by $2 and M.DEF by $3 for enemies in range.
+// mimi:sk=sk_3663ad63b9b9:da5319dc729a57fd
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを75アップ味方全体の魔法クリティカル時のダメージを10％アップ味方全体のＴＰを75回復$"=Cast time: 0.59s.\n►Greatly boosts the M.ATK of all allies by $1, moderately boosts their M.CRIT by 75, slightly boosts their M.CRIT DMG by 10%, and restores 75 TP to them. While All Creation Imprint is active, the M.ATK, M.CRIT, and M.CRIT DMG boosts increase.

@@ -20,16 +20,16 @@
 
 // (global_master.db_20230330)
 あか、しろ、きいろ～\nきれいに咲いたお花さん～♪\n虫さんブーン\nちょうちょさんヒラヒラ～♪=Red, white, yellow... Such pretty flowers. ♪ Mr. Bug is buzzing, Mr. Butterfly fluttering! ♪
-うさぎさん～♪\nネコさん♪　イヌさん♪\nみんな、みんな、おともだち～♪=Mr. Bunny, ♪ Mr. Kitty, ♪\nMr. Doggy! ♪\nThey're all my friends. ♪
-おにいちゃん、\nミミと遊んでくれるの？\nやったぁ！　うれしいな～♪=Are you going to play with me,\nMr. Nice Guy? Yay! I'm so happy! ♪
+うさぎさん～♪\nネコさん♪　イヌさん♪\nみんな、みんな、おともだち～♪=Mr. Bunny, ♪ Mr. Kitty, ♪ Mr. Doggy! ♪ They're all my friends. ♪
+おにいちゃん、\nミミと遊んでくれるの？\nやったぁ！　うれしいな～♪=Are you going to play with me, Mr. Nice Guy? Yay! I'm so happy! ♪
 ミミね、おにいちゃんのこと、\nだいすき～！\nうさぎさんも、お花さんも、\nみんなすき～！=Mimi loooves Mr. Nice Guy! And the bunnies and flowers, too!
 おにいちゃんすき～！\nギュー！\nおにいちゃんも、ギューして～=Mr. Nice Guy is the best! Here's a hug! Now you hug me back!
 わぁ、プチグリフォンさん、\nはやーい！\nおにいちゃん、はやくはやく～♪=Mr. Mini-Gryphon is sooo fast! Whoosh! Hurry up, Mr. Nice Guy! ♪
 ミミね、お花のかんむりが\n作りたいな♪　できたら\nおにいちゃんにつけてあげるね♪=I'm gonna make a flower crown. ♪ All for Mr. Nice Guy. ♪
-パパとママとおともだちと\n動物さんとお花さんと\nあと、おにいちゃん！\nぜんぶミミのだいじなものだよ♪=Papa, Mama and my friends,\nthe critters and flowers,\nand Mr. Nice Guy!\nThey're all my favorite things. ♪
+パパとママとおともだちと\n動物さんとお花さんと\nあと、おにいちゃん！\nぜんぶミミのだいじなものだよ♪=Papa, Mama and my friends, the critters and flowers, and Mr. Nice Guy! They're all my favorite things. ♪
 ここ、ないしょのお花畑なんだ！\nでもね、おにいちゃんには\nとくべつにおしえてあげる\nだってだいすきなんだもん！=This is my secret flower garden! But I'll tell you all about it, Mr. Nice Guy. After all, you're the best!
 ミミもプチグリフォンさんも\nおにいちゃんのことだ～いすき♪\n一緒にいられてうれしいな～♪=Mimi and Mr. Mini-Gryphon both love Mr. Nice Guy. ♪ I'm glad we're together! ♪
-お誕生日おめでとう～♪\nミミも早く大きくなって、\nおにいちゃんの、\nおねえちゃんになりたいな～♪=Happy birthday! ♪\nI wanna grow up fast so I can be Mr. Nice Guy's big sister. ♪
+お誕生日おめでとう～♪\nミミも早く大きくなって、\nおにいちゃんの、\nおねえちゃんになりたいな～♪=Happy birthday! ♪ I wanna grow up fast so I can be Mr. Nice Guy's big sister. ♪
 ミミ、お祝いのお歌をうたうね\nるんたったるんたった～♪\nお誕生日おめでと～♪\n大好き、大好き♪　おにいちゃん♪=I'll sing you a birthday song. La la-la-la la la! ♪ Happy birthday, Mr. Nice Guy! ♪ You're the bestest ever! ♪
 
 // --- room_unit_comments.description ---
@@ -112,3 +112,13 @@
 // (global_master.db_20230330)
 うさぎさんパワー=Bunny Power
 うさぎさんパワー+=Bunny Power+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a16fb578f561:277022e8dd2a4e7a
+r:"^目の前の敵単体に(\d+)の物理ダメージ２番目に近い敵単体に(\d+)の物理ダメージ$"=► Deals $1 P.DMG to the frontmost enemy.\n► Deals $2 P.DMG to the second-closest enemy.
+// mimi:sk=sk_5d19a6bc33b9:dc7e53ee1459bb5f
+r:"^味方全体の物理攻撃力を(\d+)アップ目の前の敵がマルチターゲットの場合、以下の効果が発動する自分の物理攻撃力を(\d+)アップ自分の物理クリダメを4％アップ自分のＴＰを150回復$"=Cast time: 0.42s.\n► Increases all allies' P.ATK by $1.\n\nIf the frontmost enemy is a multi-target enemy:\n► Increases own P.ATK by $2 and P.CRIT damage by 4%.\n► Restores 150 TP to self.
+// mimi:sk=sk_6c9822ba1b59:398d8b71d9cab0b4
+r:"^前方範囲内の敵に(\d+)の物理ダメージ２番目に近い敵を中心とした範囲内の敵に(\d+)の物理ダメージ$"=► Deals $1 P.DMG to enemies in front.\n► Deals $2 P.DMG to enemies within range of the second-closest enemy.
+// mimi:sk=sk_a4c3f44bb764:7def79bed8237884
+r:"^範囲内の敵に(\d+)の物理ダメージ目の前の敵がマルチターゲットの場合、以下の効果が発動する範囲内の敵の物理・魔法攻撃力を(\d+)ダウン自分のＴＰを1000回復$"=Cast time: 0.85s.\n► Deals $1 P.DMG to enemies within range of the frontmost enemy.\n\nIf the frontmost enemy is a multi-target enemy:\n► Reduces their P.ATK and M.ATK by $2.\n► Restores 1000 TP to self.

@@ -19,17 +19,17 @@
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
-は、ハッピーハロウィン…\nうう、恥ずかしいな…=H-Happy Halloween.\nAhh... this is embarrassing...
-トリックオアトリート…\nお菓子をくれないと呪いを…\nではなくて、いたずらをします=Trick or treat!\nGive me candy, or I'll curse...\nah, I mean... play a trick on you.
-ハロウィンの時期は\nあなたの周りも賑やかなので…\n肩が重く感じませんか？=At Halloween, the crowd around you is noticeably larger...\nDoesn't it weigh you down at all?
-この格好、ハロウィンが好きな人\nみたいで恥ずかしいですけど…\n気に入ってもらえたら\n嬉しいです=This outfit makes me look like\na Halloween enthusiast,\nwhich is embarrassing...\nBut I still hope you like it.
-霊のみなさん、楽しそうです…\nハロウィンですからね\nわ、私も…楽しいです\nあ、あなたと、いられるので…=The spirits are having such fun... Halloween is special for them.\nAnd I'm... enjoying myself too. Since I'm w-with you...
-ハロウィンのダンスパーティーが\n始まりますよ\nあなたも来てください…\n素敵な時間が待っていますから=Our Halloween dance party\nis about to begin.\nWhy don't you come and join in? It's sure to be a wonderful time.
+は、ハッピーハロウィン…\nうう、恥ずかしいな…=H-Happy Halloween. Ahh... this is embarrassing...
+トリックオアトリート…\nお菓子をくれないと呪いを…\nではなくて、いたずらをします=Trick or treat! Give me candy, or I'll curse... ah, I mean... play a trick on you.
+ハロウィンの時期は\nあなたの周りも賑やかなので…\n肩が重く感じませんか？=At Halloween, the crowd around you is noticeably larger... Doesn't it weigh you down at all?
+この格好、ハロウィンが好きな人\nみたいで恥ずかしいですけど…\n気に入ってもらえたら\n嬉しいです=This outfit makes me look like a Halloween enthusiast, which is embarrassing... But I still hope you like it.
+霊のみなさん、楽しそうです…\nハロウィンですからね\nわ、私も…楽しいです\nあ、あなたと、いられるので…=The spirits are having such fun... Halloween is special for them. And I'm... enjoying myself too. Since I'm w-with you...
+ハロウィンのダンスパーティーが\n始まりますよ\nあなたも来てください…\n素敵な時間が待っていますから=Our Halloween dance party is about to begin. Why don't you come and join in? It's sure to be a wonderful time.
 ハロウィンパーティーに、大勢の\n霊のみなさんが来てくれました…\n霊感の高まる時期ですから、\nあなたにも見えるでしょうか？=So many spirits have come to our Halloween party! This season heightens spiritual senses, so perhaps you can see them too?
 お父さん\n素敵なハロウィンなんだから\n女の子へのセクハラで\n台無しにしちゃダメだよ？=Father... Halloween is a happy occasion, so please don't ruin it by harassing young women.
-恥ずかしいですけど…\n一緒に踊ってもらえますか？\n霊のみなさんと\n踊り明かしたいんです=This is a little embarrassing, but... would you like to dance with me?\nI want to dance the night away along with the spirits.
-こんな幸せなハロウィンは\n初めてなので…\nつい、はしゃいでしまいます\n…あなたのおかげです=I've never enjoyed Halloween\nso much before... I can hardly\ncontrol my excitement.\nThis is all thanks to you.
-父もあなたのお誕生日を\n祝福しているみたいですね\nあ…お父さん！　\nこの人を噛んじゃダメ！=I think my father wants to celebrate your birthday, too.\n...Father! It's not nice to bite!
+恥ずかしいですけど…\n一緒に踊ってもらえますか？\n霊のみなさんと\n踊り明かしたいんです=This is a little embarrassing, but... would you like to dance with me? I want to dance the night away along with the spirits.
+こんな幸せなハロウィンは\n初めてなので…\nつい、はしゃいでしまいます\n…あなたのおかげです=I've never enjoyed Halloween so much before... I can hardly control my excitement. This is all thanks to you.
+父もあなたのお誕生日を\n祝福しているみたいですね\nあ…お父さん！　\nこの人を噛んじゃダメ！=I think my father wants to celebrate your birthday, too. ...Father! It's not nice to bite!
 ハッピーハロウィン＆\nハッピーバースデー♪\n今日はお菓子ではなく、\nケーキをお渡ししますね=Happy Halloween, and a happy birthday to you! Today, you can have cake instead of candy.
 
 // --- room_unit_comments.description ---
@@ -97,3 +97,13 @@
 // (global_master.db_20230330)
 冥界の夜想歌=Netherworld Nocturne
 冥界の夜想歌+=Netherworld Nocturne+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_58845dbbef66:6caec2be6aa7f127
+r:"^敵単体に(\d+)の物理ダメージ対象の敵に最大200万の物理割合ダメージを与える命のロウソクに最大ＨＰの100%の物理割合ダメージを与える敵または命のロウソクを倒した場合、敵全体に(\d+)の物理ダメージ命のロウソクがいる場合、味方全体のＨＰを(\d+)回復$"=► Deal $1 P.DMG to the enemy with the lowest P.DEF.\n► Deal percentage-based P.DMG to enemy summons based on their max HP, up to 2,000,000.\n\nIf a Candle of Life summoned by the user is present:\n► Deal percentage-based P.DMG equal to 100% of its max HP to the Candle of Life.\n► Restore $3 HP to all allies.\n\nIf the enemy or Candle of Life is defeated:\n► Deal $2 P.DMG to all enemies.
+// mimi:sk=sk_9f6799ac04a5:940db8cbdb3aae70
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを150アップ$"=Cast time: 0.75s.\n► Increase the user's P.ATK by $1 for 12s.\n► Increase the user's P.CRIT by 150 for 12s.
+// mimi:sk=sk_6ea4c3f41d72:a0ed35c0fc1cfadb
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリダメを10％アップ範囲内の敵に(\d+)の物理ダメージ対象の敵に最大200万の物理割合ダメージを与える命のロウソクに最大ＨＰの90％の物理割合ダメージを与える自分のＴＰを520回復$"=Cast time: 1.35s.\n► Increase the user's P.ATK by $1 and P.CRIT damage by 10% for 12s.\n► Deal $2 P.DMG to enemies in range.\n► Increase the P.ATK and P.CRIT damage buffs and damage dealt based on the number of enemies in range.\n► Deal percentage-based P.DMG to enemy summons based on their max HP, up to 2,000,000.\n► Deal percentage-based P.DMG equal to 90% of max HP to the Candle of Life.\n► Restore 520 TP to the user.
+// mimi:sk=sk_2c17468a3e2e:87818b093cb65440
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを150アップ命のロウソクがいない場合、命のロウソクを召喚する$"=Cast time: 0.75s.\n► Increase the user's P.ATK by $1 and P.CRIT by 150 for 18s.\n\nIf there is no allied Candle of Life:\n► Summon a Candle of Life. It cannot be targeted by enemy attacks. When its HP falls to 30% or less, it deals percentage-based P.DMG to the nearest enemy based on that enemy's max HP, up to 2,000,000, and is knocked out.

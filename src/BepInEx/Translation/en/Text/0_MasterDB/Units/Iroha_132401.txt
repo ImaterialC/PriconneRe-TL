@@ -1,0 +1,13 @@
+// [mimi:managed] category=Units unit_id=132401 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a4d588174de4:7db7fc70a8fae6d5
+r:"^敵単体に物理防御力を50無視する(\d+)の物理ダメージを３回与える剣圧が10の場合の初使用時、敵単体に物理防御力を50無視する(\d+)の物理ダメージを３回与える$"=► Deal $1 P.DMG to one enemy 3 times, ignoring 50 P.DEF.\n\nOn the first Union Burst with 10 Sword Pressure stacks:\n► Deal an additional $2 P.DMG to one enemy 3 times, ignoring 50 P.DEF.
+// mimi:sk=sk_b6a2277fef89:061517f4c9b5dc0e
+r:"^剣圧が９以下の場合、敵単体に(\d+)の物理ダメージを３回与える剣圧が10の場合、以下の効果が発動する敵単体に物理防御力を50無視する(\d+)の物理ダメージを３回与える敵単体に物理防御力を50無視する(\d+)の物理ダメージ$"=Cast time: 3s.\nIf you have 9 or fewer Sword Pressure stacks:\n► Deal $1 P.DMG to one enemy 3 times.\n\nIf you have 10 Sword Pressure stacks:\n► Deal $2 P.DMG to one enemy 3 times, ignoring 50 P.DEF.\n► Deal an additional $3 P.DMG to them, ignoring 50 P.DEF.
+// mimi:sk=sk_7c92bfa450bf:8d2b729f323839f7
+r:"^剣圧を２つ獲得自分の物理攻撃力を(\d+)アップ自分の物理クリダメを16％アップ自分の行動速度50％加算$"=Cast time: 1.05s.\n► Gain 2 Sword Pressure stacks (max 10).\n► Increase your P.ATK by $1, physical critical damage by 16%, and additive action speed by 50%. Each use increases the stacks gained and the P.ATK and critical damage bonuses.
+// mimi:sk=sk_e35f79b8eb81:ca1148161eb684da
+r:"^剣圧が９以下の場合、敵単体に(\d+)の物理ダメージを３回与える剣圧が10の場合、以下の効果が発動する敵単体に物理防御力を50無視する(\d+)の物理ダメージを３回与える敵単体に物理防御力を50無視する(\d+)の物理ダメージ剣圧が10の場合の初使用時、敵単体に最大9999999の物理割合ダメージを与える$"=Cast time: 3s.\nIf you have 9 or fewer Sword Pressure stacks:\n► Deal $1 P.DMG to one enemy 3 times.\n\nIf you have 10 Sword Pressure stacks:\n► Deal $2 P.DMG to one enemy 3 times, ignoring 50 P.DEF.\n► Deal an additional $3 P.DMG to them, ignoring 50 P.DEF.\n\nOn the first use with 10 Sword Pressure stacks:\n► Deal physical damage to one enemy based on their max HP, up to 9999999.
+// mimi:sk=sk_5f9ba27e484f:756b21d282cb5fa2
+r:"^剣圧を１つ獲得自分の与える物理ダメージを20％ダウン自分の物理クリダメを20％ダウン自分が敵から受ける行動不能を無効化する$"=► Gain 1 Sword Pressure stack (max 10).\n► Reduce your physical damage dealt and physical critical damage by 20%.\n► Negate incapacitation from enemies until the battle ends.

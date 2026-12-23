@@ -75,3 +75,11 @@
 // --- skill_data.name ---
 コスプレマジック=Cosplay Magic
 コスプレマジック+=Cosplay Magic+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b097469455dd:6915e76524cbc939
+r:"^範囲内の敵に(\d+)の魔法ダメージ(\d+)ダメージを与える火傷状態にする$"=►Deals $1 M.DMG to enemies in a range centered on the enemy with the highest HP and burns them for $2 damage. Burn damage increases with the number of enemies in range.
+// mimi:sk=sk_d9a045d0e914:95d315dbd498ec9d
+r:"^範囲内の敵のＨＰ回復量を80％ダウン範囲内の敵の魔法防御力を(\d+)ダウン$"=Cast time: 0.94s.\n►Massively reduces HP recovery by 80% and slightly reduces M.DEF by $1 for enemies in a range centered on the enemy with the highest HP.
+// mimi:sk=sk_c618179a795a:89440eaf573301f1
+r:"^毎秒(\d+)の魔法ダメージを与えるフィールドを展開する範囲内の敵のＴＰ上昇を25ダウン$"=Cast time: 1.24s.\n►Deploys a field centered on the enemy with the highest HP that deals $1 M.DMG per second and reduces TP Boost by 25 for enemies in range.

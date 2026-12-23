@@ -31,7 +31,7 @@
 あなたに褒めてもらえると\nいつもより舞がうまくできます\nプラスの気は\n霊を祓うのに最適なんです=Your praise makes me dance better. Positive thoughts help wayward souls rest in peace.
 生きている人で舞を見せるのは\nあなたが初めてです\n少し恥ずかしいですけど\n…あなたに見てほしいです=You're the first living soul I've danced for. I'm still a bit shy, but I want you to see.
 あなたが歳を取って、\nおじいさんになったら、一緒に\n私もおばあさんになりますね\nもちろん、幽霊になったら…=Many birthdays from now, when you're an old man, I'll be there too as an old woman. And of course, if you become a ghost...
-お誕生日おめでとうございます\n今日は、とてもいい運勢ですよ\n金運とか健康運とか…\nその…れ、恋愛運とか…=A very happy birthday to you.\nI see good things in your fortune today. Portents of good health, and windfalls, and... r-romance...
+お誕生日おめでとうございます\n今日は、とてもいい運勢ですよ\n金運とか健康運とか…\nその…れ、恋愛運とか…=A very happy birthday to you. I see good things in your fortune today. Portents of good health, and windfalls, and... r-romance...
 
 // --- room_unit_comments.description ---
 あの人との\n最良の未来のために\n占いも霊能力ももっと\n精進しなきゃ=For the best future with that person, I need to keep improving my fortune-telling and spiritual powers.
@@ -113,3 +113,13 @@
 // (global_master.db_20230330)
 宵闇の鎮魂歌=Twilight Elegy
 宵闇の鎮魂歌+=Twilight Elegy+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a5d661cdbff8:4add7be7cbff5bf6
+r:"^ドクロ親父を召喚する$"=Cast time: 1.38s.\n► Summons Skull Father in front of self to attack the frontmost enemy.
+// mimi:sk=sk_a0b132546f6b:da574bf915c3ca38
+r:"^敵全体の物理防御力を(\d+)ダウン$"=Cast time: 2.01s.\n► Reduces all enemies' P.DEF by $1.
+// mimi:sk=sk_d0fd66ee9943:7240d9c994c9a484
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の行動速度35％ダウン範囲内の敵を恐慌状態にする霊力を解放する$"=► Deals $1 P.DMG to enemies in front, reduces their P.DEF by $2 and action speed by 35%, and inflicts Panic.\n► Unleashes Spiritual Power, increasing the stats of summoned Skull Father.
+// mimi:sk=sk_915211712ba7:c0061caaed82c72b
+r:"^ドクロ親父を召喚する範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ$"=Cast time: 1.38s.\n► Summons Skull Father in front of self to attack the frontmost enemy.\n► Increases the P.ATK of allies within range of self by $1 and their P.CRIT by 50.

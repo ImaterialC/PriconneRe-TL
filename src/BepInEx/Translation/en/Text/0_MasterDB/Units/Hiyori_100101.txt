@@ -26,9 +26,9 @@
 たとえどんな人が相手でも、\n今は負ける気がしない…！\n支えてくれるあの人がいるから！=No matter who I'm up against, I feel like I can't lose! Not now that I have someone to support me!
 ハッピーバースデー、騎士くん！\nプレゼントは何がいい？\nごはん？　装備？　それとも…\nそうだ！　修行に付き合うね！=Happy birthday, Mr. Knight! What kind of present you after? Food? Equipment? Or... I know! Let's train together!
 お誕生日おめでとー！\nはいこれ！　猫のお守り！\nあたしがそばにいない時は、\nきっと代わりに守ってくれるよ！=Happy birthday to you! Here, have this cat charm! It'll watch over you even when I'm not around!
-うにゃにゃにゃにゃー！\n騎士くんが一緒なら\nあたしは無敵だもんね！\nいっくぞぉー！=Mya-mya-mya-myah!\nWhen I'm with Mr. Knight,\nI'm totally invincible!\nLet's do this!
+うにゃにゃにゃにゃー！\n騎士くんが一緒なら\nあたしは無敵だもんね！\nいっくぞぉー！=Mya-mya-mya-myah! When I'm with Mr. Knight, I'm totally invincible! Let's do this!
 どんなピンチだって、今日まで\n騎士くんと乗り越えてきた！\nこれからも二人でいれば\nあたしは負けないよー！=Even in the nastiest of scrapes, I've always pulled through with Mr. Knight's help! If we always stick together, I'll never lose!
-守りたい笑顔があるから\nあたしは戦える！\nだから騎士くん\nあたしのそばにいて…！=As long as there are smiles I want to protect, I can keep on fighting! So, Mr. Knight...\nI hope you'll stay by my side!
+守りたい笑顔があるから\nあたしは戦える！\nだから騎士くん\nあたしのそばにいて…！=As long as there are smiles I want to protect, I can keep on fighting! So, Mr. Knight... I hope you'll stay by my side!
 もっとドキドキを感じたい！\nよくわかんないけど、\nそうすれば騎士くんとなんだって\nできそうな気がするから！=I wanna feel more of this fluttery sensation in my heart! I don't totally get it, but it makes me feel like we can do anything!
 あたし、こんなに強かったっけ？\nきっと騎士くんのおかげだね！\nだからずっとそばにいてくれる？\nだ、だって、強くなりたくて…=Was I always this strong? I bet it's thanks to you, Mr. Knight! Will you stay with me forever? 'C-cause I wanna get stronger...
 
@@ -115,3 +115,9 @@
 // (global_master.db_20230330)
 肉球パワー！=Paw Power
 肉球パワー！+=Paw Power+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e6b969209d3b:88b2bf225cb741cd
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ敵の数が２キャラ以上の場合、範囲内の敵に(\d+)の物理ダメージ$"=Cast time: 1.295s.\n► Increases own P.ATK by $1.\n► Deals $2 P.DMG to one enemy.\n\nIf there are 2 or more enemies:\n► Deals $3 P.DMG to enemies within range.
+// mimi:sk=sk_70daf378c467:f2bf305463d08a74
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ攻撃する度にダメージ1500増加敵の数が２キャラ以上の場合、以下の効果が発動する自分の行動速度200％アップ自分のＴＰを1000回復$"=Cast time: 1.125s.\n► Deals $1 P.DMG to one enemy.\n► Deals $2 P.DMG to enemies within range.\n► Each time this skill attacks an enemy, increases subsequent damage dealt to that enemy by 1500, stacking up to 100 times.\n\nIf there are 2 or more enemies:\n► Increases own action speed by 200%.\n► Restores 1000 TP to self.

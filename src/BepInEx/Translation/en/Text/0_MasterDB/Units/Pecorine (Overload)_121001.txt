@@ -71,3 +71,13 @@
 // --- skill_data.name ---
 インビジブルエナジー=Invisible Energy
 インビジブルエナジー+=Invisible Energy+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_cc338beb4b05:f68e2cccb12bf3e6
+r:"^対象の残りＨＰが50％以上の場合、味方全体のＴＰ上昇を5アップ対象の残りＨＰが50％未満の場合、敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ$"=►Deals $2 P.DMG to the enemy directly ahead.\n\nIf the target has at least 50% HP:\n►Slightly boosts the TP Boost of all allies by 5.\n\nIf the target has less than 50% HP:\n►Deals $1 P.DMG to the target instead.
+// mimi:sk=sk_68b225fceea0:3ba5a0fd34a23891
+r:"^毎秒ＨＰを(\d+)回復する対象の残りＨＰが50％以上の場合、味方全体の物理攻撃力を(\d+)アップ対象の残りＨＰが50％以上の場合、味方全体の物理クリティカルを50アップ対象の残りＨＰが50％未満の場合、味方全体の物理攻撃力を(\d+)アップ$"=Cast time: 0.465s.\n►Grants the user continuous HP recovery of $1 per second.\n\nIf the enemy with the highest HP has at least 50% HP:\n►Greatly boosts the P.ATK of all allies by $2 and moderately boosts their P.CRIT by 50.\n\nIf that enemy has less than 50% HP:\n►Massively boosts the P.ATK of all allies by $3.
+// mimi:sk=sk_f7cdeba7bd2b:63428bb3f18ce5b2
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン対象の残りＨＰが50％以上の場合、自分の物理攻撃力を(\d+)アップ対象の残りＨＰが50％未満の場合、自分のＴＰを350回復$"=Cast time: 0.465s.\n►Deals $1 P.DMG to the enemy directly ahead and slightly reduces their P.DEF by $2.\n\nIf the target has at least 50% HP:\n►Greatly boosts the user's P.ATK by $3.\n\nIf the target has less than 50% HP:\n►Restores 350 TP to the user.
+// mimi:sk=sk_b73aba8bd9b3:dcecae6fa8987bba
+r:"^毎秒ＨＰを(\d+)回復する自分のＴＰを100回復対象の残りＨＰが50％以上の場合、味方全体の物理攻撃力を(\d+)アップ対象の残りＨＰが50％以上の場合、味方全体の物理クリティカルを70アップ対象の残りＨＰが50％未満の場合、味方全体の物理攻撃力を(\d+)アップ$"=Cast time: 0.465s.\n►Grants the user continuous HP recovery of $1 per second and restores 100 TP to them.\n\nIf the enemy with the highest HP has at least 50% HP:\n►Massively boosts the P.ATK of all allies by $2 and moderately boosts their P.CRIT by 70.\n\nIf that enemy has less than 50% HP:\n►Massively boosts the P.ATK of all allies by $3.

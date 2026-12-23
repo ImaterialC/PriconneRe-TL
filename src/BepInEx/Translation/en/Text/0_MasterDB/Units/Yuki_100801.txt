@@ -119,3 +119,19 @@
 
 // --- skill_data.description ---
 バトル開始時に自分の魔法攻撃力を中アップ、物理防御力を小アップする。=At the start of battle, moderately increases own magic attack and slightly increases own physical defense.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_9db233cb502c:f413c063293a09c6
+r:"^敵全体に(\d+)の魔法ダメージ敵全体の物理防御力を(\d+)ダウン$"=► Deals $1 M.DMG to all enemies.\n► Reduces all enemies' P.DEF by $2.
+// mimi:sk=sk_e63222e3c99e:3398570186d6e9c1
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を暗闇状態にする$"=Cast time: 1.93s.\n► Deals $1 M.DMG to the second-closest enemy and blinds them.
+// mimi:sk=sk_a49fcbc2c0ba:07b93ca82c3869a8
+r:"^味方単体のＴＰを(\d+)回復$"=Cast time: 1.6s.\n► Restores $1 TP to the ally with the most TP.
+// mimi:sk=sk_f2af4a954d0a:95e83faefbae8fd5
+r:"^敵全体に(\d+)の低い側の防御力で防御する魔法ダメージ敵全体の物理防御力を(\d+)ダウン敵全体を誘惑する$"=► Deals $1 M.DMG to all enemies, using their lower DEF stat to calculate damage.\n► Reduces all enemies' P.DEF by $2 and charms them.
+// mimi:sk=sk_3a421287f3c7:6a4349a6170db8bc
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を暗闇状態にする敵単体を誘惑する$"=Cast time: 1.93s.\n► Deals $1 M.DMG to the second-closest enemy, blinding and charming them.
+// mimi:sk=sk_e5cefd58e591:72a254b053bc3f23
+r:"^味方単体のＴＰを725回復味方単体の物理攻撃力を(\d+)アップ$"=Cast time: 1.6s.\n► Restores 725 TP to the ally with the most TP.\n► Increases that ally's P.ATK by $1.
+// mimi:sk=sk_774a09156779:654a9e49a411891a
+r:"^自分の魔法攻撃力を(\d+)アップ自分の物理防御力を(\d+)アップ$"=► At the start of battle, increases own M.ATK by $1 and P.DEF by $2.

@@ -78,3 +78,13 @@
 // --- skill_data.name ---
 千変万化・警邏の型=A Thousand Forms: Patrol Stance
 千変万化・警邏の型+=A Thousand Forms: Patrol Stance+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_102f0d69e207:bae65442562e391c
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分以外の最も物理攻撃力が高い味方単体の物理攻撃力を(\d+)アップ$"=►Deals $1 P.DMG to the enemy directly ahead and greatly boosts the user's P.ATK by $2 and that of the ally with the highest P.ATK other than the user by $3. The higher the user's P.ATK, the greater the boost, up to sevenfold.
+// mimi:sk=sk_58c491289ef9:4eaedad80827af27
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ自分のＴＰを100回復$"=Cast time: 0.465s.\n►Greatly boosts the user's P.ATK by $1, deals $2 P.DMG to the enemy directly ahead, and restores 100 TP to the user.
+// mimi:sk=sk_4b28e1933712:02a81e13fe6f6a31
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを250アップ自分以外の最も物理攻撃力が高い味方単体の物理攻撃力を(\d+)アップ自分以外の最も物理攻撃力が高い味方単体の物理クリティカルを250アップ$"=►Massively boosts P.ATK by $1 and P.CRIT by 250 for the user and boosts P.ATK by $2 and P.CRIT by 250 for the ally with the highest P.ATK other than the user.
+// mimi:sk=sk_597244ff9af7:1f4d46bb3c8a8fec
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ敵単体のクリティカルを受けた際のダメージを5％アップ自分のＴＰを200回復$"=Cast time: 0.465s.\n►Greatly boosts the user's P.ATK by $1, deals $2 P.DMG to the enemy directly ahead, increases the critical damage they take by 5%, and restores 200 TP to the user.

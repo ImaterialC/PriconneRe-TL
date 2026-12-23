@@ -70,3 +70,11 @@
 
 // --- skill_data.description ---
 目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。発動時既に対象が物理防御力ダウン状態だった場合、さらに追加で物理大ダメージを与える。=Grants a state that adds 1 【Chieru】 (max 60) whenever the user receives a stat boost. Greatly boosts all allies' P.ATK and slightly boosts TP Boost.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_408909e680c7:de26a0a4f4af83be
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン対象が物理防御力ダウン状態の時、敵単体に(\d+)の物理ダメージ$"=► Deal $1 P.DMG to one enemy.\n► Lower their P.ATK by $2.\n► Lower their P.DEF by $3.\n\nIf the target's P.DEF was already lowered:\n► Deal an additional $4 P.DMG to them.
+// mimi:sk=sk_b78734f8dd72:dbbd5ee501664ff3
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン対象が物理防御力ダウン状態の時、敵単体に(\d+)の物理ダメージ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Lower their P.DEF by $2.\n\nIf the target's P.DEF was already lowered:\n► Deal an additional $3 P.DMG to them.
+// mimi:sk=sk_05df088e3d76:668e33f275bf8417
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン対象が物理防御力ダウン状態の時、敵単体に(\d+)の物理ダメージ敵単体の被クリダメを4％アップ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy.\n► Lower their P.DEF by $2.\n► Increase their damage taken from critical hits by 4%.\n\nIf the target's P.DEF was already lowered:\n► Deal an additional $3 P.DMG to them.

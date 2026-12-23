@@ -74,3 +74,13 @@
 // --- skill_data.name ---
 賀春の誓約=New Year's Vow
 賀春の誓約+=New Year's Vow+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_49f3567c7ee5:d7c31b1af797f847
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを100アップ敵単体に(\d+)の魔法ダメージ自分のＨＰを(\d+)回復$"=►Massively boosts the user's M.ATK by $1 and greatly boosts their M.CRIT by 100, deals $2 M.DMG to the enemy directly ahead, and restores $3 HP to the user.
+// mimi:sk=sk_9160ded0b778:9978b5dcc8012212
+r:"^敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ自分の残りＨＰの40%を消費$"=Cast time: 0.525s.\n►Deals $1 M.DMG to the enemy directly ahead and moderately boosts the user's M.ATK by $2, but consumes 40% of their remaining HP.
+// mimi:sk=sk_1ae6b3abaef9:8492d907369111e8
+r:"^敵単体に(\d+)の魔法ダメージ敵単体のＴＰを(\d+)失わせる自分のＴＰを(\d+)回復自分の残りＨＰの25%を消費$"=Cast time: 0.525s.\n►Deals $1 M.DMG to the enemy directly ahead, drains $2 TP from them, and restores $3 TP to the user, but consumes 25% of their remaining HP.
+// mimi:sk=sk_82242d21be36:8f35fe8b390498e0
+r:"^敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ自分の残りＨＰの40%を消費(\d+)ダメージ分の物理魔法吸収バリアを展開する敵単体のＴＰ上昇を15ダウン$"=Cast time: 0.525s.\n►Deals $1 M.DMG to the enemy directly ahead and moderately boosts the user's M.ATK by $2, but consumes 40% of their remaining HP.\n►Deploys a physical and magic absorption barrier of $3 damage on the user and reduces the enemy's TP Boost by 15. The higher the user's HP, the greater the M.ATK boost and barrier strength.

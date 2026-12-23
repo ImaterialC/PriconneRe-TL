@@ -79,3 +79,9 @@
 // --- skill_data.name ---
 光風の天啓=Revelation of Radiant Wind
 光風の天啓+=Revelation of Radiant Wind+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_190a838d150f:11e170f2c5ca4383
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃クリティカル時のダメージを30％アップ$"=Cast time: 0.75s.\n► Increase the user's P.CRIT damage by 30% for 18s and deal $1 P.DMG to one enemy.\n► This skill deals 5 times critical damage.
+// mimi:sk=sk_6e7585d32fe1:1b5bac074ceda873
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを100アップ自分の物理クリダメを6％アップ自分のＴＰを1000回復初使用時、クリティカルでダメージを与えるたびに敵単体に最大50万の物理割合ダメージを与える状態になる$"=Cast time: 0.9s.\n► Increase the user's P.ATK by $1, P.CRIT by 100, and P.CRIT damage by 6% for 180s. Restore 1,000 TP to the user.\n\nOn first activation:\n► Whenever the user deals critical damage, deal percentage-based P.DMG to the enemy based on its max HP, up to 500,000.

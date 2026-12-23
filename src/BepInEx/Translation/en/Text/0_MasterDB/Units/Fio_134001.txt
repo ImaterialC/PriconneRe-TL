@@ -1,0 +1,7 @@
+// [mimi:managed] category=Units unit_id=134001 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7fa053d47ceb:124b75ea76436b45
+r:"^バリアが展開されている味方が受ける物理ダメージを15％カットバリアが展開されている味方が受ける魔法ダメージを15％カット風属性の味方のＨＰを(\d+)回復風属性の味方の行動速度100％アップ$"=Cast time: 1.05s.\n► Reduce physical and magic damage taken by allies with a barrier by 15%.\n► Restore $1 HP to Wind allies and increase their action speed by 100%.
+// mimi:sk=sk_795052026f85:a4579ce2bc7fa453
+r:"^バリアが展開されている味方の物理攻撃力と魔法攻撃力を(\d+)アップバリアが展開されている味方の物理クリダメと魔法クリダメを16％アップバリアが展開されていない味方の物理攻撃力と魔法攻撃力を(\d+)アップバリアが展開されていない味方の物理クリダメと魔法クリダメを8％アップ風属性の味方のＴＰを200回復$"=Cast time: 1.05s.\n► Increase the P.ATK and M.ATK of allies with a barrier by $1, and their physical and magic critical damage by 16%.\n► Increase the P.ATK and M.ATK of allies without a barrier by $2, and their physical and magic critical damage by 8%.\n► Restore 200 TP to Wind allies.

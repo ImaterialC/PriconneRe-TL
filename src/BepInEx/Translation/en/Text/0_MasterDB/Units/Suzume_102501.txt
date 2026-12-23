@@ -129,3 +129,13 @@
 // (global_master.db_20230330)
 メイドスピリット=Maid's Dedication
 メイドスピリット+=Maid's Dedication+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_d1e21e75dd9c:0919efaa14ca12c0
+r:"^範囲内の敵に(\d+)の魔法ダメージ成功時、物理防御力を(\d+)ダウン失敗時、物理防御力を(\d+)ダウン$"=► Deals $1 M.DMG to enemies in front.\n► Reduces their P.DEF by $2 on success or $3 on failure.
+// mimi:sk=sk_3854d3c3d211:df35505279c40461
+r:"^範囲内の味方のＨＰを(\d+)回復範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 1.46s.\n► Restores $1 HP to allies within range of self.\n► Increases their P.ATK by $2.
+// mimi:sk=sk_d33adbded2dc:37d23600d722f251
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン$"=► Deals $1 M.DMG to enemies in front.\n► Reduces their P.DEF by $2 and M.DEF by $3.
+// mimi:sk=sk_3bcf8b18cb38:7d926c780da5632c
+r:"^範囲内の味方のＨＰを(\d+)回復範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを200アップ自分にティーポットを付与する自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.46s.\n► Restores $1 HP to allies within range of self and increases their P.ATK by $2 and P.CRIT by 200.\n► Grants self Teapot, increases own M.ATK by $3, and restores 300 TP to self.\n► While Teapot is active, Sweep Cyclone and Wind Blast+ deal more damage and reduce P.DEF and M.DEF by more.

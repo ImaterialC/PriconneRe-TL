@@ -98,3 +98,15 @@
 // (global_master.db_20230330)
 セイントエトワール=Saint Etoile
 セイントエトワール+=Saint Etoile+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fa1c87c30ac4:fb6886c311d9aa4b
+r:"^味方全体の魔法防御力を(\d+)アップ(\d+)ダメージ分の魔法吸収バリアを展開する$"=► Increase all allies' M.DEF by $1 for 18s.\n► Deploy a magic absorption barrier that absorbs $2 damage.
+// mimi:sk=sk_2d55db585001:05d09104dfbb3d1e
+r:"^ベルを鳴らしている間、範囲内の味方の物理防御力を(\d+)アップ$"=Cast time: 1.05s.\n► Ring the bell to increase the P.DEF of allies in range around the user by $1 until the user is hit or the duration expires.
+// mimi:sk=sk_dbe3f98be55f:2e00cb38c87247af
+r:"^毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.19s.\n► Deploy a field that restores $1 HP per second to allies in range around the user for 8s.
+// mimi:sk=sk_80f4ab1aebd6:9207651818e656c6
+r:"^ベルを鳴らしている間、範囲内の味方の物理防御力を(\d+)アップ味方全体の物理防御力を(\d+)アップ自分のＴＰを(\d+)回復$"=Cast time: 1.05s.\n► Ring the bell to increase the P.DEF of allies in range around the user by $1 until the user is hit 5 times or the duration expires.\n► Increase all allies' P.DEF by $2 for 12s.\n► Restore $3 TP to the user.
+// mimi:sk=sk_131987f08f6f:d0abe6cbb5282701
+r:"^物理攻撃力を(\d+)アップさせるフィールドを展開する魔法攻撃力を(\d+)アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する$"=► Deploy a field around the user that increases allies' P.ATK by $1 and M.ATK by $2 and restores $3 HP per second.

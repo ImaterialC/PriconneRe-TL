@@ -101,3 +101,9 @@
 // (global_master.db_20230330)
 狼牙の猛撃=Raging Wolf Fang
 狼牙の猛撃+=Raging Wolf Fang+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5b0f8ac463c0:0a8c7534700381ab
+r:"^敵単体の物理防御力を(\d+)ダウン$"=Cast time: 1.895s.\n► Reduces the frontmost enemy's P.DEF by $1.
+// mimi:sk=sk_c9ea10ab1bde:e0e16b5f17cf1748
+r:"^自分に狼牙の咆哮を付与する敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=► Grants self Wolf's Fang Roar.\n► Deals $1 P.DMG to the frontmost enemy and reduces their P.DEF by $2.\n► Wolf's Fang Roar increases skill effect values while active.

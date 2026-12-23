@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=123001 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_1d4632fd293c:bcf7dbc4fa82454e
+r:"^味方単体のＨＰを(\d+)回復味方単体が受ける物理ダメージを15％カット味方単体が受ける魔法ダメージを15％カット$"=Cast time: 1.04s.\n►Restores $1 HP to the ally with the lowest HP and reduces the physical and magic damage they take by 15% each.
+// mimi:sk=sk_d137cc015dfd:ba383c9f7c37df5c
+r:"^バリアが展開されている味方の物理攻撃力を(\d+)アップバリアが展開されている味方の魔法攻撃力を(\d+)アップバリアが展開されている味方のＴＰを200回復$"=Cast time: 0.74s.\n►Massively boosts P.ATK by $1 and M.ATK by $2 and restores 200 TP to allies with a barrier. The higher the user's M.ATK, the greater the ATK boosts, up to fivefold.
+// mimi:sk=sk_377bbd5a69c2:47b21fe58f2b29a4
+r:"^味方全体の物理防御力を初期値の15％アップ味方全体の魔法防御力を初期値の15％アップ$"=Cast time: 2.04s.\n►Slightly boosts the P.DEF and M.DEF of all allies by 15% of their initial values.

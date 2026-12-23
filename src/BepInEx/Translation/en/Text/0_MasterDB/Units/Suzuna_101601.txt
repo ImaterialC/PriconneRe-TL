@@ -128,3 +128,13 @@
 // (global_master.db_20230330)
 もにカワフィーリング=Super Cute Sensation
 もにカワフィーリング+=Super Cute Sensation+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_9aaf08666a9a:06e855651830ae3f
+r:"^自分の物理クリダメを25％アップ敵単体に(\d+)の物理ダメージ$"=► Increases own P.CRIT damage by 25%.\n► Deals $1 P.DMG to one enemy.\n► This skill always deals a critical hit with 3 times the critical damage.
+// mimi:sk=sk_212680d5d935:7d2aec4816a0baea
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ$"=Cast time: 0.71s.\n► Deals $1 P.DMG, $2 P.DMG, and $3 P.DMG to one enemy.\n► The first hit always deals a critical hit with 3 times the critical damage.
+// mimi:sk=sk_fd9ff61d1dd5:5a5f5c1d965aaeb6
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリダメを15％アップ自分のＴＰを150回復$"=Cast time: 1.4s.\n► Increases own P.ATK by $1 and P.CRIT damage by 15%.\n► Restores 150 TP to self.
+// mimi:sk=sk_da4b33c19a63:278cc261db98bb9f
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージクリティカルでダメージを与えるたびに敵単体に最大50万の物理割合ダメージを与える状態になる$"=Cast time: 0.71s.\n► Deals $1 P.DMG, $2 P.DMG, and $3 P.DMG to one enemy.\n► This skill always deals critical hits with 3 times the critical damage.\n► On first use, grants self a state that deals physical percentage damage based on the enemy's maximum HP whenever self deals a critical hit, up to 500000 damage.

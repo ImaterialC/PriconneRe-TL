@@ -80,3 +80,13 @@
 // --- skill_data.name ---
 ビート･ザ･マウス=Beat the Mouse
 ビート･ザ･マウス+=Beat the Mouse+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_9bd925d318ca:1215829f4f276301
+r:"^敵単体に(\d+)の物理ダメージ一定時間無敵状態になるフィールド展開中、範囲内の味方の物理攻撃力を(\d+)アップ$"=►Deals $1 P.DMG to the enemy directly ahead and makes the user invincible for a set time.\n\nWhile the field is active:\n►Massively boosts P.ATK by $2 for allies in a range centered on the user.
+// mimi:sk=sk_821102980d71:141cae3867867f8d
+r:"^範囲内の味方のＴＰを50回復フィールド展開中、範囲内の味方のＴＰを100回復フィールド展開中、範囲内の味方のＴＰ上昇を8アップ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカル時のダメージを5％アップ$"=Cast time: 0.59s.\n►Greatly boosts P.ATK by $1, slightly boosts P.CRIT DMG by 5%, and restores 50 TP for allies in a range centered on the user.\n\nWhile the field is active:\n►Restores 100 TP instead and slightly boosts their TP Boost by 8.
+// mimi:sk=sk_3f9b3d19a446:f11c9be526c547cd
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを120アップ毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 0.59s.\n►Deploys a field centered on the user that restores $2 HP per second to allies in range. Greatly boosts P.ATK by $1 and P.CRIT by 120 for allies in a range centered on the user.
+// mimi:sk=sk_9158a9b394c3:00cfddb4962d254c
+r:"^範囲内の味方のＴＰを60回復展開中、範囲内の味方のＴＰを120回復展開中、範囲内の味方のＴＰ上昇を8アップ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカル時のダメージを5％アップ展開中、範囲内の味方の物理攻撃力を(\d+)アップ展開中、範囲内の味方の物理クリティカル時のダメージを15％アップ$"=Cast time: 0.59s.\n►Greatly boosts P.ATK by $1, slightly boosts P.CRIT DMG by 5%, and restores 60 TP for allies in a range centered on the user.\n\nWhile the field is active:\n►Boosts P.ATK by $2 and P.CRIT DMG by 15%, restores 120 TP instead, and slightly boosts TP Boost by 8 for those allies.

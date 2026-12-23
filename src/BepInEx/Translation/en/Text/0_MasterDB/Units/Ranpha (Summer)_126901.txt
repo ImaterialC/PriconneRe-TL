@@ -76,3 +76,9 @@
 // --- skill_data.name ---
 マリンボイス=Marine Voice
 マリンボイス+=Marine Voice+
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_42619c5e7be7:e134aadbbc6f3aa2
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを700アップ範囲内の味方の魔法攻撃クリティカル時のダメージを10％アップ$"=Cast time: 1.05s.\n►Greatly boosts M.ATK by $1, massively boosts M.CRIT by 700, and slightly boosts M.CRIT DMG by 10% for allies in a range centered on the user.
+// mimi:sk=sk_4d5877a31b87:765a9769e33948a4
+r:"^(\d+)ダメージ分の物理魔法無効バリアを展開する毎秒ＨＰを(\d+)回復する毎秒ＴＰを10回復する$"=Cast time: 1.05s.\n►Deploys a physical and magic nullification barrier of $1 damage and grants continuous HP recovery of $2 and TP recovery of 10 per second to allies in a range centered on the user.

@@ -1,0 +1,9 @@
+// [mimi:managed] category=Units unit_id=133001 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_eec43dc308ef:49572bc515acd8c8
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の行動速度100％アップ自分にレイスボディを３つ付与する$"=► Deal $1 P.DMG to one enemy.\n► Increase the P.ATK of allies in range by $2 and their action speed by 100%.\n► Grant yourself 3 Wraith Body stacks (max 3). While active, enemies cannot target you.
+// mimi:sk=sk_11605f97bf42:16773536edad79e1
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを150アップレイスボディを１つ消費する敵単体に物理防御力を50無視する(\d+)の物理ダメージ$"=Cast time: 0.59s.\n► Deal $1 P.DMG to one enemy.\n► Increase the P.ATK of allies in range by $2 and their P.CRIT by 150.\n\nIf Wraith Body is active:\n► Consume 1 Wraith Body stack.\n► Deal an additional $3 P.DMG to the enemy, ignoring 50 P.DEF.
+// mimi:sk=sk_c80eca0db0a0:1423fe6c130442ad
+r:"^自分のＴＰを725回復自分以外の味方全体のＴＰを150回復レイスボディを全て消費する自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.44s.\n► Restore 725 of your TP and 150 TP to all other allies.\n► Increase your P.ATK by $1.\n\nIf Wraith Body is active:\n► Consume all Wraith Body stacks. The P.ATK increase grows with the number consumed.

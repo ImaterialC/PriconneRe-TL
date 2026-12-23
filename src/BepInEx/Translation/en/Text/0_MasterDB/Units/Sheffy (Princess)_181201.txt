@@ -1,0 +1,11 @@
+// [mimi:managed] category=Units unit_id=181201 tables=skill_effects
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a7427717de7e:5d9233d3f1912534
+r:"^絶氷中、敵単体に物理防御力を50無視する(\d+)の物理ダメージ絶氷中、敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ$"=► Deal $3 P.DMG to one enemy.\n► Deal $4 P.DMG to the enemy.\n\nIf Absolute Ice is active:\n► Deal $1 P.DMG to the enemy, ignoring 50 P.DEF.\n► Deal $2 P.DMG to the enemy, ignoring 50 P.DEF.
+// mimi:sk=sk_3efbeacb071e:eb6f103e810ecb8b
+r:"^絶氷中、敵単体に(\d+)の物理ダメージ絶氷中、敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ絶氷中、敵単体の物理防御力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン絶氷中、敵単体の被クリダメを8％アップ$"=Cast time: 0.34s.\n► Deal $3 P.DMG to one enemy.\n► Deal $4 P.DMG to the enemy.\n► Reduce the enemy's P.DEF by $6.\n\nIf Absolute Ice is active:\n► Deal $1 P.DMG to the enemy.\n► Deal $2 P.DMG to the enemy.\n► Reduce the enemy's P.DEF by $5.\n► Increase critical damage taken by the enemy by 8%.
+// mimi:sk=sk_1ad72fc02db6:2ddce7c4d8a6a2d9
+r:"^絶氷中、味方全体の物理攻撃力を(\d+)アップ絶氷中、味方全体の物理クリティカルを180アップ絶氷中、味方全体の物理攻撃クリティカル時のダメージを9％アップ味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを120アップ味方全体の物理攻撃クリティカル時のダメージを6％アップ絶氷中、自分のＨＰを(\d+)回復絶氷中、自分のＴＰを600回復$"=Cast time: 0.59s.\n► Increase all allies' P.ATK by $2, P.CRIT by 120 and physical critical damage by 6%.\n\nIf Absolute Ice is active:\n► Increase all allies' P.ATK by $1, P.CRIT by 180 and physical critical damage by 9%.\n► Restore $3 HP and 600 TP to self.
+// mimi:sk=sk_f07c8a6ac5d6:264eb8289ec77b70
+r:"^自分のＴＰ上昇を30アップ環境を絶氷にする敵味方の物理攻撃クリティカル時のダメージを10％アップ$"=► Increase self's TP Boost by 30.\n► Set the environment to Absolute Ice.\n► Increase physical critical damage by 10% for enemies and allies.
