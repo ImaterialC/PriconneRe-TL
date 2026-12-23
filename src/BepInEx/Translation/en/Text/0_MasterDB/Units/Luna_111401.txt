@@ -1,0 +1,96 @@
+// [mimi:managed] category=Units unit_id=111401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data,unit_profile
+
+// --- unit_data.comment ---
+// (global_master.db_20230330)
+【魔法】後衛で、死霊術でおともだちを作る可憐な少女。ルナがダメージを与える度に集まってくるおともだちを、各スキルで消費する。消費数に応じ強大な力を発揮する。=[Magic] A sweet little girl who uses necromancy from the rearguard in order to make Friends. Friends that Luna gathers when she deals damage are consumed by each skill. The great power she manifests is based on the number of Friends she consumes.
+
+// --- unit_profile.catch_copy ---
+// (global_master.db_20230330)
+おともだちを探す死霊術師の少女=A little necromancer girl who is searching for friends to go on her adventure
+
+// --- unit_profile.favorite ---
+// (global_master.db_20230330)
+「おともだち」を探すこと=looking for "friends"
+
+// --- unique_equipment_data.description ---
+ルナが常に抱いているおともだち。物言わぬ小さな友は今日もつぶらな瞳のままルナを見つめ続けている。=A friend Luna always holds close. Even today, her little silent friend keeps gazing at Luna with its round, bright eyes.
+
+// --- unit_comments.description ---
+// (global_master.db_20230330)
+ルナ、おともだちが欲しいんだ\nさみしいのは嫌いだもん=I want friends to go on my adventure. I hate being lonely.
+ルナ、優しい人好きだなー\nおにいさんは優しいね=I like kind people. You're kind, right, mister?
+パパとママはここにいるよ\nでも、喋ってくれないんだ\nさみしいなぁ…=Mother and Father are here with me. But they don't talk. It makes me feel lonely...
+おにいさんの手ってあったかい\nルナの手、冷たい？\nもっとぎゅってしたら、\nあったかくなるかな？=Your hand is so warm, mister. Is mine cold? If you hold it tighter, do you think it will warm up?
+ルナ、もっとおっきくなるよ\nお料理もできるようになるよ\nえへへ…ルナ、いいこ？=I'm gonna get bigger, you know. And when I do, I'll be able to cook. Hehehe... Am I a good kid?
+ルナね、サンドイッチ好きなんだ\nおにいさんは好き？=I like to eat sandwiches. Do you like them too, mister?
+ルナ、お外は好きじゃないんだ\nみんな、一人じゃなくて…\nルナだけ一人だから=I don't like going outside. Everyone else has somebody with them... Only I'm alone.
+おにいさんは何が好き？\nルナはお人形さんと、\nサンドイッチと…\nあと、おにいさん！=What do you like, mister? I like dolls, sandwiches, and... you!
+パパとママみたいになれたら、\nきっと楽しいと思うんだ\nだから待っててね、おにいさん=If we become like Mother and Father, I'm sure it will be lots of fun. So wait for me, mister.
+おにいさんはルナのこと好き？\nルナはおにいさんのこと好き！\nだから嫌いにならないでね=Do you like me, mister? Because I like you! So please don't hate me, okay?
+お誕生日だね！\nおにいさんが一番！\nふふっ、うれしいね！=It's your birthday, right? You're number one! Heehee, I'm so happy!
+お誕生日なの？　すごいすごい！\nルナ、お誕生日大好き！\nだからいっぱいお祝いしようね！=It's your birthday? Wow, wow! I love birthdays! So let's celebrate loads!
+
+// --- room_unit_comments.description ---
+// (global_master.db_20230330)
+ここ、好きだよ。\nみんな優しいから…=I like it here. Everyone is friendly and kind.
+おにいさん！\n今日は何して遊ぶの？=Hey, mister! What should we play today?
+あのね、\nお料理教えてほしい！=You know, I want you to teach me how to cook!
+なんかさみしいな=I'm feeling a bit lonely.
+知らない人怖いな=I'm scared of strangers.
+お部屋おっきいねー=This room is so big.
+ルナね…\nお昼寝したいかも=I think... I want to take a nap.
+あっ、おにいさんだ！=Ah, it's you!
+ふふっ！\nなんかまぶしいね！=Heehee. It's quite bright.
+ねーねー、\nルナとお出かけして！=Hey, hey! Take me out!
+おにいさんと、\n遊びたいなー！=Mister, I wanna play with you!
+ルナは元気だよ！\nいいこだもん！=I'm feeling great! I'm such a good kid!
+ルナ、お腹空いたな=I'm feeling hungry.
+今日は何しようかな=What should we do today?
+どこに行こうかな？=Where should we go?
+ルナと遊んでよ！=Play with me!
+ルナ、これ好きだな=I like this!
+かわいい！　好き！=This is so cute!
+なんかいい匂い！=This smells good!
+あったかいねー=It's so nice and warm.
+ふふっ\nおいしいね=Heehee. This is tasty.
+ルナ、\n眠くなっちゃう…=I'm starting to feel sleepy...
+
+// --- skill_data.name ---
+// (global_master.db_20230330)
+ファントムハウル=Phantom Howl
+
+// --- skill_data.description ---
+目の前の敵１キャラに魔法中ダメージを与える。【おともだち】がいる場合、最大５人まで【おともだち】を消費してダメージを増加させる。=Deals medium magic damage to the enemy directly ahead. If there are [Friends], consumes up to 5 of them to increase damage.
+
+// --- skill_data.name ---
+// (global_master.db_20230330)
+ソウルコンバージョン=Soul Conversion
+
+// --- skill_data.description ---
+最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復させる。【おともだち】（上限99）を１人増やす。=Deals medium magic damage to the ally with the highest HP and moderately restores their TP. Gains 1 [Friend] (up to 99).
+
+// --- skill_data.name ---
+// (global_master.db_20230330)
+消えぬ怨恨=Undying Resentment
+
+// --- skill_data.description ---
+目の前の敵１キャラに魔法中ダメージを与える。【おともだち】が２人以上いる場合、代わりに【おともだち】を２人消費して魔法大ダメージを与える。=Deals medium magic damage to the enemy directly ahead. If there are at least 2 [Friends], consumes 2 instead to deal heavy magic damage.
+
+// --- skill_data.name ---
+ソウルコンバージョン+=Soul Conversion+
+
+// --- skill_data.description ---
+最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復、魔法攻撃力を小アップ、魔法クリティカルを大アップさせる。自分のＴＰを小回復し、【おともだち】（上限99）を１人増やす。=Deals medium magic damage to the ally with the highest HP, moderately restores their TP, slightly increases their magic attack, and greatly increases their magic critical. Slightly restores own TP and gains 1 [Friend] (up to 99).
+
+// --- skill_data.name ---
+// (global_master.db_20230330)
+ルナのおともだちになってくれる？=Come On My Adventure
+
+// --- skill_data.description ---
+自分がダメージを与えるたびに、【おともだち】（上限99）が１人増える状態になる。=Whenever own attacks deal damage, gains 1 [Friend] (up to 99).
+最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復、魔法攻撃力を小アップさせる。【おともだち】（上限99）を１人増やす。=Deals medium magic damage to the ally with the highest HP, moderately restores their TP, and slightly increases their magic attack. Gains 1 [Friend] (up to 99).
+最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復、魔法攻撃力を中アップ、魔法クリティカルを大アップさせる。自分のＴＰを小回復し、【おともだち】（上限99）を１人増やす。=Deals medium magic damage to the ally with the highest HP, moderately restores their TP, moderately increases their magic attack, and greatly increases their magic critical. Slightly restores own TP and gains 1 [Friend] (up to 99).
+
+// --- skill_data.name ---
+// (global_master.db_20230330)
+おともだちになってくれる？+=Will You Join My Adventure?+
