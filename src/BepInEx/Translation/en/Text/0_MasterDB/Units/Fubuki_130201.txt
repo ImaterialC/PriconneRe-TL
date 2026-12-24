@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=130201 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_7d2a53d33164:f95f1b7ec69e948e
-r:"^自分の物理攻撃力を(\d+)アップ範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にするＨＰが最大の場合、敵単体に(\d+)の物理ダメージ$"=► Increase your P.ATK by $1.\n► Deal $2 P.DMG to enemies in range of the enemy in front.\n► Lower their P.DEF by $3.\n► Stun them for a certain period of time.\n\nIf your HP is full:\n► Deal an additional $4 P.DMG to the enemy with the lowest P.DEF.
-// mimi:sk=sk_e33332bef435:29db9b2d7371b997
-r:"^味方単体に【味方バリアー♡】を付与自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを150アップ自分の物理クリダメを7％アップ自分のＨＰを(\d+)回復自分のＴＰを80回復$"=Cast time: 1.05s.\n► Grant Ally Barrier♡ to the frontmost other ally.\n► Increase your P.ATK by $1, P.CRIT by 150, and physical critical damage by 7%.\n► Restore $2 of your HP and 80 of your TP.
-// mimi:sk=sk_5619e228634a:6e8f2f09b58dd682
-r:"^味方単体に【味方バリアー♡】を付与味方単体のＨＰを(\d+)回復自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを200アップ自分の物理クリダメを12％アップ自分のＨＰを(\d+)回復自分のＴＰを80回復ＨＰが最大の場合、自分のＴＰを300回復$"=Cast time: 1.05s.\n► Grant Ally Barrier♡ to the frontmost other ally.\n► Restore $1 HP to that ally.\n► Increase your P.ATK by $2, P.CRIT by 200, and physical critical damage by 12%.\n► Restore $3 of your HP and 80 of your TP.\n\nIf your HP is full:\n► Restore 300 of your TP instead.

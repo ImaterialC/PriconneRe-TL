@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=140201 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_f1f343c560f6:4a235164a047b9b6
-r:"^敵単体に(\d+)の魔法ダメージを２回与える敵単体の魔法防御力を(\d+)ダウン対象のチャームスローブが７個以上の場合、以下の効果が発動する敵単体の被クリダメを6％アップ味方全体のＨＰを与ダメージに応じて最大20％回復対象のチャームスローブが最大の場合、以下の効果が発動する敵単体のチャームスローブを３個消費する敵単体の与える物理・魔法ダメージを70％ダウン$"=► Deal $1 M.DMG to one enemy twice.\n► Reduce the enemy's M.DEF by $2.\n\nIf the target has at least 7 Charm Slobes:\n► Increase critical damage taken by the enemy by 6%.\n► Restore all allies' HP based on damage dealt, up to 20%.\n\nIf the target's Charm Slobes are at maximum:\n► Consume 3 Charm Slobes from the enemy.\n► Reduce physical and magic damage dealt by the enemy by 70%.
-// mimi:sk=sk_dd3947f78db9:9cccc13a4d059045
-r:"^敵単体に(\d+)の魔法ダメージを２回与える敵単体の魔法防御力を(\d+)ダウン敵単体のＴＰを75失わせる敵単体にチャームスローブを１個付与する対象のチャームスローブが７個以上の場合、以下の効果が発動する敵単体のＴＰを75失わせる自分のＴＰを150回復$"=Cast time: 0.59s.\n► Deal $1 M.DMG to one enemy twice.\n► Reduce the enemy's M.DEF by $2.\n► Reduce the enemy's TP by 75.\n► Grant the enemy 1 Charm Slobe.\n\nIf the target has at least 7 Charm Slobes:\n► Reduce the enemy's TP by 75.\n► Restore 150 TP to self.
-// mimi:sk=sk_2b2f4fb31f6a:326108df04ab7f52
-r:"^敵単体の魔法攻撃力を(\d+)ダウン敵単体のＴＰを50失わせる敵単体にチャームスローブを１個付与する対象のチャームスローブが７個以上の場合、以下の効果が発動する敵単体のＴＰを50失わせる自分の魔法攻撃力を(\d+)アップ味方全体のＴＰを100回復$"=Cast time: 0.59s.\n► Reduce one enemy's M.ATK by $1.\n► Reduce the enemy's TP by 50.\n► Grant the enemy 1 Charm Slobe.\n\nIf the target has at least 7 Charm Slobes:\n► Reduce the enemy's TP by 50.\n► Increase self's M.ATK by $2.\n► Restore 100 TP to all allies.

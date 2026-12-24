@@ -1,7 +1,0 @@
-// [mimi:managed] category=Units unit_id=180201 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_fb16d58d704b:ef468b2691590d22
-r:"^自分のＴＰを(\d+)回復自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを25アップ自分の魔法攻撃クリティカル時のダメージを5％アップ$"=Cast time: 0.59s.\n► Restore $1 TP to self.\n► Increase self's M.ATK by $2 and M.CRIT by 25.\n► Increase self's magic critical damage by 5%.
-// mimi:sk=sk_158cb4fd3a60:2e599f93203be734
-r:"^範囲内の敵に(\d+)の魔法ダメージ対象の味方の魔法攻撃力を(\d+)アップ$"=Cast time: 0.59s.\n► Deal $1 M.DMG to enemies in range.\n► Increase the target ally's M.ATK by $2.

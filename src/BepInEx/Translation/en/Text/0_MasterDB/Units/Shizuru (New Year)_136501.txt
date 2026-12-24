@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=136501 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_9139f6ebc419:a484d22bbfdd7af2
-r:"^敵単体に(\d+)の低い側の防御力で防御する物理ダメージ敵単体の物理・魔法防御力を(\d+)ダウン味方全体の物理・魔法攻撃力を(\d+)アップ味方全体のＨＰを(\d+)回復$"=► Deal $1 P.DMG to one enemy, using the lower of their P.DEF and M.DEF.\n► Reduce the enemy's P.DEF and M.DEF by $2.\n► Increase all allies' P.ATK and M.ATK by $3.\n► Restore $4 HP to all allies.
-// mimi:sk=sk_9134750ace71:b847eeb7141b982e
-r:"^敵単体に(\d+)の低い側の防御力で防御する物理ダメージ敵単体の物理・魔法防御力を(\d+)ダウン敵単体の物理・魔法攻撃力を(\d+)ダウン自分が物理・魔法攻撃力アップ状態の時、敵単体の被クリダメを10％アップ$"=Cast time: 1.05s.\n► Deal $1 P.DMG to one enemy, using the lower of their P.DEF and M.DEF.\n► Reduce the enemy's P.DEF and M.DEF by $2.\n► Reduce the enemy's P.ATK and M.ATK by $3.\n\nIf self has increased P.ATK and M.ATK:\n► Increase critical damage taken by the enemy by 10%.
-// mimi:sk=sk_2993d27b96c2:9a8ffa320869792b
-r:"^敵全体を挑発する自分の受ける行動不能を３回まで無効化する自分が物理攻撃力アップ状態の時、味方全体の物理攻撃力を(\d+)アップ自分が魔法攻撃力アップ状態の時、味方全体の魔法攻撃力を(\d+)アップ自分が物理・魔法攻撃力アップ状態の時、味方全体のＴＰを150回復$"=Cast time: 1.05s.\n► Taunt all enemies.\n► Nullify action disable on self up to 3 times.\n\nIf self has increased P.ATK:\n► Increase all allies' P.ATK by $1.\n\nIf self has increased M.ATK:\n► Increase all allies' M.ATK by $2.\n\nIf self has increased P.ATK and M.ATK:\n► Restore 150 TP to all allies.

@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=138001 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_454cb21de4fa:80c0a826b2a15f1f
-r:"^敵全体の物理防御力を(\d+)ダウン敵全体に最大200万の物理割合ダメージを与える味方全体のＨＰを30％回復冥海の加護が30以上の場合、味方全体の物理攻撃力を(\d+)アップ冥海の加護が60の場合、以下の効果が発動する冥海の加護を30消費する味方全体が与える物理ダメージを6％アップ味方全体の攻撃力・防御力ダウン効果を解除する$"=► Reduce all enemies' P.DEF by $1.\n► Deal up to 2000000 physical percentage damage to all enemies.\n► Restore 30% of all allies' HP.\n\nIf Undersea Blessing is at 30 or higher:\n► Increase all allies' P.ATK by $2.\n\nIf Undersea Blessing is at 60:\n► Consume 30 Undersea Blessing.\n► Increase physical damage dealt by all allies by 6%.\n► Remove ATK and DEF debuffs from all allies.
-// mimi:sk=sk_270a3aa8c5b2:974922f6ac75a8d2
-r:"^敵全体の物理防御力を(\d+)ダウン冥海の加護が30以上の場合、味方全体の物理・魔法防御力を(\d+)アップ敵がステータスダウン効果を受けるたびに自分に冥海の加護が１つ追加される状態にする$"=Cast time: 1.05s.\n► Reduce all enemies' P.DEF by $1.\n\nIf Undersea Blessing is at 30 or higher:\n► Increase all allies' P.DEF and M.DEF by $2.\n\n► Enter a state that grants self 1 Undersea Blessing whenever an enemy receives a stat debuff.
-// mimi:sk=sk_cf75ff7e00b9:fe94dc4b6b599758
-r:"^敵全体の物理・魔法攻撃力を(\d+)ダウン敵全体のＴＰ上昇を5ダウン敵全体のＴＰを75失わせる冥海の加護が30以上の場合、以下の効果が発動する味方全体の物理・魔法攻撃力を(\d+)アップ味方全体のＴＰ上昇を5アップ味方全体のＴＰを75回復$"=Cast time: 1.05s.\n► Reduce all enemies' P.ATK and M.ATK by $1.\n► Reduce all enemies' TP Boost by 5.\n► Reduce all enemies' TP by 75.\n\nIf Undersea Blessing is at 30 or higher:\n► Increase all allies' P.ATK and M.ATK by $2.\n► Increase all allies' TP Boost by 5.\n► Restore 75 TP to all allies.

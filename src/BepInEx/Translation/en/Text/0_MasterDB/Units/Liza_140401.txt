@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=140401 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_812887fd04b7:3da46f8c7e6b7ebb
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン(\d+)ダメージを与える呪い状態にする敵が呪い状態であり呪詛状態でない場合、毎秒ダメージが初期値(\d+)の30％ずつアップするダメージを与える呪詛状態にする対象の敵が呪い状態かつ呪詛状態の場合、敵単体に最大444万の物理割合ダメージを与える対象の敵が呪い状態かつ呪詛状態であり弱体効果が９種類以上の場合、敵単体が受ける物理ダメージを9％アップ$"=► Deal $1 P.DMG to enemies in range.\n► Reduce the P.DEF of enemies in range by $2.\n► Inflict Curse, dealing $3 damage.\n\nIf an enemy has Curse but no Hex:\n► Inflict Hex, dealing damage starting at $4 and increasing by 30% of the initial value each second.\n\nIf the target enemy has Curse and Hex:\n► Deal up to 4440000 physical percentage damage to the enemy.\n\nIf the target enemy has Curse, Hex and at least 9 types of debuffs:\n► Increase physical damage taken by the enemy by 9%.
-// mimi:sk=sk_eb3b6b1d90f8:b2e725326d65f049
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする敵が呪い状態の場合、以下の効果が発動する範囲内の敵の物理防御力を(\d+)ダウン$"=Cast time: 1.05s.\n► Deal $1 P.DMG to enemies in range.\n► Disable enemies in range for a time.\n\nIf enemies have Curse:\n► Reduce the P.DEF of enemies in range by $2.
-// mimi:sk=sk_c3cb80a98662:dd4ce32a2c1d495e
-r:"^範囲内の敵のＨＰ回復量を50％ダウン範囲内の敵の行動速度50％ダウン対象の敵が呪い状態の場合、以下の効果が発動する敵単体のＴＰを250失わせる自分のＴＰを250回復対象の敵が呪い状態かつ呪詛状態の場合、敵単体の被クリダメを8％アップ$"=Cast time: 1.05s.\n► Reduce HP recovery received by enemies in range by 50%.\n► Reduce the action speed of enemies in range by 50%.\n\nIf the target enemy has Curse:\n► Reduce the enemy's TP by 250.\n► Restore 250 TP to self.\n\nIf the target enemy has Curse and Hex:\n► Increase critical damage taken by the enemy by 8%.

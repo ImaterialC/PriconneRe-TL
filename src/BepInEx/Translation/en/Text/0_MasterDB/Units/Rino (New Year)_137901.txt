@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=137901 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_577c107672cc:231174f01b46a568
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを180アップ味方全体の魔法クリダメを8％アップ自分が魔法クリティカルアップ状態の時、味方全体が与える魔法ダメージを3％アップ$"=► Deal $1 M.DMG to enemies in range.\n► Deal $2 M.DMG to enemies in range.\n► Increase all allies' M.ATK by $3.\n► Increase all allies' M.CRIT by 180.\n► Increase all allies' magic critical damage by 8%.\n\nIf self has increased M.CRIT:\n► Increase magic damage dealt by all allies by 3%.
-// mimi:sk=sk_035ccac6cfda:05504151603f41c6
-r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリダメを6％アップ自分が魔法クリティカルアップ状態の時、以下の効果が発動する味方全体の魔法攻撃力を(\d+)アップ味方全体のＨＰを(\d+)回復毎秒ＴＰを10回復する$"=Cast time: 1.05s.\n► Increase all allies' M.ATK by $1.\n► Increase all allies' magic critical damage by 6%.\n\nIf self has increased M.CRIT:\n► Increase all allies' M.ATK by $2.\n► Restore $3 HP to all allies.\n► Restore 10 TP every second.
-// mimi:sk=sk_ae2f31dc166a:3a740f3cfa9c868e
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵の魔法攻撃力を(\d+)ダウン範囲内の敵を一定時間行動不能にする自分が魔法クリティカルアップ状態の時、範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.05s.\n► Deal $1 M.DMG to enemies in range.\n► Reduce the P.ATK of enemies in range by $2.\n► Reduce the M.ATK of enemies in range by $3.\n► Disable enemies in range for a time.\n\nIf self has increased M.CRIT:\n► Deal $4 M.DMG to enemies in range.

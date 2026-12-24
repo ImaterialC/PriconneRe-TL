@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=137601 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_5a2dc12125a1:939243c2a9cb2ca1
-r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン味方全体の魔法クリダメを5％アップ初使用時、味方全体のバフ強化を10アップ初使用時、味方全体にダメージブースト10％を付与（上限500000）４回目使用時、自分を進化超越状態にする$"=► Deal $1 M.DMG to one enemy.\n► Reduce the enemy's M.DEF by $2.\n► Increase all allies' magic critical damage by 5%.\n\nOn first use:\n► Increase all allies' Buff Strength by 10.\n► Grant all allies a 10% Damage Boost (up to 500000).\n\nOn fourth use:\n► Enter the Transcendent Evolution state.
-// mimi:sk=sk_5236a2966293:8166b4e428ec495d
-r:"^進化超越状態でない場合、敵単体に(\d+)の魔法ダメージを２回与える進化超越状態の場合、敵単体に魔法防御力を50無視する(\d+)の魔法ダメージを２回与える進化超越状態の場合、下記効果が２倍になる味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを90アップ$"=Cast time: 0.59s.\n\nIf self is outside the Transcendent Evolution state:\n► Deal $1 M.DMG to one enemy twice.\n\nIf self is in the Transcendent Evolution state:\n► Deal $2 M.DMG to one enemy twice, ignoring 50 M.DEF.\n\n► Increase all allies' M.ATK by $3.\n► Increase all allies' M.CRIT by 90.\n\nIf self is in the Transcendent Evolution state:\n► Double the above stat buffs.
-// mimi:sk=sk_d8a8bdf0356c:b8582daed214b8bc
-r:"^味方全体の残りＨＰの25％を消費味方全体の魔法攻撃力を(\d+)アップ味方全体が与える魔法ダメージを3％アップ自分のＴＰを180回復$"=Cast time: 0.59s.\n► Consume 25% of all allies' remaining HP.\n► Increase all allies' M.ATK by $1.\n► Increase magic damage dealt by all allies by 3%.\n► Restore 180 TP to self.

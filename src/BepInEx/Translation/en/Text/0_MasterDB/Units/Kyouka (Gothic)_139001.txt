@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=139001 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_6c99048d1faf:4832ad9f24d30264
-r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを6％アップ$"=► Deal $1 M.DMG to one enemy.\n► Deal $2 M.DMG to the enemy.\n► Reduce the enemy's P.ATK and M.ATK by $3.\n► Reduce the enemy's M.DEF by $4.\n► Increase critical damage taken by the enemy by 6%.
-// mimi:sk=sk_430863212fc4:820ad5d6ef3c4df5
-r:"^敵単体に(\d+)の魔法ダメージ敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分のＨＰが最大でない場合、呪いの鎖を１つ消費する自分のＨＰが最大でない場合、自分のＨＰを40％回復呪いの鎖がない場合、自分を混乱させる$"=Cast time: 1.05s.\n► Deal $1 M.DMG to one enemy.\n► Deal $2 M.DMG to the enemy.\n► Reduce the enemy's M.DEF by $3.\n\nIf self's HP is below maximum:\n► Consume 1 Cursed Chain.\n► Restore 40% of self's HP.\n\nIf self has no Cursed Chains:\n► Confuse self.
-// mimi:sk=sk_88f8513e4d1a:bb52eededf4353dc
-r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを150アップ味方全体の魔法クリダメを6％アップ味方全体の行動速度60％アップ味方全体のＴＰを100回復初使用時、以下の効果が発動する自分に呪いの鎖を３つ付与する自分のＨＰ回復量を40％ダウン$"=Cast time: 1.05s.\n► Increase all allies' M.ATK by $1.\n► Increase all allies' M.CRIT by 150.\n► Increase all allies' magic critical damage by 6%.\n► Increase all allies' action speed by 60%.\n► Restore 100 TP to all allies.\n\nOn first use:\n► Grant self 3 Cursed Chains.\n► Reduce self's HP recovery received by 40%.

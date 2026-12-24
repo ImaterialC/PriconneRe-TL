@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=131901 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_f14cc1669c96:592fafbf4e2468e1
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の行動速度50％ダウン$"=► Deal $1 M.DMG to enemies in range of the third enemy from the front.\n► Reduce their action speed by 50%.
-// mimi:sk=sk_c3b914cd877b:8879705494df8b6f
-r:"^氷の壁を生成する(\d+)ダメージ分の物理魔法無効バリアを展開する$"=Cast time: 1.05s.\n► Summon an ice wall behind the third enemy from the front. It disappears after a certain period of time.\n► Deploy a physical and magic nullification barrier that nullifies $1 damage for all allies.
-// mimi:sk=sk_09942751fdff:f1b52a7e7f68636c
-r:"^氷の壁を生成する範囲内の敵を一定時間行動不能にする味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=Cast time: 1.05s.\n► Summon an ice wall behind the third enemy from the front. It disappears after a certain period of time.\n► Freeze enemies in range of that enemy for a certain period of time.\n► Increase all allies' P.DEF by $1 and M.DEF by $2.\n► Deploy a physical and magic nullification barrier that nullifies $3 damage for all allies.

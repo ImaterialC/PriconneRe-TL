@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=139101 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_bcb8cb42b546:203fddd0c400b11f
-r:"^敵全体に(\d+)の魔法ダメージ敵全体の魔法防御力を(\d+)ダウン初使用時、味方全体のデバフ強化を10アップ４回目使用時、自分を千里真眼状態にする$"=► Deal $1 M.DMG to all enemies.\n► Reduce all enemies' M.DEF by $2.\n\nOn first use:\n► Increase all allies' Debuff Strength by 10.\n\nOn fourth use:\n► Enter the Thousand-Mile True Sight state.
-// mimi:sk=sk_3a62c3d4d28f:e92a134708350ef8
-r:"^千里真眼状態でない場合、敵単体に(\d+)の魔法ダメージ千里真眼状態の場合、敵単体に魔法防御力を50無視する(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の受ける魔法ダメージを8％アップ$"=Cast time: 1.05s.\n\nIf self is outside the Thousand-Mile True Sight state:\n► Deal $1 M.DMG to one enemy.\n\nIf self is in the Thousand-Mile True Sight state:\n► Deal $2 M.DMG to one enemy, ignoring 50 M.DEF.\n\n► Reduce the enemy's M.DEF by $3.\n► Increase magic damage taken by the enemy by 8%.
-// mimi:sk=sk_960f5f3831d5:6f31610894498aa0
-r:"^敵全体の物理・魔法攻撃力を(\d+)ダウン敵全体の与える物理・魔法ダメージを8％ダウン敵全体の被クリダメを8％アップ一定時間無敵状態になる千里真眼状態の場合、闇属性の味方を一定時間無敵状態にする自分のＴＰを180回復$"=Cast time: 1.05s.\n► Reduce all enemies' P.ATK and M.ATK by $1.\n► Reduce physical and magic damage dealt by all enemies by 8%.\n► Increase critical damage taken by all enemies by 8%.\n► Grant self invincibility for a time.\n\nIf self is in the Thousand-Mile True Sight state:\n► Grant Dark allies invincibility for a time.\n\n► Restore 180 TP to self.

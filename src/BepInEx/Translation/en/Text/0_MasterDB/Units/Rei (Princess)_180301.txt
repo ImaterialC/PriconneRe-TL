@@ -1,7 +1,0 @@
-// [mimi:managed] category=Units unit_id=180301 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_5090e9751889:dd3e75d704561d34
-r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを50アップ自分の物理攻撃クリティカル時のダメージを8％アップ$"=Cast time: 0.415s.\n► Increase self's P.ATK by $1 and P.CRIT by 50.\n► Increase self's physical critical damage by 8%.
-// mimi:sk=sk_f754d02f4922:46891bdb3e030d64
-r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを80アップ自分の物理攻撃クリティカル時のダメージを8％アップ自分のＴＰを70回復$"=Cast time: 0.415s.\n► Increase self's P.ATK by $1 and P.CRIT by 80.\n► Increase self's physical critical damage by 8%.\n► Restore 70 TP to self.

@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=140001 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_d0f166762328:a0dd16d46d0af861
-r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリダメを8％アップ敵全体に(\d+)の魔法ダメージ$"=► Increase all allies' M.ATK by $1.\n► Increase all allies' magic critical damage by 8%.\n► Deal $2 M.DMG to all enemies.
-// mimi:sk=sk_e50efd1f4620:5f65ba4fbf8f71f5
-r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の物理・魔法防御力を(\d+)アップ敵全体に(\d+)の魔法ダメージ初使用時、以下の効果が発動する敵全体の魔法防御力を(\d+)ダウン敵全体の被クリダメを5％アップ$"=Cast time: 0.59s.\n► Increase all allies' M.ATK by $1.\n► Increase all allies' P.DEF and M.DEF by $2.\n► Deal $3 M.DMG to all enemies.\n\nOn first use:\n► Reduce all enemies' M.DEF by $4.\n► Increase critical damage taken by all enemies by 5%.
-// mimi:sk=sk_ffc314400e04:3ac711a99681beb9
-r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを80アップ味方全体の魔法クリダメを4％アップ味方全体のＨＰを(\d+)回復味方全体のＴＰを100回復初使用時、以下の効果が発動する味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ味方全体の魔法クリダメを4％アップ範囲内の味方の受ける魔法攻撃力、物理・魔法防御力ダウンを無効化する$"=Cast time: 0.59s.\n► Increase all allies' M.ATK by $1.\n► Increase all allies' M.CRIT by 80.\n► Increase all allies' magic critical damage by 4%.\n► Restore $2 HP and 100 TP to all allies.\n\nOn first use:\n► Increase all allies' M.ATK by $3.\n► Increase all allies' M.CRIT by 100 and magic critical damage by 4%.\n► Grant allies in range immunity to M.ATK, P.DEF and M.DEF debuffs.

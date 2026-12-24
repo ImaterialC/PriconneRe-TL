@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=180501 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_c414d7ce16c8:88821b48b109d535
-r:"^毎秒ＨＰを(\d+)回復するフィールドを展開するＴＰ上昇を5アップさせるフィールドを展開する味方全体の物理・魔法攻撃クリティカル時のダメージを16％アップ敵全体の物理・魔法防御力を(\d+)ダウン$"=► Deploy a field that restores $1 HP every second.\n► Deploy a field that increases TP Boost by 5.\n► Increase all allies' physical and magic critical damage by 16%.\n► Reduce all enemies' P.DEF and M.DEF by $2.
-// mimi:sk=sk_58cb50536989:28cb528875ab28cc
-r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体のＴＰを40回復$"=Cast time: 0.66s.\n► Increase all allies' P.ATK by $1 and M.ATK by $2.\n► Restore 40 TP to all allies.
-// mimi:sk=sk_2b2f90b8ddee:c37eb26159d875b5
-r:"^味方全体のＨＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体の魔法クリティカルを100アップ味方全体の物理・魔法攻撃クリティカル時のダメージを5％アップ$"=Cast time: 0.66s.\n► Restore $1 HP to all allies.\n► Increase all allies' P.ATK by $2 and M.ATK by $3.\n► Increase all allies' P.CRIT and M.CRIT by 100.\n► Increase all allies' physical and magic critical damage by 5%.

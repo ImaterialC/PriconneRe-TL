@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=139201 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_44af7a627b61:38669bf418d624aa
-r:"^ボコのＨＰを(\d+)回復ボコを召喚する範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方のＨＰを(\d+)回復敵単体の物理防御力を(\d+)ダウン$"=► Restore $1 HP to Boko.\n► Summon Boko.\n► Increase the P.ATK of allies in range by $2.\n► Increase the P.CRIT of allies in range by 100.\n► Restore $3 HP to allies in range.\n► Reduce one enemy's P.DEF by $4.
-// mimi:sk=sk_c6496969d398:8a8f03c7f775a334
-r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方のＨＰを(\d+)回復範囲内の味方のＴＰを90回復一定時間すべての物理攻撃を回避する$"=Cast time: 1.05s.\n► Increase the P.ATK of allies in range by $1.\n► Increase the P.CRIT of allies in range by 100.\n► Restore $2 HP and 90 TP to allies in range.\n► Evade all physical attacks for a time.
-// mimi:sk=sk_00afd9ab1f3d:3f79facfe7140c1b
-r:"^範囲内の味方の物理・魔法防御力を(\d+)アップ範囲内の味方のＨＰを(\d+)回復ボコのＨＰを(\d+)回復ボコを召喚する$"=Cast time: 1.05s.\n► Increase the P.DEF and M.DEF of allies in range by $1.\n► Restore $2 HP to allies in range.\n► Restore $3 HP to Boko.\n► Summon Boko.

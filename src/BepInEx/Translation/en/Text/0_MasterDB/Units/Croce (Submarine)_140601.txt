@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=140601 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_69cc9d0b3a5f:81b3339e3f777d42
-r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリダメを9％アップ敵全体に(\d+)の物理ダメージを２回与える敵全体の物理防御力を(\d+)ダウン$"=► Increase self's P.ATK by $1 and physical critical damage by 9%.\n► Deal $2 P.DMG to all enemies twice.\n► Reduce all enemies' P.DEF by $3.
-// mimi:sk=sk_da1b6824bf17:5b5423e31272a666
-r:"^敵全体に(\d+)の物理ダメージを２回与える敵全体の物理防御力を(\d+)ダウン水陸可変ブースターが33個以上の場合、以下の効果が発動する水陸可変ブースターを33個消費する自分のＴＰを1000回復$"=Cast time: 1.05s.\n► Deal $1 P.DMG to all enemies twice.\n► Reduce all enemies' P.DEF by $2.\n\nIf self has at least 33 Amphibious Boosters:\n► Consume 33 Amphibious Boosters.\n► Restore 1000 TP to self.
-// mimi:sk=sk_de9aa0f01178:2c8d0fc2eb5e09a8
-r:"^自分の物理攻撃力を(\d+)アップ自分の与える物理ダメージを9％アップ水陸可変ブースターが33個以上の場合、以下の効果が発動する水陸可変ブースターを33個消費する自分のＴＰを1000回復初回発動時、以下の効果が発動する敵単体がステータスダウン効果を受けるたびに自分に水陸可変ブースターが付与される状態になる自分がステータスアップ効果を受けるたびに自分に水陸可変ブースターが付与される状態になる$"=Cast time: 1.05s.\n► Increase self's P.ATK by $1 and physical damage dealt by 9%.\n\nIf self has at least 33 Amphibious Boosters:\n► Consume 33 Amphibious Boosters.\n► Restore 1000 TP to self.\n\nOn first activation:\n► Enter a state that grants self an Amphibious Booster whenever one enemy receives a stat debuff.\n► Enter a state that grants self an Amphibious Booster whenever self receives a stat buff.

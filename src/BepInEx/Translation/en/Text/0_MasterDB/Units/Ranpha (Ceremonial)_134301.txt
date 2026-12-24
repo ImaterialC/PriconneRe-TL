@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=134301 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_f1ec939f53ab:b19070c3eb14e42d
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to enemies in range of the enemy with the lowest M.DEF. Damage decreases with the number of enemies hit.\n► Lower their M.DEF by $2.\n► Deal an additional $3 M.DMG to them.
-// mimi:sk=sk_2f67eab73184:9a4530c52c2ebf8a
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法攻撃力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の被クリダメを6％アップ範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.05s.\n► Deal $1 M.DMG to enemies in range of the enemy with the lowest M.DEF. Damage decreases with the number of enemies hit.\n► Lower their M.ATK by $2 and M.DEF by $3.\n► Increase their damage taken from critical hits by 6%.\n► Deal an additional $4 M.DMG to them.
-// mimi:sk=sk_8cc3ad486b16:45f01740096e27ed
-r:"^味方全体の魔法防御力を(\d+)アップ範囲内の味方の魔法攻撃力を(\d+)アップ(\d+)ダメージ分の魔法無効バリアを展開する$"=Cast time: 1.05s.\n► Increase all allies' M.DEF by $1.\n► Increase the M.ATK of allies in range by $2 and deploy a magic nullification barrier that nullifies $3 damage for them. Both effects grow stronger with the M.ATK of the closest other ally, up to 2 times.

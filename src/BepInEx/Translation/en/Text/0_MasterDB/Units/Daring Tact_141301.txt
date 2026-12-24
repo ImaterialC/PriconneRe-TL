@@ -1,9 +1,0 @@
-// [mimi:managed] category=Units unit_id=141301 tables=skill_effects
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_e334d97c47c6:cca28afe93e56ffb
-r:"^範囲内の敵に(\d+)の物理ダメージを２回与える範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の被クリダメを3％アップ敵単体に(\d+)の物理ダメージ$"=► Deal $1 P.DMG to enemies in range twice.\n► Reduce the P.DEF of enemies in range by $2.\n► Increase critical damage taken by enemies in range by 3%.\n► Deal $3 P.DMG to one enemy.
-// mimi:sk=sk_341b7cf521e0:034451b4fece6777
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ自分のＴＰを30回復自分のスタミナを最大９消費する$"=Cast time: 1.05s.\n► Deal $1 P.DMG to enemies in range.\n► Reduce the P.DEF of enemies in range by $2.\n► Increase self's P.ATK by $3.\n► Restore 30 TP to self.\n► Consume up to 9 Stamina from self.
-// mimi:sk=sk_11884032906a:66cdb99751ef18d4
-r:"^自分が物理攻撃力アップ状態の場合、以下の効果が発動する自分の物理攻撃力を(\d+)アップ自分のスタミナを３回復する自分が魔法攻撃力アップ状態の場合、以下の効果が発動する自分の物理攻撃力を(\d+)アップ自分のスタミナを３回復する自分が物理・魔法攻撃力アップ状態の場合、以下の効果が発動する自分のスタミナを９回復する味方全体のＨＰを(\d+)回復初回発動時、以下の効果が発動する自分のスタミナを99回復する自分の物理・魔法防御力を(\d+)アップ自分の行動速度100％加算$"=Cast time: 1.05s.\n\nIf self has increased P.ATK:\n► Increase self's P.ATK by $1.\n► Restore 3 Stamina to self.\n\nIf self has increased M.ATK:\n► Increase self's P.ATK by $2.\n► Restore 3 Stamina to self.\n\nIf self has increased P.ATK and M.ATK:\n► Restore 9 Stamina to self.\n\n► Restore $3 HP to all allies.\n\nOn first activation:\n► Restore 99 Stamina to self.\n► Increase self's P.DEF and M.DEF by $4.\n► Add 100% to self's action speed.
