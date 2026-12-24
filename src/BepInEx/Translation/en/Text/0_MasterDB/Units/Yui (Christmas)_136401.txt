@@ -1,0 +1,34 @@
+// [mimi:managed] category=Units unit_id=136401 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ユイ（クリスマス）=Yui (Christmas)
+
+// --- unique_equipment_data.equipment_name ---
+ルミナリィハート=Luminary Heart
+
+// --- unique_equipment_data.description ---
+ユイが聖夜に持つ、勝負服とお揃いの杖。持つと、誰にも話せない恋心の奥深くの欲望まで見つめて少しだけ素直になれる…かもしれない。=A staff Yui carries on Christmas Eve, matching her special outfit. Holding it may help her look into the depths of her unspoken love and secret desires, and become just a little more honest...
+
+// --- skill_data.name ---
+ルミナリィギフト=Luminary Gift
+ハートフルスター=Heartful Star
+ホワイトプロミス=White Promise
+ハートフルスター+=Heartful Star+
+ブレッシングスノー=Blessing Snow
+ブレッシングスノー+=Blessing Snow+
+
+// --- skill_data.description ---
+目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を中ダウンさせる。味方全体のＨＰを中回復し、物理無効バリアを展開する。【聖夜の愛慕】の数に応じて、バリアの無効ダメージ量が増加する。【聖夜の愛慕】が最大の場合、さらに味方全体に物理・魔法ダメージカット効果を付与し、魔法クリティカルダメージを小アップさせる。=Deals massive Magic damage to 1 enemy in front and moderately reduces their Magic Defense. Moderately restores all allies' HP and deploys a Physical damage nullifying barrier. The barrier's nullified damage amount increases based on [Christmas Affection] stacks. If [Christmas Affection] is at max, also grants all allies Physical and Magic damage reduction and slightly boosts their Magic Critical damage.
+【挑発】味方全体に継続ＨＰ回復状態を付与、物理・魔法防御力を中アップさせ、自分が敵全体を挑発する。【聖夜の愛慕】の数に応じて、物理・魔法防御力のアップ量が増加する。【聖夜の愛慕】が最大の場合、さらに味方全体に継続ＴＰ回復状態を付与する。初回発動時、自分がステータスアップ効果を受けるたびに【聖夜の愛慕】（上限40）が１個付与される状態になる。=[Taunt] Grants all allies continuous HP recovery, moderately boosts their Physical and Magic Defense, and taunts all enemies. The boosts to Physical and Magic Defense increase based on [Christmas Affection] stacks. If [Christmas Affection] is at max, also grants all allies continuous TP recovery. On first activation, makes self gain 1 [Christmas Affection] stack (max 40) each time self receives a stat boost.
+目の前の敵１キャラの魔法防御力を小ダウン、物理攻撃力を大ダウンさせ、味方全体の魔法攻撃力を大アップ、物理・魔法防御力を小アップさせる。【聖夜の愛慕】の数に応じて、魔法攻撃力と物理・魔法防御力のアップ量が増加する。【聖夜の愛慕】が最大の場合、さらに味方全体に魔法無効バリアを展開する。=Slightly reduces 1 enemy's Magic Defense and greatly reduces their Physical Attack. Greatly boosts all allies' Magic Attack and slightly boosts their Physical and Magic Defense. The boosts to Magic Attack, Physical Defense, and Magic Defense increase based on [Christmas Affection] stacks. If [Christmas Affection] is at max, also grants all allies a Magic damage nullifying barrier.
+【挑発】味方全体に継続ＨＰ回復状態を付与、物理・魔法防御力を中アップさせ、自分が敵全体を挑発する。【聖夜の愛慕】の数に応じて、物理・魔法防御力のアップ量が増加する。【聖夜の愛慕】が最大の場合、さらに味方全体の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせ、継続ＴＰ回復状態を付与する。初回発動時、自分がステータスアップ効果を受けるたびに【聖夜の愛慕】（上限40）が１個付与される状態になる。=[Taunt] Grants all allies continuous HP recovery, moderately boosts their Physical and Magic Defense, and taunts all enemies. The boosts to Physical and Magic Defense increase based on [Christmas Affection] stacks. If [Christmas Affection] is at max, also greatly boosts all allies' Magic Attack, slightly boosts their Magic Critical damage, and grants them continuous TP recovery. On first activation, makes self gain 1 [Christmas Affection] stack (max 40) each time self receives a stat boost.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_f1cb3203aa8b:ce3c75cfef9f939f
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン味方全体のＨＰを(\d+)回復(\d+)ダメージ分の物理無効バリアを展開する聖夜の愛慕が最大の場合、以下の効果が発動する味方全体が受ける物理ダメージを15％カット味方全体が受ける魔法ダメージを15％カット味方全体の魔法クリダメを9％アップ$"=► Deals $1 M.DMG to one enemy directly in front.\n► Reduces that enemy's Magic Defense by $2 for 18s.\n► Restores $3 HP to all allies.\n► Grants all allies a physical damage nullifying barrier with a capacity of $4.\n\nIf Holy Night's Affection is at maximum:\n► Reduces physical damage taken by all allies by 15% for 18s.\n► Reduces magic damage taken by all allies by 15% for 18s.\n► Boosts all allies' Magic Critical Damage by 9% for 18s.
+// mimi:sk=sk_e61b2721e491:cc5ad2695bea65bd
+r:"^毎秒ＨＰを(\d+)回復する味方全体の物理・魔法防御力を(\d+)アップ敵全体を挑発する聖夜の愛慕が最大の場合、毎秒ＴＰを10回復する初回発動時、ステータスアップ効果を受けるたびに自分に聖夜の愛慕を付与する状態になる$"=Cast time: 1.05s.\n► Restores $1 HP to all allies every second for 12.5s.\n► Boosts all allies' Physical Defense and Magic Defense by $2 for 12s.\n► Taunts all enemies for 12s.\n\nIf Holy Night's Affection is at maximum:\n► Restores 10 TP to all allies every second for 12.5s.\n\nWhen first activated:\n► Grants self the effect to gain 1 Holy Night's Affection whenever self receives a stat boost, up to 40 stacks.
+// mimi:sk=sk_d06b489b66e0:eb91a09607e270eb
+r:"^敵単体の魔法防御力を(\d+)ダウン敵単体の物理攻撃力を(\d+)ダウン味方全体の魔法攻撃力を(\d+)アップ味方全体の物理・魔法防御力を(\d+)アップ聖夜の愛慕が最大の場合、(\d+)ダメージ分の魔法無効バリアを展開する$"=Cast time: 1.05s.\n► Reduces one enemy's Magic Defense by $1 and Physical Attack by $2 for 12s.\n► Boosts all allies' Magic Attack by $3 and Physical Defense and Magic Defense by $4 for 12s.\n\nIf Holy Night's Affection is at maximum:\n► Grants all allies a magic damage nullifying barrier with a capacity of $5 for 12s.
+// mimi:sk=sk_679a090d1be3:224cc0f8f99d02df
+r:"^毎秒ＨＰを(\d+)回復する味方全体の物理・魔法防御力を(\d+)アップ敵全体を挑発する聖夜の愛慕が最大の場合、以下の効果が発動する味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリダメを4％アップ毎秒ＴＰを10回復する初回発動時、ステータスアップ効果を受けるたびに自分に聖夜の愛慕を付与する状態になる$"=Cast time: 1.05s.\n► Restores $1 HP to all allies every second for 12.5s.\n► Boosts all allies' Physical Defense and Magic Defense by $2 for 12s.\n► Taunts all enemies for 12s.\n\nIf Holy Night's Affection is at maximum:\n► Boosts all allies' Magic Attack by $3 and Magic Critical Damage by 4% for 12s.\n► Restores 10 TP to all allies every second for 12.5s.\n\nWhen first activated:\n► Grants self the effect to gain 1 Holy Night's Affection whenever self receives a stat boost, up to 40 stacks.

@@ -1,0 +1,31 @@
+// [mimi:managed] category=Units unit_id=123201 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+アヤネ（エクスプローラー）=Ayane (Explorer)
+
+// --- unit_data.comment ---
+【物理】前衛で、相棒と困難を越え猛進するアヤネ隊員。群る敵を二つの範囲攻撃で一気に捉え、周囲の味方の物理攻撃力とクリティカルアップで冒険を阻む壁を打ち崩す。=[Physical] An Ayane squad member who charges ahead with her partner, overcoming hardships from the front line. She catches groups of enemies with two area attacks and breaks through obstacles on the adventure by boosting nearby allies' Physical Attack and Critical.
+
+// --- unique_equipment_data.equipment_name ---
+クマクマサファリドレス=Bear Bear Safari Dress
+
+// --- skill_data.name ---
+ぷうきちアドベンチャー=Puukichi Adventure
+ぷうきちチョッピング=Puukichi Chopping
+ぷうきちエンブレイス=Puukichi Embrace
+ぷうきちチョッピング+=Puukichi Chopping+
+ブレイブフルジャーニー=Braveful Journey
+ブレイブフルジャーニー+=Braveful Journey+
+
+// --- skill_data.description ---
+前方範囲内の敵に物理特大ダメージを与え、自分を中心とした範囲内の味方の物理攻撃力を特大アップさせる。=Deals massive Physical damage to enemies in front and greatly increases the Physical Attack of allies within range centered on the user.
+自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルを大アップさせる。=Greatly increases the Physical Attack and Physical Critical of allies within range centered on the user.
+前方範囲内の敵に物理大ダメージを与え、自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。=Deals heavy Physical damage to enemies in front and greatly increases the Physical Attack and Physical Critical of allies within range centered on the user.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8776385ff2ed:30e19a641d76ce59
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ$"=► Deals $1 P.DMG to enemies within 700 range and a radius of 1.\n► Boosts allies' P.ATK by $2 for 18s within 150 range and a radius of 2.
+// mimi:sk=sk_47b7b4b239af:c4db5003aa093758
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを80アップ$"=Cast time: 0.59s.\n► Boosts allies' P.ATK by $1 and P.CRIT by 80 for 180s within 150 range and a radius of 2.
+// mimi:sk=sk_530df7494fd5:d1a2d5acef2d5059
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを120アップ$"=Cast time: 0.75s.\n► Deals $1 P.DMG to enemies within 700 range and a radius of 1.\n► Boosts allies' P.ATK by $2 and P.CRIT by 120 for 12s within 150 range and a radius of 2.

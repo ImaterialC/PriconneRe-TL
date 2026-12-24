@@ -1,0 +1,44 @@
+// [mimi:managed] category=Units unit_id=135101 tables=skill_data,unique_equipment_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+シェフィ（サマー）=Sheffy (Summer)
+
+// --- unit_data.comment ---
+【物理】前衛で盛夏の白波を華麗に乗りこなす氷竜少女。敵全体を挑発し、被弾で溜まる【ぐずぐず】をＵＢで発散することで周囲に攻撃支援と天真爛漫な笑顔を振りまく。=[Physical] An ice dragon girl who rides the midsummer waves with flair from the front line. She taunts all enemies, then vents the [Fussy] she builds when hit with her Union Burst, supporting nearby allies' attacks and spreading her innocent, carefree smile.
+
+// --- unique_equipment_data.equipment_name ---
+サマードラゴン・フロート=Summer Dragon Float
+
+// --- unique_equipment_data.description ---
+ゼーンに少し似ているという理由でシェフィが選んだフロート。部屋に飾っていると、兄といるような安心感でリラックスできるという。=Sheffy chose this float because it looks a little like Zane. She keeps it in her room, where it helps her relax with the comforting feeling of being with her big brother.
+
+// --- unit_comments.description ---
+前はちょっと恥ずかしかったけど\n今はこの水着、気に入ってるの\n私も成長したのかしら。あ、その\n精神的に、っていう意味よ…？=I used to feel a little embarrassed, but now I like this swimsuit. Maybe I've grown up, too. Oh, I mean emotionally... right?
+
+// --- skill_data.name ---
+夏舞・騎遊氷竜=Summer Dance: Ice Dragon Ride
+氷菓=Ice Treat
+汐沓=Tidal Boots
+氷菓+=Ice Treat+
+絶対に赤ちゃん化しない！=I'll Never Turn Into a Baby!
+アイスクリームぐずり味=Ice Cream: Fussy Flavor
+アイスクリームぐずり味+=Ice Cream: Fussy Flavor+
+
+// --- skill_data.description ---
+目の前の敵１キャラの物理防御力を小ダウンさせ、物理大ダメージを与える。自分のＨＰを中回復する。【ぐずぐず】が４個以上の場合、【ぐずぐず】を４個消費し、さらに自分を中心とした範囲内の味方の物理攻撃力を特大アップさせ、ダメージが増加し、追加で目の前の敵１キャラに物理特大ダメージを与える。【ぐずぐず】を４個消費した場合、ダメージは物理防御力を一定値無視し、必ずクリティカルする。=Deals massive Physical damage to 1 enemy in front and slightly reduces their Physical Defense. Restores a medium amount of own HP. If [Fussy] stacks are 4 or more, consumes 4 [Fussy] stacks, greatly boosts the Physical Attack of nearby allies, and increases damage, then deals extra massive Physical damage to 1 enemy in front. When 4 [Fussy] stacks are consumed, this damage ignores a fixed amount of Physical Defense and always critically hits.
+目の前の敵１キャラに物理大ダメージを与え、物理・魔法攻撃力を大ダウン、物理防御力を小ダウンさせる。自分を中心とした範囲内の味方の物理攻撃力を大アップさせる。=Deals massive Physical damage to 1 enemy in front, greatly reduces their Physical and Magic Attack, and slightly reduces their Physical Defense. Greatly boosts the Physical Attack of nearby allies.
+【挑発】敵全体を挑発し、自分に物理・魔法ダメージカット効果を付与する。自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理・魔法防御力を中アップ、ＨＰとＴＰを小回復させるフィールドを展開する。=[Taunt] Taunts all enemies and grants own Physical and Magic damage reduction. Creates a field centered on self that greatly boosts nearby allies' Physical Attack, moderately boosts their Physical and Magic Defense, and slightly restores their HP and TP.
+目の前の敵１キャラに物理大ダメージを与え、物理・魔法攻撃力を大ダウン、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。自分を中心とした範囲内の味方の物理攻撃力を特大アップさせる。=Deals massive Physical damage to 1 enemy in front, greatly reduces their Physical and Magic Attack, slightly reduces their Physical Defense, and slightly increases the critical damage they take. Greatly boosts the Physical Attack of nearby allies.
+敵から攻撃を受けた時に発動し、自分に【ぐずぐず】（上限８）を１個付与する。=Activates when hit by an enemy attack, granting self 1 [Fussy] stack (max 8).
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_bd925871ce07:6df3915c71948709
+r:"^敵単体の物理防御力を(\d+)ダウンぐずぐずが４個未満の場合、敵単体に(\d+)の物理ダメージ自分のＨＰを(\d+)回復ぐずぐずが４個以上の場合、以下の効果が発動するぐずぐずを４個消費する範囲内の味方の物理攻撃力を(\d+)アップ敵単体に物理防御力を50無視する(\d+)の物理ダメージを２回与える$"=Cast time: 1.05s.\n► Reduces 1 enemy's P.DEF by $1 for 18s.\n\nIf [Fussy] stacks are fewer than 4:\n► Deals $2 P.DMG to 1 enemy.\n► Restores own HP by $3.\n\nIf [Fussy] stacks are 4 or more:\n► Consumes 4 [Fussy] stacks.\n► Boosts nearby allies' P.ATK by $4 for 18s (range: 370, AoE range: 2).\n► Deals $5 P.DMG to 1 enemy twice, ignoring 50 P.DEF. The damage always critically hits.
+// mimi:sk=sk_4db5e274ee4c:96dddfcc7248625a
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Deals $1 P.DMG to 1 enemy in front.\n► Reduces that enemy's P.ATK and M.ATK by $2 for 12s.\n► Reduces that enemy's P.DEF by $3 for 12s.\n► Boosts nearby allies' P.ATK by $4 for 12s (range: 370, AoE range: 2).
+// mimi:sk=sk_47d8cd73103a:7da1a498ca7da767
+r:"^敵全体を挑発する自分が受ける物理ダメージを15％カット自分が受ける魔法ダメージを15％カット物理攻撃力を(\d+)アップさせるフィールドを展開する物理防御力を(\d+)アップさせるフィールドを展開する魔法防御力を(\d+)アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する毎秒ＴＰを10回復するフィールドを展開する$"=Cast time: 1.05s.\n► Taunts all enemies for 18s.\n► Reduces own P.DMG taken by 15% and M.DMG taken by 15% for 18s.\n► Creates a field for 18s (radius: 480) that boosts allies' P.ATK by $1, P.DEF by $2, and M.DEF by $3.\n► The field restores allies' HP by $4 every second and restores 10 TP every second.
+// mimi:sk=sk_474a661562fa:caac79512967c2c0
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン敵単体の被クリダメを3％アップ範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Deals $1 P.DMG to 1 enemy in front.\n► Reduces that enemy's P.ATK and M.ATK by $2 for 12s.\n► Reduces that enemy's P.DEF by $3 for 12s.\n► Increases that enemy's critical damage taken by 3% for 12s.\n► Boosts nearby allies' P.ATK by $4 for 12s (range: 370, AoE range: 2).
+// mimi:sk=sk_ebafc8038c70:c18c86acd3a4ff18
+r:"^攻撃を受けた時、自分にぐずぐずを１個付与する$"=Cast time: 1.05s.\n► When hit by an attack, grants self 1 [Fussy] stack (max 8) for 180s.

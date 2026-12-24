@@ -1,0 +1,47 @@
+// [mimi:managed] category=Units unit_id=137101 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+ニノン（サマー）=Ninon (Summer)
+
+// --- unit_data.comment ---
+【魔法】中衛で陽光の下、煌く水面を共に駆けるシノビ。【水遁の印】を自らの攻撃力へと変え、束縛フィールドと水遁の術で最も遠い敵とその周囲に速やかな天誅を下す。=[Magic] A shinobi who races across the sparkling water with the Shogun from the midline under the summer sun. She turns her [Water Style Seals] into her own attack power, then swiftly metes out divine punishment to the farthest enemy and those around them with a binding field and Water Style techniques.
+
+// --- unique_equipment_data.equipment_name ---
+常夏忍法・水着の術=Endless Summer Shinobi Art: Swimsuit Technique
+
+// --- unique_equipment_data.description ---
+海辺では忍び装束より水着のほうが忍べるというニンジャ理論に基づく一着。リボンの結び目にはクナイが仕込んであり有事にも対応できる。=A swimsuit based on the ninja theory that one can hide better at the beach in a swimsuit than in shinobi garb. A kunai is concealed in the ribbon knot, so it is ready for emergencies.
+
+// --- unit_comments.description ---
+水遊びの後は冷えないように\nお気をつけデスよ？　風邪は\nマンビョーの元デス。そうだ、\nこの後サウナで温まりまショウ♪=Be careful not to get chilled after playing in the water, Shogun! A cold is the root of a thousand ailments. Oh, let's warm up in the sauna afterward!♪
+
+// --- room_unit_comments.description ---
+日差しに注意デスよ\nネッチューショーに\n日焼け、どっちも\n大変デスからね！=Watch out for the sun! Heatstroke and sunburn are both troublesome!
+この子たちにも\n手伝ってもらって\n新しい忍法を開発\nしてみまショウ♪=Let's have these little ones help us develop a new shinobi technique!♪
+むむっ、ここまで\n潮の香りが漂って\nきた気がしマス！=Hmm! I feel like the scent of the sea has drifted all the way here!
+海に入った後は\n体を温めねば\nやはりサウナも\n必要デスね！=After going into the sea, I must warm up... A sauna is a must, too!
+『BUSHIDO』の\n最新刊が待ち遠しい\nデス…マイゾーキン\n特集、読みたいデス=I can't wait for the latest volume of 'BUSHIDO'... I want to read the feature on secret treasures.
+
+// --- skill_data.name ---
+常夏忍法・ノウリョウ背水之陣=Endless Summer Shinobi Art: Summer Strategy of the Desperate
+常夏忍法・まきびし貝の術=Endless Summer Shinobi Art: Clam Caltrop Technique
+常夏忍法・水遁印ムスビ=Endless Summer Shinobi Art: Water Style Seal Knot
+常夏忍法・まきびし貝の術+=Endless Summer Shinobi Art: Clam Caltrop Technique+
+トトノイサウナの極み=The Ultimate Sauna Experience
+トトノイサウナの極み+=The Ultimate Sauna Experience+
+
+// --- skill_data.description ---
+前方の最も遠い敵に魔法特大ダメージを与える。【水遁の印】付与中、【水遁の印】を１個消費し、さらに自分の魔法攻撃力を大アップし、追加で前方の最も遠い敵を中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。=Deals massive magic damage to the farthest enemy in front. While Water Style Seals are active, consumes 1 Water Style Seal to greatly boost own Magic Attack and additionally deal large magic damage to enemies in an area centered on the farthest enemy in front, slightly reduce their Magic Defense, and slightly increase the critical damage they take.
+前方の最も遠い敵に魔法特大ダメージを与え、その敵を中心とした範囲内の敵を束縛するフィールドを展開する。【水遁の印】付与中、【水遁の印】を１個消費し、さらに自分の魔法攻撃力を大アップし、追加で前方の最も遠い敵を中心とした範囲内の敵に魔法中ダメージを与える。=Deals massive magic damage to the farthest enemy in front and creates a field that binds enemies in an area centered on that enemy. While Water Style Seals are active, consumes 1 Water Style Seal to greatly boost own Magic Attack and additionally deal medium magic damage to enemies in an area centered on the farthest enemy in front.
+自分の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、ＴＰを中回復し、【水遁の印】（上限５）を１個付与する。敵の数に応じて、【水遁の印】の付与数が増加する。=Massively boosts own Magic Attack, greatly boosts Magic Critical, slightly boosts Magic Critical Damage, moderately restores TP, and grants 1 Water Style Seal (maximum 5). The number of Water Style Seals granted increases based on the number of enemies.
+前方の最も遠い敵に魔法特大ダメージを与え、行動速度を大ダウンさせ、その敵を中心とした範囲内の敵を束縛するフィールドを展開する。【水遁の印】付与中、【水遁の印】を１個消費し、さらに自分の魔法攻撃力を大アップし、追加で前方の最も遠い敵を中心とした範囲内の敵に魔法大ダメージを与え、受けるクリティカルダメージを小アップさせる。=Deals massive magic damage to the farthest enemy in front, greatly reduces their action speed, and creates a field that binds enemies in an area centered on that enemy. While Water Style Seals are active, consumes 1 Water Style Seal to greatly boost own Magic Attack and additionally deal large magic damage to enemies in an area centered on the farthest enemy in front and slightly increase the critical damage they take.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_3be51d416b15:1640ab8d0a74bcb8
+r:"^敵単体に(\d+)の魔法ダメージ水遁の印が１個以上の場合、以下の効果が発動する水遁の印を１個消費する自分の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵の被クリダメを4％アップ$"=► Deals $1 M.DMG to one enemy.\n\nIf Water Style Seals are at 1 or more:\n► Consumes 1 Water Style Seal.\n► Boosts own Magic Attack by $2 for 180s.\n► Deals $3 M.DMG to enemies in a 500-range area.\n► Reduces enemies' Magic Defense by $4 and increases the critical damage they take by 4% for 18s in a 500-range area.
+// mimi:sk=sk_e40f9647a6a0:33db03152e879c1c
+r:"^敵単体に(\d+)の魔法ダメージ敵を行動不能にするフィールドを展開する水遁の印が１個以上の場合、以下の効果が発動する水遁の印を１個消費する自分の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.05s.\n► Deals $1 M.DMG to one enemy.\n► Creates a field that incapacitates enemies for 4s in a 200-range area.\n\nIf Water Style Seals are at 1 or more:\n► Consumes 1 Water Style Seal.\n► Boosts own Magic Attack by $2 for 180s.\n► Deals $3 M.DMG to enemies in a 500-range area.
+// mimi:sk=sk_4de2206bf834:c4c6c69d639d01d6
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを150アップ自分の魔法クリダメを8％アップ自分のＴＰを250回復敵の数に応じて、水遁の印を獲得$"=Cast time: 1.05s.\n► Boosts own Magic Attack by $1 for 180s.\n► Boosts own Magic Critical by 150 and Magic Critical Damage by 8% for 180s.\n► Restores 250 TP to self.\n► Gains Water Style Seals based on the number of enemies, up to the 5-seal limit.
+// mimi:sk=sk_fa5fca674574:4596cce9a5155b70
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の行動速度50％ダウン敵を行動不能にするフィールドを展開する水遁の印が１個以上の場合、以下の効果が発動する水遁の印を１個消費する自分の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の被クリダメを3％アップ$"=Cast time: 1.05s.\n► Deals $1 M.DMG to one enemy.\n► Reduces that enemy's action speed by 50% for 12s.\n► Creates a field that incapacitates enemies for 4s in a 200-range area.\n\nIf Water Style Seals are at 1 or more:\n► Consumes 1 Water Style Seal.\n► Boosts own Magic Attack by $2 for 180s.\n► Deals $3 M.DMG to enemies in a 500-range area.\n► Increases the critical damage enemies take by 3% for 12s in a 500-range area.

@@ -1,0 +1,33 @@
+// [mimi:managed] category=Units unit_id=122501 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+レイ（サマー）=Rei (Summer)
+
+// --- unit_data.comment ---
+【物理】前衛で水刃の加護を纏い水面を駆ける渚の剣士。クリティカル時のダメージを底上げしＵＢ発動の度、纏う【水刃の加護】で全スキルダメージを上げ、敵陣を穿つ。=[Physical] A seaside swordswoman who dons the blessing of the Water Blade and races across the waves from the front line. She increases critical damage, and each time she activates her Union Burst, the [Blessing of the Water Blade] she wears boosts all skill damage, piercing the enemy ranks.
+
+// --- unique_equipment_data.equipment_name ---
+トゥインクルサマーソード=Twinkle Summer Sword
+
+// --- unique_equipment_data.description ---
+南の島でのバカンスのために用意したレイの剣。剣身には夏の海風が封じ込められており剣を振るたびに爽やかな飛沫が周囲を舞い散る。=A sword Rei prepared for a vacation on a southern island. The summer sea breeze is sealed within its blade, and each swing scatters refreshing spray all around.
+
+// --- skill_data.name ---
+サマーオーシャングレイス=Summer Ocean Grace
+レイジングフラッド=Raging Flood
+アズールショット=Azure Shot
+レイジングフラッド+=Raging Flood+
+アンリミットサマー=Unlimited Summer
+アンリミットサマー+=Unlimited Summer+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理特大ダメージを与え、自分に【水刃の加護】（上限10）を７個付与する。【水刃の加護】の数に応じて、ダメージが増加し、１ヒットは必ずクリティカルする。=Deals massive Physical damage to 1 enemy in front and grants the user 7 [Water Blade Blessings] (max 10). Damage increases based on the number of [Water Blade Blessings], and 1 hit is guaranteed to be a critical hit.
+自分を中心とした範囲内の味方の物理攻撃力を特大アップさせ、目の前の敵１キャラに物理小ダメージを与える。【水刃の加護】の数に応じて、効果量が増加する。【水刃の加護】を１個消費する。=Greatly increases the Physical Attack of allies within range centered on the user and deals slight Physical damage to 1 enemy in front. The effect increases based on the number of [Water Blade Blessings]. Consumes 1 [Water Blade Blessing].
+目の前の敵１キャラに物理中ダメージを与え、受けるクリティカルダメージを小アップさせる。【水刃の加護】の数に応じて、ダメージが増加する。【水刃の加護】を１個消費する。=Deals moderate Physical damage to 1 enemy in front and slightly increases the critical damage they take. Damage increases based on the number of [Water Blade Blessings]. Consumes 1 [Water Blade Blessing].
+自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせ、目の前の敵１キャラに物理大ダメージを与える。【水刃の加護】の数に応じて、物理攻撃力のアップ量とダメージが増加する。自分のＴＰを中回復し、【水刃の加護】を１個消費する。=Greatly increases the Physical Attack and significantly increases the Physical Critical of allies within range centered on the user, and deals heavy Physical damage to 1 enemy in front. The increase to Physical Attack and damage increase based on the number of [Water Blade Blessings]. Moderately restores the user's TP and consumes 1 [Water Blade Blessing].
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_9cc347c42a75:55ac9f192a867075
+r:"^敵単体に(\d+)の物理ダメージ敵単体のクリティカルを受けた際のダメージを16％アップ$"=Cast time: 0.59s.\n► Deals $1 P.DMG to 1 enemy in front. Damage increases based on the number of [Water Blade Blessings].\n► Increases the target's damage taken from critical hits by 16% for 12s.\n► Consumes 1 [Water Blade Blessing].
+// mimi:sk=sk_6a3a04929fdf:4717bc8c8c36c6b1
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを150アップ敵単体に(\d+)の物理ダメージ自分のＴＰを175回復$"=Cast time: 0.59s.\n► Boosts allies' P.ATK by $1 and P.CRIT by 150 for 12s within 100 range and a radius of 2. The P.ATK boost increases based on the number of [Water Blade Blessings].\n► Deals $2 P.DMG to 1 enemy in front. Damage increases based on the number of [Water Blade Blessings].\n► Restores own TP by 175.\n► Consumes 1 [Water Blade Blessing].

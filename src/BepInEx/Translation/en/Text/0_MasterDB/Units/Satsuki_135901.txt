@@ -1,0 +1,40 @@
+// [mimi:managed] category=Units unit_id=135901 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+サツキ=Satsuki
+
+// --- unit_data.comment ---
+【物理】前衛で、華奢な体躯に厚い仁義を宿す鬼のお嬢。攻防自己強化や行動不能無効化で豪胆に立ち続け、自分が呪詛状態の時に振るう追加攻撃で、怪力無双の力を示す。=[Physical] An oni young lady with a slight frame and a strong sense of honor, fighting from the front line. She keeps standing boldly with self-buffs to offense and defense and immunity to incapacitation, then shows her peerless strength with extra attacks while cursed.
+
+// --- unique_equipment_data.equipment_name ---
+六角納骨大金棒=Hexagon Ossuary Great Iron Club
+
+// --- unique_equipment_data.description ---
+サツキがいつも肩に担いでいる、背丈より大きな『棒っきれ』。六角塔を模した内部には大切な人の遺髪が納められている。=A 'stick' taller than Satsuki that she always carries over her shoulder. Inside, in a hexagonal tower-shaped compartment, are the treasured locks of hair of someone dear to her.
+
+// --- skill_data.name ---
+六角納骨・陰入蟻落とし=Hexagon Ossuary: Yin-Entry Ant Drop
+六角納骨・引き独鈷=Hexagon Ossuary: Drawn Vajra
+奉献の盃=Cup of Devotion
+六角納骨・引き独鈷+=Hexagon Ossuary: Drawn Vajra+
+不屈の鬼=Unyielding Oni
+不屈の鬼+=Unyielding Oni+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理極大ダメージを与え、バリアを解除する。自分と目の前の敵１キャラを呪詛状態にする。発動時既に自分が呪詛状態だった場合、さらに追加で目の前の敵１キャラに物理大ダメージを２回与える。このスキルの呪詛による自分へのダメージでは自分のＴＰは回復しない。=Deals colossal Physical damage to 1 enemy in front and removes barriers. Inflicts a curse on self and that enemy. If self is already cursed when this activates, deals extra large Physical damage to that enemy twice. Damage from this skill's curse does not restore own TP.
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせ、自分のＴＰを中回復する。自分が呪詛状態の場合、さらに追加で目の前の敵１キャラに物理大ダメージを与え、自分の与える物理ダメージを小アップする。=Deals large Physical damage to 1 enemy in front, slightly reduces their Physical Defense, and moderately restores own TP. If self is cursed, deals extra large Physical damage to that enemy and slightly boosts own Physical damage dealt.
+自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、物理・魔法防御力を中アップする。自分が呪詛状態の場合、さらに自分のＨＰ吸収を中アップする。=Greatly boosts own Physical Attack, slightly boosts own Physical Critical damage, and moderately boosts own Physical and Magic Defense. If self is cursed, also moderately boosts own HP absorption.
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせ、自分のＴＰを中回復する。自分が呪詛状態の場合、さらに追加で目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせ、自分の受ける物理ダメージと魔法ダメージを減少し、与える物理ダメージを小アップする。=Deals large Physical damage to 1 enemy in front, slightly reduces their Physical Defense, and moderately restores own TP. If self is cursed, deals extra large Physical damage to that enemy, slightly reduces their Physical Defense, reduces own Physical and Magic damage taken, and slightly boosts own Physical damage dealt.
+自分の物理攻撃力を特大アップ、物理クリティカルを極大アップ、物理クリティカルダメージを小アップ、物理・魔法防御力を特大アップし、バトル終了まで自分が敵から受ける行動不能を無効化し、ＴＰを特大回復する。自分が呪詛状態の場合、さらに自分のＨＰ吸収を中アップする。=Greatly boosts own Physical Attack, greatly boosts own Physical Critical, slightly boosts own Physical Critical damage, and greatly boosts own Physical and Magic Defense. Makes self immune to incapacitation from enemies for the rest of the battle and greatly restores own TP. If self is cursed, also moderately boosts own HP absorption.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c048a7d9b4c1:f9db4f62c999fabf
+r:"^敵単体に(\d+)の物理ダメージ敵単体のバリアを解除する自分を毎秒ダメージが初期値(\d+)の60％ずつアップするダメージを与える呪詛状態にする敵単体を毎秒ダメージが初期値(\d+)の30％ずつアップするダメージを与える呪詛状態にする自分が呪詛状態の場合、敵単体に(\d+)の物理ダメージを２回与える$"=► Deals $1 P.DMG to 1 enemy and removes that enemy's barrier.\n► Inflicts self with a curse for 18.5s. Curse damage starts at $2 and increases by 60% each second.\n► Inflicts 1 enemy with a curse for 18.5s. Curse damage starts at $3 and increases by 30% each second.\n\nIf self is already cursed when activated:\n► Deals $4 P.DMG to 1 enemy twice.\n► Damage from this skill's curse does not restore own TP.
+// mimi:sk=sk_54fe40e8fc05:d649b8556b8b50f3
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＴＰを180回復自分が呪詛状態の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ自分の与える物理ダメージを6％アップ$"=Cast time: 0.74s.\n► Deals $1 P.DMG to 1 enemy in front.\n► Reduces that enemy's P.DEF by $2 for 12s.\n► Restores own TP by 180.\n\nIf self is cursed:\n► Deals $3 P.DMG to 1 enemy in front.\n► Boosts own P.DMG dealt by 6% for 12s.
+// mimi:sk=sk_50fc400fa204:f96f0472a622f061
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリダメを7％アップ自分の物理・魔法防御力を(\d+)アップ自分が呪詛状態の場合、自分のＨＰ吸収を6アップ$"=Cast time: 0.74s.\n► Boosts own P.ATK by $1, P.CRIT damage by 7%, P.DEF by $2, and M.DEF by $2 for 18s.\n\nIf self is cursed:\n► Boosts own HP absorption by 6 for 18s.
+// mimi:sk=sk_8d7f248be992:4ca99bb3c8aec520
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＴＰを180回復自分が呪詛状態の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分の受ける物理ダメージを50000減少自分の受ける魔法ダメージを50000減少自分の与える物理ダメージを6％アップ$"=Cast time: 0.74s.\n► Deals $1 P.DMG to 1 enemy in front.\n► Reduces that enemy's P.DEF by $2 for 12s.\n► Restores own TP by 180.\n\nIf self is cursed:\n► Deals $3 P.DMG to 1 enemy in front.\n► Reduces that enemy's P.DEF by $4 for 12s.\n► Reduces own P.DMG taken by 50,000 and M.DMG taken by 50,000 for 12s.\n► Boosts own P.DMG dealt by 6% for 180s.
+// mimi:sk=sk_684302b7a7c7:0ace98cfdbcd8d3c
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを700アップ自分の物理クリダメを14％アップ自分の物理・魔法防御力を(\d+)アップ自分が呪詛状態の場合、自分のＨＰ吸収を6アップ自分が敵から受ける行動不能を無効化する自分のＴＰを520回復$"=Cast time: 0.74s.\n► Boosts own P.ATK by $1, P.CRIT by 700, P.CRIT damage by 14%, P.DEF by $2, and M.DEF by $2 for 180s.\n► Makes self immune to enemy inflicted incapacitation for 180s.\n► Restores own TP by 520.\n\nIf self is cursed:\n► Boosts own HP absorption by 6 for 18s.

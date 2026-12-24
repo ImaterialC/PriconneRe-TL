@@ -1,0 +1,37 @@
+// [mimi:managed] category=Units unit_id=124701 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ミツキ（ニューイヤー）=Mitsuki (New Year)
+
+// --- unit_data.comment ---
+【物理】中衛で、振袖姿で旅館に手を貸す隻眼の闇医者。朧ろ状態にした敵への攻撃時、スキルのダメージや防御力のダウン値が上昇し、紫煙に捉えた敵を艶然と討ち取る。=[Physical] A midliner and one-eyed dark doctor helping at an inn in a furisode. When she attacks enemies afflicted with Haze, her skill damage and defense reduction increase, letting her elegantly finish off enemies caught in her purple smoke.
+
+// --- unique_equipment_data.equipment_name ---
+薔薇女将の湯治煙管=Rose Innkeeper's Medicinal Pipe
+
+// --- unique_equipment_data.description ---
+温泉旅館の若女将となったミツキが持つ特注の煙管。秘伝の薬草を薫じ吸引する医療器具だがその強度から時に護身のため用いられることも。=A custom pipe carried by Mitsuki, who became the young proprietress of a hot spring inn. It's a medical instrument for inhaling smoke from secret medicinal herbs, but it's sturdy enough to serve as a weapon for self-defense.
+
+// --- skill_data.name ---
+風雲初春ノ渦=Whirlwind of Early Spring
+滅封刻印初め=New Year's Seal of Destruction
+孟春ノ荒灸治=Early Spring's Fierce Moxibustion
+滅封刻印初め+=New Year's Seal of Destruction+
+新春荒療治=New Year's Harsh Treatment
+新春荒療治+=New Year's Harsh Treatment+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理特大ダメージを与え、受けるクリティカルダメージを小アップさせる。対象が朧ろ状態の場合、さらに自分の物理攻撃力と物理クリティカルを中アップする。=Deals massive Physical Damage to 1 enemy in front and slightly increases the Critical Damage they take. If the target is afflicted with Haze, moderately increases own Physical Attack and Physical Critical as well.
+目の前の敵１キャラに物理中ダメージを与え、朧ろ状態を付与し、受けるクリティカルダメージを小アップさせる。=Deals moderate Physical Damage to 1 enemy in front, afflicts them with Haze, and slightly increases the Critical Damage they take.
+目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。対象が朧ろ状態の場合、効果量が増加する。=Deals moderate Physical Damage to 1 enemy in front and slightly reduces their Physical Defense. If the target is afflicted with Haze, the effect increases.
+目の前の敵１キャラに物理中ダメージを与え、朧ろ状態を付与し、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。=Deals moderate Physical Damage to 1 enemy in front, afflicts them with Haze, slightly reduces their Physical Defense, and slightly increases the Critical Damage they take.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b331d6c3bfa4:516cd06f91708b83
+r:"^敵単体に(\d+)の物理ダメージ敵単体のクリティカルを受けた際のダメージを6％アップ敵が朧ろ状態の時、自分の物理攻撃力を(\d+)アップ敵が朧ろ状態の時、自分の物理クリティカルを75アップ$"=► Deals $1 Physical Damage to 1 enemy in front and increases the Critical Damage they take by 6% for 12 seconds.\n\nIf the target is afflicted with Haze:\n► Increases own P.ATK by $2 and P.CRIT by 75 for 180 seconds.
+// mimi:sk=sk_f6825496ab9f:041ec2c105ff2e53
+r:"^敵単体に(\d+)の物理ダメージ敵単体のクリティカルを受けた際のダメージを6％アップ$"=Cast time: 0.59s.\n► Deals $1 Physical Damage to 1 enemy in front, afflicts them with Haze for 12 seconds, and increases the Critical Damage they take by 6% for 12 seconds.
+// mimi:sk=sk_4b8270d903da:f252c1114e73c701
+r:"^敵が朧ろ状態でない時、敵単体に(\d+)の物理ダメージ敵が朧ろ状態でない時、敵単体の物理防御力を(\d+)ダウン敵が朧ろ状態の時、敵単体に(\d+)の物理ダメージ敵が朧ろ状態の時、敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.59s.\n► Deals $1 Physical Damage to 1 enemy in front and reduces their P.DEF by $2 for 18 seconds.\n\nIf the target is afflicted with Haze:\n► Deals $3 Physical Damage to 1 enemy in front and reduces their P.DEF by $4 for 18 seconds.
+// mimi:sk=sk_b9eef7390d13:dcfa64c866bce360
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体のクリティカルを受けた際のダメージを6％アップ$"=Cast time: 0.59s.\n► Deals $1 Physical Damage to 1 enemy in front, afflicts them with Haze for 12 seconds, reduces their P.DEF by $2 for 12 seconds, and increases the Critical Damage they take by 6% for 12 seconds.

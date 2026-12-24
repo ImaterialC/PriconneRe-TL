@@ -1,0 +1,47 @@
+// [mimi:managed] category=Units unit_id=119101 tables=room_unit_comments,skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+クウカ（ノワール）=Kuuka (Noir)
+
+// --- unit_data.comment ---
+【魔法】前衛で、猛攻をバリアで受けきる闇のドＭ娘。最も魔法攻撃力が高い味方の魔法攻撃力とクリティカルをアップさせ、魔法防御力ダウンスキルで敵を怯ませる。=[Magic] A dark masochist who withstands fierce attacks with barriers from the front line. She boosts the Magic Attack and Critical of the ally with the highest Magic Attack, then rattles enemies with Magic Defense-reducing skills.
+
+// --- unique_equipment_data.equipment_name ---
+闇のドＭオーブ=Dark M Orb
+
+// --- unique_equipment_data.description ---
+闇のドＭへと変身したクウカが持つ秘宝玉。愛と希望、そして闇の力でクウカのみならず周囲の人々までドＭ空間に引きずり込んでしまう。=A secret orb carried by Kuuka after she transforms into a dark masochist. Love, hope, and the power of darkness draw not only Kuuka but also the people around her into an M-space.
+
+// --- room_unit_comments.description ---
+ああ～\nドＭミストが\nあふれてしまいます～=Ahhh~ The M-mist is overflowing~
+決めポーズの練習より\nやられポーズの練習を\nしておきます…♪=Instead of practicing my signature pose, I'll practice my getting-attacked pose...♪
+快感を溜めに溜めて\n放つドＭビームは\n最高ですよ～=The M-beam I fire after building up pleasure to the limit is the best~
+はぅっ！\nもっと激しく…！\n情熱的に～～～！=Ahh! Harder...! More passionately~~~!
+明るい時間に出歩くと\n目立ちますね\n魔法少女の衣装…=When I go out during the day, I really stand out in this magical girl outfit...
+ひゃあんっ！\nそこです～っ！\nもっと、もっと～♪=Eeeek! Right there~! More, more~♪
+お昼の見回りです～♪\nああ～うっかりドＭを\n増やしてしまいました=It's time for my daytime patrol~♪ Ahh~ I accidentally turned more people into Ms.
+魔法少女のマスコット\nにいいかもしれません\nもっと鎖とか飾りを…=This might make a good magical girl mascot. Maybe I should add more chains and decorations...
+魅惑的な香りです～\nドＭミストの香りに\n似て…いや違いますね=What a captivating scent~ It smells like M-mist... No, it's different.
+食欲を満たした次は\n何を満たせば\nいいですかねぇ～♪=Now that my appetite is satisfied, what should I satisfy next~?♪
+魔法少女がひどい目に\n遭う物語は…\nなさそうですね…=A story where a magical girl gets into terrible trouble... I guess there isn't one...
+
+// --- skill_data.name ---
+クウカ・ドМ・エクスプロージョン=Kuuka's M Explosion
+ドМ・シェアリング=M Sharing
+ドМ・パッション=M Passion
+ドМ・シェアリング+=M Sharing+
+ドＭ・フィールド=M Field
+ドＭ・フィールド+=M Field+
+
+// --- skill_data.description ---
+自分に物理/魔法無効バリアを展開し、最も魔法攻撃力が高い味方の魔法攻撃力と魔法クリティカルを大アップさせる。=Grants self a physical/magic nullification barrier and greatly increases the Magic Attack and Magic Critical of the ally with the highest Magic Attack.
+目の前の敵１キャラに魔法小ダメージを与え、魔法防御力を小ダウンさせる。自分のＨＰを大回復、物理防御力を大アップする。=Deals minor Magic Damage to 1 enemy in front and slightly reduces their Magic Defense. Greatly restores own HP and greatly increases own Physical Defense.
+自分に物理/魔法吸収バリアを展開し、継続ＨＰ回復状態を付与する。最も魔法攻撃力が高い味方の魔法攻撃力と魔法クリティカルを特大アップ、魔法クリティカルダメージを小アップさせる。=Grants self a physical/magic absorption barrier and continuous HP recovery. Greatly increases the Magic Attack and Magic Critical of the ally with the highest Magic Attack, and slightly increases their Magic Critical Damage.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_64552a386b4e:3aea063b528aa967
+r:"^味方単体の魔法攻撃力を(\d+)アップ味方単体の魔法クリティカルを150アップ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=Cast time: 0.715s.\n► Increases the Magic Attack of the ally with the highest Magic Attack by $1 and their Magic Critical by 150 for 12s.\n► Grants self a physical/magic nullification barrier that absorbs $2 damage for 12s.
+// mimi:sk=sk_4bfa07f772b5:f91253fce4d29345
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分のＨＰを(\d+)回復自分の物理防御力を(\d+)アップ$"=Cast time: 0.715s.\n► Deals $1 Magic Damage to 1 enemy in front and reduces their Magic Defense by $2 for 12s.\n► Restores $3 HP to self and increases own Physical Defense by $4 for 12s.
+// mimi:sk=sk_048de7cf9e11:bf84c9ff0d4fe7d0
+r:"^味方単体の魔法攻撃力を(\d+)アップ味方単体の魔法クリティカルを250アップ味方単体の魔法攻撃クリティカル時のダメージを10%アップ(\d+)ダメージ分の物理魔法吸収バリアを展開する毎秒ＨＰを(\d+)回復する$"=Cast time: 0.715s.\n► Increases the Magic Attack of the ally with the highest Magic Attack by $1, their Magic Critical by 250, and their Magic Critical Damage by 10% for 12s.\n► Grants self a physical/magic absorption barrier that absorbs $2 damage for 12s.\n► Grants self continuous HP recovery, restoring $3 HP per second for 6.5s.

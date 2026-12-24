@@ -1,0 +1,37 @@
+// [mimi:managed] category=Units unit_id=134001 tables=skill_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+フィオ=Fio
+
+// --- unit_data.comment ---
+【魔法】後衛で、アストルムの冒険へと導くガイド妖精。バフとバリアで味方を護りバリアを起点とする攻撃支援、風属性の味方への行動速度とＴＰの支援で仲間を支える。=[Magic] A guide fairy who leads the way on adventures in Astrum. She protects allies with buffs and barriers, provides offensive support triggered by barriers, and supports Wind allies with action speed and TP.
+
+// --- unit_comments.description ---
+おはよ♪\n今日はどこに行きたい？\nどこへだって案内するわよ\nあたしはガイド妖精なんだから=Good morning♪ Where would you like to go today? I'll guide you anywhere. I'm a guide fairy, after all.
+ちっこい体って便利なのよね\nあんたの肩の上に乗って\n楽できるし、頭の上に乗って\n広い世界を見下ろせるし♪=Being tiny sure is handy. I can ride on your shoulder and take it easy, or sit on your head and look down on the wide world♪
+ひゃっ！？　こらーっ！\n羽をつまむんじゃないわよ！\n妖精サイズでも女の子なのよ？\nもっと丁寧に扱いなさい！=Eek?! Hey! Don't pinch my wings! Even a fairy-sized girl is still a girl, you know? Treat me more gently!
+この姿だといろいろ思い出すわね\n今よりもお調子者なあんたに\n振り回されたり、振り回したり\n毎日が大騒ぎだったんだから♪=This form brings back all sorts of memories. You used to get me into trouble, and I'd get you into trouble too. You were even more of a handful back then. Every day was a big commotion♪
+行きたい場所があるの？\nどこ？　案内なら任せなさい♪\n…あたしの、好きなところに？\nなら…迷うことはないわね♪=Is there somewhere you want to go? Where? Leave the guiding to me♪ ...Somewhere I like? Then... there's no need to hesitate♪
+ようこそ、アストルムへ♪\nあたしは妖精のフィオ！\nあんたを導く、一番の相棒よ♪\nこれからも…よろしくね=Welcome to Astrum♪ I'm the fairy Fio! I'm your best partner, here to guide you♪ I hope we'll get along from now on too.
+あたしのあるべき姿はこれよね♪\nさぁ、一緒に冒険に出発よ！\nあたしがガイドしてあげるから\nなんでも聞きなさいっ？=This is the form I'm meant to have♪ Come on, let's set off on an adventure together! I'll be your guide, so ask me anything!
+このメンバーで冒険してると\nなんだか…ううん、なんでもない\n行きましょ、願いを叶える旅に！\nどこまでもついていくわよっ♪=Adventuring with this group makes me feel... No, never mind. Let's go on a journey to make our wishes come true! I'll follow you anywhere♪
+この姿でいるとさ、あんたとの\n距離が近くなる気がするのよね\n一人の─\nあんただけの、妖精でいられる=When I'm in this form, I feel like I'm closer to you. I can be a fairy for one person... your fairy alone.
+妖精のおまじないをしてあげる\nちょっと、目を閉じなさい\n…～～～フィオ、ぱーんちっ！\nダマされたわね？　…ふぅ～=I'll cast a fairy charm for you. Now, close your eyes. ...Fio punch! Fooled you, didn't I? ...Phew~
+誕生日おめでとう♪\n長い付き合いだもの\n二人っきりのお祝いも\nいいものよね…♪=Happy birthday♪ We've known each other for so long, so celebrating with just the two of us is nice too...♪
+ハッピーバースデー！\n優秀なガイド妖精は\n記念日を忘れたりしないのよ？\n妖精の祝福を受け取りなさいっ♪=Happy birthday! A skilled guide fairy never forgets a special occasion, you know? Accept a fairy's blessing♪
+
+// --- skill_data.name ---
+ルーチェ・プロデューレ=Luce Produrre
+ファータ・パルピト=Fata Palpito
+リトルノピウマ=Little Nopi Uma
+リトルノピウマ+=Little Nopi Uma+
+
+// --- skill_data.description ---
+バリア展開中の味方すべてに物理・魔法ダメージカット効果を付与する。風属性の味方のＨＰを中回復、行動速度を大アップさせる。=Grants physical and magic damage reduction to all allies with a barrier. Moderately restores Wind allies' HP and greatly increases their action speed.
+味方全体の物理・魔法攻撃力を大アップ、物理・魔法クリティカルダメージを小アップさせる。この効果はバリア展開中の味方に対して効果量が増加する。風属性の味方のＴＰを中回復させる。=Greatly increases all allies' Physical Attack and Magic Attack, and slightly increases their physical and magic critical damage. The effects are stronger for allies with a barrier. Moderately restores TP to Wind allies.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7fa053d47ceb:124b75ea76436b45
+r:"^バリアが展開されている味方が受ける物理ダメージを15％カットバリアが展開されている味方が受ける魔法ダメージを15％カット風属性の味方のＨＰを(\d+)回復風属性の味方の行動速度100％アップ$"=Cast time: 1.05s.\n► Reduces physical damage taken by allies with a barrier by 15% for 12s.\n► Reduces magic damage taken by allies with a barrier by 15% for 12s.\n► Restores $1 HP to Wind allies.\n► Doubles Wind allies' action speed for 12s.
+// mimi:sk=sk_795052026f85:a4579ce2bc7fa453
+r:"^バリアが展開されている味方の物理攻撃力と魔法攻撃力を(\d+)アップバリアが展開されている味方の物理クリダメと魔法クリダメを16％アップバリアが展開されていない味方の物理攻撃力と魔法攻撃力を(\d+)アップバリアが展開されていない味方の物理クリダメと魔法クリダメを8％アップ風属性の味方のＴＰを200回復$"=Cast time: 1.05s.\n► Boosts allies' P.ATK and M.ATK by $1 for 12s.\n► Increases allies' physical and magic critical damage by 16% for 12s.\n► Boosts allies' P.ATK and M.ATK by $2 for 12s.\n► Increases allies' physical and magic critical damage by 8% for 12s.\n► Restores 200 TP to Wind allies.

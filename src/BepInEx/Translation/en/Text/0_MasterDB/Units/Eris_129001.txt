@@ -1,0 +1,43 @@
+// [mimi:managed] category=Units unit_id=129001 tables=skill_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+エリス=Eris
+
+// --- unit_data.comment ---
+【魔法】後衛で、眠りから目覚め美しく咲き誇る黒薔薇。終焉を超えし【回帰の薔薇】と、行動速度アップを始めとした多種の攻防支援で味方を強化し、新たな未来を掴む。=[Magic] A beautiful black rose in the back line, awakened from sleep and blooming in glory. She strengthens allies with the Rose of Rebirth, which transcends the end, and a variety of offensive and defensive support, including increased action speed, to seize a new future.
+
+// --- unit_comments.description ---
+わたしの姿…何か、おかしい？\nあんまり見つめられると…\nうれしいけれど、なんだか少し…\n心許なくて。恥ずかしい…=Is there something strange about how I look...? When you stare at me so much... I feel happy, but also a little... exposed. It's embarrassing...
+表情…柔らかくなった？\n…そう、だね\n強いままであり続けるには…\n諦めたものが多すぎたから=My expression... has softened? ...Yes, I suppose so. To keep being strong... I had to give up too many things.
+普段は、力を抑えているの\n戦うべきときのため…\n騎士クンが必要としてくれる\nそのときのために=I usually hold back my power. For when I need to fight... for when Kishi-kun needs me.
+騎士クン…手を貸してもらえる？\n…疲れたわけじゃないよ\nあなたに、触れてみたくて\nわたしの存在を…感じてほしくて=Kishi-kun... Could you lend me a hand? ...I'm not tired. I just want to touch you, and have you feel that I exist.
+…あなたがいる\n手を伸ばせば届く距離に\n…想いまでも届けてしまいたいと\nそう望むことは…欲が深い、かな=...You're here, close enough to reach if I stretch out my hand. Is it too greedy of me to wish I could reach your heart, too?
+わたしの力の全ては\nミネルヴァあってのもの…\nそう思われるのはひどく心外\nさあ…そこに直りなさい=All of my power is thanks to Minerva... Thinking that is deeply insulting. Now... get over here and face me.
+かつても。今も。これからも\nわたしが騎士クンのために\n力を振るうことに変わりはない\nたとえ…何も得られないとしても=In the past, now, and in the future, I will always wield my power for Kishi-kun. Even if... I gain nothing in return.
+…脅威も敵意も運命すらも\n騎士クンを脅かすことはできない\n忌まわしく疎ましいこの世界に…\nわたしが存在し続ける限り=...No threat, hostility, or fate can endanger Kishi-kun. Not while I continue to exist in this hateful, loathsome world...
+プリンセスナイト…絆の力\nわたしの体を満たしているのは\n紛れもなく騎士クンと結ばれた証\n…ならば…わたしは、無敵だ！=Princess Knight... the power of bonds. What's filling my body is unmistakably proof that I'm bound to Kishi-kun. ...Then... I am invincible!
+二人だけの世界は望めない\nそれならせめて…二人だけの時を\n全ての命が消え失せてもなお残る\n騎士クンとわたしが紡ぐ物語を=I can't have a world for just the two of us. Then at least... let there be moments for only us. Let there be a story woven by Kishi-kun and me, one that remains even after all life has vanished.
+
+// --- skill_data.name ---
+マクリア・エリュシオン=Makria Elysion
+ネオス・プネウマ=Neos Pneuma
+アンドレイア=Andreia
+アタナシア=Athanasia
+プレネーシス=Phronesis
+プレネーシス+=Phronesis+
+
+// --- skill_data.description ---
+味方全体に継続ＨＰ回復状態を付与し、行動速度を大アップさせ、物理/魔法無効バリアを展開する。=Grants all allies continuous HP recovery, greatly increases their action speed, and grants them a Physical and Magic damage nullifying barrier.
+味方全体の物理・魔法防御力を中アップ、ＨＰとＴＰを小回復させる。=Moderately boosts all allies' Physical Defense and Magic Defense and slightly restores their HP and TP.
+味方全体の物理・魔法攻撃力を大アップ、物理・魔法クリティカルダメージを小アップさせる。自分のＨＰが高いほど、物理・魔法攻撃力のアップ量が最大５倍まで増加する。=Greatly boosts all allies' Physical Attack and Magic Attack and slightly increases their Physical and Magic critical damage. The higher own HP, the greater the Physical Attack and Magic Attack boosts, up to 5 times.
+味方全体に【回帰の薔薇】を付与する。【回帰の薔薇】付与中にＨＰが０になると、倒れずに【回帰の薔薇】を消費してＨＰを中回復する。=Grants all allies [Rose of Rebirth]. If an ally's HP reaches 0 while [Rose of Rebirth] is active, they remain standing, consume [Rose of Rebirth], and moderately restore HP.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_58e2d1b84daa:3e95116741da6870
+r:"^毎秒ＨＰを(\d+)回復する味方全体の行動速度100％アップ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Grants all allies continuous HP recovery, restoring $1 HP every second for 18.5 seconds.\n► Increases all allies' action speed by 100% for 18 seconds.\n► Grants all allies a Physical and Magic damage nullifying barrier with $2 damage capacity for 18 seconds.
+// mimi:sk=sk_e5fddd76b53b:2dd214a37e099e75
+r:"^味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復味方全体のＴＰを50回復$"=Cast time: 1.6s.\n► Boosts all allies' Physical Defense by $1 for 12 seconds.\n► Boosts all allies' Magic Defense by $2 for 12 seconds.\n► Restores $3 HP to all allies.\n► Restores 50 TP to all allies.
+// mimi:sk=sk_912f331dfd32:d6c58aae38d4fcb9
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の物理攻撃クリティカル時のダメージを5％アップ味方全体の魔法攻撃クリティカル時のダメージを5％アップ$"=Cast time: 1.6s.\n► Boosts all allies' P.ATK by $1 and M.ATK by $2 for 12 seconds. The boosts increase based on own HP, up to 5 times.\n► Increases all allies' Physical critical damage by 5% for 12 seconds and Magic critical damage by 5% for 12 seconds.
+// mimi:sk=sk_8a738544fab5:248be8b29f6aac31
+r:"^回帰の薔薇付与中にＨＰが0になった場合、戦闘不能になる前に回帰の薔薇を消費してＨＰを(\d+)回復する$"=Cast time: 1.6s.\n► If an ally's HP reaches 0 while Rose of Rebirth is active, consumes Rose of Rebirth before they are knocked out and restores $1 HP. The effect lasts for 180 seconds.

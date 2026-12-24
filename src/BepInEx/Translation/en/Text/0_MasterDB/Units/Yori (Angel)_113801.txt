@@ -1,0 +1,58 @@
+// [mimi:managed] category=Units unit_id=113801 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+ヨリ（エンジェル）=Yori (Angel)
+
+// --- unit_data.comment ---
+【魔法】中衛で、補助魔法で味方を助ける双子の姉天使。防御力を大幅に高めつつ、対象の味方に敵の注意を引かせるなど、特殊で強力なスキルを駆使し敵を翻弄する。=[Magic] A midline angel who supports her allies with magic, and the older twin sister. She uses unusual, powerful skills to confound enemies, greatly increasing her allies' defenses and drawing enemy attention to a selected ally.
+
+// --- unique_equipment_data.equipment_name ---
+ハッピーエンジェルアロー=Happy Angel Arrow
+エンジェリックピュアドレス=Angelic Pure Dress
+
+// --- unique_equipment_data.description ---
+エンジェルとなったヨリの持つ天界の矢。槍として使用することも可能で、対となるアカリの弓と組み合わせることで真価を発揮する。=A celestial arrow wielded by Yori after becoming an angel. It can also be used as a spear, and reaches its full potential when paired with the bow of Akari.
+エンジェルとなったヨリのまとうドレス。姉妹お揃いのデザインが、甘え上手な憧れの妹との絆を深め、素直な気持ちにさせてくれる。=The dress worn by Yori after becoming an angel. Its matching design with her sister deepens her bond with her beloved younger sister, who is so good at acting cute, and helps her express her true feelings.
+
+// --- unit_comments.description ---
+エンジェルとして困ってる人を\n救うかぁ…これがきっかけで、\nちゃんと人と\n話せるようになれるといいな=Helping people in need as an angel, huh... I hope this helps me learn to talk to people properly.
+
+// --- room_unit_comments.description ---
+今日も\nエンジェルとして、\nみんなの幸せの\nために頑張らないと=I have to do my best again today as an angel, for everyone's happiness.
+エンジェルの活動は\n大変だけど、自分が\n成長してるって\n実感がうれしいわね=Being an angel is hard, but it feels good to know I'm growing.
+せっかく羽が\nついてるのに\n飛べないのが残念だわ=It's a shame I can't fly, even though I have wings.
+ふぅ、いいことした\n後のランチは\nおいしいわね=Whew, lunch tastes good after doing something nice.
+もうこんな時間…\n夜更かししてないで\n早く寝なさいよね=It's already this late... Stop staying up and go to bed soon.
+ふふ、かわいい…\nあ、羽付けたら\nもっとかわいく\nなるんじゃないかな？=Hehe, so cute... Oh! Wouldn't it be even cuter with wings?
+わっ、とと…\n危ない、羽が\nこげちゃうところ\nだったわ=Whoa, whoa... Careful! My wings almost got scorched.
+人の役に立つのって\nすごく大変だから、\nこれでライフ回復よ！=Helping people is so hard, so this restores my life!
+エンジェルに関する\n本はあるかしら…あ！\nこれ探してた攻略本！=I wonder if there's a book about angels... Oh! This is the strategy guide I've been looking for!
+
+// --- skill_data.name ---
+ヘブンリーハーツ=Heavenly Hearts
+エンジェルアテンション=Angel Attention
+エンジェルブレッシング=Angel Blessing
+エンジェルアテンション+=Angel Attention+
+エンジェルブレッシング+=Angel Blessing+
+不器用なエンジェルハート=Clumsy Angel Heart
+不器用なエンジェルハート+=Clumsy Angel Heart+
+
+// --- skill_data.description ---
+最もＴＰが多い敵に魔法中ダメージを与え、ＴＰと魔法防御力を中ダウンさせる。=Deals medium Magic damage to the enemy with the most TP and moderately decreases their TP and Magic Defense.
+【挑発】自分の背後にいないキャラの内、最もＨＰが高い味方が、敵全体を挑発する。その味方の物理・魔法防御力を大アップさせる。=[Taunt] The ally with the highest HP among characters not behind self taunts all enemies. Greatly increases that ally's Physical and Magic Defense.
+味方全体の物理・魔法クリティカルを大アップ、ＨＰを小回復させる。=Greatly increases all allies' Physical and Magic Critical and slightly restores their HP.
+【挑発】自分の背後にいないキャラの内、最もＨＰが高い味方が、敵全体を挑発する。その味方の物理・魔法防御力を特大アップ、物理・魔法攻撃力を中アップさせ、継続ＨＰ回復状態を付与する。=[Taunt] The ally with the highest HP among characters not behind self taunts all enemies. Massively increases that ally's Physical and Magic Defense, moderately increases their Physical and Magic Attack, and grants them continuous HP recovery.
+味方全体の魔法攻撃力を特大アップ、物理・魔法クリティカルを大アップ、物理・魔法防御力を小アップ、ＨＰを小回復させる。自分のＴＰを中回復する。=Massively increases all allies' Magic Attack, greatly increases their Physical and Magic Critical, slightly increases their Physical and Magic Defense, and slightly restores their HP. Moderately restores own TP.
+最もＴＰが多い敵に魔法大ダメージを与え、ＴＰと魔法防御力を中ダウンさせる。=Deals large Magic damage to the enemy with the most TP and moderately decreases their TP and Magic Defense.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_53f497eb17a3:84c2dc2bf9e289fb
+r:"^敵単体に(\d+)の魔法ダメージ敵単体のＴＰを(\d+)失わせる敵単体の魔法防御力を(\d+)ダウン$"=► Deals $1 M.DMG to 1 enemy with the most TP.\n► Reduces the target's TP by $2.\n► Reduces the target's M.DEF by $3 for 18s.
+// mimi:sk=sk_c25027c3a663:8e1e2b245dd4a0d6
+r:"^対象の味方を挑発状態にする対象の味方の物理防御力を(\d+)アップ対象の味方の魔法防御力を(\d+)アップ$"=Cast time: 0.74s.\n► Taunts all enemies with the ally who has the highest HP among characters not behind self.\n► Increases that ally's P.DEF by $1 for 12s.\n► Increases that ally's M.DEF by $2 for 12s.
+// mimi:sk=sk_8aa01ddc841f:565a5331fb46c7bc
+r:"^味方全体の物理クリティカルを125アップ味方全体の魔法クリティカルを125アップ味方全体のＨＰを(\d+)回復$"=Cast time: 0.74s.\n► Increases all allies' P.CRIT by 125 for 12s.\n► Increases all allies' M.CRIT by 125 for 12s.\n► Restores $1 HP to all allies.
+// mimi:sk=sk_67f622a6768f:7eeb06588ee78565
+r:"^対象の味方を挑発状態にする対象の味方の物理防御力を(\d+)アップ対象の味方の魔法防御力を(\d+)アップ対象の味方の物理攻撃力を(\d+)アップ対象の味方の魔法攻撃力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 0.74s.\n► Taunts all enemies with the ally who has the highest HP among characters not behind self.\n► Increases that ally's P.DEF by $1 for 12s.\n► Increases that ally's M.DEF by $2 for 12s.\n► Increases that ally's P.ATK by $3 for 12s.\n► Increases that ally's M.ATK by $4 for 12s.\n► Restores $5 HP to that ally every second for 12.5s.
+// mimi:sk=sk_c1fae2c4db50:488f58763f12431e
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の物理クリティカルを125アップ味方全体の魔法クリティカルを125アップ味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復自分のＴＰを150回復$"=Cast time: 0.74s.\n► Increases all allies' M.ATK by $1 for 12s.\n► Increases all allies' P.CRIT by 125 for 12s.\n► Increases all allies' M.CRIT by 125 for 12s.\n► Increases all allies' P.DEF by $2 for 12s.\n► Increases all allies' M.DEF by $3 for 12s.\n► Restores $4 HP to all allies.\n► Restores 150 TP to self.

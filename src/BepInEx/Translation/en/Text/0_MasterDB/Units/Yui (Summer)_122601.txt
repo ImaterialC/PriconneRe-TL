@@ -1,0 +1,37 @@
+// [mimi:managed] category=Units unit_id=122601 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ユイ（サマー）=Yui (Summer)
+
+// --- unit_data.comment ---
+【魔法】中衛で、魔法キャラを補助する夜凪の魔法士。累積する攻撃強化スキルとＴＰ回復、物魔両面の無効バリアや継続ＨＰ回復で攻守共に味方を支え勝利へ導く。=[Magic] A night-breeze mage who supports magic users from the midline. Her stacking attack-boosting skills, TP recovery, physical and magic nullifying barriers, and continuous HP recovery support allies in both offense and defense, leading them to victory.
+
+// --- unique_equipment_data.equipment_name ---
+トゥインクルサマーバンド=Twinkle Summer Headband
+
+// --- unique_equipment_data.description ---
+南の島でのバカンスのために用意したユイのカチューシャ。満開に咲き誇る夏の花々が秘めたる想いに寄り添い優しく包み隠してくれる。=A headband Yui prepared for a vacation on a southern island. The summer flowers blooming in full flower gently embrace and conceal the feelings held within.
+
+// --- skill_data.name ---
+スプレッドアフェクション=Spread Affection
+マリンコンフィデンス=Marine Confidence
+ヴァイタルウェーブ=Vital Wave
+マリンコンフィデンス+=Marine Confidence+
+ラバーズオンザビーチ=Lovers on the Beach
+ラバーズオンザビーチ+=Lovers on the Beach+
+
+// --- skill_data.description ---
+魔法攻撃を行う味方の魔法攻撃力を中アップさせ、物理/魔法無効バリアを展開し、さらに継続ＨＰ回復状態を付与する。自分のＨＰが高いほど、魔法攻撃力のアップ量が最大２倍まで増加する。=Moderately increases the Magic Attack of allies who deal magic attacks, deploys a physical and magic nullifying barrier, and grants continuous HP recovery. The increase to Magic Attack grows based on the user's HP, up to 2 times.
+魔法攻撃を行う味方の魔法攻撃力と魔法クリティカルと魔法クリティカルダメージを小アップさせる。=Slightly increases the Magic Attack, Magic Critical, and Magic Critical damage of allies who deal magic attacks.
+魔法攻撃を行う味方のＴＰを小回復させ、自分のＨＰを小回復する。=Slightly restores the TP of allies who deal magic attacks and slightly restores the user's HP.
+魔法攻撃を行う味方の魔法攻撃力と魔法クリティカルを中アップ、魔法クリティカルダメージを小アップさせる。自分のＨＰが高いほど、魔法攻撃力のアップ量が最大２倍まで増加する。=Moderately increases the Magic Attack and Magic Critical of allies who deal magic attacks, and slightly increases their Magic Critical damage. The increase to Magic Attack grows based on the user's HP, up to 2 times.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_1eeab6004f46:64682eb9ef857600
+r:"^対象の味方の魔法攻撃力を(\d+)アップ(\d+)ダメージ分の物理魔法無効バリアを展開する毎秒ＨＰを(\d+)回復する$"=► Boosts allies' M.ATK by $1 and deploys a physical and magic nullifying barrier that absorbs $2 damage for 18s. The M.ATK boost increases up to 2 times based on own HP.\n► Restores $3 HP per second for 18.5s.
+// mimi:sk=sk_08ed880968f5:20e44f64d5bb82f5
+r:"^対象の味方の魔法攻撃力を(\d+)アップ対象の味方の魔法クリティカルを30アップ対象の味方の魔法攻撃クリティカル時のダメージを1％アップ$"=Cast time: 0.66s.\n► Boosts allies' M.ATK by $1, M.CRIT by 30, and magic critical damage by 1% for 180s.
+// mimi:sk=sk_cbae15cb2d56:bbff0bbd3db4f07d
+r:"^対象の味方のＴＰを100回復自分のＨＰを(\d+)回復$"=Cast time: 0.66s.\n► Restores allies' TP by 100.\n► Restores own HP by $1.
+// mimi:sk=sk_e6ca20028078:d4c4020a4fc4bad2
+r:"^対象の味方の魔法攻撃力を(\d+)アップ対象の味方の魔法クリティカルを60アップ対象の味方の魔法攻撃クリティカル時のダメージを３％アップ$"=Cast time: 0.66s.\n► Boosts allies' M.ATK by $1, M.CRIT by 60, and magic critical damage by 3% for 180s. The M.ATK boost increases up to 2 times based on own HP.

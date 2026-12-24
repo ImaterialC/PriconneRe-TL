@@ -1,0 +1,32 @@
+// [mimi:managed] category=Units unit_id=123901 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+マツリ（ワイルド）=Matsuri (Wild)
+
+// --- unique_equipment_data.equipment_name ---
+ブレイブタイガーメイル=Brave Tiger Mail
+
+// --- unique_equipment_data.description ---
+マツリの母がマツリのために作ったトラ族に伝わる伝統の鎧。この鎧を着て祭儀を乗り越えた者はその勇気を讃え皆から一人前と認められる。=Traditional armor passed down through the tiger tribe, made by Matsuri's mother for Matsuri. Anyone who wears it and completes the rite is praised for their bravery and recognized by everyone as a full-fledged member of the tribe.
+
+// --- skill_data.name ---
+ブレイブタイガースペシャル=Brave Tiger Special
+ジャスティスシールド=Justice Shield
+タイガースピリット=Tiger Spirit
+ジャスティスシールド+=Justice Shield+
+ブレイブパワーMAX！=Brave Power MAX!
+ブレイブパワーMAX！+=Brave Power MAX!+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理特大ダメージと、自分のＨＰが低いほどダメージが増加する物理ダメージを与え、味方全体の物理攻撃力を特大アップさせるが、自分がスタンする。=Deals massive Physical damage to 1 enemy in front, plus additional Physical damage that increases as the user's HP decreases, and greatly increases all allies' Physical Attack. Stuns the user.
+目の前の敵１キャラに物理中ダメージを与え、物理防御力を中ダウンさせる。自分のＨＰが低いほど、ダメージが増加する。=Deals moderate Physical damage to 1 enemy in front and moderately lowers their Physical Defense. Damage increases as the user's HP decreases.
+自分の物理攻撃力を大アップ、物理防御力を小アップし、物理/魔法無効バリアを展開する。自分のＨＰが低いほど、バリアの無効ダメージ量が増加する。=Greatly increases the user's Physical Attack, slightly increases the user's Physical Defense, and deploys a physical and magic nullifying barrier. The barrier's damage absorption increases as the user's HP decreases.
+自分の物理攻撃力と物理クリティカルを大アップし、目の前の敵１キャラに物理中ダメージを与え、物理防御力を中ダウンさせる。自分のＨＰが低いほど、ダメージが増加する。=Greatly increases the user's Physical Attack and Physical Critical, deals moderate Physical damage to 1 enemy in front, and moderately lowers their Physical Defense. Damage increases as the user's HP decreases.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_28264bcbaa13:75d661b41824b500
+r:"^敵単体に(\d+)の物理ダメージ敵単体に自分のＨＰが低いほどダメージがアップする物理ダメージ味方全体の物理攻撃力を(\d+)アップ自分を一定時間行動不能にする$"=► Deals $1 Physical Damage to 1 enemy in front, then deals additional Physical Damage to that enemy. The additional damage increases as own HP decreases. Increases all allies' P.ATK by $2 for 18 seconds and stuns self for 2 seconds.
+// mimi:sk=sk_f8260be7c8b0:1d206d0456a0cf72
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理防御力を(\d+)アップ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=Cast time: 0.465s.\n► Increases own P.ATK by $1 and P.DEF by $2 for 180 seconds. Creates a barrier that nullifies $3 Physical and Magic Damage for 18 seconds. The barrier's nullified damage increases as own HP decreases.
+// mimi:sk=sk_b61265ab3f0f:d8e0b40eaa0e442a
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを80アップ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.465s.\n► Increases own P.ATK by $1 and P.CRIT by 80 for 18 seconds. Deals $2 Physical Damage to 1 enemy and reduces that enemy's P.DEF by $3 for 12 seconds. Damage increases as own HP decreases.

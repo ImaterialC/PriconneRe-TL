@@ -1,0 +1,33 @@
+// [mimi:managed] category=Units unit_id=123801 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+クリスティーナ（ワイルド）=Christina (Wild)
+
+// --- unit_data.comment ---
+【物理】前衛で、戦場を跳ね回るラビット姿の誓約女君。物理攻撃を全て回避するスキルと攻撃力の強化で敵陣に単身特攻をかけ、ＵＢの範囲攻撃で敵を内から薙ぎ倒す。=[Physical] A contract princess, Regina Geas, in rabbit form, bouncing around the battlefield from the front line. With a skill that evades all physical attacks and attack boosts, she charges into enemy ranks alone and mows foes down from within with her Union Burst's area attack.
+
+// --- unique_equipment_data.equipment_name ---
+ワイルドバニーアーマー=Wild Bunny Armor
+
+// --- unique_equipment_data.description ---
+ウサギ族がクリスティーナのために用意した伝統の鎧。徒手空拳での戦いに特化しており、七冠の身体能力を思う存分に発揮できる。=Traditional armor prepared for Christina by the rabbit tribe. It's specialized for unarmed combat, letting a Seven Crowns member make full use of her physical abilities.
+
+// --- skill_data.name ---
+ブルートゥスアヴァロン=Brutus Avalon
+ラピッドラビット=Rapid Rabbit
+エレベーション=Elevation
+ラピッドラビット+=Rapid Rabbit+
+グリーディカオス=Greedy Chaos
+グリーディカオス+=Greedy Chaos+
+
+// --- skill_data.description ---
+目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与える。この攻撃は必ず命中し、１ヒットは必ずクリティカルする。=Deals heavy Physical damage to enemies in an area centered on 1 enemy in front. This attack is guaranteed to hit, and 1 hit is guaranteed to be a critical hit.
+目の前の敵１キャラに物理中ダメージを与え、大きく吹き飛ばす。自分を中心とした範囲内の敵に物理大ダメージを与える。この攻撃は必ずクリティカルする。=Deals moderate Physical damage to 1 enemy in front and knocks them far away. Deals heavy Physical damage to enemies within range centered on the user. This attack is guaranteed to be a critical hit.
+自分を一定時間物理回避状態にし、物理攻撃力を大アップする。=Grants the user physical evasion for a set time and greatly increases the user's Physical Attack.
+目の前の敵１キャラに物理大ダメージを与え、大きく吹き飛ばす。自分を中心とした範囲内の敵に物理大ダメージを与える。この攻撃は必ず命中し、クリティカルする。自分のＴＰを小回復する。=Deals heavy Physical damage to 1 enemy in front and knocks them far away. Deals heavy Physical damage to enemies within range centered on the user. These attacks are guaranteed to hit and be critical hits. Slightly restores the user's TP.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_8fca7c1d1054:4a5b611760312f50
+r:"^自分の物理攻撃力を(\d+)アップ一定時間全ての物理攻撃を回避する$"=Cast time: 0.46s.\n► Increases own P.ATK by $1 for 180 seconds and evades all Physical Attacks for 6 seconds.
+// mimi:sk=sk_3f96db7ab143:4a0ffff2a8367781
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分のＴＰを60回復$"=Cast time: 0.525s.\n► Deals $1 Physical Damage to 1 enemy in front and knocks them back. Deals $2 Physical Damage to enemies within 450 range of self. This attack always hits and crits. Restores 60 TP to self.

@@ -1,0 +1,39 @@
+// [mimi:managed] category=Units unit_id=125001 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ムイミ（リベレイター）=Muimi (Liberator)
+
+// --- unit_data.comment ---
+【物理】前衛で、相棒と共に明日へと進む大悪党の少女。自己強化や物防ダウンを駆使するムイミと、ＵＢ後に一定時間共闘するオクトーの追撃で、輝く未来を取り戻す。=[Physical] A girl and great villain who marches toward tomorrow with her partner. Muimi uses self-buffs and P.DEF reductions, then fights alongside Octo for a set time after her Union Burst. Their follow-up attacks help reclaim a shining future.
+
+// --- unique_equipment_data.equipment_name ---
+天楼覇断剣【リベレイテッド】=Heavenly Tower Dominator Blade [Liberated]
+
+// --- unique_equipment_data.description ---
+解放された記憶と相棒との絆が現出させた、輝ける天楼覇断剣。全ての軛から解き放たれた力は天を統べる太陽の塔すら覇断せしめるという。=A shining Heavenly Tower Dominator Blade manifested by her liberated memories and bond with her partner. Its power, freed from every shackle, is said to be mighty enough to cleave even the tower of the sun that rules the heavens.
+
+// --- skill_data.name ---
+真輝・天楼双迅撃=True Radiance: Twin Assault of the Heavenly Tower
+天楼月空閃=Heavenly Tower Moonlight Flash
+天楼轟破刃=Heavenly Tower Crushing Blade
+天楼月空閃+=Heavenly Tower Moonlight Flash+
+フューチャーズフォース=Force of the Future
+フューチャーズフォース+=Force of the Future+
+
+// --- skill_data.description ---
+【絆の証】を解放してオクトーと共闘状態になる。【絆の証】解放中、ＵＢを発動できないが、自分の物理クリティカルダメージを小アップ、加算行動速度を大アップする。目の前の敵１キャラに物理特大ダメージを与える。=Unlocks the [Proof of Bonds] and enters a team-up state with Octo. While [Proof of Bonds] is unlocked, she can't use her Union Burst, but slightly increases own Physical Critical Damage, greatly increases own added Action Speed, and deals massive Physical Damage to 1 enemy in front.
+自分の物理攻撃力と物理クリティカルを大アップし、目の前の敵１キャラに物理大ダメージを与える。=Greatly increases own Physical Attack and Physical Critical, and deals major Physical Damage to 1 enemy in front.
+目の前の敵１キャラに物理特大ダメージを与え、物理防御力を小ダウンさせる。=Deals massive Physical Damage to 1 enemy in front and slightly reduces their Physical Defense.
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を中ダウンさせ、さらに追加で物理特大ダメージを与える。=Deals major Physical Damage to 1 enemy in front, moderately reduces their Physical Defense, then deals additional massive Physical Damage.
+自分の物理攻撃力と物理クリティカルを特大アップし、目の前の敵１キャラに物理大ダメージを与え、さらに追加で物理特大ダメージを与える。=Massively increases own Physical Attack and Physical Critical, deals major Physical Damage to 1 enemy in front, then deals additional massive Physical Damage.
+目の前の敵１キャラに物理特大ダメージを与え、物理防御力を中ダウンさせ、さらに追加で物理特大ダメージを与え、物理防御力を小ダウンさせる。=Deals massive Physical Damage to 1 enemy in front and moderately reduces their Physical Defense, then deals additional massive Physical Damage and slightly reduces their Physical Defense.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5a53660fd584:fa0e570de4ff79e8
+r:"^自分の行動速度80％加算敵単体に(\d+)の物理ダメージ自分の物理攻撃クリティカル時のダメージを7％アップ$"=► Increases own action speed by 80% for 15s.\n► Increases own Physical Critical damage by 7%.\n► Deals $1 P.DMG to the enemy in front.
+// mimi:sk=sk_1e9271a67d77:e6a222dcd0b7cebc
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ$"=Cast time: 0.59s.\n► Deals $1 P.DMG to one enemy.\n► Reduces one enemy's P.DEF by $2 for 12s.\n► Deals $3 P.DMG to one enemy.
+// mimi:sk=sk_23f3f2340c9c:10240ba96665046f
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを200アップ敵単体に(\d+)の物理ダメージ$"=Cast time: 0.59s.\n► Deals $1 P.DMG to one enemy.\n► Increases own P.ATK by $2 for 12s.\n► Increases own P.CRIT by 200 for 12s.\n► Deals $3 P.DMG to one enemy.
+// mimi:sk=sk_c5ade9f558ec:d659b4ac5958e106
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.59s.\n► Deals $1 P.DMG to one enemy.\n► Reduces one enemy's P.DEF by $2 for 12s.\n► Deals $3 P.DMG to one enemy.\n► Reduces one enemy's P.DEF by $4 for 12s.

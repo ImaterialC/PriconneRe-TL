@@ -1,0 +1,37 @@
+// [mimi:managed] category=Units unit_id=124201 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ジュン（クリスマス）=Jun (Christmas)
+
+// --- unit_data.comment ---
+【物理】前衛で、味方を庇護し祝福する聖白の騎士団長。スキルで後方の味方の攻撃能力を強化、ＴＰを回復させ、防御力ダウンと自分のＨＰを回復するＵＢで勝機を掴む。=[Physical] A frontline holy white knight captain who protects and blesses her allies. Her skills strengthen the attack capabilities of allies behind her and restore their TP. She seizes the chance to win with a Union Burst that lowers enemies' defenses and restores her own HP.
+
+// --- unique_equipment_data.equipment_name ---
+聖女仮面の鎧=Armor of the Holy Maiden Mask
+
+// --- unique_equipment_data.description ---
+エンジェルの力で変化したジュンの愛用の重鎧。元からの頑丈さに加え聖なる力も宿っており高所から天使の如く舞降りることも可能である。=Jun's beloved heavy armor, transformed by an angel's power. It's as sturdy as ever, now imbued with holy power, and lets her leap down from high places like an angel.
+
+// --- skill_data.name ---
+ソードオブノエル=Sword of Noel
+セイントエンハンス=Saint Enhance
+ブレッシングホーン=Blessing Horn
+セイントエンハンス+=Saint Enhance+
+セイントジャスティス=Saint Justice
+セイントジャスティス+=Saint Justice+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を大ダウンさせる。自分のＨＰを大回復する。=Deals major Physical Damage to 1 enemy in front, greatly reduces their Physical Defense, and greatly restores own HP.
+最も後ろの味方から前方範囲内の味方の物理攻撃力を大アップ、物理クリティカルを中アップ、ＴＰを小回復させる。=Greatly increases the Physical Attack of allies in range ahead of the rearmost ally, moderately increases their Physical Critical, and slightly restores their TP.
+目の前の敵１キャラに物理中ダメージを与え、自分に物理/魔法吸収バリアを展開する。最も後ろの味方から前方範囲内の味方の物理クリティカルダメージを小アップさせる。=Deals moderate Physical Damage to 1 enemy in front and creates a Physical and Magic Damage absorption barrier on self. Slightly increases the Magic Critical Damage of allies in range ahead of the rearmost ally.
+最も後ろの味方から前方範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＴＰを小回復させる。=Massively increases the Physical Attack of allies in range ahead of the rearmost ally, greatly increases their Physical Critical, and slightly restores their TP.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5bb8f4160b9a:8139c2abea957515
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分のＨＰを(\d+)回復$"=► Deals $1 Physical Damage to 1 enemy in front, reduces their P.DEF by $2, and restores $3 HP to self.
+// mimi:sk=sk_b467de130e67:8c72f58c14349947
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ範囲内の味方のＴＰを80回復$"=Cast time: 1.795s.\n► Increases the P.ATK of allies within 150 range ahead of the rearmost ally by $1, their P.CRIT by 50, and restores 80 TP to them for 12 seconds.
+// mimi:sk=sk_2bfd1804675e:dcf095c253414b75
+r:"^敵単体に(\d+)の物理ダメージ(\d+)ダメージ分の物理魔法吸収バリアを展開する範囲内の味方の物理攻撃クリティカル時のダメージを8％アップ$"=Cast time: 1.795s.\n► Deals $1 Physical Damage to 1 enemy in front and creates a barrier on self that absorbs $2 Physical and Magic Damage for 12 seconds. Increases the Physical Critical Damage of allies within 150 range ahead of the rearmost ally by 8% for 12 seconds.
+// mimi:sk=sk_f7389fbb19f2:8bdefc1af686563f
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方のＴＰを100回復$"=Cast time: 1.795s.\n► Increases the P.ATK of allies within 150 range ahead of the rearmost ally by $1, their P.CRIT by 100, and restores 100 TP to them for 12 seconds.

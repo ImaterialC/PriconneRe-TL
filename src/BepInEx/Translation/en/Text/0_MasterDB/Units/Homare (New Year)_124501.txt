@@ -1,0 +1,33 @@
+// [mimi:managed] category=Units unit_id=124501 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ホマレ（ニューイヤー）=Homare (New Year)
+
+// --- unit_data.comment ---
+【魔法】後衛で、魔力を笑顔に隠す晴れ着姿の龍の首魁。自分の攻撃強化とＴＰ回復をし、ＵＢで放つ曙光の落涙は敵数で威力と防御力の減少量を上げ、全ての災厄を祓う。=[Magic] A backliner and dragon leader in a formal kimono, hiding her magic behind a smile. She boosts her own attack and restores TP. Her Union Burst's tears of dawn increase damage and defense reduction based on the number of enemies, driving away every calamity.
+
+// --- unique_equipment_data.equipment_name ---
+竜女将の極道扇子=Dragon Innkeeper's Yakuza Fan
+
+// --- unique_equipment_data.description ---
+温泉旅館の若女将となったホマレがオーエド町にて入手した高級扇子。持つだけで威厳と格式が溢れ、自然と周囲の視線と尊敬を集める。=A high-end fan that Homare obtained in Oedo after becoming the young proprietress of a hot spring inn. Simply holding it exudes dignity and prestige, naturally drawing the attention and respect of those around her.
+
+// --- skill_data.name ---
+ドラゴンズティアー=Dragon's Tear
+スティッキーバイト=Sticky Bite
+クルーエルブルーム=Cruel Bloom
+スティッキーバイト+=Sticky Bite+
+サンライズフォーカス=Sunrise Focus
+サンライズフォーカス+=Sunrise Focus+
+
+// --- skill_data.description ---
+敵全体に魔法中ダメージを与え、魔法防御力を小ダウンさせる。敵の数に応じて、効果量が増加する。=Deals moderate Magic Damage to all enemies and slightly reduces their Magic Defense. The effect increases based on the number of enemies.
+自分の魔法攻撃力と魔法クリティカルを特大アップ、魔法クリティカルダメージを小アップ、ＴＰを中回復する。=Massively increases own Magic Attack and Magic Critical, slightly increases own Magic Critical Damage, and moderately restores own TP.
+敵全体に魔法中ダメージを与え、魔法防御力を中ダウンさせる。=Deals moderate Magic Damage to all enemies and moderately reduces their Magic Defense.
+自分の魔法攻撃力と魔法クリティカルを特大アップ、魔法クリティカルダメージを小アップ、ＴＰを中回復する。敵の数に応じて、魔法攻撃力と魔法クリティカルと魔法クリティカルダメージのアップ量が増加する。=Massively increases own Magic Attack and Magic Critical, slightly increases own Magic Critical Damage, and moderately restores own TP. The increases to Magic Attack, Magic Critical, and Magic Critical Damage grow based on the number of enemies.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e438afa033d2:9bef7b2c603f98a0
+r:"^敵全体に(\d+)の魔法ダメージ敵全体の魔法防御力を(\d+)ダウン$"=► Deals $1 Magic Damage to all enemies and reduces their M.DEF by $2. Both effects increase based on the number of enemies.
+// mimi:sk=sk_56157d38d379:4b92005b520de20d
+r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを200アップ自分の魔法攻撃クリティカル時のダメージを10％アップ自分のＴＰを225回復$"=Cast time: 0.59s.\n► Increases own M.ATK by $1 and M.CRIT by 200, increases own Magic Critical Damage by 10%, and restores 225 TP to self.

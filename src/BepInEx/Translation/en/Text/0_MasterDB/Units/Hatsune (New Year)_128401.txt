@@ -1,0 +1,37 @@
+// [mimi:managed] category=Units unit_id=128401 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ハツネ（ニューイヤー）=Hatsune (New Year)
+
+// --- unit_data.comment ---
+【魔法】後衛で特別な景色を共にする初夢超能力ガール。敵が物理攻撃を行う場合、攻撃性能の強化に加えて複数の弱体効果が追加され、攻守ともに味方を支援し敵を掃う。=[Magic] A psychic girl in the back line who shares a special New Year's dreamscape. When enemies use Physical Attacks, she boosts her allies' offensive power and adds several debuffs, supporting them in both offense and defense while sweeping away foes.
+
+// --- unique_equipment_data.equipment_name ---
+ニューイヤー☆ミーティア=New Year's☆Meteor
+
+// --- unique_equipment_data.description ---
+ハツネが晴れ着に合わせてデコった杖。晴れ着の柄と同じ純白の大輪で飾られており、高まるときめきが眠気も吹き飛ばしてしまうという。=A staff Hatsune decorated to match her furisode. It's adorned with a large pure white flower that matches the furisode's pattern, and her racing heart is said to drive away her sleepiness.
+
+// --- skill_data.name ---
+ラッキーチャーム☆ドロップス=Lucky Charm☆Drops
+ドリーム☆シュート=Dream☆Shoot
+ミラクル☆スパークル=Miracle☆Sparkle
+ドリーム☆シュート+=Dream☆Shoot+
+ニューイヤー☆ドリーム=New Year's☆Dream
+ニューイヤー☆ドリーム+=New Year's☆Dream+
+
+// --- skill_data.description ---
+目の前の敵１キャラに魔法大ダメージを与え、味方全体の魔法攻撃力を大アップさせる。対象が物理攻撃を行う敵の場合、効果量が増加し、さらに物理攻撃力を大ダウンさせる。=Deals major Magic damage to 1 enemy in front and greatly boosts all allies' Magic Attack. If the target uses Physical Attacks, the effect is stronger and its Physical Attack is greatly reduced.
+目の前の敵１キャラに魔法中ダメージを与える。対象が物理攻撃を行う敵の場合、ダメージが増加し、さらに物理攻撃力を大ダウン、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。=Deals moderate Magic damage to 1 enemy in front. If the target uses Physical Attacks, the damage increases, its Physical Attack is greatly reduced, its Magic Defense is slightly reduced, and the critical damage it takes is slightly increased.
+目の前の敵１キャラに魔法中ダメージを与え、味方全体の魔法攻撃力を大アップさせる。対象が物理攻撃を行う敵の場合、効果量が増加し、さらに味方全体に物理無効バリアを展開する。=Deals moderate Magic damage to 1 enemy in front and greatly boosts all allies' Magic Attack. If the target uses Physical Attacks, the effect is stronger and all allies gain a Physical damage nullifying barrier.
+目の前の敵１キャラに魔法大ダメージを与える。対象が物理攻撃を行う敵の場合、ダメージが増加し、さらに物理攻撃力を大ダウン、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせ、追加で魔法中ダメージを与える。=Deals major Magic damage to 1 enemy in front. If the target uses Physical Attacks, the damage increases, its Physical Attack is greatly reduced, its Magic Defense is slightly reduced, the critical damage it takes is slightly increased, and it takes additional moderate Magic damage.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_53ea95e3467d:f34d7c36fe80afe2
+r:"^対象が魔法攻撃をする敵だった場合、味方全体の魔法攻撃力を(\d+)アップ対象が物理攻撃をする敵だった場合、味方全体の魔法攻撃力を(\d+)アップ対象の敵単体に(\d+)の魔法ダメージ対象の敵単体に(\d+)の魔法ダメージ対象が物理攻撃をする敵だった場合、物理攻撃力を(\d+)ダウン$"=► Deals $3 Magic damage to 1 enemy in front.\\n► Boosts all allies' Magic Attack by $1 for 18 seconds.\\n► If the target uses Physical Attacks, deals $4 Magic damage, boosts all allies' Magic Attack by $2 for 18 seconds, and reduces the target's Physical Attack by $5 for 18 seconds.
+// mimi:sk=sk_9f2e5e468065:80d837ce0d4a90fd
+r:"^対象の敵単体に(\d+)の魔法ダメージ対象の敵単体に(\d+)の魔法ダメージ対象が物理攻撃をする敵だった場合、物理攻撃力を(\d+)ダウン対象が物理攻撃をする敵だった場合、魔法防御力を(\d+)ダウン対象が物理攻撃をする敵だった場合、クリティカルを受けた際のダメージを5％アップ$"=Cast time: 0.44s.\n► Deals $1 Magic damage to 1 enemy in front.\n► If the target uses Physical Attacks, deals $2 Magic damage instead, reduces its Physical Attack by $3 for 12 seconds, reduces its Magic Defense by $4 for 12 seconds, and increases the critical damage it takes by 5% for 12 seconds.
+// mimi:sk=sk_a6cdac71922e:419097086edf7f67
+r:"^対象が魔法攻撃をする敵だった場合、味方全体の魔法攻撃力を(\d+)アップ対象が物理攻撃をする敵だった場合、味方全体の魔法攻撃力を(\d+)アップ対象の敵単体に(\d+)の魔法ダメージ対象の敵単体に(\d+)の魔法ダメージ対象が物理攻撃をする敵だった場合(\d+)ダメージ分の物理無効バリアを展開する$"=Cast time: 0.44s.\\n► Deals $3 Magic damage to 1 enemy in front.\\n► Boosts all allies' Magic Attack by $1 for 12 seconds.\\n► If the target uses Physical Attacks, deals $4 Magic damage, boosts all allies' Magic Attack by $2 for 12 seconds, and grants all allies a Physical damage nullifying barrier with $5 damage capacity for 12 seconds.
+// mimi:sk=sk_1692f1737757:d2f1806234c283c8
+r:"^対象の敵単体に(\d+)の魔法ダメージ対象の敵単体に(\d+)の魔法ダメージ対象が物理攻撃をする敵だった場合、物理攻撃力を(\d+)ダウン対象が物理攻撃をする敵だった場合、魔法防御力を(\d+)ダウン対象が物理攻撃をする敵だった場合、被クリダメを5％アップ対象の敵単体に(\d+)の魔法ダメージ$"=Cast time: 0.44s.\n► Deals $1 Magic damage to 1 enemy in front.\n► If the target uses Physical Attacks, deals $2 Magic damage instead, reduces its Physical Attack by $3 for 12 seconds, reduces its Magic Defense by $4 for 12 seconds, and increases the critical damage it takes by 5% for 12 seconds.\n► Deals an additional $5 Magic damage to the target.

@@ -1,0 +1,37 @@
+// [mimi:managed] category=Units unit_id=126101 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+プレシア（フォールン）=Precia (Fallen)
+
+// --- unit_data.comment ---
+【魔法】中衛で、マイペースに味方を支える破杖の少女。【飛行】し、クリティカルの強化やＨＰ・ＴＰ回復で味方を支援し、魔法攻撃力を加えた物理攻撃で敵を平らげる。=[Magic] A girl who supports her allies at her own pace from the midline, wielding a staff that shatters. She takes flight and supports allies by enhancing their critical hits and restoring HP and TP, then crushes enemies with Physical attacks augmented by her Magic Attack.
+
+// --- unique_equipment_data.equipment_name ---
+デュスノミアの破杖=Dysnomia's Shattering Staff
+
+// --- unique_equipment_data.description ---
+『端末』として利用されていた頃の忌むべき力の残滓。秩序を破壊した破滅の力を正しく使う術を知ることこそが無垢なる少女の贖罪である。=The lingering remnants of the accursed power from when she was used as a 'vessel.' The innocent girl's atonement lies in learning how to properly use the power of destruction that once shattered order.
+
+// --- skill_data.name ---
+シャドウ・スプリット -破杖-=Shadow Split - Shattering Staff -
+シュバイン・クラプフェン=Schwein Klopfen
+おいしいおいのり=Tasty Prayer
+シュバイン・クラプフェン+=Schwein Klopfen+
+フォールンモード（P）=Fallen Mode (P)
+フォールンモード（P）+=Fallen Mode (P)+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理特大ダメージを与え、自分を中心とした範囲内の味方の物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。範囲内の味方の数に応じて、味方への効果量が増加する。このスキルのダメージは物理・魔法攻撃力の値を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。=Deals massive Physical Damage to 1 enemy in front, greatly increases the Physical Critical of allies within range of self, and slightly increases their Physical Critical damage. The effects on allies increase based on the number of allies in range. This skill's damage uses the combined Physical and Magic Attack values, and its critical chance uses the combined Physical and Magic Critical values.
+目の前の敵１キャラに物理大ダメージを与え、受けるクリティカルダメージを小アップさせ、その敵を中心とした範囲内の敵を束縛する。このスキルのダメージは物理・魔法攻撃力の値を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。=Deals major Physical Damage to 1 enemy in front, slightly increases the critical damage that enemy receives, and binds enemies in an area centered on that enemy. This skill's damage uses the combined Physical and Magic Attack values, and its critical chance uses the combined Physical and Magic Critical values.
+自分を中心とした範囲内の味方の物理クリティカルを中アップ、ＨＰを中回復、ＴＰを小回復させる。目の前の敵１キャラの受けるクリティカルダメージを小アップさせる。範囲内の味方の数に応じて、物理クリティカルのアップ量が増加する。このスキルのＨＰ回復量は、物理・魔法攻撃力の値を合わせる。=Moderately increases the Physical Critical of allies within range of self, moderately restores their HP, and slightly restores their TP. Slightly increases the critical damage received by 1 enemy in front. The increase to allies' Physical Critical scales with the number of allies in range. This skill's HP recovery uses the combined Physical and Magic Attack values.
+自分の物理・魔法攻撃力を中アップし、目の前の敵１キャラに物理大ダメージを与え、受けるクリティカルダメージを小アップさせ、その敵を中心とした範囲内の敵を束縛する。このスキルのダメージは物理・魔法攻撃力の値を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。=Moderately increases own Physical and Magic Attack, deals major Physical Damage to 1 enemy in front, slightly increases the critical damage that enemy receives, and binds enemies in an area centered on that enemy. This skill's damage uses the combined Physical and Magic Attack values, and its critical chance uses the combined Physical and Magic Critical values.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_806a47dbf8d0:79e242078f4974ac
+r:"^敵単体に(\d+)の物理ダメージ範囲内の味方の物理クリティカルを30アップ範囲内の味方の物理攻撃クリティカル時のダメージを1％アップ$"=► Deals $1 P.DMG to one enemy. The damage uses the combined P.ATK and M.ATK values.\n► Increases the P.CRIT of allies within 220 range of self by 30 for 18s.\n► Increases the P.CRIT DMG of allies within 220 range of self by 1% for 18s.\n► Increases the effects on allies based on the number of allies within range.
+// mimi:sk=sk_8605aaf63300:b612e5662c9a884d
+r:"^敵単体に(\d+)の物理ダメージ敵単体の被クリダメを4％アップ範囲内の敵を一定時間行動不能にする$"=Cast time: 0.44s.\n► Deals $1 P.DMG to one enemy. The damage uses the combined P.ATK and M.ATK values.\n► Increases the critical damage received by one enemy by 4% for 12s.\n► Binds enemies within 200 range of the target for 2.5s.
+// mimi:sk=sk_0c42c2cca42e:2425856f69f1e45a
+r:"^範囲内の味方の物理クリティカルを10アップ範囲内の味方のＨＰを(\d+)回復敵単体のクリティカルを受けた際のダメージを6％アップ範囲内の味方のＴＰを80回復$"=Cast time: 0.44s.\n► Increases the P.CRIT of allies within 220 range of self by 10 for 12s.\n► Restores $1 HP to allies within 220 range of self. The recovery uses the combined P.ATK and M.ATK values.\n► Increases the critical damage received by one enemy by 6% for 12s.\n► Restores 80 TP to allies within 220 range of self.
+// mimi:sk=sk_49ef9d856b4c:56e7450a7469a61a
+r:"^敵単体に(\d+)の物理ダメージ敵単体の被クリダメを6％アップ範囲内の敵を一定時間行動不能にする自分の物理攻撃力を(\d+)アップ自分の魔法攻撃力を(\d+)アップ$"=Cast time: 0.44s.\n► Increases own P.ATK by $2 for 12s.\n► Increases own M.ATK by $3 for 12s.\n► Deals $1 P.DMG to one enemy. The damage uses the combined P.ATK and M.ATK values.\n► Increases the critical damage received by one enemy by 6% for 12s.\n► Binds enemies within 200 range of the target for 2.5s.

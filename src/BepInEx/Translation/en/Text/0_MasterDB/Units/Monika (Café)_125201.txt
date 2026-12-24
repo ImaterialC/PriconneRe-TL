@@ -1,0 +1,29 @@
+// [mimi:managed] category=Units unit_id=125201 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+モニカ（カフェ）=Monika (Café)
+
+// --- unit_data.comment ---
+【物理】中衛で、駄菓子を振舞い福を蒔く猫カフェ店員。攻撃を３回受けるまで味方全体の物理攻撃力を極大アップさせ、２種の物防ダウンスキルで序盤を一気に加勢する。=[Physical] A midliner and cat cafe attendant who spreads good fortune by serving snacks. Greatly increases all allies' Physical Attack until they are hit 3 times, then helps them take control of the early battle with 2 skills that reduce Physical Defense.
+
+// --- unique_equipment_data.equipment_name ---
+ナッシュカッツェ店長服=Nash Katze Manager Uniform
+
+// --- unique_equipment_data.description ---
+ナッシュカッツェの駄菓子担当店員兼店長であるモニカの制服。溢れるお菓子と店への愛が老若男女問わず多くの猫と人々を引き寄せる。=The uniform worn by Monika, the Nash Katze snack clerk and manager. Her overflowing love for sweets and the shop draws in cats and people of all ages.
+
+// --- skill_data.name ---
+招福カッツェンレーゲン=Good Fortune Katzenregen
+バブルガムポップ=Bubblegum Pop
+キャンディシャワー=Candy Shower
+バブルガムポップ+=Bubblegum Pop+
+コーヒーブレイク=Coffee Break
+コーヒーブレイク+=Coffee Break+
+
+// --- skill_data.description ---
+自分に継続ＴＰ回復状態を付与し、味方全体の物理防御力を中アップさせる。３回攻撃を受けるか一定時間経過するまでの間、味方全体の物理攻撃力を極大アップさせる。=Grants self continuous TP recovery and moderately increases all allies' Physical Defense. Massively increases all allies' Physical Attack until they have been hit 3 times or a set time has passed.
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。初回発動時、さらに追加で物理防御力を大ダウンさせる。=Deals major Physical Damage to 1 enemy in front and slightly reduces their Physical Defense. On the first activation, additionally greatly reduces their Physical Defense.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_4b4ecbf7061b:e1ec9db3db13c2c1
+r:"^キャンディを振りまいている間、味方全体の物理攻撃力を(\d+)アップ味方全体の物理防御力を(\d+)アップ毎秒ＴＰを15回復する$"=Cast time: 0.59s.\n► Grants self continuous TP recovery for 24s.\n► Increases all allies' P.DEF by $2 for 24s.\n\nWhile Candy Shower is active:\n► Increases all allies' P.ATK by $1 for 24s.\n► Restores 15 TP per second.

@@ -1,0 +1,37 @@
+// [mimi:managed] category=Units unit_id=124101 tables=skill_data,unique_equipment_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+ヨリ（クリスマス）=Yori (Christmas)
+
+// --- unit_data.comment ---
+【魔法】中衛で、光を灯し幸せを届ける双子の姉サンタ。最も近い１キャラの魔法攻撃力や行動速度アップ、ＴＰの回復に加え、全員を支援するスキルで聖夜の勝利を飾る。=[Magic] A midliner and the twin sisters' older sister Santa, who brings light and happiness. She greatly boosts the closest ally's Magic Attack and Action Speed and restores their TP, then supports the whole party with skills to secure victory on Christmas Eve.
+
+// --- unique_equipment_data.equipment_name ---
+ヨリからのぬいぐるみ=Plushie from Yori
+
+// --- unique_equipment_data.description ---
+特別な人へのクリスマスプレゼントとして渡したぬいぐるみ、の予備。どことなくヨリに似ており、撫でると素直な気持ちを吐露するという。=A spare of the plushie given as a Christmas present to someone special. It vaguely resembles Yori, and supposedly petting it makes her reveal her true feelings.
+
+// --- unit_comments.description ---
+エンジェルだって…\n「みんな」じゃなくて\n「誰か」を幸せにしたいって\n思うときがあってもいいでしょ=Even angels sometimes want to make one person happy, instead of everyone.
+
+// --- skill_data.name ---
+ホーリーナイトハプニング=Holy Night Mishap
+エンジェルウィッシュ=Angel Wish
+エンジェルコーデ=Angel Coordinates
+エンジェルウィッシュ+=Angel Wish+
+エンジェルセレブレーション=Angel Celebration
+エンジェルセレブレーション+=Angel Celebration+
+
+// --- skill_data.description ---
+味方全体の魔法攻撃力を中アップ、ＨＰを中回復させる。=Moderately increases all allies' Magic Attack and restores a moderate amount of HP to all allies.
+最も近くの味方の魔法攻撃力と行動速度を特大アップ、ＴＰを大回復させる。=Massively increases the closest ally's Magic Attack and Action Speed and greatly restores their TP.
+味方全体の魔法攻撃力を大アップ、ＨＰを中回復させる。最も近くの味方の魔法クリティカルダメージを小アップさせる。=Greatly increases all allies' Magic Attack and moderately restores all allies' HP. Slightly increases the closest ally's Magic Critical Damage.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c82fffeae9e8:049d16b923dc3eb4
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体のＨＰを(\d+)回復$"=Cast time: 0.59s.\n► Increases all allies' M.ATK by $1 and restores $2 HP to all allies.
+// mimi:sk=sk_fd5f8c110ed1:973809b5411a5971
+r:"^味方単体の魔法攻撃力を(\d+)アップ味方単体の行動速度150％アップ味方単体のＴＰを350回復$"=Cast time: 0.59s.\n► Increases the closest ally's M.ATK by $1 and Action Speed by 150% for 12 seconds. Restores 350 TP to that ally.
+// mimi:sk=sk_aead65a8efa3:a94753fff632ed60
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体のＨＰを(\d+)回復味方単体の魔法攻撃クリティカル時のダメージを10％アップ$"=Cast time: 0.59s.\n► Increases all allies' M.ATK by $1 and restores $2 HP to all allies. Increases the closest ally's Magic Critical Damage by 10% for 12 seconds.

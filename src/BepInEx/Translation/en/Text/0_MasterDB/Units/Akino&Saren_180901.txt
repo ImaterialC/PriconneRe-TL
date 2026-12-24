@@ -1,0 +1,44 @@
+// [mimi:managed] category=Units unit_id=180901 tables=skill_data,unique_equipment_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+アキノ＆サレン=Akino&Saren
+
+// --- unit_data.comment ---
+【物理】中衛で背を預けあう最高の好敵手で親友の二人。味方の物理攻撃をサポートしつつＨＰとＴＰを継続回復しＨＰが多いほど威力が増すＵＢで、共に勝利の道を征く。=[Physical] Two best friends and rivals, standing back to back in the middle guard position. They support their allies' Physical Attack while continuously restoring HP and TP, then advance together toward victory with a Union Burst that grows stronger with higher HP.
+
+// --- unique_equipment_data.equipment_name ---
+好敵手たちの輝き=Radiance of Rivals
+
+// --- unique_equipment_data.description ---
+アキノとサレン二人の気持ちが一つになり出現した、高貴なる髪飾り。時に競い合い時に手を取り合い共に高め合う関係こそが最高の好敵手。=The noble hair ornaments that appeared when the feelings of Akino and Saren became one. A relationship where they sometimes compete, sometimes join hands, and always help each other grow makes them the greatest of rivals.
+
+// --- unit_comments.description ---
+共に競い高め合う…\nそれこそが高貴な\n友情というものですわ！=Competing and growing stronger together... That is what noble friendship is all about!
+私たちが揃えばできないことなど\nありませんわ！\n邪魔をするというなら\n覚悟してくださいまし♪=When the two of us are together, there is nothing we cannot do! If you try to get in our way, you had best be prepared!♪
+あたしたちが揃えば\n向かうところ敵なしね♪\nおとなしくしてないと\nけがするわよ？=When we're together, no enemy can stand against us! Better behave, or you'll get hurt, okay?
+お誕生日おめでとうございます！\n私たち二人でたっぷりと\nお祝いさせていただきますわ！\nささ、こちらへどうぞ♪=Happy birthday! The two of us shall celebrate you in grand style! Come, this way!♪
+誕生日おめでとう\nあんたのおかげで\nもっと仲良くなれたから\n二人でお祝いさせてもらうわね♪=Happy birthday! Thanks to you, we became even closer, so let us celebrate together!♪
+
+// --- skill_data.name ---
+ノーブルブレイズ=Noble Blaze
+ファイアエンハンスメント=Fire Enhancement
+グリッターフォース=Glitter Force
+ファイアエンハンスメント+=Fire Enhancement+
+ノーブルグリッター=Noble Glitter
+ノーブルグリッター+=Noble Glitter+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理特大ダメージを与える。自分のＨＰが高いほど、このダメージが増加する。その敵を中心に物理ダメージフィールドを展開する。=Deals massive physical damage to 1 enemy in front. Damage increases based on own HP. Creates a physical damage field centered on that enemy.
+味方全体の物理攻撃力を特大アップ、物理クリティカルと物理クリティカルダメージを小アップさせる。=Massively increases all allies' Physical Attack and slightly increases their Physical Critical and Physical Critical Damage.
+自分を中心とした範囲内の味方のＨＰとＴＰを小回復させるフィールドを展開する。自分のＴＰを大回復する。=Creates a field centered on herself that slightly restores the HP and TP of allies within range. Greatly restores own TP.
+味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。自分の物理攻撃力と物理クリティカルを特大アップ、物理クリティカルダメージを中アップ、ＨＰを小回復、ＴＰを大回復する。=Massively increases all allies' Physical Attack, greatly increases their Physical Critical, and slightly increases their Physical Critical Damage. Massively increases own Physical Attack and Physical Critical, moderately increases own Physical Critical Damage, slightly restores own HP, and greatly restores own TP.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c3796b912ba4:9a63a6409c3f5167
+r:"^敵単体に(\d+)の物理ダメージ毎秒(\d+)の物理ダメージを与えるフィールドを展開する$"=► Deals $1 physical damage to 1 enemy in front. Damage increases based on own HP.\n► Creates a field centered on the target with a 300 radius that deals $2 physical damage every second for 15.5s.
+// mimi:sk=sk_1b42d81800a9:d394e13d533d6157
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを30アップ味方全体の物理攻撃クリティカル時のダメージを10％アップ$"=Cast time: 0.59s.\n► Massively increases all allies' P.ATK by $1 for 12s.\n► Slightly increases all allies' P.CRIT by 30 for 12s.\n► Slightly increases all allies' P.CRIT DMG by 10% for 12s.
+// mimi:sk=sk_771f8a7d628c:23032ad4933be8e5
+r:"^毎秒ＴＰを10回復するフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する自分のＴＰを280回復$"=Cast time: 0.59s.\n► Creates a field centered on self with a 300 radius that restores allies' TP by 10 every second for 12.5s.\n► Creates a field centered on self with a 300 radius that restores allies' HP by $1 every second for 12.5s.\n► Greatly restores own TP by 280.
+// mimi:sk=sk_986211477383:d51e7083fba09d7f
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体の物理攻撃クリティカル時のダメージを12％アップ自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを200アップ自分の物理攻撃クリティカル時のダメージを24％アップ自分のＴＰを280回復自分のＨＰを(\d+)回復$"=Cast time: 0.59s.\n► Massively increases all allies' P.ATK by $1 for 12s.\n► Greatly increases all allies' P.CRIT by 100 for 12s.\n► Slightly increases all allies' P.CRIT DMG by 12% for 12s.\n► Massively increases own P.ATK by $2 and P.CRIT by 200 for 12s.\n► Moderately increases own P.CRIT DMG by 24% for 12s.\n► Greatly restores own TP by 280.\n► Slightly restores own HP by $3.

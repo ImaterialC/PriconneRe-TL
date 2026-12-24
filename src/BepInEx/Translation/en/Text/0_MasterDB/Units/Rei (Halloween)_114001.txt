@@ -1,0 +1,47 @@
+// [mimi:managed] category=Units unit_id=114001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+レイ（ハロウィン）=Rei (Halloween)
+
+// --- unit_data.comment ---
+【物理】中衛で、手負いの敵を死に誘う、幽雅の剣士。ＨＰが50％未満の敵に対し放つと、威力が大アップする範囲攻撃を繰り出し負傷した敵の戦意を一気に叩き折る。=[Physical] An elegant swordswoman who leads wounded enemies to their doom from the midline. Her area attack deals greatly increased damage to enemies below 50% HP, shattering the fighting spirit of the wounded in one blow.
+
+// --- unique_equipment_data.equipment_name ---
+ビューティーホロウ=Beautiful Hollow
+
+// --- unique_equipment_data.description ---
+ツムギが仕立てたレイ専用ドレス。随所に繊細な装飾が施され、レイの剣技を邪魔しないように機能性にも配慮された珠玉のハロウィン衣装。=A dress tailored by Tsumugi exclusively for Rei. Delicately decorated throughout and carefully designed for ease of movement, this is a superb Halloween outfit that won't get in the way of Rei's swordplay.
+
+// --- unit_comments.description ---
+ツムギが作ってくれたこの衣装\nとても素敵だね…ふふ、\n幽霊たちも、似合ってるって\n言ってくれているのかな？=This outfit Tsumugi made for me is lovely... Hehe, I wonder if the ghosts are telling me it suits me too?
+
+// --- room_unit_comments.description ---
+次は彼と\nどんなハロウィンを\n過ごそうかな…=I wonder what kind of Halloween I should spend with him next time...
+今度のハロウィンは\nユイとヒヨリを\n誘ってみようかな=Maybe I'll invite Yui and Hiyori to Halloween next time.
+お菓子もいいけど\nちゃんと昼食も\nとるんだよ=Sweets are nice, but make sure you eat lunch too.
+お菓子がいっぱいだ…\nこういうのって\n見ているだけで心が\n躍ってしまうね=There's so much candy... Just looking at it gets my heart racing.
+キミたちも\n仮装に興味は\nあるかな？　…ふふ=Are you interested in costumes too? ...Hehe.
+いい香りだけど\n幽霊が集まったり\nしないだろうか…？=It smells nice, but... do you think it might attract ghosts?
+暖かい…一息ついたら\nハロウィンの\nパレードを\n見に行こうかな=So warm... Once I've taken a breather, maybe I'll go watch the Halloween parade.
+ハロウィンを本気で\n楽しむなら\n食事もしっかり\nとっておかないとね=If we're going to enjoy Halloween properly, we need to eat well too.
+ハロウィンの\nホラー小説か…\nけ、結構\n怖いものだね…？=A horror novel about Halloween... I-it's pretty scary, isn't it...?
+
+// --- skill_data.name ---
+トリニティファントム=Trinity Phantom
+ホロウスラスト=Hollow Thrust
+コールオブゴースト=Call of Ghosts
+ホロウスラスト+=Hollow Thrust+
+ハロウィンフェンサー=Halloween Fencer
+ハロウィンフェンサー+=Halloween Fencer+
+
+// --- skill_data.description ---
+前方範囲内の敵に物理中ダメージを与える。対象のＨＰが最大ＨＰの50%未満の場合、ダメージが増加する。=Deals medium Physical damage to enemies in front. Damage increases if a target has less than 50% of their max HP.
+前方範囲内の敵に物理小ダメージを与える。対象のＨＰが最大ＨＰの50%未満の場合、ダメージが増加し、さらに物理防御力を中ダウンさせる。=Deals small Physical damage to enemies in front. If a target has less than 50% of their max HP, damage increases and their Physical Defense is moderately decreased.
+自分の物理攻撃力を特大アップする。=Massively increases own Physical Attack.
+前方範囲内の敵に物理小ダメージを与える。対象のＨＰが最大ＨＰの50%未満の場合、ダメージが増加し、さらに物理防御力を大ダウンさせる。=Deals small Physical damage to enemies in front. If a target has less than 50% of their max HP, damage increases and their Physical Defense is greatly decreased.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_33aca328a5be:9e19d5cf3c5fe336
+r:"^対象の残りＨＰが50％未満の場合、範囲内の敵に(\d+)の物理ダメージ対象の残りＨＰが50％以上の場合、範囲内の敵に(\d+)の物理ダメージ$"=► If an enemy in front within 700 range (AoE 1) has less than 50% of their max HP, deals $1 P.DMG to enemies in front within 700 range (AoE 1).\n► If an enemy in front within 700 range (AoE 1) has 50% or more of their max HP, deals $2 P.DMG to enemies in front within 700 range (AoE 1).
+// mimi:sk=sk_9342ce3d639e:940621b0fb0b3ccc
+r:"^対象の残りＨＰが50％未満の場合、範囲内の敵に(\d+)の物理ダメージ対象の残りＨＰが50％以上の場合、範囲内の敵に(\d+)の物理ダメージ対象の残りＨＰが50％未満の場合、範囲内の敵の物理防御力を(\d+)ダウン$"=Cast time: 0.59s.\n► If an enemy in front within 700 range (AoE 1) has less than 50% of their max HP, deals $1 P.DMG to enemies in front within 700 range (AoE 1).\n► If an enemy in front within 700 range (AoE 1) has 50% or more of their max HP, deals $2 P.DMG to enemies in front within 700 range (AoE 1).\n► If an enemy in front within 700 range (AoE 1) has less than 50% of their max HP, reduces their P.DEF by $3 for 12s.

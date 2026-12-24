@@ -1,0 +1,53 @@
+// [mimi:managed] category=Units unit_id=115601 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+ユイ（儀装束）=Yui (Ceremonial)
+
+// --- unit_data.comment ---
+【魔法】中衛で精霊術を操り味方を支える儀装の魔法士。複数の物理攻撃力の強化スキルで味方を攻撃支援しつつ強力な回復スキルで、前線を整えバトルを掌握する。=[Magic] A ceremonial mage who supports her allies with spirit arts from the midline. She boosts allies' offense with multiple skills that increase Physical Attack, then heals powerfully to stabilize the frontline and take control of battle.
+
+// --- unique_equipment_data.equipment_name ---
+大精霊の儀仗=Great Spirit Ritual Staff
+木漏れ日の白装束=Sunlit White Robes
+
+// --- unique_equipment_data.description ---
+エルフの里に代々伝わる、精霊との契約の儀式の際に用いられる儀杖。精霊と心通わせた者は自然と一体となり大きな祝福の力を得るという。=A ritual staff passed down through generations in the elven village, used in ceremonies to form contracts with spirits. Those who connect with spirits become one with nature and gain great blessings.
+あくまで由緒正しきエルフの装束。大切な衣裳であることはユイも理解しているが、布面積のせいで羞恥心が刺激されてしまうのが悩み。=These are, after all, traditional elven robes. Yui knows they are a precious outfit, but the lack of fabric makes her feel embarrassed, which is a problem.
+
+// --- unit_comments.description ---
+人と精霊の気持ちが通じ合うなら\nこの気持ちも、騎士クンに\n通じたらいいのにな…あれ…？\n今、何も言ってない…よね…！？=If people and spirits can understand each other's feelings, I hope these feelings can reach Kishi-kun too... Huh...? I didn't say anything just now... right!?
+
+// --- room_unit_comments.description ---
+あっ、精霊が…\nふふ、応援ありがとう\nわたしの想い…いつか\n必ず伝えるね=Oh, a spirit... Hehe, thanks for cheering me on. Someday, I'll tell him how I feel... I promise.
+ひゃうっ！　もう…\n急に背中を触るなんて\nいたずら好きな精霊に\n育てた覚えはないのに=Eep! Jeez... Don't touch my back so suddenly! I never raised a spirit to be such a prankster.
+儀式用の衣装…\nあんまり激しい動きは\nできないよね…でも\n戦う時は気にしない！=Ritual clothes... I can't move around too wildly in these... But I don't mind when I'm fighting!
+ふふっ、こうやって、\n楽しく精霊とお話し\nしていられる、平穏な\n日々が続くといいな=Hehe, I hope these peaceful days continue, where I can happily talk with spirits like this.
+
+// --- skill_data.name ---
+スピリットプレシャス=Spirit Precious
+スピリチュアルブレイブ=Spiritual Brave
+ギフトスピリット=Gift Spirit
+スピリチュアルブレイブ+=Spiritual Brave+
+ギフトスピリット+=Gift Spirit+
+スピリットグレイス=Spirit Grace
+スピリットグレイス+=Spirit Grace+
+
+// --- skill_data.description ---
+味方全体のＨＰを中回復、物理攻撃力を大アップさせる。最も前の味方に継続ＨＰ回復状態を付与する。=Restores all allies' HP by a medium amount and greatly increases their Physical Attack. Grants the foremost ally continuous HP recovery.
+最も物理攻撃力が高い味方を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルを中アップさせる。=Greatly increases the Physical Attack and moderately increases the Physical Critical of allies in range centered on the ally with the highest Physical Attack.
+最も物理攻撃力が高い味方を中心とした範囲内の味方のＴＰを小回復させる。=Slightly restores TP to allies in range centered on the ally with the highest Physical Attack.
+最も物理攻撃力が高い味方を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＴＰ上昇を小アップさせる。=Massively increases the Physical Attack, greatly increases the Physical Critical, and slightly increases TP Gain of allies in range centered on the ally with the highest Physical Attack.
+自分の魔法攻撃力を大アップする。最も物理攻撃力が高い味方を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせ、物理無効バリアと魔法無効バリアを展開し、ＴＰを中回復させる。範囲内の味方の数に応じて、物理攻撃力と物理クリティカルダメージのアップ量とバリアの無効ダメージ量が最大４倍まで増加する。=Greatly increases own Magic Attack. Massively increases the Physical Attack, slightly increases Physical Critical Damage, grants Physical and Magic Damage Nullifying Barriers, and moderately restores TP to allies in range centered on the ally with the highest Physical Attack. The amount of increase to Physical Attack and Physical Critical Damage, and the amount of damage nullified by the barriers, increases by up to 4 times based on the number of allies in range.
+最も物理攻撃力が高い味方を中心とした範囲内の味方のＴＰを小回復、物理攻撃力を小アップさせる。=Slightly restores TP and slightly increases the Physical Attack of allies in range centered on the ally with the highest Physical Attack.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_41e397cc7b4f:38341ec8be1f9a59
+r:"^味方全体のＨＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=► Restores $1 HP to all allies.\n► Increases all allies' P.ATK by $2 for 18 seconds.\n► Grants the foremost ally continuous HP recovery, restoring $3 HP every second for 6 seconds.
+// mimi:sk=sk_db4b7a34cd56:a5aecc6b5352fd20
+r:"^範囲内の味方のＴＰを(\d+)回復$"=Cast time: 0.5s.\n► Restores $1 TP to allies within 50 range of the ally with the highest P.ATK.
+// mimi:sk=sk_4078a820af33:b6e1be18f7056aa6
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方のＴＰ上昇を5アップ$"=Cast time: 0.7s.\n► Increases allies within 50 range of the ally with the highest P.ATK's P.ATK by $1, P.CRIT by 100, and TP Gain by 5 for 12 seconds.
+// mimi:sk=sk_06085f9aec4d:5436b25aa28363c1
+r:"^自分の魔法攻撃力を(\d+)アップ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリダメを6％アップ(\d+)ダメージ分の物理無効バリアを展開する(\d+)ダメージ分の魔法無効バリアを展開する範囲内の味方のＴＰを160回復$"=Cast time: 0.5s.\n► Increases own M.ATK by $1 for 180 seconds.\n► Increases allies within 50 range of the ally with the highest P.ATK's P.ATK by $2 and P.CRIT DMG by 6%, grants them Physical and Magic Damage Nullifying Barriers that nullify $3 and $4 damage respectively, and restores 160 TP for 18 seconds. The P.ATK and P.CRIT DMG boosts and the damage nullified by the barriers increase by up to 4 times based on the number of allies in range.
+// mimi:sk=sk_c696ac171108:f0891ec8db65c712
+r:"^範囲内の味方のＴＰを154回復範囲内の味方の物理攻撃力を(\d+)アップ$"=Cast time: 0.5s.\n► Restores 154 TP to allies within 50 range of the ally with the highest P.ATK.\n► Increases those allies' P.ATK by $1 for 12 seconds.

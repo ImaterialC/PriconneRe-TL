@@ -1,0 +1,28 @@
+// [mimi:managed] category=Units unit_id=135601 tables=skill_data,unit_data
+
+// --- unit_data.unit_name ---
+シナツ=Shinatsu
+
+// --- unit_data.comment ---
+【物理】前衛から、風裂く刃で世界を護る孤高の剣豪。卓越した剣技で敵の攻撃を捌いて反撃し、初回ＵＢで生成する分身と共に疾風迅雷の攻めで、未来へと駆け抜ける。=[Physical] A solitary swordmaster who protects the world from the front line with blades that cleave the wind. She parries enemy attacks with peerless swordplay and counters, then races toward the future with a swift, fierce assault alongside a clone created by her first Union Burst.
+
+// --- skill_data.name ---
+神業・大祓科戸風=Godlike Art: Great Purification, Wind of the Heaven
+天ツ風=Heavenly Wind
+天ツ風+=Heavenly Wind+
+
+// --- skill_data.description ---
+【召喚】目の前の敵１キャラに物理特大ダメージを与える。自分が生成した分身が味方にいる場合、さらに追加で物理特大ダメージを与え、受ける物理ダメージを小アップさせる。初回発動時、さらに味方全体の行動速度を大アップさせ、ＵＢを発動しない自分の分身を生成する。=[Summon] Deals massive Physical damage to 1 enemy in front. If a clone created by self is on the allied side, deals extra massive Physical damage and slightly increases the Physical damage the enemy takes. On first activation, greatly boosts all allies' action speed and summons a clone of self that cannot use a Union Burst.
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。自分に物理無効バリアを展開し、ＨＰを中回復する。=Deals large Physical damage to 1 enemy in front and slightly reduces their Physical Defense. Grants self a Physical damage nullifying barrier and moderately restores own HP.
+自分が受けるダメージを50％軽減する状態になる。自分より前に味方がいない場合、ダメージ軽減状態は解除される。自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップする。=Reduces damage taken by self by 50%. If no ally is in front of self, removes the damage reduction effect. Greatly boosts own Physical Attack and slightly boosts own Physical Critical damage.
+敵から攻撃を受けた時に発動し、その敵に物理中ダメージを与える。=Activates when hit by an enemy attack and deals medium Physical damage to that enemy.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_72e8064a8b9c:fd99bb0a2e49dc24
+r:"^敵単体に(\d+)の物理ダメージシナツの分身がいる場合、敵単体に(\d+)の物理ダメージシナツの分身がいる場合、敵単体の受ける物理ダメージを8％アップ初使用時、分身を生成する初使用時、味方全体の行動速度100％アップ$"=► Deals $1 P.DMG to 1 enemy.\n\nIf a clone created by self is on the allied side:\n► Deals $2 P.DMG to 1 enemy.\n► Increases that enemy's P.DMG taken by 8% for 18s.\n\nOn first activation:\n► Summons a clone of self that cannot use a Union Burst.\n► Boosts all allies' action speed by 100% for 180s.
+// mimi:sk=sk_d94867ae46b5:3edad574a53c9184
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン(\d+)ダメージ分の物理無効バリアを展開する自分のＨＰを(\d+)回復$"=► Deals $1 P.DMG to 1 enemy in front.\n► Reduces that enemy's P.DEF by $2 for 18s.\n► Grants self a Physical damage nullifying barrier with $3 capacity for 18s.\n► Restores own HP by $4.
+// mimi:sk=sk_04a2dc8b2ecb:93621c5f1fd7d5f6
+r:"^自分をダメージ軽減状態にする自分の物理攻撃力を(\d+)アップ自分の物理クリダメを10％アップ$"=► Reduces damage taken by self by 50% for 6s. The effect is removed if no ally is in front of self.\n► Boosts own P.ATK by $1 for 12s.\n► Boosts own P.CRIT damage by 10% for 12s.
+// mimi:sk=sk_a3ad826e916c:c9926b5c60a939c9
+r:"^自分を攻撃した敵に(\d+)の物理ダメージ$"=► When hit by an enemy attack, deals $1 P.DMG to that enemy.

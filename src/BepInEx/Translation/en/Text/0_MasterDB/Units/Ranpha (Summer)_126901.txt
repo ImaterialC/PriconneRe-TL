@@ -1,0 +1,33 @@
+// [mimi:managed] category=Units unit_id=126901 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ランファ（サマー）=Ranpha (Summer)
+
+// --- unit_data.comment ---
+【魔法】後衛で、密やかな潮騒に耳を傾ける晩陽の歌姫。魔法クリティカルの極大アップを筆頭に攻防両面で周囲の味方を強化し、さらに自身もＵＢで数多の敵を退かせる。=[Magic] A songstress of the setting sun, listening to the quiet sound of the waves from the back line. She strengthens nearby allies in both offense and defense, led by an enormous increase to Magic Critical, and drives back countless enemies herself with her Union Burst.
+
+// --- unique_equipment_data.equipment_name ---
+歌姫の翳傘=Songstress's Shade Parasol
+
+// --- unique_equipment_data.description ---
+夏の陽光を避けるためにランファが選んだ日傘。恥ずかしがり顔を隠すもののその美麗な肢体全てはカバーしきれず逆に衆目を集めてしまう。=The parasol Ranpha chose to shield herself from the summer sun. It hides her bashful face, but cannot cover her entire beautiful figure, so it only draws more attention.
+
+// --- skill_data.name ---
+ネフライトアリア=Nephrite Aria
+セイレーンブレス=Siren's Breath
+サンシェイドバリア=Sunshade Barrier
+セイレーンブレス+=Siren's Breath+
+マリンボイス=Marine Voice
+マリンボイス+=Marine Voice+
+
+// --- skill_data.description ---
+自分を中心とした範囲内の敵に魔法大ダメージを与え、自分を中心とした範囲内の味方の魔法攻撃力を特大アップさせる。範囲内の敵の数に応じて、効果量が増加する。=Deals major Magic Damage to enemies within range of self and greatly increases the Magic Attack of allies within range of self. Effects increase based on the number of enemies in range.
+自分を中心とした範囲内の味方の魔法攻撃力を大アップ、魔法クリティカルを極大アップ、魔法クリティカルダメージを小アップさせる。=Greatly increases the Magic Attack and enormously increases the Magic Critical of allies within range of self, and slightly increases their Magic Critical damage.
+自分を中心とした範囲内の味方に物理/魔法無効バリアを展開し、継続ＨＰ回復状態と継続ＴＰ回復状態を付与する。=Grants allies within range of self a physical and magic damage nullification barrier, continuous HP recovery, and continuous TP recovery.
+自分を中心とした範囲内の味方の魔法攻撃力を大アップ、魔法クリティカルを極大アップ、魔法クリティカルダメージを小アップさせる。範囲内の味方の数に応じて、魔法クリティカルダメージのアップ量が最大７キャラ分まで増加する。=Greatly increases the Magic Attack and enormously increases the Magic Critical of allies within range of self, and slightly increases their Magic Critical damage. The increase to Magic Critical damage scales with the number of allies in range, up to 7 allies.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_42619c5e7be7:e134aadbbc6f3aa2
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法クリティカルを700アップ範囲内の味方の魔法攻撃クリティカル時のダメージを10％アップ$"=Cast time: 1.05s.\n► Boosts allies' Magic Attack within a radius of 150 by $1 for 12s.\n► Boosts allies' Magic Critical by 700 for 12s.\n► Boosts allies' magic critical damage by 10% for 12s.
+// mimi:sk=sk_4d5877a31b87:765a9769e33948a4
+r:"^(\d+)ダメージ分の物理魔法無効バリアを展開する毎秒ＨＰを(\d+)回復する毎秒ＴＰを10回復する$"=Cast time: 1.05s.\n► Grants allies within a radius of 150 a physical/magic null barrier that blocks $1 damage for 12s.\n► Restores $2 HP to allies within a radius of 150 every second for 10.5s.\n► Restores 10 TP to allies within a radius of 150 every second for 10.5s.

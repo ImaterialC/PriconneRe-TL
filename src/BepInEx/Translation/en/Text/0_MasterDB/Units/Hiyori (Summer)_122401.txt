@@ -1,0 +1,37 @@
+// [mimi:managed] category=Units unit_id=122401 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ヒヨリ（サマー）=Hiyori (Summer)
+
+// --- unit_data.comment ---
+【物理】前衛で皆にエールを送り鼓舞する真夏の元気娘。味方のＨＰを継続回復し行動速度アップの他、味方の数に応じてクリティカル強化と攻撃力を引き上げ勝利に導く。=[Physical] A lively girl who cheers on and inspires her allies from the front line in the height of summer. She continuously restores allies' HP and increases their action speed, while boosting their critical rate and attack power based on the number of allies, leading them to victory.
+
+// --- unique_equipment_data.equipment_name ---
+トゥインクルサマービキニ=Twinkle Summer Bikini
+
+// --- unique_equipment_data.description ---
+南の島でのバカンスのために用意したヒヨリの水着。かけがえのない夏の思い出がたっぷり詰まっており見ているだけで元気が出てくる。=A swimsuit Hiyori prepared for a vacation on a southern island. It's filled with irreplaceable summer memories, and just looking at it gives her energy.
+
+// --- skill_data.name ---
+ヒヨリチアーサンシャイン=Hiyori Cheer Sunshine
+肉球スプラッシュ=Paw Pad Splash
+ハートリィハイブイ=Hearty High V
+肉球スプラッシュ+=Paw Pad Splash+
+ミッドサマーエール=Midsummer Cheer
+ミッドサマーエール+=Midsummer Cheer+
+
+// --- skill_data.description ---
+自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルを中アップ、物理クリティカルダメージを小アップさせる。範囲内の味方の数に応じて、物理攻撃力と物理クリティカルのアップ量が増加する。=Moderately increases the Physical Attack and Physical Critical of allies within range centered on the user, and slightly increases their Physical Critical damage. The increases to Physical Attack and Physical Critical grow based on the number of allies within range.
+自分を中心とした範囲内の味方の物理攻撃力を小アップ、行動速度を大アップさせる。範囲内の味方の数に応じて、物理攻撃力のアップ量が増加する。=Slightly increases the Physical Attack and greatly increases the action speed of allies within range centered on the user. The increase to Physical Attack grows based on the number of allies within range.
+自分を中心とした範囲内の味方のＨＰを小回復させ、継続ＨＰ回復状態を付与する。=Slightly restores the HP of allies within range centered on the user and grants them continuous HP recovery.
+自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルを小アップ、行動速度を大アップさせる。範囲内の味方の数に応じて、物理攻撃力と物理クリティカルのアップ量が増加する。=Greatly increases the Physical Attack, slightly increases the Physical Critical, and greatly increases the action speed of allies within range centered on the user. The increases to Physical Attack and Physical Critical grow based on the number of allies within range.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_d7efce6339f8:1613ddc3b527e595
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを20アップ範囲内の味方の物理攻撃クリティカル時のダメージを3％アップ$"=► Boosts allies' Physical Attack by $1 for 18s, Physical Critical by 20, and Physical Critical damage by 3%. The boosts increase based on the number of allies within 80 range and a radius of 2.
+// mimi:sk=sk_f81d2a5efe95:94c305d080827e50
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の行動速度50％アップ$"=Cast time: 0.59s.\n► Boosts allies' Physical Attack by $1 and increases their action speed by 50% for 12s. The Physical Attack boost increases based on the number of allies within 80 range and a radius of 2.
+// mimi:sk=sk_ab575d01b499:0aea9b53b8ef9fb5
+r:"^範囲内の味方のＨＰを(\d+)回復毎秒ＨＰを(\d+)回復する$"=Cast time: 0.59s.\n► Restores allies' HP by $1 and restores $2 HP per second for 10.5s to allies within 80 range and a radius of 2.
+// mimi:sk=sk_1eceb24d0320:32117a9d53b1d8ff
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを10アップ範囲内の味方の行動速度50％アップ$"=Cast time: 0.59s.\n► Boosts allies' Physical Attack by $1, Physical Critical by 10, and increases their action speed by 50% for 12s. The Physical Attack and Physical Critical boosts increase based on the number of allies within 80 range and a radius of 2.

@@ -1,0 +1,36 @@
+// [mimi:managed] category=Units unit_id=121201 tables=skill_data,unique_equipment_data,unit_data
+
+// --- unit_data.unit_name ---
+ラビリスタ（オーバーロード）=Labyrista (Overload)
+
+// --- unit_data.comment ---
+【物理】前衛で世界の理をすべて見つめる『迷宮女王』。味方を攻撃面で強化し、継続ＨＰ回復を全体に付与するスキルで戦線を整え、自身も圧倒的な力で敵を殲滅する。=[Physical] A front-line Queen Labyrinth who gazes upon all the world's laws. She strengthens allies offensively and grants everyone continuous HP recovery, bringing order to the battle with her skills before annihilating enemies with her own overwhelming power.
+
+// --- unique_equipment_data.equipment_name ---
+超越叛逆のクイーンソード=Queen Sword of Transcendent Rebellion
+
+// --- unique_equipment_data.description ---
+プリンセスナイトの力の暴走で変質したラビリスタの大剣。七冠ですら制御しきれぬ強大な力は逆に主たる迷宮女王をも蝕み、拡散していく。=A greatsword belonging to Labyrista, transformed by the runaway power of a Princess Knight. Its might is too great even for a Seven Crown to control, and it eats away at its master, the Queen Labyrinth, as it spreads.
+
+// --- skill_data.name ---
+オーバーロードストラクチャ=Overload Structure
+アペンドカレッジ=Append College
+プロテクトブレイク=Protect Break
+アペンドカレッジ+=Append College+
+スカルプト=Sculpt
+エンスローンメント=Enthronement
+エンスローンメント+=Enthronement+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理大ダメージを与え、受ける物理ダメージを小アップさせる。七冠の権能を解放し自分の物理攻撃力を大アップする。=Deals massive Physical damage to 1 enemy in front and slightly increases the Physical damage they take. Unleashes the Seven Crowns' authority to greatly increase own Physical Attack.
+味方全体の物理攻撃力を中アップ、物理クリティカルを中アップさせ、継続ＨＰ回復状態を付与する。=Moderately increases all allies' Physical Attack and Physical Critical, and grants them continuous HP recovery.
+味方全体の物理攻撃力と物理クリティカルを大アップさせ、物理無効バリアを展開し、継続ＨＰ回復状態を付与する。=Greatly increases all allies' Physical Attack and Physical Critical, deploys a Physical damage nullifying barrier, and grants them continuous HP recovery.
+敵単体に物理大ダメージを与える。=Deals massive Physical damage to 1 enemy.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_19dfe9cf8467:86f9921f06ff98ad
+r:"^敵単体に(\d+)の物理ダメージその敵の受ける物理ダメージを8％アップ自分の物理攻撃力を(\d+)アップ$"=► Deals $1 P.DMG to 1 enemy in front and increases the Physical damage they take by 8% for 18s.\n► Increases own P.ATK by $2 for 180s.
+// mimi:sk=sk_50c653e61b05:882787c12e2460be
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを45アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 0.525s.\n► Increases all allies' P.ATK by $1 and P.CRIT by 45 for 12s.\n► Restores $2 HP per second to all allies for 12.5s.
+// mimi:sk=sk_e91238a48be8:594ff31089f603d5
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを80アップ(\d+)ダメージ分の物理無効バリアを展開する毎秒ＨＰを(\d+)回復する$"=Cast time: 0.525s.\n► Increases all allies' P.ATK by $1 and P.CRIT by 80 for 18s.\n► Deploys a Physical damage nullifying barrier that absorbs $2 damage for 18s.\n► Restores $3 HP per second to all allies for 18.5s.
