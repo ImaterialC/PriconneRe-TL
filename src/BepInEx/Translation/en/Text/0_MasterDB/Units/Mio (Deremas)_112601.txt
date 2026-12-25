@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=112601 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=112601 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 ミオ（デレマス）=Mio (Deremas)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】後衛で攻防共に活躍するパッション溢れる少女。ダメージを受けた味方中心に回復魔法で補助をし、さらに魔法攻撃を仕掛けて、敵を一網打尽にする。=[Magic] A passionate girl who contributes to both offense and defense from the rearguard. While supporting damaged allies with targeted healing, she fires off magical attacks to decimate the enemy formation.
+
+// --- unique_equipment_data.equipment_name ---
+ステージオブパッション=Stage of Passion
+スターライトドレス・ミオ=Starlight Dress: Mio
+
+// --- unique_equipment_data.description ---
+ミオ愛用のきらめく星杖。ミオの明るい歌声に応え、小さな流星を呼びよせ、歌う様子はスペースオペラのよう。=The sparkling star staff Mio treasures. It answers Mio's bright singing voice by calling forth little meteors, making her performance look like a space opera.
+アイドルとして多くの声援を集めた少女に贈られる、栄光のドレス。流星は友情を糧に燃え上がり輝く。彼女の道は夢の後も続いていく。=A dress of glory bestowed on a girl who has won the cheers of many as an idol. Friendship fuels the meteors' brilliant glow. Her path continues even beyond her dreams.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -23,6 +31,11 @@
 誕生日、おっめでと～！\nまた一つ大人になったキミへ\nミオちゃんからのプレゼント！\nちゃーんと大事にしてよね☆=Happy birthday to you~! To celebrate your step forward in life, here's a special Mio present! Take good care of it, OK? ☆
 
 // --- room_unit_comments.description ---
+声援を聞いてる時ね\nすごく懐かしいって\n思うことがあるんだ=When I hear the cheering, you know, sometimes it feels really nostalgic.
+私を応援してくれる\n一番大事な人が\n隣にいた気がする…=I feel like the most important person cheering me on was right beside me...
+えへへ\nいつもありがとねっ！\nパワーもらってるよ～=Ehehe, thanks for always being there! You're giving me so much energy~
+どうしたどうした～\nミオちゃんの魅力に\nメロメロなのかい？=What's wrong, what's wrong~? Head over heels for Mio-chan's charm?
+
 // (global_master.db_20230330)
 きらきらーん☆\nよし、次のステージは\nこれで行けるかも！=Sha-shing! ☆ Yeah, I think I'm ready for our next stage event now!
 私の元気でみんなも\n元気になってくれたら\nうれしいな～=I'd love it if my positive energy can make other people feel great too!
@@ -44,9 +57,29 @@
 ふむふむ…\nふむふむふむ…！\n勉強になった、ブイ☆=Hmmm... Hmmmmmm... Yep, I've learned a lot from this! Go me!
 
 // --- skill_data.name ---
+トリプル・スター+=Triple Star+
+進め☆ファイトエール+=Keep On Fighting!☆+
+
 // (global_master.db_20230330)
 スパークル・マジック=Sparkle Magic
 トリプル・スター=Triple Star
 進め☆ファイトエール=Keep On Fighting! ☆
 天性の魅力=Natural Charm
 天性の魅力+=Natural Charm+
+
+// --- skill_data.description ---
+目の前の最大３キャラまでの敵に魔法中ダメージを与え、自分の魔法攻撃力を大アップする。自分を除く味方のＨＰが高いほど、効果量が最大３倍まで増加する。=Deals medium magic damage to up to 3 enemies directly ahead and greatly increases own Magic Attack. The higher the HP of other allies, the greater the increase, up to 3 times.
+目の前の最大３キャラまでの敵に魔法中ダメージを与え、自分の魔法攻撃力を中アップし、ＴＰを中回復する。=Deals medium magic damage to up to 3 enemies directly ahead, moderately increases own Magic Attack, and moderately restores own TP.
+最もＨＰが低い味方を中心とした範囲内の味方の魔法攻撃力を大アップ、ＨＰを小回復させる。その味方を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。=Greatly increases the Magic Attack and slightly restores the HP of allies within range of the ally with the lowest HP. Creates a field that slightly restores the HP of allies within range of that ally.
+目の前の最大３キャラまでの敵に魔法中ダメージを与え、自分の魔法攻撃力を中アップし、ＴＰを中回復する。自分を除く味方のＨＰが高いほど、魔法攻撃力のアップ量が最大３倍まで増加する。=Deals medium magic damage to up to 3 enemies directly ahead, moderately increases own Magic Attack, and moderately restores own TP. The higher the HP of other allies, the greater the Magic Attack increase, up to 3 times.
+最もＨＰが低い味方を中心とした範囲内の味方の魔法攻撃力を大アップ、ＨＰを小回復させる。その味方を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開し、自分のＴＰを中回復する。自分を除く味方のＨＰが高いほど、ＴＰの回復量が最大３倍まで増加する。=Greatly increases the Magic Attack and slightly restores the HP of allies within range of the ally with the lowest HP. Creates a field that slightly restores the HP of allies within range of that ally and moderately restores own TP. The higher the HP of other allies, the greater the TP recovery, up to 3 times.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_bad11345c1b7:e9dbce345dd9c94f
+r:"^１番目に近い敵単体に(\d+)の魔法ダメージ２番目に近い敵単体に(\d+)の魔法ダメージ３番目に近い敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ$"=► Deals $1 M.DMG to the closest enemy.\n► Deals $2 M.DMG to the 2nd closest enemy.\n► Deals $3 M.DMG to the 3rd closest enemy.\n► Increases own M.ATK by $4 (18s).
+// mimi:sk=sk_7a0dcdfc0ea9:24a1bd689f118e84
+r:"^１番目に近い敵単体に(\d+)の魔法ダメージ２番目に近い敵単体に(\d+)の魔法ダメージ３番目に近い敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ自分のＴＰを128回復$"=Cast time: 1.27s.\n► Deals $1 M.DMG to the closest enemy.\n► Deals $2 M.DMG to the 2nd closest enemy.\n► Deals $3 M.DMG to the 3rd closest enemy.\n► Increases own M.ATK by $4 (180s).\n► Restores 128 own TP.
+// mimi:sk=sk_aca7abb6a435:2b7289eced50dba8
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方のＨＰを(\d+)回復毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 0.97s.\n► Increases the M.ATK of allies within range by $1 (180s, 300 range).\n► Restores $2 HP to allies within range (300 range).\n► Creates a field that restores $3 HP per second (10.5s, 410 radius).
+// mimi:sk=sk_1c82eb14359f:d11370d23ca037f5
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方のＨＰを(\d+)回復毎秒ＨＰを(\d+)回復するフィールドを展開する自分のＴＰを150回復$"=Cast time: 0.97s.\n► Increases the M.ATK of allies within range by $1 (180s, 300 range).\n► Restores $2 HP to allies within range (300 range).\n► Creates a field that restores $3 HP per second (10.5s, 410 radius).\n► Restores 150 own TP.

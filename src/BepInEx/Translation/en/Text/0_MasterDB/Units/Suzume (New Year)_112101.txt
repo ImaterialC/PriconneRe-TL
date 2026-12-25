@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=112101 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=112101 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 スズメ（ニューイヤー）=Suzume (New Year)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】後衛で祈りによるサポートを行うドジっ娘巫女。スキルの魔法無効バリアで耐久力を高め、ユニオンバーストでＨＰ回復と行動速度アップで戦況を整える。=[Magic] A clumsy maid-turned-shrine-maiden who provides support through prayers from the rearguard. Not only can she bestow protection with a barrier that nullifies magic damage, her Union Burst heals HP while boosting her allies' speed.
+
+// --- unique_equipment_data.equipment_name ---
+神殿巫女の鈴飾り=Temple Shrine Maiden's Bells
+神殿巫女の装束=Temple Shrine Maiden's Garb
+
+// --- unique_equipment_data.description ---
+神殿で巫女を務めるスズメが持つ神楽鈴。代々受け継がれた巫女たちの祈りが籠められており鈴の音の届く範囲の邪気を打ち祓う。=Sacred dance bells carried by Suzume in her service as a temple shrine maiden. They hold the prayers of generations of shrine maidens and purify the evil within earshot of their ringing.
+スズメが神殿で巫女を務める際に着る装束。代々受け継がれた巫女たちの祈りとスズメの純真な願いが共鳴し仲間に聖なる加護を与える。=The outfit Suzume wears when serving as a temple shrine maiden. The prayers passed down through generations of shrine maidens resonate with Suzume's innocent wishes to grant sacred protection to her allies.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -48,9 +56,24 @@
 失敗続きだと\n逆に運が良くなる…\nほ、本当ですかぁ…？=Each mistake you make increases your luck... I-is that true?
 
 // --- skill_data.name ---
+賀春旋風+=Fresh New Breeze+
+加護ノ破魔矢+=Warding Arrow+
+
 // (global_master.db_20230330)
 祝福ノ巫女神楽=Ceremony of Blessings
 賀春旋風=Fresh New Breeze
 加護ノ破魔矢=Warding Arrow
 新年ノ加護=New Year's Blessings
 新年ノ加護+=New Year's Blessings+
+
+// --- skill_data.description ---
+味方全体のＨＰを中回復、行動速度を大アップさせる。=Moderately restores the HP and greatly increases the action speed of all allies.
+最も遠くの敵に魔法小ダメージを与え、大きく吹き飛ばす。=Deals small magic damage to the farthest enemy and greatly knocks them back.
+最も遠くの敵を中心とした範囲内の敵に魔法小ダメージを与え、大きく吹き飛ばし、スタンさせる。ダメージを与えた敵の数に応じて、スタンの効果時間が増加する。=Deals small magic damage to enemies within range of the farthest enemy, greatly knocks them back, and Stuns them. The more enemies hit, the longer the Stun lasts.
+味方全体の物理・魔法攻撃力を大アップさせ、物理無効バリアと魔法無効バリアを展開する。=Greatly increases the Physical Attack and Magic Attack of all allies and deploys physical and magic nullification barriers.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_19aa1d90e35e:e28a9afc960dd36e
+r:"^味方全体のＨＰを(\d+)回復味方全体の行動速度60％アップ$"=► Restores $1 HP to all allies.\n► Increases the action speed of all allies by 60% (18s).
+// mimi:sk=sk_05abb1b54f43:3c505860a8649737
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する(\d+)ダメージ分の魔法無効バリアを展開する$"=Cast time: 0.97s.\n► Increases the P.ATK of all allies by $1 (12s).\n► Increases the M.ATK of all allies by $2 (12s).\n► Deploys a physical nullification barrier that absorbs $3 damage (12s).\n► Deploys a magic nullification barrier that absorbs $4 damage (12s).

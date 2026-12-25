@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=110801 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=110801 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 クロエ=Chloe
@@ -6,6 +6,12 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】前衛で、手数で圧倒する、ダウナー系エルフ。攻撃するたびに相手に【畏縮】ステータスを追加し、スキルのダメージと物理防御力ダウンに磨きをかける。=[Physical] A low-energy elf who deals a rapid barrage of strikes from the vanguard. She inflicts a Cower status on enemies with every attack, which improves her ability to inflict damage or reduce their physical defense with her skills.
+
+// --- unique_equipment_data.equipment_name ---
+フロムダスク・ティルドーン=From Dusk Till Dawn
+
+// --- unique_equipment_data.description ---
+調理・裁縫・弟たちの図画工作など用途多彩なクロエの万能日用道具。と言い張ることで教務主任の所持品検査に対し絶大な防御力をふるう。=Chloe's versatile everyday tool, useful for\ncooking, sewing, and the little brothers' crafts.\nBy insisting it's all-purpose, she has a formidable\ndefense against the head teacher's belongings checks.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -48,9 +54,20 @@
 本かァー…んー\n学校の勉強だけで\nいいかなァ…=Books, huh... Honestly, I think I get enough of those at school.
 
 // --- skill_data.name ---
+紫紺の黄昏+=Violet Dusk+
+
 // (global_master.db_20230330)
 闇黒の曙光=Dark Daybreak
 紫紺の黄昏=Violet Dusk
 白銀の月影=Silvery Moonlight
 更け征く夜=Deepening Night
 更け征く夜+=Deepening Night+
+
+// --- skill_data.description ---
+自分の攻撃が敵に当たるたびに、敵に【畏縮】（上限66）を１個付与する状態になる。自分の物理攻撃力を中アップする。=Enters a state that inflicts 1 stack of [Intimidation] (max 66) on an enemy whenever own attacks hit them. Moderately increases own Physical Attack.
+目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。対象の【畏縮】の数に応じて、効果量が増加する。=Deals medium physical damage to the enemy directly ahead and slightly reduces their Physical Defense. The effects increase with the number of [Intimidation] stacks on the target.
+自分の攻撃が敵に当たるたびに、敵に【畏縮】（上限99）を１個付与する状態になる。自分の物理攻撃力を大アップする。=Enters a state that inflicts 1 stack of [Intimidation] (max 99) on an enemy whenever own attacks hit them. Greatly increases own Physical Attack.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_3753154e178e:a7d802398c1e61ae
+r:"^攻撃が当たるたびに畏縮を付与する状態になる自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.73s.\n► Enters a state that inflicts Intimidation whenever own attacks hit.\n► Increases own P.ATK by $1.

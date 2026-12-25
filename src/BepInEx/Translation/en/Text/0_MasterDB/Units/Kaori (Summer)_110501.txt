@@ -73,3 +73,9 @@
 自分の物理攻撃力を大アップし、自分を中心とした範囲内の味方の行動速度を中アップさせる。=Greatly increases own Physical Attack and moderately increases the action speed of allies within range of self.
 前方範囲内の敵に物理中ダメージを与え、スタンさせ、目の前の敵１キャラを大きく吹き飛ばす。=Deals moderate physical damage to enemies within a forward range and stuns them. Knocks the frontmost enemy far back.
 自分を中心とした範囲内の味方の行動速度を大アップさせる。自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。=Greatly increases the action speed of allies within range of self. Massively increases own Physical Attack, slightly increases own Physical Critical Damage, and moderately restores own TP.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_2ab8eae2b11d:7dbc21430ca465f9
+r:"^自分の物理攻撃力を(\d+)アップ範囲内の味方の行動速度35％アップ$"=Cast time: 0.84s.\n► Increases own P.ATK by $1 (12s).\n► Increases the action speed of allies within range by 35% (12s, 300 range).
+// mimi:sk=sk_17dce3108bad:09d17a9675a19f29
+r:"^範囲内の味方の行動速度55％アップ自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを6％アップ自分のＴＰを150回復$"=Cast time: 0.84s.\n► Increases the action speed of allies within range by 55% (18s, 300 range).\n► Increases own P.ATK by $1 (180s).\n► Increases own physical critical damage by 6% (180s).\n► Restores 150 own TP.

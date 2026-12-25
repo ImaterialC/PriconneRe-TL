@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=111701 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=111701 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 イリヤ（クリスマス）=Illya (Christmas)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】前衛で、血を対価に敵を攻撃する聖夜の吸血鬼。残りＨＰが低い程ダメージが上昇するスキルと、ＨＰを消費するスキルを組み合わせ、絶大な破壊力を発揮する。=[Magic] A festive vampire who pays a price in blood to deal potent strikes from the front lines. By consuming HP with her skills to fuel attacks that grow more powerful when her health is low, she can output terrifying levels of damage.
+
+// --- unique_equipment_data.equipment_name ---
+聖夜斧ノエルファング=Noel Fang, Holy Night Axe
+聖夜を統べるマント=Mantle of the Holy Night's Ruler
+
+// --- unique_equipment_data.description ---
+サンタクロース候補となったイリヤ愛用の斧が聖夜の奇跡により魅せた新たな姿。柊により華麗に彩られし巨刃は不滅の輝きを宿している。=Illya's beloved axe takes on a dazzling new form through a Christmas miracle as she becomes a Santa Claus candidate. Holly adorns its great blade, which holds an undying gleam.
+イリヤが聖なる夜を統べる者として気合を入れる時に着る特注の衣装。授けられた聖夜の加護の力は着用者の窮地に真価を発揮するという。=Illya's custom outfit for psyching herself up as the ruler of the holy night. The power of the Christmas blessing it bestows is said to reveal its true strength when the wearer is in peril.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -50,9 +58,27 @@
 聖夜は恋人たちの夜…\n…き、気になるわけ\nではないが、\n少し調べてみるか=A special night for lovers... Th-this has little relevance to me, but it cannot hurt to learn a little more...
 
 // --- skill_data.name ---
+バットカーニバル+=Bat Carnival+
+ブラッディソーン+=Bloody Thorn+
+
 // (global_master.db_20230330)
 ヴァーミリオンノエル=Vermilion Nowell
 バットカーニバル=Bat Carnival
 ブラッディソーン=Bloody Thorn
 聖夜の盟約=Silent Night Pact
 聖夜の盟約+=Silent Night Pact+
+
+// --- skill_data.description ---
+目の前の敵１キャラに魔法特大ダメージを与え、自分の魔法攻撃力を中アップする。自分のＨＰが低いほど、ダメージが増加する。=Deals massive magic damage to the enemy directly ahead and moderately increases own Magic Attack. The lower own HP, the greater the damage.
+目の前の敵１キャラに魔法中ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。=Deals medium magic damage to the enemy directly ahead. The lower own HP, the greater the damage.
+前方範囲内の敵に魔法中ダメージを与え、自分の魔法攻撃力を中アップするが、ＨＰの20%を消費する。自分のＨＰが低いほど、ダメージが増加する。=Deals medium magic damage to enemies in front and moderately increases own Magic Attack, but consumes 20% of own HP. The lower own HP, the greater the damage.
+自分の魔法攻撃力を小アップし、目の前の敵１キャラに魔法大ダメージを与える。自分のＨＰが低いほど、効果量が増加する。=Slightly increases own Magic Attack and deals large magic damage to the enemy directly ahead. The lower own HP, the greater the effects.
+自分のＨＰの20％を消費して、自分を一定時間無敵状態にする。自分の魔法攻撃力を特大アップし、前方範囲内の敵に魔法特大ダメージを与え、自分のＴＰを特大回復する。自分のＨＰが低いほど、ダメージが増加する。=Consumes 20% of own HP to become invincible for a set time. Massively increases own Magic Attack, deals massive magic damage to enemies in front, and massively restores own TP. The lower own HP, the greater the damage.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_5c07b9a16bbf:e5f9a658353886c4
+r:"^範囲内の敵すべてに(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ自分の残りＨＰの20%を消費$"=Cast time: 0.97s.\n► Deals $1 M.DMG to all enemies within range (615 range).\n► Increases own M.ATK by $2 (12s).\n► Consumes 20% of own remaining HP.
+// mimi:sk=sk_d9e155b0d9ff:f2bb0030d2094785
+r:"^自分の魔法攻撃力を(\d+)アップ敵単体に(\d+)の魔法ダメージ$"=Cast time: 1.27s.\n► Increases own M.ATK by $1 (180s).\n► Deals $2 M.DMG to 1 enemy.
+// mimi:sk=sk_26527f0a2b73:dbc867bd625a730d
+r:"^自分の残りＨＰの20%を消費一定時間無敵状態になる自分の魔法攻撃力を(\d+)アップ範囲内の敵すべてに(\d+)の魔法ダメージ自分のＴＰを625回復$"=Cast time: 0.97s.\n► Consumes 20% of own remaining HP.\n► Becomes invincible for a set time (6s).\n► Increases own M.ATK by $1 (12s).\n► Deals $2 M.DMG to all enemies within range (615 range).\n► Restores 625 own TP.

@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=111301 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=111301 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 ミミ（ハロウィン）=Mimi (Halloween)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】中衛の、攻撃に特化した、ぐるぐるうさぎっこ。行動頻度は少ないが、高威力の範囲攻撃を放ち、味方全体の物理攻撃力を大きく高めるスキルも効果抜群。=[Physical] A bandagey bunny who fights from the midguard and specializes in offensive output. Though her attacks aren't all that frequent, they hit hard over a wide area, and she can greatly boost the physical attack of all her allies to boot.
+
+// --- unique_equipment_data.equipment_name ---
+ぐるぐるうさぎさんブレード=Bandagey Bunny Blade
+ぐるぐるうさぎさんぼうし=Bandagey Bunny Hat
+
+// --- unique_equipment_data.description ---
+ハロウィンのためにミミがお母さんと作った、包帯でぐるぐる巻きのうさぎさんブレード。かわいらしさと手触り両方がアップしたらしい。=A bunny blade wrapped in bandages that Mimi\nand her mom made for Halloween. Apparently,\nit's even cuter and softer to the touch now.
+ハロウィンのためにミミがお手伝いをして、お母さんに作ってもらった衣装。ちょっぴり背伸びしたホラーな可愛らしさがミミのお気に入り。=A Halloween costume Mimi helped her mom make.\nMimi loves how it's cute and spooky,\nwith just a touch of grown-up flair.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -49,9 +57,22 @@
 この本\nおにいちゃんと\nいっしょに\n読みたいな～=I wanna read this book together with you, mister!
 
 // --- skill_data.name ---
+ぐるぐるアタック+=Bandagey Bash+
+ぐるぐるうさぎさんエール+=Bunny Mummy Happy Dance+
+
 // (global_master.db_20230330)
 ぐるぐるうさぎさんスタンプ=Bunny Mummy Stomp
 ぐるぐるアタック=Bandagey Bash
 ぐるぐるうさぎさんエール=Bunny Mummy Happy Dance
 ぐるぐるうさぎさんパワー=Mummy Bunny Power
 ぐるぐるうさぎさんパワー+=Mummy Bunny Power+
+
+// --- skill_data.description ---
+味方全体の物理攻撃力を特大アップさせるが、味方全体の物理・魔法防御力を小ダウンさせる。=Massively increases the Physical Attack of all allies, but slightly reduces their Physical Defense and Magic Defense.
+味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。自分へのこの効果はバトル終了まで継続する。自分のＴＰを中回復し、自分以外の味方のＴＰを小回復させるが、味方全体の物理・魔法防御力を小ダウンさせる。=Massively increases the Physical Attack, greatly increases the Physical Critical, and slightly increases the physical critical damage of all allies. These effects last until the end of battle for self. Moderately restores own TP and slightly restores the TP of other allies, but slightly reduces the Physical Defense and Magic Defense of all allies.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fe3b0fd68860:691598aa685251a3
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理防御力を初期値の10％ダウン味方全体の魔法防御力を初期値の10％ダウン$"=Cast time: 2s.\n► Increases the P.ATK of all allies by $1 (18s).\n► Reduces the P.DEF of all allies by 10% of its initial value (18s).\n► Reduces the M.DEF of all allies by 10% of its initial value (18s).
+// mimi:sk=sk_ff6370bba070:456f479f0df40e9f
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体の物理攻撃クリティカル時のダメージを6％アップ自分のＴＰを150回復自分以外の味方全体のＴＰを50回復味方全体の物理防御力を初期値の10％ダウン味方全体の魔法防御力を初期値の10％ダウン$"=Cast time: 2s.\n► Increases the P.ATK of all allies by $1 (180s).\n► Increases the P.CRIT of all allies by 100 (180s).\n► Increases the physical critical damage of all allies by 6% (180s).\n► Restores 150 own TP.\n► Restores 50 TP to all other allies.\n► Reduces the P.DEF of all allies by 10% of its initial value (18s).\n► Reduces the M.DEF of all allies by 10% of its initial value (18s).

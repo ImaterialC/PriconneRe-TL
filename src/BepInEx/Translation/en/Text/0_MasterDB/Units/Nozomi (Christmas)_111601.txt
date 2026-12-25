@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=111601 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=111601 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 ノゾミ（クリスマス）=Nozomi (Christmas)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】中衛でパーティの守りを支えるサンタアイドル。スキルで物理攻撃を無効化し、後方の味方が多いほど物理防御力を高めるユニオンバーストで生存力を高める。=[Physical] A Santa idol who supports her allies' defenses from the midguard. Her skills allow her to nullify incoming physical attacks, and her Union Burst provides greater defense boosts the more combatants that are standing behind her.
+
+// --- unique_equipment_data.equipment_name ---
+聖霊剣セイントホープ=Holy Spirit Sword Saint Hope
+ノゾミ担サイリウム=Nozomi's Fan Light
+
+// --- unique_equipment_data.description ---
+サンタクロース候補となったノゾミの片手剣。アイドルとしての決意とたくさんの人への夢と希望の想いがその刃に眩い煌きを与えている。=Nozomi's one-handed sword as a Santa Claus candidate. Her resolve as an idol and her dreams and hopes for so many people lend its blade a dazzling gleam.
+クリスマスライブで販売されたノゾミ仕様の特別なサイリウム。ファンからの熱き声援に応える時、アイドルはその輝きを増し世界を照らす。=A special Nozomi-themed light sold at the Christmas concert. When an idol answers her fans' passionate cheers, her radiance grows brighter and lights up the world.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -50,9 +58,26 @@
 アイドルといえど\nかわいいだけじゃダメ\n知識も必要だよね=Even idols need to be more than just cute. Knowledge is an important thing.
 
 // --- skill_data.name ---
+クリスマスエール+=Festive Cheer+
+フロストスラッシュ+=Frost Slash+
+
 // (global_master.db_20230330)
 ライド・オン・クリスマス=Ride On, Santa!
 クリスマスエール=Festive Cheer
 フロストスラッシュ=Frost Slash
 イルミネイトスマイル=Illuminating Smile
 イルミネイトスマイル+=Illuminating Smile+
+
+// --- skill_data.description ---
+味方全体の物理防御力を小アップさせる。自分より後方にいる味方の数に応じて、効果量が増加する。=Slightly increases the Physical Defense of all allies. The increase grows with the number of allies behind self.
+味方全体に物理無効バリアを展開する。=Deploys a physical nullification barrier on all allies.
+自分のＨＰを小回復する。味方全体に物理無効バリアを展開し、物理防御力を小アップさせ、継続ＨＰ回復状態を付与する。自分より後方にいる味方の数に応じて、ＨＰの回復量と物理防御力のアップ量と継続ＨＰ回復量が増加する。=Slightly restores own HP. Deploys a physical nullification barrier on all allies, slightly increases their Physical Defense, and grants continuous HP recovery. The HP recovered, Physical Defense increase, and continuous HP recovery all increase with the number of allies behind self.
+味方全体に物理/魔法無効バリアを展開する。目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与え、長時間凍結させ、大きく吹き飛ばす。=Deploys physical and magic nullification barriers on all allies. Deals large physical damage to enemies within range of the enemy directly ahead, Freezes them for a long time, and greatly knocks them back.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_3d62e317f348:17befca88e4f53a6
+r:"^味方全体の物理防御力を(\d+)アップ$"=► Increases the P.DEF of all allies by $1 (18s).
+// mimi:sk=sk_d83fad582f7e:0884ac0b7f1e9961
+r:"^自分のＨＰを(\d+)回復(\d+)ダメージ分の物理無効バリアを展開する味方全体の物理防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 1.07s.\n► Restores $1 own HP.\n► Deploys a physical nullification barrier that absorbs $2 damage (27s).\n► Increases the P.DEF of all allies by $3 (27s).\n► Restores $4 HP per second (12.5s).
+// mimi:sk=sk_9e70c2ea877f:83c1cf0575107004
+r:"^(\d+)ダメージ分の物理魔法無効バリアを展開する範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする$"=Cast time: 0.77s.\n► Deploys a physical and magic nullification barrier that absorbs $1 damage (12s).\n► Deals $2 P.DMG to enemies within range (400 range).\n► Stuns enemies within range for a set time (6s, 400 range).

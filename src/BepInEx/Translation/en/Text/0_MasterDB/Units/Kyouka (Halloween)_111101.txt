@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=111101 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=111101 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 キョウカ（ハロウィン）=Kyouka (Halloween)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】後衛で味方の火力を高める、黒猫仮装の優等生。自分の魔法攻撃力に応じて効果が強化されるものと、効果が累積するもの等、多彩なスキルで攻撃力を高める。=[Magic] A tiny honor student in a black cat costume, ready to boost her allies' firepower from the rearguard. With buff skills that are enhanced based on her own magic attack or that stack over time, she can increase the party's damage in many ways.
+
+// --- unique_equipment_data.equipment_name ---
+ハロウィン猫さんブルーム=Halloween Black Cat Broom
+ハロウィン黒猫ずきん=Halloween Black Cat Hood
+
+// --- unique_equipment_data.description ---
+ハロウィンのためにキョウカがこっそり用意した黒猫がモチーフのほうき。時折またがって空を飛ぶ想像をするのはみんなには秘密らしい。=A black cat-themed broom Kyouka secretly prepared\nfor Halloween. Apparently, she sometimes imagines\nstraddling it and flying through the sky,\nbut that's a secret from everyone.
+ハロウィンのためにキョウカが自分で選んだ、黒猫がモチーフの衣装。かわいいけどちょっと子供っぽすぎるかも、と最初は心配していた。=A black cat-themed outfit Kyouka chose herself\nfor Halloween. At first, she worried that it might\nbe cute but a little too childish.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -49,9 +57,26 @@
 ハロウィンの本、\nオバケがたくさん\n載ってて怖いかも…=These Halloween books have so many ghosts, they're a little bit scary...
 
 // --- skill_data.name ---
+マジカルトリック+=Magical Trick+
+マジカルトリート+=Magical Treat+
+
 // (global_master.db_20230330)
 ハロウィンブルームダンス=Halloween Bloom Dance
 マジカルトリック=Magical Trick
 マジカルトリート=Magical Treat
 ハロウィンブレイブ=Halloween Bravery
 ハロウィンブレイブ+=Halloween Bravery+
+
+// --- skill_data.description ---
+目の前の敵１キャラの魔法防御力を中ダウンさせ、味方全体の魔法攻撃力を特大アップさせる。=Moderately reduces the Magic Defense of the enemy directly ahead and massively increases the Magic Attack of all allies.
+最も魔法攻撃力が高い味方の魔法攻撃力を中アップさせる。自分の魔法攻撃力に応じて、効果量が増加する。=Moderately increases the Magic Attack of the ally with the highest Magic Attack. The higher own Magic Attack, the greater the increase.
+最も魔法攻撃力が高い味方の魔法攻撃力を大アップさせる。自分の魔法攻撃力に応じて、効果量が増加する。=Greatly increases the Magic Attack of the ally with the highest Magic Attack. The higher own Magic Attack, the greater the increase.
+味方全体の魔法攻撃力を大アップ、魔法クリティカルを中アップ、魔法クリティカルダメージを小アップ、行動速度を大アップさせる。=Greatly increases the Magic Attack, moderately increases the Magic Critical, slightly increases the magic critical damage, and greatly increases the action speed of all allies.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_61947b98241c:5f615d8dbec96465
+r:"^敵単体の魔法防御力を(\d+)ダウン味方全体の魔法攻撃力を(\d+)アップ$"=► Reduces the M.DEF of 1 enemy by $1 (18.9s).\n► Increases the M.ATK of all allies by $2 (18.9s).
+// mimi:sk=sk_d8545aa000f0:375a62d20ca2e705
+r:"^味方単体の魔法攻撃力を(\d+)アップ$"=Cast time: 1.27s.\n► Increases 1 ally's M.ATK by $1 (12s).
+// mimi:sk=sk_5c7782e70bb8:b3bb5ff585808df8
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを60アップ味方全体の魔法攻撃クリティカル時のダメージを4％アップ味方全体の行動速度50％アップ$"=Cast time: 0.97s.\n► Increases the M.ATK of all allies by $1 (180s).\n► Increases the M.CRIT of all allies by 60 (180s).\n► Increases the magic critical damage of all allies by 4% (180s).\n► Increases the action speed of all allies by 50% (18s).

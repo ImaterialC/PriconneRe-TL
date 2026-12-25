@@ -11,6 +11,9 @@
 // (global_master.db_20230330)
 ルナのおともだち=Luna's Adventuring Buddy
 
+// --- unique_equipment_data.description ---
+ルナが常に抱いているおともだち。物言わぬ小さな友は今日もつぶらな瞳のままルナを見つめ続けている。=The friend Luna always holds close.\nHer little, wordless companion still gazes at Luna\nwith the same round eyes today.
+
 // --- unit_comments.description ---
 // (global_master.db_20230330)
 ルナ、おともだちが欲しいんだ\nさみしいのは嫌いだもん=I want friends to go on my adventure. I hate being lonely.
@@ -52,9 +55,35 @@
 ルナ、\n眠くなっちゃう…=I'm starting to feel sleepy...
 
 // --- skill_data.name ---
+ソウルコンバージョン+=Soul Conversion+
+おともだちになってくれる？=Will You Be My Friend?
+
 // (global_master.db_20230330)
 ファントムハウル=Phantom Howl
 ソウルコンバージョン=Soul Conversion
 消えぬ怨恨=Undying Resentment
 ルナのおともだちになってくれる？=Come On My Adventure
 おともだちになってくれる？+=Will You Join My Adventure?+
+
+// --- skill_data.description ---
+目の前の敵１キャラに魔法中ダメージを与える。【おともだち】がいる場合、最大５人まで【おともだち】を消費してダメージを増加させる。=Deals medium magic damage to the enemy directly ahead. If any [Friends] are present, consumes up to 5 to increase the damage.
+最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復させる。【おともだち】（上限99）を１人増やす。=Deals medium magic damage to the ally with the highest HP and moderately restores their TP. Adds 1 [Friend] (max 99).
+目の前の敵１キャラに魔法中ダメージを与える。【おともだち】が２人以上いる場合、代わりに【おともだち】を２人消費して魔法大ダメージを与える。=Deals medium magic damage to the enemy directly ahead. If at least 2 [Friends] are present, consumes 2 to deal large magic damage instead.
+最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復、魔法攻撃力を小アップ、魔法クリティカルを大アップさせる。自分のＴＰを小回復し、【おともだち】（上限99）を１人増やす。=Deals medium magic damage to the ally with the highest HP, moderately restores their TP, slightly increases their Magic Attack, and greatly increases their Magic Critical. Slightly restores own TP and adds 1 [Friend] (max 99).
+自分がダメージを与えるたびに、【おともだち】（上限99）が１人増える状態になる。=Enters a state that adds 1 [Friend] (max 99) whenever own attacks deal damage.
+最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復、魔法攻撃力を小アップさせる。【おともだち】（上限99）を１人増やす。=Deals medium magic damage to the ally with the highest HP, moderately restores their TP, and slightly increases their Magic Attack. Adds 1 [Friend] (max 99).
+最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復、魔法攻撃力を中アップ、魔法クリティカルを大アップさせる。自分のＴＰを小回復し、【おともだち】（上限99）を１人増やす。=Deals medium magic damage to the ally with the highest HP, moderately restores their TP, moderately increases their Magic Attack, and greatly increases their Magic Critical. Slightly restores own TP and adds 1 [Friend] (max 99).
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_69dd242978eb:cc2cdbc6c1571b8f
+r:"^敵単体に(\d+)の魔法ダメージおともだちを最大５人減らす$"=► Deals $1 M.DMG to 1 enemy.\n► Consumes up to 5 Friends.
+// mimi:sk=sk_7305c677bfba:0c76a1b5d873f30d
+r:"^味方単体に(\d+)の魔法ダメージ味方単体のＴＰを(\d+)回復おともだちを追加で１人増やす$"=Cast time: 0.74s.\n► Deals $1 M.DMG to 1 ally.\n► Restores $2 TP to that ally.\n► Adds 1 additional Friend.
+// mimi:sk=sk_f782a175409b:12895c393725cf92
+r:"^おともだちが２人以上いない時敵単体に(\d+)の魔法ダメージおともだちが２人以上いる時敵単体に(\d+)の魔法ダメージおともだちが２人以上いる時おともだちを２人減らす$"=Cast time: 0.74s.\n► If fewer than 2 Friends are present, deals $1 M.DMG to 1 enemy.\n► If at least 2 Friends are present, deals $2 M.DMG to 1 enemy.\n► If at least 2 Friends are present, consumes 2 Friends.
+// mimi:sk=sk_5046e76d1e71:7cdbc2dfd9843aa4
+r:"^味方単体に(\d+)の魔法ダメージ味方単体のＴＰを(\d+)回復おともだちを追加で１人増やす味方単体の魔法攻撃力を(\d+)アップ味方単体の魔法クリティカルを100アップ自分のＴＰを(\d+)回復$"=Cast time: 0.74s.\n► Deals $1 M.DMG to 1 ally.\n► Restores $2 TP to that ally.\n► Adds 1 additional Friend.\n► Increases that ally's M.ATK by $3 (12s).\n► Increases that ally's M.CRIT by 100 (12s).\n► Restores $4 own TP.
+// mimi:sk=sk_53304373bdb5:57906673a1079dee
+r:"^ダメージを与えるたびにおともだちが１人増える状態になる$"=► Enters a state that adds 1 Friend whenever own attacks deal damage.
+// mimi:sk=sk_9a58079aa322:5c63d56029282957
+r:"^味方単体に(\d+)の魔法ダメージ味方単体のＴＰを800回復おともだちを追加で１人増やす味方単体の魔法攻撃力を(\d+)アップ$"=Cast time: 0.74s.\n► Deals $1 M.DMG to 1 ally.\n► Restores 800 TP to that ally.\n► Adds 1 additional Friend.\n► Increases that ally's M.ATK by $2 (12s).

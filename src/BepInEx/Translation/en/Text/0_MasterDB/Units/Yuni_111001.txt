@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=111001 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=111001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 ユニ=Yuni
@@ -6,6 +6,12 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】後衛で、味方の支援に特化した象牙の塔の才媛。自身の攻撃力は低いが、物理攻撃力の高い味方を強化し更に味方全体を魔法無効バリアで護りつつ勝利へ導く。=[Magic] The scholar from the Ivory Tower who offers support from the rearguard. Though she deals little damage herself, she leads her allies to victory with powerful buffs to physical attackers and barriers that nullify incoming magical attacks.
+
+// --- unique_equipment_data.equipment_name ---
+ペンシルアックス・レプリカ=Pencil Axe Replica
+
+// --- unique_equipment_data.description ---
+ユニが伊達や酔狂で携行する、鉾槍の模造品。重厚な外見に反してお子様も安心の軽量設計。自立性はなく支えが失われればパタリと倒れる。=A halberd replica Yuni carries around on a whim.\nDespite its hefty appearance, it's light enough\nfor a child to handle safely. It can't stand on its own\nand topples over as soon as its support is removed.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -47,9 +53,28 @@
 良書は時間を忘れる\n…ふむ、今度\n布団を持ってこよう=A good book makes the hours fly by. Yes... I should bring a blanket next time.
 
 // --- skill_data.name ---
+豪傑生成概論+=Hero Generation Theorem+
+
 // (global_master.db_20230330)
 認識と発展性の哲学=Philosophy of Perception and Potential
 豪傑生成概論=Hero Generation Theorem
 緩衝因子探求=A Study in Insulating Factors
 碩学の教え=Scholastic Principle
 碩学の教え+=Scholastic Principle+
+
+// --- skill_data.description ---
+味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。=Massively increases the Physical Attack and greatly increases the Physical Critical of all allies.
+最も物理攻撃力が高い味方の物理攻撃力と物理クリティカルを大アップ、ＴＰを小回復させるが、自分の物理・魔法防御力を小ダウンする。=Greatly increases the Physical Attack and Physical Critical of the ally with the highest Physical Attack and slightly restores their TP, but slightly reduces own Physical Defense and Magic Defense.
+味方全体に継続ＴＰ回復状態を付与し、魔法無効バリアを展開するが、自分の魔法攻撃力を大ダウンする。=Grants all allies continuous TP recovery and deploys a magic nullification barrier, but greatly reduces own Magic Attack.
+最も物理攻撃力が高い味方の物理攻撃力を大アップ、物理クリティカルを特大アップ、物理クリティカルダメージを中アップ、ＴＰを小回復させるが、自分の物理・魔法防御力を小ダウンする。=Greatly increases the Physical Attack, massively increases the Physical Critical, moderately increases the physical critical damage, and slightly restores the TP of the ally with the highest Physical Attack, but slightly reduces own Physical Defense and Magic Defense.
+最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを特大アップ、物理クリティカルダメージを中アップ、ＴＰを小回復させるが、自分の物理・魔法防御力を小ダウンする。=Massively increases the Physical Attack and Physical Critical, moderately increases the physical critical damage, and slightly restores the TP of the ally with the highest Physical Attack, but slightly reduces own Physical Defense and Magic Defense.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_00667db9f0a7:50c0457b4cbe5464
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを110アップ$"=► Increases the P.ATK of all allies by $1 (18s).\n► Increases the P.CRIT of all allies by 110 (18s).
+// mimi:sk=sk_291ca844c438:6b7c9b993cdd641a
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ味方単体のＴＰを(\d+)回復自分の物理防御力を初期値の15%ダウン自分の魔法防御力を初期値の15%ダウン$"=Cast time: 0.73s.\n► Increases 1 ally's P.ATK by $1 (12s).\n► Increases that ally's P.CRIT by 100 (12s).\n► Restores $2 TP to that ally.\n► Reduces own P.DEF by 15% of its initial value (12s).\n► Reduces own M.DEF by 15% of its initial value (12s).
+// mimi:sk=sk_a14aacc75376:7477bf4b0f838244
+r:"^毎秒ＴＰを5回復する(\d+)ダメージ分の魔法無効バリアを展開する自分の魔法攻撃力を初期値の70%ダウン$"=Cast time: 0.57s.\n► Restores 5 TP per second (10s).\n► Deploys a magic nullification barrier that absorbs $1 damage (12s).\n► Reduces own M.ATK by 70% of its initial value (12s).
+// mimi:sk=sk_aaf314727fd8:e75ae1f10b3d2ecd
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを200アップ味方単体の物理攻撃クリティカル時のダメージを25％アップ味方単体のＴＰを(\d+)回復自分の物理防御力を初期値の15%ダウン自分の魔法防御力を初期値の15%ダウン$"=Cast time: 0.73s.\n► Increases 1 ally's P.ATK by $1 (12s).\n► Increases that ally's P.CRIT by 200 (12s).\n► Increases that ally's physical critical damage by 25% (12s).\n► Restores $2 TP to that ally.\n► Reduces own P.DEF by 15% of its initial value (12s).\n► Reduces own M.DEF by 15% of its initial value (12s).

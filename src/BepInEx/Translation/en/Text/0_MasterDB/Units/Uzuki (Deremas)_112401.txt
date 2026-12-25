@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=112401 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=112401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 ウヅキ（デレマス）=Uzuki (Deremas)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】中衛で、味方を鼓舞して戦う、キュートな少女。味方をＴＰや攻撃力をアップさせるスキルでサポートし、自身も強力な範囲攻撃で敵をなぎ払う。=[Physical] A cute girl who supports and encourages her allies from the midguard. Along with skills that can boost her friends' TP and offensive power, she can also make short work of enemies herself with powerful area attacks.
+
+// --- unique_equipment_data.equipment_name ---
+ステージオブキュート=Stage of Cute
+スターライトドレス・ウヅキ=Starlight Dress: Uzuki
+
+// --- unique_equipment_data.description ---
+ウヅキの持つオーソドックスな剣。特別な力はなさそうに見えるがウヅキの笑顔とあたたかい想いに応じて輝き、秘めた力を発揮する。=An ordinary-looking sword carried by Uzuki. It seems to hold no special power, but it shines and reveals its hidden strength in response to her smile and warm feelings.
+アイドルとして多くの声援を集めた少女に贈られる、栄光のドレス。かつてゆびきりした未来に辿り着き明日の笑顔で彼女は歩き続ける。=A dress of glory bestowed on a girl who has won the cheers of many as an idol. Having reached the future she once sealed with a pinky promise, she keeps walking toward tomorrow's smile.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -23,6 +31,11 @@
 お誕生日おめでとうございます！\n色んなことでお世話になったので\nそのお礼も兼ねたプレゼントです\nどうぞ、受け取ってください♪=Happy birthday to you! You've given me all sorts of help, so here's a present to say thank you for everything. I hope you like it!
 
 // --- room_unit_comments.description ---
+私の笑顔は素敵だって\n誰かに褒められた…\nそんな気がするんです=I feel like someone once told me I have a lovely smile...
+私たちを支えてくれる\n誰かが、ずっと一緒に\nいてくれたような…=It feels like someone has always been there to support us...
+私の得意なこと？\nうーんなんでしょう…\nあっ、肩たたきです！=What am I good at? Hmm, let me think... Oh, shoulder massages!
+生・ハム・メローン！\nあ、ライブの掛け声を\n練習してたんですよ♪=Raw! Ham! Melon! Oh, I was practicing the chants for the concert♪
+
 // (global_master.db_20230330)
 アイドルらしくなる\nコツって、何か\nあるんでしょうか？=Are there any useful tricks to become more like an idol?
 色んな人と話すのが\n好きなんです。つい\n長くなっちゃって…=I like talking to all sorts of people. Sometimes I go on for a bit too long...
@@ -44,9 +57,28 @@
 レッスンに役立つ\n運動の情報とか\n載ってるでしょうか…=Are there any exercise tips here that might help me with my lessons?
 
 // --- skill_data.name ---
+レボリューションスマイル+=Revolutionary Smile+
+ピンキー・ライブリィ+=Pink Lively+
+
 // (global_master.db_20230330)
 スマイリング・ブレイブ=Smiling Bravery
 レボリューションスマイル=Revolutionary Smile
 ピンキー・ライブリィ=Pink Lively
 笑顔の魔法=Magical Smile
 笑顔の魔法+=Magical Smile+
+
+// --- skill_data.description ---
+味方全体の物理・魔法攻撃力を特大アップさせ、前方範囲内の敵に物理大ダメージを与え、物理・魔法防御力を小ダウンさせる。敵の数が３キャラ以上の場合、さらに追加で物理大ダメージを与える。このスキルのダメージは物理・魔法攻撃力の値を合わせ、対象の魔法防御力が物理防御力より低い場合、魔法ダメージ扱いになる。=Massively increases the Physical Attack and Magic Attack of all allies, deals large physical damage to enemies in front, and slightly reduces their Physical Defense and Magic Defense. If there are at least 3 enemies, deals additional large physical damage. This skill combines Physical Attack and Magic Attack for its damage and counts as magic damage if the target's Magic Defense is lower than their Physical Defense.
+味方全体の物理・魔法攻撃力を中アップ、ＴＰ上昇を小アップ、ＴＰを中回復させる。=Moderately increases the Physical Attack, Magic Attack, and TP Boost of all allies and moderately restores their TP.
+味方全体の物理・魔法攻撃力を大アップ、ＴＰ上昇を小アップ、ＴＰを中回復させる。敵の数が３キャラ以上の場合、さらに追加で自分のＴＰを中回復する。=Greatly increases the Physical Attack and Magic Attack of all allies, slightly increases their TP Boost, and moderately restores their TP. If there are at least 3 enemies, also moderately restores own TP.
+味方全体の物理・魔法攻撃力を特大アップさせ、前方範囲内の敵に物理中ダメージを与える。敵の数が３キャラ以上の場合、さらに追加で物理中ダメージを与える。このスキルのダメージは物理・魔法攻撃力の値を合わせ、対象の魔法防御力が物理防御力より低い場合、魔法ダメージ扱いになる。=Massively increases the Physical Attack and Magic Attack of all allies and deals medium physical damage to enemies in front. If there are at least 3 enemies, deals additional medium physical damage. This skill combines Physical Attack and Magic Attack for its damage and counts as magic damage if the target's Magic Defense is lower than their Physical Defense.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_9e0fe4871bc4:d048ea146ae3a8ee
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の低い側の防御力で防御する物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン敵の数が３キャラ以上の場合、範囲内の敵に(\d+)の低い側の防御力で防御する物理ダメージ$"=► Increases the P.ATK of all allies by $1 (18s).\n► Increases the M.ATK of all allies by $2 (18s).\n► Deals $3 P.DMG to enemies within range, using the lower of their P.DEF and M.DEF (820 range).\n► Reduces the P.DEF of enemies within range by $4 (18s, 820 range).\n► Reduces the M.DEF of enemies within range by $5 (18s, 820 range).\n► If there are at least 3 enemies, deals $6 P.DMG to enemies within range, using the lower of their P.DEF and M.DEF (820 range).
+// mimi:sk=sk_e4b1e420648a:2d6ee6848efae544
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体のＴＰ上昇を5アップ味方全体のＴＰを128回復$"=Cast time: 1.27s.\n► Increases the P.ATK of all allies by $1 (12s).\n► Increases the M.ATK of all allies by $2 (12s).\n► Increases the TP Boost of all allies by 5 (12s).\n► Restores 128 TP to all allies.
+// mimi:sk=sk_b2aa43f6a6ec:eed9f872d486813e
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体のＴＰ上昇を8アップ味方全体のＴＰを128回復敵の数が３キャラ以上の場合、自分のＴＰを200回復$"=Cast time: 1.27s.\n► Increases the P.ATK of all allies by $1 (12s).\n► Increases the M.ATK of all allies by $2 (12s).\n► Increases the TP Boost of all allies by 8 (12s).\n► Restores 128 TP to all allies.\n► If there are at least 3 enemies, restores 200 own TP.
+// mimi:sk=sk_a839bad95470:9fafcb411d2e809d
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ範囲内の敵に(\d+)の低い側の防御力で防御する物理ダメージ敵の数が３キャラ以上の場合、範囲内の敵に(\d+)の低い側の防御力で防御する物理ダメージ$"=Cast time: 0.97s.\n► Increases the P.ATK of all allies by $1 (12s).\n► Increases the M.ATK of all allies by $2 (12s).\n► Deals $3 P.DMG to enemies within range, using the lower of their P.DEF and M.DEF (820 range).\n► If there are at least 3 enemies, deals $4 P.DMG to enemies within range, using the lower of their P.DEF and M.DEF (820 range).

@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=111201 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=111201 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 ミソギ（ハロウィン）=Misogi (Halloween)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】前衛で範囲攻撃を放つ、カボチャ衣装の悪戯娘。敵に５カウントで爆発する爆弾を仕掛けたり、カボチャの手榴弾を投げつけたりと、様々な範囲攻撃で敵を弄ぶ。=[Physical] A little prankster in a pumpkin costume who deals AOE damage from the front lines. Whether planting bombs that explode after a count of 5 or just throwing pumpkin grenades, she'll bring the hurt to plenty of enemies at once.
+
+// --- unique_equipment_data.equipment_name ---
+魔拳トリックオアトリック=Demon Fist: Trick or Trick
+ハロウィンお菓子ポーチ=Halloween Candy Pouch
+
+// --- unique_equipment_data.description ---
+ハロウィンのために、ミソギが自信満々に準備した特別なイタズラ用の手甲。高い強度と精密性を両立し、どんなイタズラもバッチリらしい。=Special prank gauntlets Misogi proudly prepared\nfor Halloween. Combining durability with precision,\nthey're apparently perfect for any prank.
+ハロウィンのために、ミソギが用意したお菓子用のポーチ。お菓子をもらってもイタズラはしたいのでイタズラ道具も一緒に入っている。=A candy pouch Misogi prepared for Halloween.\nEven if she gets candy, she still wants to play pranks,\nso she's packed some prank tools too.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -49,9 +57,26 @@
 本のなかに\nいたずらのヒント\nないかな～？=Do these books have any tips on setting up clever tricks?
 
 // --- skill_data.name ---
+ペインティングキック+=Painting Kick+
+びっくりパンプキン+=Pumpkin Surprise+
+
 // (global_master.db_20230330)
 トリックオアトリック！=Trick or Trick!
 ペインティングキック=Painting Kick
 びっくりパンプキン=Pumpkin Surprise
 トリックエキスパート=Trick Expertise
 トリックエキスパート+=Trick Expertise+
+
+// --- skill_data.description ---
+【カウントダウン】前方の敵に爆弾を設置し、５カウント後に起爆する。爆弾はそれぞれ、起爆時に敵全体に物理中ダメージを与える。=[Countdown] Plants bombs on enemies ahead and detonates them after 5 counts. Each bomb deals medium physical damage to all enemies when it explodes.
+前から３番目の敵を中心とした範囲内の敵に物理中ダメージを与える。=Deals medium physical damage to enemies within range of the 3rd enemy from the front.
+目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与え、物理攻撃力を中ダウンさせる。このスキルのクリティカルダメージは３倍になる。=Deals medium physical damage to enemies within range of the enemy directly ahead and moderately reduces their Physical Attack. This skill deals 3 times the critical damage.
+自分の物理攻撃力を大アップする。前から３番目の敵を中心とした範囲内の敵を長時間スタンさせ、物理大ダメージを与える。=Greatly increases own Physical Attack. Stuns enemies within range of the 3rd enemy from the front for a long time and deals large physical damage.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_559f4f3160a5:e5e6300988aabc76
+r:"^敵全体に(\d+)の物理ダメージ$"=► Deals $1 P.DMG to all enemies.
+// mimi:sk=sk_169a31680724:e693180dba45980c
+r:"^範囲内の敵すべてに(\d+)の物理ダメージ範囲内の敵すべての物理攻撃力を(\d+)ダウン$"=Cast time: 0.465s.\n► Deals $1 P.DMG to all enemies within range (400 range).\n► Reduces the P.ATK of all enemies within range by $2 (12s, 400 range).
+// mimi:sk=sk_67f4684a1cff:aaa14d141edf646c
+r:"^自分の物理攻撃力を(\d+)アップ範囲内の敵を一定時間行動不能にする範囲内の敵すべてに(\d+)の物理ダメージ$"=Cast time: 0.465s.\n► Increases own P.ATK by $1 (18s).\n► Stuns enemies within range for a set time (5s, 300 range).\n► Deals $2 P.DMG to all enemies within range (300 range).

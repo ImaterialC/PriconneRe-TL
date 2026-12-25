@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=110601 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=110601 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 マホ（サマー）=Maho (Summer)
@@ -6,6 +6,10 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】後衛で、膨大な魔力を振るう、真夏のおとぎ姫。高火力で対象がランダムなスキルやユニオンバーストは、攻撃対象が１つの敵に対して絶大なダメージを叩き出す。=[Magic] A midsummer's fairy tale princess who supports the party from the rearguard with her immense magical reserves. Though her powerful skills and Union Burst affect randon targets, they become even more devastating when focsued onto a single enemy.
+
+// --- unique_equipment_data.equipment_name ---
+夏華杖ファンシーロア=Summer Blossom Staff: Fancy Lore
+マホマホぬいぐるみ騎士団=Maho-Maho Plushie Knights
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -50,9 +54,28 @@
 海の中にもお城が\nあるんやねぇ\n行ってみたいわぁ=Gosh. There's castles underwater, too? I'd love to go see one.
 
 // --- skill_data.name ---
+マホマホサマーフレンズ+=Maho-Maho Summer Friends+
+マホマホサマーブロッサム+=Maho-Maho Summer Blossom+
+
 // (global_master.db_20230330)
 メルヘンサマーパレード=Fairy-tale Summer Parade
 マホマホサマーフレンズ=Maho-Maho Summer Friends
 マホマホサマーブロッサム=Maho-Maho Summer Blossom
 メルヘンパワー=Fairy-tale Power
 メルヘンパワー+=Fairy-tale Power+
+
+// --- skill_data.description ---
+ランダムな敵に、魔法中ダメージを与える。これを４回行う。=Deals medium magic damage to a random enemy. Repeats 4 times.
+自分の魔法攻撃力を中アップさせ、ＴＰを中回復させる。=Moderately increases own Magic Attack and moderately restores own TP.
+ランダムな敵に魔法大ダメージを与える。=Deals large magic damage to a random enemy.
+自分の魔法攻撃力を特大アップ、ＴＰを中回復、ＴＰ上昇を小アップする。=Massively increases own Magic Attack, moderately restores own TP, and slightly increases own TP Boost.
+ランダムな敵に魔法大ダメージを与え、魔法防御力を中ダウンさせる。自分の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを中アップする。=Deals large magic damage to a random enemy and moderately reduces their Magic Defense. Massively increases own Magic Attack, greatly increases own Magic Critical, and moderately increases own magic critical damage.
+自分の魔法攻撃力を大アップさせ、ＴＰを中回復させる。=Greatly increases own Magic Attack and moderately restores own TP.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e2de72d80b34:71e2af3a5b992587
+r:"^自分の魔法攻撃力を(\d+)アップ自分のＴＰを(\d+)回復$"=Cast time: 0.74s.\n► Increases own M.ATK by $1 (12s).\n► Restores $2 own TP.
+// mimi:sk=sk_21ee96d6ece9:f16429a06e666aa0
+r:"^自分の魔法攻撃力を(\d+)アップ自分のＴＰを(\d+)回復自分のＴＰ上昇を15アップ$"=Cast time: 0.74s.\n► Increases own M.ATK by $1 (15s).\n► Restores $2 own TP.\n► Increases own TP Boost by 15 (15s).
+// mimi:sk=sk_5c61853f440f:f76a575df6b48026
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを150アップ自分の魔法攻撃クリティカル時のダメージを25％アップ$"=Cast time: 1.34s.\n► Deals $1 M.DMG to 1 enemy.\n► Reduces the target's M.DEF by $2 (18s).\n► Increases own M.ATK by $3 (18s).\n► Increases own M.CRIT by 150 (18s).\n► Increases own magic critical damage by 25% (18s).

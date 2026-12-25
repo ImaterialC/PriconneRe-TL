@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=110701 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=110701 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 アオイ（編入生）=Aoi (Student)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】後衛で毒を操る、ぼっちエルフの編入生。敵が毒や猛毒になっていると強化される攻撃スキルと、敵の物理防御力を下げるスキルで味方をサポートする。=[Physical] A loner elf transfer student who wields deadly poison from the rearguard. Her skills are enhanced against foes she has already poisoned, and she can also support her allies by lowering the enemy's physical defense.
+
+// --- unique_equipment_data.equipment_name ---
+なかよしの弓琴=Friendship Bow Lyre
+アオイのなかよし手帳=Aoi's Friendship Planner
+
+// --- unique_equipment_data.description ---
+聖テレサ女学院編入に際し新調したアオイのぼっち克服のための最終兵器。お守り代わりのものだったが、今は絆の象徴となっている。=A last resort to help Aoi overcome loneliness,\nmade for the move to St. Theresa Girls' Academy.\nOnce carried as a good luck charm,\nit has now become a symbol of friendship.
+聖テレサ女学院編入に際しアオイが友達との予定を書くために用意した手帳。最近バイトとソロキャン以外の予定も書かれるようになった。=A planner Aoi got when transferring\nto St. Theresa Girls' Academy to keep track\nof plans with friends. Lately, it has held\nmore than just work and solo camping dates.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -48,9 +56,31 @@
 学院の授業に\nついていくためにも、\n勉強しておこうかな…=I guess I'll do a bit of studying to make sure I don't fall behind at the academy...
 
 // --- skill_data.name ---
+スパイクサークル+=Spiky Circle+
+アシッドヴァイン+=Acid Vines+
+
 // (global_master.db_20230330)
 ヴェノムブラスト=Venom Blast
 スパイクサークル=Spiky Circle
 アシッドヴァイン=Acid Vines
 ぼっちの矜持=Loner's Dignity
 ぼっちの矜持+=Loner's Dignity+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理大ダメージを与え、毒状態にし、物理防御力を大ダウンさせる。=Deals large physical damage to the enemy directly ahead, inflicts Poison, and greatly reduces their Physical Defense.
+目の前の敵１キャラを中心に物理ダメージフィールドを展開する。対象が毒か猛毒状態の場合、フィールドのダメージが増加する。=Creates a physical damage field centered on the enemy directly ahead. The field deals increased damage if the target is Poisoned or Badly Poisoned.
+目の前の敵１キャラの物理防御力を中ダウンさせる。対象が毒か猛毒状態の場合、さらに物理中ダメージを与える。=Moderately reduces the Physical Defense of the enemy directly ahead. If the target is Poisoned or Badly Poisoned, also deals medium physical damage.
+目の前の敵１キャラを中心に物理ダメージフィールドと物理防御力を小ダウンさせるフィールドを展開する。中心の敵が毒か猛毒状態の場合、フィールドのダメージが増加する。=Creates a physical damage field and a field that slightly reduces Physical Defense, centered on the enemy directly ahead. The damage field deals increased damage if the enemy at its center is Poisoned or Badly Poisoned.
+目の前の敵１キャラの物理防御力を大ダウンさせ、物理大ダメージを与え、自分のＴＰを大回復する。対象が毒か猛毒状態の場合、さらに追加で物理大ダメージを与える。=Greatly reduces the Physical Defense of the enemy directly ahead, deals large physical damage, and greatly restores own TP. If the target is Poisoned or Badly Poisoned, deals additional large physical damage.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_023629130bbf:25459ce2f56c9d3f
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン(\d+)ダメージを与える毒状態にする$"=► Deals $1 P.DMG to 1 enemy.\n► Reduces the target's P.DEF by $2 (18s).\n► Inflicts Poison, dealing $3 damage (20s).
+// mimi:sk=sk_c41c5445078f:ed349fff1651aaef
+r:"^発動時の中心の敵が毒または猛毒状態の時、毎秒(\d+)の物理ダメージを与えるフィールドを展開する発動時の中心の敵が毒または猛毒状態でない時、毎秒(\d+)の物理ダメージを与えるフィールドを展開する$"=Cast time: 0.9s.\n► If the central enemy is Poisoned or Badly Poisoned on activation, creates a field that deals $1 P.DMG per second (8.5s, 300 radius).\n► If the central enemy is neither Poisoned nor Badly Poisoned on activation, creates a field that deals $2 P.DMG per second (8.5s, 300 radius).
+// mimi:sk=sk_d258c4587e9a:3f68fe348d26b620
+r:"^敵単体の物理防御力を(\d+)ダウン対象が毒または猛毒状態の時、敵単体に(\d+)の物理ダメージ$"=Cast time: 1.14s.\n► Reduces the P.DEF of 1 enemy by $1 (12s).\n► If the target is Poisoned or Badly Poisoned, deals $2 P.DMG to the target.
+// mimi:sk=sk_600c7faf476f:6e3911b987acdb0f
+r:"^発動時の中心の敵が毒または猛毒状態の時、毎秒(\d+)の物理ダメージを与えるフィールドを展開する発動時の中心の敵が毒または猛毒状態でない時、毎秒(\d+)の物理ダメージを与えるフィールドを展開するフィールド内の敵の物理防御力(\d+)ダウン$"=Cast time: 0.9s.\n► If the central enemy is Poisoned or Badly Poisoned on activation, creates a field that deals $1 P.DMG per second (8.5s, 300 radius).\n► If the central enemy is neither Poisoned nor Badly Poisoned on activation, creates a field that deals $2 P.DMG per second (8.5s, 300 radius).\n► Reduces the P.DEF of enemies in the field by $3 (8.5s, 300 radius).
+// mimi:sk=sk_512cf3061946:0ff7d9f6b8c6c90d
+r:"^敵単体の物理防御力を(\d+)ダウン対象が毒または猛毒状態の時、敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分のＴＰを450回復$"=Cast time: 1.14s.\n► Reduces the P.DEF of 1 enemy by $1 (12s).\n► If the target is Poisoned or Badly Poisoned, deals $2 P.DMG to the target.\n► Deals $3 P.DMG to 1 enemy.\n► Restores 450 own TP.

@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=111501 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=111501 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 クリスティーナ（クリスマス）=Christina (Christmas)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】前衛で戦いを愉しむ、聖夜の『誓約女君』。ユニオンバーストを使用すると得られるコインの有無で、補助と攻撃の二役を切り替え、華麗に敵を斬り倒す。=[Physical] Even in the holiday season, the indomitable Regina Geas takes to the front lines. By obtaining and consuming coins with her Union Burst, she can shift between a supporting role and all-out offense to dispatch enemies with style.
+
+// --- unique_equipment_data.equipment_name ---
+聖刻剣アヴァロン=Holy Inscription Sword Avalon
+誓約女君の祝杯=Regina Geas's Toast
+
+// --- unique_equipment_data.description ---
+サンタクロース候補となったクリスティーナに装いを合わせた聖域剣アヴァロン。聖夜の奇跡により主に絶対の勝利を贈るという。=A sacred sword Avalon styled to match Christina's outfit as a Santa Claus candidate. It is said to bestow absolute victory upon its wielder through a Christmas miracle.
+クリスティーナが愛飲するクリスマスの時期にぴったりな一杯。勝負事に無類の強さを誇る彼女をイメージした甘くも刺激的で複雑な味わい。=A Christmas-perfect drink Christina loves. Its sweet yet stimulating, complex flavor captures the spirit of a woman unmatched in games of chance.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -50,9 +58,40 @@
 クリスティーナさんは\n知識の収集も\n欠かさないんだよ=Let it never be said that Christina has no thirst for knowledge!
 
 // --- skill_data.name ---
+エンハンスプレゼント+=Enhancing Present+
+デストラクション+=Destruction+
+
 // (global_master.db_20230330)
 デュアリティアヴァロン=Duality Avalon
 エンハンスプレゼント=Enhancing Present
 デストラクション=Destruction
 バーンスクリプト=Burning Script
 バーンスクリプト+=Burning Script+
+
+// --- skill_data.description ---
+【コイン】を持っていない場合、目の前の敵１キャラに物理特大ダメージを与え、自分の物理攻撃力を特大アップし、【コイン】を付与する。そうでない場合、【コイン】を消費して、必ず命中する物理特大ダメージを与える。=If self has no [Coin], deals massive physical damage to the enemy directly ahead, massively increases own Physical Attack, and grants a [Coin]. Otherwise, consumes the [Coin] to deal massive physical damage that always hits.
+【コイン】を持っていない場合、物理攻撃を行う味方の物理攻撃力を特大アップさせる。そうでない場合、物理攻撃を行う味方の物理攻撃力を大アップさせ、自分の物理攻撃力を特大アップする。=If self has no [Coin], massively increases the Physical Attack of allies who use physical attacks. Otherwise, greatly increases their Physical Attack and massively increases own Physical Attack.
+【コイン】を持っていない場合、目の前の敵１キャラに物理中ダメージを与える。そうでない場合、目の前の敵１キャラに物理中ダメージを与え、味方全体のＴＰ上昇を小アップさせる。=If self has no [Coin], deals medium physical damage to the enemy directly ahead. Otherwise, deals medium physical damage to the enemy directly ahead and slightly increases the TP Boost of all allies.
+【コイン】を持っていない場合、物理攻撃を行う味方の物理攻撃力を特大アップさせる。そうでない場合、物理攻撃を行う味方の物理攻撃力を大アップさせる。自分の物理攻撃力を特大アップ、物理クリティカルダメージを中アップする。=If self has no [Coin], massively increases the Physical Attack of allies who use physical attacks. Otherwise, greatly increases their Physical Attack. Massively increases own Physical Attack and moderately increases own physical critical damage.
+自分を短時間物理回避状態にし、【コイン】を持っていない場合、目の前の敵１キャラに物理大ダメージを与える。そうでない場合、目の前の敵１キャラに物理大ダメージを与え、味方全体のＴＰ上昇を小アップさせる。バトル終了時まですべてのスキルで【コイン】の有無を無視して両方の効果が発動する状態になる。この状態の間、デストラクション+に自分を中心とした範囲内の味方の行動速度を大アップさせる効果が追加される。=Enters a physical evasion state briefly. If self has no [Coin], deals large physical damage to the enemy directly ahead. Otherwise, deals large physical damage to that enemy and slightly increases the TP Boost of all allies. Until the end of battle, all skills activate both effects regardless of [Coin] possession. While this state is active, Destruction+ also greatly increases the action speed of allies within range of self.
+目の前の敵１キャラに物理特大ダメージを与え、自分の物理攻撃力を特大アップする。その後、【コイン】を消費して必ず命中する物理特大ダメージを与える。=Deals massive physical damage to the enemy directly ahead and massively increases own Physical Attack. Then consumes a [Coin] to deal massive physical damage that always hits.
+物理攻撃を行う味方の物理攻撃力を特大アップさせる。物理攻撃を行う味方の物理攻撃力を大アップさせ、自分の物理攻撃力を特大アップ、物理クリティカルダメージを中アップする。=Massively increases the Physical Attack of allies who use physical attacks. Greatly increases their Physical Attack, massively increases own Physical Attack, and moderately increases own physical critical damage.
+自分を一定時間物理回避状態にし、目の前の敵１キャラに物理大ダメージを２回与え、味方全体のＴＰ上昇を小アップさせる。自分を中心とした範囲内の味方の行動速度を大アップさせる。=Enters a physical evasion state for a set time and deals large physical damage to the enemy directly ahead 2 times. Slightly increases the TP Boost of all allies and greatly increases the action speed of allies within range of self.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_24c008a690ab:67c562a5148db7a5
+r:"^コインを持っていない場合、敵単体に(\d+)の物理ダメージコインを持っている場合、敵単体に(\d+)の物理ダメージコインを持っていない場合、自分の物理攻撃力を(\d+)アップ$"=► If self has no Coin, deals $1 P.DMG to 1 enemy.\n► If self has a Coin, deals $2 P.DMG to 1 enemy.\n► If self has no Coin, increases own P.ATK by $3 (18s).
+// mimi:sk=sk_d415ead1db29:c8e4267fe9fb6af8
+r:"^コインを持っていない場合、対象の味方の物理攻撃力を(\d+)アップコインを持っている場合、対象の味方の物理攻撃力を(\d+)アップコインを持っている場合、自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.34s.\n► If self has no Coin, increases the target ally's P.ATK by $1 (12s).\n► If self has a Coin, increases the target ally's P.ATK by $2 (12s).\n► If self has a Coin, increases own P.ATK by $3 (12s).
+// mimi:sk=sk_4a5561dbbe00:cb16faf1e9c844b2
+r:"^コインを持っていない場合、敵単体に(\d+)の物理ダメージコインを持っている場合、敵単体に(\d+)の物理ダメージコインを持っている場合、味方全体のＴＰ上昇を10アップ$"=Cast time: 0.58s.\n► If self has no Coin, deals $1 P.DMG to 1 enemy.\n► If self has a Coin, deals $2 P.DMG to 1 enemy.\n► If self has a Coin, increases the TP Boost of all allies by 10 (12s).
+// mimi:sk=sk_ef0a3e78b3b8:31b6160fe9669731
+r:"^コインを持っていない場合、対象の味方の物理攻撃力を(\d+)アップコインを持っている場合、対象の味方の物理攻撃力を(\d+)アップコインを持っている場合、自分の物理攻撃力を(\d+)アップコインを持っている場合、自分の物理攻撃クリティカル時のダメージを25％アップ$"=Cast time: 0.34s.\n► If self has no Coin, increases the target ally's P.ATK by $1 (12s).\n► If self has a Coin, increases the target ally's P.ATK by $2 (12s).\n► If self has a Coin, increases own P.ATK by $3 (12s).\n► If self has a Coin, increases own physical critical damage by 25% (12s).
+// mimi:sk=sk_95bac989ae87:ae1a3aa29853487f
+r:"^一定時間全ての物理攻撃を回避するコインを持っていない場合、敵単体に(\d+)の物理ダメージコインを持っている場合、敵単体に(\d+)の物理ダメージコインを持っている場合、味方全体のＴＰ上昇を10アップコインを持っていない場合とコインを持っている場合の効果が両方発動する状態の間、範囲内の味方の行動速度100％アップコインを持っている状態と持っていない状態の両方の効果が発動するようになる$"=Cast time: 0.58s.\n► Evades all physical attacks for a set time (3s).\n► If self has no Coin, deals $1 P.DMG to 1 enemy.\n► If self has a Coin, deals $2 P.DMG to 1 enemy.\n► If self has a Coin, increases the TP Boost of all allies by 10 (12s).\n► While both Coin effects are active, increases the action speed of allies within range by 100%.\n► Enters a state in which both effects activate regardless of Coin possession.
+// mimi:sk=sk_12f50f08f1aa:3ea7d535b5af9e2f
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ$"=► Deals $1 P.DMG to 1 enemy.\n► Deals $2 P.DMG to 1 enemy.\n► Increases own P.ATK by $3 (18s).
+// mimi:sk=sk_fd7f7ae1122b:fafefc0125ab567e
+r:"^対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理攻撃力を(\d+)アップ自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを25％アップ$"=Cast time: 0.34s.\n► Increases the target ally's P.ATK by $1 (12s).\n► Increases the target ally's P.ATK by $2 (12s).\n► Increases own P.ATK by $3 (12s).\n► Increases own physical critical damage by 25% (12s).
+// mimi:sk=sk_375a3b2ef5e2:3409cb095f02990f
+r:"^一定時間全ての物理攻撃を回避する敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ味方全体のＴＰ上昇を10アップ範囲内の味方の行動速度100％アップ$"=Cast time: 0.58s.\n► Evades all physical attacks for a set time (3s).\n► Deals $1 P.DMG to 1 enemy.\n► Deals $2 P.DMG to 1 enemy.\n► Increases the TP Boost of all allies by 10 (12s).\n► Increases the action speed of allies within range by 100% (12s, 200 range).

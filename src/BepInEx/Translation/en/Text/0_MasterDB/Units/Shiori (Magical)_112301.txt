@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=112301 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=112301 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 シオリ（マジカル）=Shiori (Magical)
@@ -6,6 +6,13 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】後衛で味方の火力の底上げを担う魔法狩人。ユニオンバーストで味方全体の物理攻撃力を大きく高めスキルは範囲内の物理攻撃力を高め、輝矢の一撃を放つ。=[Physical] A Magical Huntress who supports her allies' offense from the back lines. After boosting the physical attack power of all allies with her Union Burst and those nearby with her skills, she unleashes glittering arrows of her own.
+
+// --- unique_equipment_data.equipment_name ---
+マジカルピュアリーリボン=Magical Purely Ribbon
+
+// --- unique_equipment_data.description ---
+魔法狩人ピュアリー★シオリが操る魔法の弓。愛と希望の力を込めることで、どんな邪悪な敵も貫く必殺の矢を放つことができる。=The magic bow wielded by Magical Hunter Purely★Shiori. Infused with the power of love and hope, it fires deadly arrows that pierce any evil enemy.
+魔法狩人ピュアリー★シオリの変身後の姿を彩る、ヒラヒラなリボン。愛と希望の心が生む魔法少女の力でどんな的にもクリティカルヒット！=A fluttering ribbon adorning Magical Hunter Purely★Shiori after her transformation. With the magical girl's power born of love and hope, she can land a critical hit on any target!
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -48,9 +55,26 @@
 ふふ…\n魔法少女になっても\n読書はやめられないな=Hee hee... Even as a magical girl, I can't help but love reading.
 
 // --- skill_data.name ---
+ピュアリーエイミング+=Purely Aiming+
+ピュアリースナイプ+=Purely Snipe+
+
 // (global_master.db_20230330)
 ピュアリーシャワー=Purely Shower
 ピュアリーエイミング=Purely Aiming
 ピュアリースナイプ=Purely Snipe
 ピュアリーブレイブ=Purely Courage
 ピュアリーブレイブ+=Purely Courage+
+
+// --- skill_data.description ---
+味方全体の物理攻撃力を特大アップさせる。=Massively increases the Physical Attack of all allies.
+自分を中心とした範囲内の味方の物理攻撃力を大アップさせ、目の前の敵１キャラに物理特大ダメージを与える。=Greatly increases the Physical Attack of allies within range of self and deals massive physical damage to the enemy directly ahead.
+自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルを中アップ、物理クリティカルダメージを小アップさせる。=Greatly increases the Physical Attack, moderately increases the Physical Critical, and slightly increases the physical critical damage of allies within range of self.
+自分を中心とした範囲内の味方の物理攻撃力を特大アップさせ、自分に物理/魔法無効バリアを展開し、目の前の敵１キャラに物理特大ダメージを与え、物理防御力を大ダウンさせる。攻撃時、自分がバリア展開中の場合、さらに自分の物理攻撃力を特大アップし、ダメージは前方の敵が対象になり、物理防御力を一定値無視し、スタンさせる。=Massively increases the Physical Attack of allies within range of self, deploys a physical and magic nullification barrier on self, deals massive physical damage to the enemy directly ahead, and greatly reduces their Physical Defense. If own barrier is active when attacking, further massively increases own Physical Attack, targets enemies in front, ignores a set amount of Physical Defense, and Stuns them.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c6002de6365f:8ad1bbe84bb657d7
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを60アップ$"=Cast time: 1.27s.\n► Increases the P.ATK of allies within range by $1 (12s, 300 range).\n► Increases the P.CRIT of allies within range by 60 (12s, 300 range).
+// mimi:sk=sk_f080d0c40d17:cac0f8f2a6f99afd
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを75アップ範囲内の味方の物理攻撃クリティカル時のダメージを10％アップ$"=Cast time: 1.27s.\n► Increases the P.ATK of allies within range by $1 (18s, 300 range).\n► Increases the P.CRIT of allies within range by 75 (18s, 300 range).\n► Increases the physical critical damage of allies within range by 10% (18s, 300 range).
+// mimi:sk=sk_64d8618e2216:c4325b248a552eba
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物魔無効バリアを展開する自分の物理攻撃力を(\d+)アップ対象の敵に(\d+)の物理ダメージ\(バリア展開中、物理防御力を50無視する\)対象の敵の物理防御力を(\d+)ダウン対象の敵を一定時間行動不能にする$"=Cast time: 0.77s.\n► Increases the P.ATK of allies within range by $1 (12s, 300 range).\n► Deploys a physical and magic nullification barrier that absorbs $2 damage (12s).\n► Increases own P.ATK by $3 (12s).\n► Deals $4 P.DMG to the target, ignoring 50 P.DEF while the barrier is active.\n► Reduces the target's P.DEF by $5 (12s).\n► Stuns the target for a set time (3s).

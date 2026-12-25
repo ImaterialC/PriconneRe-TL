@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=112501 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=112501 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 リン（デレマス）=Rin (Deremas)
@@ -6,6 +6,12 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】前衛で、氷を創出し味方を護る、クールな少女。目の前の敵を束縛するスキルや挑発で行動を妨害し、自身にもバリアを展開し、鉄壁の防御能力を発揮する。=[Physical] A cool girl who protects her allies by summoning ice on the front lines. While obstructing enemy attacks by binding their movements and taunting them, she protects herself from harm with a barrier to provide a flawless defense.
+
+// --- unique_equipment_data.equipment_name ---
+ステージオブクール=Stage of Cool
+
+// --- unique_equipment_data.description ---
+アイドルとして多くの声援を集めた少女に贈られる、栄光のドレス。その輝きの先、さらなる夢を求めて彼女はどこまでも走ってゆく。=A dress of glory bestowed on a girl who has won the cheers of many as an idol. Beyond its gleam, she runs on in pursuit of still greater dreams.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -48,9 +54,31 @@
 アイドルのことを\nもっと勉強して\n成長しなくちゃ=If I'm going to grow as an idol, I need to learn all about them.
 
 // --- skill_data.name ---
+ラズール・レオ+=Lazuli Leo+
+アウィン・ジャッジメント+=Hauyne Judgement+
+
 // (global_master.db_20230330)
 アイオライト・ブルー=Iolite Blue
 ラズール・レオ=Lazuli Leo
 アウィン・ジャッジメント=Hauyne Judgement
 蒼穹の鼓動=Azure Pulse
 蒼穹の鼓動+=Azure Pulse+
+
+// --- skill_data.description ---
+前方範囲内の敵に物理大ダメージを与え、物理・魔法防御力を小ダウンさせ、凍結させる。自分のＨＰを小回復し、物理/魔法吸収バリアを展開する。=Deals large physical damage to enemies in front, slightly reduces their Physical Defense and Magic Defense, and Freezes them. Slightly restores own HP and deploys physical and magic absorption barriers.
+【挑発】前方範囲内の敵に物理中ダメージを与え、物理・魔法防御力を小ダウンさせ、敵全体を挑発する。=[Taunt] Deals medium physical damage to enemies in front, slightly reduces their Physical Defense and Magic Defense, and taunts all enemies.
+前方範囲内の敵を束縛し、物理中ダメージを与え、自分のＴＰを小回復する。=Binds enemies in front, deals medium physical damage, and slightly restores own TP.
+【挑発】前方範囲内の敵に物理大ダメージを与え、物理・魔法攻撃力を大ダウン、物理・魔法防御力を小ダウンさせる。敵全体を挑発し、自分の物理・魔法防御力を中アップする。=[Taunt] Deals large physical damage to enemies in front, greatly reduces their Physical Attack and Magic Attack, and slightly reduces their Physical Defense and Magic Defense. Taunts all enemies and moderately increases own Physical Defense and Magic Defense.
+前方範囲内の敵を束縛し、物理中ダメージを与え、自分のＴＰを小回復する。目の前の敵１キャラが蒼の鎖状態でない場合、さらに蒼の鎖状態にし、そうでない場合、受けるクリティカルダメージを小アップさせる。蒼の鎖状態は、その敵の弱体効果の種類の数に応じて被ダメージを最大24％まで増加させる。=Binds enemies in front, deals medium physical damage, and slightly restores own TP. If the enemy directly ahead is not afflicted with [Azure Chain], inflicts it. Otherwise, slightly increases their critical damage taken. [Azure Chain] increases damage taken by up to 24% depending on the number of different debuffs on the enemy.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_414b7bf84a62:cefb674b348f3fc3
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする自分のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=► Deals $1 P.DMG to enemies within range (400 range).\n► Reduces the P.DEF of enemies within range by $2 (18s, 400 range).\n► Reduces the M.DEF of enemies within range by $3 (18s, 400 range).\n► Stuns enemies within range for a set time (3s, 400 range).\n► Restores $4 own HP.\n► Deploys a physical and magic absorption barrier that absorbs $5 damage (18s).
+// mimi:sk=sk_98e4c7c74c24:8d2cec69b0127322
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン敵全体を挑発する$"=Cast time: 0.59s.\n► Deals $1 P.DMG to enemies within range (400 range).\n► Reduces the P.DEF of enemies within range by $2 (12s, 400 range).\n► Reduces the M.DEF of enemies within range by $3 (12s, 400 range).\n► Taunts all enemies (20s).
+// mimi:sk=sk_22492c278403:d87e49b8cfac348e
+r:"^範囲内の敵を一定時間行動不能にする範囲内の敵に(\d+)の物理ダメージ自分のＴＰを100回復$"=Cast time: 0.59s.\n► Stuns enemies within range for a set time (2.5s, 400 range).\n► Deals $1 P.DMG to enemies within range (400 range).\n► Restores 100 own TP.
+// mimi:sk=sk_bc74b058bd46:6a40ca255d4df6d3
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵の魔法攻撃力を(\d+)ダウン範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の魔法防御力を(\d+)ダウン敵全体を挑発する自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=Cast time: 0.59s.\n► Deals $1 P.DMG to enemies within range (400 range).\n► Reduces the P.ATK of enemies within range by $2 (12s, 400 range).\n► Reduces the M.ATK of enemies within range by $3 (12s, 400 range).\n► Reduces the P.DEF of enemies within range by $4 (12s, 400 range).\n► Reduces the M.DEF of enemies within range by $5 (12s, 400 range).\n► Taunts all enemies (20s).\n► Increases own P.DEF by $6 (12s).\n► Increases own M.DEF by $7 (12s).
+// mimi:sk=sk_ad2d142b1649:6781187c6e38b122
+r:"^範囲内の敵を一定時間行動不能にする範囲内の敵に(\d+)の物理ダメージ自分のＴＰを100回復敵が蒼の鎖状態でない時、敵単体を蒼の鎖状態にする敵が蒼の鎖状態の時、敵単体の被クリダメを6％アップ$"=Cast time: 0.59s.\n► Stuns enemies within range for a set time (2.5s, 400 range).\n► Deals $1 P.DMG to enemies within range (400 range).\n► Restores 100 own TP.\n► If the enemy has no Azure Chain, inflicts Azure Chain on 1 enemy.\n► If the enemy has Azure Chain, increases their critical damage taken by 6% (12s).

@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=111901 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=111901 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 コッコロ（ニューイヤー）=Kokkoro (New Year)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】前衛で、味方の補助に秀でた、新風の巫女。物理クリティカル時のダメージアップのスキルで味方の殲滅力を高めつつ、挑発や継続回復で耐久面を支える。=[Physical] A New Year's priestess who takes the vanguard to support her allies. With skills that power up physical critical hits, she heightens her allies' ability to strike down the enemy, while protecting them with taunts and healing over time.
+
+// --- unique_equipment_data.equipment_name ---
+新春祈幸の精霊杖=Spirit Staff of New Year's Blessings
+衷心奉仕の舞装束=Dance Garb of Devoted Service
+
+// --- unique_equipment_data.description ---
+晴れ着姿のコッコロが持つ神気溢れる神聖な杖。新春を祝う巫女の舞が周囲の仲間たちにも活力を分け与え新たな年の幸せを約束する。=A sacred staff brimming with divine energy, carried by Kokkoro in her New Year's finery. The shrine maiden's dance celebrating the new year shares its vitality with nearby friends and promises happiness in the year ahead.
+奉納の舞に挑むコッコロの装束。捧げる主も、そばで仕える願いも永遠に変わらない。気が付けばその腕前は、新人巫女の指導を担うほどに。=The outfit Kokkoro wears for her ceremonial dance. Her master and her wish to serve by their side will never change. Before she knew it, her skill had grown enough for her to teach new shrine maidens.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -48,9 +56,33 @@
 主さまのために\n参拝の作法を\n予習しておきましょう=I should review my temple manners for when I teach them to my lord.
 
 // --- skill_data.name ---
+ブレッシングスピリット+=Spiritual Blessing+
+
 // (global_master.db_20230330)
 ニューイヤーズブライト=New Year's Light
 スピリットウォール=Spirit Wall
 ブレッシングスピリット=Spiritual Blessing
 祝福の新風=Auspicious Wind
 祝福の新風+=Ausipicious Wind+
+
+// --- skill_data.description ---
+味方全体の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせる。自分のＨＰを大回復し、味方全体のＨＰを中回復させ、継続ＨＰ回復状態を付与、物理吸収バリアと魔法吸収バリアを展開する。敵全体の物理防御力を小ダウンさせる。=Massively increases the Physical Attack and slightly increases the physical critical damage of all allies. Greatly restores own HP, moderately restores the HP of all allies, grants them continuous HP recovery, and deploys physical and magic absorption barriers. Slightly reduces the Physical Defense of all enemies.
+【挑発】自分に物理/魔法吸収バリアを展開し、敵全体を挑発する。=[Taunt] Deploys physical and magic absorption barriers on self and taunts all enemies.
+最も物理攻撃力が高い味方の物理攻撃力を中アップ、物理クリティカルを大アップ、物理クリティカルダメージを中アップさせる。=Moderately increases the Physical Attack, greatly increases the Physical Critical, and moderately increases the physical critical damage of the ally with the highest Physical Attack.
+【挑発】味方全体に物理/魔法吸収バリアを展開し、物理攻撃力を特大アップ、物理・魔法防御力を中アップさせ、自分が敵全体を挑発する。=[Taunt] Deploys physical and magic absorption barriers on all allies, massively increases their Physical Attack, moderately increases their Physical Defense and Magic Defense, and taunts all enemies.
+最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを中アップさせる。バリア展開中の味方のＴＰを小回復させる。=Massively increases the Physical Attack, greatly increases the Physical Critical, and moderately increases the physical critical damage of the ally with the highest Physical Attack. Slightly restores the TP of allies with barriers active.
+【挑発】自分に物理/魔法吸収バリアを展開し、味方全体の物理攻撃力を小アップさせ、自分が敵全体を挑発する。=[Taunt] Deploys physical and magic absorption barriers on self, slightly increases the Physical Attack of all allies, and taunts all enemies.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_a015d384d53c:e531f6e57527e428
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリダメを6％アップ自分のＨＰを(\d+)回復味方全体のＨＰを(\d+)回復毎秒ＨＰを(\d+)回復する(\d+)ダメージ分の物理吸収バリアを展開する(\d+)ダメージ分の魔法吸収バリアを展開する敵全体の物理防御力を(\d+)ダウン$"=► Increases the P.ATK of all allies by $1 (18s).\n► Increases the physical critical damage of all allies by 6% (18s).\n► Restores $2 own HP.\n► Restores $3 HP to all allies.\n► Restores $4 HP per second (10.5s).\n► Deploys a physical absorption barrier that absorbs $5 damage (18s).\n► Deploys a magic absorption barrier that absorbs $6 damage (18s).\n► Reduces the P.DEF of all enemies by $7 (18s).
+// mimi:sk=sk_9f7070cb4228:99f01256df60a568
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する敵全体を挑発する$"=Cast time: 0.375s.\n► Deploys a physical and magic absorption barrier that absorbs $1 damage (12s).\n► Taunts all enemies (5s).
+// mimi:sk=sk_e1cf9b4afc6c:f361b249b284e1e4
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ味方単体の物理クリダメを30％アップ$"=Cast time: 0.715s.\n► Increases 1 ally's P.ATK by $1 (12s).\n► Increases that ally's P.CRIT by 100 (12s).\n► Increases that ally's physical critical damage by 30% (12s).
+// mimi:sk=sk_852b2a6610aa:8f6bcd24ff565452
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する味方全体の物理攻撃力を(\d+)アップ味方全体の物理・魔法防御力を(\d+)アップ敵全体を挑発する$"=Cast time: 0.375s.\n► Deploys a physical and magic absorption barrier that absorbs $1 damage (12s).\n► Increases the P.ATK of all allies by $2 (12s).\n► Increases the P.DEF and M.DEF of all allies by $3 (12s).\n► Taunts all enemies (20s).
+// mimi:sk=sk_146f2ab6c600:357c9a23c9ba3572
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ味方単体の物理クリダメを30％アップバリアが展開されている味方のＴＰを100回復$"=Cast time: 0.715s.\n► Increases 1 ally's P.ATK by $1 (12s).\n► Increases that ally's P.CRIT by 100 (12s).\n► Increases that ally's physical critical damage by 30% (12s).\n► Restores 100 TP to allies with barriers active.
+// mimi:sk=sk_2ac19ed44591:4a655f22b44d88bf
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する味方全体の物理攻撃力を(\d+)アップ敵全体を挑発する$"=Cast time: 0.375s.\n► Deploys a physical and magic absorption barrier that absorbs $1 damage (12s).\n► Increases the P.ATK of all allies by $2 (12s).\n► Taunts all enemies (20s).

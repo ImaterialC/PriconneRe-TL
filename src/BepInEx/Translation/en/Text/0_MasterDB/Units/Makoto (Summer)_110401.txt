@@ -73,3 +73,13 @@
 自分の物理攻撃力を中アップする。敵の数が１キャラの場合、この効果はバトル終了まで継続する。=Moderately increases own Physical Attack. If there is only 1 enemy, this effect lasts until the end of the battle.
 目の前の敵１キャラに物理中ダメージを与える。敵の数が１キャラの場合、さらに追加で物理中ダメージを与え、物理防御力を小ダウンさせ、自分の物理攻撃力を小アップする。=Deals moderate physical damage to the frontmost enemy. If there is only 1 enemy, deals additional moderate physical damage, slightly reduces their Physical Defense, and slightly increases own Physical Attack.
 自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。敵の数が１キャラの場合、この物理攻撃力アップと物理クリティカルダメージアップはバトル終了まで継続する。=Massively increases own Physical Attack, slightly increases own Physical Critical Damage, and moderately restores own TP. If there is only 1 enemy, the Physical Attack and Physical Critical Damage increases last until the end of the battle.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_85f0cd123e04:7a5cec02c8eeb2ac
+r:"^残りの攻撃対象が１つの場合、敵単体に(\d+)の物理ダメージ残りの攻撃対象が２つ以上の場合、敵単体に(\d+)の物理ダメージ残りの攻撃対象が１つの場合、敵単体の物理防御力を(\d+)ダウン$"=► If only 1 attack target remains, deals $1 P.DMG to 1 enemy.\n► If 2 or more attack targets remain, deals $2 P.DMG to 1 enemy.\n► If only 1 attack target remains, reduces the target's P.DEF by $3 (18s).
+// mimi:sk=sk_d8739c8af598:3084527df74e84f5
+r:"^敵単体に(\d+)の物理ダメージ残りの攻撃対象が１つの場合、敵単体に(\d+)の追加物理ダメージ残りの攻撃対象が１つの場合、敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.465s.\n► Deals $1 P.DMG to 1 enemy.\n► If only 1 attack target remains, deals an additional $2 P.DMG to the target.\n► If only 1 attack target remains, reduces the target's P.DEF by $3 (12s).
+// mimi:sk=sk_666560f9a64f:5944992c07bfcbbc
+r:"^敵単体に(\d+)の物理ダメージ残りの攻撃対象が１つの場合、敵単体に(\d+)の追加物理ダメージ残りの攻撃対象が１つの場合、敵単体の物理防御力を(\d+)ダウン残りの攻撃対象が１つの場合、自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.465s.\n► Deals $1 P.DMG to 1 enemy.\n► If only 1 attack target remains, deals an additional $2 P.DMG to the target.\n► If only 1 attack target remains, reduces the target's P.DEF by $3 (12s).\n► If only 1 attack target remains, increases own P.ATK by $4 (180s).
+// mimi:sk=sk_d83a103decc7:e6806dacbf5fe958
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを9％アップ自分のＴＰを150回復$"=Cast time: 0.765s.\n► Increases own P.ATK by $1 (180s).\n► Increases own physical critical damage by 9% (180s).\n► Restores 150 own TP.

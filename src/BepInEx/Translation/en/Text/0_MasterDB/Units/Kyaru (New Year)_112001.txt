@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=112001 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=112001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 キャル（ニューイヤー）=Kyaru (New Year)
@@ -6,6 +6,14 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】後衛で、攻防双方で活躍する晴れ着姿の猫娘。与ダメージに応じて魔法攻撃力がアップするユニオンバーストで、高いベースの攻撃力がさらに強大になる。=[Magic] A catgirl in traditional finery who provides both offense and defense from the rearguard. Her Union Burst boosts her magic attack based on the damage it deals, increasing her already formidable offensive power.
+
+// --- unique_equipment_data.equipment_name ---
+賀正猫耳の羽子板=New Year Cat-Ear Hagoita
+一筆入魂の猫抱負=Cat's Heartfelt New Year's Calligraphy
+
+// --- unique_equipment_data.description ---
+晴れ着姿のキャルが持つ特注品の羽子板。新たな年の多幸を願う気持ちが無数の羽根を生み出し、あらゆる災いを祓い退ける。=A custom hagoita paddle Kyaru carries in her New Year's finery. Her wish for happiness in the coming year creates countless shuttlecocks that ward off every kind of misfortune.
+キャルが在りし日の書初め大会に提出した作品。無難と言い訳しつつ選んだ言葉は本心からの願い。独特なとめ、はね、はらいが味わい深い。=A piece Kyaru submitted to a New Year's calligraphy contest in the past. She called her choice of words unremarkable, but they express a genuine wish. Her distinctive strokes and flourishes have a charm all their own.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -48,9 +56,27 @@
 魔物を使わない\nおせちを\n調べておかなきゃ…=Lemme look up some New Year's recipes that don't use monster meat...
 
 // --- skill_data.name ---
+シャドウバレット+=Shadow Bullet+
+ウィッシングフィールド+=Wishing Field+
+
 // (global_master.db_20230330)
 ニューイヤーバースト=New Year Burst
 シャドウバレット=Shadow Bullet
 ウィッシングフィールド=Wishing Field
 デザイアベール=Veil of Desire
 デザイアベール+=Veil of Desire+
+
+// --- skill_data.description ---
+目の前の敵１キャラに魔法特大ダメージを与え、自分の魔法攻撃力を中アップする。与えたダメージに応じて、魔法攻撃力のアップ量が増加する。【謹賀の羽子】が最大の場合、１度だけ自分のダメージブーストを短時間特大アップし、以降【謹賀の羽子】が11個以上の場合、【謹賀の羽子】を11個消費し、自分のＴＰを特大回復する状態になる。=Deals massive magic damage to the enemy directly ahead and moderately increases own Magic Attack. The more damage dealt, the greater the Magic Attack increase. If [New Year's Feathers] are at the maximum, greatly increases own Damage Boost for a short time once and enters a state in which 11 Feathers are consumed to massively restore own TP whenever at least 11 are present.
+目の前の敵１キャラに魔法中ダメージを与える。【謹賀の羽子】の数に応じて、効果量が増加する。=Deals medium magic damage to the enemy directly ahead. The effects grow with the number of [New Year's Feathers].
+味方全体の魔法攻撃力を中アップさせ、物理無効バリアを展開する。【謹賀の羽子】の数に応じて、バリアの無効ダメージ量が増加する。自分に【謹賀の羽子】（上限99）を５個付与する。=Moderately increases the Magic Attack of all allies and deploys a physical nullification barrier. The amount of damage absorbed increases with the number of [New Year's Feathers]. Grants self 5 [New Year's Feathers] (max 99).
+目の前の敵１キャラに魔法特大ダメージを与える。【謹賀の羽子】の数に応じて、効果量が増加する。=Deals massive magic damage to the enemy directly ahead. The effects grow with the number of [New Year's Feathers].
+味方全体の魔法攻撃力を特大アップさせ、物理無効バリアを展開する。【謹賀の羽子】の数に応じて、バリアの無効ダメージ量が増加する。自分のＴＰを全て消費し、消費量に応じて【謹賀の羽子】（上限99）を最大で13個付与する。その後、【謹賀の羽子】が最大の場合、自分のＴＰを特大回復する。=Massively increases the Magic Attack of all allies and deploys a physical nullification barrier. The amount of damage absorbed increases with the number of [New Year's Feathers]. Consumes all own TP and grants up to 13 [New Year's Feathers] (max 99) depending on the TP consumed. If Feathers are at the maximum afterward, massively restores own TP.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_24267a4facff:44a289c6da8645dc
+r:"^敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ謹賀の羽子が99の場合、１度だけ自分にダメージブースト100％を付与（上限5000000）謹賀の羽子を11消費する謹賀の羽子を11消費した場合、自分のＴＰを1000回復$"=► Deals $1 M.DMG to 1 enemy.\n► Increases own M.ATK by $2 (18s).\n► If New Year's Feathers are at 99, grants self a 100% Damage Boost once (cap 5,000,000) (3s).\n► Consumes 11 New Year's Feathers.\n► If 11 New Year's Feathers were consumed, restores 1,000 own TP.
+// mimi:sk=sk_e5c5be783520:9798d05528cb85a4
+r:"^味方全体の魔法攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する自分に謹賀の羽子を５つ付与する$"=Cast time: 0.74s.\n► Increases the M.ATK of all allies by $1 (12s).\n► Deploys a physical nullification barrier that absorbs $2 damage (12s).\n► Grants self 5 New Year's Feathers.
+// mimi:sk=sk_5d7b80007f63:2687a205aa2d0ec6
+r:"^味方全体の魔法攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する自分のＴＰを全て消費する自分に謹賀の羽子を付与する謹賀の羽子が99の場合、自分のＴＰを1000回復$"=Cast time: 0.74s.\n► Increases the M.ATK of all allies by $1 (12s).\n► Deploys a physical nullification barrier that absorbs $2 damage (12s).\n► Consumes all own TP.\n► Grants self New Year's Feathers.\n► If New Year's Feathers are at 99, restores 1,000 own TP.

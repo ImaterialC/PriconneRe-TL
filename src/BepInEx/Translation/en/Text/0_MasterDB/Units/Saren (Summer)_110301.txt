@@ -75,3 +75,13 @@
 味方全体の物理・魔法攻撃力を特大アップ、物理・魔法クリティカルを大アップ、物理・魔法防御力を中アップさせる。=Massively increases the Physical Attack and Magic Attack, greatly increases the Physical Critical and Magic Critical, and moderately increases the Physical Defense and Magic Defense of all allies.
 味方全体のＴＰを大回復、物理・魔法攻撃力を小アップさせる。=Greatly restores the TP and slightly increases the Physical Attack and Magic Attack of all allies.
 味方全体のＴＰを大回復、物理・魔法攻撃力を特大アップさせる。=Greatly restores the TP and massively increases the Physical Attack and Magic Attack of all allies.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_68bb7c8419a5:c39aadfdc2dd20b0
+r:"^味方全体のＴＰを(\d+)回復$"=Cast time: 0.74s.\n► Restores $1 TP to all allies.
+// mimi:sk=sk_87be86c011e6:b2c320c8746031a9
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の物理クリティカルを20アップ味方全体の魔法クリティカルを20アップ$"=Cast time: 0.74s.\n► Increases the P.ATK of all allies by $1 (12s).\n► Increases the M.ATK of all allies by $2 (12s).\n► Increases the P.CRIT of all allies by 20 (12s).\n► Increases the M.CRIT of all allies by 20 (12s).
+// mimi:sk=sk_0a551b1051a6:b6c823b13c41737d
+r:"^味方全体のＴＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ$"=Cast time: 0.74s.\n► Restores $1 TP to all allies.\n► Increases the P.ATK of all allies by $2 (20s).\n► Increases the M.ATK of all allies by $3 (20s).
+// mimi:sk=sk_b2ce79c130a8:1b7250cca5eece50
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体の魔法クリティカルを100アップ味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 0.74s.\n► Increases the P.ATK of all allies by $1 (12s).\n► Increases the M.ATK of all allies by $2 (12s).\n► Increases the P.CRIT of all allies by 100 (12s).\n► Increases the M.CRIT of all allies by 100 (12s).\n► Increases the P.DEF of all allies by $3 (12s).\n► Increases the M.DEF of all allies by $4 (12s).

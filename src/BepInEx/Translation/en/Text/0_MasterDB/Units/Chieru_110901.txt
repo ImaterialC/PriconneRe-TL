@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=110901 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=110901 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 チエル=Chieru
@@ -6,6 +6,12 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】前衛でパンチを放つちぇる盛りＭＡＸな女の子。クリティカルを出すたびに【ちぇる】を溜め、自己を強化し続け、後半になるほど敵をちぇるっとじぇのさいする。=[Physical] A chellerific cutie who takes to the vanguard to punch the enemy. Each critical hit she deals serves to increase her Cheru count, boosting her abilities until she can wreak chellish carnage in the late stages of battle.
+
+// --- unique_equipment_data.equipment_name ---
+ももいろ☆ぺんら☆なっくる=Peach Pink☆Penra☆Knuckles
+
+// --- unique_equipment_data.description ---
+かわつよを追求するチエルお手製のはぴちぇる拳鍔。有事には蛍光ピンクの爪をぽきりと折れば発光魔法が発動して憧れの歌姫を応援できる。=Handmade by Chieru in pursuit of cute strength, these happy Cheru knuckle guards\nhide a little trick. In a pinch, snap off a fluorescent pink nail\nto activate glowing magic and cheer on\nthe idol she admires.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -48,9 +54,27 @@
 読書は好きですよ\nシンプルに楽しいし\nギャップ萌えでしょ？=Sure, I like reading! It's plenty of fun, and it just adds to my charm!
 
 // --- skill_data.name ---
+ちぇるうぃ☆だんす？+=Chell☆We☆Dance?+
+
 // (global_master.db_20230330)
 ちぇるちぇる☆じぇのさい=Cheru-Cheru☆Carnage
 ちぇるうぃ☆だんす？=Chell☆We☆Dance?
 きゃすと☆あ☆ちぇるーん=Mega☆Cheru~n
 世界で一番☆ちぇるんな子=The Chelliest Girl in the World
 世界で一番☆ちぇるんな子+=The Chelliest Girl in the World+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力と物理クリティカルを大アップする。=Deals large physical damage to the enemy directly ahead and greatly increases own Physical Attack and Physical Critical.
+自分の物理攻撃力と物理クリティカルと行動速度を大アップし、自分が敵にクリティカルダメージを与えるたびに、自分に【ちぇる】（上限30）が１個付与される状態になる。=Greatly increases own Physical Attack, Physical Critical, and action speed. Enters a state that grants 1 [Cheru] (max 30) whenever own attacks deal critical damage to an enemy.
+目の前の敵１キャラに物理小ダメージを与え、物理攻撃力を大ダウンさせ、自分の物理攻撃力と物理クリティカルを小アップさせる。【ちぇる】の数に応じて、物理攻撃力と物理クリティカルのアップ量が増加する。=Deals small physical damage to the enemy directly ahead, greatly reduces their Physical Attack, and slightly increases own Physical Attack and Physical Critical. The increases grow with the number of [Cheru] stacks.
+自分の物理攻撃力と行動速度を特大アップ、物理クリティカルを大アップし、自分が敵にクリティカルダメージを与えるたびに、自分に【ちぇる】（上限77）が１個付与される状態になる。自分に【ちぇる】を30個付与する。=Massively increases own Physical Attack and action speed, greatly increases own Physical Critical, and enters a state that grants 1 [Cheru] (max 77) whenever own attacks deal critical damage to an enemy. Grants 30 [Cheru] to self.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_55e0df29c6d6:1002f5c6de979d16
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを120アップ$"=► Deals $1 P.DMG to 1 enemy.\n► Increases own P.ATK by $2 (18s).\n► Increases own P.CRIT by 120 (18s).
+// mimi:sk=sk_773497496ad5:fcfc366c15743d2a
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを80アップ自分の行動速度100％アップクリティカルでダメージを与えるたびにちぇるを付与する状態になる$"=Cast time: 1s.\n► Increases own P.ATK by $1 (20s).\n► Increases own P.CRIT by 80 (20s).\n► Increases own action speed by 100% (20s).\n► Enters a state that grants Cheru whenever own attacks deal critical damage.
+// mimi:sk=sk_cab0d288ed1a:49e613f5c1104e62
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを35アップ$"=Cast time: 1s.\n► Deals $1 P.DMG to 1 enemy.\n► Reduces the target's P.ATK by $2 (12s).\n► Increases own P.ATK by $3 (12s).\n► Increases own P.CRIT by 35 (12s).
+// mimi:sk=sk_f0d8a5f9b4c7:20af93c855858745
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを150アップ自分の行動速度125％アップちぇるを30追加クリティカルでダメージを与えるたびにちぇるを付与する状態になる$"=Cast time: 1s.\n► Increases own P.ATK by $1 (180s).\n► Increases own P.CRIT by 150 (180s).\n► Increases own action speed by 125% (180s).\n► Grants 30 Cheru to self.\n► Enters a state that grants Cheru whenever own attacks deal critical damage.

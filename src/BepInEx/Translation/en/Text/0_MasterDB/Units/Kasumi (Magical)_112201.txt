@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=112201 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=112201 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 カスミ（マジカル）=Kasumi (Magical)
@@ -6,6 +6,13 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】後衛の、妨害に特化した能力を持つ魔法探偵。相手のＴＰを大きく減少させるスキルや、遠くの敵を束縛するスキルを操り、相手の連携を大きく乱す。=[Magic] A Magical Detective who specializes in disrupting enemy actions from the back lines. With skills to significantly lower enemy TP and inflict Bind on faraway foes, she gives the enemy very little chance to take control of battle.
+
+// --- unique_equipment_data.equipment_name ---
+マジカルミスティリボン=Magical Misty Ribbon
+
+// --- unique_equipment_data.description ---
+魔法探偵ミスティ★カスミが操る魔法の杖。愛と希望の力を込めることで邪悪な敵を捕らえ、どんな真実も明らかにする輝きを放つ。=The magic staff wielded by Magical Detective Misty★Kasumi. Infused with the power of love and hope, it shines with a light that captures evil enemies and reveals any truth.
+魔法探偵ミスティ★カスミの変身後の姿を彩る、フワフワなリボン。愛と希望の心が生む魔法少女の力でどんな謎相手でも真実を導き出す！=A fluffy ribbon adorning Magical Detective Misty★Kasumi after her transformation. With the magical girl's power born of love and hope, she can uncover the truth behind any mystery!
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -48,9 +55,33 @@
 …魔法少女\nセリイちゃんの本は\nどこにあるのかな？=...Are there any Magical Girl Celly books here?
 
 // --- skill_data.name ---
+マジカルハレーション+=Magical Halation+
+ミスティラッピング+=Misty Wrapping+
+
 // (global_master.db_20230330)
 ミスティックプリズム=Mystic Prism
 マジカルハレーション=Magical Halation
 ミスティラッピング=Misty Wrapping
 マジカルディテクティブ=Magical Sleuth
 マジカルディテクティブ+=Magical Sleuth+
+
+// --- skill_data.description ---
+敵全体に魔法中ダメージを与え、ＴＰを小ダウンさせる。=Deals medium magic damage to all enemies and slightly reduces their TP.
+ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵のＴＰを中ダウンさせる。=Moderately reduces the TP of the enemy with the highest TP, excluding enemies at maximum TP.
+最も遠い敵を中心とした範囲内の敵に魔法小ダメージを与え、束縛する。=Deals small magic damage to enemies within range of the farthest enemy and Binds them.
+ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵のＴＰを中ダウン、物理・魔法攻撃力と物理・魔法クリティカルを短時間大ダウンさせる。=Moderately reduces the TP of the enemy with the highest TP, excluding enemies at maximum TP, and briefly greatly reduces their Physical Attack, Magic Attack, Physical Critical, and Magic Critical.
+最も遠い敵を中心とした範囲内の敵の魔法防御力を小ダウンさせ、魔法中ダメージを与え、束縛する。自分を中心とした範囲内の味方のＴＰを小回復させる。ダメージを与えた敵の数に応じて、ＴＰの回復量が最大５倍まで増加する。=Slightly reduces the Magic Defense of enemies within range of the farthest enemy, deals medium magic damage, and Binds them. Slightly restores the TP of allies within range of self. The TP restored increases with the number of enemies hit, up to 5 times.
+ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵のＴＰを中ダウン、物理・魔法攻撃力を短時間小ダウンさせる。=Moderately reduces the TP of the enemy with the highest TP, excluding enemies at maximum TP, and briefly slightly reduces their Physical Attack and Magic Attack.
+ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵のＴＰを中ダウン、物理・魔法攻撃力を短時間特大ダウン、物理・魔法クリティカルを短時間大ダウンさせる。=Moderately reduces the TP of the enemy with the highest TP, excluding enemies at maximum TP, and briefly massively reduces their Physical Attack and Magic Attack and greatly reduces their Physical Critical and Magic Critical.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_3c1482ed0489:cb77787dc6fde4c6
+r:"^敵全体に(\d+)の魔法ダメージ敵全体のＴＰを(\d+)失わせる$"=► Deals $1 M.DMG to all enemies.\n► Removes $2 TP from all enemies.
+// mimi:sk=sk_4f940e0a7a96:ee95b95d1e9c297d
+r:"^敵単体のＴＰを(\d+)失わせる$"=Cast time: 1.27s.\n► Removes $1 TP from 1 enemy.
+// mimi:sk=sk_e07b3aa698ba:6330bffc365be953
+r:"^敵単体のＴＰを(\d+)失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体の物理クリティカルを150ダウン敵単体の魔法クリティカルを150ダウン$"=Cast time: 1.27s.\n► Removes $1 TP from 1 enemy.\n► Reduces the target's P.ATK by $2 (8s).\n► Reduces the target's M.ATK by $3 (8s).\n► Reduces the target's P.CRIT by 150 (8s).\n► Reduces the target's M.CRIT by 150 (8s).
+// mimi:sk=sk_fcf54fbff64d:98204f0dbbbce971
+r:"^範囲内の敵の魔法防御力を(\d+)ダウン範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする範囲内の味方のＴＰを60回復$"=Cast time: 0.97s.\n► Reduces the M.DEF of enemies within range by $1 (12s, 400 range).\n► Deals $2 M.DMG to enemies within range (400 range).\n► Stuns enemies within range for a set time (2.5s, 400 range).\n► Restores 60 TP to allies within range (100 range).
+// mimi:sk=sk_e00b9ae53a24:ba8fc7756dd9c277
+r:"^敵単体のＴＰを540失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン$"=Cast time: 1.27s.\n► Removes 540 TP from 1 enemy.\n► Reduces the target's P.ATK by $1 (8s).\n► Reduces the target's M.ATK by $2 (8s).
