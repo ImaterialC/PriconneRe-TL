@@ -1,0 +1,13 @@
+// [mimi:managed] category=BattlePass tables=season_pack
+
+// --- season_pack ---
+// (global_master.db_20230330)
+デイリージュエルパック未受け取り分のジュエル=Unredeemed Jewels from the daily Jewel pack.
+
+// --- season_pack.receive_text (template regex) ---
+// (global_master.db_20230330)
+// mimi:tr=3e78de01dc07c22d:d5f0909b441a229a
+r:"^7日間スタミナ応援パック([0-9,]+)日目のアイテムセット$"=Day $1 of the 7-Day Stamina Support Pack.
+// (global_master.db_20230330)
+// mimi:tr=d1104affc48c2c00:6267108b321043a2
+r:"^デイリージュエルパック([0-9,]+)日目のアイテムセット$"=Day $1's set of the daily Jewel pack.

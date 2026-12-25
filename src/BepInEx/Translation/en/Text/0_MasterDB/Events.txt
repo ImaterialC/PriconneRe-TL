@@ -1,0 +1,3169 @@
+// [mimi:managed] category=Events tables=hatsune_boss,hatsune_daily_mission_data,hatsune_description,hatsune_diary_data,hatsune_diary_script,hatsune_emblem_mission,hatsune_map,hatsune_present,hatsune_quest,hatsune_quest_area,hatsune_quiz,hatsune_special_mission_data,hatsune_stationary_mission_data,hatsune_unlock_unit_condition,sd_navi_comment,seven_common_mission_data,shiori_description,shiori_stationary_mission_data
+
+// --- hatsune_quest_area ---
+// (global_master.db_20230330)
+タルグム地方=Targum Region
+
+マシーナ地方=Macina Region
+
+ランドソル郊外=Landosol Outskirts
+
+タパスビーチ周辺=Tapas Beach
+
+イルシオンの孤島=Ellusion Isle
+
+王都ランドソル=Landosol City
+
+霊界=Spirit Realm
+
+ランドソル中央部=Central Landosol
+
+ランドソル近郊=Landosol Vicinity
+
+神殿への参道=Temple Trail
+
+ガストロス山=Mount Gastros
+
+光の裂け目=Shining Rift
+
+オーエド町=Ooedo Town
+
+郊外の村=Remote Village
+
+サンレインビーチ=Rainshine Beach
+
+マホマホ王国避暑地？=Maho-Maho Kingdom Resort?
+
+テラーハウス周辺=Terror House Gardens
+
+ゴーストグレイヴ=Ghostly Graveyard
+
+エルピス島 開拓キャンプ一帯=Elpis Island: Camp Vicinity
+
+王都ランドソル 郊外=Landosol City: Outskirts
+
+王都ランドソル 中央広場=Landosol City: Central Plaza
+
+ギルドレース　１区→２区=Guild Race: Legs 1–2
+
+ギルドレース　３区→４区=Guild Race: Legs 3–4
+
+ムーサの町=Musa Town
+
+// --- hatsune_map ---
+// (global_master.db_20230330)
+クリスマス=Holiday
+
+バレンタイン=Valentine's
+
+マナリア=Mysteria
+
+// --- hatsune_quest ---
+ガストロス山 1-12=Mount Gastros 1-12
+
+ガストロス山 1-13=Mount Gastros 1-13
+
+ガストロス山 1-14=Mount Gastros 1-14
+
+ガストロス山 1-15=Mount Gastros 1-15
+
+ランドソル 市街地 1-1=Landosol - Residential District 1-1
+
+ランドソル 市街地 1-2=Landosol - Residential District 1-2
+
+ランドソル 市街地 1-3=Landosol - Residential District 1-3
+
+ランドソル 市街地 1-4=Landosol - Residential District 1-4
+
+ランドソル 市街地 1-5=Landosol - Residential District 1-5
+
+ランドソル 市街地 1-6=Landosol - Residential District 1-6
+
+ランドソル 市街地 1-7=Landosol - Residential District 1-7
+
+ランドソル 市街地 1-8=Landosol - Residential District 1-8
+
+ランドソル 市街地 1-9=Landosol - Residential District 1-9
+
+ランドソル 市街地 1-10=Landosol - Residential District 1-10
+
+ランドソル 市街地 1-11=Landosol - Residential District 1-11
+
+ランドソル 市街地 1-12=Landosol - Residential District 1-12
+
+ランドソル 市街地 1-13=Landosol - Residential District 1-13
+
+ランドソル 市街地 1-14=Landosol - Residential District 1-14
+
+ランドソル 市街地 1-15=Landosol - Residential District 1-15
+
+ランドソル 繁華街 1-1=Landosol - Business District 1-1
+
+ランドソル 繁華街 1-2=Landosol - Business District 1-2
+
+ランドソル 繁華街 1-3=Landosol - Business District 1-3
+
+ランドソル 繁華街 1-4=Landosol - Business District 1-4
+
+ランドソル 繁華街 1-5=Landosol - Business District 1-5
+
+ランドソル 繁華街 1-6=Landosol - Business District 1-6
+
+ランドソル 繁華街 1-7=Landosol - Business District 1-7
+
+ランドソル 繁華街 1-8=Landosol - Business District 1-8
+
+ランドソル 繁華街 1-9=Landosol - Business District 1-9
+
+ランドソル 繁華街 1-10=Landosol - Business District 1-10
+
+// (global_master.db_20230330)
+タルグム地方 1-1=Targum Region 1-1
+
+タルグム地方 1-2=Targum Region 1-2
+
+タルグム地方 1-3=Targum Region 1-3
+
+タルグム地方 1-4=Targum Region 1-4
+
+タルグム地方 1-5=Targum Region 1-5
+
+タルグム地方 1-6=Targum Region 1-6
+
+タルグム地方 1-7=Targum Region 1-7
+
+タルグム地方 1-8=Targum Region 1-8
+
+タルグム地方 1-9=Targum Region 1-9
+
+タルグム地方 1-10=Targum Region 1-10
+
+タルグム地方 1-11=Targum Region 1-11
+
+タルグム地方 1-12=Targum Region 1-12
+
+タルグム地方 1-13=Targum Region 1-13
+
+タルグム地方 1-14=Targum Region 1-14
+
+タルグム地方 1-15=Targum Region 1-15
+
+マシーナ地方 1-1=Macina Region 1-1
+
+マシーナ地方 1-2=Macina Region 1-2
+
+マシーナ地方 1-3=Macina Region 1-3
+
+マシーナ地方 1-4=Macina Region 1-4
+
+マシーナ地方 1-5=Macina Region 1-5
+
+マシーナ地方 1-6=Macina Region 1-6
+
+マシーナ地方 1-7=Macina Region 1-7
+
+マシーナ地方 1-8=Macina Region 1-8
+
+マシーナ地方 1-9=Macina Region 1-9
+
+マシーナ地方 1-10=Macina Region 1-10
+
+マシーナ地方 1-11=Macina Region 1-11
+
+マシーナ地方 1-12=Macina Region 1-12
+
+マシーナ地方 1-13=Macina Region 1-13
+
+マシーナ地方 1-14=Macina Region 1-14
+
+マシーナ地方 1-15=Macina Region 1-15
+
+ランドソル郊外 1-1=Landosol Outskirts 1-1
+
+ランドソル郊外 1-2=Landosol Outskirts 1-2
+
+ランドソル郊外 1-3=Landosol Outskirts 1-3
+
+ランドソル郊外 1-4=Landosol Outskirts 1-4
+
+ランドソル郊外 1-5=Landosol Outskirts 1-5
+
+ランドソル郊外 1-6=Landosol Outskirts 1-6
+
+ランドソル郊外 1-7=Landosol Outskirts 1-7
+
+ランドソル郊外 1-8=Landosol Outskirts 1-8
+
+ランドソル郊外 1-9=Landosol Outskirts 1-9
+
+ランドソル郊外 1-10=Landosol Outskirts 1-10
+
+ランドソル郊外 1-11=Landosol Outskirts 1-11
+
+ランドソル郊外 1-12=Landosol Outskirts 1-12
+
+ランドソル郊外 1-13=Landosol Outskirts 1-13
+
+ランドソル郊外 1-14=Landosol Outskirts 1-14
+
+ランドソル郊外 1-15=Landosol Outskirts 1-15
+
+タパスビーチ周辺 1-1=Tapas Beach 1-1
+
+タパスビーチ周辺 1-2=Tapas Beach 1-2
+
+タパスビーチ周辺 1-3=Tapas Beach 1-3
+
+タパスビーチ周辺 1-4=Tapas Beach 1-4
+
+タパスビーチ周辺 1-5=Tapas Beach 1-5
+
+タパスビーチ周辺 1-6=Tapas Beach 1-6
+
+タパスビーチ周辺 1-7=Tapas Beach 1-7
+
+タパスビーチ周辺 1-8=Tapas Beach 1-8
+
+タパスビーチ周辺 1-9=Tapas Beach 1-9
+
+タパスビーチ周辺 1-10=Tapas Beach 1-10
+
+タパスビーチ周辺 1-11=Tapas Beach 1-11
+
+タパスビーチ周辺 1-12=Tapas Beach 1-12
+
+タパスビーチ周辺 1-13=Tapas Beach 1-13
+
+タパスビーチ周辺 1-14=Tapas Beach 1-14
+
+タパスビーチ周辺 1-15=Tapas Beach 1-15
+
+イルシオンの孤島 1-1=Ellusion Isle 1-1
+
+イルシオンの孤島 1-2=Ellusion Isle 1-2
+
+イルシオンの孤島 1-3=Ellusion Isle 1-3
+
+イルシオンの孤島 1-4=Ellusion Isle 1-4
+
+イルシオンの孤島 1-5=Ellusion Isle 1-5
+
+イルシオンの孤島 1-6=Ellusion Isle 1-6
+
+イルシオンの孤島 1-7=Ellusion Isle 1-7
+
+イルシオンの孤島 1-8=Ellusion Isle 1-8
+
+イルシオンの孤島 1-9=Ellusion Isle 1-9
+
+イルシオンの孤島 1-10=Ellusion Isle 1-10
+
+イルシオンの孤島 1-11=Ellusion Isle 1-11
+
+イルシオンの孤島 1-12=Ellusion Isle 1-12
+
+イルシオンの孤島 1-13=Ellusion Isle 1-13
+
+イルシオンの孤島 1-14=Ellusion Isle 1-14
+
+イルシオンの孤島 1-15=Ellusion Isle 1-15
+
+王都ランドソル 1-1=Landosol City 1-1
+
+王都ランドソル 1-2=Landosol City 1-2
+
+王都ランドソル 1-3=Landosol City 1-3
+
+王都ランドソル 1-4=Landosol City 1-4
+
+王都ランドソル 1-5=Landosol City 1-5
+
+王都ランドソル 1-6=Landosol City 1-6
+
+王都ランドソル 1-7=Landosol City 1-7
+
+王都ランドソル 1-8=Landosol City 1-8
+
+王都ランドソル 1-9=Landosol City 1-9
+
+王都ランドソル 1-10=Landosol City 1-10
+
+王都ランドソル 1-11=Landosol City 1-11
+
+王都ランドソル 1-12=Landosol City 1-12
+
+王都ランドソル 1-13=Landosol City 1-13
+
+王都ランドソル 1-14=Landosol City 1-14
+
+王都ランドソル 1-15=Landosol City 1-15
+
+霊界 1-7=Spirit Realm 1-7
+
+霊界 1-8=Spirit Realm 1-8
+
+霊界 1-9=Spirit Realm 1-9
+
+霊界 1-10=Spirit Realm 1-10
+
+霊界 1-11=Spirit Realm 1-11
+
+霊界 1-12=Spirit Realm 1-12
+
+ランドソル中央部 1-13=Central Landosol 1-13
+
+ランドソル中央部 1-14=Central Landosol 1-14
+
+ランドソル中央部 1-15=Central Landosol 1-15
+
+ランドソル近郊 1-1=Landosol Vicinity 1-1
+
+ランドソル近郊 1-2=Landosol Vicinity 1-2
+
+ランドソル近郊 1-3=Landosol Vicinity 1-3
+
+ランドソル近郊 1-4=Landosol Vicinity 1-4
+
+ランドソル近郊 1-5=Landosol Vicinity 1-5
+
+ランドソル近郊 1-6=Landosol Vicinity 1-6
+
+ランドソル近郊 1-7=Landosol Vicinity 1-7
+
+ランドソル近郊 1-8=Landosol Vicinity 1-8
+
+ランドソル近郊 1-9=Landosol Vicinity 1-9
+
+ランドソル近郊 1-10=Landosol Vicinity 1-10
+
+ランドソル近郊 1-11=Landosol Vicinity 1-11
+
+ランドソル近郊 1-12=Landosol Vicinity 1-12
+
+ランドソル近郊 1-13=Landosol Vicinity 1-13
+
+ランドソル近郊 1-14=Landosol Vicinity 1-14
+
+ランドソル近郊 1-15=Landosol Vicinity 1-15
+
+サレンディア救護院内 1-1=Sarendia Orphanage 1-1
+
+サレンディア救護院内 1-2=Sarendia Orphanage 1-2
+
+サレンディア救護院内 1-3=Sarendia Orphanage 1-3
+
+サレンディア救護院内 1-4=Sarendia Orphanage 1-4
+
+サレンディア救護院内 1-5=Sarendia Orphanage 1-5
+
+サレンディア救護院内 1-6=Sarendia Orphanage 1-6
+
+サレンディア救護院内 1-7=Sarendia Orphanage 1-7
+
+サレンディア救護院内 1-8=Sarendia Orphanage 1-8
+
+サレンディア救護院内 1-9=Sarendia Orphanage 1-9
+
+サレンディア救護院内 1-10=Sarendia Orphanage 1-10
+
+サレンディア救護院内 1-11=Sarendia Orphanage 1-11
+
+サレンディア救護院内 1-12=Sarendia Orphanage 1-12
+
+サレンディア救護院内 1-13=Sarendia Orphanage 1-13
+
+サレンディア救護院内 1-14=Sarendia Orphanage 1-14
+
+サレンディア救護院内 1-15=Sarendia Orphanage 1-15
+
+神殿への参道 1-1=Temple Trail 1-1
+
+神殿への参道 1-2=Temple Trail 1-2
+
+神殿への参道 1-3=Temple Trail 1-3
+
+神殿への参道 1-4=Temple Trail 1-4
+
+神殿への参道 1-5=Temple Trail 1-5
+
+神殿への参道 1-6=Temple Trail 1-6
+
+神殿への参道 1-7=Temple Trail 1-7
+
+神殿への参道 1-8=Temple Trail 1-8
+
+神殿への参道 1-9=Temple Trail 1-9
+
+神殿への参道 1-10=Temple Trail 1-10
+
+神殿への参道 1-11=Temple Trail 1-11
+
+神殿への参道 1-12=Temple Trail 1-12
+
+神殿への参道 1-13=Temple Trail 1-13
+
+神殿への参道 1-14=Temple Trail 1-14
+
+神殿への参道 1-15=Temple Trail 1-15
+
+キッチンスタジアム 1-6=Kitchen Stadium 1-6
+
+キッチンスタジアム 1-7=Kitchen Stadium 1-7
+
+キッチンスタジアム 1-8=Kitchen Stadium 1-8
+
+キッチンスタジアム 1-9=Kitchen Stadium 1-9
+
+キッチンスタジアム 1-10=Kitchen Stadium 1-10
+
+キッチンスタジアム 1-11=Kitchen Stadium 1-11
+
+キッチンスタジアム 1-12=Kitchen Stadium 1-12
+
+キッチンスタジアム 1-13=Kitchen Stadium 1-13
+
+キッチンスタジアム 1-14=Kitchen Stadium 1-14
+
+キッチンスタジアム 1-15=Kitchen Stadium 1-15
+
+キッチンスタジアム 1-1=Kitchen Stadium 1-1
+
+キッチンスタジアム 1-2=Kitchen Stadium 1-2
+
+キッチンスタジアム 1-3=Kitchen Stadium 1-3
+
+キッチンスタジアム 1-4=Kitchen Stadium 1-4
+
+キッチンスタジアム 1-5=Kitchen Stadium 1-5
+
+ガストロス山 1-1=Mount Gastros 1-1
+
+ガストロス山 1-2=Mount Gastros 1-2
+
+ガストロス山 1-3=Mount Gastros 1-3
+
+ガストロス山 1-4=Mount Gastros 1-4
+
+ガストロス山 1-5=Mount Gastros 1-5
+
+ガストロス山 1-6=Mount Gastros 1-6
+
+ガストロス山 1-7=Mount Gastros 1-7
+
+ガストロス山 1-8=Mount Gastros 1-8
+
+ガストロス山 1-9=Mount Gastros 1-9
+
+ガストロス山 1-10=Mount Gastros 1-10
+
+ガストロス山 1-11=Mount Gastros 1-11
+
+光の裂け目 1-12=Shining Rift 1-12
+
+光の裂け目 1-13=Shining Rift 1-13
+
+光の裂け目 1-14=Shining Rift 1-14
+
+光の裂け目 1-15=Shining Rift 1-15
+
+光の裂け目 1-1=Shining Rift 1-1
+
+光の裂け目 1-2=Shining Rift 1-2
+
+光の裂け目 1-3=Shining Rift 1-3
+
+光の裂け目 1-4=Shining Rift 1-4
+
+光の裂け目 1-5=Shining Rift 1-5
+
+オーエド町 1-1=Ooedo Town 1-1
+
+オーエド町 1-2=Ooedo Town 1-2
+
+オーエド町 1-3=Ooedo Town 1-3
+
+オーエド町 1-4=Ooedo Town 1-4
+
+オーエド町 1-5=Ooedo Town 1-5
+
+オーエド町 1-6=Ooedo Town 1-6
+
+オーエド町 1-7=Ooedo Town 1-7
+
+オーエド町 1-8=Ooedo Town 1-8
+
+オーエド町 1-9=Ooedo Town 1-9
+
+オーエド町 1-10=Ooedo Town 1-10
+
+オーエド町 1-11=Ooedo Town 1-11
+
+オーエド町 1-12=Ooedo Town 1-12
+
+オーエド町 1-13=Ooedo Town 1-13
+
+オーエド町 1-14=Ooedo Town 1-14
+
+オーエド町 1-15=Ooedo Town 1-15
+
+郊外の村 1-11=Remote Village 1-11
+
+郊外の村 1-12=Remote Village 1-12
+
+郊外の村 1-13=Remote Village 1-13
+
+郊外の村 1-14=Remote Village 1-14
+
+郊外の村 1-15=Remote Village 1-15
+
+郊外の村 1-1=Remote Village 1-1
+
+郊外の村 1-2=Remote Village 1-2
+
+郊外の村 1-3=Remote Village 1-3
+
+郊外の村 1-4=Remote Village 1-4
+
+郊外の村 1-5=Remote Village 1-5
+
+サンレインビーチ 1-1=Rainshine Beach 1-1
+
+サンレインビーチ 1-2=Rainshine Beach 1-2
+
+サンレインビーチ 1-3=Rainshine Beach 1-3
+
+サンレインビーチ 1-4=Rainshine Beach 1-4
+
+サンレインビーチ 1-5=Rainshine Beach 1-5
+
+サンレインビーチ 1-6=Rainshine Beach 1-6
+
+サンレインビーチ 1-7=Rainshine Beach 1-7
+
+サンレインビーチ 1-8=Rainshine Beach 1-8
+
+サンレインビーチ 1-9=Rainshine Beach 1-9
+
+サンレインビーチ 1-10=Rainshine Beach 1-10
+
+サンレインビーチ 1-11=Rainshine Beach 1-11
+
+サンレインビーチ 1-12=Rainshine Beach 1-12
+
+サンレインビーチ 1-13=Rainshine Beach 1-13
+
+サンレインビーチ 1-14=Rainshine Beach 1-14
+
+サンレインビーチ 1-15=Rainshine Beach 1-15
+
+マホマホ王国避暑地？ 1-1=Maho-Maho Kingdom Resort? 1-1
+
+マホマホ王国避暑地？ 1-2=Maho-Maho Kingdom Resort? 1-2
+
+マホマホ王国避暑地？ 1-3=Maho-Maho Kingdom Resort? 1-3
+
+マホマホ王国避暑地？ 1-4=Maho-Maho Kingdom Resort? 1-4
+
+マホマホ王国避暑地？ 1-5=Maho-Maho Kingdom Resort? 1-5
+
+マホマホ王国避暑地？ 1-6=Maho-Maho Kingdom Resort? 1-6
+
+マホマホ王国避暑地？ 1-7=Maho-Maho Kingdom Resort? 1-7
+
+マホマホ王国避暑地？ 1-8=Maho-Maho Kingdom Resort? 1-8
+
+マホマホ王国避暑地？ 1-9=Maho-Maho Kingdom Resort? 1-9
+
+マホマホ王国避暑地？ 1-10=Maho-Maho Kingdom Resort? 1-10
+
+マホマホ王国避暑地？ 1-11=Maho-Maho Kingdom Resort? 1-11
+
+マホマホ王国避暑地？ 1-12=Maho-Maho Kingdom Resort? 1-12
+
+マホマホ王国避暑地？ 1-13=Maho-Maho Kingdom Resort? 1-13
+
+マホマホ王国避暑地？ 1-14=Maho-Maho Kingdom Resort? 1-14
+
+マホマホ王国避暑地？ 1-15=Maho-Maho Kingdom Resort? 1-15
+
+聖テレサ女学院 1-1=St. Theresa's Academy 1-1
+
+聖テレサ女学院 1-2=St. Theresa's Academy 1-2
+
+聖テレサ女学院 1-3=St. Theresa's Academy 1-3
+
+聖テレサ女学院 1-4=St. Theresa's Academy 1-4
+
+聖テレサ女学院 1-5=St. Theresa's Academy 1-5
+
+聖テレサ女学院 1-6=St. Theresa's Academy 1-6
+
+聖テレサ女学院 1-7=St. Theresa's Academy 1-7
+
+聖テレサ女学院 1-8=St. Theresa's Academy 1-8
+
+聖テレサ女学院 1-9=St. Theresa's Academy 1-9
+
+聖テレサ女学院 1-10=St. Theresa's Academy 1-10
+
+聖テレサ女学院 1-11=St. Theresa's Academy 1-11
+
+聖テレサ女学院 1-12=St. Theresa's Academy 1-12
+
+聖テレサ女学院 1-13=St. Theresa's Academy 1-13
+
+聖テレサ女学院 1-14=St. Theresa's Academy 1-14
+
+聖テレサ女学院 1-15=St. Theresa's Academy 1-15
+
+テラーハウス周辺 1-1=Terror House Gardens 1-1
+
+テラーハウス周辺 1-2=Terror House Gardens 1-2
+
+テラーハウス周辺 1-3=Terror House Gardens 1-3
+
+テラーハウス周辺 1-4=Terror House Gardens 1-4
+
+テラーハウス周辺 1-5=Terror House Gardens 1-5
+
+テラーハウス周辺 1-6=Terror House Gardens 1-6
+
+テラーハウス周辺 1-7=Terror House Gardens 1-7
+
+テラーハウス周辺 1-8=Terror House Gardens 1-8
+
+テラーハウス周辺 1-9=Terror House Gardens 1-9
+
+ゴーストグレイヴ 1-10=Ghostly Graveyard 1-10
+
+ゴーストグレイヴ 1-11=Ghostly Graveyard 1-11
+
+ゴーストグレイヴ 1-12=Ghostly Graveyard 1-12
+
+ゴーストグレイヴ 1-13=Ghostly Graveyard 1-13
+
+ゴーストグレイヴ 1-14=Ghostly Graveyard 1-14
+
+ゴーストグレイヴ 1-15=Ghostly Graveyard 1-15
+
+ゴーストグレイヴ 1-1=Ghostly Graveyard 1-1
+
+ゴーストグレイヴ 1-2=Ghostly Graveyard 1-2
+
+ゴーストグレイヴ 1-3=Ghostly Graveyard 1-3
+
+ゴーストグレイヴ 1-4=Ghostly Graveyard 1-4
+
+ゴーストグレイヴ 1-5=Ghostly Graveyard 1-5
+
+エルピス島 開拓キャンプ一帯 1-1=Elpis Island: Camp Vicinity 1-1
+
+エルピス島 開拓キャンプ一帯 1-2=Elpis Island: Camp Vicinity 1-2
+
+エルピス島 開拓キャンプ一帯 1-3=Elpis Island: Camp Vicinity 1-3
+
+エルピス島 開拓キャンプ一帯 1-4=Elpis Island: Camp Vicinity 1-4
+
+エルピス島 開拓キャンプ一帯 1-5=Elpis Island: Camp Vicinity 1-5
+
+エルピス島 開拓キャンプ一帯 1-6=Elpis Island: Camp Vicinity 1-6
+
+エルピス島 開拓キャンプ一帯 1-7=Elpis Island: Camp Vicinity 1-7
+
+エルピス島 開拓キャンプ一帯 1-8=Elpis Island: Camp Vicinity 1-8
+
+エルピス島 開拓キャンプ一帯 1-9=Elpis Island: Camp Vicinity 1-9
+
+エルピス島 開拓キャンプ一帯 1-10=Elpis Island: Camp Vicinity 1-10
+
+エルピス島 開拓キャンプ一帯 1-11=Elpis Island: Camp Vicinity 1-11
+
+エルピス島 開拓キャンプ一帯 1-12=Elpis Island: Camp Vicinity 1-12
+
+エルピス島 開拓キャンプ一帯 1-13=Elpis Island: Camp Vicinity 1-13
+
+エルピス島 開拓キャンプ一帯 1-14=Elpis Island: Camp Vicinity 1-14
+
+エルピス島 開拓キャンプ一帯 1-15=Elpis Island: Camp Vicinity 1-15
+
+王都ランドソル 郊外 1-1=Landosol City: Outskirts 1-1
+
+王都ランドソル 郊外 1-2=Landosol City: Outskirts 1-2
+
+王都ランドソル 郊外 1-3=Landosol City: Outskirts 1-3
+
+王都ランドソル 郊外 1-4=Landosol City: Outskirts 1-4
+
+王都ランドソル 郊外 1-5=Landosol City: Outskirts 1-5
+
+王都ランドソル 郊外 1-6=Landosol City: Outskirts 1-6
+
+王都ランドソル 郊外 1-7=Landosol City: Outskirts 1-7
+
+王都ランドソル 郊外 1-8=Landosol City: Outskirts 1-8
+
+王都ランドソル 郊外 1-9=Landosol City: Outskirts 1-9
+
+王都ランドソル 中央広場 1-10=Landosol City: Central Plaza 1-10
+
+王都ランドソル 中央広場 1-11=Landosol City: Central Plaza 1-11
+
+王都ランドソル 中央広場 1-12=Landosol City: Central Plaza 1-12
+
+王都ランドソル 中央広場 1-13=Landosol City: Central Plaza 1-13
+
+王都ランドソル 中央広場 1-14=Landosol City: Central Plaza 1-14
+
+王都ランドソル 中央広場 1-15=Landosol City: Central Plaza 1-15
+
+王都ランドソル 中央広場 1-1=Landosol City: Central Plaza 1-1
+
+王都ランドソル 中央広場 1-2=Landosol City: Central Plaza 1-2
+
+王都ランドソル 中央広場 1-3=Landosol City: Central Plaza 1-3
+
+王都ランドソル 中央広場 1-4=Landosol City: Central Plaza 1-4
+
+王都ランドソル 中央広場 1-5=Landosol City: Central Plaza 1-5
+
+サレンディア救護院 1-1=Sarendia Orphanage 1-1
+
+サレンディア救護院 1-2=Sarendia Orphanage 1-2
+
+サレンディア救護院 1-3=Sarendia Orphanage 1-3
+
+サレンディア救護院 1-4=Sarendia Orphanage 1-4
+
+サレンディア救護院 1-5=Sarendia Orphanage 1-5
+
+サレンディア救護院 1-6=Sarendia Orphanage 1-6
+
+サレンディア救護院 1-7=Sarendia Orphanage 1-7
+
+サレンディア救護院 1-8=Sarendia Orphanage 1-8
+
+サレンディア救護院 1-9=Sarendia Orphanage 1-9
+
+サレンディア救護院 1-10=Sarendia Orphanage 1-10
+
+サレンディア救護院 1-11=Sarendia Orphanage 1-11
+
+サレンディア救護院 1-12=Sarendia Orphanage 1-12
+
+サレンディア救護院 1-13=Sarendia Orphanage 1-13
+
+サレンディア救護院 1-14=Sarendia Orphanage 1-14
+
+サレンディア救護院 1-15=Sarendia Orphanage 1-15
+
+ギルドレース　１区→２区 1-1=Guild Race (Legs 1–2) 1-1
+
+ギルドレース　１区→２区 1-2=Guild Race (Legs 1–2) 1-2
+
+ギルドレース　１区→２区 1-3=Guild Race (Legs 1–2) 1-3
+
+ギルドレース　１区→２区 1-4=Guild Race (Legs 1–2) 1-4
+
+ギルドレース　１区→２区 1-5=Guild Race (Legs 1–2) 1-5
+
+ギルドレース　１区→２区 1-6=Guild Race (Legs 1–2) 1-6
+
+ギルドレース　１区→２区 1-7=Guild Race (Legs 1–2) 1-7
+
+ギルドレース　１区→２区 1-8=Guild Race (Legs 1–2) 1-8
+
+ギルドレース　１区→２区 1-9=Guild Race (Legs 1–2) 1-9
+
+ギルドレース　３区→４区 1-10=Guild Race (Legs 3–4) 1-10
+
+ギルドレース　３区→４区 1-11=Guild Race (Legs 3–4) 1-11
+
+ギルドレース　３区→４区 1-12=Guild Race (Legs 3–4) 1-12
+
+ギルドレース　３区→４区 1-13=Guild Race (Legs 3–4) 1-13
+
+ギルドレース　３区→４区 1-14=Guild Race (Legs 3–4) 1-14
+
+ギルドレース　３区→４区 1-15=Guild Race (Legs 3–4) 1-15
+
+ギルドレース　３区→４区 1-1=Guild Race (Legs 3–4) 1-1
+
+ギルドレース　３区→４区 1-2=Guild Race (Legs 3–4) 1-2
+
+ギルドレース　３区→４区 1-3=Guild Race (Legs 3–4) 1-3
+
+ギルドレース　３区→４区 1-4=Guild Race (Legs 3–4) 1-4
+
+ギルドレース　３区→４区 1-5=Guild Race (Legs 3–4) 1-5
+
+ムーサの町 1-1=Musa Town 1-1
+
+ムーサの町 1-2=Musa Town 1-2
+
+ムーサの町 1-3=Musa Town 1-3
+
+ムーサの町 1-4=Musa Town 1-4
+
+ムーサの町 1-5=Musa Town 1-5
+
+ムーサの町 1-6=Musa Town 1-6
+
+ムーサの町 1-7=Musa Town 1-7
+
+ムーサの町 1-8=Musa Town 1-8
+
+ムーサの町 1-9=Musa Town 1-9
+
+ムーサの町 1-10=Musa Town 1-10
+
+ムーサの町 1-11=Musa Town 1-11
+
+ムーサの町 1-12=Musa Town 1-12
+
+ムーサの町 1-13=Musa Town 1-13
+
+ムーサの町 1-14=Musa Town 1-14
+
+ムーサの町 1-15=Musa Town 1-15
+
+// --- hatsune_boss ---
+// (global_master.db_20230330)
+ボスバトル（NORMAL）=Boss Battle (NORMAL)
+
+ボスバトル（HARD）=Boss Battle (HARD)
+
+ボスバトル（VERYHARD）=Boss Battle (VERY HARD)
+
+ボスバトル（VERY HARD）=Boss Battle (VERY HARD)
+
+// --- hatsune_description ---
+// (global_master.db_20230330)
+イベントでは、特別なストーリーを楽しめます。\nイベントストーリーは、イベントクエストを進めると解放されていきます。=This event features a special story.\nNew episodes will be unlocked as you progress through the event quests.
+
+イベントクエストを進めるとボスが登場します。\nボスには、ボスチケットを使うことで挑むことができます。\nボス撃破で、討伐証を大量にゲットできるので、思い切って挑戦しましょう。=Progress through enough quests, and you'll encounter a powerful boss.\nYou can battle the boss by spending Boss Tickets.\nDefeating a boss will earn you Victory Medals galore, so don't hold back.
+
+討伐証交換は、報酬ゲットのチャンスです。\n報酬の中には、イベントに登場するキャラのメモリーピースもあります。\nたくさん集めてキャラを仲間にしましょう。=The Victory Medal Exchange is an opportunity to obtain rewards.\nAmong these rewards are Memory Shards for characters related to\nthe event. Try to collect plenty of them to unlock new party members!
+
+イベントでは、特別なストーリーを楽しめます。\nイベントストーリーはイベントクエストを進めると解放されていきます。=This event features a special story.\nNew episodes will be unlocked as you progress through the event quests.
+
+イベント限定のミッションを達成すると解放できる\nキャラが登場します。イベントの期間内に\nミッションクリアを目指しましょう。=In this event, you can unlock an exclusive character\nas a mission reward.\nTry to complete the relevant mission before the event ends.
+
+強力なボス、VERY HARDが登場します。\nVERY HARDボスは１日に１体討伐が可能です。\n準備をしっかりして、気を引き締めて挑みましょう。=This event features a powerful Very Hard difficulty boss.\nIt can only be defeated once each day.\nYou will need to prepare well if you hope to conquer it.
+
+スペシャルバトルはバトルモードが３段階変化するバトルです。\nより豪華な報酬やミッション報酬をゲットしましょう。期間中１体しか討伐できないので編成を工夫して挑戦しましょう。=The Special Battle is a unique challenge that progresses through three\nsuccessive modes. It can only be defeated once during the event period,\nbut that defeat will not be easy! Do your best and earn great rewards!
+
+エキシビションモードは、SPECIALのボスと何度も戦えます。\nまた、バトルのログを保存して振り返ることができるので、\n独自の攻略法を見つけたり、様々な編成を試してみましょう。=In Exhibition Mode, you can attempt the Special Battle as many times\nas you like. What is more, you can save your battle logs for reference,\nallowing you to explore various methods and devise new strategies.
+
+イベントクエストやボスに挑戦すると、信頼度エピソードが発生する　　ことがございます。会話の結果によって信頼度がアップし、　　　　　　特定の信頼度に到達するとプレゼントがもらえます。=After clearing an event quest or boss, Intimacy Episodes may appear.\nYour intimacy with the character will grow based on your responses,\nand you will earn presents for reaching certain intimacy levels.
+
+イベントクエストやボスに挑戦すると、信頼度エピソードが発生する\nことがございます。会話の結果によって信頼度がアップし、\n特定の信頼度に到達するとプレゼントがもらえます。=After clearing an event quest or boss, Intimacy Episodes may appear.\nYour intimacy with the character will grow based on your responses,\nand you will earn presents for reaching certain intimacy levels.
+
+聖テレサ女学院の短期編入を終えた\nアオイのもとに『なかよし部』の\n３人から便りが届いた......=Some time after her days at St. Theresa's Academy,\nAoi receives a letter from the members\nof the Friendship Club...
+
+働き口を求め、渓谷の洞窟へと向かうアンナ。\n古文書目当てに、仕入れ先へと向かうナナカ。\n村人の願いを聞き入れ、村へと向かうルカ。\n3人は各々の目的地へと出発するのだった。=Anna seeks a job at the Canyon Cavern.\nNanaka sets off to purchase some ancient tomes.\nRuka heads to a village to answer a plea for help.\nBut where will these destinations lead them?
+
+村で悪党を鮮やかに成敗したルカ。\n報復に怯える村人との会話の中で、\n彼女は渓谷一帯で暗躍する巨悪の存在に勘付く。\n一方、渓谷の洞窟へと向かったアンナは……=Ruka dispatches a thieving thug at the village.\nAs the villagers quake in fear of retribution,\nshe learns of the true villain at the Canyon Cavern.\nMeanwhile, Anna approaches that very place...
+
+渓谷の洞窟で働き始めたアンナたちだったが、\nそこは事前の話とは違い、無法者がはびこり、\n過酷な労働が支配する劣悪な環境だった。\nそのころ、仕入先へと向かったナナカは……=Anna begins her job at the Canyon Cavern,\nbut far from the description, it turns out to be\na den of outlaws, harsh conditions, and hard labor.\nMeanwhile, Nanaka heads to meet a merchant...
+
+とある貴族に古文書を独占されてしまい、\n仕入の目的を果たすことができなかったナナカ。\n帰る道すがら悪党に襲われた彼女は、\nルカと合流するべく村への道を急ぐのだった……=With the tomes she sought snatched away by a\nvisiting noble, Nanaka heads back empty-handed.\nAmbushed by bandits on the road, she hurries\ntowards the village to meet up with Ruka.
+
+渓谷の洞窟が悪党の本拠地であることを知り、\nアンナたちとの合流を目指すルカとナナカ。\n辛くも脱出したアンナたちを救出し、\n一同はひとまず洞窟から退くことにする。=Ruka and Nanaka head for the Canyon Cavern\nto check on Anna and confront their true enemy.\nBut Anna stumbles out the cavern in tatters,\nso they decide to retreat together and regroup.
+
+仕事に慣れてきた一同だが、そこに彼女とキスを\nする方法を知りたい「具現化した願い」が現れる。\nだが、体勢を崩したユイをかばい、キスする寸前の\n主人公たちの姿を見て浄化した。=Just as the crew find themselves getting used to their work, a\ncorporeal wish that wants to know how to kiss someone\nappears. The shock causes Yui to collapse, leading Mr. Knight to\ncatch and almost kiss her, successfully purifying the wish.
+
+夜が近づき、参拝客も増えて忙しさが増す一同。\nそこに「具現化した願い」が現れる。\n元気づけてほしいと嘆き彷徨うが、\nレイの「必死」な応援で浄化するのであった。=Visitors increase as night falls, leaving the crew even busier than\nusual. Another corporeal wish appears, this time in search of\nsomeone who can cheer it up. Rei steps up to the challenge,\nsuccessfully purifying it through her sheer desperation.
+
+多くの願いを浄化し、一度休憩を入れる一同。\nその時、願いが最も濃くなるという\n年末までの数時間が訪れ、願いが次々と具現化。\n暴走した願いは、黒い霧となって神殿を覆った。=Having purified a number of wishes at this point, the crew decide\nto take a break. The last few hours of the year contain the highest\ndensity of wishes, however, causing a swarm of them to\nmaterialize and morph into a black mist that envelops the temple.
+
+ペテルギウスを名乗る男に襲われる【美食殿】一行。\n間一髪で魔女教大罪司教である彼を撃退し、\n【美食殿】と仲を深めたエミリアたちは\n【サレンディア救護院】に身を置くことになる。=A man named Petelgeuse attacks the Gourmet Guild.\nArriving just in time to defeat this strange Sin Archbishop\nof the Witch Cult, Emilia and her friends bond with our\nheroes and decide to stay at the Sarendia Orphanage.
+
+大罪司教ペテルギウスの暗躍に王宮の騎士団が動き\n副団長のクリスティーナがとある村へと派遣される。\n大罪司教の動きをキャルから知らされた一行は\nその謎の能力を危険視し現場へ向かうのだった。=Nightmare's knights take up arms against Petelgeuse,\nsending Christina after him to a certain village.\nHearing of the Archbishop's dangerous deeds from Kyaru,\nEmilia and her friends also set out to confront him.
+
+苦戦するクリスティーナの元へ駆けつけた一行。\n有利かと思われた形勢は魔女教徒の出現で一転する。\nエミリアたちを加えた【美食殿】は魔法の氷塊で\nペテルギウスを孤立させ、最終決戦に挑む！=As Christina struggles in battle, our heroes arrive.\nIt seems they have the upper hand until Witch Cultists\nappear and stand in their way. Using ice to isolate the\nArchbishop, they prepare for the final showdown!
+
+// --- hatsune_unlock_unit_condition ---
+// (global_master.db_20230330)
+[3C404E]イベントを進めて、BOSSに挑戦、\nBOSS討伐を進めると限定キャラ解放！！[-]=[3C404E]Play the event and take on the boss!\nDefeat it enough times\nto unlock an exclusive character![-]
+
+// --- hatsune_daily_mission_data ---
+// (global_master.db_20230330)
+ジズに1回挑戦しよう（NORMAL、HARD共通）=Battle Ziz 1 time (NORMAL/HARD)
+
+アルマに1回挑戦しよう（NORMAL、HARD共通）=Battle Alma 1 time (NORMAL/HARD)
+
+ガルグに1回挑戦しよう（NORMAL、HARD共通）=Battle Garoog 1 time (NORMAL/HARD)
+
+テンタパスに1回挑戦しよう（全難易度共通）=Battle Tentapus 1 time (Any Difficulty)
+
+島クジラに1回挑戦しよう（全難易度共通）=Battle the Island Whale 1 time (Any Difficulty)
+
+リビングメイルに1回挑戦しよう（全難易度共通）=Battle the Living Mail 1 time (Any Difficulty)
+
+ジャック・オー・プリンに1回挑戦しよう（全難易度共通）=Battle Jack-o-Pudding 1 time (Any Difficulty)
+
+オラムに1回挑戦しよう（全難易度共通）=Battle Olam 1 time (Any Difficulty)
+
+フォギーに1回挑戦しよう（全難易度共通）=Battle Foggy 1 time (Any Difficulty)
+
+邪餅神ガミィに1回挑戦しよう（全難易度共通）=Battle Mochifiend Gummy 1 time (Any Difficulty)
+
+アグリーラブリーに1回挑戦しよう（全難易度共通）=Battle Ugly Lovely 1 time (Any Difficulty)
+
+アグリーラブリーを1回撃破しよう（全難易度共通）=Defeat Ugly Lovely 1 time (Any Difficulty)
+
+嘆きの女神に1回挑戦しよう（全難易度共通）=Battle the Goddess of Woe 1 time (Any Difficulty)
+
+コア・ギガースに1回挑戦しよう（全難易度共通）=Battle Core Gigas 1 time (Any Difficulty)
+
+ジズに1回挑戦しよう（全難易度共通）=Battle Ziz 1 time (Any Difficulty)
+
+アクダイカンに1回挑戦しよう（全難易度共通）=Battle Evil Magistrate 1 time (Any Difficulty)
+
+アルマに1回挑戦しよう（全難易度共通）=Battle Alma 1 time (NORMAL/HARD)
+
+ペテルギウスに1回挑戦しよう（全難易度共通）=Battle Petelgeuse 1 time (Any Difficulty)
+
+ガルグに1回挑戦しよう（全難易度共通）=Battle Garoog 1 time (NORMAL/HARD)
+
+雨神様に1回挑戦しよう（全難易度共通）=Battle the Great Rain God 1 time (Any Difficulty)
+
+マジムンに1回挑戦しよう（全難易度共通）=Battle Majimun 1 time (Any Difficulty)
+
+オオドクマンドラゴラに1回挑戦しよう（全難易度共通）=Battle the Toxic Mandragora 1 time (Any Difficulty)
+
+ファントムバロンに1回挑戦しよう（全難易度共通）=Battle Phantom Baron 1 time (Any Difficulty)
+
+ドラゴンもどきに1回挑戦しよう（全難易度共通）=Battle the Pseudo-Dragon 1 time (Any Difficulty)
+
+トナカイ・ヴェンデッタに1回挑戦しよう（全難易度共通）=Battle Reindeer Vendetta 1 time (Any Difficulty)
+
+山神様に1回挑戦しよう（全難易度共通）=Battle the Mountain God 1 time (Any Difficulty)
+
+アンチビーストに1回挑戦しよう（全難易度共通）=Battle the Antibeast 1 time (Any Difficulty)
+
+ボスに1回挑戦しよう（前後編の全難易度共通）=Battle a boss 1 time (Part 1 or 2 / Any Difficulty)
+
+イベントクエストを10回クリアしよう（前後編共通）=Clear 10 event quests (Part 1 or 2)
+
+なかよしＸに1回挑戦しよう（全難易度共通）=Battle Friendbot X 1 time (Any Difficulty)
+
+// --- hatsune_stationary_mission_data ---
+討伐証交換の報酬ラインナップを2回リセットしよう=Reset the Victory Medal reward lineup 2 times
+
+討伐証交換の報酬ラインナップを3回リセットしよう=Reset the Victory Medal reward lineup 3 times
+
+討伐証交換の報酬ラインナップを4回リセットしよう=Reset the Victory Medal reward lineup 4 times
+
+ドラゴンもどきを5体倒そう (全難易度共通)=Defeat Pseudo-Dragon 5 times (any difficulty)
+
+ドラゴンもどきを10体倒そう (全難易度共通)=Defeat Pseudo-Dragon 10 times (any difficulty)
+
+ドラゴンもどきを15体倒そう (全難易度共通)=Defeat Pseudo-Dragon 15 times (any difficulty)
+
+ドラゴンもどきを20体倒そう (全難易度共通)=Defeat Pseudo-Dragon 20 times (any difficulty)
+
+ドラゴンもどきを25体倒そう (全難易度共通)=Defeat Pseudo-Dragon 25 times (any difficulty)
+
+ドラゴンもどきを30体倒そう (全難易度共通)=Defeat Pseudo-Dragon 30 times (any difficulty)
+
+ドラゴンもどきを1体倒そう (VERY HARD限定)=Defeat Pseudo-Dragon 1 time (VERY HARD only)
+
+ペテルギウスを5体倒そう (全難易度共通)=Defeat Petelgeuse 5 times (any difficulty)
+
+ペテルギウスを10体倒そう (全難易度共通)=Defeat Petelgeuse 10 times (any difficulty)
+
+ペテルギウスを15体倒そう (全難易度共通)=Defeat Petelgeuse 15 times (any difficulty)
+
+ペテルギウスを20体倒そう (全難易度共通)=Defeat Petelgeuse 20 times (any difficulty)
+
+ペテルギウスを25体倒そう (全難易度共通)=Defeat Petelgeuse 25 times (any difficulty)
+
+ペテルギウスを30体倒そう (全難易度共通)=Defeat Petelgeuse 30 times (any difficulty)
+
+ペテルギウスを1体倒そう (NORMAL限定)=Defeat Petelgeuse 1 time (NORMAL only)
+
+ペテルギウスを1体倒そう (VERY HARD限定)=Defeat Petelgeuse 1 time (VERY HARD only)
+
+討伐証交換の報酬ラインナップを5回リセットしよう=Reset the Victory Medal reward lineup 5 times
+
+イベントクエスト1-1 （NORMAL）をクリアしよう=Clear Event Quest 1-1 (NORMAL)
+
+イベントクエスト1-2 （NORMAL）をクリアしよう=Clear Event Quest 1-2 (NORMAL)
+
+イベントクエスト1-3 （NORMAL）をクリアしよう=Clear Event Quest 1-3 (NORMAL)
+
+イベントクエスト1-4 （NORMAL）をクリアしよう=Clear Event Quest 1-4 (NORMAL)
+
+イベントクエスト1-5 （NORMAL）をクリアしよう=Clear Event Quest 1-5 (NORMAL)
+
+イベントクエスト1-6 （NORMAL）をクリアしよう=Clear Event Quest 1-6 (NORMAL)
+
+イベントクエスト1-7 （NORMAL）をクリアしよう=Clear Event Quest 1-7 (NORMAL)
+
+イベントクエスト1-8 （NORMAL）をクリアしよう=Clear Event Quest 1-8 (NORMAL)
+
+イベントクエスト1-9 （NORMAL）をクリアしよう=Clear Event Quest 1-9 (NORMAL)
+
+イベントクエスト1-10 （NORMAL）をクリアしよう=Clear Event Quest 1-10 (NORMAL)
+
+イベントクエスト1-11 （NORMAL）をクリアしよう=Clear Event Quest 1-11 (NORMAL)
+
+イベントクエスト1-12 （NORMAL）をクリアしよう=Clear Event Quest 1-12 (NORMAL)
+
+イベントクエスト1-13 （NORMAL）をクリアしよう=Clear Event Quest 1-13 (NORMAL)
+
+イベントクエスト1-14 （NORMAL）をクリアしよう=Clear Event Quest 1-14 (NORMAL)
+
+イベントクエスト1-15 （NORMAL）をクリアしよう=Clear Event Quest 1-15 (NORMAL)
+
+イベントクエスト1-1 （HARD）をクリアしよう=Clear Event Quest 1-1 (HARD)
+
+イベントクエスト1-2 （HARD）をクリアしよう=Clear Event Quest 1-2 (HARD)
+
+イベントクエスト1-3 （HARD）をクリアしよう=Clear Event Quest 1-3 (HARD)
+
+イベントクエスト1-4 （HARD）をクリアしよう=Clear Event Quest 1-4 (HARD)
+
+イベントクエスト1-5 （HARD）をクリアしよう=Clear Event Quest 1-5 (HARD)
+
+グレーターゴーレムを5体倒そう（全難易度共通）=Defeat Greater Golem 5 times (any difficulty)
+
+グレーターゴーレムを10体倒そう（全難易度共通）=Defeat Greater Golem 10 times (any difficulty)
+
+グレーターゴーレムを15体倒そう（全難易度共通）=Defeat Greater Golem 15 times (any difficulty)
+
+グレーターゴーレムを20体倒そう（全難易度共通）=Defeat Greater Golem 20 times (any difficulty)
+
+グレーターゴーレムを25体倒そう（全難易度共通）=Defeat Greater Golem 25 times (any difficulty)
+
+グレーターゴーレムを30体倒そう（全難易度共通）=Defeat Greater Golem 30 times (any difficulty)
+
+グレーターゴーレムを1体倒そう(VERY HARD限定)=Defeat Greater Golem 1 time (VERY HARD only)
+
+ミソラを5体倒そう（全難易度共通）=Defeat Misora 5 times (any difficulty)
+
+ミソラを10体倒そう（全難易度共通）=Defeat Misora 10 times (any difficulty)
+
+ミソラを15体倒そう（全難易度共通）=Defeat Misora 15 times (any difficulty)
+
+ミソラを20体倒そう（全難易度共通）=Defeat Misora 20 times (any difficulty)
+
+ミソラを25体倒そう（全難易度共通）=Defeat Misora 25 times (any difficulty)
+
+ミソラを30体倒そう（全難易度共通）=Defeat Misora 30 times (any difficulty)
+
+ミソラを1体倒そう（VERY HARD限定）=Defeat Misora 1 time (VERY HARD only)
+
+イベントクエスト1-1 （NORMAL）前編をクリアしよう=Clear Event Quest 1-1 (NORMAL) Part 1
+
+イベントクエスト1-2 （NORMAL）前編をクリアしよう=Clear Event Quest 1-2 (NORMAL) Part 1
+
+イベントクエスト1-3 （NORMAL）前編をクリアしよう=Clear Event Quest 1-3 (NORMAL) Part 1
+
+イベントクエスト1-4 （NORMAL）前編をクリアしよう=Clear Event Quest 1-4 (NORMAL) Part 1
+
+イベントクエスト1-5 （NORMAL）前編をクリアしよう=Clear Event Quest 1-5 (NORMAL) Part 1
+
+イベントクエスト1-6 （NORMAL）前編をクリアしよう=Clear Event Quest 1-6 (NORMAL) Part 1
+
+イベントクエスト1-7 （NORMAL）前編をクリアしよう=Clear Event Quest 1-7 (NORMAL) Part 1
+
+イベントクエスト1-8 （NORMAL）前編をクリアしよう=Clear Event Quest 1-8 (NORMAL) Part 1
+
+イベントクエスト1-9 （NORMAL）前編をクリアしよう=Clear Event Quest 1-9 (NORMAL) Part 1
+
+イベントクエスト1-10 （NORMAL）前編をクリアしよう=Clear Event Quest 1-10 (NORMAL) Part 1
+
+イベントクエスト1-1 （NORMAL）後編をクリアしよう=Clear Event Quest 1-1 (NORMAL) Part 2
+
+イベントクエスト1-2 （NORMAL）後編をクリアしよう=Clear Event Quest 1-2 (NORMAL) Part 2
+
+イベントクエスト1-3 （NORMAL）後編をクリアしよう=Clear Event Quest 1-3 (NORMAL) Part 2
+
+イベントクエスト1-4 （NORMAL）後編をクリアしよう=Clear Event Quest 1-4 (NORMAL) Part 2
+
+イベントクエスト1-5 （NORMAL）後編をクリアしよう=Clear Event Quest 1-5 (NORMAL) Part 2
+
+イベントクエスト1-6 （NORMAL）後編をクリアしよう=Clear Event Quest 1-6 (NORMAL) Part 2
+
+イベントクエスト1-7 （NORMAL）後編をクリアしよう=Clear Event Quest 1-7 (NORMAL) Part 2
+
+イベントクエスト1-8 （NORMAL）後編をクリアしよう=Clear Event Quest 1-8 (NORMAL) Part 2
+
+イベントクエスト1-9 （NORMAL）後編をクリアしよう=Clear Event Quest 1-9 (NORMAL) Part 2
+
+イベントクエスト1-10 （NORMAL）後編をクリアしよう=Clear Event Quest 1-10 (NORMAL) Part 2
+
+ペテルギウスを5体倒そう （EXを除く）=Defeat Petelgeuse 5 times (excluding EX)
+
+ペテルギウスを10体倒そう （EXを除く）=Defeat Petelgeuse 10 times (excluding EX)
+
+ペテルギウスを15体倒そう （EXを除く）=Defeat Petelgeuse 15 times (excluding EX)
+
+ペテルギウスを20体倒そう （EXを除く）=Defeat Petelgeuse 20 times (excluding EX)
+
+ペテルギウスを25体倒そう （EXを除く）=Defeat Petelgeuse 25 times (excluding EX)
+
+ペテルギウスを30体倒そう （EXを除く）=Defeat Petelgeuse 30 times (excluding EX)
+
+ミソラを5体倒そう (EXを除く)=Defeat Misora 5 times (excluding EX)
+
+ミソラを10体倒そう (EXを除く)=Defeat Misora 10 times (excluding EX)
+
+ミソラを15体倒そう (EXを除く)=Defeat Misora 15 times (excluding EX)
+
+ミソラを20体倒そう (EXを除く)=Defeat Misora 20 times (excluding EX)
+
+ミソラを25体倒そう (EXを除く)=Defeat Misora 25 times (excluding EX)
+
+ミソラを30体倒そう (EXを除く)=Defeat Misora 30 times (excluding EX)
+
+ミソラを1体倒そう (VERY HARD限定)=Defeat Misora 1 time (VERY HARD only)
+
+ラウドラパーンを5体倒そう（EXを除く）=Defeat Loud Lapahn 5 times (excluding EX)
+
+ラウドラパーンを10体倒そう（EXを除く）=Defeat Loud Lapahn 10 times (excluding EX)
+
+ラウドラパーンを15体倒そう（EXを除く）=Defeat Loud Lapahn 15 times (excluding EX)
+
+ラウドラパーンを20体倒そう（EXを除く）=Defeat Loud Lapahn 20 times (excluding EX)
+
+ラウドラパーンを25体倒そう（EXを除く）=Defeat Loud Lapahn 25 times (excluding EX)
+
+ラウドラパーンを30体倒そう（EXを除く）=Defeat Loud Lapahn 30 times (excluding EX)
+
+葛藤のうえきちゃんを5体倒そう（EXを除く）=Defeat Agitated Ueki-chan 5 times (excluding EX)
+
+葛藤のうえきちゃんを10体倒そう（EXを除く）=Defeat Agitated Ueki-chan 10 times (excluding EX)
+
+葛藤のうえきちゃんを15体倒そう（EXを除く）=Defeat Agitated Ueki-chan 15 times (excluding EX)
+
+葛藤のうえきちゃんを20体倒そう（EXを除く）=Defeat Agitated Ueki-chan 20 times (excluding EX)
+
+葛藤のうえきちゃんを25体倒そう（EXを除く）=Defeat Agitated Ueki-chan 25 times (excluding EX)
+
+葛藤のうえきちゃんを30体倒そう（EXを除く）=Defeat Agitated Ueki-chan 30 times (excluding EX)
+
+// (global_master.db_20230330)
+イベントクエスト1-1 (NORMAL)をクリアしよう=Clear Event Quest 1-1 (NORMAL)
+
+イベントクエスト1-2 (NORMAL)をクリアしよう=Clear Event Quest 1-2 (NORMAL)
+
+イベントクエスト1-3 (NORMAL)をクリアしよう=Clear Event Quest 1-3 (NORMAL)
+
+イベントクエスト1-4 (NORMAL)をクリアしよう=Clear Event Quest 1-4 (NORMAL)
+
+イベントクエスト1-5 (NORMAL)をクリアしよう=Clear Event Quest 1-5 (NORMAL)
+
+イベントクエスト1-6 (NORMAL)をクリアしよう=Clear Event Quest 1-6 (NORMAL)
+
+イベントクエスト1-7 (NORMAL)をクリアしよう=Clear Event Quest 1-7 (NORMAL)
+
+イベントクエスト1-8 (NORMAL)をクリアしよう=Clear Event Quest 1-8 (NORMAL)
+
+イベントクエスト1-9 (NORMAL)をクリアしよう=Clear Event Quest 1-9 (NORMAL)
+
+イベントクエスト1-10 (NORMAL)をクリアしよう=Clear Event Quest 1-10 (NORMAL)
+
+イベントクエスト1-11 (NORMAL)をクリアしよう=Clear Event Quest 1-11 (NORMAL)
+
+イベントクエスト1-12 (NORMAL)をクリアしよう=Clear Event Quest 1-12 (NORMAL)
+
+イベントクエスト1-13 (NORMAL)をクリアしよう=Clear Event Quest 1-13 (NORMAL)
+
+イベントクエスト1-14 (NORMAL)をクリアしよう=Clear Event Quest 1-14 (NORMAL)
+
+イベントクエスト1-15 (NORMAL)をクリアしよう=Clear Event Quest 1-15 (NORMAL)
+
+イベントクエスト1-1 (HARD)をクリアしよう=Clear Event Quest 1-1 (HARD)
+
+イベントクエスト1-2 (HARD)をクリアしよう=Clear Event Quest 1-2 (HARD)
+
+イベントクエスト1-3 (HARD)をクリアしよう=Clear Event Quest 1-3 (HARD)
+
+イベントクエスト1-4 (HARD)をクリアしよう=Clear Event Quest 1-4 (HARD)
+
+イベントクエスト1-5 (HARD)をクリアしよう=Clear Event Quest 1-5 (HARD)
+
+討伐証交換の報酬ラインナップを1回リセットしよう=Reset the Victory Medal Exchange lineup 1 time
+
+ジズを5体倒そう（NORMAL、HARD共通）=Defeat Ziz 5 times (NORMAL/HARD)
+
+ジズを10体倒そう（NORMAL、HARD共通）=Defeat Ziz 10 times (NORMAL/HARD)
+
+ジズを15体倒そう（NORMAL、HARD共通）=Defeat Ziz 15 times (NORMAL/HARD)
+
+ジズを20体倒そう（NORMAL、HARD共通）=Defeat Ziz 20 times (NORMAL/HARD)
+
+ジズを25体倒そう（NORMAL、HARD共通）=Defeat Ziz 25 times (NORMAL/HARD)
+
+ジズを30体倒そう（NORMAL、HARD共通）=Defeat Ziz 30 times (NORMAL/HARD)
+
+アルマを5体倒そう（NORMAL、HARD共通）=Defeat Alma 5 times (NORMAL/HARD)
+
+アルマを10体倒そう（NORMAL、HARD共通）=Defeat Alma 10 times (NORMAL/HARD)
+
+アルマを15体倒そう（NORMAL、HARD共通）=Defeat Alma 15 times (NORMAL/HARD)
+
+アルマを20体倒そう（NORMAL、HARD共通）=Defeat Alma 20 times (NORMAL/HARD)
+
+アルマを25体倒そう（NORMAL、HARD共通）=Defeat Alma 25 times (NORMAL/HARD)
+
+アルマを30体倒そう（NORMAL、HARD共通）=Defeat Alma 30 times (NORMAL/HARD)
+
+ガルグを5体倒そう（NORMAL、HARD共通）=Defeat Garoog 5 times (NORMAL/HARD)
+
+ガルグを10体倒そう（NORMAL、HARD共通）=Defeat Garoog 10 times (NORMAL/HARD)
+
+ガルグを15体倒そう（NORMAL、HARD共通）=Defeat Garoog 15 times (NORMAL/HARD)
+
+ガルグを20体倒そう（NORMAL、HARD共通）=Defeat Garoog 20 times (NORMAL/HARD)
+
+ガルグを25体倒そう（NORMAL、HARD共通）=Defeat Garoog 25 times (NORMAL/HARD)
+
+ガルグを30体倒そう（NORMAL、HARD共通）=Defeat Garoog 30 times (NORMAL/HARD)
+
+テンタパスを5体倒そう（全難易度共通）=Defeat Tentapus 5 times (Any Difficulty)
+
+テンタパスを10体倒そう（全難易度共通）=Defeat Tentapus 10 times (Any Difficulty)
+
+テンタパスを15体倒そう（全難易度共通）=Defeat Tentapus 15 times (Any Difficulty)
+
+テンタパスを20体倒そう（全難易度共通）=Defeat Tentapus 20 times (Any Difficulty)
+
+テンタパスを25体倒そう（全難易度共通）=Defeat Tentapus 25 times (Any Difficulty)
+
+テンタパスを30体倒そう（全難易度共通）=Defeat Tentapus 30 times (Any Difficulty)
+
+テンタパスを1体倒そう(VERY HARD限定)=Defeat Tentapus 1 time (VERY HARD)
+
+島クジラを5体倒そう（全難易度共通）=Defeat the Island Whale 5 times (Any Difficulty)
+
+島クジラを10体倒そう（全難易度共通）=Defeat the Island Whale 10 times (Any Difficulty)
+
+島クジラを15体倒そう（全難易度共通）=Defeat the Island Whale 15 times (Any Difficulty)
+
+島クジラを20体倒そう（全難易度共通）=Defeat the Island Whale 20 times (Any Difficulty)
+
+島クジラを25体倒そう（全難易度共通）=Defeat the Island Whale 25 times (Any Difficulty)
+
+島クジラを30体倒そう（全難易度共通）=Defeat the Island Whale 30 times (Any Difficulty)
+
+島クジラを1体倒そう(VERY HARD限定)=Defeat the Island Whale 1 time (VERY HARD)
+
+リビングメイルを5体倒そう（全難易度共通）=Defeat the Living Mail 5 times (Any Difficulty)
+
+リビングメイルを10体倒そう（全難易度共通）=Defeat the Living Mail 10 times (Any Difficulty)
+
+リビングメイルを15体倒そう（全難易度共通）=Defeat the Living Mail 15 times (Any Difficulty)
+
+リビングメイルを20体倒そう（全難易度共通）=Defeat the Living Mail 20 times (Any Difficulty)
+
+リビングメイルを25体倒そう（全難易度共通）=Defeat the Living Mail 25 times (Any Difficulty)
+
+リビングメイルを30体倒そう（全難易度共通）=Defeat the Living Mail 30 times (Any Difficulty)
+
+リビングメイルを1体倒そう(VERY HARD限定)=Defeat the Living Mail 1 time (VERY HARD)
+
+ジャック・オー・プリンを5体倒そう（全難易度共通）=Defeat Jack-o-Pudding 5 times (Any Difficulty)
+
+ジャック・オー・プリンを10体倒そう（全難易度共通）=Defeat Jack-o-Pudding 10 times (Any Difficulty)
+
+ジャック・オー・プリンを15体倒そう（全難易度共通）=Defeat Jack-o-Pudding 15 times (Any Difficulty)
+
+ジャック・オー・プリンを20体倒そう（全難易度共通）=Defeat Jack-o-Pudding 20 times (Any Difficulty)
+
+ジャック・オー・プリンを25体倒そう（全難易度共通）=Defeat Jack-o-Pudding 25 times (Any Difficulty)
+
+ジャック・オー・プリンを30体倒そう（全難易度共通）=Defeat Jack-o-Pudding 30 times (Any Difficulty)
+
+ジャック・オー・プリンを1体倒そう(NORMAL限定)=Defeat Jack-o-Pudding 1 time (NORMAL)
+
+ジャック・オー・プリンを1体倒そう(VERY HARD限定)=Defeat Jack-o-Pudding 1 time (VERY HARD)
+
+オラムを5体倒そう（全難易度共通）=Defeat Olam 5 times (Any Difficulty)
+
+オラムを10体倒そう（全難易度共通）=Defeat Olam 10 times (Any Difficulty)
+
+オラムを15体倒そう（全難易度共通）=Defeat Olam 15 times (Any Difficulty)
+
+オラムを20体倒そう（全難易度共通）=Defeat Olam 20 times (Any Difficulty)
+
+オラムを25体倒そう（全難易度共通）=Defeat Olam 25 times (Any Difficulty)
+
+オラムを30体倒そう（全難易度共通）=Defeat Olam 30 times (Any Difficulty)
+
+オラムを1体倒そう(VERY HARD限定)=Defeat Olam 1 time (VERY HARD)
+
+フォギーを5体倒そう（全難易度共通）=Defeat Foggy 5 times (Any Difficulty)
+
+フォギーを10体倒そう（全難易度共通）=Defeat Foggy 10 times (Any Difficulty)
+
+フォギーを15体倒そう（全難易度共通）=Defeat Foggy 15 times (Any Difficulty)
+
+フォギーを20体倒そう（全難易度共通）=Defeat Foggy 20 times (Any Difficulty)
+
+フォギーを25体倒そう（全難易度共通）=Defeat Foggy 25 times (Any Difficulty)
+
+フォギーを30体倒そう（全難易度共通）=Defeat Foggy 30 times (Any Difficulty)
+
+フォギーを1体倒そう(NORMAL限定)=Defeat Foggy 1 time (NORMAL)
+
+フォギーを1体倒そう(VERY HARD限定)=Defeat Foggy 1 time (VERY HARD)
+
+邪餅神ガミィを5体倒そう（全難易度共通）=Defeat Mochifiend Gummy 5 times (Any Difficulty)
+
+邪餅神ガミィを10体倒そう（全難易度共通）=Defeat Mochifiend Gummy 10 times (Any Difficulty)
+
+邪餅神ガミィを15体倒そう（全難易度共通）=Defeat Mochifiend Gummy 15 times (Any Difficulty)
+
+邪餅神ガミィを20体倒そう（全難易度共通）=Defeat Mochifiend Gummy 20 times (Any Difficulty)
+
+邪餅神ガミィを25体倒そう（全難易度共通）=Defeat Mochifiend Gummy 25 times (Any Difficulty)
+
+邪餅神ガミィを30体倒そう（全難易度共通）=Defeat Mochifiend Gummy 30 times (Any Difficulty)
+
+邪餅神ガミィを1体倒そう(NORMAL限定)=Defeat Mochifiend Gummy 1 time (NORMAL)
+
+邪餅神ガミィを1体倒そう(VERY HARD限定)=Defeat Mochifiend Gummy 1 time (VERY HARD)
+
+アグリーラブリーを5体倒そう（全難易度共通）=Defeat Ugly Lovely 5 times (Any Difficulty)
+
+アグリーラブリーを10体倒そう（全難易度共通）=Defeat Ugly Lovely 10 times (Any Difficulty)
+
+アグリーラブリーを15体倒そう（全難易度共通）=Defeat Ugly Lovely 15 times (Any Difficulty)
+
+アグリーラブリーを20体倒そう（全難易度共通）=Defeat Ugly Lovely 20 times (Any Difficulty)
+
+アグリーラブリーを25体倒そう（全難易度共通）=Defeat Ugly Lovely 25 times (Any Difficulty)
+
+アグリーラブリーを30体倒そう（全難易度共通）=Defeat Ugly Lovely 30 times (Any Difficulty)
+
+アグリーラブリーを1体倒そう(NORMAL限定)=Defeat Ugly Lovely 1 time (NORMAL)
+
+アグリーラブリーを1体倒そう(VERY HARD限定)=Defeat Ugly Lovely 1 time (VERY HARD)
+
+嘆きの女神を5体倒そう（全難易度共通）=Defeat the Goddess of Woe 5 times (Any Difficulty)
+
+嘆きの女神を10体倒そう（全難易度共通）=Defeat the Goddess of Woe 10 times (Any Difficulty)
+
+嘆きの女神を15体倒そう（全難易度共通）=Defeat the Goddess of Woe 15 times (Any Difficulty)
+
+嘆きの女神を20体倒そう（全難易度共通）=Defeat the Goddess of Woe 20 times (Any Difficulty)
+
+嘆きの女神を25体倒そう（全難易度共通）=Defeat the Goddess of Woe 25 times (Any Difficulty)
+
+嘆きの女神を30体倒そう（全難易度共通）=Defeat the Goddess of Woe 30 times (Any Difficulty)
+
+嘆きの女神を1体倒そう(VERY HARD限定)=Defeat the Goddess of Woe 1 time (VERY HARD)
+
+コア・ギガースを5体倒そう（全難易度共通）=Defeat Core Gigas 5 times (Any Difficulty)
+
+コア・ギガースを10体倒そう（全難易度共通）=Defeat Core Gigas 10 times (Any Difficulty)
+
+コア・ギガースを15体倒そう（全難易度共通）=Defeat Core Gigas 15 times (Any Difficulty)
+
+コア・ギガースを20体倒そう（全難易度共通）=Defeat Core Gigas 20 times (Any Difficulty)
+
+コア・ギガースを25体倒そう（全難易度共通）=Defeat Core Gigas 25 times (Any Difficulty)
+
+コア・ギガースを30体倒そう（全難易度共通）=Defeat Core Gigas 30 times (Any Difficulty)
+
+コア・ギガースを1体倒そう(NORMAL限定)=Defeat Core Gigas 1 time (NORMAL)
+
+コア・ギガースを1体倒そう(VERY HARD限定)=Defeat Core Gigas 1 time (VERY HARD)
+
+ジズを5体倒そう（全難易度共通）=Defeat Ziz 5 times (Any Difficulty)
+
+ジズを10体倒そう（全難易度共通）=Defeat Ziz 10 times (Any Difficulty)
+
+ジズを15体倒そう（全難易度共通）=Defeat Ziz 15 times (Any Difficulty)
+
+ジズを20体倒そう（全難易度共通）=Defeat Ziz 20 times (Any Difficulty)
+
+ジズを25体倒そう（全難易度共通）=Defeat Ziz 25 times (Any Difficulty)
+
+ジズを30体倒そう（全難易度共通）=Defeat Ziz 30 times (Any Difficulty)
+
+ジズを1体倒そう(VERY HARD限定)=Defeat Ziz 1 time (VERY HARD)
+
+アクダイカンを5体倒そう（全難易度共通）=Defeat the Evil Magistrate 5 times (Any Difficulty)
+
+アクダイカンを10体倒そう（全難易度共通）=Defeat the Evil Magistrate 10 times (Any Difficulty)
+
+アクダイカンを15体倒そう（全難易度共通）=Defeat the Evil Magistrate 15 times (Any Difficulty)
+
+アクダイカンを20体倒そう（全難易度共通）=Defeat the Evil Magistrate 20 times (Any Difficulty)
+
+アクダイカンを25体倒そう（全難易度共通）=Defeat the Evil Magistrate 25 times (Any Difficulty)
+
+アクダイカンを30体倒そう（全難易度共通）=Defeat the Evil Magistrate 30 times (Any Difficulty)
+
+アクダイカンを1体倒そう(VERY HARD限定)=Defeat the Evil Magistrate 1 time (VERY HARD)
+
+アルマを5体倒そう（全難易度共通）=Defeat Alma 5 times (Any Difficulty)
+
+アルマを10体倒そう（全難易度共通）=Defeat Alma 10 times (Any Difficulty)
+
+アルマを15体倒そう（全難易度共通）=Defeat Alma 15 times (Any Difficulty)
+
+アルマを20体倒そう（全難易度共通）=Defeat Alma 20 times (Any Difficulty)
+
+アルマを25体倒そう（全難易度共通）=Defeat Alma 25 times (Any Difficulty)
+
+アルマを30体倒そう（全難易度共通）=Defeat Alma 30 times (Any Difficulty)
+
+アルマを1体倒そう(VERY HARD限定)=Defeat Alma 1 time (VERY HARD)
+
+ペテルギウスを5体倒そう（全難易度共通）=Defeat Petelgeuse 5 times (Any Difficulty)
+
+ペテルギウスを10体倒そう（全難易度共通）=Defeat Petelgeuse 10 times (Any Difficulty)
+
+ペテルギウスを15体倒そう（全難易度共通）=Defeat Petelgeuse 15 times (Any Difficulty)
+
+ペテルギウスを20体倒そう（全難易度共通）=Defeat Petelgeuse 20 times (Any Difficulty)
+
+ペテルギウスを25体倒そう（全難易度共通）=Defeat Petelgeuse 25 times (Any Difficulty)
+
+ペテルギウスを30体倒そう（全難易度共通）=Defeat Petelgeuse 30 times (Any Difficulty)
+
+ペテルギウスを1体倒そう(NORMAL限定)=Defeat Petelgeuse 1 time (NORMAL)
+
+ペテルギウスを1体倒そう(VERY HARD限定)=Defeat Petelgeuse 1 time (VERY HARD)
+
+ガルグを5体倒そう（全難易度共通）=Defeat Garoog 5 times (Any Difficulty)
+
+ガルグを10体倒そう（全難易度共通）=Defeat Garoog 10 times (Any Difficulty)
+
+ガルグを15体倒そう（全難易度共通）=Defeat Garoog 15 times (Any Difficulty)
+
+ガルグを20体倒そう（全難易度共通）=Defeat Garoog 20 times (Any Difficulty)
+
+ガルグを25体倒そう（全難易度共通）=Defeat Garoog 25 times (Any Difficulty)
+
+ガルグを30体倒そう（全難易度共通）=Defeat Garoog 30 times (Any Difficulty)
+
+ガルグを1体倒そう（VERY HARD限定）=Defeat Garoog 1 time (VERY HARD)
+
+雨神様を5体倒そう（全難易度共通）=Defeat the Great Rain God 5 times (Any Difficulty)
+
+雨神様を10体倒そう（全難易度共通）=Defeat the Great Rain God 10 times (Any Difficulty)
+
+雨神様を15体倒そう（全難易度共通）=Defeat the Great Rain God 15 times (Any Difficulty)
+
+雨神様を20体倒そう（全難易度共通）=Defeat the Great Rain God 20 times (Any Difficulty)
+
+雨神様を25体倒そう（全難易度共通）=Defeat the Great Rain God 25 times (Any Difficulty)
+
+雨神様を30体倒そう（全難易度共通）=Defeat the Great Rain God 30 times (Any Difficulty)
+
+雨神様を1体倒そう(NORMAL限定)=Defeat the Great Rain God 1 time (NORMAL)
+
+雨神様を1体倒そう(VERY HARD限定)=Defeat the Great Rain God 1 time (VERY HARD)
+
+テンタパスを1体倒そう(NORMAL限定)=Defeat Tentapus 1 time (NORMAL)
+
+マジムンを1体倒そう（全難易度共通）=Defeat Majimun 1 time (Any Difficulty)
+
+マジムンを5体倒そう（全難易度共通）=Defeat Majimun 5 times (Any Difficulty)
+
+マジムンを10体倒そう（全難易度共通）=Defeat Majimun 10 times (Any Difficulty)
+
+マジムンを15体倒そう（全難易度共通）=Defeat Majimun 15 times (Any Difficulty)
+
+マジムンを20体倒そう（全難易度共通）=Defeat Majimun 20 times (Any Difficulty)
+
+マジムンを25体倒そう（全難易度共通）=Defeat Majimun 25 times (Any Difficulty)
+
+マジムンを30体倒そう（全難易度共通）=Defeat Majimun 30 times (Any Difficulty)
+
+マジムンを1体倒そう(NORMAL限定)=Defeat Majimun 1 time (NORMAL)
+
+マジムンを1体倒そう(VERY HARD限定)=Defeat Majimun 1 time (VERY HARD)
+
+島クジラを1体倒そう(NORMAL限定)=Defeat the Island Whale 1 time (NORMAL)
+
+オオドクマンドラゴラを5体倒そう（全難易度共通）=Defeat the Toxic Mandragora 5 times (Any Difficulty)
+
+オオドクマンドラゴラを10体倒そう（全難易度共通）=Defeat the Toxic Mandragora 10 times (Any Difficulty)
+
+オオドクマンドラゴラを15体倒そう（全難易度共通）=Defeat the Toxic Mandragora 15 times (Any Difficulty)
+
+オオドクマンドラゴラを20体倒そう（全難易度共通）=Defeat the Toxic Mandragora 20 times (Any Difficulty)
+
+オオドクマンドラゴラを25体倒そう（全難易度共通）=Defeat the Toxic Mandragora 25 times (Any Difficulty)
+
+オオドクマンドラゴラを30体倒そう（全難易度共通）=Defeat the Toxic Mandragora 30 times (Any Difficulty)
+
+オオドクマンドラゴラを1体倒そう(VERY HARD限定)=Defeat the Toxic Mandragora 1 time (VERY HARD)
+
+ファントムバロンを5体倒そう（全難易度共通）=Defeat Phantom Baron 5 times (Any Difficulty)
+
+ファントムバロンを10体倒そう（全難易度共通）=Defeat Phantom Baron 10 times (Any Difficulty)
+
+ファントムバロンを15体倒そう（全難易度共通）=Defeat Phantom Baron 15 times (Any Difficulty)
+
+ファントムバロンを20体倒そう（全難易度共通）=Defeat Phantom Baron 20 times (Any Difficulty)
+
+ファントムバロンを25体倒そう（全難易度共通）=Defeat Phantom Baron 25 times (Any Difficulty)
+
+ファントムバロンを30体倒そう（全難易度共通）=Defeat Phantom Baron 30 times (Any Difficulty)
+
+ファントムバロンを1体倒そう(NORMAL限定)=Defeat Phantom Baron 1 time (NORMAL)
+
+ファントムバロンを1体倒そう(VERY HARD限定)=Defeat Phantom Baron 1 time (VERY HARD)
+
+ドラゴンもどきを5体倒そう（全難易度共通）=Defeat Pseudo-Dragon 5 times (Any Difficulty)
+
+ドラゴンもどきを10体倒そう（全難易度共通）=Defeat Pseudo-Dragon 10 times (Any Difficulty)
+
+ドラゴンもどきを15体倒そう（全難易度共通）=Defeat Pseudo-Dragon 15 times (Any Difficulty)
+
+ドラゴンもどきを20体倒そう（全難易度共通）=Defeat Pseudo-Dragon 20 times (Any Difficulty)
+
+ドラゴンもどきを25体倒そう（全難易度共通）=Defeat Pseudo-Dragon 25 times (Any Difficulty)
+
+ドラゴンもどきを30体倒そう（全難易度共通）=Defeat Pseudo-Dragon 30 times (Any Difficulty)
+
+ドラゴンもどきを1体倒そう(VERY HARD限定)=Defeat Pseudo-Dragon 1 time (VERY HARD)
+
+トナカイ・ヴェンデッタを5体倒そう (全難易度共通)=Defeat Reindeer Vendetta 5 times (Any Difficulty)
+
+トナカイ・ヴェンデッタを10体倒そう (全難易度共通)=Defeat Reindeer Vendetta 10 times (Any Difficulty)
+
+トナカイ・ヴェンデッタを15体倒そう (全難易度共通)=Defeat Reindeer Vendetta 15 times (Any Difficulty)
+
+トナカイ・ヴェンデッタを20体倒そう (全難易度共通)=Defeat Reindeer Vendetta 20 times (Any Difficulty)
+
+トナカイ・ヴェンデッタを25体倒そう (全難易度共通)=Defeat Reindeer Vendetta 25 times (Any Difficulty)
+
+トナカイ・ヴェンデッタを30体倒そう (全難易度共通)=Defeat Reindeer Vendetta 30 times (Any Difficulty)
+
+トナカイ・ヴェンデッタを1体倒そう (NORMAL限定)=Defeat Reindeer Vendetta 1 time (NORMAL)
+
+トナカイ・ヴェンデッタを1体倒そう (VERY HARD限定)=Defeat Reindeer Vendetta 1 time (VERY HARD)
+
+山神様を5体倒そう（全難易度共通）=Defeat the Mountain God 5 times (Any Difficulty)
+
+山神様を10体倒そう（全難易度共通）=Defeat the Mountain God 10 times (Any Difficulty)
+
+山神様を15体倒そう（全難易度共通）=Defeat the Mountain God 15 times (Any Difficulty)
+
+山神様を20体倒そう（全難易度共通）=Defeat the Mountain God 20 times (Any Difficulty)
+
+山神様を25体倒そう（全難易度共通）=Defeat the Mountain God 25 times (Any Difficulty)
+
+山神様を30体倒そう（全難易度共通）=Defeat the Mountain God 30 times (Any Difficulty)
+
+山神様を1体倒そう(NORMAL限定)=Defeat the Mountain God 1 time (NORMAL)
+
+山神様を1体倒そう(VERY HARD限定)=Defeat the Mountain God 1 time (VERY HARD)
+
+アンチビーストを5体倒そう (全難易度共通)=Defeat the Antibeast 5 times (Any Difficulty)
+
+アンチビーストを10体倒そう (全難易度共通)=Defeat the Antibeast 10 times (Any Difficulty)
+
+アンチビーストを15体倒そう (全難易度共通)=Defeat the Antibeast 15 times (Any Difficulty)
+
+アンチビーストを20体倒そう (全難易度共通)=Defeat the Antibeast 20 times (Any Difficulty)
+
+アンチビーストを25体倒そう (全難易度共通)=Defeat the Antibeast 25 times (Any Difficulty)
+
+アンチビーストを30体倒そう (全難易度共通)=Defeat the Antibeast 30 times (Any Difficulty)
+
+アンチビーストを1体倒そう (NORMAL限定)=Defeat the Antibeast 1 time (NORMAL)
+
+アンチビーストを1体倒そう (VERY HARD限定)=Defeat the Antibeast 1 time (VERY HARD)
+
+イベントクエスト1-1 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-1 (NORMAL)
+
+イベントクエスト1-2 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-2 (NORMAL)
+
+イベントクエスト1-3 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-3 (NORMAL)
+
+イベントクエスト1-4 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-4 (NORMAL)
+
+イベントクエスト1-5 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-5 (NORMAL)
+
+イベントクエスト1-6 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-6 (NORMAL)
+
+イベントクエスト1-7 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-7 (NORMAL)
+
+イベントクエスト1-8 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-8 (NORMAL)
+
+イベントクエスト1-9 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-9 (NORMAL)
+
+イベントクエスト1-10 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-10 (NORMAL)
+
+イベントクエスト1-11 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-11 (NORMAL)
+
+イベントクエスト1-12 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-12 (NORMAL)
+
+イベントクエスト1-13 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-13 (NORMAL)
+
+イベントクエスト1-14 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-14 (NORMAL)
+
+イベントクエスト1-15 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-15 (NORMAL)
+
+イベントクエスト1-1 (HARD)前編をクリアしよう=Clear Part 1 Event Quest 1-1 (HARD)
+
+イベントクエスト1-2 (HARD)前編をクリアしよう=Clear Part 1 Event Quest 1-2 (HARD)
+
+イベントクエスト1-3 (HARD)前編をクリアしよう=Clear Part 1 Event Quest 1-3 (HARD)
+
+イベントクエスト1-4 (HARD)前編をクリアしよう=Clear Part 1 Event Quest 1-4 (HARD)
+
+イベントクエスト1-5 (HARD)前編をクリアしよう=Clear Part 1 Event Quest 1-5 (HARD)
+
+ラウドラパーンを5体倒そう（全難易度共通）=Defeat Loud Lapahn 5 times (Any Difficulty)
+
+ラウドラパーンを10体倒そう（全難易度共通）=Defeat Loud Lapahn 10 times (Any Difficulty)
+
+ラウドラパーンを15体倒そう（全難易度共通）=Defeat Loud Lapahn 15 times (Any Difficulty)
+
+ラウドラパーンを20体倒そう（全難易度共通）=Defeat Loud Lapahn 20 times (Any Difficulty)
+
+ラウドラパーンを25体倒そう（全難易度共通）=Defeat Loud Lapahn 25 times (Any Difficulty)
+
+ラウドラパーンを30体倒そう（全難易度共通）=Defeat Loud Lapahn 30 times (Any Difficulty)
+
+ラウドラパーンを1体倒そう(NORMAL限定)=Defeat Loud Lapahn 1 time (NORMAL)
+
+ラウドラパーンを1体倒そう(VERY HARD限定)=Defeat Loud Lapahn 1 time (VERY HARD)
+
+イベントクエスト1-1 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-1 (NORMAL)
+
+イベントクエスト1-2 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-2 (NORMAL)
+
+イベントクエスト1-3 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-3 (NORMAL)
+
+イベントクエスト1-4 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-4 (NORMAL)
+
+イベントクエスト1-5 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-5 (NORMAL)
+
+イベントクエスト1-6 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-6 (NORMAL)
+
+イベントクエスト1-7 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-7 (NORMAL)
+
+イベントクエスト1-8 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-8 (NORMAL)
+
+イベントクエスト1-9 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-9 (NORMAL)
+
+イベントクエスト1-10 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-10 (NORMAL)
+
+イベントクエスト1-11 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-11 (NORMAL)
+
+イベントクエスト1-12 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-12 (NORMAL)
+
+イベントクエスト1-13 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-13 (NORMAL)
+
+イベントクエスト1-14 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-14 (NORMAL)
+
+イベントクエスト1-15 (NORMAL)後編をクリアしよう=Clear Part 2 Event Quest 1-15 (NORMAL)
+
+イベントクエスト1-1 (HARD)後編をクリアしよう=Clear Part 2 Event Quest 1-1 (HARD)
+
+イベントクエスト1-2 (HARD)後編をクリアしよう=Clear Part 2 Event Quest 1-2 (HARD)
+
+イベントクエスト1-3 (HARD)後編をクリアしよう=Clear Part 2 Event Quest 1-3 (HARD)
+
+イベントクエスト1-4 (HARD)後編をクリアしよう=Clear Part 2 Event Quest 1-4 (HARD)
+
+イベントクエスト1-5 (HARD)後編をクリアしよう=Clear Part 2 Event Quest 1-5 (HARD)
+
+葛藤のうえきちゃんを5体倒そう（全難易度共通）=Defeat Agitated Ueki-chan 5 times (Any Difficulty)
+
+葛藤のうえきちゃんを10体倒そう（全難易度共通）=Defeat Agitated Ueki-chan 10 times (Any Difficulty)
+
+葛藤のうえきちゃんを15体倒そう（全難易度共通）=Defeat Agitated Ueki-chan 15 times (Any Difficulty)
+
+葛藤のうえきちゃんを20体倒そう（全難易度共通）=Defeat Agitated Ueki-chan 20 times (Any Difficulty)
+
+葛藤のうえきちゃんを25体倒そう（全難易度共通）=Defeat Agitated Ueki-chan 25 times (Any Difficulty)
+
+葛藤のうえきちゃんを30体倒そう（全難易度共通）=Defeat Agitated Ueki-chan 30 times (Any Difficulty)
+
+葛藤のうえきちゃんを1体倒そう(VERY HARD限定)=Defeat Agitated Ueki-chan 1 time (VERY HARD)
+
+なかよしＸを5体倒そう (全難易度共通)=Defeat Friendbot X 5 times (Any Difficulty)
+
+なかよしＸを10体倒そう (全難易度共通)=Defeat Friendbot X 10 times (Any Difficulty)
+
+なかよしＸを15体倒そう (全難易度共通)=Defeat Friendbot X 15 times (Any Difficulty)
+
+なかよしＸを20体倒そう (全難易度共通)=Defeat Friendbot X 20 times (Any Difficulty)
+
+なかよしＸを25体倒そう (全難易度共通)=Defeat Friendbot X 25 times (Any Difficulty)
+
+なかよしＸを30体倒そう (全難易度共通)=Defeat Friendbot X 30 times (Any Difficulty)
+
+なかよしＸを1体倒そう (VERY HARD限定)=Defeat Friendbot X 1 time (VERY HARD)
+
+雨神様を1体倒そう（NORMAL限定）=Defeat the Great Rain God 1 time (NORMAL)
+
+雨神様を1体倒そう（VERY HARD限定）=Defeat the Great Rain God 1 time (VERY HARD)
+
+マジムンを1体倒そう（NORMAL限定）=Defeat Majimun 1 time (NORMAL)
+
+マジムンを1体倒そう（VERY HARD限定）=Defeat Majimun 1 time (VERY HARD)
+
+// --- hatsune_special_mission_data ---
+スペシャルバトルのボスのHPを5000000まで減らそう=Reduce the Special Battle boss's HP to 5000000
+
+スペシャルバトルのボスのHPを4000000まで減らそう=Reduce the Special Battle boss's HP to 4000000
+
+スペシャルバトルのボスのHPを2000000まで減らそう=Reduce the Special Battle boss's HP to 2000000
+
+スペシャルバトルのボスのHPを900000まで減らそう=Reduce the Special Battle boss's HP to 900000
+
+スペシャルバトルのボスのHPを2100000まで減らそう=Reduce the Special Battle boss's HP to 2100000
+
+スペシャルバトルのボスのHPを1000000まで減らそう=Reduce the Special Battle boss's HP to 1000000
+
+スペシャルバトルのボスのHPを500000まで減らそう=Reduce the Special Battle boss's HP to 500000
+
+スペシャルバトルのボスのHPを1200000まで減らそう=Reduce the Special Battle boss's HP to 1200000
+
+スペシャルバトルのボスのHPを8350000まで減らそう=Reduce the Special Battle boss's HP to 8350000
+
+スペシャルバトルのボスのHPを6700000まで減らそう=Reduce the Special Battle boss's HP to 6700000
+
+スペシャルバトルのボスのHPを3350000まで減らそう=Reduce the Special Battle boss's HP to 3350000
+
+スペシャルバトルのボスのHPを1700000まで減らそう=Reduce the Special Battle boss's HP to 1700000
+
+スペシャルバトルのボスのHPを1410000まで減らそう=Reduce the Special Battle boss's HP to 1410000
+
+スペシャルバトルのボスのHPを1070000まで減らそう=Reduce the Special Battle boss's HP to 1070000
+
+スペシャルバトルのボスのHPを490000まで減らそう=Reduce the Special Battle boss's HP to 490000
+
+スペシャルバトルのボスのHPを245000まで減らそう=Reduce the Special Battle boss's HP to 245000
+
+スペシャルバトルのボスのHPを8060000まで減らそう=Reduce the Special Battle boss's HP to 8060000
+
+スペシャルバトルのボスのHPを6820000まで減らそう=Reduce the Special Battle boss's HP to 6820000
+
+スペシャルバトルのボスのHPを3720000まで減らそう=Reduce the Special Battle boss's HP to 3720000
+
+スペシャルバトルのボスのHPを1860000まで減らそう=Reduce the Special Battle boss's HP to 1860000
+
+スペシャルバトルのボスのHPを2358500まで減らそう=Reduce the Special Battle boss's HP to 2358500
+
+スペシャルバトルのボスのHPを2067000まで減らそう=Reduce the Special Battle boss's HP to 2067000
+
+スペシャルバトルのボスのHPを1166000まで減らそう=Reduce the Special Battle boss's HP to 1166000
+
+スペシャルバトルのボスのHPを583000まで減らそう=Reduce the Special Battle boss's HP to 583000
+
+スペシャルバトルのボスのHPを9000000まで減らそう=Reduce the Special Battle boss's HP to 9000000
+
+スペシャルバトルのボスのHPを8000000まで減らそう=Reduce the Special Battle boss's HP to 8000000
+
+スペシャルバトルのボスのHPを5650000まで減らそう=Reduce the Special Battle boss's HP to 5650000
+
+スペシャルバトルのボスのHPを2214000まで減らそう=Reduce the Special Battle boss's HP to 2214000
+
+スペシャルバトルのボスのHPを1188000まで減らそう=Reduce the Special Battle boss's HP to 1188000
+
+スペシャルバトルのボスのHPを594000まで減らそう=Reduce the Special Battle boss's HP to 594000
+
+スペシャルバトルのボスのHPを9740000まで減らそう=Reduce the Special Battle boss's HP to 9740000
+
+スペシャルバトルのボスのHPを6780000まで減らそう=Reduce the Special Battle boss's HP to 6780000
+
+スペシャルバトルのボスのHPを3810000まで減らそう=Reduce the Special Battle boss's HP to 3810000
+
+スペシャルバトルのボスのHPを2540000まで減らそう=Reduce the Special Battle boss's HP to 2540000
+
+スペシャルバトルのボスのHPを1270000まで減らそう=Reduce the Special Battle boss's HP to 1270000
+
+スペシャルバトルのボスのHPを2958000まで減らそう=Reduce the Special Battle boss's HP to 2958000
+
+スペシャルバトルのボスのHPを1972000まで減らそう=Reduce the Special Battle boss's HP to 1972000
+
+スペシャルバトルのボスのHPを986000まで減らそう=Reduce the Special Battle boss's HP to 986000
+
+スペシャルバトルのボスのHPを442000まで減らそう=Reduce the Special Battle boss's HP to 442000
+
+スペシャルバトルのボスのHPを11600000まで減らそう=Reduce the Special Battle boss's HP to 11600000
+
+スペシャルバトルのボスのHPを8400000まで減らそう=Reduce the Special Battle boss's HP to 8400000
+
+スペシャルバトルのボスのHPを3460000まで減らそう=Reduce the Special Battle boss's HP to 3460000
+
+スペシャルバトルのボスのHPを1740000まで減らそう=Reduce the Special Battle boss's HP to 1740000
+
+スペシャルバトルのボスのHPを2816000まで減らそう=Reduce the Special Battle boss's HP to 2816000
+
+スペシャルバトルのボスのHPを2432000まで減らそう=Reduce the Special Battle boss's HP to 2432000
+
+スペシャルバトルのボスのHPを1344000まで減らそう=Reduce the Special Battle boss's HP to 1344000
+
+スペシャルバトルのボスのHPを672000まで減らそう=Reduce the Special Battle boss's HP to 672000
+
+スペシャルバトルのボスのHPを22000000まで減らそう=Reduce the Special Battle boss's HP to 22000000
+
+スペシャルバトルのボスのHPを20000000まで減らそう=Reduce the Special Battle boss's HP to 20000000
+
+スペシャルバトルのボスのHPを12000000まで減らそう=Reduce the Special Battle boss's HP to 12000000
+
+スペシャルバトルのボスのHPを6000000まで減らそう=Reduce the Special Battle boss's HP to 6000000
+
+スペシャルバトルのボスのHPを2987000まで減らそう=Reduce the Special Battle boss's HP to 2987000
+
+スペシャルバトルのボスのHPを2774000まで減らそう=Reduce the Special Battle boss's HP to 2774000
+
+スペシャルバトルのボスのHPを1707000まで減らそう=Reduce the Special Battle boss's HP to 1707000
+
+スペシャルバトルのボスのHPを854000まで減らそう=Reduce the Special Battle boss's HP to 854000
+
+スペシャルバトルのボスのHPを23300000まで減らそう=Reduce the Special Battle boss's HP to 23300000
+
+スペシャルバトルのボスのHPを21550000まで減らそう=Reduce the Special Battle boss's HP to 21550000
+
+スペシャルバトルのボスのHPを16200000まで減らそう=Reduce the Special Battle boss's HP to 16200000
+
+スペシャルバトルのボスのHPを11750000まで減らそう=Reduce the Special Battle boss's HP to 11750000
+
+スペシャルバトルのボスのHPを3870000まで減らそう=Reduce the Special Battle boss's HP to 3870000
+
+スペシャルバトルのボスのHPを3440000まで減らそう=Reduce the Special Battle boss's HP to 3440000
+
+スペシャルバトルのボスのHPを1978000まで減らそう=Reduce the Special Battle boss's HP to 1978000
+
+スペシャルバトルのボスのHPを989000まで減らそう=Reduce the Special Battle boss's HP to 989000
+
+スペシャルバトルのボスのHPを34200000まで減らそう=Reduce the Special Battle boss's HP to 34200000
+
+スペシャルバトルのボスのHPを23400000まで減らそう=Reduce the Special Battle boss's HP to 23400000
+
+スペシャルバトルのボスのHPを4200000まで減らそう=Reduce the Special Battle boss's HP to 4200000
+
+スペシャルバトルのボスのHPを5460000まで減らそう=Reduce the Special Battle boss's HP to 5460000
+
+スペシャルバトルのボスのHPを4920000まで減らそう=Reduce the Special Battle boss's HP to 4920000
+
+スペシャルバトルのボスのHPを2940000まで減らそう=Reduce the Special Battle boss's HP to 2940000
+
+スペシャルバトルのボスのHPを37070000まで減らそう=Reduce the Special Battle boss's HP to 37070000
+
+スペシャルバトルのボスのHPを34140000まで減らそう=Reduce the Special Battle boss's HP to 34140000
+
+スペシャルバトルのボスのHPを28134000まで減らそう=Reduce the Special Battle boss's HP to 28134000
+
+スペシャルバトルのボスのHPを25068000まで減らそう=Reduce the Special Battle boss's HP to 25068000
+
+スペシャルバトルのボスのHPを3960000まで減らそう=Reduce the Special Battle boss's HP to 3960000
+
+スペシャルバトルのボスのHPを3360000まで減らそう=Reduce the Special Battle boss's HP to 3360000
+
+スペシャルバトルのボスのHPを1840000まで減らそう=Reduce the Special Battle boss's HP to 1840000
+
+スペシャルバトルのボスのHPを960000まで減らそう=Reduce the Special Battle boss's HP to 960000
+
+スペシャルバトルのボスのHPを4860000まで減らそう=Reduce the Special Battle boss's HP to 4860000
+
+スペシャルバトルのボスのHPを4030000まで減らそう=Reduce the Special Battle boss's HP to 4030000
+
+スペシャルバトルのボスのHPを2130000まで減らそう=Reduce the Special Battle boss's HP to 2130000
+
+スペシャルバトルのボスのHPを1060000まで減らそう=Reduce the Special Battle boss's HP to 1060000
+
+スペシャルバトルのボスのHPを37330000まで減らそう=Reduce the Special Battle boss's HP to 37330000
+
+スペシャルバトルのボスのHPを34660000まで減らそう=Reduce the Special Battle boss's HP to 34660000
+
+スペシャルバトルのボスのHPを21330000まで減らそう=Reduce the Special Battle boss's HP to 21330000
+
+スペシャルバトルのボスのHPを10660000まで減らそう=Reduce the Special Battle boss's HP to 10660000
+
+ラウドラパーンのHPを1920000まで減らそう=Reduce Loud Lapahn's HP to 1920000
+
+ラウドラパーンのHPを1440000まで減らそう=Reduce Loud Lapahn's HP to 1440000
+
+ラウドラパーンのHPを960000まで減らそう=Reduce Loud Lapahn's HP to 960000
+
+ラウドラパーンのHPを480000まで減らそう=Reduce Loud Lapahn's HP to 480000
+
+葛藤のうえきちゃんのHPを13840000まで減らそう=Reduce Agitated Ueki-chan's HP to 13840000
+
+葛藤のうえきちゃんのHPを9760000まで減らそう=Reduce Agitated Ueki-chan's HP to 9760000
+
+葛藤のうえきちゃんのHPを7840000まで減らそう=Reduce Agitated Ueki-chan's HP to 7840000
+
+葛藤のうえきちゃんのHPを2960000まで減らそう=Reduce Agitated Ueki-chan's HP to 2960000
+
+スペシャルバトルのボスのHPを25990000まで減らそう=Reduce the Special Battle boss's HP to 25990000
+
+スペシャルバトルのボスのHPを22780000まで減らそう=Reduce the Special Battle boss's HP to 22780000
+
+スペシャルバトルのボスのHPを16940000まで減らそう=Reduce the Special Battle boss's HP to 16940000
+
+スペシャルバトルのボスのHPを14310000まで減らそう=Reduce the Special Battle boss's HP to 14310000
+
+スペシャルバトルのボスのHPを7790000まで減らそう=Reduce the Special Battle boss's HP to 7790000
+
+スペシャルバトルのボスのHPを3890000まで減らそう=Reduce the Special Battle boss's HP to 3890000
+
+スペシャルバトルのボスのHPを7832000まで減らそう=Reduce the Special Battle boss's HP to 7832000
+
+スペシャルバトルのボスのHPを6864000まで減らそう=Reduce the Special Battle boss's HP to 6864000
+
+スペシャルバトルのボスのHPを2024000まで減らそう=Reduce the Special Battle boss's HP to 2024000
+
+スペシャルバトルのボスのHPを52294000まで減らそう=Reduce the Special Battle boss's HP to 52294000
+
+スペシャルバトルのボスのHPを51588000まで減らそう=Reduce the Special Battle boss's HP to 51588000
+
+スペシャルバトルのボスのHPを34628000まで減らそう=Reduce the Special Battle boss's HP to 34628000
+
+スペシャルバトルのボスのHPを16256000まで減らそう=Reduce the Special Battle boss's HP to 16256000
+
+スペシャルバトルのボスのHPを7683000まで減らそう=Reduce the Special Battle boss's HP to 7683000
+
+スペシャルバトルのボスのHPを6765000まで減らそう=Reduce the Special Battle boss's HP to 6765000
+
+スペシャルバトルのボスのHPを3900000まで減らそう=Reduce the Special Battle boss's HP to 3900000
+
+スペシャルバトルのボスのHPを1950000まで減らそう=Reduce the Special Battle boss's HP to 1950000
+
+スペシャルバトルのボスのHPを42600000まで減らそう=Reduce the Special Battle boss's HP to 42600000
+
+スペシャルバトルのボスのHPを35300000まで減らそう=Reduce the Special Battle boss's HP to 35300000
+
+スペシャルバトルのボスのHPを18560000まで減らそう=Reduce the Special Battle boss's HP to 18560000
+
+スペシャルバトルのボスのHPを9300000まで減らそう=Reduce the Special Battle boss's HP to 9300000
+
+スペシャルバトルのボスのHPを7695000まで減らそう=Reduce the Special Battle boss's HP to 7695000
+
+スペシャルバトルのボスのHPを6925000まで減らそう=Reduce the Special Battle boss's HP to 6925000
+
+スペシャルバトルのボスのHPを4104000まで減らそう=Reduce the Special Battle boss's HP to 4104000
+
+スペシャルバトルのボスのHPを2052000まで減らそう=Reduce the Special Battle boss's HP to 2052000
+
+スペシャルバトルのボスのHPを11300000まで減らそう=Reduce the Special Battle boss's HP to 11300000
+
+スペシャルバトルのボスのHPを10100000まで減らそう=Reduce the Special Battle boss's HP to 10100000
+
+スペシャルバトルのボスのHPを7800000まで減らそう=Reduce the Special Battle boss's HP to 7800000
+
+スペシャルバトルのボスのHPを6600000まで減らそう=Reduce the Special Battle boss's HP to 6600000
+
+スペシャルバトルのボスのHPを1800000まで減らそう=Reduce the Special Battle boss's HP to 1800000
+
+スペシャルバトルのボスのHPを32000000まで減らそう=Reduce the Special Battle boss's HP to 32000000
+
+スペシャルバトルのボスのHPを16000000まで減らそう=Reduce the Special Battle boss's HP to 16000000
+
+スペシャルバトルのボスのHPを7630000まで減らそう=Reduce the Special Battle boss's HP to 7630000
+
+スペシャルバトルのボスのHPを6450000まで減らそう=Reduce the Special Battle boss's HP to 6450000
+
+スペシャルバトルのボスのHPを3520000まで減らそう=Reduce the Special Battle boss's HP to 3520000
+
+スペシャルバトルのボスのHPを1760000まで減らそう=Reduce the Special Battle boss's HP to 1760000
+
+スペシャルバトルのボスのHPを29000000まで減らそう=Reduce the Special Battle boss's HP to 29000000
+
+スペシャルバトルのボスのHPを14500000まで減らそう=Reduce the Special Battle boss's HP to 14500000
+
+スペシャルバトルのボスのHPを11400000まで減らそう=Reduce the Special Battle boss's HP to 11400000
+
+スペシャルバトルのボスのHPを10200000まで減らそう=Reduce the Special Battle boss's HP to 10200000
+
+スペシャルバトルのボスのHPを5960000まで減らそう=Reduce the Special Battle boss's HP to 5960000
+
+スペシャルバトルのボスのHPを2980000まで減らそう=Reduce the Special Battle boss's HP to 2980000
+
+スペシャルバトルのボスのHPを31700000まで減らそう=Reduce the Special Battle boss's HP to 31700000
+
+スペシャルバトルのボスのHPを31400000まで減らそう=Reduce the Special Battle boss's HP to 31400000
+
+スペシャルバトルのボスのHPを20500000まで減らそう=Reduce the Special Battle boss's HP to 20500000
+
+スペシャルバトルのボスのHPを8130000まで減らそう=Reduce the Special Battle boss's HP to 8130000
+
+スペシャルバトルのボスのHPを6470000まで減らそう=Reduce the Special Battle boss's HP to 6470000
+
+スペシャルバトルのボスのHPを3200000まで減らそう=Reduce the Special Battle boss's HP to 3200000
+
+スペシャルバトルのボスのHPを1600000まで減らそう=Reduce the Special Battle boss's HP to 1600000
+
+スペシャルバトルのボスのHPを88400000まで減らそう=Reduce the Special Battle boss's HP to 88400000
+
+スペシャルバトルのボスのHPを81700000まで減らそう=Reduce the Special Battle boss's HP to 81700000
+
+スペシャルバトルのボスのHPを50000000まで減らそう=Reduce the Special Battle boss's HP to 50000000
+
+スペシャルバトルのボスのHPを25000000まで減らそう=Reduce the Special Battle boss's HP to 25000000
+
+スペシャルバトルのボスのHPを18700000まで減らそう=Reduce the Special Battle boss's HP to 18700000
+
+スペシャルバトルのボスのHPを17100000まで減らそう=Reduce the Special Battle boss's HP to 17100000
+
+スペシャルバトルのボスのHPを13500000まで減らそう=Reduce the Special Battle boss's HP to 13500000
+
+スペシャルバトルのボスのHPを11500000まで減らそう=Reduce the Special Battle boss's HP to 11500000
+
+スペシャルバトルのボスのHPを6330000まで減らそう=Reduce the Special Battle boss's HP to 6330000
+
+スペシャルバトルのボスのHPを3160000まで減らそう=Reduce the Special Battle boss's HP to 3160000
+
+スペシャルバトルのボスのHPを71200000まで減らそう=Reduce the Special Battle boss's HP to 71200000
+
+スペシャルバトルのボスのHPを62400000まで減らそう=Reduce the Special Battle boss's HP to 62400000
+
+スペシャルバトルのボスのHPを35700000まで減らそう=Reduce the Special Battle boss's HP to 35700000
+
+スペシャルバトルのボスのHPを17900000まで減らそう=Reduce the Special Battle boss's HP to 17900000
+
+スペシャルバトルのボスのHPを17400000まで減らそう=Reduce the Special Battle boss's HP to 17400000
+
+スペシャルバトルのボスのHPを13700000まで減らそう=Reduce the Special Battle boss's HP to 13700000
+
+スペシャルバトルのボスのHPを6720000まで減らそう=Reduce the Special Battle boss's HP to 6720000
+
+スペシャルバトルのボスのHPを27400000まで減らそう=Reduce the Special Battle boss's HP to 27400000
+
+スペシャルバトルのボスのHPを21800000まで減らそう=Reduce the Special Battle boss's HP to 21800000
+
+スペシャルバトルのボスのHPを10800000まで減らそう=Reduce the Special Battle boss's HP to 10800000
+
+スペシャルバトルのボスのHPを5400000まで減らそう=Reduce the Special Battle boss's HP to 5400000
+
+スペシャルバトルのボスのHPを17300000まで減らそう=Reduce the Special Battle boss's HP to 17300000
+
+スペシャルバトルのボスのHPを15900000まで減らそう=Reduce the Special Battle boss's HP to 15900000
+
+スペシャルバトルのボスのHPを12400000まで減らそう=Reduce the Special Battle boss's HP to 12400000
+
+スペシャルバトルのボスのHPを10400000まで減らそう=Reduce the Special Battle boss's HP to 10400000
+
+スペシャルバトルのボスのHPを5630000まで減らそう=Reduce the Special Battle boss's HP to 5630000
+
+スペシャルバトルのボスのHPを2810000まで減らそう=Reduce the Special Battle boss's HP to 2810000
+
+グレーターゴーレムのHPを4650000まで減らそう=Reduce Greater Golem's HP to 4650000
+
+グレーターゴーレムのHPを2350000まで減らそう=Reduce Greater Golem's HP to 2350000
+
+スペシャルバトルのボスのHPを14650000まで減らそう=Reduce the Special Battle boss's HP to 14650000
+
+スペシャルバトルのボスのHPを13300000まで減らそう=Reduce the Special Battle boss's HP to 13300000
+
+スペシャルバトルのボスのHPを29200000まで減らそう=Reduce the Special Battle boss's HP to 29200000
+
+スペシャルバトルのボスのHPを26900000まで減らそう=Reduce the Special Battle boss's HP to 26900000
+
+スペシャルバトルのボスのHPを16400000まで減らそう=Reduce the Special Battle boss's HP to 16400000
+
+スペシャルバトルのボスのHPを8200000まで減らそう=Reduce the Special Battle boss's HP to 8200000
+
+スペシャルバトルのボスのHPを17800000まで減らそう=Reduce the Special Battle boss's HP to 17800000
+
+スペシャルバトルのボスのHPを16300000まで減らそう=Reduce the Special Battle boss's HP to 16300000
+
+スペシャルバトルのボスのHPを13100000まで減らそう=Reduce the Special Battle boss's HP to 13100000
+
+スペシャルバトルのボスのHPを3230000まで減らそう=Reduce the Special Battle boss's HP to 3230000
+
+スペシャルバトルのボスのHPを42120000まで減らそう=Reduce the Special Battle boss's HP to 42120000
+
+スペシャルバトルのボスのHPを35640000まで減らそう=Reduce the Special Battle boss's HP to 35640000
+
+スペシャルバトルのボスのHPを19440000まで減らそう=Reduce the Special Battle boss's HP to 19440000
+
+スペシャルバトルのボスのHPを9720000まで減らそう=Reduce the Special Battle boss's HP to 9720000
+
+スペシャルバトルのボスのHPを9600000まで減らそう=Reduce the Special Battle boss's HP to 9600000
+
+スペシャルバトルのボスのHPを5600000まで減らそう=Reduce the Special Battle boss's HP to 5600000
+
+スペシャルバトルのボスのHPを2800000まで減らそう=Reduce the Special Battle boss's HP to 2800000
+
+スペシャルバトルのボスのHPを64400000まで減らそう=Reduce the Special Battle boss's HP to 64400000
+
+スペシャルバトルのボスのHPを60800000まで減らそう=Reduce the Special Battle boss's HP to 60800000
+
+スペシャルバトルのボスのHPを38100000まで減らそう=Reduce the Special Battle boss's HP to 38100000
+
+スペシャルバトルのボスのHPを19050000まで減らそう=Reduce the Special Battle boss's HP to 19050000
+
+スペシャルバトルのボスのHPを14200000まで減らそう=Reduce the Special Battle boss's HP to 14200000
+
+スペシャルバトルのボスのHPを7000000まで減らそう=Reduce the Special Battle boss's HP to 7000000
+
+スペシャルバトルのボスのHPを3500000まで減らそう=Reduce the Special Battle boss's HP to 3500000
+
+スペシャルバトルのボスのHPを42000000まで減らそう=Reduce the Special Battle boss's HP to 42000000
+
+スペシャルバトルのボスのHPを38400000まで減らそう=Reduce the Special Battle boss's HP to 38400000
+
+スペシャルバトルのボスのHPを23000000まで減らそう=Reduce the Special Battle boss's HP to 23000000
+
+スペシャルバトルのボスのHPを25300000まで減らそう=Reduce the Special Battle boss's HP to 25300000
+
+スペシャルバトルのボスのHPを12600000まで減らそう=Reduce the Special Battle boss's HP to 12600000
+
+スペシャルバトルのボスのHPを4500000まで減らそう=Reduce the Special Battle boss's HP to 4500000
+
+スペシャルバトルのボスのHPを2300000まで減らそう=Reduce the Special Battle boss's HP to 2300000
+
+スペシャルバトルのボスのHPを77200000まで減らそう=Reduce the Special Battle boss's HP to 77200000
+
+スペシャルバトルのボスのHPを68600000まで減らそう=Reduce the Special Battle boss's HP to 68600000
+
+スペシャルバトルのボスのHPを40000000まで減らそう=Reduce the Special Battle boss's HP to 40000000
+
+スペシャルバトルのボスのHPを7300000まで減らそう=Reduce the Special Battle boss's HP to 7300000
+
+スペシャルバトルのボスのHPを3700000まで減らそう=Reduce the Special Battle boss's HP to 3700000
+
+スペシャルバトルのボスのHPを75000000まで減らそう=Reduce the Special Battle boss's HP to 75000000
+
+スペシャルバトルのボスのHPを53000000まで減らそう=Reduce the Special Battle boss's HP to 53000000
+
+スペシャルバトルのボスのHPを10000000まで減らそう=Reduce the Special Battle boss's HP to 10000000
+
+スペシャルバトルのボスのHPを8100000まで減らそう=Reduce the Special Battle boss's HP to 8100000
+
+スペシャルバトルのボスのHPを5360000まで減らそう=Reduce the Special Battle boss's HP to 5360000
+
+スペシャルバトルのボスのHPを2680000まで減らそう=Reduce the Special Battle boss's HP to 2680000
+
+スペシャルバトルのボスのHPを110800000まで減らそう=Reduce the Special Battle boss's HP to 110800000
+
+スペシャルバトルのボスのHPを83100000まで減らそう=Reduce the Special Battle boss's HP to 83100000
+
+スペシャルバトルのボスのHPを37000000まで減らそう=Reduce the Special Battle boss's HP to 37000000
+
+スペシャルバトルのボスのHPを18500000まで減らそう=Reduce the Special Battle boss's HP to 18500000
+
+スペシャルバトルのボスのHPを7540000まで減らそう=Reduce the Special Battle boss's HP to 7540000
+
+スペシャルバトルのボスのHPを5780000まで減らそう=Reduce the Special Battle boss's HP to 5780000
+
+スペシャルバトルのボスのHPを3860000まで減らそう=Reduce the Special Battle boss's HP to 3860000
+
+スペシャルバトルのボスのHPを1960000まで減らそう=Reduce the Special Battle boss's HP to 1960000
+
+スペシャルバトルのボスのHPを86700000まで減らそう=Reduce the Special Battle boss's HP to 86700000
+
+スペシャルバトルのボスのHPを73400000まで減らそう=Reduce the Special Battle boss's HP to 73400000
+
+スペシャルバトルのボスのHPを8670000まで減らそう=Reduce the Special Battle boss's HP to 8670000
+
+スペシャルバトルのボスのHPを7340000まで減らそう=Reduce the Special Battle boss's HP to 7340000
+
+スペシャルバトルのボスのHPを93300000まで減らそう=Reduce the Special Battle boss's HP to 93300000
+
+スペシャルバトルのボスのHPを86600000まで減らそう=Reduce the Special Battle boss's HP to 86600000
+
+スペシャルバトルのボスのHPを73300000まで減らそう=Reduce the Special Battle boss's HP to 73300000
+
+スペシャルバトルのボスのHPを66600000まで減らそう=Reduce the Special Battle boss's HP to 66600000
+
+スペシャルバトルのボスのHPを8500000まで減らそう=Reduce the Special Battle boss's HP to 8500000
+
+スペシャルバトルのボスのHPを7500000まで減らそう=Reduce the Special Battle boss's HP to 7500000
+
+スペシャルバトルのボスのHPを4330000まで減らそう=Reduce the Special Battle boss's HP to 4330000
+
+スペシャルバトルのボスのHPを2160000まで減らそう=Reduce the Special Battle boss's HP to 2160000
+
+グレーターゴーレムのHPを1200000まで減らそう=Reduce Greater Golem's HP to 1200000
+
+スペシャルバトルのボスのHPを68400000まで減らそう=Reduce the Special Battle boss's HP to 68400000
+
+スペシャルバトルのボスのHPを36700000まで減らそう=Reduce the Special Battle boss's HP to 36700000
+
+スペシャルバトルのボスのHPを18300000まで減らそう=Reduce the Special Battle boss's HP to 18300000
+
+スペシャルバトルのボスのHPを4100000まで減らそう=Reduce the Special Battle boss's HP to 4100000
+
+スペシャルバトルのボスのHPを86800000まで減らそう=Reduce the Special Battle boss's HP to 86800000
+
+スペシャルバトルのボスのHPを78600000まで減らそう=Reduce the Special Battle boss's HP to 78600000
+
+スペシャルバトルのボスのHPを63700000まで減らそう=Reduce the Special Battle boss's HP to 63700000
+
+スペシャルバトルのボスのHPを57100000まで減らそう=Reduce the Special Battle boss's HP to 57100000
+
+スペシャルバトルのボスのHPを33600000まで減らそう=Reduce the Special Battle boss's HP to 33600000
+
+スペシャルバトルのボスのHPを16800000まで減らそう=Reduce the Special Battle boss's HP to 16800000
+
+スペシャルバトルのボスのHPを7460000まで減らそう=Reduce the Special Battle boss's HP to 7460000
+
+スペシャルバトルのボスのHPを7120000まで減らそう=Reduce the Special Battle boss's HP to 7120000
+
+スペシャルバトルのボスのHPを4520000まで減らそう=Reduce the Special Battle boss's HP to 4520000
+
+スペシャルバトルのボスのHPを2260000まで減らそう=Reduce the Special Battle boss's HP to 2260000
+
+スペシャルバトルのボスのHPを7200000まで減らそう=Reduce the Special Battle boss's HP to 7200000
+
+スペシャルバトルのボスのHPを6400000まで減らそう=Reduce the Special Battle boss's HP to 6400000
+
+スペシャルバトルのボスのHPを2200000まで減らそう=Reduce the Special Battle boss's HP to 2200000
+
+スペシャルバトルのボスのHPを91200000まで減らそう=Reduce the Special Battle boss's HP to 91200000
+
+スペシャルバトルのボスのHPを81400000まで減らそう=Reduce the Special Battle boss's HP to 81400000
+
+スペシャルバトルのボスのHPを47800000まで減らそう=Reduce the Special Battle boss's HP to 47800000
+
+スペシャルバトルのボスのHPを23900000まで減らそう=Reduce the Special Battle boss's HP to 23900000
+
+スペシャルバトルのボスのHPを9800000まで減らそう=Reduce the Special Battle boss's HP to 9800000
+
+スペシャルバトルのボスのHPを8600000まで減らそう=Reduce the Special Battle boss's HP to 8600000
+
+スペシャルバトルのボスのHPを4980000まで減らそう=Reduce the Special Battle boss's HP to 4980000
+
+スペシャルバトルのボスのHPを2480000まで減らそう=Reduce the Special Battle boss's HP to 2480000
+
+スペシャルバトルのボスのHPを112000000まで減らそう=Reduce the Special Battle boss's HP to 112000000
+
+スペシャルバトルのボスのHPを99000000まで減らそう=Reduce the Special Battle boss's HP to 99000000
+
+スペシャルバトルのボスのHPを57000000まで減らそう=Reduce the Special Battle boss's HP to 57000000
+
+スペシャルバトルのボスのHPを12100000まで減らそう=Reduce the Special Battle boss's HP to 12100000
+
+スペシャルバトルのボスのHPを11200000まで減らそう=Reduce the Special Battle boss's HP to 11200000
+
+スペシャルバトルのボスのHPを5300000まで減らそう=Reduce the Special Battle boss's HP to 5300000
+
+スペシャルバトルのボスのHPを81000000まで減らそう=Reduce the Special Battle boss's HP to 81000000
+
+スペシャルバトルのボスのHPを76100000まで減らそう=Reduce the Special Battle boss's HP to 76100000
+
+スペシャルバトルのボスのHPを47500000まで減らそう=Reduce the Special Battle boss's HP to 47500000
+
+スペシャルバトルのボスのHPを23700000まで減らそう=Reduce the Special Battle boss's HP to 23700000
+
+スペシャルバトルのボスのHPを14700000まで減らそう=Reduce the Special Battle boss's HP to 14700000
+
+スペシャルバトルのボスのHPを12700000まで減らそう=Reduce the Special Battle boss's HP to 12700000
+
+スペシャルバトルのボスのHPを116200000まで減らそう=Reduce the Special Battle boss's HP to 116200000
+
+スペシャルバトルのボスのHPを99400000まで減らそう=Reduce the Special Battle boss's HP to 99400000
+
+スペシャルバトルのボスのHPを55000000まで減らそう=Reduce the Special Battle boss's HP to 55000000
+
+スペシャルバトルのボスのHPを27500000まで減らそう=Reduce the Special Battle boss's HP to 27500000
+
+スペシャルバトルのボスのHPを14600000まで減らそう=Reduce the Special Battle boss's HP to 14600000
+
+スペシャルバトルのボスのHPを114000000まで減らそう=Reduce the Special Battle boss's HP to 114000000
+
+スペシャルバトルのボスのHPを105000000まで減らそう=Reduce the Special Battle boss's HP to 105000000
+
+スペシャルバトルのボスのHPを64000000まで減らそう=Reduce the Special Battle boss's HP to 64000000
+
+スペシャルバトルのボスのHPを36000000まで減らそう=Reduce the Special Battle boss's HP to 36000000
+
+スペシャルバトルのボスのHPを27000000まで減らそう=Reduce the Special Battle boss's HP to 27000000
+
+SPECIALのボスのHPを108000000まで減らそう=Reduce the SPECIAL boss's HP to 108000000
+
+SPECIALのボスのHPを96000000まで減らそう=Reduce the SPECIAL boss's HP to 96000000
+
+SPECIALのボスのHPを56000000まで減らそう=Reduce the SPECIAL boss's HP to 56000000
+
+SPECIALのボスのHPを28000000まで減らそう=Reduce the SPECIAL boss's HP to 28000000
+
+SPECIALのボスのHPを26000000まで減らそう=Reduce the SPECIAL boss's HP to 26000000
+
+SPECIALのボスのHPを22000000まで減らそう=Reduce the SPECIAL boss's HP to 22000000
+
+SPECIALのボスのHPを12000000まで減らそう=Reduce the SPECIAL boss's HP to 12000000
+
+SPECIALのボスのHPを6000000まで減らそう=Reduce the SPECIAL boss's HP to 6000000
+
+SPECIALのボスのHPを98000000まで減らそう=Reduce the SPECIAL boss's HP to 98000000
+
+SPECIALのボスのHPを76000000まで減らそう=Reduce the SPECIAL boss's HP to 76000000
+
+SPECIALのボスのHPを36000000まで減らそう=Reduce the SPECIAL boss's HP to 36000000
+
+SPECIALのボスのHPを18000000まで減らそう=Reduce the SPECIAL boss's HP to 18000000
+
+SPECIALのボスのHPを38000000まで減らそう=Reduce the SPECIAL boss's HP to 38000000
+
+SPECIALのボスのHPを32000000まで減らそう=Reduce the SPECIAL boss's HP to 32000000
+
+SPECIALのボスのHPを30000000まで減らそう=Reduce the SPECIAL boss's HP to 30000000
+
+SPECIALのボスのHPを18700000まで減らそう=Reduce the SPECIAL boss's HP to 18700000
+
+SPECIALのボスのHPを9400000まで減らそう=Reduce the SPECIAL boss's HP to 9400000
+
+SPECIALのボスのHPを114400000まで減らそう=Reduce the SPECIAL boss's HP to 114400000
+
+SPECIALのボスのHPを108800000まで減らそう=Reduce the SPECIAL boss's HP to 108800000
+
+SPECIALのボスのHPを89600000まで減らそう=Reduce the SPECIAL boss's HP to 89600000
+
+SPECIALのボスのHPを41600000まで減らそう=Reduce the SPECIAL boss's HP to 41600000
+
+SPECIALのボスのHPを20800000まで減らそう=Reduce the SPECIAL boss's HP to 20800000
+
+SPECIALのボスのHPを16340000まで減らそう=Reduce the SPECIAL boss's HP to 16340000
+
+SPECIALのボスのHPを13680000まで減らそう=Reduce the SPECIAL boss's HP to 13680000
+
+SPECIALのボスのHPを7340000まで減らそう=Reduce the SPECIAL boss's HP to 7340000
+
+SPECIALのボスのHPを3660000まで減らそう=Reduce the SPECIAL boss's HP to 3660000
+
+スペシャルバトルのボスのHPを86500000まで減らそう=Reduce the Special Battle boss's HP to 86500000
+
+スペシャルバトルのボスのHPを76500000まで減らそう=Reduce the Special Battle boss's HP to 76500000
+
+スペシャルバトルのボスのHPを57900000まで減らそう=Reduce the Special Battle boss's HP to 57900000
+
+スペシャルバトルのボスのHPを49200000まで減らそう=Reduce the Special Battle boss's HP to 49200000
+
+スペシャルバトルのボスのHPを99300000まで減らそう=Reduce the Special Battle boss's HP to 99300000
+
+スペシャルバトルのボスのHPを49300000まで減らそう=Reduce the Special Battle boss's HP to 49300000
+
+スペシャルバトルのボスのHPを24700000まで減らそう=Reduce the Special Battle boss's HP to 24700000
+
+// (global_master.db_20230330)
+ユイ、レイ、ヒヨリのシャドウを倒そう=Defeat Yui's, Rei's and Hiyori's Shadows
+
+ボンノウを36個討滅しよう=Defeat 36 Impure Desires
+
+ボンノウを72個討滅しよう=Defeat 72 Impure Desires
+
+ボンノウを108個討滅しよう=Defeat 108 Impure Desires
+
+スペシャルバトルのボスのHPを1080000まで減らそう=Reduce the Special Battle boss's HP to 1080000
+
+スペシャルバトルのボスのHPを540000まで減らそう=Reduce the Special Battle boss's HP to 540000
+
+スペシャルバトルのボスを討滅しよう=Defeat the Special Battle boss
+
+スペシャルバトルのモード1をクリアしよう=Clear Mode 1 of the Special Battle
+
+スペシャルバトルのモード2をクリアしよう=Clear Mode 2 of the Special Battle
+
+カオリ、マコト、マホ、カスミのシャドウを倒そう=Defeat Kaori's, Makoto's, Maho's and Kasumi's Shadows
+
+スペシャルバトルのボスのHPを2700000まで減らそう=Reduce the Special Battle boss's HP to 2700000
+
+ペコリーヌ、コッコロ、キャルのシャドウを倒そう=Defeat Pecorine's, Kokkoro's and Kyaru's Shadows
+
+モニカ、アユミ、ユキのシャドウを倒そう=Defeat Monika's, Ayumi's and Yuki's Shadows
+
+スペシャルバトルのボスのHPを400000まで減らそう=Reduce the Special Battle boss's HP to 400000
+
+スペシャルバトルのボスのHPを200000まで減らそう=Reduce the Special Battle boss's HP to 200000
+
+レムとラムのシャドウを倒そう=Defeat Rem's and Ram's Shadows
+
+スペシャルバトルのボスのHPを2850000まで減らそう=Reduce the Special Battle boss's HP to 2,850,000
+
+スペシャルバトルのボスのHPを2250000まで減らそう=Reduce the Special Battle boss's HP to 2,250,000
+
+スペシャルバトルのボスのHPを1650000まで減らそう=Reduce the Special Battle boss's HP to 1,650,000
+
+スペシャルバトルのボスのHPを1150000まで減らそう=Reduce the Special Battle boss's HP to 1,150,000
+
+スペシャルバトルのボスのHPを650000まで減らそう=Reduce the Special Battle boss's HP to 650,000
+
+スペシャルバトルのボスのHPを150000まで減らそう=Reduce the Special Battle boss's HP to 150,000
+
+スペシャルかエキシビションのバトルでボスを5回以内に討伐しよう=Clear the Special or Exhibition Battle within 5 attempts
+
+雨神様のバリアを破ろう=Destroy the Great Rain God's barrier
+
+スペシャルバトルのボスのHPを3600000まで減らそう=Reduce the Special Battle boss's HP to 3,600,000
+
+スペシャルバトルのボスのHPを3000000まで減らそう=Reduce the Special Battle boss's HP to 3,000,000
+
+スペシャルバトルのMODE2をクリアしよう=Clear Mode 2 of the Special Battle
+
+スペシャルバトルのボスのHPを600000まで減らそう=Reduce the Special Battle boss's HP to 600,000
+
+スペシャルバトルのボスを討伐しよう=Defeat the Special Battle boss
+
+スペシャルバトルのボスのHPを2550000まで減らそう=Reduce the Special Battle boss's HP to 2,550,000
+
+マジムンの分身体を15体倒そう=Defeat 15 Majimun clones
+
+スペシャルバトルのボスのHPを1450000まで減らそう=Reduce the Special Battle boss's HP to 1,450,000
+
+スペシャルバトルのボスのHPを850000まで減らそう=Reduce the Special Battle boss's HP to 850,000
+
+スペシャルバトルのボスのHPを3150000まで減らそう=Reduce the Special Battle boss's HP to 3,150,000
+
+スペシャルバトルのMODE1をクリアしよう=Clear Mode 1 of the Special Battle
+
+スペシャルバトルのボスのHPを1500000まで減らそう=Reduce the Special Battle boss's HP to 1,500,000
+
+スペシャルバトルのボスのHPを450000まで減らそう=Reduce the Special Battle boss's HP to 450,000
+
+ミソギとミミとキョウカのシャドウを倒そう=Defeat Misogi's, Mimi's and Kyouka's Shadows
+
+スペシャルバトルのボスのHPを1275000まで減らそう=Reduce the Special Battle boss's HP to 1,275,000
+
+スペシャルバトルのボスのHPを675000まで減らそう=Reduce the Special Battle boss's HP to 675,000
+
+スペシャルバトルのボスのHPを3250000まで減らそう=Reduce the Special Battle boss's HP to 3,250,000
+
+スペシャルバトルのボスのHPを2750000まで減らそう=Reduce the Special Battle boss's HP to 2,750,000
+
+MODE2のお供のモンスターを全て倒そう=Defeat all accompanying monsters in Mode 2
+
+クリスティーナとノゾミとイリヤのシャドウを倒そう=Defeat Christina's, Nozomi's and Illya's Shadows
+
+スペシャルバトルのボスのHPを4300000まで減らそう=Reduce the Special Battle boss's HP to 4,300,000
+
+スペシャルバトルのボスのHPを3650000まで減らそう=Reduce the Special Battle boss's HP to 3,650,000
+
+チーム美食殿のシャドウを倒そう=Defeat the Shadows of Team Gourmet Guild
+
+カスミとシオリのシャドウを倒そう=Defeat Kasumi's and Kaori's Shadows
+
+ニュージェネレーションズのシャドウを倒そう=Defeat the Shadows of New Generations
+
+ラウドラパーンのHPを1760000まで減らそう=Reduce Loud Lapahn's HP to 1,760,000
+
+ラウドラパーンのHPを1320000まで減らそう=Reduce Loud Lapahn's HP to 1,320,000
+
+ラウドラパーンのHPを880000まで減らそう=Reduce Loud Lapahn's HP to 880,000
+
+ラウドラパーンのHPを440000まで減らそう=Reduce Loud Lapahn's HP to 440,000
+
+ラウドラパーンを討伐しよう=Defeat Loud Lapahn
+
+スペシャルかエキシビションのバトルでラウドラパーンを5回以内に討伐しよう=Clear the Loud Lapahn Special or Exhibition Battle within 5 attempts
+
+葛藤のうえきちゃんのHPを18375000まで減らそう=Reduce Agitated Ueki-chan's HP to 18,375,000
+
+葛藤のうえきちゃんのMODE1をクリアしよう=Clear Mode 1 of the Agitated Ueki-chan Special Battle
+
+葛藤のうえきちゃんのHPを11900000まで減らそう=Reduce Agitated Ueki-chan's HP to 11,900,000
+
+葛藤のうえきちゃんのHPを8050000まで減らそう=Reduce Agitated Ueki-chan's HP to 8,050,000
+
+葛藤のうえきちゃんのMODE2をクリアしよう=Clear Mode 2 of the Agitated Ueki-chan Special Battle
+
+葛藤のうえきちゃんのHPを2100000まで減らそう=Reduce Agitated Ueki-chan's HP to 2,100,000
+
+葛藤のうえきちゃんを討伐しよう=Defeat Agitated Ueki-chan
+
+スペシャルかエキシビションのバトルで葛藤のうえきちゃんを5回以内に討伐しよう=Clear the Agitated Ueki-chan Special or Exhibition Battle within 5 attempts
+
+スペシャルバトルのボスのHPを2600000まで減らそう=Reduce the Special Battle boss's HP to 2,600,000
+
+アキノ、タマキ、ユカリ、ミフユのシャドウを倒そう=Defeat Akino's, Tamaki's, Yukari's and Mifuyu's Shadows
+
+スペシャルバトルのボスのHPを6035000まで減らそう=Reduce the Special Battle boss's HP to 6,035,000
+
+スペシャルバトルのボスのHPを4970000まで減らそう=Reduce the Special Battle boss's HP to 4,970,000
+
+スペシャルバトルのボスのHPを2603500まで減らそう=Reduce the Special Battle boss's HP to 2,603,500
+
+スペシャルバトルのボスのHPを1302000まで減らそう=Reduce the Special Battle boss's HP to 1,302,000
+
+スペシャルバトルのボスのHPを2500000まで減らそう=Reduce the Special Battle boss's HP to 2,500,000
+
+// --- hatsune_emblem_mission ---
+// (global_master.db_20230330)
+アクダイカンを1体倒そう（NORMAL限定）=Defeat the Evil Magistrate 1 times (NORMAL)
+
+アクダイカンを1体倒そう（HARD限定）=Defeat the Evil Magistrate 1 times (HARD)
+
+アクダイカンを1体倒そう（VERY HARD限定）=Defeat the Evil Magistrate 1 times (VERY HARD)
+
+アクダイカンを1体倒そう（SPECIAL限定）=Defeat the Evil Magistrate 1 times (SPECIAL)
+
+ペテルギウスを1体倒そう（NORMAL限定）=Defeat Petelgeuse 1 time (NORMAL)
+
+ペテルギウスを1体倒そう（HARD限定）=Defeat Petelgeuse 1 time (HARD)
+
+ペテルギウスを1体倒そう（VERY HARD限定）=Defeat Petelgeuse 1 time (VERY HARD)
+
+ペテルギウスを1体倒そう（SPECIAL限定）=Defeat Petelgeuse 1 time (SPECIAL)
+
+雨神様を1体倒そう（HARD限定）=Defeat the Great Rain God 1 time (HARD)
+
+雨神様を1体倒そう（SPECIAL限定）=Defeat the Great Rain God 1 time (SPECIAL)
+
+マジムンを1体倒そう（HARD限定）=Defeat Majimun 1 time (HARD)
+
+マジムンを1体倒そう（SPECIAL限定）=Defeat Majimun 1 time (SPECIAL)
+
+カオリのマブイ式空手道場で累計スコアを300000以上獲得=Achieve a total score of 300,000 in Kaori's Soulful Karate Dojo
+
+カオリのマブイ式空手道場EXTRAで1度にスコアを70000以上獲得=Score 70,000 or higher in a Kaori's Soulful Karate Dojo (EXTRA) attempt
+
+オオドクマンドラゴラを1体倒そう （NORMAL限定）=Defeat the Toxic Mandragora 1 time (NORMAL)
+
+オオドクマンドラゴラを1体倒そう （HARD限定）=Defeat the Toxic Mandragora 1 time (HARD)
+
+オオドクマンドラゴラを1体倒そう （VERY HARD限定）=Defeat the Toxic Mandragora 1 time (VERY HARD)
+
+オオドクマンドラゴラを1体倒そう （SPECIAL限定）=Defeat the Toxic Mandragora 1 time (SPECIAL)
+
+ファントムバロンを1体倒そう（NORMAL限定）=Defeat Phantom Baron 1 time (NORMAL)
+
+ファントムバロンを1体倒そう（HARD限定）=Defeat Phantom Baron 1 time (HARD)
+
+ファントムバロンを1体倒そう（VERY HARD限定）=Defeat Phantom Baron 1 time (VERY HARD)
+
+ファントムバロンを1体倒そう（SPECIAL限定）=Defeat Phantom Baron 1 time (SPECIAL)
+
+ドラゴンもどきを1体倒そう（NORMAL限定）=Defeat the Pseudo-Dragon 1 time (NORMAL)
+
+ドラゴンもどきを1体倒そう（HARD限定）=Defeat the Pseudo-Dragon 1 time (HARD)
+
+ドラゴンもどきを1体倒そう（VERY HARD限定）=Defeat the Pseudo-Dragon 1 time (VERY HARD)
+
+ドラゴンもどきを1体倒そう（SPECIAL限定）=Defeat the Pseudo-Dragon 1 time (SPECIAL)
+
+しりとりドラゴンズで累計スコアを300000以上獲得=Achieve a total score of 300,000 in Word Link Dragons
+
+トナカイ・ヴェンデッタを1体倒そう（NORMAL限定）=Defeat Reindeer Vendetta 1 time (NORMAL)
+
+トナカイ・ヴェンデッタを1体倒そう（HARD限定）=Defeat Reindeer Vendetta 1 time (HARD)
+
+トナカイ・ヴェンデッタを1体倒そう（VERY HARD限定）=Defeat Reindeer Vendetta 1 time (VERY HARD)
+
+トナカイ・ヴェンデッタを1体倒そう（SPECIAL限定）=Defeat Reindeer Vendetta 1 time (SPECIAL)
+
+山神様を1体倒そう（NORMAL限定）=Defeat the Mountain God 1 time (NORMAL)
+
+山神様を1体倒そう（HARD限定）=Defeat the Mountain God 1 time (HARD)
+
+山神様を1体倒そう（VERY HARD限定）=Defeat the Mountain God 1 time (VERY HARD)
+
+山神様を1体倒そう（SPECIAL限定）=Defeat the Mountain God 1 time (SPECIAL)
+
+アンチビーストを1体倒そう（NORMAL限定）=Defeat the Antibeast 1 time (NORMAL)
+
+アンチビーストを1体倒そう（HARD限定）=Defeat the Antibeast 1 time (HARD)
+
+アンチビーストを1体倒そう（VERY HARD限定）=Defeat the Antibeast 1 time (VERY HARD)
+
+アンチビーストを1体倒そう（SPECIAL限定）=Defeat the Antibeast 1 time (SPECIAL)
+
+ラウドラパーンを1体倒そう（NORMAL限定）=Defeat Loud Lapahn 1 time (NORMAL)
+
+ラウドラパーンを1体倒そう（HARD限定）=Defeat Loud Lapahn 1 time (HARD)
+
+ラウドラパーンを1体倒そう（VERY HARD限定）=Defeat Loud Lapahn 1 time (VERY HARD)
+
+ラウドラパーンを1体倒そう（SPECIAL限定）=Defeat Loud Lapahn 1 time (SPECIAL)
+
+葛藤のうえきちゃんを1体倒そう（NORMAL限定）=Defeat Agitated Ueki-chan 1 time (NORMAL)
+
+葛藤のうえきちゃんを1体倒そう（HARD限定）=Defeat Agitated Ueki-chan 1 time (HARD)
+
+葛藤のうえきちゃんを1体倒そう（VERY HARD限定）=Defeat Agitated Ueki-chan 1 time (VERY HARD)
+
+葛藤のうえきちゃんを1体倒そう（SPECIAL限定）=Defeat Agitated Ueki-chan 1 time (SPECIAL)
+
+なかよしＸを1体倒そう（NORMAL限定）=Defeat Friendbot X 1 time (NORMAL)
+
+なかよしＸを1体倒そう（HARD限定）=Defeat Friendbot X 1 time (HARD)
+
+なかよしＸを1体倒そう（VERY HARD限定）=Defeat Friendbot X 1 time (VERY HARD)
+
+なかよしＸを1体倒そう（SPECIAL限定）=Defeat Friendbot X 1 time (SPECIAL)
+
+// --- hatsune_present ---
+// (global_master.db_20230330)
+クリスマスプレゼント獲得=A Holiday Gift
+クリスマスプレゼントとして下記アイテムを獲得しました。=Obtained the following as a special holiday gift.
+
+お年玉獲得=A New Year's Gift
+お年玉として下記アイテムを獲得しました。=Obtained the following as a special New Year's gift.
+
+// --- hatsune_diary_data ---
+// (global_master.db_20230330)
+どうしてこんな\nことに……？=What did I do to deserve this?
+
+ごきげんようが\n言えなくて=Even greetings are beyond me...
+
+やっちゃった！=Kill me now!
+
+ユニさんは\nこんな人=My thoughts on Yuni
+
+クロエさんは\nこんな人=My thoughts on Chloe
+
+チエルさんは\nこんな人=My thoughts on Chieru
+
+知的な\nユニさん=Yuni the Intellectual
+
+優しい\nクロエさん=Chloe the Kindhearted
+
+憧れの\nチエルさん=Chieru the Incredible
+
+特別講座の\n練習=Preparing for my presentation
+
+いよいよ\n特別講座=The moment of truth...
+
+さすがBB団の\n団長さん！=The BB Brigade's amazing leader!
+
+マンドラゴラで\nパニック=Mandragora on the loose!
+
+最終日=My final day...
+
+// --- hatsune_diary_script ---
+// (global_master.db_20230330)
+明日から=Apparently,
+
+聖テレサ女学院に通うことになっちゃった！=I'm transferring to St. Theresa's Academy tomorrow!
+
+なんで、=Why...?
+
+どうしてこんなことになっちゃったんだろう。=How in the world did it come to this?
+
+ミサト先生は=Miss Misato says
+
+私ならきっとやれると言ってくれたけど……=I'll definitely be able to have a good time there,
+
+絶対ムリだー！=but that's crazy talk!
+
+でも。=Still...
+
+でも……=Still.
+
+でも、=Still,
+
+もしも、=I suppose,
+
+私が聖テレサ女学院で頑張ることが出来たら。=if I do try my very best to fit in at St. Theresa's...
+
+……友達、=Could I maybe
+
+できるかな？=make some friends?
+
+ごきげんようという挨拶で=Just hearing the fabled "Good day"
+
+私のぼっち心は最初から爆発寸前。=almost made my poor loner heart explode...
+
+ところが、=But then,
+
+なんとそこにBB団の団長さんが登場！=the BB Brigade's leader came to my rescue!
+
+BB団の絆は=The bonds we share
+
+どんな場所だろうと離れることはないんですね！=really do connect us across all of time and space!
+
+そして、=What's more,
+
+あの人と一緒にやってきた=he even introduced me
+
+（なかよし部）のみなさんとお知り合いに。=of the St. Theresa's Academy (Friendship Club) guild.
+
+なんだかとても個性的な方々で、=They're all so unique and full of character,
+
+仲良くなれるか心配……=I don't think I'm worthy...
+
+やっちゃった。=Oh noooo!
+
+自己紹介というぼっちの前に立ちふさがる巨大な壁。=The self-introduction, bane of loners the world over!
+
+何度もイメージトレーニングしたのに、=I practiced what I'd say a thousand times,
+
+ものの見事に玉砕しちゃった。=but still managed to mess it up!
+
+クラスメイトのみんなの目がこっちを向いた瞬間、=The moment I saw all my classmates' eyes looking at me,
+
+頭の中は真っ白、=my mind went blank,
+
+また訳の分からないことを口にしちゃった。=and I think I started talking complete nonsense!
+
+みんなは楽しそうに笑ってくれたけど、=Everyone laughed it off in a friendly way,
+
+これから先が不安……=but I'll never live this down...
+
+ユニさんは=Yuni seems to be
+
+とっても頭がいい人みたい。=an incredibly smart person.
+
+なんだか難しい言葉をよく使ってるんだけど、=She uses so many complicated words all the time,
+
+理解できない単語があったりするし、=sometimes I can't even understand her.
+
+これからは辞書を持ち歩こうかな？=Maybe I should invest in a dictionary?
+
+象牙の塔っていう場所でいつも研究をしてて、=She's a researcher at a place called the Ivory Tower,
+
+普段はそこからほとんど出ないらし\nく、=and she seems to stay there most of the time,
+
+私と同じぼっちの匂いがします。=so maybe she's a loner like me!
+
+ぼっちはぼっちを呼ぶ、=Loners attract other loners.
+
+と=That's
+
+誰が言ったのか知らないけど、=probably not a real saying,
+
+もしかしたら……=but you never know...
+
+同じ宿命を持つ者同士、=Perhaps this shared connection
+
+仲良くなれるかも？=could help us become friends?
+
+クロエさんは私と同じ=Chloe is the same as me,
+
+エルフ、=an elf,
+
+なんだけど……=but, ummm...
+
+雰囲気が少し、=She's got a very
+
+独特な人。=unique aura.
+
+もしかしたら同じエルフ同士で仲良くなれるかも、=At first, I thought I might have a better chance
+
+と思ったりもしたんだけど、=getting along with a fellow elf,
+
+そもそも話しかけられない！=but I'm too scared to talk to her!
+
+あの人が言うには=Our trusty leader says
+
+世話焼きで優しい、=she's actually a kind
+
+らしいんだけど……=and helpful person, but...
+
+そういえばあの、=Oh, she does make this
+
+ぷー……="Pff..."
+
+っていうため息（？）、=noise when she... sighs?
+
+とても言えないけど……=I could never tell her, but...
+
+なんかかわいいな、=I actually think it's
+
+と思っちゃった。=kind of cute!
+
+チエルさんはリア充。=Chieru is a normie.
+
+間違いない。=No doubt about it.
+
+かわいらしくて友達いっぱい、=She's utterly adorable and popular!
+
+私のようなぼっちとは対極の人。=The total opposite of a loner like me.
+
+見つめるだけで目が焼かれちゃいそう。=I feel like I'll go blind just looking at her.
+
+面と向かい合ってお話しなんてしようものなら、=If I tried to have a one-on-one conversation with her,
+
+私のぼっちハートはひび割れ、=my loner heart would shatter
+
+粉々に砕け散ること間違いなし。=and crumble into a million pieces.
+
+あのちぇるーん、=That "cheru⁓n,"
+
+っていう挨拶、=her funny greeting...
+
+私が口にするとその場で気絶して、=If I tried to say it, I'd probably faint,
+
+天に召されちゃうんじゃないかな……=and my soul would float off to heaven...
+
+今日は何から何まで、=I can hardly believe
+
+ユニさんのお世話になっちゃった。=how much Yuni helped me out today.
+
+クロエさんやチエルさんにからかわれているときとは全然違う、=Unlike when she's being teased by Chloe and Chieru,
+
+知的で、=I saw her
+
+頼りになる姿をたくさん見た。=for the true intellectual she really is.
+
+てきぱきと指示する姿は=The way she instantly took charge,
+
+ギルドマスターであるという貫禄たっぷり。=I could see just how she became a guildmaster.
+
+ユニさんだったらきっと、=I'm sure she'll manage
+
+ユニちゃんズの名前を世界中に広めることができると思う。=to make the whole world revere the name of the Yuni-ettes!
+
+あれ？=...Huh?
+
+こんなギルド名だったっけ？=Was that really their guild's name?
+
+初めて会ったときは=When I first met Chloe,
+
+怖くて話しかけることさえも出来なかったクロエさん。=I was always too intimidated to even try talking to her.
+
+だけど本当はとても優しくて、=But now I realize she's so kind,
+
+こんな私のことを気にかけてくれてることが伝わってきた。=she even looks out for a hopeless loner like me.
+
+クロエさんのおかげで少しだけだけど、=Thanks to her help, I feel like I'm starting
+
+ク\nラスに受け入れてもらえた。=to fit in with my class a bit better.
+
+クロエさんにはご家族がたくさんいるみたい。=I heard that Chloe has lots of brothers and sisters.
+
+確かに、=And today,
+
+今日のクロエさんは思わずお姉ちゃんと呼んじゃいそうだった！=it almost felt like she was a big sister to me as well!
+
+ちぇるーん。=Cheru⁓n...
+
+この挨拶を言えるようになれば=If I learn to use this greeting too,
+
+私もチエルさんみたいな=will I be able to become
+
+明るくて友達もたくさんいる、=a bubbly and popular girl
+
+私の理想の女性になれるのかな。=and have lots of friends just like her?
+
+でも=Still,
+
+この挨拶はまだ私には早いので、=I'm not ready to say it out loud,
+
+今日は書き取りだけしておこう。=so I'll just write it in here for today.
+
+ちぇるーんちぇるーんちぇるーん=Cheru⁓n cheru⁓n cheru⁓n!
+
+忘れてた忘れてた忘れてた！=I forgot, I forgot, I forgot!
+
+どうしよう特別講座！=I have to do a presentation!
+
+エルフの森から持ってきたマンドラゴラも逃げちゃったし、=But the Mandragora I brought from the Elven Forest ran away,
+
+何の準備もしてないよ！=and I haven't prepared a thing!
+
+……エルフの森が=I think the forest
+
+私を呼んでる気が……=is calling me home...
+
+いやダメダメ、=No, no, no,
+
+ミサト先生の期待を裏切るわけには！=I can't betray Miss Misato's trust in me!
+
+でも本当にどうしよう、=But really, what should I do?
+
+こうなったら=At this point,
+
+ぼっちライフをどう生き抜くかをまとめて=should I just put together an expert's guide
+
+発表してみようかな……？=on how to live without friends...?
+
+特別講座、=My presentation
+
+終了！=is over!
+
+結果は……=It went...
+
+成功、=well,
+
+だと思う。=I think?
+
+それもこれもすべては、=This is all thanks to the help
+
+手伝ってくれたあの人、=I was given by him,
+
+そして=and of course,
+
+なかよし部のみなさんのおかげだ。=the members of the Friendship Club!
+
+講座が終わった後、=After the presentation,
+
+たくさんの人に囲まれて怖かったけど、=I was suddenly surrounded by lots of people.
+
+でも私、=It was scary,
+
+いつもみたいに逃げたりしなかった！=but I didn't run away this time!
+
+私も少しだけ……=Maybe I'm actually...
+
+ほんのちょっとだけだけど、=becoming a braver person,
+
+成長……=even if
+
+できたのかな。=it's only just a little.
+
+聖テレサ女学院に何の違和感もなく溶け込めるなんて、=Fitting in at St. Theresa's like it's the most natural thing in the world...
+
+あの人はやっぱりすごい！=He really is so amazing!
+
+廊下を歩いてるとき、=When he walks down the hall,
+
+他の生徒はあの人を見て驚いた顔をするんだけど、=he gets some surprised looks from the other students,
+
+あの人はにこやかに挨拶するんです！=but he greets them all with a smile!
+
+そこできゃあ、=And even if that
+
+と言われても=makes them squeal,
+
+涼しい顔で手を振り返す！=he never falters for an instant!
+
+挨拶さえもできない私とは大違い！=Meanwhile, I can't even say a simple "Good day!"
+
+早く私も=I want to be
+
+あんなふうになりたいなぁ……=more like him someday...
+
+私が持ってきたマンドラゴラが大変なことに……=The Mandragora I brought to school went berserk!
+
+だけど、=But
+
+あの人となかよし部のみなさんが力を貸してくれたおかげで、=thanks to our Brigade's leader and the Friendship Club's help,
+
+大きな\n被害が出る前に食い止めることができた。=we managed to stop it before it caused too much harm.
+
+みなさんは=They told me
+
+下心があったなんて言ってたけど、=they did it all for selfish reasons,
+
+そんなことは関係ないと思う。=but I don't think that really matters.
+
+こうして一緒に戦うことができて、=I'm just so happy we were all able
+
+私は嬉しかった。=to fight together.
+
+なんだか……=As if we were...
+
+仲間、=comrades,
+
+になれたみたいで。=or something like that!
+
+今日は=My last day
+
+聖テレサ女学院に通う最終日=at St. Theresa's Academy for Girls...
+
+……だった。=is over.
+
+最初にミサト先生からお願いされたときは=When Miss Misato first told me I'd be coming,
+
+絶対ムリだと思ってた。=I thought it was a crazy idea.
+
+だけど今は名残惜しくて、=Yet somehow now \nI find myself
+
+こうして日記を書いている。=wishing it could have lasted longer.
+
+目を閉じると、=When I close my eyes,
+
+あの人や=I see his face,
+
+なかよし部のみなさん、=the Friendship Club's members,
+
+親切にしてくれたクラスメイトのみんなのことが思い浮かんでくる。=and all the classmates who were so kind to me during my academy days.
+
+聖テレサ女学院のみなさん、=To everyone at St. Theresa's Academy,
+
+本当に=thank you
+
+ありがとうございました！=from the bottom of my heart!
+
+// --- hatsune_quiz ---
+// (global_master.db_20230330)
+謎解き1=Riddle 1
+間違った組み合わせはどれでしょう=Which Relationship is Wrong?
+1.姉妹=1. Sisters
+2.双子=2. Twins
+3.先生と生徒=3. Teacher and student
+4.父と娘=4. Father and daughter
+武器や髪形など身体的特徴に注目してみよう。=Pay close attention to areas such as their weapons and hairstyles.
+
+謎解き2=Riddle 2
+探し物はなんでしょう=Whose Book Could It Be?
+1.ブックストア=1. Jun
+2.ブックカバー=2. Christina
+3.ワードブック=3. Matsuri
+4.スコアブック=4. Tomo
+キャラの名前に注目してみよう。=It seems like the numbers may relate to the characters' names...
+
+謎解き3=Riddle 3
+主人公が映っているのはどれでしょう=Where's the Protagonist Hiding?
+1.ミミとキョウカが誰かを見て驚いている=1. Someone has surprised Mimi and Kyouka.
+2.夏のリゾートでバーベキュー=2. A barbecue at a summer resort.
+3.トワイライトキャラバンの皆が談笑している=3. The members of Twilight Caravan chatting.
+4.クリスティーナと対峙しているのは・・・=4. Someone faces off against Christina.
+主人公の性格がよく表れている一枚。=The answer lies within the main character's personality.
+
+謎解き4=Riddle 4
+暗号を解読して人物を推理しよう=Who is the Mystery Owner?
+1.ルカ=1. Ruka
+2.ミフユ=2. Mifuyu
+3.レイ=3. Rei
+4.シズル=4. Shizuru
+バラバラになったものは整理してみよう。=Rearrange the pieces to reach the truth behind each point.
+
+// --- shiori_description ---
+// (global_master.db_20230330)
+サイドストーリーでは、特別なストーリーを楽しめます。\nイベントストーリーはイベントクエストを進めると解放されていきます。=In Side Stories, you can unlock special stories to enjoy.\nEach story will become available as you clear the corresponding quests.
+
+ミッションを達成すると解放できるキャラが登場します。\nミッションクリアを目指しましょう。=This event features an exclusive character to unlock\nby clearing a specific mission.\nPlease do your best to achieve the mission requirements.
+
+// --- shiori_stationary_mission_data ---
+ガルグを1体倒そう(NORMAL限定)=Defeat Garoog 1 time (NORMAL only)
+
+ガルグを1体倒そう(HARD限定)=Defeat Garoog 1 time (HARD only)
+
+ガルグを1体倒そう(VERY HARD限定)=Defeat Garoog 1 time (VERY HARD only)
+
+テンタパスを1体倒そう(HARD限定)=Defeat Tentapus 1 time (HARD only)
+
+島クジラを1体倒そう(HARD限定)=Defeat Island Whale 1 time (HARD only)
+
+リビングメイルを1体倒そう(NORMAL限定)=Defeat Living Mail 1 time (NORMAL only)
+
+リビングメイルを1体倒そう(HARD限定)=Defeat Living Mail 1 time (HARD only)
+
+ジャック・オー・プリンを1体倒そう(HARD限定)=Defeat Jack-o-Pudding 1 time (HARD only)
+
+オラムを1体倒そう(NORMAL限定)=Defeat Olam 1 time (NORMAL only)
+
+オラムを1体倒そう(HARD限定)=Defeat Olam 1 time (HARD only)
+
+フォギーを1体倒そう(HARD限定)=Defeat Foggy 1 time (HARD only)
+
+邪餅神ガミィを1体倒そう(HARD限定)=Defeat Mochifiend Gummy 1 time (HARD only)
+
+アグリーラブリーを1体倒そう(HARD限定)=Defeat Ugly Lovely 1 time (HARD only)
+
+嘆きの女神を1体倒そう(NORMAL限定)=Defeat Goddess of Woe 1 time (NORMAL only)
+
+嘆きの女神を1体倒そう(HARD限定)=Defeat Goddess of Woe 1 time (HARD only)
+
+コア・ギガースを1体倒そう(HARD限定)=Defeat Core Gigas 1 time (HARD only)
+
+雨神様を1体倒そう(HARD限定)=Defeat Great Rain God 1 time (HARD only)
+
+マジムンを1体倒そう(HARD限定)=Defeat Majimun 1 time (HARD only)
+
+オオドクマンドラゴラを1体倒そう(NORMAL限定)=Defeat Toxic Mandragora 1 time (NORMAL only)
+
+オオドクマンドラゴラを1体倒そう(HARD限定)=Defeat Toxic Mandragora 1 time (HARD only)
+
+ファントムバロンを1体倒そう(HARD限定)=Defeat Phantom Baron 1 time (HARD only)
+
+ドラゴンもどきを1体倒そう(NORMAL限定)=Defeat Pseudo-Dragon 1 time (NORMAL only)
+
+ドラゴンもどきを1体倒そう(HARD限定)=Defeat Pseudo-Dragon 1 time (HARD only)
+
+トナカイ・ヴェンデッタを1体倒そう(NORMAL限定)=Defeat Reindeer Vendetta 1 time (NORMAL only)
+
+トナカイ・ヴェンデッタを1体倒そう(HARD限定)=Defeat Reindeer Vendetta 1 time (HARD only)
+
+トナカイ・ヴェンデッタを1体倒そう(VERY HARD限定)=Defeat Reindeer Vendetta 1 time (VERY HARD only)
+
+山神様を1体倒そう(HARD限定)=Defeat Mountain God 1 time (HARD only)
+
+アンチビーストを1体倒そう (HARD限定)=Defeat Antibeast 1 time (HARD only)
+
+なかよしＸを1体倒そう (NORMAL限定)=Defeat Friendbot X 1 time (NORMAL only)
+
+なかよしＸを1体倒そう (HARD限定)=Defeat Friendbot X 1 time (HARD only)
+
+グレーターゴーレムを1体倒そう (NORMAL限定)=Defeat Greater Golem 1 time (NORMAL only)
+
+グレーターゴーレムを1体倒そう (HARD限定)=Defeat Greater Golem 1 time (HARD only)
+
+グレーターゴーレムを1体倒そう (VERY HARD限定)=Defeat Greater Golem 1 time (VERY HARD only)
+
+ミソラを1体倒そう (NORMAL限定)=Defeat Misora 1 time (NORMAL only)
+
+ミソラを1体倒そう (HARD限定)=Defeat Misora 1 time (HARD only)
+
+// (global_master.db_20230330)
+ジズを1体倒そう(NORMAL限定)=Defeat Ziz 1 time (NORMAL)
+
+ジズを1体倒そう(HARD限定)=Defeat Ziz 1 time (HARD)
+
+アルマを1体倒そう(NORMAL限定)=Defeat Alma 1 time (NORMAL)
+
+アルマを1体倒そう(HARD限定)=Defeat Alma 1 time (HARD)
+
+// --- seven_common_mission_data ---
+イベント前編クエスト N-1をクリアしよう=Clear Event Part 1 Quest N-1
+
+イベント前編クエスト N-2をクリアしよう=Clear Event Part 1 Quest N-2
+
+イベント前編クエスト N-3をクリアしよう=Clear Event Part 1 Quest N-3
+
+イベント前編クエスト N-4をクリアしよう=Clear Event Part 1 Quest N-4
+
+イベント前編クエスト N-5をクリアしよう=Clear Event Part 1 Quest N-5
+
+イベント前編クエスト N-6をクリアしよう=Clear Event Part 1 Quest N-6
+
+イベント前編クエスト N-7をクリアしよう=Clear Event Part 1 Quest N-7
+
+イベント前編クエスト N-8をクリアしよう=Clear Event Part 1 Quest N-8
+
+イベント前編クエスト N-9をクリアしよう=Clear Event Part 1 Quest N-9
+
+イベント前編クエスト N-10をクリアしよう=Clear Event Part 1 Quest N-10
+
+イベント後編クエスト N-1をクリアしよう=Clear Event Part 2 Quest N-1
+
+イベント後編クエスト N-2をクリアしよう=Clear Event Part 2 Quest N-2
+
+イベント後編クエスト N-3をクリアしよう=Clear Event Part 2 Quest N-3
+
+イベント後編クエスト N-4をクリアしよう=Clear Event Part 2 Quest N-4
+
+イベント後編クエスト N-5をクリアしよう=Clear Event Part 2 Quest N-5
+
+イベント後編クエスト N-6をクリアしよう=Clear Event Part 2 Quest N-6
+
+イベント後編クエスト N-7をクリアしよう=Clear Event Part 2 Quest N-7
+
+イベント後編クエスト N-8をクリアしよう=Clear Event Part 2 Quest N-8
+
+イベント後編クエスト N-9をクリアしよう=Clear Event Part 2 Quest N-9
+
+イベント後編クエスト N-10をクリアしよう=Clear Event Part 2 Quest N-10
+
+イベントクエスト N-1をクリアしよう=Clear Event Quest N-1
+
+イベントクエスト N-2をクリアしよう=Clear Event Quest N-2
+
+イベントクエスト N-3をクリアしよう=Clear Event Quest N-3
+
+イベントクエスト N-4をクリアしよう=Clear Event Quest N-4
+
+イベントクエスト N-5をクリアしよう=Clear Event Quest N-5
+
+イベントクエスト N-6をクリアしよう=Clear Event Quest N-6
+
+イベントクエスト N-7をクリアしよう=Clear Event Quest N-7
+
+イベントクエスト N-8をクリアしよう=Clear Event Quest N-8
+
+イベントクエスト N-9をクリアしよう=Clear Event Quest N-9
+
+イベントクエスト N-10をクリアしよう=Clear Event Quest N-10
+
+// --- sd_navi_comment ---
+// (global_master.db_20230330)
+様々なミニゲームをご用意してい\nますよ！\nどのミニゲームで遊びますか？=We've prepared a variety of minigames for you to play!\nWhich will you try first?
+
+楽しいミニゲームをご紹介！\nあなたはどのミニゲームで\n遊びますか？=Allow me to introduce some entertaining minigames!\nWhich game catches your interest the most?
+
+// --- hatsune_unlock_unit_condition.description_2 (template regex) ---
+// (global_master.db_20230330)
+// mimi:tr=417af80d1b2e98a9:46ca3310fb60b737
+r:"^\[3C404E]BOSS討伐（全難易度共通）で解放！\\n残り\[FFBB00,CE4F00]([0-9,]+)\[-]体\[-]$"=[3C404E]Unlock by defeating the boss on any difficulty!\n[FFBB00,CE4F00]$1[-] more times to go![-]
+
+// --- hatsune_unlock_unit_condition.top_description (template regex) ---
+// (global_master.db_20230330)
+// mimi:tr=99619ad150dbce24:8829a184eb0ae295
+r:"^BOSS討伐で解放！\\n残り([0-9,]+)体$"=Defeat the boss\n$1× more to unlock!
+
+// --- sd_navi_comment.description (template regex) ---
+// (global_master.db_20230330)
+// mimi:tr=4f44c5609c888aa5:b42c3e960725a20d
+r:"^こちらは([0-9,]+)ルピで\\n販売中！\\nぜひ購入して\\n遊んでくださいね！$"=This game is available for the low, low price of $1 rupies!\nI do hope you'll enjoy it!
