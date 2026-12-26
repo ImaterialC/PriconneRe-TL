@@ -1,4 +1,4 @@
-// [mimi:managed] category=Units unit_id=180401 tables=room_unit_comments,skill_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=180401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 ペコリーヌ（プリンセス）=Pecorine (Princess)
@@ -6,6 +6,12 @@
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】前衛で、攻防共に絶大な力を誇る腹ペコ王女。ＨＰが多い時は爆発的な攻撃力で、いかなる敵をも屠り、ＨＰが減ると自己回復能力を得て、鉄壁の護りを見せる。=[Physical] A perpetually peckish princess who excels in both offense and defense on the front lines. At high HP, she goes on the attack, crushing all that opposes her, and if her HP gets low, she shows incredible tenacity with plenty of self-healing.
+
+// --- unique_equipment_data.equipment_name ---
+ロイヤルプリンセスドレス=Rice Ball Time
+
+// --- unique_equipment_data.description ---
+プリンセスフォームにチェンジしたペコリーヌのドレス。プリンセスナイトの権能で『王家の装備』の特性が強化され、圧倒的な力を与える。=Pecorine's outfit after changing into Princess Form. The power of a Princess Knight resonates with her wishes and grants overwhelming power.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -52,3 +58,18 @@
 オニギリタイム=Rice Ball Time
 ロイヤルスピリット=Royal Spirit
 ロイヤルスピリット+=Royal Spirit+
+
+// --- skill_data.description ---
+自分の物理攻撃力を大アップする。自分のＨＰが高いほど攻撃力のアップ量が増加する。ＨＰが50%未満の場合、さらに自分に物理/魔法吸収バリアを展開する。=Greatly increases own Physical Attack. The increase scales with own HP. If HP is below 50%, also deploys a physical/magic absorbing barrier on self.
+前方範囲内の敵に物理中ダメージを与える。自分のＨＰが高いほど、ダメージが増加する。ＨＰが50%以上の場合、与えたダメージに応じて自分の物理攻撃力が増加し、そうでない場合、与えたダメージに応じて自分のＨＰを回復する。=Deals moderate physical damage to enemies in front.
+自分の物理攻撃力を特大アップし、継続ＨＰ回復状態を付与する。自分のＨＰが高いほど、攻撃力のアップ量が増加する。ＨＰが50%未満の場合、さらに自分に物理/魔法吸収バリアを展開する。=Ultimate Princess Strike
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_0a1dc60c2b12:6069f65b1f64e0b0
+r:"^敵単体に(\d+)の物理ダメージ騎士の加護付与中にＨＰが0になった場合、戦闘不能になる前に加護を消費してＨＰを(\d+)回復する$"=► Deals $1 P.DMG to 1 enemy.\n► If HP reaches 0 while Knight's Protection is active, consumes the protection and restores $2 HP before becoming unable to fight (12s).
+// mimi:sk=sk_aa6bf22f54f8:96d2d1923e0d3032
+r:"^自分の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=Cast time: 0.92s.\n► Increases own P.ATK by $1 (12s).\n► Deploys a physical and magic absorption barrier that absorbs $2 damage (12s).
+// mimi:sk=sk_d1960a4a77c3:e66d41c3d379da77
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＨＰを(\d+)回復$"=Cast time: 0.62s.\n► Deals $1 P.DMG to enemies in range (300 range).\n► Increases own P.ATK by $2 (12s).\n► Restores $3 own HP.
+// mimi:sk=sk_71abcc6b1b6e:49df72fb72c30be0
+r:"^自分の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物理魔法吸収バリアを展開する毎秒ＨＰを(\d+)回復する$"=Cast time: 0.46s.\n► Increases own P.ATK by $1 (12s).\n► Deploys a physical and magic absorption barrier that absorbs $2 damage (12s).\n► Restores $3 HP every second (12.5s).

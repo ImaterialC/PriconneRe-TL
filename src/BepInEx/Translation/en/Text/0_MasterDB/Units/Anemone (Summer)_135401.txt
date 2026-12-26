@@ -1,4 +1,34 @@
-// [mimi:managed] category=Units unit_id=135401 tables=unit_data
+// [mimi:managed] category=Units unit_id=135401 tables=skill_data,unique_equipment_data,unit_data
 
 // --- unit_data.unit_name ---
 アネモネ（サマー）=Anemone (Summer)
+
+// --- unique_equipment_data.equipment_name ---
+サマーガーデンスコップ=Summer Garden Shovel
+
+// --- unique_equipment_data.description ---
+アネモネに夏休みを経験させるためネフィ＝ネラが水着と揃えて贈ったスコップ。腰のホルダーに差していると短剣に間違われるらしい。=A shovel Nephi Nela gave Anemone,\nalong with a swimsuit, so she could\nexperience summer vacation.\nShe keeps it in a hip holster,\nwhere it's often mistaken for a dagger.
+
+// --- skill_data.name ---
+フルートフル・ブルーム=Fruitful Bloom
+バルーンクラップ=Balloon Clap
+サマーネクター=Summer Nectar
+バルーンクラップ+=Balloon Clap+
+トロピカルリーフ=Tropical Leaf
+トロピカルリーフ+=Tropical Leaf+
+
+// --- skill_data.description ---
+目の前の敵１キャラに対象の物理防御力が魔法防御力より低い場合、物理ダメージ扱いになる魔法特大ダメージを与え、魔法防御力を小ダウンさせる。味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせ、継続ＨＰ回復状態を付与する。=Deals massive Magic damage to 1 enemy in front (treated as Physical damage if their Physical Defense is lower than their Magic Defense) and slightly lowers their Magic Defense. Massively increases all allies' Magic Attack, greatly increases their Magic Critical, slightly increases their Magic Critical Damage, and grants them continuous HP recovery.
+目の前の敵１キャラの物理・魔法攻撃力を大ダウン、魔法防御力を小ダウンさせる。初回発動時、さらに目の前の敵１キャラの与える物理・魔法ダメージを小ダウンさせる。=Greatly lowers 1 enemy in front's Physical and Magic Attack and slightly lowers their Magic Defense. On its first activation, also slightly lowers the Physical and Magic damage dealt by 1 enemy in front.
+味方全体の物理・魔法防御力を小アップさせ、行動速度を大アップさせる。光属性の味方のＨＰとＴＰを小回復させる。初回発動時、光属性の味方の数に応じてＴＰの回復量が最大５倍まで増加する。=Slightly increases all allies' Physical and Magic Defense and greatly increases their action speed. Slightly restores the HP and TP of all Light allies. On its first activation, increases the amount of TP restored based on the number of Light allies, up to 5 times.
+目の前の敵１キャラの物理・魔法攻撃力を特大ダウン、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。初回発動時、さらに目の前の敵１キャラの与える物理・魔法ダメージを小ダウンさせる。=Massively lowers 1 enemy in front's Physical and Magic Attack, slightly lowers their Magic Defense, and slightly increases their critical damage taken. On its first activation, also slightly lowers the Physical and Magic damage dealt by 1 enemy in front.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e73ac9342942:6fde0c066f994339
+r:"^敵単体に(\d+)の低い側の防御力で防御する魔法ダメージ敵単体の魔法防御力を(\d+)ダウン味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ味方全体の魔法クリダメを3％アップ毎秒ＨＰを(\d+)回復する$"=► Deals $1 M.DMG to 1 enemy, defended against using whichever of their P.DEF or M.DEF is lower.\n► Lowers 1 enemy's M.DEF by $2 (18s).\n► Increases all allies' M.ATK by $3 (18s).\n► Increases all allies' M.CRIT by 100 (18s).\n► Increases all allies' M.CRIT DMG by 3% (18s).\n► Restores HP every second by $4 (18.5s).
+// mimi:sk=sk_febbefbabb93:504b4b2df0133d3d
+r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン初回発動時、敵単体の与える物理・魔法ダメージを5％ダウン$"=Cast time: 1.05s.\n► Lowers 1 enemy's P.ATK and M.ATK by $1 (12s).\n► Lowers 1 enemy's M.DEF by $2 (12s).\n► On first activation:\nReduces 1 enemy's P.DMG and M.DMG dealt by 5% (180s).
+// mimi:sk=sk_00509a912f79:2feb09cca032ca68
+r:"^味方全体の物理・魔法防御力を(\d+)アップ味方全体の行動速度100％アップ光属性の味方のＨＰを(\d+)回復光属性の味方のＴＰを100回復$"=Cast time: 1.05s.\n► Increases all allies' P.DEF and M.DEF by $1 (18s).\n► Increases all allies' action speed by 100% (18s).\n► Restores Light allies' HP by $2.\n► Restores Light allies' TP by 100.
+// mimi:sk=sk_583a8359f34b:f10bfb06f851cb60
+r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを3％アップ初回発動時、敵単体の与える物理・魔法ダメージを5％ダウン$"=Cast time: 1.05s.\n► Lowers 1 enemy's P.ATK and M.ATK by $1 (12s).\n► Lowers 1 enemy's M.DEF by $2 (12s).\n► Increases 1 enemy's critical damage taken by 3% (12s).\n► On first activation:\nReduces 1 enemy's P.DMG and M.DMG dealt by 5% (180s).

@@ -1,0 +1,15 @@
+// [mimi:managed] category=Units unit_id=170101 tables=skill_data
+
+// --- skill_data.name ---
+トリプルアタック=Triple Attack
+アウレア+=Aurea+
+剣聖の賦性=Sword Saint's Inheritance
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理中ダメージを与え、自分のＴＰを中回復する。これを３回行う。=Deals moderate physical damage to 1 enemy in front and moderately restores own TP. Does this 3 times.
+目の前の敵１キャラに物理特大ダメージを与える。自分以外の味方のＴＰを小回復させ、自分のＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。=Deals massive physical damage to 1 enemy in front. Slightly restores TP to allies except self and moderately restores own TP. On first activation, gains a state where each time an ally activates a Union Burst, grants 1 CHAIN to self (up to 5).
+目の前の敵１キャラに物理特大ダメージを与える。自分以外の味方のＴＰを中回復させ、自分の物理攻撃力、物理クリティカルを大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。=Deals massive physical damage to 1 enemy in front. Moderately restores TP to allies except self, greatly increases own Physical Attack and Physical Critical, slightly increases own physical critical damage, and moderately restores own TP. On first activation, gains a state where each time an ally activates a Union Burst, grants 1 CHAIN to self (up to 5).
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_80e43dd62062:6eb9c90a7a3d1fad
+r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを190回復敵単体に(\d+)の物理ダメージ自分のＴＰを190回復敵単体に(\d+)の物理ダメージ自分のＴＰを190回復$"=Cast time: 0.66s.\n► Deals $1 P.DMG to a single enemy\n► Restores 190 TP to self\n► Deals $2 P.DMG to a single enemy\n► Restores 190 TP to self\n► Deals $3 P.DMG to a single enemy\n► Restores 190 TP to self

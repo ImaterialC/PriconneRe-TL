@@ -1,4 +1,38 @@
-// [mimi:managed] category=Units unit_id=180101 tables=unit_data
+// [mimi:managed] category=Units unit_id=180101 tables=room_unit_comments,skill_data,unique_equipment_data,unit_data
 
 // --- unit_data.unit_name ---
 ヒヨリ（プリンセス）=Hiyori (Princess)
+
+// --- unit_data.comment ---
+【物理】前衛で炎翼を背に敵を粉砕する、陽気な元気娘。戦いが続く程に自身の攻撃能力を強めるスキルを操り、高めた力で放つ超爆の一撃は、あらゆる敵を塵と化す。=[Physical] A cheerful, energetic girl who smashes enemies from the front with fiery wings at her back. She wields skills that strengthen her attack power the longer the battle goes on, and her super-explosive strike with all that power turns any enemy to dust.
+
+// --- unique_equipment_data.equipment_name ---
+ワイルドプリンセスナックル=Wild Princess Knuckles
+
+// --- unique_equipment_data.description ---
+プリンセスフォームにチェンジしたヒヨリの手甲。プリンセスナイトの権能がヒヨリの勇気と呼応して、爆発的な攻撃力を生み出す。=Hiyori's gauntlets after changing into Princess Form. The power of a Princess Knight resonates with Hiyori's courage, creating explosive attack power.
+
+// --- room_unit_comments.description ---
+…あたし、強くなって\n騎士くんを守るよ！\nだから…これからも\n一緒にいていい？=...I want to get stronger and Kishi-kun...
+うにゃぁ…\nこの気持ちよさ…\n溶けちゃいそう…\nにゃぁ…=This is a great spot to rest my legs...
+か、かわいい～\nこれ、なでなで\nしていいんだよね…？\nよしよし…♪=It's adorable! I want to show Kishi-kun too!♪
+
+// --- skill_data.name ---
+ヒヨリブレイジングインパクト=Hiyori Blazing Impact
+トゥインクルブレイブ=Twinkle Brave
+バーニングサンライズ=Burning Sunrise
+トゥインクルブレイブ+=Twinkle Brave+
+バーニングソウル=Burning Soul
+バーニングソウル+=Burning Soul+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理特大ダメージを与え、物理防御力を小ダウンさせる。与えたダメージに応じて、物理防御力のダウン量が最大６倍まで増加する。=Deals massive physical damage to 1 enemy in front and slightly lowers their Physical Defense. The amount of Physical Defense lowered increases based on damage dealt, up to 6 times.
+自分の物理攻撃力を中アップ、物理クリティカルと物理クリティカルダメージを小アップする。=Moderately increases own Physical Attack, and slightly increases own Physical Critical and physical critical damage.
+自分の物理攻撃力を小アップし、目の前の敵１キャラに物理中ダメージを与える。=Slightly increases own Physical Attack and deals moderate physical damage to 1 enemy in front.
+自分の物理攻撃力と物理クリティカルを中アップ、物理クリティカルダメージを小アップ、ＴＰを小回復する。=Moderately increases own Physical Attack and Physical Critical, slightly increases own physical critical damage, and slightly restores own TP.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7f34ecd5b34f:14f71d01a8821123
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを25アップ自分の物理攻撃クリティカル時のダメージを5％アップ$"=Cast time: 0.6s.\n► Increases own P.ATK by $1 (180s)\n► Increases own P.CRIT by 25 (180s)\n► Increases own P.CRIT DMG by 5% (180s)
+// mimi:sk=sk_05a0978ce8b8:0fd66172393f3190
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを40アップ自分の物理攻撃クリティカル時のダメージを10％アップ自分のＴＰを100回復$"=Cast time: 0.6s.\n► Increases own P.ATK by $1 (180s)\n► Increases own P.CRIT by 40 (180s)\n► Increases own P.CRIT DMG by 10% (180s)\n► Restores 100 TP to self

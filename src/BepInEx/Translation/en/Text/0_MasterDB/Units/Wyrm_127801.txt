@@ -1,4 +1,80 @@
-// [mimi:managed] category=Units unit_id=127801 tables=unit_data
+// [mimi:managed] category=Units unit_id=127801 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
 ヴルム=Wyrm
+
+// --- unit_data.comment ---
+【魔法】後衛で、文句を言いつつ働く双子ドラゴンの妹。ダメージと魔法防御力ダウンを両立するスキルを持つが、目を離すと【サボりの誘惑】に負け、手を抜いてしまう。=[Magic] The younger of the twin dragons complains as she works from the rear guard. Her skills both deal damage and lower Magic Defense, but if no one's watching, she gives in to [Temptation to Slack Off] and shirks her duties.
+
+// --- unique_equipment_data.equipment_name ---
+ドラゴンメイドティーセット=Dragon Maid Tea Set
+
+// --- unique_equipment_data.description ---
+ヴルムが日頃用いているティーセット。給仕だけでなく、仕事中のフリもでき、厨房でクッキーを貰う言い訳にもなる。まさに万能。=The tea set Wyrm uses every day. Besides serving tea, it lets her pretend to be working and gives her an excuse to get cookies from the kitchen. Truly versatile.
+
+// --- unit_comments.description ---
+騎士さん、こんなとこ\nぶらついてて何か用事でも？\nあたしが案内しましょうか\n…サボりの口実にもなりますし=Kishi-san, got some business wandering around here? Want me to show you around? ...It'd be an excuse to slack off, too.
+この仕事は終わりっと…\n手伝ってもらって助かりました\n何かお礼しないとですね\nお茶でも一杯淹れますよ=Well, that's that job done... Thanks for helping me out. I ought to return the favor. How about a cup of tea?
+男のひとってドラゴンとか\n秘密兵器とかほんと好きですね\nふ、あたしも嫌いじゃないですよ\nそーゆーの理解あるほうなんで=Guys really do love dragons and secret weapons, huh? Heh, I don't mind them either. I'm pretty understanding about that stuff.
+騎士さん、このままこっちに\n居てくれたらいいんですけど\n仕事の手伝いも頼めますし\nそれに…見てて飽きないので=Kishi-san, it'd be nice if you stayed here... I could ask you to help with my work, and... you're never boring to watch.
+もし何もかも嫌になった…\nそんな日には声かけてください\n適当にどっか出かけましょう\nんで、怒られる時は一緒ですよ=If you ever have a day when you're sick of everything... give me a shout. We'll go somewhere, anywhere. And we'll get scolded together.
+こんな天気のいい日は\nゆっくりするに限りますってー\n騎士さんも休憩してきます？\nお菓子ならほらここに=On a nice day like this, there's nothing better than taking it easy~ Want to take a break too, Kishi-san? Look, I've got sweets right here.
+はーめんど…毎日掃除する\n意味なんてあるんですかね\nキレイに保つなら週一とかで\n十分だと思うんですけど…はぁ=Ugh, what a pain... Is there really any point in cleaning every day? Once a week should be plenty to keep things clean, I think... Sigh.
+お客さまにはこんな姿\n見せらんないですからね\nふ、騎士さんは特別ですよ\n身内みたいなもんなんで=I can't let our guests see me like this, you know. Heh, Kishi-san's special. You're practically family.
+今日も代わり映えのない\nサボるにはうってつけの日…\nって訳で、この幸せな時間を\n一緒に堪能しましょうか=Another uneventful day, perfect for slacking off... So, shall we enjoy this blissful time together?
+今日、誕生日なんですね\nおめでとうございます\n…なんですか、あたしだって\nお祝いくらい普通にしますって=It's your birthday today, huh? Happy birthday. ...What? Even I can wish someone a happy birthday, you know.
+誕生日おめです。プレゼント、\nこのクッキーでいいですか？\n…冗談ですよ。用意してます\nいつもお世話になってますから=Happy birthday. Would these cookies do for a present? ...Kidding. I've got something ready. You've always been good to me, after all.
+
+// --- room_unit_comments.description ---
+甘い匂いがしない…\nジオ・テオゴニアとは\n別の世界なんですね=There's no sweet smell here... It really is another world from Gio Teogonia.
+きちんともてなすには\n騎士さんの好みも\n覚えてかないと…=To serve Kishi-san properly, I've gotta learn what he likes, too...
+ご主人サマに\nご奉仕します～♪\n…キャラじゃないか\nやめやめ、恥ずかし…=At your service, Master~♪ ...Doesn't really suit me, does it? Forget it, forget it. How embarrassing...
+掃除めんど…\nん…このくらいで\nまー十分でしょ=Cleaning's a pain... Hmm, this much should be enough, right?
+そろそろ食事の\n用意もしなきゃ…\nあーやる事多い…=Time to get the meal ready, too... Ugh, there's so much to do...
+秘密の隠れ場所、\nまた姉さんにバレた…\n次のを探さないと=Sis found my secret hiding spot again... Gotta look for another one.
+知らない間に仕事が\n終わったり…しないか\nしてくれたらいいのに=Maybe my work could just get done while I'm not looking... No? Sure wish it would.
+居心地いいっすね…\n今日からここに\n住んでもいいですか=This place is comfy... Mind if I move in starting today?
+寝ても寝ても\n寝足りない…ふぁ…\nあー…眠たい…=No matter how much I sleep, it's never enough... Yaaawn... Ahh... I'm sleepy...
+騎士さんって\n働き者ですね\nそのままあたしの\n仕事も…いえなんでも=Kishi-san, you're such a hard worker. While you're at it, my work too... No, never mind.
+熱心に見てても\n尻尾は触らせて\nあげませんってば\n角？　角なら…まぁ=Even if you stare that hard, I won't let you touch my tail, you know. My horns? Well, those, maybe...
+あの、ちょっと姉さん\n怒らせちゃったんで\n匿ってくれません？=Um, I kinda made my sister mad. Could you hide me?
+アフタヌーンティーの\n準備は得意ですよ\nつまみ食いとか\n…つまみ食いとか=I'm good at getting afternoon tea ready. Like sneaking a taste... and sneaking another taste.
+羽と尻尾が格好いい？\n意外と邪魔ですよ\n仰向けで寝にくいし=My wings and tail look cool? They're surprisingly in the way, actually. It's hard to sleep on my back.
+よく休んでください\n布団は干しといたんで\n…姉さんが=Get plenty of rest. I aired out the bedding... Well, Sis did.
+ワークライフバランス\nっていい言葉ですね\nぜひライフ多めで=Work-life balance is a nice phrase. I'd definitely go heavy on the life part.
+ふー…\nこのままずーっと\nここに居たい…=Phew... I wanna stay here foreverrr...
+あんたも一緒に\nサボっちゃうか～\n…なんて=Wanna slack off with me? ...Just kidding.
+落ち着く匂い…\n騎士さんの好み\nなんですかね=Such a calming scent... Is this Kishi-san's favorite, I wonder?
+こういうとこの\n掃除って面倒だし…\n今度でいっか=Cleaning places like this is a pain... I can do it later, right?
+ご飯の前に\nこんな食べたら\n姉さんきっと怒るな…=If I eat this much before dinner, Sis is sure to get mad...
+食に関する本が\nやけに多い…\nお国柄ですかね=There sure are a lot of books about food... Is that a local thing?
+
+// --- skill_data.name ---
+支援要請：コード266=Support Request: Code 266
+めんどくさ…=What a Drag...
+休憩入りまーす=Taking a Break
+めんどくさ…+=What a Drag...+
+つまみ食いマイスター=Snack Meister
+つまみ食いマイスター+=Snack Meister+
+
+// --- skill_data.description ---
+目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を大ダウン、受けるクリティカルダメージを小アップさせる。=Deals massive magic damage to the enemy directly ahead, greatly lowers their Magic Defense, and slightly increases their damage taken from critical hits.
+【サボりの誘惑】が39個以下の場合、目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウンさせるが、自分に【サボりの誘惑】（上限60）を20個付与する。【サボりの誘惑】が40個以上の場合、目の前の敵１キャラに魔法中ダメージを与え、【サボりの誘惑】を10個消費する。ステータスアップ効果を受けるたびに、【サボりの誘惑】が１個解除される。=If [Temptation to Slack Off] has 39 stacks or fewer, deals large magic damage to the enemy directly ahead and slightly lowers their Magic Defense, but grants self 20 stacks of [Temptation to Slack Off] (max 60). If it has 40 stacks or more, deals medium magic damage to the enemy directly ahead and consumes 10 stacks of [Temptation to Slack Off]. Whenever receiving a stat boost, removes 1 stack of [Temptation to Slack Off].
+【サボりの誘惑】を５個消費し、自分のＴＰを中回復する。味方全体に物理無効バリアを展開する。=Consumes 5 stacks of [Temptation to Slack Off] and moderately restores own TP. Creates a physical barrier that nullifies damage for all allies.
+【サボりの誘惑】が39個以下の場合、目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせるが、自分に【サボりの誘惑】（上限60）を20個付与する。【サボりの誘惑】が40個以上の場合、目の前の敵１キャラに魔法中ダメージを与え、【サボりの誘惑】を10個消費する。ステータスアップ効果を受けるたびに、【サボりの誘惑】が１個解除される。=If [Temptation to Slack Off] has 39 stacks or fewer, deals massive magic damage to the enemy directly ahead, slightly lowers their Magic Defense, and slightly increases their damage taken from critical hits, but grants self 20 stacks of [Temptation to Slack Off] (max 60). If it has 40 stacks or more, deals medium magic damage to the enemy directly ahead and consumes 10 stacks of [Temptation to Slack Off]. Whenever receiving a stat boost, removes 1 stack of [Temptation to Slack Off].
+目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウンさせるが、自分に【サボりの誘惑】（上限60）を20個付与する。ステータスアップ効果を受けるたびに、【サボりの誘惑】が１個解除される。=Deals large magic damage to the enemy directly ahead and slightly lowers their Magic Defense, but grants self 20 stacks of [Temptation to Slack Off] (max 60). Whenever receiving a stat boost, removes 1 stack of [Temptation to Slack Off].
+目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせるが、自分に【サボりの誘惑】（上限60）を20個付与する。ステータスアップ効果を受けるたびに、【サボりの誘惑】が１個解除される。=Deals massive magic damage to the enemy directly ahead, slightly lowers their Magic Defense, and slightly increases their damage taken from critical hits, but grants self 20 stacks of [Temptation to Slack Off] (max 60). Whenever receiving a stat boost, removes 1 stack of [Temptation to Slack Off].
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_cf97def441b3:d11b0c57b50f57b9
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを12％アップ$"=► Deals $1 M.DMG to one enemy.\n► Lowers one enemy's M.DEF by $2 (18s).\n► Increases one enemy's damage taken from critical hits by 12% (18s).
+// mimi:sk=sk_6d27ab856482:a6644f7377430e11
+r:"^サボりの誘惑が39以下の場合敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分にサボりの誘惑を20付与するサボりの誘惑が40以上の場合敵単体に(\d+)の魔法ダメージサボりの誘惑を10消費する$"=Cast time: 1.05s.\nIf [Temptation to Slack Off] has 39 stacks or fewer:\n► Deals $1 M.DMG to one enemy.\n► Lowers one enemy's M.DEF by $2 (12s).\n► Grants self 20 stacks of [Temptation to Slack Off].\n\nIf [Temptation to Slack Off] has 40 stacks or more:\n► Deals $3 M.DMG to one enemy.\n► Consumes 10 stacks of [Temptation to Slack Off].
+// mimi:sk=sk_3fb3ff7c2794:868f454b56bc1045
+r:"^サボりの誘惑を５つ消費する自分のＴＰを250回復(\d+)ダメージ分の物理無効バリアを展開する$"=Cast time: 1.05s.\n► Consumes 5 stacks of [Temptation to Slack Off].\n► Restores 250 TP to self.\n► Creates a physical barrier that nullifies $1 damage (18s).
+// mimi:sk=sk_e724e665e9c1:56c217e3f665ca7e
+r:"^サボりの誘惑が39以下の場合敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを3％アップ自分にサボりの誘惑を20付与するサボりの誘惑が40以上の場合敵単体に(\d+)の魔法ダメージサボりの誘惑を10消費する$"=Cast time: 1.05s.\nIf [Temptation to Slack Off] has 39 stacks or fewer:\n► Deals $1 M.DMG to one enemy.\n► Lowers one enemy's M.DEF by $2 (12s).\n► Increases one enemy's damage taken from critical hits by 3% (12s).\n► Grants self 20 stacks of [Temptation to Slack Off].\n\nIf [Temptation to Slack Off] has 40 stacks or more:\n► Deals $3 M.DMG to one enemy.\n► Consumes 10 stacks of [Temptation to Slack Off].
+// mimi:sk=sk_abc784ce3b5e:4e3e5c91256d288b
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン自分にサボりの誘惑を20付与する$"=Cast time: 1.05s.\n► Deals $1 M.DMG to one enemy.\n► Lowers one enemy's M.DEF by $2 (12s).\n► Grants self 20 stacks of [Temptation to Slack Off].
+// mimi:sk=sk_78b4ec171269:9b3dca66b3ba5e66
+r:"^敵単体に(\d+)の魔法ダメージ敵単体の魔法防御力を(\d+)ダウン敵単体の被クリダメを3％アップ自分にサボりの誘惑を20付与する$"=Cast time: 1.05s.\n► Deals $1 M.DMG to one enemy.\n► Lowers one enemy's M.DEF by $2 (12s).\n► Increases one enemy's damage taken from critical hits by 3% (12s).\n► Grants self 20 stacks of [Temptation to Slack Off].

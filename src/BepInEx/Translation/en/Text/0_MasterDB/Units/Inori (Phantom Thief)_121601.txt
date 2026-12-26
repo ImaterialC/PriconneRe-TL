@@ -1,4 +1,45 @@
-// [mimi:managed] category=Units unit_id=121601 tables=unit_data
+// [mimi:managed] category=Units unit_id=121601 tables=room_unit_comments,skill_data,unique_equipment_data,unit_data
 
 // --- unit_data.unit_name ---
 イノリ（怪盗）=Inori (Phantom Thief)
+
+// --- unique_equipment_data.equipment_name ---
+インビジブルドラゴン=Invisible Dragon
+
+// --- unique_equipment_data.description ---
+潜入工作を行うイノリのためホマレが用意した特殊なスーツ。気配遮断の魔法がかけられており相手の意識外から必殺の不意打ちが放てる。=A special suit prepared by Homare for Inori's infiltration missions. Enchanted to conceal her presence, it lets her launch a deadly surprise attack from outside her opponent's awareness.
+
+// --- room_unit_comments.description ---
+この大怪盗さまに\n盗めないものなんて\nないです！　たぶん！=Nothing's beyond this great Phantom Thief's skills! Probably!
+お兄さんはアレですよ\n大怪盗イノリさまの\n相棒みたいなものです=You're kind of like the partner of this great Phantom Thief, Inori-sama.
+あたしにふさわしい\nビッグなお宝は\nどこにあるですかね～=I wonder where I can find some big treasure worthy of me~
+何事も用心深さが\n大切ですよ。ビ…\nビビりじゃないです！=Being cautious is important, okay? I-I'm not a scaredy-cat!
+お兄さんと話してると\n時間が速いような…？\nこの時間泥棒！=When I'm talking with you, Onii-san, time seems to fly...? You little time thief!
+ちょうどよかった！\nいい話があるんです\n一口乗りませんか？=Perfect timing! I've got a good deal for you. Wanna get in on it?
+ぬ、盗み聞き？\nしてないですよっ？\nぴゅーぴゅーぴゅー=E-eavesdropping? I wasn't doing that, okay? Phew, phew, phew.
+情報が欲しければ\nお菓子と交換ですよ\nさぁ、交換交換っ♪=If you want information, trade me some snacks. Come on, trade, trade~♪
+しーっ！\n今、尾行中なんです\n話はあとで…=Shh! I'm tailing someone right now. I'll talk to you later...
+
+// --- skill_data.name ---
+ドラゴンズファントム=Dragon's Phantom
+シャドウファング=Shadow Fang
+ドラゴンズミスト=Dragon's Mist
+シャドウファング+=Shadow Fang+
+いただくですよ！=At the start of battle, moderately increases own Physical Attack.
+いただくですよ！+=At the start of battle, greatly increases own Physical Attack.
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理大ダメージを与える。自分が隠密状態の場合、自分の物理クリティカルダメージを中アップし、ダメージが増加し、１ヒットは必ずクリティカルし、クリティカルダメージは４倍になる。=Deals massive physical damage to 1 enemy in front. While own stealth is active, moderately increases own P.CRIT DMG, increases damage dealt, guarantees 1 hit will be a critical hit, and makes critical damage 4 times greater.
+目の前の敵１キャラに物理中ダメージを与える。自分が隠密状態の場合、自分のＴＰを小回復し、ダメージが増加し、必ずクリティカルし、クリティカルダメージは４倍になる。=Deals medium physical damage to 1 enemy in front. While own stealth is active, slightly restores own TP, increases damage dealt, guarantees a critical hit, and makes critical damage 4 times greater.
+【隠密】自分を隠密状態にし、行動速度を大アップ、物理攻撃力を特大アップ、ＴＰを大回復する。=[Stealth] Enters a stealth state, greatly increases own action speed, massively increases own Physical Attack, and greatly restores own TP.
+目の前の敵１キャラに物理中ダメージを与える。自分が隠密状態の場合、自分のＴＰを中回復し、ダメージが増加し、さらに追加で物理小ダメージを与える。このスキルのダメージは必ずクリティカルし、クリティカルダメージは４倍になる。=Deals medium physical damage to 1 enemy in front. While own stealth is active, moderately restores own TP, increases damage dealt, and additionally deals slight physical damage. This skill's damage is guaranteed to be critical, and its critical damage is 4 times greater.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_96b9a9548b87:30ad5cdcc9638cef
+r:"^敵単体に(\d+)の物理ダメージ自分が隠密状態の時、敵単体に(\d+)の物理ダメージ自分が隠密状態の時、自分の物理攻撃クリティカル時のダメージを30％アップ$"=► Deals $1 P.DMG to 1 enemy.\n► If own stealth is active: Deals $2 P.DMG to 1 enemy.\n► If own stealth is active: Increases own P.CRIT DMG by 30% (18s).
+// mimi:sk=sk_44e1ba283867:05acd29133795212
+r:"^敵単体に(\d+)の物理ダメージ自分が隠密状態の時、敵単体に(\d+)の物理ダメージ自分が隠密状態の時、自分のＴＰを80回復$"=Cast time: 0.465s.\n► Deals $1 P.DMG to 1 enemy.\n► If own stealth is active: Deals $2 P.DMG to 1 enemy.\n► If own stealth is active: Restores 80 TP to self.
+// mimi:sk=sk_25d092cead07:cbb745b73d892c51
+r:"^自分を隠密状態にする自分の行動速度100％アップ自分の物理攻撃力を(\d+)アップ自分のＴＰを350回復$"=Cast time: 0.465s.\n► Enters a stealth state (19s).\n► Increases own action speed by 100% (18s).\n► Increases own P.ATK by $1 (18s).\n► Restores 350 TP to self.
+// mimi:sk=sk_a47b5cf4800f:932f4595a4ae3b95
+r:"^敵単体に(\d+)の物理ダメージ自分が隠密状態の時、敵単体に(\d+)の物理ダメージ自分が隠密状態の時、敵単体に(\d+)の物理ダメージ自分が隠密状態の時、自分のＴＰを150回復$"=Cast time: 0.465s.\n► Deals $1 P.DMG to 1 enemy.\n► If own stealth is active: Deals $2 P.DMG to 1 enemy.\n► If own stealth is active: Deals $3 P.DMG to 1 enemy.\n► If own stealth is active: Restores 150 TP to self.

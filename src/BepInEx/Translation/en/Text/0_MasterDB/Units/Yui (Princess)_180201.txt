@@ -1,4 +1,38 @@
-// [mimi:managed] category=Units unit_id=180201 tables=unit_data
+// [mimi:managed] category=Units unit_id=180201 tables=room_unit_comments,skill_data,unique_equipment_data,unit_data
 
 // --- unit_data.unit_name ---
 ユイ（プリンセス）=Yui (Princess)
+
+// --- unit_data.comment ---
+【魔法】後衛から極大魔法で敵を滅する願いの魔法士。ＴＰを回復しつつ攻撃力を累積アップする補助スキルで自身の力を高め、強力な範囲攻撃を放ち敵を一掃する。=[Magic] A wishful mage who annihilates enemies with extreme magic from the back line. She builds her strength with support skills that restore TP and stack Attack boosts, then unleashes powerful area attacks to sweep away enemies.
+
+// --- unique_equipment_data.equipment_name ---
+ウィッシュプリンセスローブ=Wish Princess Robe
+
+// --- unique_equipment_data.description ---
+プリンセスフォームにチェンジしたユイのローブ。プリンセスナイトの権能とユイの想いが呼応して、比類なき魔力を生み出す。=Yui's robe after changing into Princess Form. The power of a Princess Knight resonates with Yui's feelings, creating unrivaled magic power.
+
+// --- room_unit_comments.description ---
+かわいい…騎士クンと\nシェフィちゃんにも\nプレゼントしたいな=It's cute... I want to give one to Kishi-kun and Sheffy-chan too.
+
+// --- skill_data.name ---
+ディバインレイン=Divine Rain
+トゥインクルブースト=Twinkle Boost
+レイディアントショット=Radiant Shot
+トゥインクルブースト+=Twinkle Boost+
+ディアレストメモリー=Dearest Memory
+ディアレストメモリー+=Dearest Memory+
+
+// --- skill_data.description ---
+敵全体に魔法大ダメージを与える。=Deals major magic damage to all enemies.
+自分のＴＰを中回復、魔法攻撃力と魔法クリティカルと魔法クリティカルダメージを小アップする。=Moderately restores own TP, and slightly increases own Magic Attack, Magic Critical, and magic critical damage.
+前から２番目の敵を中心とした範囲内の敵に魔法中ダメージを与え、魔法攻撃を行う味方の魔法攻撃力を小アップさせる。=Deals moderate magic damage to enemies in range centered on the 2nd enemy from the front, and slightly increases Magic Attack of allies who use magic attacks.
+自分のＴＰを中回復、魔法攻撃力と魔法クリティカルと魔法クリティカルダメージを小アップする。発動するたびに、最大５回まで魔法攻撃力と魔法クリティカルダメージのアップ量が増加する。=Moderately restores own TP, and slightly increases own Magic Attack, Magic Critical, and magic critical damage. Each activation increases the amount of Magic Attack and magic critical damage boosted, up to 5 times.
+自分のＴＰを中回復、魔法攻撃力を中アップ、魔法クリティカルと魔法クリティカルダメージを小アップする。=Moderately restores own TP, moderately increases own Magic Attack, and slightly increases own Magic Critical and magic critical damage.
+自分のＴＰを中回復、魔法攻撃力を中アップ、魔法クリティカルと魔法クリティカルダメージを小アップする。発動するたびに、最大５回まで魔法攻撃力と魔法クリティカルダメージのアップ量が増加する。=Moderately restores own TP, moderately increases own Magic Attack, and slightly increases own Magic Critical and magic critical damage. Each activation increases the amount of Magic Attack and magic critical damage boosted, up to 5 times.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fb16d58d704b:ef468b2691590d22
+r:"^自分のＴＰを(\d+)回復自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを25アップ自分の魔法攻撃クリティカル時のダメージを5％アップ$"=Cast time: 0.59s.\n► Restores $1 TP to self\n► Increases own M.ATK by $2 (180s)\n► Increases own M.CRIT by 25 (180s)\n► Increases own M.CRIT DMG by 5% (180s)
+// mimi:sk=sk_158cb4fd3a60:2e599f93203be734
+r:"^範囲内の敵に(\d+)の魔法ダメージ対象の味方の魔法攻撃力を(\d+)アップ$"=Cast time: 0.59s.\n► Deals $1 M.DMG to enemies in range (400 range)\n► Increases M.ATK of the target ally by $2 (180s)

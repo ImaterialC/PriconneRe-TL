@@ -1,4 +1,31 @@
-// [mimi:managed] category=Units unit_id=135301 tables=unit_data
+// [mimi:managed] category=Units unit_id=135301 tables=skill_data,unique_equipment_data,unit_data
 
 // --- unit_data.unit_name ---
 クリア（サマー）=Quria (Summer)
+
+// --- unique_equipment_data.equipment_name ---
+ぴゅーっと♪ペンギンガン=Pew-pew♪ Penguin Gun
+
+// --- skill_data.name ---
+プルメリア☆スプラッシュ=Plumeria☆ Splash
+水やりショット=Watering Shot
+夏バテ防止です=Preventing Summer Fatigue
+水やりショット+=Watering Shot+
+水浴びしませんか？=Would You Like to Go for a Swim?
+水浴びしませんか？+=Would You Like to Go for a Swim?+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理特大ダメージを与え、物理防御力を小ダウンさせる。さらに追加で物理特大ダメージを与え、受けるクリティカルダメージを小アップさせ、味方全体に魔法無効バリアを展開する。味方の数に応じて、効果量が変化する。=Deals massive Physical damage to 1 enemy in front and slightly lowers their Physical Defense. Then deals massive Physical damage, slightly increases the critical damage they take, and grants all allies a Magic damage nullifying barrier. Effect strength varies based on the number of allies.
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。さらに追加で物理中ダメージを与え、味方全体の魔法防御力を小アップさせる。味方の数に応じて、効果量が変化する。=Deals heavy Physical damage to 1 enemy in front and slightly lowers their Physical Defense. Then deals medium Physical damage and slightly increases all allies' Magic Defense. Effect strength varies based on the number of allies.
+味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせ、最も前の味方に【プルメリアのお守り】（上限２）を２個付与し、自分のＴＰを中回復する。【プルメリアのお守り】付与中に１回ダメージを受けると【プルメリアのお守り】を１個消費してダメージを無効化し、同時に敵に物理中ダメージを与える。味方の数に応じて、物理攻撃力と物理クリティカルのアップ量とダメージとＴＰの回復量が変化する。=Massively increases all allies' Physical Attack, greatly increases their Physical Critical, grants the foremost ally 2 [Plumeria's Charms] (max 2), and moderately restores own TP. When an ally with [Plumeria's Charm] takes damage once, consumes 1 [Plumeria's Charm] to nullify that damage and simultaneously deals medium Physical damage to the enemy. The increases to Physical Attack and Physical Critical, the damage dealt, and the amount of TP restored vary based on the number of allies.
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。さらに追加で物理大ダメージを与え、味方全体の物理攻撃力を大アップ、魔法防御力を小アップさせる。味方の数に応じて、効果量が変化する。=Deals heavy Physical damage to 1 enemy in front and slightly lowers their Physical Defense. Then deals heavy Physical damage, greatly increases all allies' Physical Attack, and slightly increases their Magic Defense. Effect strength varies based on the number of allies.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b5ab3547c443:d4270965875966c8
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ敵単体の被クリダメを6％アップ(\d+)ダメージ分の魔法無効バリアを展開する$"=► Deals $1 P.DMG to 1 enemy.\n► Lowers 1 enemy's P.DEF by $2 (18s).\n► Deals $3 P.DMG to 1 enemy.\n► Increases 1 enemy's critical damage taken by 6% (18s).\n► Grants a barrier that nullifies $4 M.DMG (18s).
+// mimi:sk=sk_8a0933b4f8ce:47f8ced9545f8740
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 1.05s.\n► Deals $1 P.DMG to 1 enemy.\n► Lowers 1 enemy's P.DEF by $2 (12s).\n► Deals $3 P.DMG to 1 enemy.\n► Increases all allies' M.DEF by $4 (12s).
+// mimi:sk=sk_83c9c81552b0:a26897104d558eb5
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方単体に攻撃してきた敵に(\d+)の物理ダメージを与えて消失するプルメリアのお守りを最大２個まで付与する自分のＴＰを250回復$"=Cast time: 1.05s.\n► Increases all allies' P.ATK by $1 (12s).\n► Increases all allies' P.CRIT by 100 (12s).\n► Grants 1 ally up to 2 Plumeria's Charms, which disappear after dealing $2 P.DMG to an enemy that attacks them.\n► Restores own TP by 250.
+// mimi:sk=sk_6bd4c68000db:e68965a8f956a4fa
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に(\d+)の物理ダメージ味方全体の物理攻撃力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 1.05s.\n► Deals $1 P.DMG to 1 enemy.\n► Lowers 1 enemy's P.DEF by $2 (12s).\n► Deals $3 P.DMG to 1 enemy.\n► Increases all allies' P.ATK by $4 (12s).\n► Increases all allies' M.DEF by $5 (12s).

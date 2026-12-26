@@ -1,4 +1,29 @@
-// [mimi:managed] category=Units unit_id=135801 tables=unit_data
+// [mimi:managed] category=Units unit_id=135801 tables=skill_data,unique_equipment_data,unit_data
 
 // --- unit_data.unit_name ---
 ユキノ=Yukino
+
+// --- unique_equipment_data.description ---
+ユキノが生前の母から贈られた、特注の三味線。凍りつくような音色の底から、恋に生きる雪女の熱く滾った情念がほとばしる。=A custom-made shamisen Yukino received\nfrom her mother while she was alive.\nFrom beneath its freezing tone bursts forth\nthe fiery, passionate feelings of a snow woman\nwho lives for love.
+
+// --- skill_data.name ---
+すくたれ・霜枯=Sukutare: Frost Wither
+すくたれ・霜枯+=Sukutare: Frost Wither+
+幽天・月冴え=Nether Sky: Moonlit Clarity
+幽天・月冴え+=Nether Sky: Moonlit Clarity+
+
+// --- skill_data.description ---
+前方の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。最も魔法防御力が低い敵が次の状態の場合、さらに効果が発動する。【魔法防御力ダウン状態】その敵の受けるクリティカルダメージを小アップさせる。【ＴＰ上昇ダウン状態】その敵に魔法特大ダメージを与え、受ける魔法ダメージを小アップさせる。このＵＢは発動するたびに、最大３回までダメージが増加する。=Deals heavy Magic damage to enemies ahead and slightly lowers their Magic Defense. If the enemy with the lowest Magic Defense has the following status, an additional effect activates. [Magic Defense Down] Slightly increases that enemy's critical damage taken. [TP Gain Down] Deals massive Magic damage to that enemy and slightly increases the Magic damage they take. Each time this Union Burst activates, its damage increases, up to 3 times.
+前方の敵に魔法中ダメージを与え、魔法防御力を小ダウンさせる。発動時既に最も魔法防御力が低い敵が次の状態だった場合、さらに効果が発動する。【魔法防御力ダウン状態】その敵の魔法攻撃力を大ダウンさせる。【魔法攻撃力ダウン状態】その敵に魔法大ダメージを与え、ＴＰ上昇を小ダウンさせ、味方全体のＨＰを小回復させる。=Deals medium Magic damage to enemies ahead and slightly lowers their Magic Defense. If the enemy with the lowest Magic Defense already has the following status when this activates, an additional effect activates. [Magic Defense Down] Massively lowers that enemy's Magic Attack. [Magic Attack Down] Deals heavy Magic damage to that enemy, slightly lowers their TP Gain, and slightly restores all allies' HP.
+味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせ、敵全体の行動速度を大ダウン、移動速度を小ダウンさせる。最も魔法防御力が低い敵がＴＰ上昇ダウン状態だった場合、さらに敵全体に魔法大ダメージを与え、ＴＰを中ダウンさせる。=Massively increases all allies' Magic Attack, greatly increases their Magic Critical, slightly increases their Magic Critical Damage, greatly lowers all enemies' action speed, and slightly lowers their movement speed. If the enemy with the lowest Magic Defense has TP Gain Down, additionally deals heavy Magic damage to all enemies and moderately lowers their TP.
+前方の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。発動時既に最も魔法防御力が低い敵が次の状態だった場合、さらに効果が発動する。【魔法防御力ダウン状態】その敵の魔法攻撃力を特大ダウンさせる。【魔法攻撃力ダウン状態】追加でその敵に魔法大ダメージを与え、ＴＰ上昇を小ダウンさせ、味方全体のＨＰを小回復させる。【ＴＰ上昇ダウン状態】その敵の受けるクリティカルダメージを小アップさせる。=Deals heavy Magic damage to enemies ahead and slightly lowers their Magic Defense. If the enemy with the lowest Magic Defense already has the following status when this activates, an additional effect activates. [Magic Defense Down] Massively lowers that enemy's Magic Attack. [Magic Attack Down] Additionally deals heavy Magic damage to that enemy, slightly lowers their TP Gain, and slightly restores all allies' HP. [TP Gain Down] Slightly increases that enemy's critical damage taken.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_fc1231112604:baca0b62d49ec270
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン対象の敵が魔法攻撃力ダウン状態の場合、敵単体の被クリダメを6％アップ対象の敵がＴＰ上昇ダウン状態の場合、以下の効果が発動する敵単体に(\d+)の魔法ダメージ敵単体の受ける魔法ダメージを3％アップ$"=► Deals $1 M.DMG to enemies in range.\n► Lowers enemies in range's M.DEF by $2 (18s).\n► If the target enemy has Magic Attack Down, increases their critical damage taken by 6% (18s).\n\nIf the target enemy has TP Gain Down:\n► Deals $3 M.DMG to 1 enemy.\n► Increases 1 enemy's M.DMG taken by 3% (18s).
+// mimi:sk=sk_a591ac648c27:343d8e997fa0d257
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン対象の敵が魔法防御力ダウン状態の場合、敵単体の魔法攻撃力を(\d+)ダウン対象の敵が魔法攻撃力ダウン状態の場合、以下の効果が発動する敵単体に(\d+)の魔法ダメージ敵単体のＴＰ上昇を10ダウン味方全体のＨＰを(\d+)回復$"=Cast time: 1.05s.\n► Deals $1 M.DMG to enemies in range.\n► Lowers enemies in range's M.DEF by $2 (12s).\n► If the target enemy has Magic Defense Down, lowers 1 enemy's M.ATK by $3 (12s).\n\nIf the target enemy has Magic Attack Down:\n► Deals $4 M.DMG to 1 enemy.\n► Lowers 1 enemy's TP Gain by 10 (12s).\n► Restores all allies' HP by $5.
+// mimi:sk=sk_d0a1f3acce2b:b9cdc9142588bc6e
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを120アップ味方全体の魔法クリダメを8％アップ敵全体の行動速度50％ダウン敵全体の移動速度を一定時間低下させる対象の敵がＴＰ上昇ダウン状態の場合、以下の効果が発動する敵全体に(\d+)の魔法ダメージ敵全体のＴＰを150失わせる$"=Cast time: 1.05s.\n► Increases all allies' M.ATK by $1 (18s).\n► Increases all allies' M.CRIT by 120 (18s).\n► Increases all allies' M.CRIT DMG by 8% (18s).\n► Lowers all enemies' action speed by 50% (18s).\n► Lowers all enemies' movement speed for a set time (18s).\n\nIf the target enemy has TP Gain Down:\n► Deals $2 M.DMG to all enemies.\n► Reduces all enemies' TP by 150.
+// mimi:sk=sk_ac3eef302a78:79d3a0d88fd2d022
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン対象の敵が魔法防御力ダウン状態の場合、敵単体の魔法攻撃力を(\d+)ダウン対象の敵が魔法攻撃力ダウン状態の場合、以下の効果が発動する敵単体に(\d+)の魔法ダメージ敵単体のＴＰ上昇を10ダウン味方全体のＨＰを(\d+)回復対象の敵がＴＰ上昇ダウン状態の場合、敵単体の被クリダメを4％アップ$"=Cast time: 1.05s.\n► Deals $1 M.DMG to enemies in range.\n► Lowers enemies in range's M.DEF by $2 (12s).\n► If the target enemy has Magic Defense Down, lowers 1 enemy's M.ATK by $3 (12s).\n\nIf the target enemy has Magic Attack Down:\n► Deals $4 M.DMG to 1 enemy.\n► Lowers 1 enemy's TP Gain by 10 (12s).\n► Restores all allies' HP by $5.\n► If the target enemy has TP Gain Down, increases their critical damage taken by 4% (12s).

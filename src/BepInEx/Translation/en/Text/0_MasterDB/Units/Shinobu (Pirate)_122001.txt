@@ -1,4 +1,36 @@
-// [mimi:managed] category=Units unit_id=122001 tables=unit_data
+// [mimi:managed] category=Units unit_id=122001 tables=skill_data,unique_equipment_data,unit_data
 
 // --- unit_data.unit_name ---
 シノブ（パイレーツ）=Shinobu (Pirate)
+
+// --- unique_equipment_data.equipment_name ---
+霊錨斧グリムアンカー=Spirit Anchor Axe Grim Anchor
+
+// --- unique_equipment_data.description ---
+アンナが用意した海上戦闘用の衣装にあわせドクロ親父が選んだ大斧。ドクロ親父に似た装飾が魔力を高め錨を使ったダウジングも可能。=A great axe chosen by Skull Father to match the outfit Anna prepared for battle at sea. Decorations resembling Skull Father enhance its magic power, and the anchor can even be used for dowsing.
+
+// --- skill_data.name ---
+ソウルリベレーション=Soul Liberation
+ソウルバインド=Soul Bind
+ボイドスラッシュ=Void Slash
+ソウルバインド+=Soul Bind+
+アストラルシール=Astral Seal
+海星の小夜歌=Sea Star's Evening Song
+海星の小夜歌+=Sea Star's Evening Song+
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を大ダウンさせる。対象に【霊錨の刻印】付与中の場合、【霊錨の刻印】の数に応じて最大８個分までダメージを増加させ、【霊錨の刻印】を８個消費する。=Deals massive physical damage to 1 enemy in front and greatly decreases their Physical Defense. If the target has [Spirit Anchor Mark], increases damage based on the number of marks, up to 8, and consumes 8 marks.
+目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせ、【霊錨の刻印】を２個付与する。=Deals medium physical damage to 1 enemy in front, slightly decreases their Physical Defense, and applies 2 [Spirit Anchor Mark] to them.
+目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を小アップ、ＴＰを小回復する。対象に【霊錨の刻印】付与中の場合、【霊錨の刻印】の数に応じて最大３個分まで物理攻撃力のアップ量とＴＰの回復量を増加させ、【霊錨の刻印】を３個消費する。=Deals medium physical damage to 1 enemy in front, slightly increases own Physical Attack, and slightly restores own TP. If the target has [Spirit Anchor Mark], increases the Physical Attack boost and TP restored based on the number of marks, up to 3, and consumes 3 marks.
+目の前の敵１キャラに物理大ダメージを与え、物理防御力を中ダウンさせ、【霊錨の刻印】を２個付与する。自分の物理攻撃力を小アップ、物理クリティカルを中アップする。=Deals large physical damage to 1 enemy in front, moderately decreases their Physical Defense, and applies 2 [Spirit Anchor Mark] to them. Slightly increases own Physical Attack and moderately increases own Physical Critical.
+自分の攻撃が敵に当たるたびに、敵に【霊錨の刻印】（上限15）を１個付与する状態になる。=Enters a state in which each of her attacks that hits an enemy applies 1 [Spirit Anchor Mark] to them (max 15).
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_c3da69b7ca2f:9987ab5c4742216a
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン霊錨の刻印を８つ消費する$"=► Deals $1 P.DMG to 1 enemy.\n► Reduces 1 enemy's P.DEF by $2 (18s).\n► Consumes 8 Spirit Anchor Marks.
+// mimi:sk=sk_1cf290b3dc99:09e2d189377950a7
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン霊錨の刻印を追加で２つ付与する$"=Cast time: 0.525s.\n► Deals $1 P.DMG to 1 enemy.\n► Reduces 1 enemy's P.DEF by $2 (12s).\n► Applies 2 additional Spirit Anchor Marks.
+// mimi:sk=sk_314c50f8eb93:5b5bf2c0c1d47014
+r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを75回復自分の物理攻撃力を(\d+)アップ霊錨の刻印を３つ消費する$"=Cast time: 0.525s.\n► Deals $1 P.DMG to 1 enemy.\n► Restores 75 TP to self.\n► Increases own P.ATK by $2 (180s).\n► Consumes 3 Spirit Anchor Marks.
+// mimi:sk=sk_ab88de7d8b25:c2d91a604a5ebac6
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン霊錨の刻印を追加で２つ付与する自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを70アップ$"=Cast time: 0.525s.\n► Deals $1 P.DMG to 1 enemy.\n► Reduces 1 enemy's P.DEF by $2 (12s).\n► Applies 2 additional Spirit Anchor Marks.\n► Increases own P.ATK by $3 (180s).\n► Increases own P.CRIT by 70 (180s).

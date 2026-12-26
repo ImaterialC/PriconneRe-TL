@@ -1,4 +1,27 @@
-// [mimi:managed] category=Units unit_id=135501 tables=unit_data
+// [mimi:managed] category=Units unit_id=135501 tables=skill_data,unit_data
 
 // --- unit_data.unit_name ---
 アイラ=Aira
+
+// --- skill_data.name ---
+天楼覇断剣・焔=Heavenly Tower Severing Flameblade: Blaze
+バァーニィーーングッ！！=Buuuurrrrning!!
+リンクスコンビネーション=Lynx Combination
+バーニング肉球パワー！=Burning Paw Power!
+バーニング肉球パワー！+=Burning Paw Power!+
+
+// --- skill_data.description ---
+最も物理防御力が低い敵を中心とした範囲内の敵に物理中ダメージを２回与え、最も物理防御力が低い敵に物理極大ダメージを与える。このＵＢの初回発動後、自分が敵を攻撃するたびに、以降その敵に自分が与えるダメージが増加する。この効果は最大100回まで累積する。行動パターンが変化し、通常攻撃が強化通常攻撃になる。強化通常攻撃は目の前の敵１キャラに物理中ダメージを与え、前方の敵に物理小ダメージを２回与える。=Deals medium Physical damage to enemies in range 2 times, centered on the enemy with the lowest Physical Defense, then deals massive Physical damage to the enemy with the lowest Physical Defense. After this Union Burst is activated for the first time, each time she attacks an enemy, increases the damage she deals to that enemy thereafter. Stacks up to 100 times. Changes her action pattern, and her normal attack becomes a powered-up normal attack. The powered-up normal attack deals medium Physical damage to 1 enemy in front and small Physical damage to enemies ahead 2 times.
+最も物理防御力が低い敵に物理大ダメージを２回与え、物理防御力を小ダウンさせる。=Deals heavy Physical damage to the enemy with the lowest Physical Defense 2 times and slightly lowers their Physical Defense.
+前方の敵に物理中ダメージを２回与え、自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップする。=Deals medium Physical damage to enemies ahead 2 times, massively increases own Physical Attack, and slightly increases own Physical Critical Damage.
+目の前の敵１キャラに物理中ダメージを与え、前方の敵に物理小ダメージを２回与える。=Deals medium Physical damage to 1 enemy in front and small Physical damage to enemies ahead 2 times.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_b1aa4a40f35f:6a12d4c09a3d3d41
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ攻撃する度にダメージ(\d+)増加$"=► Deals $1 P.DMG to enemies in range (400 range).\n► Deals $2 P.DMG to enemies in range (400 range).\n► Deals $3 P.DMG to 1 enemy.\n► Increases damage dealt each time she attacks by $4.
+// mimi:sk=sk_6bf681a15936:686114da0b397b40
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=Cast time: 1.05s.\n► Deals $1 P.DMG to 1 enemy.\n► Deals $2 P.DMG to 1 enemy.\n► Lowers 1 enemy's P.DEF by $3 (18s).
+// mimi:sk=sk_cfdb63da8a7a:bcee921d28c4ed1c
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分の物理クリダメを4％アップ$"=Cast time: 1.05s.\n► Deals $1 P.DMG to enemies in range.\n► Deals $2 P.DMG to enemies in range.\n► Increases own P.ATK by $3 (180s).\n► Increases own P.CRIT DMG by 4% (180s).
+// mimi:sk=sk_68fed809efc9:cd629dcee8e810b8
+r:"^敵単体に(\d+)の物理ダメージ対象の敵に(\d+)の物理ダメージ対象の敵に(\d+)の物理ダメージ$"=Cast time: 1.05s.\n► Deals $1 P.DMG to 1 enemy.\n► Deals $2 P.DMG to the target enemy.\n► Deals $3 P.DMG to the target enemy.
