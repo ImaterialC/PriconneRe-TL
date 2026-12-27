@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=107101 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 クリスティーナ=Christina
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 クリスティーナが振るう大剣。計算し尽された切っ先が描く剣筋は何人たりとも逃れる術を与えず一刀両断にし、絶対の勝利を約束する。=Christina's deadly greatsword. Each swing's vector is perfectly calculated to ensure it cleaves its target without fail, guaranteeing absolute victory.
 
 // --- unit_comments.description ---
-気をつけろ坊や\nこの「結婚」という伏魔殿…\nあらゆる所に落とし穴がある\nどんな牙城よりも手ごわいぞ…！=Careful, boy. This labyrinth called marriage... It has pitfalls everywhere. It's tougher than any stronghold...!
-一人で千万の敵に挑むよりも\n二人で普通に生きることの方が\n難しいとはな…\nふふ、結婚…実に面白い！=To think living an ordinary life together is harder than facing ten million enemies alone... Heh, marriage is truly fascinating!
-このワタシが共同作業とはな…\nしかし、共に乗り越えた先でしか\n見られない景色があるらしい\n坊や…見に行くぞ！=Me, working together with someone... But apparently there's a view you can only see after overcoming things together. Boy... Let's go see it!
-ワタシと共に生きるのは\n想像以上にハードだろう？\nだがまだこんなものじゃあないぞ\n坊や─死ぬなよっ☆=Living with me must be harder than you imagined, eh? But this is only the beginning. Boy, don't you die on me☆
-上り坂下り坂まさかの連続とは…\nふふっ、結婚もとんだ戦場だな\n何があっても手を離すなよ？\n病める時も健やかなる時もな☆=Ups, downs, and one surprise after another... Heh, marriage is quite the battlefield. Whatever happens, don't let go of my hand, got it? In sickness and in health☆
+気をつけろ坊や\nこの「結婚」という伏魔殿…\nあらゆる所に落とし穴がある\nどんな牙城よりも手ごわいぞ…！=Watch your step, boy! This den of demons called "marriage"... has pitfalls lurking everywhere. It's tougher than any fortress...!
+一人で千万の敵に挑むよりも\n二人で普通に生きることの方が\n難しいとはな…\nふふ、結婚…実に面白い！=To think living an ordinary life together would prove harder than facing ten million foes alone... Heh, marriage—truly fascinating!
+このワタシが共同作業とはな…\nしかし、共に乗り越えた先でしか\n見られない景色があるらしい\n坊や…見に行くぞ！=Me, engaging in teamwork... Yet I hear there's a view you can only see after overcoming it together. Boy—let's go see it!
+ワタシと共に生きるのは\n想像以上にハードだろう？\nだがまだこんなものじゃあないぞ\n坊や─死ぬなよっ☆=Living with me is rougher than you imagined, isn't it? We're nowhere near the peak yet, though! Don't die on me, boy☆
+上り坂下り坂まさかの連続とは…\nふふっ、結婚もとんだ戦場だな\n何があっても手を離すなよ？\n病める時も健やかなる時もな☆=Uphill, downhill, and one surprise after another... Heh, marriage is quite the battlefield. Don't let go of my hand no matter what—in sickness and in health☆
 
 // (global_master.db_20230330)
 ややこしい話し合いは面倒だ！\n物事はシンプルに解決しよう\nそう、生きるか死ぬかの\n本気の殺り合いでな☆=Tedious debates are no fun at all! I prefer to resolve things in a much more simple way: with an all-out battle to the death! ☆
@@ -37,8 +38,8 @@
 誕生日おめでとう♪\nオマエの記念すべき日に\n立ち会えてうれしいよ！\n記念の誓約は…まだ早いかな？=A very happy birthday! I'm glad to share this special day with you! Now, I don't suppose you're ready to swear our solemn geas?
 
 // --- room_unit_comments.description ---
-ワタシの手料理は\n坊やの口に合うらしい\n胃袋は討ち取ったぞ♪=Apparently my cooking suits your palate, boy. I've captured your stomach♪
-胸に再度触れると\n誓約は無効になるのか\n…だと？　鋭い質問だ\n安心しろ。ならん☆=Does touching my chest again invalidate our oath, you ask? A sharp question. Rest easy. It doesn't☆
+ワタシの手料理は\n坊やの口に合うらしい\n胃袋は討ち取ったぞ♪=Seems my home cooking agrees with the boy's palate. His stomach is officially conquered♪
+胸に再度触れると\n誓約は無効になるのか\n…だと？　鋭い質問だ\n安心しろ。ならん☆="If you touch my chest again, does that void the vow?" Sharp question. Rest assured—it doesn't☆
 
 // (global_master.db_20230330)
 次はどんな策で団長を\nからかってみようか…=How shall I tease our beloved captain next?
@@ -65,8 +66,6 @@
 意中の男性を絶対に\n落とす方法…？\nく、下らんっ！=Ten ways to win a man's heart without fail? Bah, ridiculous!
 
 // --- skill_data.name ---
-アルティマスアヴァロン=Ultimas Avalon
-
 // (global_master.db_20230330)
 ナンバーズアヴァロン=Numbers Avalon
 オーバーレイ=Overlay
@@ -76,23 +75,23 @@
 イグナイトエグゼ+=Ignition EX+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理大ダメージを与え、自分を一定時間物理回避状態にする。この攻撃は必ず命中し、クリティカルする。=Deals large physical damage to 1 enemy in front and grants self physical evasion for a while. This attack always hits and deals critical damage.
-自分の物理攻撃力を中アップ、ＴＰ上昇を小アップする。=Moderately increases own Physical Attack and slightly increases own TP Boost.
-目の前の敵１キャラに物理防御力を一定値無視する物理大ダメージを２回与え、物理防御力を小ダウンさせる。自分を一定時間物理回避状態にする。この攻撃は必ず命中し、クリティカルする。=Deals large physical damage to 1 enemy in front twice, ignoring a certain amount of Physical Defense, and slightly reduces their Physical Defense. Grants self physical evasion for a while. This attack always hits and deals critical damage.
-自分の物理攻撃力を特大アップ、ＴＰ上昇を中アップ、ＴＰを中回復、物理クリティカルダメージを小アップする。=Massively increases own Physical Attack, moderately increases own TP Boost, moderately restores own TP, and slightly increases own Physical Critical Damage.
-目の前の敵１キャラに物理大ダメージを与える。自分の物理攻撃力を小アップし、一定時間物理回避状態にする。この攻撃は必ず命中し、クリティカルする。=Deals large physical damage to 1 enemy in front. Slightly increases own Physical Attack and grants self physical evasion for a while. This attack always hits and deals critical damage.
-目の前の敵１キャラに物理防御力を一定値無視する物理大ダメージを２回与え、物理防御力を小ダウンさせる。自分の物理攻撃力を小アップし、一定時間物理回避状態にする。この攻撃は必ず命中し、クリティカルする。=Deals large physical damage to 1 enemy in front twice, ignoring a certain amount of Physical Defense, and slightly reduces their Physical Defense. Slightly increases own Physical Attack and grants self physical evasion for a while. This attack always hits and deals critical damage.
+目の前の敵１キャラに物理大ダメージを与え、自分を一定時間物理回避状態にする。この攻撃は必ず命中し、クリティカルする。=Deals large physical damage to 1 enemy directly ahead and grants self physical evasion for a set time. This attack never misses and is guaranteed to critically hit.
+自分の物理攻撃力を中アップ、ＴＰ上昇を小アップする。=Boosts own Physical Attack by a medium amount and TP Boost by a small amount.
+目の前の敵１キャラに物理防御力を一定値無視する物理大ダメージを２回与え、物理防御力を小ダウンさせる。自分を一定時間物理回避状態にする。この攻撃は必ず命中し、クリティカルする。=Deals large physical damage 2 times to 1 enemy directly ahead, ignoring a set amount of Physical Defense, and lowers its Physical Defense by a small amount. Grants self physical evasion for a set time. This attack never misses and is guaranteed to critically hit.
+自分の物理攻撃力を特大アップ、ＴＰ上昇を中アップ、ＴＰを中回復、物理クリティカルダメージを小アップする。=Boosts own Physical Attack by a massive amount, boosts own TP Boost by a medium amount, restores a medium amount of own TP, and boosts own Physical Critical Damage by a small amount.
+目の前の敵１キャラに物理大ダメージを与える。自分の物理攻撃力を小アップし、一定時間物理回避状態にする。この攻撃は必ず命中し、クリティカルする。=Deals large physical damage to 1 enemy directly ahead. Boosts own Physical Attack by a small amount and grants self physical evasion for a set time. This attack never misses and is guaranteed to critically hit.
+目の前の敵１キャラに物理防御力を一定値無視する物理大ダメージを２回与え、物理防御力を小ダウンさせる。自分の物理攻撃力を小アップし、一定時間物理回避状態にする。この攻撃は必ず命中し、クリティカルする。=Deals large physical damage 2 times to 1 enemy directly ahead, ignoring a set amount of Physical Defense, and lowers its Physical Defense by a small amount. Boosts own Physical Attack by a small amount and grants self physical evasion for a set time. This attack never misses and is guaranteed to critically hit.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_12392bac81f8:5abdf27460cec737
-r:"^敵単体に(\d+)の物理ダメージ一定時間全ての物理攻撃を回避する$"=► Deals $1 P.DMG to 1 enemy.\n► Evades all physical attacks for a while (3s).
+r:"^敵単体に(\d+)の物理ダメージ一定時間全ての物理攻撃を回避する$"=► Deal $1 P.DMG to 1 enemy\n► Evade all physical attacks for a set time (3s)
 // mimi:sk=sk_20488a03ad47:7045da2ba11e4370
-r:"^自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ$"=Cast time: 0.75s.\n► Raises own P.ATK by $1 (15s).\n► Raises own TP Boost by 15 (15s).
+r:"^自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ$"=Cast time: 0.75s.\n► Boost own P.ATK by $1 (15s)\n► Boost own TP Boost by 15 (15s)
 // mimi:sk=sk_bfe4e83c9a76:df67d0b39426a7d6
-r:"^敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン一定時間全ての物理攻撃を回避する$"=► Deals $1 P.DMG to 1 enemy, ignoring 50 P.DEF.\n► Deals $2 P.DMG to that enemy, ignoring 50 P.DEF.\n► Lowers that enemy's P.DEF by $3 (18s).\n► Evades all physical attacks for a while (3s).
+r:"^敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン一定時間全ての物理攻撃を回避する$"=► Deal $1 P.DMG to 1 enemy ignoring 50 P.DEF\n► Deal $2 P.DMG to 1 enemy ignoring 50 P.DEF\n► Lower P.DEF of 1 enemy by $3 (18s)\n► Evade all physical attacks for a set time (3s)
 // mimi:sk=sk_e90d70b00c52:39cbe794f75fc769
-r:"^自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を30アップ自分のＴＰを(\d+)回復自分の物理攻撃クリティカル時のダメージを10％アップ$"=Cast time: 0.75s.\n► Raises own P.ATK by $1 (15s).\n► Raises own TP Boost by 30 (15s).\n► Restores $2 own TP.\n► Increases own physical critical damage by 10% (180s).
+r:"^自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を30アップ自分のＴＰを(\d+)回復自分の物理攻撃クリティカル時のダメージを10％アップ$"=Cast time: 0.75s.\n► Boost own P.ATK by $1 (15s)\n► Boost own TP Boost by 30 (15s)\n► Restore $2 own TP\n► Boost own P.CRIT DMG by 10% (180s)
 // mimi:sk=sk_ae67555a4c3e:c4f9624d00080ac4
-r:"^敵単体に(\d+)の物理ダメージ一定時間全ての物理攻撃を回避する自分の物理攻撃力を(\d+)アップ$"=► Deals $1 P.DMG to 1 enemy.\n► Evades all physical attacks for a while (6s).\n► Raises own P.ATK by $2 (18s).
+r:"^敵単体に(\d+)の物理ダメージ一定時間全ての物理攻撃を回避する自分の物理攻撃力を(\d+)アップ$"=► Deal $1 P.DMG to 1 enemy\n► Evade all physical attacks for a set time (6s)\n► Boost own P.ATK by $2 (18s)
 // mimi:sk=sk_0ce5ac04f506:c03cb56857323ddf
-r:"^敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン一定時間全ての物理攻撃を回避する自分の物理攻撃力を(\d+)アップ$"=► Deals $1 P.DMG to 1 enemy, ignoring 50 P.DEF.\n► Deals $2 P.DMG to that enemy, ignoring 50 P.DEF.\n► Lowers that enemy's P.DEF by $3 (18s).\n► Evades all physical attacks for a while (6s).\n► Raises own P.ATK by $4 (18s).
+r:"^敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体に物理防御力を50無視する(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン一定時間全ての物理攻撃を回避する自分の物理攻撃力を(\d+)アップ$"=► Deal $1 P.DMG to 1 enemy ignoring 50 P.DEF\n► Deal $2 P.DMG to 1 enemy ignoring 50 P.DEF\n► Lower P.DEF of 1 enemy by $3 (18s)\n► Evade all physical attacks for a set time (6s)\n► Boost own P.ATK by $4 (18s)

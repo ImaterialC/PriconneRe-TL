@@ -1,19 +1,12 @@
-// [mimi:managed] category=Units unit_id=110501 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=110501 tables=room_unit_comments,skill_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 カオリ（サマー）=Kaori (Summer)
 
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】中衛で、敵をまとめてなぎ倒す、真夏の南国娘。吹き飛ばし効果を持つスキルで敵をまとめ、攻撃対象が多い程、威力が増すユニオンバーストで敵をなぎ倒す。=[Physical] A summertime tropical girl who mows down crowds from the midguard. Her ability to cause knockback and a Union Burst that deals more damage the more target there are makes crowd control her forte.
-
-// --- unique_equipment_data.equipment_name ---
-琉球犬式・神舞之籠手=Ryukyu-Ken: Divine Dance Gauntlets
-琉球犬式・踊三線=Ryukyu-Ken: Dancing Sanshin
-
-// --- unique_equipment_data.description ---
-海神たる大海原に舞を捧げるための神具の籠手。布の模様は海への数多の感謝が込められており、この籠手で舞うカオリは大海を体現する。=Sacred gauntlets used to offer a dance to the vast ocean, the sea god. The patterns on the fabric express countless thanks to the sea, and Kaori embodies the ocean when dancing with them.
-カオリの故郷に伝わる郷土楽器。どこか懐かしさを感じさせる陽気な音色が、煌めくあの夏の海のように聞く者の心を沸き立たせてくれる。=A traditional instrument passed down in Kaori's hometown.\nIts cheerful, somehow nostalgic tones stir the hearts of listeners like that sparkling summer sea.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -58,24 +51,9 @@
 海の生物図鑑ね～\nこの前みかけた魚も\n載ってるかな～？=It's a guide on sea life! I wonder if that fish I saw the other day is in here?
 
 // --- skill_data.name ---
-円心裂波+=Cyclone Smash+
-琉球犬唄+=Ryukyu Calypso+
-
 // (global_master.db_20230330)
 琉球犬アラウンドシュート=Ryukyu-Ken Spiral Shot
 円心裂波=Cyclone Smash
 琉球犬唄=Ryukyu Calypso
 琉球犬式蹴脚術=Ryukyu Kickboxing
 琉球犬式蹴脚術+=Ryukyu Kickboxing+
-
-// --- skill_data.description ---
-前方範囲内の敵に物理中ダメージを与える。対象の敵の数が多いほど、ダメージが増加する。=Deals moderate physical damage to enemies within a forward range. Damage increases with the number of enemies targeted.
-自分の物理攻撃力を大アップし、自分を中心とした範囲内の味方の行動速度を中アップさせる。=Greatly increases own Physical Attack and moderately increases the action speed of allies within range of self.
-前方範囲内の敵に物理中ダメージを与え、スタンさせ、目の前の敵１キャラを大きく吹き飛ばす。=Deals moderate physical damage to enemies within a forward range and stuns them. Knocks the frontmost enemy far back.
-自分を中心とした範囲内の味方の行動速度を大アップさせる。自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。=Greatly increases the action speed of allies within range of self. Massively increases own Physical Attack, slightly increases own Physical Critical Damage, and moderately restores own TP.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_2ab8eae2b11d:7dbc21430ca465f9
-r:"^自分の物理攻撃力を(\d+)アップ範囲内の味方の行動速度35％アップ$"=Cast time: 0.84s.\n► Increases own P.ATK by $1 (12s).\n► Increases the action speed of allies within range by 35% (12s, 300 range).
-// mimi:sk=sk_17dce3108bad:09d17a9675a19f29
-r:"^範囲内の味方の行動速度55％アップ自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを6％アップ自分のＴＰを150回復$"=Cast time: 0.84s.\n► Increases the action speed of allies within range by 55% (18s, 300 range).\n► Increases own P.ATK by $1 (180s).\n► Increases own physical critical damage by 6% (180s).\n► Restores 150 own TP.

@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=105401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ツムギ=Tsumugi
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 ツムギが着用している、ボビンを格納した特製の携行ベルト。ボビンから素早く引き出された魔法の糸が敵を縛り上げ、瞬く間に意識を奪う。=The one-of-a-kind belt that Tsumugi uses to store her bobbins of thread. By quickly drawing and spinning these magical threads, she can rapidly tie up enemies, disabling them in an instant.
 
 // --- unit_comments.description ---
-騎士さんとの絆が強くなるほどに\n私の力も強くなります！\n…って、いいですけど\nちょっと近くないですか？=The stronger my bond with Kishi-san gets, the stronger I become, too! ...I mean, that's fine, but aren't you a little too close?
-一人一人が輝く服を作るのが\n私の夢なんですっ！\nこの力があれば、\nそれを叶えられますよ！=My dream is to make clothes that let everyone shine! With this power, I can make it come true!
-見ていてください！\nアイドルとしてだけじゃなく\n仕立て屋としても\nみんなを笑顔にしてみせますっ！=Just watch! I'll make everyone smile, not only as an idol, but as a tailor, too!
-いつもお世話になってますから\n今度は私がお手伝いしますね？\nべ、別に騎士さんと一緒に\n居たいわけじゃないです…からっ=You're always helping me out, so let me help you this time, okay? I-It's not like I want to be with you or anything, Kishi-san...!
-もしかして、私の運命の赤い糸は\nレイ様じゃなくて騎士さんと\nつながってたり…して…？\nやだ、私なにを考えてるんだか！=Could it be that my red thread of fate is tied to Kishi-san instead of Rei-sama...? Oh no, what am I thinking?!
+騎士さんとの絆が強くなるほどに\n私の力も強くなります！\n…って、いいですけど\nちょっと近くないですか？=The stronger my bond with Kishi-san grows, the stronger my power gets too! ...W-Wait, that's fine and all, but aren't you a little too close?
+一人一人が輝く服を作るのが\n私の夢なんですっ！\nこの力があれば、\nそれを叶えられますよ！=My dream is to make outfits that let each and every person shine! With this power, I can make it come true!
+見ていてください！\nアイドルとしてだけじゃなく\n仕立て屋としても\nみんなを笑顔にしてみせますっ！=Just watch me! Not only as an idol, but as a tailor too, I'll bring smiles to everyone's faces!
+いつもお世話になってますから\n今度は私がお手伝いしますね？\nべ、別に騎士さんと一緒に\n居たいわけじゃないです…からっ=You're always helping me out, so this time let me help you, okay? N-Not because I want to be around Kishi-san or anything...!
+もしかして、私の運命の赤い糸は\nレイ様じゃなくて騎士さんと\nつながってたり…して…？\nやだ、私なにを考えてるんだか！=Could it be that my red thread of fate is tied to Kishi-san instead of Rei-sama...? Oh gosh, what am I even thinking?!
 
 // (global_master.db_20230330)
 いいですか騎士さん\nレイ様に変なことしたら\nただじゃおきませんよ！=Now listen here, Kishi-san. If you try anything funny with my Rei, I'll make sure you regret it!
@@ -37,8 +38,8 @@
 あの、おめでとうございます…\n騎士さんの誕生日ですよ！\nこれ…ハンカチです…え？\nプレゼントですっ！　バカっ！=H-happy birthday, Kishi-san... It's your special day of the year! Here... take this handkerchief. What?! It's a present, obviously!
 
 // --- room_unit_comments.description ---
-レイ様も格好良いけど\n騎士さんもなかなか…\nって、今の聞こえて\nませんよねっ？=Rei-sama is pretty cool, but Kishi-san is quite something, too... Wait, you didn't hear that, did you?!
-騎士さんはシンプルな\n服が似合いそうです！\n今度、一緒に\n見に行きましょう♪=I bet simple clothes would look good on you, Kishi-san! Let's go look for some together sometime♪
+レイ様も格好良いけど\n騎士さんもなかなか…\nって、今の聞こえて\nませんよねっ？=Rei-sama is super cool too, sure, but Kishi-san isn't half bad either... W-Wait, you didn't just hear that, did you?!
+騎士さんはシンプルな\n服が似合いそうです！\n今度、一緒に\n見に行きましょう♪=Simple outfits seem like they'd look really good on Kishi-san! Let's go window-shopping together sometime♪
 
 // (global_master.db_20230330)
 いろんな人がいて\nいろんな服を着てて…\n目の保養になります♪=All these different people, wearing so many kinds of different outfits... It's all eye candy to me! ♪
@@ -65,7 +66,7 @@
 私もいつか\nデザインを\nまとめて本に…=I'd like to make a book of all my designs someday...
 
 // --- skill_data.name ---
-エンドドレステーラー=Endless Tailor
+エンドドレステーラー=End Dress Tailor
 
 // (global_master.db_20230330)
 フェイタリティバインド=Terminal Tie-Up
@@ -76,14 +77,14 @@
 テーラーガッツ+=Tailor's Grit+
 
 // --- skill_data.description ---
-前方範囲内の敵に物理中ダメージを与え、束縛する。前方範囲内の最も遠くの敵を大きく引き寄せ、最も近くの敵を大きく吹き飛ばす。=Deals medium physical damage to enemies in front and binds them. Greatly pulls the farthest enemy in front closer and greatly knocks back the closest enemy.
-前から２番目の敵に物理中ダメージを与え、小さく引き寄せる。=Deals medium physical damage to the second enemy from the front and pulls them a little closer.
-前方範囲内の敵に物理小ダメージを与え、移動速度と行動速度を小ダウンさせる。=Deals small physical damage to enemies in front and slightly reduces their movement speed and action speed.
-前方範囲内の敵に物理大ダメージを与え、束縛する。前方範囲内の最も遠くの敵を大きく引き寄せ、最も近くの敵を大きく吹き飛ばす。範囲内の敵の数に応じて、ダメージが増加する。=Deals large physical damage to enemies in front and binds them. Greatly pulls the farthest enemy in front closer and greatly knocks back the closest enemy. Damage increases based on the number of enemies in range.
-前から２番目の敵に物理中ダメージを与え、小さく引き寄せ、スタンさせる。自分の物理攻撃力を中アップ、物理防御力を小アップする。=Deals medium physical damage to the second enemy from the front, pulls them a little closer, and stuns them. Moderately increases own Physical Attack and slightly increases own Physical Defense.
+前方範囲内の敵に物理中ダメージを与え、束縛する。前方範囲内の最も遠くの敵を大きく引き寄せ、最も近くの敵を大きく吹き飛ばす。=Deals medium physical damage to enemies in a forward range and inflicts Bind. Pulls the farthest enemy in the forward range closer by a large distance and knocks back the closest enemy by a large distance.
+前から２番目の敵に物理中ダメージを与え、小さく引き寄せる。=Deals medium physical damage to the second enemy from the front and pulls it closer by a small distance.
+前方範囲内の敵に物理小ダメージを与え、移動速度と行動速度を小ダウンさせる。=Deals small physical damage to enemies in a forward range and lowers their Movement Speed and Action Speed by a small amount.
+前方範囲内の敵に物理大ダメージを与え、束縛する。前方範囲内の最も遠くの敵を大きく引き寄せ、最も近くの敵を大きく吹き飛ばす。範囲内の敵の数に応じて、ダメージが増加する。=Deals large physical damage to enemies in a forward range and inflicts Bind. Pulls the farthest enemy in the forward range closer by a large distance and knocks back the closest enemy by a large distance. Damage increases based on the number of enemies in range.
+前から２番目の敵に物理中ダメージを与え、小さく引き寄せ、スタンさせる。自分の物理攻撃力を中アップ、物理防御力を小アップする。=Deals medium physical damage to the second enemy from the front, pulls it closer by a small distance, and inflicts Stun. Boosts own Physical Attack by a medium amount and Physical Defense by a small amount.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_6c33604142d0:da32581635efe445
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の移動速度を一定時間低下させる範囲内の敵の行動速度10％ダウン$"=Cast time: 1.23s.\n► Deals $1 P.DMG to enemies in range (700 range).\n► Reduces the movement speed of enemies in range for a while (12s, 700 range).\n► Reduces the action speed of enemies in range by 10% (12s, 700 range).
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の移動速度を一定時間低下させる範囲内の敵の行動速度10％ダウン$"=Cast time: 1.23s.\n► Deal $1 P.DMG to enemies in range (700 range)\n► Lower Movement Speed of enemies in range for a set time (12s, 700 range)\n► Lower Action Speed of enemies in range by 10% (12s, 700 range)
 // mimi:sk=sk_c897433250c9:094d946eb06115d5
-r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする自分の物理攻撃力を(\d+)アップ自分の物理防御力を(\d+)アップ$"=Cast time: 1.23s.\n► Deals $1 P.DMG to 1 enemy.\n► Inflicts Stun on that enemy for a while (1.5s).\n► Raises own P.ATK by $2 (12s).\n► Raises own P.DEF by $3 (12s).
+r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする自分の物理攻撃力を(\d+)アップ自分の物理防御力を(\d+)アップ$"=Cast time: 1.23s.\n► Deal $1 P.DMG to 1 enemy\n► Bind 1 enemy for a set time (1.5s)\n► Boost own P.ATK by $2 (12s)\n► Boost own P.DEF by $3 (12s)

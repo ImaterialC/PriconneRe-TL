@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=108901 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 レイ（ニューイヤー）=Rei (New Year)
 
 // --- unit_data.comment ---
@@ -16,12 +17,6 @@
 年初めに神を迎える神事に用いられた最上の一振り。氷の如き冷たく美しい刀身は、深き夜の闇や禍々しき煩悩をも一刀両断する。=A celebrated sword used in ceremonies greeting the new years' deities. With a blade as cold and elegant as ice, it severs the darkness of night and the curses of impure thoughts.
 
 // --- unit_comments.description ---
-私が私らしく生きるには\n乗り越えなければならない壁が\nいくつもある。でもキミが隣に\nいてくれるなら、何も怖くないよ=There are so many hurdles I must overcome to live true to myself. But with you beside me, I'm not afraid of anything.
-この先の人生で新年を祝うことは\n何回だってあるだろうけど…\nあの瞬間、目に焼き付いた光景は\n決して色あせないだろうね…=I'll celebrate many more New Years in my lifetime, I'm sure... But that sight etched into my eyes in that moment will never fade...
-家の束縛から逃れるために、\nキミと一緒にいるわけじゃない\n大切な人だから傍にいたいと\n心から願っている。それだけだよ=I'm not with you to escape my family's restrictions. You're precious to me, and I truly wish to be by your side. That's all.
-新たな一歩を踏み出せば、\nきっと何かを変えられる\nそして必ず掴めるはずだよ\nキミと生きる、輝く未来を…！=If we take that first step, I'm sure we can change something. And we'll surely grasp it, too. A shining future together with you...!
-愛の力は偉大だ…なんて\n大真面目に言うことじゃないと、\n以前の私なら考えていただろうね\nでも、確かにその通りだったんだ='The power of love is great'... My old self would have thought that a silly thing to say so earnestly. But it really is true.
-
 // (global_master.db_20230330)
 着物を着ると、いつもより\n歩き方や所作に注意して\n動くようになるんだ=I tend to take extra care when I'm wearing a kimono, particularly with how I walk and move in general.
 正月といえど、羽目を外して\n暴れる輩は、この刀で成敗！\n…冗談だよ。本気にした？=New Year's or not, I'm ready to punish anyone that gets too carried away! Sorry, that was a joke. Did you take it seriously?
@@ -37,9 +32,6 @@
 今日はキミがこの世に生まれた\n特別な日だ。特別なお祝いを\nあげよう。なんでもいいよ\n…キスのフリ、以外なら…=Today's an extra special day, which means an extra special celebration. I'm willing to do anything... except for pretend kissing.
 
 // --- room_unit_comments.description ---
-大切な人と過ごす\n正月の思い出、か…\n昔の私だったら\n考えられなかったな=Memories of spending New Year's with someone precious, huh... My old self couldn't have imagined it.
-叶えたい願いなら\nたくさんあるよ\nそれでも一番を選ぶ\nなら、やはりキミと…=I have so many wishes I'd like to come true. But if I had to pick the most important, it'd be to stay with you...
-
 // (global_master.db_20230330)
 着物も慣れると\n動きやすいものさ=Kimonos are surprisingly easy to move in once you get used to them.
 これからもずっと\n仲間と、彼と\n一緒に…=I want to be with my friends forever. Him, too...
@@ -72,23 +64,3 @@
 雪崩返し+=Avalanche Reversal+
 氷壁の構え=Glacier Stance
 氷壁の構え+=Glacier Stance+
-
-// --- skill_data.description ---
-敵全体に物理中ダメージを与え、スタンさせる。=Deals medium physical damage to all enemies and stuns them.
-【挑発】敵全体を挑発する。挑発後のモーション中に攻撃を受けた場合、前方範囲内の敵に物理小ダメージを与え、物理防御力を小ダウンさせる。=[Taunt] Taunts all enemies. If hit during the motion after taunting, deals small physical damage to enemies in front and slightly reduces their Physical Defense.
-自分を中心とした範囲内の味方に魔法無効バリアを展開し、自分の魔法防御力を中アップ、ＴＰを小回復する。発動時既に自分にバリア展開中の場合、さらに自分のＨＰを中回復し、ＴＰの回復量が増加する。=Deploys a magic nullification barrier on allies around self, moderately increases own Magic Defense, and slightly restores own TP. If a barrier is already active on self when used, also moderately restores own HP and increases the amount of TP restored.
-敵全体の物理防御力を中ダウンさせ、物理特大ダメージを与え、スタンさせる。自分に魔法吸収バリアを展開する。発動時既に自分にバリア展開中の場合、このスキルは必ずクリティカルする。対象の敵の数に応じて、ダメージが減少する。=Moderately reduces the Physical Defense of all enemies, deals massive physical damage, and stuns them. Deploys a magic absorption barrier on self. If a barrier is already active on self when used, this skill always deals critical damage. Damage decreases based on the number of enemies targeted.
-【挑発】敵全体を挑発し、自分の魔法防御力を特大アップする。挑発後のモーション中に攻撃を受けた場合、前方範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせ、スタンさせる。=[Taunt] Taunts all enemies and massively increases own Magic Defense. If hit during the motion after taunting, deals medium physical damage to enemies in front, slightly reduces their Physical Defense, and stuns them.
-【挑発】敵全体を挑発し、自分の魔法防御力を特大アップする。挑発後のモーション中に攻撃を受けた場合、前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせ、スタンさせる。初回発動後、敵から攻撃を受けるたびに、その敵に物理中ダメージを与え、魔法攻撃力を中ダウンさせる状態になる。=[Taunt] Taunts all enemies and massively increases own Magic Defense. If hit during the motion after taunting, deals large physical damage to enemies in front, slightly reduces their Physical Defense, and stuns them. After first activation, each time self is hit, deals medium physical damage to the attacker and moderately reduces their Magic Attack.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_15dc7759c23e:f1fbb2d6da771368
-r:"^敵全体に(\d+)の物理ダメージ敵全体を一定時間行動不能にする$"=► Deals $1 P.DMG to all enemies.\n► Inflicts Stun on all enemies for a while (4s).
-// mimi:sk=sk_f1ab4066ca43:f1984bd7d613002e
-r:"^(\d+)ダメージ分の魔法無効バリアを展開する自分の魔法防御力を(\d+)アップ自分のＴＰを125回復自分にバリア展開中、自分のＨＰを(\d+)回復$"=► Deploys a magic nullification barrier that absorbs $1 damage (12s, 280 range).\n► Raises own M.DEF by $2 (12s).\n► Restores 125 own TP.\n► Restores $3 own HP while a barrier is active on self.
-// mimi:sk=sk_3b82ee076548:3a6e4067e76b6d62
-r:"^敵全体の物理防御力を(\d+)ダウン敵全体に(\d+)の物理ダメージ敵全体を一定時間行動不能にする(\d+)ダメージ分の魔法吸収バリアを展開する$"=► Lowers the P.DEF of all enemies by $1 (18s).\n► Deals $2 P.DMG to all enemies.\n► Inflicts Stun on all enemies for a while (4s).\n► Deploys a magic absorption barrier that absorbs $3 damage (18s).
-// mimi:sk=sk_f46f315fdf1a:a2444328ec80aee4
-r:"^敵全体を挑発する範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン自分の魔法防御力を(\d+)アップ範囲内の敵を一定時間行動不能にする$"=Cast time: 1.7325s.\n► Taunts all enemies (20s).\n► Deals $1 P.DMG to enemies in range (430 range).\n► Lowers the P.DEF of enemies in range by $2 (12s, 430 range).\n► Raises own M.DEF by $3 (12s).\n► Inflicts Stun on enemies in range for a while (1.5s, 430 range).
-// mimi:sk=sk_c454bd46a04c:2d2c8070b2ba482c
-r:"^敵全体を挑発する自分の魔法防御力を(\d+)アップ範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする初回発動後、以下の効果が発動する自分を攻撃した敵に(\d+)の物理ダメージ自分を攻撃した敵の魔法攻撃力を(\d+)ダウン$"=Cast time: 1.7325s.\n► Taunts all enemies (20s).\n► Raises own M.DEF by $1 (12s).\n► Deals $2 P.DMG to enemies in range (430 range).\n► Lowers the P.DEF of enemies in range by $3 (18s, 430 range).\n► Inflicts Stun on enemies in range for a while (1.5s, 430 range).\n\nAfter first activation:\n► Deals $4 P.DMG to the enemy attacking self.\n► Lowers the M.ATK of the enemy attacking self by $5 (18s).

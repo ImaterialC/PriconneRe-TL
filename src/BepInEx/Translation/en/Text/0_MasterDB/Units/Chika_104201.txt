@@ -1,10 +1,11 @@
 // [mimi:managed] category=Units unit_id=104201 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 チカ=Chika
 
 // --- unit_data.comment ---
-【魔法】後衛から、前衛の戦いをサポートする唱喚士。自身のユニオンバーストで味方のＨＰを回復し、唱喚した精霊は敵への攻撃と唱喚者の魔法攻撃力強化を行う。=[Magic] A song caller who supports the frontline from the back row. Her Union Burst restores allies' HP, while the spirits she calls attack enemies and strengthen their caller's Magic Attack.
+【魔法】後衛から、前衛の戦いをサポートする唱喚士。自身のユニオンバーストで味方のＨＰを回復し、唱喚した精霊は敵への攻撃と唱喚者の魔法攻撃力強化を行う。=[Magic] A songmancer who supports the vanguard from the rear guard. Her Union Burst heals allies and summons a spirit that attacks enemies while boosting her own Magic Attack.
 
 // --- unique_equipment_data.equipment_name ---
 // (global_master.db_20230330)
@@ -15,11 +16,11 @@
 勇気の唱喚術が記された楽譜。チカの澄みわたる歌声の加護により味方の感覚は鋭敏になり、敵の急所が突きやすくなる。=An elaborate book of sheet music recording Song Summoning spells of courage. Recited in Chika's dulcet tones, its melodies sharpen her allies' senses, allowing them to strike the enemy's weak points.
 
 // --- unit_comments.description ---
-あなたと共に歩んだ日々が\n作り上げたこの歌を\nあなたに聞いてもらえて…\n私、とても幸せです=I'm so happy you could hear this song, made from all the days I've spent walking by your side.
-自分で言うのもなんですが\nこの歌は特に自信作なんです\nあなたの心に響かせてみせます=It's a bit of a boast, but this song is one of my best. I'll make sure it reaches your heart.
-歌っていると心が軽くなって\nつい体が動いてしまうんです\nよければあなたもどうですか？\nさあ、お手をどうぞ=When I sing, my heart feels lighter and I can't help but move along. Would you like to join me? Here, take my hand.
-いつかあなたにこの思いが\n届くと信じて歌詞を綴り…\nそして歌い続けることを\nここに誓います=I believe that someday these feelings will reach you, so I'll write the lyrics... and I swear here that I'll keep singing.
-あなたが望むなら唱喚士でも\nアイドルでもない\nあなただけの歌い手として\nいつでも曲を捧げます…！=If you wish, I'll dedicate songs to you anytime, as a singer just for you—not a song caller or an idol...!
+あなたと共に歩んだ日々が\n作り上げたこの歌を\nあなたに聞いてもらえて…\n私、とても幸せです=Getting to sing this song—shaped by every day I've walked alongside you—and having you listen to it... makes me so happy.
+自分で言うのもなんですが\nこの歌は特に自信作なんです\nあなたの心に響かせてみせます=If I may say so myself, I'm especially proud of this song. I'll make it resonate straight to your heart.
+歌っていると心が軽くなって\nつい体が動いてしまうんです\nよければあなたもどうですか？\nさあ、お手をどうぞ=Singing lifts my spirits so much that my body just starts moving on its own. Care to join me? Here, take my hand.
+いつかあなたにこの思いが\n届くと信じて歌詞を綴り…\nそして歌い続けることを\nここに誓います=Believing my feelings will reach you someday, I vow to keep writing lyrics... and keep singing for you.
+あなたが望むなら唱喚士でも\nアイドルでもない\nあなただけの歌い手として\nいつでも曲を捧げます…！=If you wish it, not as a songmancer or an idol, but as a singer solely for you—I will dedicate a song to you anytime...!
 
 // (global_master.db_20230330)
 私の唱喚術は、人々を\n守るためのもの…この力を、\nもっと役立てたいんです=My summoning powers are for protecting people. I want to start making better use of them.
@@ -36,8 +37,8 @@
 お誕生日おめでとうございます\n短いものですが、お祝いに\n曲を書いてみました\nここで歌ってもいいですか？=Happy birthday! It's rather short, but I wrote you a song to celebrate. Do you mind if I sing it here?
 
 // --- room_unit_comments.description ---
-今の私が作れる\n最高の一曲…\nあの人に届くといいな=The best song I can write right now... I hope it reaches him.
-あの、歌を…\n聞いてくれませんか？\nあなたに贈る\n特別な歌を=Um, would you listen to a song? A special song, just for you.
+今の私が作れる\n最高の一曲…\nあの人に届くといいな=The finest song I can create right now... I hope it reaches him.
+あの、歌を…\n聞いてくれませんか？\nあなたに贈る\n特別な歌を=Um, would you... listen to my song? A special song written just for you.
 
 // (global_master.db_20230330)
 唱喚の歌は、みだりに\n歌っていいものでは\nないんです=My cantillations are not to be sung without good reason.
@@ -81,7 +82,7 @@
 
 // --- skill_data.name ---
 シルフィードオーケストラ=Sylphid Orchestra
-チアーソング++=Cheer Song++
+チアーソング++=Rousing Ballad++
 
 // (global_master.db_20230330)
 シルフィードブレス=Sylvan Blessing
@@ -92,21 +93,21 @@
 ギフテッドボイス+=Gifted Voice+
 
 // --- skill_data.description ---
-【召喚】自分の目の前に精霊を唱喚し、前方の味方のＨＰを中回復させる。精霊のスキルは自分を唱喚したチカの魔法攻撃力を大アップさせる。=Chika summons a spirit in front of self, restoring a medium amount of HP to allies in front. The spirit's skill greatly increases its caller's Magic Attack.
-最も前の味方を中心とした範囲内の味方の物理攻撃力を中アップさせる。=Moderately increases the Physical Attack of allies in range centered on the ally in front.
-目の前の敵１キャラの物理・魔法攻撃力を大ダウン、物理防御力を小ダウンさせる。自分が唱喚した精霊が味方にいる場合、このスキルの効果がもう一度発動する。=Greatly reduces 1 enemy in front's Physical Attack and Magic Attack, and slightly reduces their Physical Defense. If a spirit summoned by self is among allies, activates this skill one more time.
-【召喚】味方全体のＨＰを中回復、物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせ、継続ＨＰ回復状態を付与する。自分が唱喚した精霊が味方にいる場合、このスキルの効果がもう一度発動し、そうでない場合、自分の目の前に精霊を唱喚する。精霊のスキルは自分を唱喚したチカの魔法攻撃力を大アップさせる。=Chika summons a spirit in front of self, moderately restores HP to all allies, massively increases their Physical Attack, slightly increases their physical critical damage, and grants continuous HP recovery. If a spirit summoned by self is among allies, activates this skill one more time; otherwise, summons a spirit in front of self. The spirit's skill greatly increases its caller's Magic Attack.
-最も前の味方を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルを中アップ、ＨＰを小回復させるフィールドを展開する。=Creates a field that greatly increases the Physical Attack and moderately increases the Physical Critical of allies in range centered on the ally in front, and slightly restores their HP.
-最も前の味方を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＨＰを小回復させるフィールドを展開し、ＴＰを小回復させる。自分が唱喚した精霊が味方にいる場合、このスキルの効果がもう一度発動する。初回発動時、自分のＴＰを特大回復する。=Creates a field that massively increases the Physical Attack and greatly increases the Physical Critical of allies in range centered on the ally in front, slightly restores their HP, and slightly restores their TP. If a spirit summoned by self is among allies, activates this skill one more time. Greatly restores own TP on first activation.
+【召喚】自分の目の前に精霊を唱喚し、前方の味方のＨＰを中回復させる。精霊のスキルは自分を唱喚したチカの魔法攻撃力を大アップさせる。=[Summon] Summons a spirit right in front of self and restores a medium amount of HP to allies ahead. The spirit's skill boosts the Magic Attack of Chika, who summoned it, by a large amount.
+最も前の味方を中心とした範囲内の味方の物理攻撃力を中アップさせる。=Boosts the Physical Attack of allies in an area around the frontmost ally by a medium amount.
+目の前の敵１キャラの物理・魔法攻撃力を大ダウン、物理防御力を小ダウンさせる。自分が唱喚した精霊が味方にいる場合、このスキルの効果がもう一度発動する。=Lowers the Physical and Magic Attack of 1 enemy directly ahead by a large amount and its Physical Defense by a small amount. If a spirit summoned by self is present as an ally, this skill's effect activates a second time.
+【召喚】味方全体のＨＰを中回復、物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせ、継続ＨＰ回復状態を付与する。自分が唱喚した精霊が味方にいる場合、このスキルの効果がもう一度発動し、そうでない場合、自分の目の前に精霊を唱喚する。精霊のスキルは自分を唱喚したチカの魔法攻撃力を大アップさせる。=[Summon] Restores a medium amount of HP to all allies, boosts their Physical Attack by a massive amount, boosts their Physical Critical Damage by a small amount, and grants continuous HP recovery. If a spirit summoned by self is present as an ally, this skill's effect activates a second time; otherwise, summons a spirit right in front of self. The spirit's skill boosts the Magic Attack of Chika, who summoned it, by a large amount.
+最も前の味方を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルを中アップ、ＨＰを小回復させるフィールドを展開する。=Deploys a field around the frontmost ally that boosts allies' Physical Attack by a large amount, boosts their Physical Critical by a medium amount, and restores a small amount of HP.
+最も前の味方を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＨＰを小回復させるフィールドを展開し、ＴＰを小回復させる。自分が唱喚した精霊が味方にいる場合、このスキルの効果がもう一度発動する。初回発動時、自分のＴＰを特大回復する。=Deploys a field around the frontmost ally that boosts allies' Physical Attack by a massive amount, boosts their Physical Critical by a large amount, and restores a small amount of HP, while also restoring a small amount of TP. If a spirit summoned by self is present as an ally, this skill's effect activates a second time. Upon first activation, restores a massive amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_44eb198f0948:eb14ecd5730fb202
-r:"^範囲内の味方のＨＰを(\d+)回復精霊を唱喚する$"=► Restores $1 HP to allies in range.\n► Summons a spirit.
+r:"^範囲内の味方のＨＰを(\d+)回復精霊を唱喚する$"=► Restore $1 HP to allies in range\n► Summon a spirit
 // mimi:sk=sk_027a66495108:649ecb5fc8ee7b61
-r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン精霊がいる場合、以上の効果がもう一度発動する$"=Cast time: 2.03s.\n► Reduces 1 enemy's P.ATK and M.ATK by $1 (18s).\n► Reduces 1 enemy's P.DEF by $2 (18s).\n► If a spirit is present, activates the above effects one more time.
+r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン精霊がいる場合、以上の効果がもう一度発動する$"=Cast time: 2.03s.\n► Lower P.ATK and M.ATK of 1 enemy by $1 (18s)\n► Lower P.DEF of 1 enemy by $2 (18s)\n► If a spirit is present, repeat the above effects
 // mimi:sk=sk_de873e9764cc:166f6a3ff9daf234
-r:"^味方全体のＨＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリダメを14％アップ毎秒ＨＰを(\d+)回復する精霊がいる場合、以上の効果がもう一度発動する精霊がいない場合、精霊を唱喚する$"=► Restores $1 HP to all allies.\n► Increases all allies' P.ATK by $2 (18s).\n► Increases all allies' physical critical damage by 14% (18s).\n► Restores $3 HP every second (18.5s).\n► If a spirit is present, activates the above effects one more time.\n► If no spirit is present, summons a spirit.
+r:"^味方全体のＨＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリダメを14％アップ毎秒ＨＰを(\d+)回復する精霊がいる場合、以上の効果がもう一度発動する精霊がいない場合、精霊を唱喚する$"=► Restore $1 HP to all allies\n► Boost P.ATK of all allies by $2 (18s)\n► Boost P.CRIT DMG of all allies by 14% (18s)\n► Restore $3 HP per second (18.5s)\n► If a spirit is present, repeat the above effects\n► If no spirit is present, summon a spirit
 // mimi:sk=sk_ef26af29339d:2735bc230240fa3c
-r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.5s.\n► Increases allies in range's P.ATK by $1 (12s, 200 range).\n► Increases allies in range's P.CRIT by 50 (12s, 200 range).\n► Creates a field that restores $2 HP every second (8s, 310 radius).
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.5s.\n► Boost P.ATK of allies in range by $1 (12s, 200 range)\n► Boost P.CRIT of allies in range by 50 (12s, 200 range)\n► Deploy a field restoring $2 HP per second (8s, 310 radius)
 // mimi:sk=sk_1bbc1fbdfacc:0ccf0304dd2fc141
-r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方のＴＰを75回復毎秒ＨＰを(\d+)回復するフィールドを展開する精霊がいる場合、以上の効果がもう一度発動する初回発動時、自分のＴＰを1000回復$"=Cast time: 1.5s.\n► Increases allies in range's P.ATK by $1 (18s, 300 range).\n► Increases allies in range's P.CRIT by 100 (18s, 300 range).\n► Restores 75 TP to allies in range (300 range).\n► Creates a field that restores $2 HP every second (12.5s, 410 radius).\n► If a spirit is present, activates the above effects one more time.\n► Restores own TP by 1,000 on first activation.
+r:"^範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを100アップ範囲内の味方のＴＰを75回復毎秒ＨＰを(\d+)回復するフィールドを展開する精霊がいる場合、以上の効果がもう一度発動する初回発動時、自分のＴＰを1000回復$"=Cast time: 1.5s.\n► Boost P.ATK of allies in range by $1 (18s, 300 range)\n► Boost P.CRIT of allies in range by 100 (18s, 300 range)\n► Restore 75 TP to allies in range (300 range)\n► Deploy a field restoring $2 HP per second (12.5s, 410 radius)\n► If a spirit is present, repeat the above effects\n► Upon first activation, restore 1,000 own TP

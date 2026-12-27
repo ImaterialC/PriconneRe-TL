@@ -1,19 +1,12 @@
-// [mimi:managed] category=Units unit_id=109601 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=109601 tables=room_unit_comments,skill_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ニノン（オーエド）=Ninon (Ooedo)
 
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】最前衛で、忍法を駆使して敵と戦うクノイチ。ユニオンバーストはクリティカル時のダメージを１．５倍にする特性を持ち、うまくかみ合った時の威力は抜群。=[Physical] A ninja girl who unleashes her special techniques upon the enemy from the vanguard. When her Union Burst is critical, it deals 1.5 times the damage of an ordinary critical hit, making it immensely powerful under the right circumstances.
-
-// --- unique_equipment_data.equipment_name ---
-なりきりクノイチセット=Aspiring Kunoichi Set
-スゴウデクノイチセット=Accomplished Kunoichi Set
-
-// --- unique_equipment_data.description ---
-ニノンがオーエド町で買った忍者になりきるための装備。武器自体に特別な力はないが、これを持つニノンはなぜかクノイチとして覚醒する。=Gear Ninon bought in Ooedo Town to get into character as a ninja.\nThe weapon itself has no special powers, yet for some reason Ninon awakens as a kunoichi when holding it.
-ニノンがオーエド町で買った忍者になりきるための衣装。衣装自体に特別な力はないはずだが、この衣装を着たニノンは新たな忍法が使える。=An outfit Ninon bought in Ooedo Town to get into character as a ninja.\nThe outfit itself should have no special powers, yet wearing it lets Ninon use a new ninpo technique.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -56,21 +49,9 @@
 ムム、暗号文デス！？\n解読には時間が\nかかりそうデース…=What's this? A message in code?! Ummm... deciphering this might take some time...
 
 // --- skill_data.name ---
-忍法・チュバメ返し+=Ninpo: Swoopy Swallow+
-忍法・影分身の術+=Ninpo: Shadow Clone no Jutsu+
-
 // (global_master.db_20230330)
 忍法・フジヤマ手裏剣=Ninpo: Fujiyama Shuriken
 忍法・チュバメ返し=Ninpo: Swoopy Swallow
 忍法・影分身の術=Ninpo: Shadow Clone no Jutsu
 忍法・剛力ハッスルの極み=Ninpo: Ultra Superstrength
 忍法・剛力ハッスルの極み+=Ninpo: Ultra Superstrength+
-
-// --- skill_data.description ---
-目の前の敵１キャラに物理特大ダメージを与える。このスキルのクリティカルダメージは３倍になる。=Deals massive physical damage to the frontmost enemy. This skill's critical damage is tripled.
-目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。このスキルのクリティカルダメージは３倍になる。=Deals moderate physical damage to the frontmost enemy and slightly reduces their Physical Defense. This skill's critical damage is tripled.
-自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、行動速度を大アップ、ＴＰを大回復する。=Massively increases own Physical Attack, slightly increases own Physical Critical Damage, greatly increases own action speed, and greatly restores own TP.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_fac2d33f9fbf:e81255b2bc9be492
-r:"^自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを10％アップ自分の行動速度100％アップ自分のＴＰを500回復$"=Cast time: 0.34s.\n► Increases own P.ATK by $1 (180s).\n► Increases own physical critical damage by 10% (180s).\n► Increases own action speed by 100% (12s).\n► Restores own TP by 500.

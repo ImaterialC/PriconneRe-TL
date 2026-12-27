@@ -1,25 +1,14 @@
-// [mimi:managed] category=Units unit_id=109901 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=109901 tables=room_unit_comments,skill_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 エミリア=Emilia
 
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】後衛で、攻撃と回復をこなす、ハーフエルフ。高い魔力で攻撃魔法を繰り出して敵を蹴散らしつつ、ユニオンバーストは瀕死の味方すらも瞬時に癒す。=[Magic] A half elf who combines healing and offense from the rearguard. Her innate magical talent produces powerful spells that leave enemies no quarter, while her Union Burst can bring allies back from the brink of death in an instant.
 
-// --- unique_equipment_data.equipment_name ---
-約束の花束=Bouquet of Promise
-
-// --- unique_equipment_data.description ---
-エミリアが大切にしている花束。舞い散る雪のように儚くきらめく花弁はマナに満ち溢れており、精霊たちに愛寵されている。=A bouquet Emilia treasures. Its petals shimmer as fleetingly as falling snow, overflow with Mana, and are beloved by the spirits.
-
 // --- unit_comments.description ---
-最近、ランドソルの人たちに\n名前で呼ばれるようになったの\n受け入れてもらえた気がして、\nすごーく嬉しいわ！=People in Landosol have started calling me by my name lately. It makes me so happy—I feel like they've accepted me!
-散歩や旅行、もちろん冒険も、\nいろんなことを通じて、みんなと\n絆を深めていきたいわ\n魔物料理を食べるのもいいわね=I'd like to deepen my bonds with everyone through all sorts of things, like walks, trips, and of course, adventures. Eating monster cuisine sounds nice, too.
-雪が降ってるのに、\nなんだかすごーくあったかいの\n体を動かしたからかもだけど\nそれだけじゃないような…=Even though it's snowing, I feel so warm somehow. Maybe it's because I've been moving around, but... I don't think that's all.
-思えば、この世界では素敵な\n思い出ばかりもらっちゃってる\n私も何かお返ししたいんだけど…\nえ？　もうもらってる…？=Come to think of it, I've only been given wonderful memories in this world. I'd like to give something back, too, but... Huh? I've already gotten something...?
-私、お友だちって呼べる人は\nあんまり多くないの\nだから、ここで出会ったみんなは\nすごーく大事な宝物なの！=I don't have many people I can call friends. So everyone I've met here is a very precious treasure to me!
-
 // (global_master.db_20230330)
 不思議なものね\nマナもあって精霊もいるのに\n見たこともないものがいっぱい\nここが異世界なんだ…=It's so mysterious... There's Mana here, and spirits too, yet it's full of things I've never seen. So this is what another world is like...
 軽くお散歩でもする？\n精霊の子たちとお話ししにいくの\nそれがこの子たちとの\n契約条件の一つだから=Do you want to go for a walk? I was about to head over and chat with the little spirits. It's one of their contract conditions, you see.
@@ -35,9 +24,6 @@
 お誕生日なんだね、おめでとう\nこうやってお祝いできて\nすごーくうれしいな=Oh, it's your birthday? That's wonderful! It's so nice to be able to celebrate it together.
 
 // --- room_unit_comments.description ---
-迷惑かけちゃったけど\n雪遊びは楽しかったわ\nまたやりたい…なんて\n言ったら怒られるかも=I caused you trouble, but playing in the snow was fun. I want to do it again... though you might get mad if I say that.
-数えきれないくらいの\n思い出を、みんなで\n作りましょう！=Let's make more memories together than we can possibly count!
-
 // (global_master.db_20230330)
 ねえパック、\nにゃんにゃか\nにゃかにゃんしよっか=Hey, Puck... shall we play Meow- Mewly-Mewly-Meow?
 また、みんなで\n一緒に買い物に\n行きたいな=I'd love it if we could all go shopping together again.
@@ -63,25 +49,9 @@
 知らないことが\nいっぱい書いてある…\n異世界の本って、\n面白いのね=This book is full of things I've never heard of... It's so interesting, coming to a different world.
 
 // --- skill_data.name ---
-祝福の花園=Garden of Blessings
-お願い、パック！+=Help Me Out, Puck!+
-
 // (global_master.db_20230330)
 約束の花園=Promised Field
 お願い、パック！=Help Me Out, Puck!
 氷の飛礫=Ice Needles
 大精霊との契約=Great Spirit Contract
 大精霊との契約+=Great Spirit Contract+
-
-// --- skill_data.description ---
-最もＨＰが低い味方のＨＰを特大回復させ、味方全体の物理・魔法防御力を中アップさせる。=Massively restores the HP of the ally with the lowest HP and moderately increases the Physical Defense and Magic Defense of all allies.
-目の前の敵１キャラに魔法中ダメージを与え、自分の魔法攻撃力を中アップする。=Deals moderate magic damage to the frontmost enemy and moderately increases own Magic Attack.
-前方範囲内のランダムな敵に、魔法小ダメージを与える。これを４回行う。=Deals small magic damage to a random enemy within a forward range. Repeats 4 times.
-最もＨＰが低い味方のＨＰを特大回復させ、味方全体の魔法攻撃力を特大アップ、物理・魔法防御力を大アップさせ、継続ＨＰ回復状態を付与し、物理/魔法無効バリアを展開する。初回発動時、自分に【情熱の花束】を付与し、行動パターンが変化し、通常攻撃が強化通常攻撃になる。=Massively restores the HP of the ally with the lowest HP, massively increases the Magic Attack and greatly increases the Physical Defense and Magic Defense of all allies, grants continuous HP recovery, and deploys a physical/magic nullification barrier. On the first activation, grants self [Bouquet of Passion], changing the action pattern and upgrading normal attacks.
-目の前の敵１キャラに魔法大ダメージを与え、自分の魔法攻撃力を特大アップする。=Deals large magic damage to the frontmost enemy and massively increases own Magic Attack.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_2364d5094472:3bffd4e4957bfe02
-r:"^味方単体のＨＰを(\d+)回復味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=► Restores one ally's HP by $1.\n► Increases all allies' P.DEF by $2 (18s).\n► Increases all allies' M.DEF by $3 (18s).
-// mimi:sk=sk_2ce121b64f68:81f0e3fc624036d6
-r:"^味方単体のＨＰを(\d+)回復味方全体の物理・魔法防御力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ毎秒ＨＰを(\d+)回復する(\d+)ダメージ分の物魔無効バリアを展開する自分に情熱の花束を付与する$"=► Restores one ally's HP by $1.\n► Increases all allies' P.DEF and M.DEF by $2 (18s).\n► Increases all allies' M.ATK by $3 (18s).\n► Restores HP by $4 per second (18.5s).\n► Deploys a physical and magic nullification barrier that absorbs $5 damage (18s).\n► Grants self Bouquet of Passion.

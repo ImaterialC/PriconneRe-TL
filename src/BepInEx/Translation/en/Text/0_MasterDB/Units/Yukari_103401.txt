@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=103401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ユカリ=Yukari
 
 // --- unit_data.comment ---
@@ -98,21 +99,21 @@
 プレリュードフィズ+=Liquid Courage+
 
 // --- skill_data.description ---
-最もＨＰの割合が低い味方のＨＰを中回復させる。【乾杯！】する。【乾杯！】は最大１回まで行う。=Restores the ally with the lowest HP percentage by a medium amount. Toasts! Can toast up to 1 time.
-味方全体の物理・魔法攻撃力を特大アップさせ、最もＴＰが低い味方のＴＰを特大回復させる。【乾杯！】した回数と同じ人数、自分を中心とした範囲内の味方のＴＰを大回復させる。=Greatly increases all allies' Physical Attack and Magic Attack, and greatly restores TP to the ally with the lowest TP. Greatly restores TP to allies within range centered on self equal to the number of times she toasted.
-味方全体に魔法無効バリアを展開し、物理・魔法攻撃力と魔法防御力を大アップさせ、ＨＰを小回復させる。【乾杯！】した回数に応じて、効果量が増加する。=Grants all allies a magic nullifying barrier, greatly increases their Physical Attack and Magic Attack, greatly increases their Magic Defense, and restores a small amount of HP. The effect increases based on the number of times she toasted.
-最もＨＰの割合が低い味方のＨＰを大回復、魔法防御力を中アップさせ、継続ＨＰ回復状態を付与する。【乾杯！】する。【乾杯！】は最大２回まで行う。=Greatly restores HP to the ally with the lowest HP percentage, moderately increases their Magic Defense, and grants them continuous HP recovery. Toasts! Can toast up to 2 times.
-最もＨＰの割合が低い味方のＨＰを大回復、魔法防御力を中アップさせ、継続ＨＰ回復状態を付与する。【乾杯！】する。【乾杯！】は最大５回まで行う。=Greatly restores HP to the ally with the lowest HP percentage, moderately increases their Magic Defense, and grants them continuous HP recovery. Toasts! Can toast up to 5 times.
-バトル開始時に自分の魔法防御力を中アップ、物理攻撃力を小アップする。=At the start of battle, moderately increases own Magic Defense and slightly increases own Physical Attack.
+最もＨＰの割合が低い味方のＨＰを中回復させる。【乾杯！】する。【乾杯！】は最大１回まで行う。=Restores a medium amount of HP to the ally with the lowest HP ratio. Performs [Cheers!] up to 1 time.
+味方全体の物理・魔法攻撃力を特大アップさせ、最もＴＰが低い味方のＴＰを特大回復させる。【乾杯！】した回数と同じ人数、自分を中心とした範囲内の味方のＴＰを大回復させる。=Boosts Physical and Magic Attack of all allies by a massive amount and restores a massive amount of TP to the ally with the lowest TP. Restores a large amount of TP to a number of allies in an area around self equal to the number of times [Cheers!] was performed.
+味方全体に魔法無効バリアを展開し、物理・魔法攻撃力と魔法防御力を大アップさせ、ＨＰを小回復させる。【乾杯！】した回数に応じて、効果量が増加する。=Deploys a magic nullifying barrier on all allies, boosts their Physical and Magic Attack and Magic Defense by a large amount, and restores a small amount of HP. Effect values increase based on the number of times [Cheers!] was performed.
+最もＨＰの割合が低い味方のＨＰを大回復、魔法防御力を中アップさせ、継続ＨＰ回復状態を付与する。【乾杯！】する。【乾杯！】は最大２回まで行う。=Restores a large amount of HP to the ally with the lowest HP ratio, boosts their Magic Defense by a medium amount, and grants continuous HP recovery. Performs [Cheers!] up to 2 times.
+最もＨＰの割合が低い味方のＨＰを大回復、魔法防御力を中アップさせ、継続ＨＰ回復状態を付与する。【乾杯！】する。【乾杯！】は最大５回まで行う。=Restores a large amount of HP to the ally with the lowest HP ratio, boosts their Magic Defense by a medium amount, and grants continuous HP recovery. Performs [Cheers!] up to 5 times.
+バトル開始時に自分の魔法防御力を中アップ、物理攻撃力を小アップする。=Boosts own Magic Defense by a medium amount and Physical Attack by a small amount at the start of battle.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_020285ce17cc:598f3308d2a306be
-r:"^味方単体のＨＰを(\d+)回復乾杯！する$"=Cast time: 1.4s.\n► Restores $1 HP to 1 ally.\n► Toasts!
+r:"^味方単体のＨＰを(\d+)回復乾杯！する$"=Cast time: 1.4s.\n► Restore $1 HP to 1 ally\n► Perform Cheers!
 // mimi:sk=sk_06b6ed4f6cc3:d3c4a5aa68403872
-r:"^味方単体のＴＰを725回復味方全体の物理・魔法攻撃力を(\d+)アップ乾杯！した数と同じ人数まで、範囲内の味方のＴＰを250回復$"=Cast time: 1.13s.\n► Restores 725 TP to 1 ally.\n► Increases all allies' P.ATK and M.ATK by $1 (18s).\n► Restores 250 TP to allies in range, up to the number of times she toasted.
+r:"^味方単体のＴＰを725回復味方全体の物理・魔法攻撃力を(\d+)アップ乾杯！した数と同じ人数まで、範囲内の味方のＴＰを250回復$"=Cast time: 1.13s.\n► Restore 725 TP to 1 ally\n► Boost P.ATK and M.ATK of all allies by $1 (18s)\n► Restore 250 TP to allies in range, up to the number of Cheers! performed
 // mimi:sk=sk_4b65460e654b:ec505b5e1c6840e8
-r:"^(\d+)ダメージ分の魔法無効バリアを展開する味方全体の物理・魔法攻撃力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復$"=► Grants a magic nullifying barrier worth $1 (18s).\n► Increases all allies' P.ATK and M.ATK by $2 (18s).\n► Increases all allies' M.DEF by $3 (18s).\n► Restores $4 HP to all allies.
+r:"^(\d+)ダメージ分の魔法無効バリアを展開する味方全体の物理・魔法攻撃力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＨＰを(\d+)回復$"=► Deploy a magic nullifying barrier for $1 DMG (18s)\n► Boost P.ATK and M.ATK of all allies by $2 (18s)\n► Boost M.DEF of all allies by $3 (18s)\n► Restore $4 HP to all allies
 // mimi:sk=sk_cb18f50da626:9eedd625fd13ea91
-r:"^味方単体のＨＰを(\d+)回復味方単体の魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する乾杯！する$"=Cast time: 1.4s.\n► Restores $1 HP to 1 ally.\n► Increases 1 ally's M.DEF by $2.\n► Restores $3 HP every second.\n► Toasts!
+r:"^味方単体のＨＰを(\d+)回復味方単体の魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する乾杯！する$"=Cast time: 1.4s.\n► Restore $1 HP to 1 ally\n► Boost M.DEF of 1 ally by $2\n► Restore $3 HP per second\n► Perform Cheers!
 // mimi:sk=sk_7a8db7b22454:754da4db05944270
-r:"^自分の魔法防御力を(\d+)アップ自分の物理攻撃力を(\d+)アップ$"=► Increases own M.DEF by $1.\n► Increases own P.ATK by $2.
+r:"^自分の魔法防御力を(\d+)アップ自分の物理攻撃力を(\d+)アップ$"=► Boost own M.DEF by $1\n► Boost own P.ATK by $2

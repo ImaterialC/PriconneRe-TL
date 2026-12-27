@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=107701 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 スズメ（サマー）=Suzume (Summer)
 
 // --- unit_data.comment ---
@@ -8,13 +9,13 @@
 【魔法】後衛の防衛能力に秀でた、夏のドジっ娘メイド。味方全体に防御力アップと継続ＨＰ回復をかけ、さらに壁になるゴーレムを呼んで、戦線を支える。=[Magical] A clumsy maid who offers support from the rearguard. She boosts allies' defenses and provides HP regen, while also summoning golems to protect them.
 
 // --- unique_equipment_data.equipment_name ---
-思い出の麦わら帽子=Hat of Memories
+思い出の麦わら帽子=Straw Hat of Memories
 
 // (global_master.db_20230330)
 陽杖シャインサンデー=Shining Sunday
 
 // --- unique_equipment_data.description ---
-救護院のみんなと海へ来たスズメが被っている麦わら帽子。大きな日影で自分だけでなく寄り添う子供たちも夏の陽光から守ることができる。=The straw hat Suzume wears on a trip to the sea with everyone from the orphanage. Its broad shade protects both her and the children gathered around her from the summer sun.
+救護院のみんなと海へ来たスズメが被っている麦わら帽子。大きな日影で自分だけでなく寄り添う子供たちも夏の陽光から守ることができる。=A straw hat worn by Suzume when she visits the beach with everyone from the orphanage. Its wide brim casts enough shade to shield not only herself from the summer sun, but also the children huddled beside her.
 
 // (global_master.db_20230330)
 スズメの夏用に新調した杖。華やかなデコレーションがリゾート感を全力で演出し、さらにどんなに転んでもパフェがこぼれない優れもの。=A new magic staff that Suzume prepared just for the sunny season. Its fancy decorations call to mind luxurious summer resorts, and the parfait remains intact no matter how many times she falls over.
@@ -74,21 +75,21 @@
 トロピカルメイド+=Tropical Maid+
 
 // --- skill_data.description ---
-味方全体の物理・魔法攻撃力を特大アップ、物理・魔法防御力を小アップさせ、継続ＨＰ回復状態を付与し、物理/魔法無効バリアを展開する。=Massively increases the Physical Attack and Magic Attack of all allies, slightly increases their Physical Defense and Magic Defense, grants continuous HP recovery, and deploys a physical/magic nullification barrier.
-【召喚】自分の前に、目の前の敵１キャラを攻撃するぷちゴーレムを召喚する。=[Summon] Summons a Mini-Golem in front of self to attack 1 enemy directly ahead.
-最も前の味方を中心とした範囲内の味方の魔法防御力を中アップさせる。=Moderately increases the Magic Defense of allies in an area around the foremost ally.
-【召喚】自分の前に、目の前の敵１キャラを攻撃するぷちゴーレムを召喚し、最も前の味方を中心とした範囲内の味方の物理・魔法防御力を大アップさせるフィールドを展開する。=[Summon] Summons a Mini-Golem in front of self to attack 1 enemy directly ahead and deploys a field that greatly increases the Physical Defense and Magic Defense of allies around the foremost ally.
-自分を中心とした範囲内の味方の魔法防御力と物理・魔法攻撃力を特大アップ、ＨＰを中回復させ、魔法吸収バリアを展開する。=Massively increases the Magic Defense, Physical Attack, and Magic Attack of allies around self, moderately restores their HP, and deploys a magic absorption barrier.
-【召喚】自分が召喚したぷちゴーレムが味方にいる場合、ぷちゴーレムのＨＰを中回復させ、そうでない場合、前方にぷちゴーレムを召喚する。自分を中心とした範囲内の味方の物理・魔法防御力を大アップ、ＨＰとＴＰを小回復させるフィールドを展開する。=[Summon] If a Mini-Golem summoned by self is present, moderately restores its HP. Otherwise, summons a Mini-Golem in front. Deploys a field around self that greatly increases allies' Physical Defense and Magic Defense and slightly restores their HP and TP.
+味方全体の物理・魔法攻撃力を特大アップ、物理・魔法防御力を小アップさせ、継続ＨＰ回復状態を付与し、物理/魔法無効バリアを展開する。=Boosts Physical and Magic Attack of all allies by a massive amount, boosts their Physical and Magic Defense by a small amount, grants continuous HP recovery, and deploys a physical/magic nullifying barrier.
+【召喚】自分の前に、目の前の敵１キャラを攻撃するぷちゴーレムを召喚する。=[Summon] Summons a Mini-Golem in front of self that attacks 1 enemy directly ahead.
+最も前の味方を中心とした範囲内の味方の魔法防御力を中アップさせる。=Boosts the Magic Defense of allies in an area around the frontmost ally by a medium amount.
+【召喚】自分の前に、目の前の敵１キャラを攻撃するぷちゴーレムを召喚し、最も前の味方を中心とした範囲内の味方の物理・魔法防御力を大アップさせるフィールドを展開する。=[Summon] Summons a Mini-Golem in front of self that attacks 1 enemy directly ahead and deploys a field around the frontmost ally that boosts allies' Physical and Magic Defense by a large amount.
+自分を中心とした範囲内の味方の魔法防御力と物理・魔法攻撃力を特大アップ、ＨＰを中回復させ、魔法吸収バリアを展開する。=Boosts the Magic Defense and Physical and Magic Attack of allies in an area around self by a massive amount, restores a medium amount of HP, and deploys a magic absorption barrier.
+【召喚】自分が召喚したぷちゴーレムが味方にいる場合、ぷちゴーレムのＨＰを中回復させ、そうでない場合、前方にぷちゴーレムを召喚する。自分を中心とした範囲内の味方の物理・魔法防御力を大アップ、ＨＰとＴＰを小回復させるフィールドを展開する。=[Summon] If a Mini-Golem summoned by self is present as an ally, restores a medium amount of its HP; otherwise, summons a Mini-Golem ahead. Deploys a field around self that boosts allies' Physical and Magic Defense by a large amount and restores a small amount of HP and TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_ea6f36d1a9b9:9efb28fb4cc9ee07
-r:"^味方全体の物理・魔法攻撃力を(\d+)アップ味方全体の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Raises the P.ATK and M.ATK of all allies by $1 (18s).\n► Raises the P.DEF and M.DEF of all allies by $2 (18s).\n► Restores $3 HP every second (10s).\n► Deploys a physical and magic nullification barrier that absorbs $4 damage (18s).
+r:"^味方全体の物理・魔法攻撃力を(\d+)アップ味方全体の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Boost P.ATK and M.ATK of all allies by $1 (18s)\n► Boost P.DEF and M.DEF of all allies by $2 (18s)\n► Restore $3 HP per second (10s)\n► Deploy a physical/magic nullifying barrier for $4 DMG (18s)
 // mimi:sk=sk_b3cf6b705e66:3e2b455ff2a41e66
-r:"^ぷちゴーレムを召喚する$"=Cast time: 0.85s.\n► Summons a Mini-Golem.
+r:"^ぷちゴーレムを召喚する$"=Cast time: 0.85s.\n► Summon a Mini-Golem
 // mimi:sk=sk_b86705f3d025:b48a92ea5d036c4e
-r:"^ぷちゴーレムを召喚する物理防御力を(\d+)アップさせるフィールドを展開する魔法防御力を(\d+)アップさせるフィールドを展開する$"=Cast time: 0.85s.\n► Summons a Mini-Golem.\n► Deploys a field that raises P.DEF by $1 (12s, 250 radius).\n► Deploys a field that raises M.DEF by $2 (12s, 250 radius).
+r:"^ぷちゴーレムを召喚する物理防御力を(\d+)アップさせるフィールドを展開する魔法防御力を(\d+)アップさせるフィールドを展開する$"=Cast time: 0.85s.\n► Summon a Mini-Golem\n► Deploy a field boosting P.DEF by $1 (12s, 250 radius)\n► Deploy a field boosting M.DEF by $2 (12s, 250 radius)
 // mimi:sk=sk_c33e4ae68431:b3ce639e85db671c
-r:"^範囲内の味方の魔法防御力を(\d+)アップ範囲内の味方の物理・魔法攻撃力を(\d+)アップ範囲内の味方のＨＰを(\d+)回復(\d+)ダメージ分の魔法吸収バリアを展開する$"=Cast time: 0.92s.\n► Raises the M.DEF of allies in range by $1 (18s, 600 range).\n► Raises the P.ATK and M.ATK of allies in range by $2 (18s, 600 range).\n► Restores $3 HP to allies in range (600 range).\n► Deploys a magic absorption barrier that absorbs $4 damage (18s, 600 range).
+r:"^範囲内の味方の魔法防御力を(\d+)アップ範囲内の味方の物理・魔法攻撃力を(\d+)アップ範囲内の味方のＨＰを(\d+)回復(\d+)ダメージ分の魔法吸収バリアを展開する$"=Cast time: 0.92s.\n► Boost M.DEF of allies in range by $1 (18s, 600 range)\n► Boost P.ATK and M.ATK of allies in range by $2 (18s, 600 range)\n► Restore $3 HP to allies in range (600 range)\n► Deploy a magic absorbing barrier for $4 DMG (18s, 600 range)
 // mimi:sk=sk_a919ba55c9df:fb8ffdbec42df2d1
-r:"^ぷちゴーレムのＨＰを(\d+)回復ぷちゴーレムを召喚する物理・魔法防御力を(\d+)アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する毎秒ＴＰを10回復するフィールドを展開する$"=Cast time: 0.85s.\n► Restores $1 HP to the Mini-Golem.\n► Summons a Mini-Golem.\n► Deploys a field that raises P.DEF and M.DEF by $2 (12s, 710 radius).\n► Deploys a field that restores $3 HP every second (10.5s, 710 radius).\n► Deploys a field that restores 10 TP every second (10.5s, 710 radius).
+r:"^ぷちゴーレムのＨＰを(\d+)回復ぷちゴーレムを召喚する物理・魔法防御力を(\d+)アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する毎秒ＴＰを10回復するフィールドを展開する$"=Cast time: 0.85s.\n► Restore $1 HP to the Mini-Golem\n► Summon a Mini-Golem\n► Deploy a field boosting P.DEF and M.DEF by $2 (12s, 710 radius)\n► Deploy a field restoring $3 HP per second (10.5s, 710 radius)\n► Deploy a field restoring 10 TP per second (10.5s, 710 radius)

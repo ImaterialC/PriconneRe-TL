@@ -1,33 +1,4 @@
-// [mimi:managed] category=Abyss tables=abyss_battle_effect,abyss_quest_data,abyss_schedule,tdf_battle_effect
-
-// --- abyss_schedule ---
-朱火の深淵=Abyss of Crimson Fire
-
-轟流の深淵=Abyss of Raging Currents
-
-玄闇の深淵=Abyss of Profound Darkness
-
-燦爛の深淵=Abyss of Radiance
-
-烈風の深淵=Abyss of Raging Wind
-
-// --- abyss_quest_data ---
-前哨クエスト=Outpost Quest
-
-// --- abyss_battle_effect ---
-バトル開始時、すべてのキャラのＨＰ吸収を中ダウンさせる。=At the start of battle, moderately reduces all characters' HP Drain.
-
-バトル開始時、すべてのモンスターがダメージ\n20％カット状態になる。=At the start of battle, all monsters take 20% less damage.
-
-バトル開始時、すべてのモンスターがダメージ\n30％カット状態になる。=At the start of battle, all monsters take 30% less damage.
-
-バトル開始時、すべてのモンスターの物理防御力をアップさせる。この効果は物理防御力ダウンの影響を受けない。=At the start of battle, increases all monsters' Physical Defense. This effect is unaffected by Physical Defense Down.
-
-バトル開始時、すべてのモンスターの魔法防御力をアップさせる。この効果は魔法防御力ダウンの影響を受けない。=At the start of battle, increases all monsters' Magic Defense. This effect is unaffected by Magic Defense Down.
-
-バトル開始時、すべてのキャラのＨＰ吸収をダウンさせる。=At the start of battle, reduces all characters' HP Drain.
-
-バトル開始時、すべてのモンスターがダメージ\n15％カット状態になる。=At the start of battle, all monsters take 15% less damage.
+// [mimi:managed] category=Abyss tables=tdf_battle_effect
 
 // --- tdf_battle_effect ---
 シャドウ1体追加=Add 1 Shadow
@@ -36,7 +7,7 @@
 シャドウ3体追加=Add 3 Shadows
 ジータ、サレン（サマー）、アメスのシャドウが追加される。=Add the Shadows of Djeeta, Saren (Summer) and Ameth.
 
-シャドウ★6化=Raise Shadows to 6★
+シャドウ★6化=Shadow 6★
 ノゾミのシャドウが★6になる。=Raise the Shadow of Nozomi to 6★.
 
 ノゾミ、ジータ、キョウカのシャドウが★6にな\nる。=Raise the Shadows of Nozomi, Djeeta and Kyouka to 6★.
@@ -49,60 +20,21 @@
 
 ミヤコ、ユカリ、マホ、ユイのシャドウが★6になる。=Raise the Shadows of Miyako, Yukari, Maho and Yui to 6★.
 
-ボス魔法ダメージカット=Boss Magic Damage Reduction
-バトル開始時、ボスモンスターが魔法ダメージ20％カット状態になる。=At the start of battle, the boss monster takes 20% less magic damage.
-
-バトル開始時、ボスモンスターが魔法ダメージ50％カット状態になる。=At the start of battle, the boss monster takes 50% less magic damage.
-
 シズル（サマー）のシャドウが追加される。=Add the Shadow of Shizuru (Summer).
-
-開始時TP回復=TP Recovery at Start
-バトル開始時、ボスモンスターが敵全員のTPを中アップさせる。=At the start of battle, the boss monster moderately increases all enemies' TP.
 
 シャドウ2体追加=Add 2 Shadows
 シズル（サマー）とクリスティーナのシャドウが追加される。=Add the Shadows of Shizuru (Summer) and Christina.
-
-ボスUB強化=Boss UB Enhancement
-ボスモンスターのユニオンバーストが強化される。=Enhances the boss monster's Union Burst.
-
-バトル開始時、ボスモンスターが魔法ダメージ70％カット状態になる。=At the start of battle, the boss monster takes 70% less magic damage.
-
-バトル時間制限=Battle Time Limit
-バトル時間が60秒になる。=Sets the battle time to 60 seconds.
-
-バトル開始時、ボスモンスターが魔法ダメージ100％カット状態になる。=At the start of battle, the boss monster takes 100% less magic damage.
-
-ボス物理ダメージカット=Boss Physical Damage Reduction
-バトル開始時、ボスモンスターが物理ダメージ20％カット状態になる。=At the start of battle, the boss monster takes 20% less physical damage.
-
-バトル開始時、ボスモンスターが物理ダメージ50％カット状態になる。=At the start of battle, the boss monster takes 50% less physical damage.
 
 クウカ（オーエド）のシャドウが追加される。=Add the Shadow of Kuuka (Ooedo).
 
 クウカ（オーエド）とネネカのシャドウが追加される。=Add the Shadows of Kuuka (Ooedo) and Neneka.
 
-バトル開始時、ボスモンスターが物理ダメージ70％カット状態になる。=At the start of battle, the boss monster takes 70% less physical damage.
-
-バトル開始時、ボスモンスターが物理ダメージ100％カット状態になる。=At the start of battle, the boss monster takes 100% less physical damage.
-
-開始時攻撃力アップ=Attack Up at Start
-バトル開始後一定時間、ボスモンスターの物理攻撃力が中アップする。=For a set time after battle starts, the boss monster's Physical Attack is moderately increased.
-
-編成キャラ数制限=Party Size Limit
-編成可能キャラ数が4キャラになる。=Limits the party to 4 characters.
-
-キャラ最大HPダウン=Character Max HP Down
-パーティキャラの最大HPが20％ダウンする。=Reduces party characters' Max HP by 20%.
-
 カリンのシャドウが追加される。=Add the Shadow of Karin.
 
-シャドウ強化=Shadow Enhancement
+シャドウ強化=Shadow Strengthening
 ミヤコ、ユカリ、アユミのシャドウに専用装備が追加される。=Give Unique Equipment to the Shadows of Miyako, Yukari and Ayumi.
 
 ミヤコ、ユカリ、アユミのシャドウが★6になる。=Raise the Shadows of Miyako, Yukari and Ayumi to 6★.
-
-シャドウ物理攻撃力アップ=Shadow Physical Attack Up
-すべてのシャドウの物理攻撃力が大幅に上昇する。=Greatly increases all Shadows' Physical Attack.
 
 カヤ（リベレイター）のシャドウが追加される。=Add the Shadow of Kaya (Liberator).
 
@@ -110,32 +42,13 @@
 
 ミツキのシャドウが★6になる。ツムギ（ハロウィン）、マヒル（クリスマス）、カスミ（マジカル）のシャドウに専用装備が追加される。=Raise the Shadow of Mitsuki to 6★. Give Unique Equipment to the Shadows of Tsumugi (Halloween), Mahiru (Christmas) and Kasumi (Magical).
 
-シャドウ魔法防御力アップ=Shadow Magic Defense Up
-すべてのシャドウの魔法防御力が大幅に上昇する。=Greatly increases all Shadows' Magic Defense.
-
-ツムギ（ハロウィン）、マヒル（クリスマス）、カスミ（マジカル）のシャドウに専用装備が追加され、ミツキのシャドウが★6になる。=Adds Unique Equipment to the Shadows of Tsumugi (Halloween), Mahiru (Christmas), and Kasumi (Magical), and raises Mitsuki's Shadow to 6★.
-
 ノゾミのシャドウが追加される。=Add the Shadow of Nozomi.
 
 ノゾミとキャル（プリンセス）のシャドウが追加される。=Add the Shadows of Nozomi and Kyaru (Princess).
 
 ノゾミのシャドウが★6になる。キャル（プリンセス）のシャドウに専用装備が追加される。=Raise the Shadow of Nozomi to 6★. Give Unique Equipment to the Shadow of Kyaru (Princess).
 
-開始時物理防御力アップ=Physical Defense Up at Start
-バトル開始時、ボスモンスターが敵全員の物理防御力を特大アップさせる。=At the start of battle, the boss monster massively increases all enemies' Physical Defense.
-
-開始時魔法防御力アップ=Magic Defense Up at Start
-バトル開始時、ボスモンスターが敵全員の魔法防御力を特大アップさせる。=At the start of battle, the boss monster massively increases all enemies' Magic Defense.
-
 アヤネのシャドウが追加される。=Add the Shadow of Ayane.
-
-アヤネとぺコリーヌ（サマー）のシャドウが追加される。=Adds the Shadows of Ayane and Pecorine (Summer).
-
-アヤネとぺコリーヌ（サマー）のシャドウが★6になる。=Raises the Shadows of Ayane and Pecorine (Summer) to 6★.
-
-バトル時間が70秒になる。=Sets the battle time to 70 seconds.
-
-バトル時間が45秒になる。=Sets the battle time to 45 seconds.
 
 カスミ、ハツネ、ユイ（プリンセス）のシャドウに専用装備が追加される。=Give Unique Equipment to the Shadows of Kasumi, Hatsune and Yui (Princess).
 
@@ -143,49 +56,11 @@
 
 ハツネ、ユキのシャドウが★6になる。=Raise the Shadows of Hatsune and Yuki to 6★.
 
-シャドウ最大ＨＰアップ=Shadow Max HP Up
-すべてのシャドウの最大ＨＰが大幅に上昇する。=Greatly increases all Shadows' Max HP.
-
 モンスター1体追加=Add 1 Monster
-カーズ・レリックが追加される。=Adds Cursed Relic.
 
 アオイのシャドウが★6になる。=Raise the Shadow of Aoi to 6★.
 
-開始時魔法ダメージカット=Magic Damage Reduction at Start
-バトル開始時、カーズ・レリックが味方全体を魔法ダメージ50%カット状態にさせる。=At the start of battle, Cursed Relic makes all allies take 50% less magic damage.
-
-モンスター強化=Monster Enhancement
-カーズ・レリックのスキルが強化される。=Enhances Cursed Relic's skills.
-
-バトル開始時、カーズ・レリックが味方全体を魔法ダメージ75%カット状態にさせる。=At the start of battle, Cursed Relic makes all allies take 75% less magic damage.
-
-ヒール・レリックが追加される。=Adds Heal Relic.
-
 キャル（ニューイヤー）のシャドウに専用装備が追加される。=Give Unique Equipment to the Shadow of Kyaru (New Year).
-
-開始時物理ダメージカット=Physical Damage Reduction at Start
-バトル開始時、ヒール・レリックが味方全体を物理ダメージ50%カット状態にさせる。=At the start of battle, Heal Relic makes all allies take 50% less physical damage.
-
-ヒール・レリックのスキルが強化される。=Enhances Heal Relic's skills.
-
-バトル開始時、ヒール・レリックが味方全体を物理ダメージ75%カット状態にさせる。=At the start of battle, Heal Relic makes all allies take 75% less physical damage.
-
-ボス物理防御力（ダウン不可）アップ=Boss Physical Defense Up (Cannot Be Reduced)
-バトル開始時、ボスモンスターの物理防御力を小アップさせる。この効果は物理防御力ダウンの影響を受けない。=At the start of battle, slightly increases the boss monster's Physical Defense. This effect is unaffected by Physical Defense Down.
-
-ボス魔法防御力（ダウン不可）アップ=Boss Magic Defense Up (Cannot Be Reduced)
-バトル開始時、ボスモンスターの魔法防御力を小アップさせる。この効果は魔法防御力ダウンの影響を受けない。=At the start of battle, slightly increases the boss monster's Magic Defense. This effect is unaffected by Magic Defense Down.
-
-ボスＴＰダウンカット=Boss TP Down Reduction
-バトル開始時、ボスモンスターがＴＰダウン100％カット状態になる。=At the start of battle, the boss monster becomes immune to TP Down.
-
-バトル開始時、ボスモンスターの物理防御力を中アップさせる。この効果は物理防御力ダウンの影響を受けない。=At the start of battle, moderately increases the boss monster's Physical Defense. This effect is unaffected by Physical Defense Down.
-
-バトル開始時、ボスモンスターの魔法防御力を中アップさせる。この効果は魔法防御力ダウンの影響を受けない。=At the start of battle, moderately increases the boss monster's Magic Defense. This effect is unaffected by Magic Defense Down.
-
-バトル時間が50秒になる。=Sets the battle time to 50 seconds.
-
-ルナポッドが追加される。=Adds Luna Pod.
 
 カイザーインサイトのシャドウが追加される。=Add the Shadow of Kaiser Insight.
 
@@ -195,126 +70,39 @@
 
 サレン、ヨリのシャドウが★6になる。=Raise the Shadows of Saren and Yori to 6★.
 
-シールド・レリックが追加される。=Adds Shield Relic.
-
 ネネカ（ニューイヤー）のシャドウに専用装備が追加される。=Give Unique Equipment to the Shadow of Neneka (New Year).
 
-シールド・レリックのスキルが強化される。=Enhances Shield Relic's skills.
-
-開始時ＨＰ回復=HP Recovery at Start
-バトル開始時、シールド・レリックのが味方全体のＨＰを特大回復させる。=At the start of battle, Shield Relic massively restores all allies' HP.
-
-開始時ＴＰ継続回復付与=Continuous TP Recovery at Start
-バトル開始時、シールド・レリックのが味方全体に継続ＴＰ回復状態を付与する。=At the start of battle, Shield Relic grants all allies continuous TP recovery.
-
-アタック・レリックが追加される。=Adds Attack Relic.
-
 リマのシャドウが★6になる。=Raise the Shadow of Lima to 6★.
-
-アタック・レリックのスキルが強化される。=Enhances Attack Relic's skills.
-
-開始時行動速度アップフィールド=Action Speed Up Field at Start
-バトル開始時、アタック・レリックが味方全体の行動速度を特大アップさせるフィールドを展開する。=At the start of battle, Attack Relic deploys a field that massively increases all allies' action speed.
-
-バトル時間が75秒になる。=Sets the battle time to 75 seconds.
-
-ボスUB・スキル強化=Boss UB and Skill Enhancement
-ボスモンスターのユニオンバーストとスキルが強化される。=Enhances the boss monster's Union Burst and skills.
-
-バトル開始時、ボスモンスターがＴＰダウン50％カット状態になる。=At the start of battle, the boss monster reduces TP Down effects by 50%.
 
 リマ、カヤ、イノリ、サレン（サマー）のシャドウに専用装備が追加される。=Give Unique Equipment to the Shadows of Lima, Kaya, Inori and Saren (Summer).
 
 リマ、カヤ、イノリのシャドウが★6になる。=Raise the Shadows of Lima, Kaya and Inori to 6★.
 
-ミヤコ、レイ（ニューイヤー）、ユカリ、ハツネ、ミサキ（ハロウィン）のシャドウに専用装備が追加される。=Adds Unique Equipment to the Shadows of Miyako, Rei (New Year), Yukari, Hatsune, and Misaki (Halloween).
+ミヤコ、レイ（ニューイヤー）、ユカリ、ハツネ、ミサキ（ハロウィン）のシャドウに専用装備が追加される。=Give Unique Equipment to the Shadows of Miyako, Rei (New Year), Yukari, Hatsune and Misaki (Halloween).
 
 ミヤコ、レイ（ニューイヤー）、ユカリ、ハツネのシャドウが★6になる。=Raise the Shadows of Miyako, Rei (New Year), Yukari and Hatsune to 6★.
-
-モンスター追加=Add Monsters
-
-ユカリ、ホマレ（ニューイヤー）が追加される。=Adds Yukari and Homare (New Year).
-
-タートルタイラント、ホオズキムシが追加される。=Adds Turtle Tyrant and Ground Cherry Bug.
-
-シズル（ノワール）、コッコロ（サマー）が追加される。=Adds Shizuru (Noir) and Kokkoro (Summer).
-
-ゴーレム、ウパルパが追加される。=Adds Golem and Uparupa.
-
-ミヤコ、アオイが追加される。=Adds Miyako and Aoi.
 
 ハツネ（サマー）、サレン（サマー）、スズナ、キョウカのシャドウに専用装備が追加される。=Give Unique Equipment to the Shadows of Hatsune (Summer), Saren (Summer), Suzuna and Kyouka.
 
 スズナ、キョウカのシャドウが★6になる。=Raise the Shadows of Suzuna and Kyouka to 6★.
 
-物理無効バリア=Physical Nullification Barrier
-バトル開始時、すべてのシャドウに物理無効バリアを展開する。=At the start of battle, deploys physical nullification barriers on all Shadows.
-
-魔法無効バリア=Magic Nullification Barrier
-バトル開始時、すべてのシャドウに魔法無効バリアを展開する。=At the start of battle, deploys magic nullification barriers on all Shadows.
-
 レイ（ニューイヤー）、シズル（ノワール）、シズル、ネアのシャドウに専用装備が追加される。=Give Unique Equipment to the Shadows of Rei (New Year), Shizuru (Noir), Shizuru and Nea.
 
 レイ（ニューイヤー）、シズルのシャドウが★6になる。=Raise the Shadows of Rei (New Year) and Shizuru to 6★.
 
-バトル開始時、すべてのシャドウのＴＰを特大回復。=At the start of battle, massively restores all Shadows' TP.
-
-バトル開始時、すべてのシャドウのＴＰを特大回復させ、ＴＰ継続回復状態を付与する。=At the start of battle, massively restores all Shadows' TP and grants them continuous TP recovery.
-
-バトル開始時、すべてのモンスターが魔法ダメージ30％カット状態になる。=At the start of battle, all monsters take 30% less magic damage.
-
-バトル開始時、すべてのモンスターが魔法ダメージ60％カット状態になる。=At the start of battle, all monsters take 60% less magic damage.
-
-ボス行動パターン変化=Boss Action Pattern Change
-ボスモンスターの行動パターンが変化する。=Changes the boss monster's action pattern.
-
-バトル開始時、すべてのモンスターが魔法ダメージ90％カット状態になる。=At the start of battle, all monsters take 90% less magic damage.
-
-バトル開始時、すべてのモンスターが物理ダメージ30％カット状態になる。=At the start of battle, all monsters take 30% less physical damage.
-
-バトル開始時、すべてのモンスターが物理ダメージ60％カット状態になる。=At the start of battle, all monsters take 60% less physical damage.
-
-ジャングルガード、マコトのシャドウ、エリコのシャドウ、スタンプが追加される。=Adds Jungle Guard, the Shadows of Makoto and Eriko, and Stamp.
-
-バトル開始時、すべてのモンスターが物理ダメージ90％カット状態になる。=At the start of battle, all monsters take 90% less physical damage.
-
-全属性ボーナス特大アップ=Massive All Element Bonus Increase
-同属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。=When 4 or more characters of the same element are in the party, their element bonuses are enhanced.
+リン（レンジャー）、サレン（サマー）、リノのシャドウに専用装備１が追加される。=Give Unique Equipment 1 to the Shadows of Rin (Ranger), Saren (Summer) and Rino.
 
 リノのシャドウが★6になる。=Raise the Shadow of Rino to 6★.
 
-サレン（サマー）、リノのシャドウに専用装備２が追加される。=Adds Unique Equipment 2 to the Shadows of Saren (Summer) and Rino.
+サレン（サマー）、リノのシャドウに専用装備２が追加される。=Give Unique Equipment 2 to the Shadows of Saren (Summer) and Rino.
 
-マツリ、ハツネ（サマー）、イオ（サマー）、アメス（サマー）のシャドウに専用装備１が追加される。=Adds Unique Equipment 1 to the Shadows of Matsuri, Hatsune (Summer), Io (Summer), and Ameth (Summer).
+マツリ、ハツネ（サマー）、イオ（サマー）、アメス（サマー）のシャドウに専用装備１が追加される。=Give Unique Equipment 1 to the Shadows of Matsuri, Hatsune (Summer), Io (Summer) and Ameth (Summer).
 
 マツリのシャドウが★6になる。=Raise the Shadow of Matsuri to 6★.
 
-ハツネ（サマー）、イオ（サマー）のシャドウに専用装備２が追加される。=Adds Unique Equipment 2 to the Shadows of Hatsune (Summer) and Io (Summer).
-
-防御力（ダウン不可）アップ=Defense Up (Cannot Be Reduced)
-すべてのモンスターの物理/魔法防御力をアップさせる。この効果は物理/魔法防御力ダウンの影響を受けない。=Increases all monsters' Physical and Magic Defense. This effect is unaffected by Physical and Magic Defense Down.
-
-全ダメージカット=All Damage Reduction
-すべてのモンスターが受けるダメージを一定値カットさせる。=Reduces the damage all monsters take by a set amount.
-
-すべてのモンスターの与えるダメージをアップさせる。=Increases the damage all monsters deal.
-
-すべてのモンスターの物理/魔法防御力をアップさせる。=Increases all monsters' Physical and Magic Defense.
-
-クリティカルダウン=Critical Down
-すべてのキャラの物理/魔法クリティカルをダウンさせる。=Reduces all characters' Physical and Magic Critical.
-
-すべてのキャラのＨＰ吸収をダウンさせる。=Reduces all characters' HP Drain.
-
-すべてのモンスターがＴＰダウンカット状態になる。=All monsters become resistant to TP Down.
-
-すべてのキャラのＨＰ回復量をダウンさせる。=Reduces the amount of HP all characters recover.
-
-すべてのモンスターが一度の行動で受けるダメージの値が「2000000」以上の場合、ダメージの値に応じてダメージ量を減少させる。=If the damage all monsters take from a single action is 2,000,000 or more, the damage is reduced based on its amount.
+ハツネ（サマー）、イオ（サマー）のシャドウに専用装備２が追加される。=Give Unique Equipment 2 to the Shadows of Hatsune (Summer) and Io (Summer).
 
 ツムギのシャドウが追加される。=Add the Shadow of Tsumugi.
-
-すべてのキャラのＴＰ上昇をダウンさせる。=Reduces all characters' TP Boost.
 
 ハツネ（サマー）、サレン（サマー）、キョウカのシャドウに専用装備が追加される。=Give Unique Equipment to the Shadows of Hatsune (Summer), Saren (Summer) and Kyouka.
 
@@ -324,16 +112,8 @@
 
 ネア、ミフユ、カスミのシャドウが★6になる。=Raise the Shadows of Nea, Mifuyu and Kasumi to 6★.
 
-バトル開始時、すべてのシャドウのＴＰを回復。=At the start of battle, restores all Shadows' TP.
-
-プチグリフォン、バルーンバードが追加される。=Adds Petit Griffin and Balloon Bird.
-
 ミソギ、ユカリのシャドウが追加される。=Add the Shadows of Misogi and Yukari.
 
-ゴーレム、ウェアウルフが追加される。=Adds Golem and Werewolf.
-
 シズル、シオリのシャドウが追加される。=Add the Shadows of Shizuru and Shiori.
-
-ゴブリンガード、アルトバードが追加される。=Adds Goblin Guard and Alto Bird.
 
 ルカ、コッコロ（サマー）のシャドウが追加される。=Add the Shadows of Ruka and Kokkoro (Summer).

@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=105901 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 コッコロ=Kokkoro
 
 // --- unit_data.comment ---
@@ -14,7 +15,7 @@
 アメスアミュレット=Ameth Amulet
 
 // --- unique_equipment_data.description ---
-常にコッコロの傍らにいる風を司る精霊。見た目は小さいが、使役者であるコッコロの成長と共に力を高め大精霊級の力を内に秘めている。=A wind spirit that is always by Kokkoro's side. Though small in appearance, it grows in power alongside its master, Kokkoro, and holds the power of a great spirit within.
+常にコッコロの傍らにいる風を司る精霊。見た目は小さいが、使役者であるコッコロの成長と共に力を高め大精霊級の力を内に秘めている。=A wind spirit always hovering by Kokkoro's side. Small in appearance, it has grown stronger alongside its master Kokkoro and harbors power on par with a Great Spirit.
 
 // (global_master.db_20230330)
 コッコロが着用している花飾り。神と崇めし偉大な存在の加護を受けており、その花から漂う優しい香りは、戦う勇気を授けてくれる。=Kokkoro's treasured hair ornament. Blessed by the divine entity she faithfully worships, its delicate fragrance renews her strength to face whatever challenges arise.
@@ -101,23 +102,23 @@
 精霊の啓示+=Spiritual Epiphany+
 
 // --- skill_data.description ---
-味方全体の物理・魔法攻撃力を小アップさせ、自分のＨＰを中回復する。=Slightly increases all allies' Physical and Magic Attack and moderately restores own HP.
-味方全体の行動速度を小アップさせ、物理攻撃力を小アップさせる。=Slightly increases all allies' action speed and slightly increases their Physical Attack.
-自分のＨＰを大回復する。味方全体のＨＰを中回復、物理・魔法攻撃力を大アップ、ＴＰ上昇を小アップさせる。発動時既に自分が物理・魔法攻撃力アップ状態だった場合、さらに追加で味方全体の物理・魔法攻撃力を極大アップさせる。=Greatly restores own HP. Moderately restores all allies' HP, greatly increases their Physical and Magic Attack, and slightly increases their TP Boost. If self was already affected by a Physical or Magic Attack increase when this skill activates, additionally massively increases all allies' Physical and Magic Attack.
-目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を中アップ、ＴＰ上昇を小アップする。=Deals medium physical damage to 1 enemy in front, moderately increases own Physical Attack, and slightly increases own TP Boost.
-味方全体の行動速度を大アップ、物理攻撃力を特大アップ、物理クリティカルを大アップさせる。最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせ、味方全体のＴＰを小回復させる。=Greatly increases all allies' action speed, massively increases their Physical Attack, and greatly increases their Physical Critical. Massively increases the Physical Attack and greatly increases the Physical Critical of the ally with the highest Physical Attack, and slightly restores all allies' TP.
-目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力を中アップ、ＴＰ上昇を小アップする。自分が物理・魔法攻撃力アップ状態の場合、さらに追加で物理大ダメージを与え、最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージとＴＰ上昇を小アップ、ＴＰを中回復させる。=Deals large physical damage to 1 enemy in front, moderately increases own Physical Attack, and slightly increases own TP Boost. If self is affected by a Physical or Magic Attack increase, additionally deals large physical damage, massively increases the Physical Attack and greatly increases the Physical Critical of the ally with the highest Physical Attack, slightly increases their critical damage and TP Boost, and moderately restores their TP.
+味方全体の物理・魔法攻撃力を小アップさせ、自分のＨＰを中回復する。=Boosts Physical and Magic Attack of all allies by a small amount and restores a medium amount of own HP.
+味方全体の行動速度を小アップさせ、物理攻撃力を小アップさせる。=Boosts Action Speed and Physical Attack of all allies by a small amount.
+自分のＨＰを大回復する。味方全体のＨＰを中回復、物理・魔法攻撃力を大アップ、ＴＰ上昇を小アップさせる。発動時既に自分が物理・魔法攻撃力アップ状態だった場合、さらに追加で味方全体の物理・魔法攻撃力を極大アップさせる。=Restores a large amount of own HP. Restores a medium amount of HP to all allies, boosts their Physical and Magic Attack by a large amount, and boosts their TP Boost by a small amount. If self already has a Physical and Magic Attack buff active upon activation, additionally boosts Physical and Magic Attack of all allies by a colossal amount.
+目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を中アップ、ＴＰ上昇を小アップする。=Deals medium physical damage to 1 enemy directly ahead and boosts own Physical Attack by a medium amount and TP Boost by a small amount.
+味方全体の行動速度を大アップ、物理攻撃力を特大アップ、物理クリティカルを大アップさせる。最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせ、味方全体のＴＰを小回復させる。=Boosts Action Speed of all allies by a large amount, boosts their Physical Attack by a massive amount, and boosts their Physical Critical by a large amount. Boosts the Physical Attack of the ally with the highest Physical Attack by a massive amount and their Physical Critical by a large amount, and restores a small amount of TP to all allies.
+目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力を中アップ、ＴＰ上昇を小アップする。自分が物理・魔法攻撃力アップ状態の場合、さらに追加で物理大ダメージを与え、最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージとＴＰ上昇を小アップ、ＴＰを中回復させる。=Deals large physical damage to 1 enemy directly ahead and boosts own Physical Attack by a medium amount and TP Boost by a small amount. If self has a Physical and Magic Attack buff active, additionally deals large physical damage, boosts the Physical Attack of the ally with the highest Physical Attack by a massive amount, boosts their Physical Critical by a large amount, boosts their Physical Critical Damage and TP Boost by a small amount, and restores a medium amount of their TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_79c9cc061c5b:0c940115408ab634
-r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ自分のＨＰを(\d+)回復$"=► Raises the P.ATK of all allies by $1 (18s).\n► Raises the M.ATK of all allies by $2 (18s).\n► Restores own HP by $3.
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ自分のＨＰを(\d+)回復$"=► Boost P.ATK of all allies by $1 (18s)\n► Boost M.ATK of all allies by $2 (18s)\n► Restore $3 own HP
 // mimi:sk=sk_46cdb2340160:a2cb0cf663abfa19
-r:"^味方全体の行動速度20％アップ味方全体の物理攻撃力を(\d+)アップ$"=Cast time: 1.4s.\n► Increases the action speed of all allies by 20% (12s).\n► Raises the P.ATK of all allies by $1 (12s).
+r:"^味方全体の行動速度20％アップ味方全体の物理攻撃力を(\d+)アップ$"=Cast time: 1.4s.\n► Boost Action Speed of all allies by 20% (12s)\n► Boost P.ATK of all allies by $1 (12s)
 // mimi:sk=sk_962b9036bf5e:d41bd68bd05f2fa3
-r:"^自分のＨＰを(\d+)回復味方全体のＨＰを(\d+)回復味方全体の物理・魔法攻撃力を(\d+)アップ味方全体のＴＰ上昇を10アップ自分が物理・魔法攻撃力アップ状態の場合、味方全体の物理・魔法攻撃力を(\d+)アップ$"=► Restores own HP by $1.\n► Restores the HP of all allies by $2.\n► Raises the P.ATK and M.ATK of all allies by $3 (18s).\n► Raises the TP Boost of all allies by 10 (18s).\n► If own P.ATK or M.ATK is raised: Raises the P.ATK and M.ATK of all allies by $4 (18s).
+r:"^自分のＨＰを(\d+)回復味方全体のＨＰを(\d+)回復味方全体の物理・魔法攻撃力を(\d+)アップ味方全体のＴＰ上昇を10アップ自分が物理・魔法攻撃力アップ状態の場合、味方全体の物理・魔法攻撃力を(\d+)アップ$"=► Restore $1 own HP\n► Restore $2 HP to all allies\n► Boost P.ATK and M.ATK of all allies by $3 (18s)\n► Boost TP Boost of all allies by 10 (18s)\n► If self has a P.ATK and M.ATK buff active, boost P.ATK and M.ATK of all allies by $4 (18s)
 // mimi:sk=sk_902d6f759b1b:2b976dbfbec75b87
-r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ$"=Cast time: 0.66s.\n► Deals $1 P.DMG to 1 enemy.\n► Raises own P.ATK by $2 (12s).\n► Raises own TP Boost by 15 (12s).
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ$"=Cast time: 0.66s.\n► Deal $1 P.DMG to 1 enemy\n► Boost own P.ATK by $2 (12s)\n► Boost own TP Boost by 15 (12s)
 // mimi:sk=sk_89fa6549643f:00b3d6dc66a3c815
-r:"^味方全体の行動速度60％アップ味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ味方全体のＴＰを50回復$"=Cast time: 1.4s.\n► Increases the action speed of all allies by 60% (18s).\n► Raises the P.ATK of all allies by $1 (18s).\n► Raises the P.CRIT of all allies by 100 (18s).\n► Raises the P.ATK of 1 ally by $2 (18s).\n► Raises that ally's P.CRIT by 100 (18s).\n► Restores 50 TP to all allies.
+r:"^味方全体の行動速度60％アップ味方全体の物理攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ味方全体のＴＰを50回復$"=Cast time: 1.4s.\n► Boost Action Speed of all allies by 60% (18s)\n► Boost P.ATK of all allies by $1 (18s)\n► Boost P.CRIT of all allies by 100 (18s)\n► Boost P.ATK of 1 ally by $2 (18s)\n► Boost P.CRIT of 1 ally by 100 (18s)\n► Restore 50 TP to all allies
 // mimi:sk=sk_35b5b80831b8:6dd2d989268f9a8f
-r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ自分が物理・魔法攻撃力アップ状態の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリティカルを120アップ対象の味方の物理クリダメを12％アップ対象の味方のＴＰ上昇を5アップ対象の味方のＴＰを150回復$"=Cast time: 0.66s.\n► Deals $1 P.DMG to 1 enemy.\n► Raises own P.ATK by $2 (12s).\n► Raises own TP Boost by 15 (12s).\n\nIf own P.ATK or M.ATK is raised:\n► Deals $3 P.DMG to 1 enemy.\n► Raises the target ally's P.ATK by $4 (12s).\n► Raises the target ally's P.CRIT by 120 (12s).\n► Raises the target ally's physical critical damage by 12% (12s).\n► Raises the target ally's TP Boost by 5 (12s).\n► Restores 150 TP to the target ally.
+r:"^敵単体に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ自分が物理・魔法攻撃力アップ状態の場合、以下の効果が発動する敵単体に(\d+)の物理ダメージ対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリティカルを120アップ対象の味方の物理クリダメを12％アップ対象の味方のＴＰ上昇を5アップ対象の味方のＴＰを150回復$"=Cast time: 0.66s.\n► Deal $1 P.DMG to 1 enemy\n► Boost own P.ATK by $2 (12s)\n► Boost own TP Boost by 15 (12s)\n\nIf self has a P.ATK and M.ATK buff active:\n► Deal $3 P.DMG to 1 enemy\n► Boost P.ATK of the target ally by $4 (12s)\n► Boost P.CRIT of the target ally by 120 (12s)\n► Boost P.CRIT DMG of the target ally by 12% (12s)\n► Boost TP Boost of the target ally by 5 (12s)\n► Restore 150 TP to the target ally

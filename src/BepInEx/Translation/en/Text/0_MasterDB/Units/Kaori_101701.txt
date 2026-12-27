@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=101701 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 カオリ=Kaori
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 カオリが使う琉球空手の奥義が記された巻物。特殊な術式により、達人の練気にのみ反応して文字が浮かびあがるという。=A sacred scroll describing the most secret techniques of the Ryukyuan school of karate that Kaori follows. Thanks to a unique enchantment, its words are invisible until a true master's spirit illuminates them.
 
 // --- unit_comments.description ---
-キミ、見て見て～\nお月さまと夜のダンスさ～！\nキラキラして、綺麗でしょー？\n…あは～、見つめすぎだよ～♪=Hey, look! The moon and the night are dancing! They're all sparkly and pretty, right? ...Ahaha, you're staring too much♪
-なんくるないさー！\nはい、言ってみて～？\n…うんうん、いいね～♪\nいつでも私の故郷に住めるよ～♪=Nankurunaisa! Come on, say it~? ...Mm-hm, nice♪ You can live in my hometown anytime~♪
-キミと一緒にいると、いつだって\n胸の奥のリズムが高鳴るね～♪\nどうしてかな～？\nねぇ、どうしてだと思う～？=When I'm with you, the rhythm deep in my heart always starts racing~♪ I wonder why~? Hey, why do you think~?
-海辺で踊ってると\n私の故郷を思い出すよ～\nいつかキミを連れて\nあの海辺を歩いてみたいさ～♪=Dancing by the sea reminds me of my hometown~ Someday, I wanna take you there and walk along that shore~♪
-ちょっと手を出して～？\n…よしっ、つかまえたよ～♪\nもう逃げられないからね～？\n夜が明けるまで、踊ろうね～♪=Give me your hand for a sec~? ...Gotcha♪ You can't get away now, okay~? Let's dance till dawn~♪
+キミ、見て見て～\nお月さまと夜のダンスさ～！\nキラキラして、綺麗でしょー？\n…あは～、見つめすぎだよ～♪=Hey, hey, look at this~ A midnight dance with the moon~! Sparkly and pretty, right~? ...Aha~, you're staring way too much~♪
+なんくるないさー！\nはい、言ってみて～？\n…うんうん、いいね～♪\nいつでも私の故郷に住めるよ～♪=Nankurunaisa! Come on, give it a try~? ...Mm-hm, nice~♪ You could move to my hometown anytime you want~♪
+キミと一緒にいると、いつだって\n胸の奥のリズムが高鳴るね～♪\nどうしてかな～？\nねぇ、どうしてだと思う～？=Whenever I'm with you, the rhythm deep in my chest always starts racing~♪ I wonder why~? Hey, why do you think~?
+海辺で踊ってると\n私の故郷を思い出すよ～\nいつかキミを連れて\nあの海辺を歩いてみたいさ～♪=Dancing by the shore reminds me of my hometown~ I'd love to bring you along someday and walk down that beach together~♪
+ちょっと手を出して～？\n…よしっ、つかまえたよ～♪\nもう逃げられないからね～？\n夜が明けるまで、踊ろうね～♪=Hold out your hand for a sec~? ...Gotcha! Caught you~♪ You're not getting away now~? Let's dance until the sun comes up~♪
 
 // (global_master.db_20230330)
 ハイターイ！\n元気にあいさつすると、\n気分がいいさ～！=Haitai! Always feels good to give a lively greeting!
@@ -37,8 +38,8 @@
 誕生日おめでとうさ～！\nお祝いに私が、\n24時間連続で祝いの踊りを\n踊り続けてあげるさ～！=Happy birthday to you! For your present, I'll perform a non-stop birthday dance for 24 hours straight!
 
 // --- room_unit_comments.description ---
-今日はキミと\nいつまでも歌って\n踊りたい気分さ～♪=I feel like singing and dancing with you all day today~♪
-あは～♪\nキミの隣は、故郷より\n落ち着くかも～…♪=Ahaha♪ Being by your side might feel even cozier than home~...♪
+今日はキミと\nいつまでも歌って\n踊りたい気分さ～♪=Today I'm in the mood to sing and dance with you forever~♪
+あは～♪\nキミの隣は、故郷より\n落ち着くかも～…♪=Aha~♪ Being right next to you might feel even more relaxing than back home...♪
 
 // (global_master.db_20230330)
 やっさー\n踊ってると、どんどん\n楽しくなるさー！=Yep, dancing sure does make everything more fun!
@@ -82,7 +83,7 @@
 もぐもぐ…もっと\nおかわりがほしいさー=*munch, munch* I could do with a second helping!
 
 // --- skill_data.name ---
-真・琉球犬ナックルラッシュ=True Ryukyu Hound Knuckle Rush
+真・琉球犬ナックルラッシュ=True Ryukyu Dog Knuckle Rush
 
 // (global_master.db_20230330)
 琉球犬ナックルアロー=Ryukyu-Ken Knuckle Cannon
@@ -93,9 +94,9 @@
 琉球犬式練気術+=Ryukyu-Ken Martial Breathing+
 
 // --- skill_data.description ---
-自分が敵を攻撃するたびに、以降その敵に自分が与えるダメージが増加する。この効果は最大５回まで累積する。=Each time own attacks hit an enemy, increases the damage own attacks deal to that enemy thereafter. This effect stacks up to 5 times.
-自分の物理攻撃力を中アップし、目の前の敵１キャラに物理極大ダメージを与える。=Moderately increases own Physical Attack and deals massive physical damage to 1 enemy in front.
+自分が敵を攻撃するたびに、以降その敵に自分が与えるダメージが増加する。この効果は最大５回まで累積する。=Each time self attacks an enemy, the damage self deals to that enemy increases thereafter. This effect stacks up to 5 times.
+自分の物理攻撃力を中アップし、目の前の敵１キャラに物理極大ダメージを与える。=Boosts own Physical Attack by a medium amount and deals colossal physical damage to 1 enemy directly ahead.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_e5dcd96bed46:662da52fb668918f
-r:"^攻撃する度にダメージ(\d+)増加$"=Cast time: 1s.\n► Increases damage dealt by $1 each time an attack hits
+r:"^攻撃する度にダメージ(\d+)増加$"=Cast time: 1s.\n► Increase DMG by $1 each time self attacks

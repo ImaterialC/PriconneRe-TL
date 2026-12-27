@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=101401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 カスミ=Kasumi
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 カスミが愛用する探偵道具の一つ。数々の事件を共に解決してきたこの虫眼鏡は、どんな些細な事象も見逃さず、相手の退路を断つ。=One of Kasumi's indispensible tools of the detective trade, which she has used to solve countless puzzling cases. Never missing the tiniest of clues, it leads her without fail to the one true culprit.
 
 // --- unit_comments.description ---
-この手にあるのは真実の輝き\nずっと、私が求めていたものさ\n今度はちゃんと笑顔を贈るよ\nキーリ…大切な、もう一人の私=The truth shines in my hands. It's what I've been seeking all along. This time, I'll give you a proper smile, Kiri... my precious other self.
-迷い惑う人々に救いの光を与える\n知的で格好良い名探偵、か\n…そう在り続けたいものだね\n『私自身』への、誓いとして=A cool, intelligent great detective who brings a light of salvation to those lost and confused... That's who I want to keep being. A vow to "myself."
-名探偵としての私\n儚く弱々しい私\nどちらも紛れもなく私だよ\n全部見せられるのは、君だけさ♪=The me who's a great detective, and the frail, timid me... Both are undoubtedly me. You're the only one I can show all of myself to♪
-『大好きです、先輩♪』\nわぁ違う！　今のは私じゃなくて\nキーリが言ったんだよ！\nもうっ、正直すぎるよキーリは！="I love you, senpai♪" Wah, no! That wasn't me, Kiri said that! Geez, Kiri's too honest!
-…ねぇ、助手くん。私たちは\n探偵と助手としてなかなかの\n名コンビになったと思うんだ\nだから、ね…次は仕事以外でも…=...Hey, Assistant-kun. I think we've become quite the famous detective and assistant duo. So, um... next time, maybe we could do something besides work...
+この手にあるのは真実の輝き\nずっと、私が求めていたものさ\n今度はちゃんと笑顔を贈るよ\nキーリ…大切な、もう一人の私=What shines in my hand is the brilliance of truth—the very thing I've been searching for all along. This time, I'll give you a proper smile... Kiri, my precious other self.
+迷い惑う人々に救いの光を与える\n知的で格好良い名探偵、か\n…そう在り続けたいものだね\n『私自身』への、誓いとして=A cool, sharp master detective who shines a guiding light for the lost... Yes, I want to keep being that—as a vow to myself.
+名探偵としての私\n儚く弱々しい私\nどちらも紛れもなく私だよ\n全部見せられるのは、君だけさ♪=The master detective me, and the fragile, vulnerable me—both are undeniably me. You're the only one I can show it all to♪
+『大好きです、先輩♪』\nわぁ違う！　今のは私じゃなくて\nキーリが言ったんだよ！\nもうっ、正直すぎるよキーリは！="I love you, Senpai♪" W-Wait, no! That wasn't me, that was Kiri talking! Jeez, you're way too honest, Kiri!
+…ねぇ、助手くん。私たちは\n探偵と助手としてなかなかの\n名コンビになったと思うんだ\nだから、ね…次は仕事以外でも…=...Hey, Assistant-kun. I think we've become quite the iconic detective-and-assistant duo. So, um... next time, maybe outside of work too...?
 
 // (global_master.db_20230330)
 私の好きな推理小説の\n新作が出るんだ\nよければ君もどうだ？\n全巻貸すよ！=A new volume of my favorite mystery series is coming out soon! Care to give it a read? I'll lend you the whole set!
@@ -37,8 +38,8 @@
 誕生日の余興に、今日は\n助手くんが探偵役をしてみよう\n…ねぇ先生、今日はどんな謎に\n挑まれるんですか？　ふふっ♪=It's your birthday, so what say you take on the role of detective for the day? So, Mr. Detective! What sort of case are you pursuing today? Hehe. ♪
 
 // --- room_unit_comments.description ---
-犯人はこの中にいる！\n探偵として一度は\n言ってみたいセリフさ=The culprit is among us! It's a line every detective wants to say at least once.
-助手くんの情報を\n仕入れておかないと…\n理想の私を、ずっと\n見ていてほしいからね=I should learn more about Assistant-kun... I want you to keep watching the ideal version of me.
+犯人はこの中にいる！\n探偵として一度は\n言ってみたいセリフさ="The culprit is among us!" That's a line every detective wants to say at least once.
+助手くんの情報を\n仕入れておかないと…\n理想の私を、ずっと\n見ていてほしいからね=I'd better gather intel on Assistant-kun... I want you to keep watching my ideal self forever, after all.
 
 // (global_master.db_20230330)
 探偵というのは\n謎を追い求める\n生き物なのさっ！=It's a detective's natural instinct to pursue mysteries!
@@ -66,7 +67,7 @@
 
 // --- skill_data.name ---
 トゥルーエンドケース=True End Case
-ルートオブバインド++=Route of Bind++
+ルートオブバインド++=Binding Route++
 
 // (global_master.db_20230330)
 クリミナルプリズン=Criminal Prison
@@ -77,21 +78,21 @@
 ディテクティブマインド+=Detective Mind+
 
 // --- skill_data.description ---
-前から３番目の敵を中心とした範囲内の敵の魔法防御力を特大ダウン、ＴＰ上昇を小ダウンさせるフィールドを展開し、行動速度を小ダウンさせる。=Creates a field around the third enemy from the front that greatly decreases enemies' Magic Defense and slightly decreases their TP Gain. Also slightly decreases their action speed.
-前方範囲内の敵に魔法小ダメージを与え、束縛し、自分に【証拠】（上限５）を１個付与する。=Deals minor magic damage to enemies in front, binds them, and grants self 1 [Evidence] (max 5).
-目の前の敵１キャラに魔法中ダメージを与え、混乱させる。【証拠】が最大の場合、このスキルは必ずクリティカルし、前方範囲内の敵に魔法中ダメージを与える。範囲内の敵の数に応じて、追加ダメージが増加する。=Deals medium magic damage to 1 enemy in front and confuses them. If [Evidence] is at maximum, this skill always lands a critical hit and deals medium magic damage to enemies in front. Additional damage increases based on the number of enemies in range.
-前から３番目の敵を中心とした範囲内の敵の魔法防御力を特大ダウン、ＴＰ上昇を小ダウンさせるフィールドを展開し、行動速度を中ダウンさせ、【カウントダウン】を付与し、５カウント後に敵全体に魔法小ダメージを与える。このスキルによるダメージでは敵のＴＰは回復しない。【証拠】が最大の場合、このスキルは必ずクリティカルする。=Creates a field around the third enemy from the front that greatly decreases enemies' Magic Defense, slightly decreases their TP Gain, and moderately decreases their action speed. Applies [Countdown], then deals minor magic damage to all enemies after 5 counts. Damage from this skill does not restore enemy TP. If [Evidence] is at maximum, this skill always lands a critical hit.
-前方範囲内の敵に魔法小ダメージを与え、束縛し、自分に【証拠】（上限５）を１個付与する。範囲内の敵の数に応じて、束縛時間が増加する。=Deals minor magic damage to enemies in front, binds them, and grants self 1 [Evidence] (max 5). Binding duration increases based on the number of enemies in range.
-前方範囲内の敵に魔法中ダメージを与え、束縛し、自分に【証拠】（上限５）を１個付与する。その後、【証拠】が最大の場合、前方範囲内の敵に魔法中ダメージを与え、受けるクリティカルダメージを小アップさせ、物理・魔法攻撃力アップ効果を解除する。範囲内の敵の数に応じて、束縛時間、ダメージ、【証拠】の付与数が増加する。このスキルは必ずクリティカルする。=Deals medium magic damage to enemies in front, binds them, and grants self 1 [Evidence]. Then, if [Evidence] is at maximum, deals medium magic damage to enemies in front, slightly increases the critical damage they take, and dispels effects that increase Physical Attack or Magic Attack. Binding duration, damage, and the number of [Evidence] granted increase based on the number of enemies in range. This skill always lands a critical hit.
+前から３番目の敵を中心とした範囲内の敵の魔法防御力を特大ダウン、ＴＰ上昇を小ダウンさせるフィールドを展開し、行動速度を小ダウンさせる。=Deploys a field around the third enemy from the front that lowers enemies' Magic Defense by a massive amount and TP Boost by a small amount, and lowers their Action Speed by a small amount.
+前方範囲内の敵に魔法小ダメージを与え、束縛し、自分に【証拠】（上限５）を１個付与する。=Deals small magic damage to enemies in a forward range, inflicts Bind, and grants 1 stack of [Evidence] (max 5) to self.
+目の前の敵１キャラに魔法中ダメージを与え、混乱させる。【証拠】が最大の場合、このスキルは必ずクリティカルし、前方範囲内の敵に魔法中ダメージを与える。範囲内の敵の数に応じて、追加ダメージが増加する。=Deals medium magic damage to 1 enemy directly ahead and inflicts Confusion. If [Evidence] is at max stacks, this skill is guaranteed to critically hit and deals medium magic damage to enemies in a forward range. The additional damage increases based on the number of enemies in range.
+前から３番目の敵を中心とした範囲内の敵の魔法防御力を特大ダウン、ＴＰ上昇を小ダウンさせるフィールドを展開し、行動速度を中ダウンさせ、【カウントダウン】を付与し、５カウント後に敵全体に魔法小ダメージを与える。このスキルによるダメージでは敵のＴＰは回復しない。【証拠】が最大の場合、このスキルは必ずクリティカルする。=Deploys a field around the third enemy from the front that lowers enemies' Magic Defense by a massive amount and TP Boost by a small amount, lowers their Action Speed by a medium amount, and applies [Countdown], dealing small magic damage to all enemies after 5 counts. Damage from this skill does not restore enemy TP. If [Evidence] is at max stacks, this skill is guaranteed to critically hit.
+前方範囲内の敵に魔法小ダメージを与え、束縛し、自分に【証拠】（上限５）を１個付与する。範囲内の敵の数に応じて、束縛時間が増加する。=Deals small magic damage to enemies in a forward range, inflicts Bind, and grants 1 stack of [Evidence] (max 5) to self. Bind duration increases based on the number of enemies in range.
+前方範囲内の敵に魔法中ダメージを与え、束縛し、自分に【証拠】（上限５）を１個付与する。その後、【証拠】が最大の場合、前方範囲内の敵に魔法中ダメージを与え、受けるクリティカルダメージを小アップさせ、物理・魔法攻撃力アップ効果を解除する。範囲内の敵の数に応じて、束縛時間、ダメージ、【証拠】の付与数が増加する。このスキルは必ずクリティカルする。=Deals medium magic damage to enemies in a forward range, inflicts Bind, and grants 1 stack of [Evidence] (max 5) to self. Afterward, if [Evidence] is at max stacks, deals medium magic damage to enemies in a forward range, increases critical damage taken by a small amount, and removes Physical and Magic Attack buff effects. Bind duration, damage, and stacks of [Evidence] gained increase based on the number of enemies in range. This skill is guaranteed to critically hit.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_d026ad589f31:1ee097a7a4173b19
-r:"^フィールド内の敵の魔法防御力(\d+)ダウンフィールド内の敵のＴＰ上昇10ダウン範囲内の敵の行動速度10％ダウン$"=► Decreases M.DEF of enemies in the field by $1 (16s, 300 radius)\n► Decreases TP Gain of enemies in the field by 10 (16s, 300 radius)\n► Decreases action speed of enemies in range by 10% (16s, 300 range)
+r:"^フィールド内の敵の魔法防御力(\d+)ダウンフィールド内の敵のＴＰ上昇10ダウン範囲内の敵の行動速度10％ダウン$"=► Lower M.DEF of enemies in the field by $1 (16s, 300 radius)\n► Lower TP Boost of enemies in the field by 10 (16s, 300 radius)\n► Lower Action Speed of enemies in range by 10% (16s, 300 range)
 // mimi:sk=sk_3e5bb304d46b:c7b1c0d31c229e09
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする自分に証拠を１つ付与する$"=Cast time: 1.4s.\n► Deals $1 M.DMG to enemies in range (800 range)\n► Incapacitates enemies in range (2.5s, 800 range)\n► Grants self 1 Evidence
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする自分に証拠を１つ付与する$"=Cast time: 1.4s.\n► Deal $1 M.DMG to enemies in range (800 range)\n► Bind enemies in range for a set time (2.5s, 800 range)\n► Grant 1 Evidence to self
 // mimi:sk=sk_2a48efbeb1e0:27e0352d3816e376
-r:"^敵単体に(\d+)の魔法ダメージ敵単体を混乱させる証拠が５つの場合、範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.4s.\n► Deals $1 M.DMG to 1 enemy\n► Confuses 1 enemy (7.5s)\n► If Evidence is at 5, deals $2 M.DMG to enemies in range (1200 range)
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を混乱させる証拠が５つの場合、範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.4s.\n► Deal $1 M.DMG to 1 enemy\n► Confuse 1 enemy (7.5s)\n► If Evidence is at 5, deal $2 M.DMG to enemies in range (1200 range)
 // mimi:sk=sk_c09b04d79e33:c9290815602a7071
-r:"^フィールド内の敵の魔法防御力(\d+)ダウンフィールド内の敵のＴＰ上昇10ダウン範囲内の敵の行動速度30％ダウン敵全体に(\d+)の魔法ダメージ$"=► Decreases M.DEF of enemies in the field by $1 (18s, 410 radius)\n► Decreases TP Gain of enemies in the field by 10 (18s, 410 radius)\n► Decreases action speed of enemies in range by 30% (18s, 300 range)\n► Deals $2 M.DMG to all enemies
+r:"^フィールド内の敵の魔法防御力(\d+)ダウンフィールド内の敵のＴＰ上昇10ダウン範囲内の敵の行動速度30％ダウン敵全体に(\d+)の魔法ダメージ$"=► Lower M.DEF of enemies in the field by $1 (18s, 410 radius)\n► Lower TP Boost of enemies in the field by 10 (18s, 410 radius)\n► Lower Action Speed of enemies in range by 30% (18s, 300 range)\n► Deal $2 M.DMG to all enemies
 // mimi:sk=sk_029a635ed0a9:d3d36fbd44c0de77
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする自分に証拠を１つ付与する証拠が５つの場合、以下の効果が発動する範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の被クリダメを8％アップ範囲内の敵の攻撃力アップ効果を解除する$"=Cast time: 1.4s.\n► Deals $1 M.DMG to enemies in range (1200 range)\n► Incapacitates enemies in range (2.5s, 1200 range)\n► Grants self 1 Evidence\n\nIf Evidence is at 5:\n► Deals $2 M.DMG to enemies in range (1200 range)\n► Increases critical damage taken by enemies in range by 8% (12s, 1200 range)\n► Dispels effects that increase Attack of enemies in range (1200 range)
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする自分に証拠を１つ付与する証拠が５つの場合、以下の効果が発動する範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の被クリダメを8％アップ範囲内の敵の攻撃力アップ効果を解除する$"=Cast time: 1.4s.\n► Deal $1 M.DMG to enemies in range (1200 range)\n► Bind enemies in range for a set time (2.5s, 1200 range)\n► Grant 1 Evidence to self\n\nIf Evidence is at 5:\n► Deal $2 M.DMG to enemies in range (1200 range)\n► Increase CRIT DMG taken by enemies in range by 8% (12s, 1200 range)\n► Remove ATK buffs from enemies in range (1200 range)

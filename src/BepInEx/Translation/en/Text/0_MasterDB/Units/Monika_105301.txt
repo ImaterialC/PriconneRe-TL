@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=105301 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 モニカ=Monika
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 モニカが着用しているコート。その豪奢な仕立ては、背中に続く者たちの心身を奮い立たせ、ありとあらゆる攻撃力を大幅に向上させる。=Monika's trademark coat. Its glorious design rouses the spirits of those who follow her lead, significantly boosting every aspect of their offensive capabilities.
 
 // --- unit_comments.description ---
-待たせたな！\nこれが私の新しい奥義だ！\n友よ、見届けてくれ！\n我らの勝利の瞬間を！=Sorry to keep you waiting! This is my new secret technique! My friend, witness the moment of our victory!
-驚くのはまだ早いぞ！\nなんといっても私は成長期！\n修行すれば更に大きく…\n背の話ではなく奥義の話だ！=Don't be surprised just yet! I'm still growing, after all! With training, I'll get even bigger... I mean my secret technique, not my height!
-よし！　また成功だ！\n貴公、見てたか！？\n…『努力の天才』？\nて、照れるではないか！=All right! Another success! Did you see that, sir!? ..."A genius of hard work"? D-Don't embarrass me!
-私の勝利が貴公の勝利となる！\nだからこそ負けられん！\n我が名誉よりも、友への想いで\n私はこの勝負に勝つのだ！=My victory is your victory! That's why I can't lose! I shall win this match for my friend, above my own honor!
-どれほどこの身が傷つこうとも\n敵は誰一人通さんっ！\n我が友を…\n貴公を守るのは、この私だ！=No matter how badly I'm wounded, I won't let a single enemy pass! I will protect my friend... you!
+待たせたな！\nこれが私の新しい奥義だ！\n友よ、見届けてくれ！\n我らの勝利の瞬間を！=Sorry to keep you waiting! Behold my new secret art! Witness it, my friend—the moment of our victory!
+驚くのはまだ早いぞ！\nなんといっても私は成長期！\n修行すれば更に大きく…\n背の話ではなく奥義の話だ！=Don't be surprised yet! I'm still in my growth spurt, after all! Train hard and I'll grow even bigger... Not my height—my secret arts!
+よし！　また成功だ！\n貴公、見てたか！？\n…『努力の天才』？\nて、照れるではないか！=Yes! Another success! Did you see that, comrade?! ...A "genius of hard work"? D-Don't embarrass me like that!
+私の勝利が貴公の勝利となる！\nだからこそ負けられん！\n我が名誉よりも、友への想いで\n私はこの勝負に勝つのだ！=My victory is your victory! That's why I refuse to lose! Not for my own honor, but for the sake of my friend—I will win this battle!
+どれほどこの身が傷つこうとも\n敵は誰一人通さんっ！\n我が友を…\n貴公を守るのは、この私だ！=No matter how battered I get, not a single foe shall pass! The one who protects my friend... who protects you... is me!
 
 // (global_master.db_20230330)
 貴公と私、共に\nヴァイスフリューゲルの\n興隆のために\n力を尽くそうではないか！=My lad, let us give our hearts and souls for the prosperity of Weissflügel!
@@ -37,8 +38,8 @@
 誕生日おめでとう\nプレゼント代わりに…\n今日は私が共に過ごしてやろう\nじ、時間を無駄にするでないぞ！=Happy birthday! I didn't prepare a present, alas, so I'll allow you to spend the entire day with me instead. D-don't waste this opportunity, you hear?
 
 // --- room_unit_comments.description ---
-背が少し伸びたか！？\nあ、あいつのところへ\n報告に行かねばっ！=Did I get a little taller!? I-I must go report it to him!
-私も貴公の隣に\n立っていられるよう\n日々精進していくぞ！=I'll keep working hard every day so I can stand by your side, too!
+背が少し伸びたか！？\nあ、あいつのところへ\n報告に行かねばっ！=Did I grow a little taller?! I-I have to go report this to him right away!
+私も貴公の隣に\n立っていられるよう\n日々精進していくぞ！=I will train every single day so I remain worthy of standing by your side!
 
 // (global_master.db_20230330)
 ヴァイスフリューゲル\nを盛り上げる方法、\n共に語らおう！=Let's discuss ways to boost the morale of Weissflügel!
@@ -85,7 +86,7 @@
 うむ…脳細胞が\n活性化してきたぞ\n読書は大事だな=Indeed. I can feel my brain cells activating. Reading is so important.
 
 // --- skill_data.name ---
-旋風雷閃撃鎖斬=Whirlwind Thunderclap Slash
+旋風雷閃撃鎖斬=Whirlwind Lightning Flash Chain Slash
 
 // (global_master.db_20230330)
 紫電一閃=Violetshock Flare
@@ -96,11 +97,11 @@
 白翼の加護+=Blessing of the White Wings+
 
 // --- skill_data.description ---
-味方全体の物理・魔法攻撃力を小アップ、行動速度を大アップさせる。=Slightly increases all allies' Physical Attack and Magic Attack and greatly increases their action speed.
-前方範囲内の敵に物理大ダメージを与え、スタンさせる。味方全体の物理・魔法攻撃力と行動速度を大アップさせる。=Deals large physical damage to enemies in front and stuns them. Greatly increases all allies' Physical Attack and Magic Attack and action speed.
+味方全体の物理・魔法攻撃力を小アップ、行動速度を大アップさせる。=Boosts Physical and Magic Attack of all allies by a small amount and Action Speed by a large amount.
+前方範囲内の敵に物理大ダメージを与え、スタンさせる。味方全体の物理・魔法攻撃力と行動速度を大アップさせる。=Deals large physical damage to enemies in a forward range and inflicts Stun. Boosts Physical and Magic Attack and Action Speed of all allies by a large amount.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_7abb72133dc8:9bda5af07fa7b61b
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の行動速度100％アップ$"=► Deals $1 P.DMG to enemies in range (820 range).\n► Prevents enemies in range from acting for a set period of time (2.5s, 820 range).\n► Increases all allies' P.ATK by $2 (30s).\n► Increases all allies' M.ATK by $3 (30s).\n► Increases all allies' action speed by 100% (30s).
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の行動速度100％アップ$"=► Deal $1 P.DMG to enemies in range (820 range)\n► Stun enemies in range for a set time (2.5s, 820 range)\n► Boost P.ATK of all allies by $2 (30s)\n► Boost M.ATK of all allies by $3 (30s)\n► Boost Action Speed of all allies by 100% (30s)
 // mimi:sk=sk_ab15f4565c22:bcd633dae78d3271
-r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の行動速度100％アップ$"=Cast time: 1.06s.\n► Raises the P.ATK of all allies by $1 (20s).\n► Raises the M.ATK of all allies by $2 (20s).\n► Increases the action speed of all allies by 100% (20s).
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の行動速度100％アップ$"=Cast time: 1.06s.\n► Boost P.ATK of all allies by $1 (20s)\n► Boost M.ATK of all allies by $2 (20s)\n► Boost Action Speed of all allies by 100% (20s)

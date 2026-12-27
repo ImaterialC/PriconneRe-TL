@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=102001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ミミ=Mimi
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 ミミが愛用している剣。その可愛らしさに夢中になったミミが振り回せば、見た目に反した攻撃範囲で敵を痛い目に遭わせる。=The sword Mimi takes wherever she goes. When she swings it around, happily entranced by its cute design, its surprisingly long reach keeps all nasties at bay.
 
 // --- unit_comments.description ---
-えへへ、ミミ、とんでるよ♪\n行こう、プチグリフォンさん\nお空のむこうまで\nご～ご～ご～♪=Ehehe, Mimi, you're flying♪ Let's go, little gryphon! Go, go, go, to the other side of the sky~♪
-ミミとプチグリフォンさんは\nさいこうのおともだち♪\nずっとず～っと\nいっしょだよ♪=Mimi and little gryphon are the bestest friends♪ We'll be together forever and ever♪
-おにいちゃんどう？\nミミ、カッコいいかな\nおねえさんできてるかな？\nほんとに？　やったやった～♪=How am I, Onii-chan? Is Mimi cool? Am I being a good big sister? Really? Yay, yay~♪
-ミミがおとなになったら\nおにいちゃんといっしょに\n遠くまでいきたいな～\nはやくおっきくな～れ♪=When Mimi grows up, she wants to go far away with Onii-chan~ Hurry up and grow big♪
-これまでおにいちゃんに\n助けてもらってばかりだったけど\n今度はミミがおにいちゃんを\n守ってあげるね♪=You've always been the one helping me, Onii-chan, but this time Mimi will protect you♪
+えへへ、ミミ、とんでるよ♪\n行こう、プチグリフォンさん\nお空のむこうまで\nご～ご～ご～♪=Ehehe, Mimi's flying♪ Let's go, Mr. Petit Gryphon—past the edge of the sky! Go, go, go~♪
+ミミとプチグリフォンさんは\nさいこうのおともだち♪\nずっとず～っと\nいっしょだよ♪=Mimi and Mr. Petit Gryphon are the bestest friends ever♪ We'll be together forever and ever~♪
+おにいちゃんどう？\nミミ、カッコいいかな\nおねえさんできてるかな？\nほんとに？　やったやった～♪=What do you think, Onii-chan? Does Mimi look cool? Do I seem like a big sister? Really? Yay, yay~♪
+ミミがおとなになったら\nおにいちゃんといっしょに\n遠くまでいきたいな～\nはやくおっきくな～れ♪=When Mimi grows up, I wanna go somewhere super far away with you, Onii-chan~ Hurry up and get big, me~♪
+これまでおにいちゃんに\n助けてもらってばかりだったけど\n今度はミミがおにいちゃんを\n守ってあげるね♪=You've always been helping me out before, Onii-chan, so this time Mimi's gonna protect you♪
 
 // (global_master.db_20230330)
 あか、しろ、きいろ～\nきれいに咲いたお花さん～♪\n虫さんブーン\nちょうちょさんヒラヒラ～♪=Red, white, yellow... Such pretty flowers. ♪ Mr. Bug is buzzing, Mr. Butterfly fluttering! ♪
@@ -37,8 +38,8 @@
 ミミ、お祝いのお歌をうたうね\nるんたったるんたった～♪\nお誕生日おめでと～♪\n大好き、大好き♪　おにいちゃん♪=I'll sing you a birthday song. La la-la-la la la! ♪ Happy birthday, Mr. Nice Guy! ♪ You're the bestest ever! ♪
 
 // --- room_unit_comments.description ---
-ミミがおとなに\nなっても\nおにいちゃんとは\nずーっといっしょ♪=Even when Mimi grows up, she'll always be with Onii-chan♪
-ミミとくべつなだっこ\nしてほしいな…うん！\nおひめさまだっこ～♪=I want a special hug from you... Yeah! Carry me like a princess~♪
+ミミがおとなに\nなっても\nおにいちゃんとは\nずーっといっしょ♪=Even when Mimi grows up, I'll stay with you forever and ever, Onii-chan♪
+ミミとくべつなだっこ\nしてほしいな…うん！\nおひめさまだっこ～♪=Mimi wants a special hug... Yep! Carry me like a princess~♪
 
 // (global_master.db_20230330)
 おにいちゃんは、\nにんじん食べられる？=Can you eat carrots, mister?
@@ -96,17 +97,17 @@
 うさぎさんパワー+=Bunny Power+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理中ダメージを与え、２番目に近い敵に物理大ダメージを与える。=Deals medium physical damage to 1 enemy in front and major physical damage to the second closest enemy.
-味方全体の物理攻撃力を特大アップさせる。目の前の敵がマルチターゲットの場合、さらに追加で自分の物理攻撃力を大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。=Greatly increases all allies' Physical Attack. If the enemy in front is a multi-target enemy, also greatly increases own Physical Attack, slightly increases own physical critical damage, and moderately restores own TP.
-前方範囲内の敵に物理大ダメージを与え、２番目に近い敵を中心とした範囲内の敵に物理特大ダメージを与える。=Deals major physical damage to enemies in front and massive physical damage to enemies in an area around the second closest enemy.
-目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与える。目の前の敵がマルチターゲットの場合、さらに物理・魔法攻撃力を大ダウンさせ、自分のＴＰを特大回復する。=Deals major physical damage to enemies in an area around 1 enemy in front. If the enemy in front is a multi-target enemy, also greatly decreases their Physical Attack and Magic Attack and greatly restores own TP.
+目の前の敵１キャラに物理中ダメージを与え、２番目に近い敵に物理大ダメージを与える。=Deals medium physical damage to 1 enemy directly ahead and large physical damage to the second-closest enemy.
+味方全体の物理攻撃力を特大アップさせる。目の前の敵がマルチターゲットの場合、さらに追加で自分の物理攻撃力を大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。=Boosts Physical Attack of all allies by a massive amount. If the enemy directly ahead is a multi-target enemy, additionally boosts own Physical Attack by a large amount, boosts own Physical Critical Damage by a small amount, and restores a medium amount of own TP.
+前方範囲内の敵に物理大ダメージを与え、２番目に近い敵を中心とした範囲内の敵に物理特大ダメージを与える。=Deals large physical damage to enemies in a forward range and massive physical damage to enemies in an area around the second-closest enemy.
+目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与える。目の前の敵がマルチターゲットの場合、さらに物理・魔法攻撃力を大ダウンさせ、自分のＴＰを特大回復する。=Deals large physical damage to enemies in an area around 1 enemy directly ahead. If the enemy directly ahead is a multi-target enemy, also lowers their Physical and Magic Attack by a large amount and restores a massive amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_a16fb578f561:277022e8dd2a4e7a
-r:"^目の前の敵単体に(\d+)の物理ダメージ２番目に近い敵単体に(\d+)の物理ダメージ$"=► Deals $1 P.DMG to 1 enemy in front\n► Deals $2 P.DMG to the second closest enemy
+r:"^目の前の敵単体に(\d+)の物理ダメージ２番目に近い敵単体に(\d+)の物理ダメージ$"=► Deal $1 P.DMG to 1 enemy directly ahead\n► Deal $2 P.DMG to the second-closest enemy
 // mimi:sk=sk_5d19a6bc33b9:dc7e53ee1459bb5f
-r:"^味方全体の物理攻撃力を(\d+)アップ目の前の敵がマルチターゲットの場合、以下の効果が発動する自分の物理攻撃力を(\d+)アップ自分の物理クリダメを4％アップ自分のＴＰを150回復$"=Cast time: 0.42s.\n► Increases all allies' P.ATK by $1 (18s)\n\nIf the enemy in front is a multi-target enemy:\n► Increases own P.ATK by $2 (180s)\n► Increases own P.CRIT damage by 4% (180s)\n► Restores 150 TP to self
+r:"^味方全体の物理攻撃力を(\d+)アップ目の前の敵がマルチターゲットの場合、以下の効果が発動する自分の物理攻撃力を(\d+)アップ自分の物理クリダメを4％アップ自分のＴＰを150回復$"=Cast time: 0.42s.\n► Boost P.ATK of all allies by $1 (18s)\n\nIf the enemy directly ahead is multi-target:\n► Boost own P.ATK by $2 (180s)\n► Boost own P.CRIT DMG by 4% (180s)\n► Restore 150 own TP
 // mimi:sk=sk_6c9822ba1b59:398d8b71d9cab0b4
-r:"^前方範囲内の敵に(\d+)の物理ダメージ２番目に近い敵を中心とした範囲内の敵に(\d+)の物理ダメージ$"=► Deals $1 P.DMG to enemies in front (900 range)\n► Deals $2 P.DMG to enemies in an area around the second closest enemy (275 range)
+r:"^前方範囲内の敵に(\d+)の物理ダメージ２番目に近い敵を中心とした範囲内の敵に(\d+)の物理ダメージ$"=► Deal $1 P.DMG to enemies in a forward range (900 range)\n► Deal $2 P.DMG to enemies in an area around the second-closest enemy (275 range)
 // mimi:sk=sk_a4c3f44bb764:7def79bed8237884
-r:"^範囲内の敵に(\d+)の物理ダメージ目の前の敵がマルチターゲットの場合、以下の効果が発動する範囲内の敵の物理・魔法攻撃力を(\d+)ダウン自分のＴＰを1000回復$"=Cast time: 0.85s.\n► Deals $1 P.DMG to enemies in range (500 range)\n\nIf the enemy in front is a multi-target enemy:\n► Decreases P.ATK and M.ATK of enemies in range by $2 (18s)\n► Restores 1,000 TP to self
+r:"^範囲内の敵に(\d+)の物理ダメージ目の前の敵がマルチターゲットの場合、以下の効果が発動する範囲内の敵の物理・魔法攻撃力を(\d+)ダウン自分のＴＰを1000回復$"=Cast time: 0.85s.\n► Deal $1 P.DMG to enemies in range (500 range)\n\nIf the enemy directly ahead is multi-target:\n► Lower P.ATK and M.ATK of enemies in range by $2 (18s)\n► Restore 1,000 own TP

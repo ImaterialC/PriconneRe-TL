@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=104301 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 マコト=Makoto
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 青狼の魂宿りし大剣。その一振りは装備者の豪胆さを象徴する竜巻の如く敵を襲い、同時に眠れる力を呼び覚ます。=A mighty blade that houses the soul of an azure wolf. Awakening the latent instincts of its wielder, it assaults the enemy with a hurricane of ferocious strikes.
 
 // --- unit_comments.description ---
-あたしの本能が目覚めちまったぜ\n…こっから先は手加減なしだ\nこの研ぎ澄まされた爪と牙で\n刻みつけてやる…あたしの力を！=My instincts have awakened... From here on, I'm holding nothing back. With these sharpened claws and fangs, I'll carve my power into you!
-なぁ…その、大丈夫だよな？\n全力のあたしを見て…\n引いたりしてないよな？\nっ！　そっか、よかった…へへ♪=Hey... um, I'm okay, right? Seeing me go all out... you're not freaked out, are you? Huh! Oh, good... hehe♪
-力がありあまってるからか\n体がうずきやがる…えっ？\nおまえが相手をしてくれる？\nいいね、じゃあぶつかりあうか！=I've got so much energy, my body's all restless... Huh? You wanna take me on? Nice, let's clash!
-へへっ、すげぇ力だろ？\nおまえのために強くなったんだぜ\nだから…その、なんだ\n…あたしから目をそらすなよ=Heheh, pretty amazing power, huh? I got stronger for your sake. So... y'know... don't look away from me.
-あたしがおまえを守る\nおまえがあたしを守る\nそういう関係が続けばいいよな\nずっと…ず～っと、なっ♪=I'll protect you, and you'll protect me. I hope we can stay like that forever... for a looong, long time♪
+あたしの本能が目覚めちまったぜ\n…こっから先は手加減なしだ\nこの研ぎ澄まされた爪と牙で\n刻みつけてやる…あたしの力を！=My instincts have awakened! ...No holding back from here on out. I'm gonna carve my strength into 'em with these sharpened claws and fangs!
+なぁ…その、大丈夫だよな？\n全力のあたしを見て…\n引いたりしてないよな？\nっ！　そっか、よかった…へへ♪=Hey... uh, we're cool, right? Seeing me go all out didn't... freak you out or anything? ...Oh! Good, glad to hear it... Heh♪
+力がありあまってるからか\n体がうずきやがる…えっ？\nおまえが相手をしてくれる？\nいいね、じゃあぶつかりあうか！=I've got so much power overflowing that my body's itching for a fight... Huh? You'll spar with me? Sweet—then let's clash!
+へへっ、すげぇ力だろ？\nおまえのために強くなったんだぜ\nだから…その、なんだ\n…あたしから目をそらすなよ=Heh, pretty awesome power, right? I got stronger for you, ya know. So... uh, what I'm saying is... don't look away from me.
+あたしがおまえを守る\nおまえがあたしを守る\nそういう関係が続けばいいよな\nずっと…ず～っと、なっ♪=I watch your back, you watch mine. Sure hope we stay like that—forever... and ever, yeah?♪
 
 // (global_master.db_20230330)
 さて、パトロールにでも行くか\n一緒に行きたいなら、\nついてきてもいいぜ=Time to head out on patrol. You can come along, if you want.
@@ -37,8 +38,8 @@
 今日ってお前の誕生日だよな？\nぐ、偶然、たまたま作った\nケーキがあるんだけど…\n食わねぇか？=It's your birthday today, right? I-I just happened to, you know, bake a cake for no real reason, so... Wanna have some of it?
 
 // --- room_unit_comments.description ---
-あいつに背中を\n預けるのもいい気分だ\nいつかは、全部…=It feels good to have someone watch my back... Someday, all of it...
-な、なんだよ？\nじっと見るんじゃねぇ\n尻尾が揺れちまうだろ=W-What? Don't stare at me. You're gonna make my tail wag!
+あいつに背中を\n預けるのもいい気分だ\nいつかは、全部…=Entrusting my back to him feels pretty good. Someday, I'll trust him with everything...
+な、なんだよ？\nじっと見るんじゃねぇ\n尻尾が揺れちまうだろ=W-What is it? Quit staring at me—you're gonna make my tail wag!
 
 // (global_master.db_20230330)
 店の新メニューでも\n考えるかな=Maybe I'll come up with a new menu for the shop.
@@ -90,12 +91,12 @@
 狼牙の猛撃+=Raging Wolf Fang+
 
 // --- skill_data.description ---
-目の前の敵１キャラの物理防御力を中ダウンさせる。=Moderately reduces 1 enemy in front's Physical Defense.
-目の前の敵１キャラに物理特大ダメージを与え、物理防御力を特大ダウンさせる。自分に【狼牙の咆哮】を付与する。【狼牙の咆哮】付与中、スキルの効果値が増加する。=Deals massive physical damage to 1 enemy in front and massively reduces their Physical Defense. Grants self Wolf Fang's Roar. While Wolf Fang's Roar is active, increases the skill's effect values.
-目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力を小アップする。=Deals large physical damage to 1 enemy in front and slightly increases own Physical Attack.
+目の前の敵１キャラの物理防御力を中ダウンさせる。=Lowers the Physical Defense of 1 enemy directly ahead by a medium amount.
+目の前の敵１キャラに物理特大ダメージを与え、物理防御力を特大ダウンさせる。自分に【狼牙の咆哮】を付与する。【狼牙の咆哮】付与中、スキルの効果値が増加する。=Deals massive physical damage to 1 enemy directly ahead and lowers its Physical Defense by a massive amount. Grants [Wolf Fang's Roar] to self. While [Wolf Fang's Roar] is active, skill effect values increase.
+目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力を小アップする。=Deals large physical damage to 1 enemy directly ahead and boosts own Physical Attack by a small amount.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_5b0f8ac463c0:0a8c7534700381ab
-r:"^敵単体の物理防御力を(\d+)ダウン$"=Cast time: 1.895s.\n► Reduces 1 enemy's P.DEF by $1 (12s).
+r:"^敵単体の物理防御力を(\d+)ダウン$"=Cast time: 1.895s.\n► Lower P.DEF of 1 enemy by $1 (12s)
 // mimi:sk=sk_c9ea10ab1bde:e0e16b5f17cf1748
-r:"^自分に狼牙の咆哮を付与する敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=► Grants self Wolf Fang's Roar (18s).\n► Deals $1 P.DMG to 1 enemy.\n► Reduces 1 enemy's P.DEF by $2 (18s).
+r:"^自分に狼牙の咆哮を付与する敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン$"=► Grant Wolf Fang's Roar to self (18s)\n► Deal $1 P.DMG to 1 enemy\n► Lower P.DEF of 1 enemy by $2 (18s)

@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=108801 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ユイ（ニューイヤー）=Yui (New Year)
 
 // --- unit_data.comment ---
@@ -16,12 +17,6 @@
 新年を祝う祭で使われてきた神具の杖。みんなの幸せを願いながら振るえば花びらが舞い散り、新たな年の門出を鮮やかに彩る。=A staff used at ceremonies welcoming the new year. When held high by one who wishes for the happiness of others, it produces a flurry of petals that herald a wonderful future.
 
 // --- unit_comments.description ---
-騎士クン…？　あ、あの…\nおみくじ、結んじゃわないと…\nわ、わたし…わたし…！=Kishi-kun...? U-Um... I have to tie up my fortune... I... I...!
-はぁ…あったかいな…あっ！\nおみくじが飛んでいっちゃう！\nで、でも、もう少しだけ…！=Ahh... You're so warm... Ah! My fortune's going to fly away! B-But just a little longer...!
-おみくじに書いてあることも\nお参りして願ったことも、\n叶えるのはわたし自身…だよね=What's written on my fortune, and what I wished for at the shrine... It's up to me to make them come true, right?
-騎士クン…もう大丈夫だよ？\n…手がやわらかくて気持ちいい？\nじゃあ…あと少し、このままで…=Kishi-kun... I'm okay now, you know? ...My hand feels soft and nice? Then... let's stay like this a little longer...
-わたし、騎士クンと離れたくない\n…今だけじゃ、ないよ…？\n今年も、来年も…ずっと…！=I don't want to be apart from you, Kishi-kun... I don't mean just now, either...! This year, next year... forever...!
-
 // (global_master.db_20230330)
 あけましておめでとう！\n騎士クン。今年もよろしくね\nおみくじはもう引いた？=Happy New Year! I hope it's another great one for you! Did you get your fortune slip already?
 お正月でも気を抜かずに\n魔法の修行をしないと…\n今年はもっと上達したいな=I can't slack off on my training. I want to get even better at magic this year.
@@ -37,9 +32,6 @@
 騎士クン、お誕生日おめでとう！\nこれからも騎士クンが\n幸せな日々を過ごせますように…=Happy birthday! I hope there are plenty more happy days waiting for you ahead.
 
 // --- room_unit_comments.description ---
-神殿にあった\n恋愛おみくじ…\n引いてみようかな…=Those love fortunes at the shrine... Maybe I should draw one...
-騎士クン。来年も\nまた一緒におみくじ\n結ぼうね。約束だよ=Kishi-kun. Let's tie up our fortunes together again next year, okay? Promise me.
-
 // (global_master.db_20230330)
 …騎士クンって\nおせち料理で\n何が好きなんだろう？=I wonder what sort of osechi dishes Mr. Knight likes?
 来年も、再来年も\nみんなで一緒に\n新年を迎えたいな=I hope I can spend New Year's with everyone again. Ideally forever.
@@ -65,9 +57,6 @@
 年末年始は\n告白のチャンス…\nむ、無理無理！=This is the ideal time of the year to confess my feelings... B-but I just can't bring myself to do it!
 
 // --- skill_data.name ---
-フォーチュンプロテクション=Fortune Protection
-ウィークネスペタル++=Weakening Petals++
-
 // (global_master.db_20230330)
 サンライズプロテクション=Sunrise Protection
 ウィークネスペタル=Weakening Petals
@@ -75,25 +64,3 @@
 ウィークネスペタル+=Weakening Petals+
 ブライトネスニューイヤー=Bright New Year
 ブライトネスニューイヤー+=Bright New Year+
-
-// --- skill_data.description ---
-味方全体に物理/魔法無効バリアを展開し、継続ＨＰ回復状態を付与するが、自分の魔法攻撃力を特大ダウンする。=Deploys a physical/magic nullification barrier on all allies and grants continuous HP recovery, but massively reduces own Magic Attack.
-前から２番目の敵の物理・魔法攻撃力を中ダウンさせる。=Moderately reduces the Physical Attack and Magic Attack of the second enemy from the front.
-魔法攻撃を行う味方の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせる。自分が魔法攻撃力ダウン状態の場合、さらに魔法攻撃を行う味方のＴＰを小回復させる。=Massively increases the Magic Attack, greatly increases the Magic Critical, and slightly increases the Magic Critical Damage of allies who deal magic attacks. If own Magic Attack is reduced, also slightly restores their TP.
-自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開し、味方全体に物理/魔法吸収バリアを展開し、物理・魔法ダメージカット効果を付与、行動速度を大アップ、受けるダメージを減少させるが、自分の魔法攻撃力を特大ダウンする。発動時の自分の魔法攻撃力に応じて、受けるダメージの減少量が最大４倍まで増加する。=Deploys a field around self that slightly restores allies' HP, deploys a physical/magic absorption barrier on all allies, grants physical and magic damage reduction, greatly increases action speed, and reduces damage taken, but massively reduces own Magic Attack. The damage reduction grows based on own Magic Attack at activation, up to 4 times the original amount.
-前から２番目の敵の物理・魔法攻撃力と魔法防御力とＴＰ上昇を中ダウンさせる。=Moderately reduces the Physical Attack, Magic Attack, Magic Defense, and TP Boost of the second enemy from the front.
-前から２番目の敵の物理・魔法攻撃力を大ダウン、魔法防御力とＴＰ上昇を中ダウンさせる。自分が魔法攻撃力ダウン状態の場合、さらに前から２番目の敵のＴＰを小ダウンさせ、自分のＴＰを小回復する。初回発動時、さらに自分のＴＰを大回復する。=Greatly reduces the Physical Attack and Magic Attack and moderately reduces the Magic Defense and TP Boost of the second enemy from the front. If own Magic Attack is reduced, also slightly reduces that enemy's TP and slightly restores own TP. On first activation, also greatly restores own TP.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_fbd6208dcf20:7628f82b10386721
-r:"^(\d+)ダメージ分の物理魔法無効バリアを展開する毎秒ＨＰを(\d+)回復する自分の魔法攻撃力を初期値の90%ダウン$"=► Deploys a physical and magic nullification barrier that absorbs $1 damage (18s).\n► Restores $2 HP every second (10s).\n► Lowers own M.ATK by 90% of its initial value (18s).
-// mimi:sk=sk_2b7aba54f9fc:15f36ece6580c391
-r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン$"=Cast time: 1.05s.\n► Lowers the P.ATK and M.ATK of 1 enemy by $1 (12s).
-// mimi:sk=sk_57930e90ccc1:4bfcd0ca9068ec3d
-r:"^対象の味方の魔法攻撃力を(\d+)アップ対象の味方の魔法クリティカルを150アップ対象の味方の魔法クリダメを6％アップ自分が魔法攻撃力ダウン状態の場合、対象の味方のＴＰを75回復$"=Cast time: 1.19s.\n► Raises the target ally's M.ATK by $1 (12s).\n► Raises the target ally's M.CRIT by 150 (12s).\n► Increases the target ally's magic critical damage by 6% (12s).\n► Restores 75 TP to the target ally if own M.ATK is reduced.
-// mimi:sk=sk_e1c09647d0b1:eabe858c6936f700
-r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する味方全体が受ける物理・魔法ダメージを5％カット毎秒ＨＰを(\d+)回復するフィールドを展開する味方全体の行動速度100％アップ味方全体の受けるダメージを2500減少自分の魔法攻撃力を現在値の90%ダウン$"=► Deploys a physical and magic absorption barrier that absorbs $1 damage (18s).\n► Reduces the physical and magic damage taken by all allies by 5% (18s).\n► Deploys a field that restores $2 HP every second (10.5s, 700 radius).\n► Increases the action speed of all allies by 100% (18s).\n► Reduces the damage taken by all allies by 2,500 (18s).\n► Lowers own M.ATK by 90% of its current value (12s).
-// mimi:sk=sk_4fdd0a264d0b:dcc0e747d12a292f
-r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン敵単体のＴＰ上昇を30ダウン$"=Cast time: 1.05s.\n► Lowers the P.ATK and M.ATK of 1 enemy by $1 (12s).\n► Lowers that enemy's M.DEF by $2 (12s).\n► Lowers that enemy's TP Boost by 30 (12s).
-// mimi:sk=sk_19e6b9abeff6:a823acd7e8eb18ed
-r:"^敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の魔法防御力を(\d+)ダウン敵単体のＴＰ上昇を30ダウン自分が魔法攻撃力ダウン状態の場合、以下の効果が発動する敵単体のＴＰを125失わせる自分のＴＰを125回復初回発動時、自分のＴＰを500回復$"=Cast time: 1.05s.\n► Lowers the P.ATK and M.ATK of 1 enemy by $1 (12s).\n► Lowers that enemy's M.DEF by $2 (12s).\n► Lowers that enemy's TP Boost by 30 (12s).\n\nIf own M.ATK is reduced:\n► Drains 125 TP from that enemy.\n► Restores 125 own TP.\n► Restores 500 own TP on first activation.

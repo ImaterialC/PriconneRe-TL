@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=104801 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ミフユ=Mifuyu
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 ミフユ愛用のハルバード。一振りすれば穂先から水流が踊り、持ち主を水の加護によって激しくも流麗に守ってくれる。=Mifuyu's faithful halberd. Each swing of its blade sends powerful currents dancing through the air, protecting the wielder from harm with their watery blessings.
 
 // --- unit_comments.description ---
-キミの力と私の力が合わされば、\n相手が誰であろうと\n負けるはずがないわ！\n最大効率で一気に片付けるわよ！=If we combine your strength with mine, there's no way we can lose, no matter who we're up against! We'll finish this in one efficient sweep!
-攻撃に大事なのは、１に効率、\n２に効率！　３も４も５も効率！\n究極の効率を体現したこの技で、\n纏めてぶっ飛ばしてやるわ！=What's important in an attack? Efficiency, first and foremost! Efficiency second, third, fourth, and fifth! With this ultimate embodiment of efficiency, I'll blast them all away!
-こんな討伐依頼は\nさっさと終わらせて、\nバーゲンセールに行くわよ！\n…もちろん、キミと二人でね♪=Let's wrap up this extermination request and head to the sale! ...Of course, just the two of us♪
-敵に包囲されたか…\n前の敵は私がやるから、\nキミは後ろから援護をお願い！\n…私の背中、預けたからね♪=We're surrounded... I'll handle the enemies up front, so cover me from behind! ...I'm trusting you with my back♪
-この力…キミの優しい心が、\n私に力を与えてくれてるのね…\nありがとう…私、キミのためなら\nどこまでも強くなってみせるわ！=This power... Your kind heart is giving me strength... Thank you... For your sake, I'll grow as strong as I need to!
+キミの力と私の力が合わされば、\n相手が誰であろうと\n負けるはずがないわ！\n最大効率で一気に片付けるわよ！=With your power and mine combined, we can't possibly lose to anyone! Let's wrap this up in one sweep with maximum efficiency!
+攻撃に大事なのは、１に効率、\n２に効率！　３も４も５も効率！\n究極の効率を体現したこの技で、\n纏めてぶっ飛ばしてやるわ！=What matters most in battle is efficiency first, efficiency second—and third, fourth, and fifth too! I'll blow 'em all away with a move that embodies peak efficiency!
+こんな討伐依頼は\nさっさと終わらせて、\nバーゲンセールに行くわよ！\n…もちろん、キミと二人でね♪=Let's hurry up and finish this subjugation quest so we can hit the bargain sale! ...Just the two of us, of course♪
+敵に包囲されたか…\n前の敵は私がやるから、\nキミは後ろから援護をお願い！\n…私の背中、預けたからね♪=Surrounded, huh... I'll handle the ones in front, so cover me from behind! ...I'm trusting you with my back♪
+この力…キミの優しい心が、\n私に力を与えてくれてるのね…\nありがとう…私、キミのためなら\nどこまでも強くなってみせるわ！=This strength... your kind heart is what's giving it to me, isn't it... Thank you. For your sake, I'll get as strong as it takes!
 
 // (global_master.db_20230330)
 素材を稼ぐか、ルピを稼ぐか…\nどっちの戦略も練ってあるから\n必要なら相談してね=Hoarding items, or saving up rupies? I've got plans for both, so ask if you're not sure.
@@ -37,8 +38,8 @@
 誕生日おめでとう\nお祝いの言葉なんて\n非効率的かもしれないけど…\nキミにはちゃんと言いたかったの=Happy birthday to you. Flowery phrases like this may not exactly be efficient, but I wanted to say it for you anyway.
 
 // --- room_unit_comments.description ---
-…彼のこと弟みたいに\n思ってきたのに…私、\nどうしたらいいの…？=...I've always thought of him as a little brother... What should I do...?
-よ、予定がなかったら\nでいいんだけど…\nその、ふ、二人で\n訓練とか…どうかな？=I-If you don't have plans... um, w-would you like to train together? Just the two of us...?
+…彼のこと弟みたいに\n思ってきたのに…私、\nどうしたらいいの…？=...I always thought of him like a little brother, so... what am I supposed to do now...?
+よ、予定がなかったら\nでいいんだけど…\nその、ふ、二人で\n訓練とか…どうかな？=O-Only if you don't have plans, of course... um, would you wanna... t-train together, just the two of us?
 
 // (global_master.db_20230330)
 内職手伝える人\nいないかしら？=Is there anyone who can help me with a certain side job?
@@ -99,14 +100,14 @@
 マーセナリープライド+=Mercenary's Pride+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理特大ダメージを与え、スタンさせる。発動時既に対象が行動不能状態だった場合、このスキルは必ずクリティカルし、さらに追加で敵全体に物理特大ダメージを与え、スタンさせる。=Deals massive physical damage to 1 enemy in front and stuns them. If the target is already unable to act when activated, this skill always critically hits, additionally deals massive physical damage to all enemies, and stuns them.
-自分のＨＰを大回復、物理・魔法防御力を大アップし、自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。=Greatly restores own HP, greatly increases own Physical Defense and Magic Defense, and creates a field that slightly restores HP to allies in range centered on self.
-自分のＨＰを大回復、物理・魔法防御力を大アップし、自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。目の前の敵１キャラが行動不能状態の場合、さらに自分のＴＰを特大回復する。=Greatly restores own HP, greatly increases own Physical Defense and Magic Defense, and creates a field that slightly restores HP to allies in range centered on self. If 1 enemy in front is unable to act, greatly restores own TP.
+目の前の敵１キャラに物理特大ダメージを与え、スタンさせる。発動時既に対象が行動不能状態だった場合、このスキルは必ずクリティカルし、さらに追加で敵全体に物理特大ダメージを与え、スタンさせる。=Deals massive physical damage to 1 enemy directly ahead and inflicts Stun. If the target is already unable to act upon activation, this skill is guaranteed to critically hit and additionally deals massive physical damage to all enemies while inflicting Stun.
+自分のＨＰを大回復、物理・魔法防御力を大アップし、自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。=Restores a large amount of own HP, boosts own Physical and Magic Defense by a large amount, and deploys a field around self that restores a small amount of HP to allies.
+自分のＨＰを大回復、物理・魔法防御力を大アップし、自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。目の前の敵１キャラが行動不能状態の場合、さらに自分のＴＰを特大回復する。=Restores a large amount of own HP, boosts own Physical and Magic Defense by a large amount, and deploys a field around self that restores a small amount of HP to allies. If 1 enemy directly ahead is unable to act, also restores a massive amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_7f55ff4faa6c:b11b5ac05ae3c9ae
-r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする目の前の敵が行動不能状態の場合、以下の効果が発動する敵全体に(\d+)の物理ダメージ敵全体を一定時間行動不能にする$"=► Deals $1 P.DMG to 1 enemy.\n► Stuns 1 enemy for a period of time (4s).\n\nIf the enemy in front is unable to act, activates the following effects:\n► Deals $2 P.DMG to all enemies.\n► Stuns all enemies for a period of time (4s).
+r:"^敵単体に(\d+)の物理ダメージ敵単体を一定時間行動不能にする目の前の敵が行動不能状態の場合、以下の効果が発動する敵全体に(\d+)の物理ダメージ敵全体を一定時間行動不能にする$"=► Deal $1 P.DMG to 1 enemy\n► Stun 1 enemy for a set time (4s)\n\nIf the enemy directly ahead is unable to act:\n► Deal $2 P.DMG to all enemies\n► Stun all enemies for a set time (4s)
 // mimi:sk=sk_a844e2119625:b1becfaad552fcd9
-r:"^自分のＨＰを(\d+)回復自分の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.25s.\n► Restores $1 HP to self.\n► Increases own P.DEF and M.DEF by $2 (12s).\n► Creates a field that restores $3 HP every second (8.5s, 150 radius).
+r:"^自分のＨＰを(\d+)回復自分の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.25s.\n► Restore $1 own HP\n► Boost own P.DEF and M.DEF by $2 (12s)\n► Deploy a field restoring $3 HP per second (8.5s, 150 radius)
 // mimi:sk=sk_bd77aa717b12:bc15912356478e37
-r:"^自分のＨＰを(\d+)回復自分の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復するフィールドを展開する目の前の敵が行動不能状態の場合、自分のＴＰを1000回復$"=► Restores $1 HP to self.\n► Increases own P.DEF and M.DEF by $2 (12s).\n► Creates a field that restores $3 HP every second (8.5s, 150 radius).\n► If the enemy in front is unable to act, restores own TP by 1,000.
+r:"^自分のＨＰを(\d+)回復自分の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復するフィールドを展開する目の前の敵が行動不能状態の場合、自分のＴＰを1000回復$"=► Restore $1 own HP\n► Boost own P.DEF and M.DEF by $2 (12s)\n► Deploy a field restoring $3 HP per second (8.5s, 150 radius)\n► If the enemy directly ahead is unable to act, restore 1,000 own TP

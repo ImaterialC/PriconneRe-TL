@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=106001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 キャル=Kyaru
 
 // --- unit_data.comment ---
@@ -14,7 +15,7 @@
 ケイオスグリモワール=Chaos Grimoire
 
 // --- unique_equipment_data.description ---
-キャルの持つグリモワールから溢れ出た純粋なる魔力が形を成した物。混沌の性質を帯びており、触れた者に重篤かつ様々な不利益を与える。=A crystallization of pure magical power overflowing from the grimoire Kyaru possesses. It has a chaotic nature and inflicts a variety of severe negative effects on anyone who touches it.
+キャルの持つグリモワールから溢れ出た純粋なる魔力が形を成した物。混沌の性質を帯びており、触れた者に重篤かつ様々な不利益を与える。=Pure magic overflowing from Kyaru's grimoire given physical form. Tainted by chaos, it inflicts a variety of severe afflictions upon anyone who touches it.
 
 // (global_master.db_20230330)
 キャルが携える魔導書。本に宿る溢れんばかりの魔力をコントロールすることで、記された強大な術式を自在に操る。=The spellbook from which Kyaru draws her magic. By harnessing the torrent of magical energy within its pages, she can unleash mighty spells at will.
@@ -83,7 +84,7 @@
 
 // --- skill_data.name ---
 アーマーダウン+=Reduce Armor+
-サンダーボール++=Thunderball++
+サンダーボール++=Lightning Sphere++
 
 // (global_master.db_20230330)
 グリムバースト=Grim Burst
@@ -95,20 +96,20 @@
 ダークエクリプス+=Dark Eclipse+
 
 // --- skill_data.description ---
-目の前の敵１キャラの物理・魔法防御力を小ダウンさせる。=Slightly reduces the Physical and Magic Defense of 1 enemy in front.
-敵全体に魔法大ダメージを与え、物理・魔法防御力を大ダウンさせ、恐慌状態にする。=Deals large magic damage to all enemies, greatly reduces their Physical and Magic Defense, and inflicts Panic.
-目の前の敵１キャラに魔法中ダメージを与える。その敵から前方範囲内の敵に魔法小ダメージを与え、魔法防御力を小ダウンさせる。=Deals medium magic damage to 1 enemy in front. Deals slight magic damage to enemies in a small area behind that enemy and slightly reduces their Magic Defense.
-目の前の敵１キャラを中心とした範囲内の敵を麻痺させ、受けるクリティカルダメージを中アップ、物理・魔法防御力を特大ダウンさせる。=Paralyzes enemies in an area centered on 1 enemy in front, moderately increases the critical damage they take, and massively reduces their Physical and Magic Defense.
-目の前の敵１キャラに魔法大ダメージを与える。その敵を中心とした範囲内の敵に魔法中ダメージを与え、物理・魔法防御力を小ダウンさせる。=Deals large magic damage to 1 enemy in front. Deals medium magic damage to enemies in an area centered on that enemy and slightly reduces their Physical and Magic Defense.
+目の前の敵１キャラの物理・魔法防御力を小ダウンさせる。=Lowers the Physical and Magic Defense of 1 enemy directly ahead by a small amount.
+敵全体に魔法大ダメージを与え、物理・魔法防御力を大ダウンさせ、恐慌状態にする。=Deals large magic damage to all enemies, lowers their Physical and Magic Defense by a large amount, and inflicts Panic.
+目の前の敵１キャラに魔法中ダメージを与える。その敵から前方範囲内の敵に魔法小ダメージを与え、魔法防御力を小ダウンさせる。=Deals medium magic damage to 1 enemy directly ahead. Deals small magic damage to enemies in a forward range from that enemy and lowers their Magic Defense by a small amount.
+目の前の敵１キャラを中心とした範囲内の敵を麻痺させ、受けるクリティカルダメージを中アップ、物理・魔法防御力を特大ダウンさせる。=Inflicts Paralysis on enemies in an area around 1 enemy directly ahead, increases the critical damage they take by a medium amount, and lowers their Physical and Magic Defense by a massive amount.
+目の前の敵１キャラに魔法大ダメージを与える。その敵を中心とした範囲内の敵に魔法中ダメージを与え、物理・魔法防御力を小ダウンさせる。=Deals large magic damage to 1 enemy directly ahead. Deals medium magic damage to enemies in an area around that enemy and lowers their Physical and Magic Defense by a small amount.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_5c596b366e2a:d7b46ef156deb96f
-r:"^敵単体の物理・魔法防御力を(\d+)ダウン$"=Cast time: 0.83s.\n► Lowers the P.DEF and M.DEF of 1 enemy by $1 (12s).
+r:"^敵単体の物理・魔法防御力を(\d+)ダウン$"=Cast time: 0.83s.\n► Lower P.DEF and M.DEF of 1 enemy by $1 (12s)
 // mimi:sk=sk_d71ae7e2a79f:55f71b6ce2c1aa35
-r:"^敵全体に(\d+)の魔法ダメージ敵全体の物理・魔法防御力を(\d+)ダウン敵全体を恐慌状態にする$"=► Deals $1 M.DMG to all enemies.\n► Lowers the P.DEF and M.DEF of all enemies by $2 (18s).\n► Inflicts Panic on all enemies (8s).
+r:"^敵全体に(\d+)の魔法ダメージ敵全体の物理・魔法防御力を(\d+)ダウン敵全体を恐慌状態にする$"=► Deal $1 M.DMG to all enemies\n► Lower P.DEF and M.DEF of all enemies by $2 (18s)\n► Inflict Panic on all enemies (8s)
 // mimi:sk=sk_cdc9bed2c3ce:14cc8ebb819b1bcc
-r:"^敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン$"=Cast time: 1.27s.\n► Deals $1 M.DMG to 1 enemy.\n► Deals $2 M.DMG to enemies in range (200 range).\n► Lowers the M.DEF of enemies in range by $3 (12s, 200 range).
+r:"^敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン$"=Cast time: 1.27s.\n► Deal $1 M.DMG to 1 enemy\n► Deal $2 M.DMG to enemies in range (200 range)\n► Lower M.DEF of enemies in range by $3 (12s, 200 range)
 // mimi:sk=sk_0489a656769a:35a6d2f625e19581
-r:"^範囲内の敵を一定時間行動不能にする範囲内の敵の被クリダメを20％アップ範囲内の敵の物理・魔法防御力を(\d+)ダウン$"=Cast time: 0.83s.\n► Inflicts Stun on enemies in range for a while (3s, 300 range).\n► Increases the critical damage taken by enemies in range by 20% (12s, 300 range).\n► Lowers the P.DEF and M.DEF of enemies in range by $1 (12s, 300 range).
+r:"^範囲内の敵を一定時間行動不能にする範囲内の敵の被クリダメを20％アップ範囲内の敵の物理・魔法防御力を(\d+)ダウン$"=Cast time: 0.83s.\n► Paralyze enemies in range for a set time (3s, 300 range)\n► Increase CRIT DMG taken by enemies in range by 20% (12s, 300 range)\n► Lower P.DEF and M.DEF of enemies in range by $1 (12s, 300 range)
 // mimi:sk=sk_09d37432dabb:959887ffef272f06
-r:"^敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の物理・魔法防御力を(\d+)ダウン$"=Cast time: 1.27s.\n► Deals $1 M.DMG to 1 enemy.\n► Deals $2 M.DMG to enemies in range (200 range).\n► Lowers the P.DEF and M.DEF of enemies in range by $3 (18s, 200 range).
+r:"^敵単体に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の物理・魔法防御力を(\d+)ダウン$"=Cast time: 1.27s.\n► Deal $1 M.DMG to 1 enemy\n► Deal $2 M.DMG to enemies in range (200 range)\n► Lower P.DEF and M.DEF of enemies in range by $3 (18s, 200 range)

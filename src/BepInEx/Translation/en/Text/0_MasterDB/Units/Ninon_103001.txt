@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=103001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ニノン=Ninon
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 ニノンが愛用する軍配。赤く染まった軍配が巻き起こす風は爆炎をまとい、立ち塞がるすべてを焼き尽くすまで消えることはない。=Ninon's trademark war fan.\nIts scarlet leaves raise gusts of air that burst into explosive flame, scorching a path through anything foolish enough to stand in her way.
 
 // --- unit_comments.description ---
-チューシン・ニノン、呼ばれて\n飛び出てシュバババッー！\n命燃やしてショーグンを\nお守りいたしマス！=Your loyal Ninon has appeared in a flash, at your call! I'll put my life on the line to protect you, Shogun!
-シンリャクすること火の如くデス\nささ、ショーグン、ご命令を！\n最高のイクサバタラキを\nご披露いたソウロウデス！=To invade like fire, de gozaru! Come, Shogun, give the order! I shall show you the finest battle prowess, de gozaru!
-ショーグン、見てクダサイ！\nメラメラ燃える究極忍法デス！\nこれでゾーリもホカホカに…\nアアー！　も、燃えてるデース！=Look, Shogun! My ultimate ninja art is blazing away! Now my sandals will be nice and warm... Aah! They're on fire, deeesu!
-シュババババッ！\nこの印さばき、どうデスか？\nえ、ゆ、指がきれい？　うぅ…\n不意打ちはズルいデ～ス…=Shababa-bam! How's my hand sign technique? Huh, m-my fingers are pretty? Ugh... a surprise attack is cheating~!
-ショーグンのおそばにいるだけで\nワタシは笑顔になりマス！\nそれこそがワタシの一番の\nゴホウビデース！=Just being by your side makes me smile, Shogun! That's the greatest reward of all, deeesu!
+チューシン・ニノン、呼ばれて\n飛び出てシュバババッー！\n命燃やしてショーグンを\nお守りいたしマス！=Loyal retainer Ninon, popping out at your beck and call—shwabababa! I shall burn my very life to protect you, Shogun!
+シンリャクすること火の如くデス\nささ、ショーグン、ご命令を！\n最高のイクサバタラキを\nご披露いたソウロウデス！=Plundering as swiftly as fire! Come, Shogun, give me your orders! I shall display my finest feat of battle for you!
+ショーグン、見てクダサイ！\nメラメラ燃える究極忍法デス！\nこれでゾーリもホカホカに…\nアアー！　も、燃えてるデース！=Look, Shogun! My blazing ultimate ninpo! With this, even your sandals will be nice and toasty... AAAAAH! Th-They're on fire!
+シュババババッ！\nこの印さばき、どうデスか？\nえ、ゆ、指がきれい？　うぅ…\n不意打ちはズルいデ～ス…=Shwabababa! How do you like this hand-sign technique? Huh, m-my fingers are pretty? Ugh... sneak attacks aren't fair...
+ショーグンのおそばにいるだけで\nワタシは笑顔になりマス！\nそれこそがワタシの一番の\nゴホウビデース！=Just being by your side puts a smile on my face, Shogun! That is the very greatest reward of all for me!
 
 // (global_master.db_20230330)
 デケデケデン！\nこのニノン、ショーグンのために\n忠義を尽くすデース！\n見ててクダサイ！=Dekedekeden! I'm always ready to prove my loyalty to my shogun! You just wait and see!
@@ -37,8 +38,8 @@
 ショーグンのお祝いするデス！\n誕生日は、おジャシキ遊びで\nシュラシュシュシュデース！\nどんちゃん騒ぎデース！=A shogun's birthday is a big day! Allow me to entertain you with my incredible geisha techniques! Like a true ninja!
 
 // --- room_unit_comments.description ---
-ワタシがチューシンと\nなった今、天下統一は\n目の前デス！=Now that I have become chief, the unification of the realm is within reach!
-もうショーグンってば\nそれはセイシツに\nすることデ～ス…=Oh, Shogun, that's for after we get married, deeesu...
+ワタシがチューシンと\nなった今、天下統一は\n目の前デス！=Now that I have become your loyal retainer, unifying the realm is right before our eyes!
+もうショーグンってば\nそれはセイシツに\nすることデ～ス…=Honestly, Shogun, that's the kind of thing you're supposed to do with your royal consort~...
 
 // (global_master.db_20230330)
 手裏剣の数が\n合わないデス！\nどこかに落とした\nデスか…？=I'm missing some shuriken! Maybe I dropped them somewhere...
@@ -81,8 +82,8 @@
 物事を知って\n来たるべきイクサに\n活かすデス=I must learn many things and apply that knowledge in battle.
 
 // --- skill_data.name ---
-忍法・烈火之紅蓮旋風=Ninpo: Scarlet Lotus Flame Cyclone
-旋風撃++=Whirlwind Strike++
+忍法・烈火之紅蓮旋風=Ninpo: Raging Crimson Whirlwind
+旋風撃++=Hurricane Assault++
 
 // (global_master.db_20230330)
 忍法・灼熱地獄=Ninpo: Scorching Hell
@@ -93,23 +94,23 @@
 ホンノウジブースト+=Honnoji Hustle+
 
 // --- skill_data.description ---
-前方範囲内の敵に物理中ダメージを与える。【火遁の印】付与中、【火遁の印】を１個消費し、自分のＴＰを特大回復する。=Deals medium physical damage to enemies in front. While [Fire Release Mark] is active, consumes 1 [Fire Release Mark] and greatly restores own TP.
-前方範囲内の敵に物理小ダメージを与える。敵を倒した場合、さらに自分のＴＰを中回復する。倒した敵の数に応じて、ＴＰの回復量が増加する。=Deals minor physical damage to enemies in front. If an enemy is defeated, also moderately restores own TP. The amount of TP restored increases based on the number of enemies defeated.
-目の前の敵１キャラに物理大ダメージを与え、小さく吹き飛ばす。これを２回行う。自分に【火遁の印】（上限５）を１個付与する。=Deals major physical damage to 1 enemy in front and knocks them back slightly. Does this twice. Grants self 1 [Fire Release Mark] (max 5).
-前方範囲内の敵に物理特大ダメージを与え、自分の物理攻撃力を短時間大アップする。敵を倒した場合、自分に【火遁の印】（上限５）を１個付与する。倒した敵の数に応じて【火遁の印】の付与数と、物理攻撃力のアップ量が増加する。【火遁の印】付与中、【火遁の印】を１個消費し、自分のＴＰを特大回復する。=Deals massive physical damage to enemies in front and temporarily greatly increases own Physical Attack. If an enemy is defeated, grants self 1 [Fire Release Mark] (max 5). The number of [Fire Release Mark] granted and the amount Physical Attack increases by rise based on the number of enemies defeated. While [Fire Release Mark] is active, consumes 1 [Fire Release Mark] and greatly restores own TP.
-前方範囲内の敵に物理中ダメージを与える。敵を倒した場合、さらに自分のＴＰを特大回復する。=Deals medium physical damage to enemies in front. If an enemy is defeated, also greatly restores own TP.
-前方範囲内の敵に物理大ダメージを与え、自分に【火遁の印】（上限５）を１個付与する。敵を倒した場合、その数に応じて【火遁の印】の付与数が増加し、さらに自分のＴＰを特大回復する。=Deals major physical damage to enemies in front and grants self 1 [Fire Release Mark] (max 5). If an enemy is defeated, the number of [Fire Release Mark] granted increases based on the number of enemies defeated, and greatly restores own TP.
+前方範囲内の敵に物理中ダメージを与える。【火遁の印】付与中、【火遁の印】を１個消費し、自分のＴＰを特大回復する。=Deals medium physical damage to enemies in a forward range. While [Fire Style Seal] is active, consumes 1 [Fire Style Seal] and restores a massive amount of own TP.
+前方範囲内の敵に物理小ダメージを与える。敵を倒した場合、さらに自分のＴＰを中回復する。倒した敵の数に応じて、ＴＰの回復量が増加する。=Deals small physical damage to enemies in a forward range. If an enemy is defeated, also restores a medium amount of own TP. The amount of TP restored increases based on the number of enemies defeated.
+目の前の敵１キャラに物理大ダメージを与え、小さく吹き飛ばす。これを２回行う。自分に【火遁の印】（上限５）を１個付与する。=Deals large physical damage to 1 enemy directly ahead and knocks it back a small distance. Performs this 2 times. Grants 1 stack of [Fire Style Seal] (max 5) to self.
+前方範囲内の敵に物理特大ダメージを与え、自分の物理攻撃力を短時間大アップする。敵を倒した場合、自分に【火遁の印】（上限５）を１個付与する。倒した敵の数に応じて【火遁の印】の付与数と、物理攻撃力のアップ量が増加する。【火遁の印】付与中、【火遁の印】を１個消費し、自分のＴＰを特大回復する。=Deals massive physical damage to enemies in a forward range and boosts own Physical Attack by a large amount for a short time. If an enemy is defeated, grants 1 stack of [Fire Style Seal] (max 5) to self. Both the stacks of [Fire Style Seal] gained and the Physical Attack boost increase based on the number of enemies defeated. While [Fire Style Seal] is active, consumes 1 [Fire Style Seal] and restores a massive amount of own TP.
+前方範囲内の敵に物理中ダメージを与える。敵を倒した場合、さらに自分のＴＰを特大回復する。=Deals medium physical damage to enemies in a forward range. If an enemy is defeated, also restores a massive amount of own TP.
+前方範囲内の敵に物理大ダメージを与え、自分に【火遁の印】（上限５）を１個付与する。敵を倒した場合、その数に応じて【火遁の印】の付与数が増加し、さらに自分のＴＰを特大回復する。=Deals large physical damage to enemies in a forward range and grants 1 stack of [Fire Style Seal] (max 5) to self. If enemies are defeated, the stacks of [Fire Style Seal] gained increase based on the number defeated, and self also restores a massive amount of TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_d18f97ce3392:595ba6142a3f6da5
-r:"^範囲内の敵に(\d+)の物理ダメージ火遁の印が１個以上の場合、以下の効果が発動する火遁の印を１個消費する自分のＴＰを1000回復$"=► Deals $1 P.DMG to enemies in range (750 range)\n\nIf at least 1 Fire Release Mark is active:\n► Consumes 1 Fire Release Mark\n► Restores 1,000 TP to self
+r:"^範囲内の敵に(\d+)の物理ダメージ火遁の印が１個以上の場合、以下の効果が発動する火遁の印を１個消費する自分のＴＰを1000回復$"=► Deal $1 P.DMG to enemies in range (750 range)\n\nIf at least 1 Fire Style Seal is active:\n► Consume 1 Fire Style Seal\n► Restore 1,000 own TP
 // mimi:sk=sk_65bf826a03b0:75b48446606f1869
-r:"^範囲内の敵に(\d+)の物理ダメージ敵を倒した場合、自分のＴＰを150回復$"=Cast time: 1.85s.\n► Deals $1 P.DMG to enemies in range (750 range)\n► If an enemy is defeated, restores 150 TP to self
+r:"^範囲内の敵に(\d+)の物理ダメージ敵を倒した場合、自分のＴＰを150回復$"=Cast time: 1.85s.\n► Deal $1 P.DMG to enemies in range (750 range)\n► If an enemy is defeated, restore 150 own TP
 // mimi:sk=sk_56725ac6e1ff:b485ca06c4e3b272
-r:"^敵単体に(\d+)の物理ダメージを２回与える自分に火遁の印を１個付与する$"=Cast time: 0.85s.\n► Deals $1 P.DMG to 1 enemy twice\n► Grants self 1 Fire Release Mark
+r:"^敵単体に(\d+)の物理ダメージを２回与える自分に火遁の印を１個付与する$"=Cast time: 0.85s.\n► Deal $1 P.DMG to 1 enemy 2 times\n► Grant 1 Fire Style Seal to self
 // mimi:sk=sk_717051eb07de:4807d50ffb2b77d0
-r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ倒した敵の数に応じて、自分に火遁の印を付与する火遁の印が１個以上の場合、以下の効果が発動する火遁の印を１個消費する自分のＴＰを1000回復$"=► Deals $1 P.DMG to enemies in range (815 range)\n► Increases own P.ATK by $2 (6s)\n► Grants Fire Release Mark to self based on the number of enemies defeated\n\nIf at least 1 Fire Release Mark is active:\n► Consumes 1 Fire Release Mark\n► Restores 1,000 TP to self
+r:"^範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ倒した敵の数に応じて、自分に火遁の印を付与する火遁の印が１個以上の場合、以下の効果が発動する火遁の印を１個消費する自分のＴＰを1000回復$"=► Deal $1 P.DMG to enemies in range (815 range)\n► Boost own P.ATK by $2 (6s)\n► Grant Fire Style Seals to self based on enemies defeated\n\nIf at least 1 Fire Style Seal is active:\n► Consume 1 Fire Style Seal\n► Restore 1,000 own TP
 // mimi:sk=sk_c436a015d13b:45729beab3abdc91
-r:"^範囲内の敵に(\d+)の物理ダメージ敵を倒した場合、自分のＴＰを1000回復$"=Cast time: 1.85s.\n► Deals $1 P.DMG to enemies in range (750 range)\n► If an enemy is defeated, restores 1,000 TP to self
+r:"^範囲内の敵に(\d+)の物理ダメージ敵を倒した場合、自分のＴＰを1000回復$"=Cast time: 1.85s.\n► Deal $1 P.DMG to enemies in range (750 range)\n► If an enemy is defeated, restore 1,000 own TP
 // mimi:sk=sk_ab8b95ce8386:89cb4c56aeffa9b6
-r:"^範囲内の敵に(\d+)の物理ダメージ自分に火遁の印を１個付与する敵を倒した場合、自分のＴＰを1000回復$"=Cast time: 1.85s.\n► Deals $1 P.DMG to enemies in range (750 range)\n► Grants self 1 Fire Release Mark\n► If an enemy is defeated, restores 1,000 TP to self
+r:"^範囲内の敵に(\d+)の物理ダメージ自分に火遁の印を１個付与する敵を倒した場合、自分のＴＰを1000回復$"=Cast time: 1.85s.\n► Deal $1 P.DMG to enemies in range (750 range)\n► Grant 1 Fire Style Seal to self\n► If an enemy is defeated, restore 1,000 own TP

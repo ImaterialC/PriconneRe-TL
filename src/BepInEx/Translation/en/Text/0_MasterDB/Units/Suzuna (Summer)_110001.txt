@@ -1,18 +1,8 @@
-// [mimi:managed] category=Units unit_id=110001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=110001 tables=room_unit_comments,skill_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 スズナ（サマー）=Suzuna (Summer)
-
-// --- unit_data.comment ---
-【物理】後衛で高威力の弓技を放つ夏のカリスマモデル。バトル中に放つ「サマーランウェイ♪」でＴＰを全回復して、発動後のユニオンバーストがクリティカルになる。=[Physical] A charismatic summer model who fires powerful bow techniques from the rear guard. Her "Summer Runway♪" fully restores TP during battle and makes her next Union Burst a critical hit.
-
-// --- unique_equipment_data.equipment_name ---
-盛夏弓スプラッシュハート=High Summer Bow: Splash Heart
-ヤバ盛りフルーツパフェ=Super-Sized Fruit Parfait
-
-// --- unique_equipment_data.description ---
-夏の仕事に向けスズナが新調した弓。夏真っ盛りの海辺を思わせる涼し気なデザインと配色が、スズナこだわりの推しポイント。=A bow Suzuna bought for her summer jobs.\nIts cool design and colors, reminiscent of the beach at the height of summer, are Suzuna's favorite features.
-スズナのためにミサキがファンの子たちに手伝ってもらい作ったヤバ盛りのフルーツパフェ。甘さの中に夏の爽やかさを感じる青春の味。=A super-sized fruit parfait Misaki made for Suzuna with the help of her fans. A taste of youth, with a refreshing hint of summer amid the sweetness.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -57,29 +47,9 @@
 夏のために\n最新ファッションを\n勉強ちう！=Summer means I gotta get caught up on all the latest fashion! ♪
 
 // --- skill_data.name ---
-トロピカルダーツ+=Tropical Darts+
-サマーランウェイ♪+=Summer Runway♪+
-
 // (global_master.db_20230330)
 トロピカルスプラッシュ=Tropical Splash
 トロピカルダーツ=Tropical Darts
 サマーランウェイ♪=Summer Catwalk
 真夏のバイブス=Midsummer Vibes
 真夏のバイブス+=Midsummer Vibes+
-
-// --- skill_data.description ---
-目の前の敵１キャラに物理特大ダメージを与える。既に「サマーランウェイ♪」を発動していた場合、このスキルは必ずクリティカルする。=Deals massive physical damage to the frontmost enemy. If "Summer Runway♪" has already been activated, this skill always deals a critical hit.
-目の前の敵１キャラに物理小ダメージを３回与える。=Deals small physical damage to the frontmost enemy 3 times.
-自分の物理攻撃力を特大アップ、ＴＰを特大回復する。=Massively increases own Physical Attack and massively restores own TP.
-目の前の敵１キャラに物理小ダメージを３回与え、自分の物理攻撃力を中アップする。このスキルは必ずクリティカルする。=Deals small physical damage to the frontmost enemy 3 times and moderately increases own Physical Attack. This skill always deals a critical hit.
-自分の物理攻撃力を特大アップ、物理クリティカルダメージを中アップ、ＴＰを特大回復する。初回発動時、行動パターンが変化する。=Massively increases own Physical Attack, moderately increases own Physical Critical Damage, and massively restores own TP. On the first activation, changes the action pattern.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_767eee499082:ff67834dbfc92414
-r:"^敵単体に(\d+)の物理ダメージを３回与える$"=Cast time: 0.9s.\n► Deals $1 P.DMG to one enemy 3 times.
-// mimi:sk=sk_247185d44a72:09b2fbc5a56ccee0
-r:"^自分の物理攻撃力を(\d+)アップ自分のＴＰを全回復$"=Cast time: 0.1s.\n► Increases own P.ATK by $1 (180s).\n► Fully restores own TP.
-// mimi:sk=sk_14eb5fea948d:003002164e381993
-r:"^敵単体に(\d+)の物理ダメージを３回与える自分の物理攻撃力を(\d+)アップ$"=Cast time: 0.9s.\n► Deals $1 P.DMG to one enemy 3 times.\n► Increases own P.ATK by $2 (12s).
-// mimi:sk=sk_aa7867ee96fa:affd0967ae727249
-r:"^自分の物理攻撃力を(\d+)アップ自分の物理攻撃クリティカル時のダメージを28％アップ自分のＴＰを全回復$"=Cast time: 0.1s.\n► Increases own P.ATK by $1 (180s).\n► Increases own physical critical damage by 28% (180s).\n► Fully restores own TP.

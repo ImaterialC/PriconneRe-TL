@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=108701 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ヒヨリ（ニューイヤー）=Hiyori (New Year)
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 猫に縁のある神社に祀られていた由緒正しき籠手。装着者に勝利を招くとされ、ヒヨリの正しい心と呼応しそのご利益は絶大である。=A gauntlet passed down in a shrine dedicated to feline deities. Said to lead its wearer to victory, it resonates with Hiyori's pure heart to summon countless blessings.
 
 // --- unit_comments.description ---
-あはっ、すっごくきもちいい！\n騎士くんもおいでよ！\n一緒に風になろ♪=Ah, this feels sooo good! Come on, Kishi-kun! Let's ride the wind together♪
-おっとっとぉ…\nうん、だいぶ慣れてきた♪\nよーし、もっとスピードだすぞ！=Whoa, whoa... Yeah, I'm getting the hang of this♪ All right, let's go even faster!
-やっほー騎士くーん！\nニューイヤートリック！\nなんちゃって♪=Yoo-hoo, Kishi-kuuun! New Year Trick! Just kidding♪
-騎士くんが見ててくれるなら…\nどんな大技でも\nきめられちゃうかも♪=If Kishi-kun is watching... I bet I could pull off even the biggest trick♪
-大丈夫だよ？\nだって何かあっても、騎士くんが\n抱っこして助けてくれるもんね♪=It's okay, you know? If anything happens, Kishi-kun will scoop me up and save me♪
+あはっ、すっごくきもちいい！\n騎士くんもおいでよ！\n一緒に風になろ♪=Aha, that feels awesome! Come on over too, Kishi-kun! Let's become the wind together♪
+おっとっとぉ…\nうん、だいぶ慣れてきた♪\nよーし、もっとスピードだすぞ！=Whoa, whoa... Okay, I'm totally getting the hang of this♪ All right, time to go even faster!
+やっほー騎士くーん！\nニューイヤートリック！\nなんちゃって♪=Yahoo, Kishi-kuuun! New Year's trick! Just kidding♪
+騎士くんが見ててくれるなら…\nどんな大技でも\nきめられちゃうかも♪=As long as Kishi-kun's watching me... I feel like I can pull off any big trick♪
+大丈夫だよ？\nだって何かあっても、騎士くんが\n抱っこして助けてくれるもんね♪=No worries, right? Because even if something happens, Kishi-kun'll catch me in your arms and save me♪
 
 // (global_master.db_20230330)
 年末年始はみんな忙しそう！\n騎士くん。あたしの手なら\nいくらでも貸しちゃうよ！=New Year's is a busy time for everyone! But don't worry! I'll help out as much as you need!
@@ -38,7 +39,7 @@
 
 // --- room_unit_comments.description ---
 今度は騎士くんと\n一緒にうつった写真、\nおばあちゃんに\n送ろうっと♪=Next time I'll send Grandma a photo of me and Kishi-kun together♪
-あ、騎士くん！\n今年も…ううん\nこれからも、よろしく\nおねがいします♪=Oh, Kishi-kun! This year, too... No, from now on as well, I hope you'll keep looking out for me♪
+あ、騎士くん！\n今年も…ううん\nこれからも、よろしく\nおねがいします♪=Oh, Kishi-kun! This year too... no, from here on out, please take care of me♪
 
 // (global_master.db_20230330)
 みんな忙しそう…\n待っててね、\nすぐ助けるから！=Everyone seems so busy... Don't worry! Hiyori's here to save the day!
@@ -77,23 +78,9 @@
 ハッピーストレングス+=Strength of Happiness+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理特大ダメージを与え、物理防御力とＴＰ上昇を小ダウンさせる。自分に【姫吉】を付与する。【姫吉】付与中、自分の攻撃は必ずクリティカルする。=Deals massive physical damage to 1 enemy in front and slightly reduces their Physical Defense and TP Boost. Grants self Princess Luck. While Princess Luck is active, own attacks always land critical hits.
-自分の物理攻撃力を小アップし、さらに追加で物理攻撃を行う味方の物理攻撃力を中アップさせる。=Slightly increases own Physical Attack and additionally moderately increases the Physical Attack of allies who deal physical attacks.
-目の前の敵１キャラに物理大ダメージを２回与え、物理防御力を小ダウンさせる。=Deals large physical damage to 1 enemy in front twice and slightly reduces their Physical Defense.
-目の前の敵１キャラに物理特大ダメージを２回与え、物理防御力とＴＰ上昇を小ダウンさせる。物理攻撃を行う味方の物理防御力を中アップさせる。自分に【大姫吉】を付与する。【大姫吉】付与中、自分の攻撃は必ずクリティカルする。=Deals massive physical damage to 1 enemy in front twice and slightly reduces their Physical Defense and TP Boost. Moderately increases the Physical Defense of allies who deal physical attacks. Grants self Great Princess Luck. While Great Princess Luck is active, own attacks always land critical hits.
-自分の物理攻撃力を小アップし、さらに追加で物理攻撃を行う味方の物理攻撃力を特大アップ、物理クリティカルを中アップさせる。=Slightly increases own Physical Attack and additionally massively increases the Physical Attack and moderately increases the Physical Critical of allies who deal physical attacks.
-自分の物理攻撃力を特大アップする。物理攻撃を行う味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。【姫吉】または【大姫吉】付与中、さらに物理攻撃を行う味方の物理クリティカルダメージを小アップさせる。初回発動時、ＵＢ、スキル発動時に短時間自分の物理クリティカルを特大ダウンするが、クリティカルした場合、さらに追加で物理大ダメージを与える状態になる。=Massively increases own Physical Attack. Massively increases the Physical Attack and greatly increases the Physical Critical of allies who deal physical attacks. While Princess Luck or Great Princess Luck is active, also slightly increases their Physical Critical Damage. On first activation, briefly grants a state that massively reduces own Physical Critical when using a Union Burst or skill, but deals additional large physical damage on a critical hit.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_8b7ab1a8cfa4:6cfdd98a23a6aa03
-r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体のＴＰ上昇を20ダウン自分に姫吉を付与する$"=► Deals $1 P.DMG to 1 enemy.\n► Lowers that enemy's P.DEF by $2 (18s).\n► Lowers that enemy's TP Boost by 20 (18s).\n► Grants self Princess Luck.
-// mimi:sk=sk_0784188f2ecd:4f220c1f9ec3d654
-r:"^自分の物理攻撃力を(\d+)アップ対象の味方の物理攻撃力を(\d+)アップ$"=Cast time: 0.8s.\n► Raises own P.ATK by $1 (12s).\n► Raises the target ally's P.ATK by $2 (12s).
-// mimi:sk=sk_8952ee179168:e36fa8119effda07
-r:"^敵単体に(\d+)の物理ダメージを２回与える敵単体の物理防御力を(\d+)ダウン$"=Cast time: 0.94s.\n► Deals $1 P.DMG to 1 enemy twice.\n► Lowers that enemy's P.DEF by $2 (12s).
-// mimi:sk=sk_7129d196db7a:fd836cff1dfc69f5
-r:"^敵単体に(\d+)の物理ダメージを２回与える敵単体の物理防御力を(\d+)ダウン敵単体のＴＰ上昇を20ダウン対象の味方の物理防御力を(\d+)アップ自分に大姫吉を付与する$"=► Deals $1 P.DMG to 1 enemy twice.\n► Lowers that enemy's P.DEF by $2 (18s).\n► Raises that enemy's TP Boost by 20 (18s).\n► Raises the target ally's P.DEF by $3 (18s).\n► Grants self Great Princess Luck.
-// mimi:sk=sk_4a2cd7c9e273:e2ac981cd1828158
-r:"^自分の物理攻撃力を(\d+)アップ対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリティカルを60アップ$"=Cast time: 0.8s.\n► Raises own P.ATK by $1 (12s).\n► Raises the target ally's P.ATK by $2 (12s).\n► Raises the target ally's P.CRIT by 60 (12s).
-// mimi:sk=sk_b08738758606:61e6782528485620
-r:"^自分の物理攻撃力を(\d+)アップ対象の味方の物理攻撃力を(\d+)アップ対象の味方の物理クリティカルを100アップ姫吉または大姫吉付与中、対象の味方の物理クリダメを4％アップ初回発動後、ＵＢとスキル２発動時に以下の効果が発動する自分の物理クリティカルを現在値の50％ダウンクリティカルした場合、敵単体に(\d+)の物理ダメージを与える$"=Cast time: 0.8s.\n► Raises own P.ATK by $1 (18s).\n► Raises the target ally's P.ATK by $2 (18s).\n► Raises the target ally's P.CRIT by 100 (18s).\n► Increases the target ally's physical critical damage by 4% while Princess Luck or Great Princess Luck is active (18s).\n\nIf the skill has been activated once, the following effects activate when using the Union Burst or Skill 2:\n► Lowers own P.CRIT by 50% of its current value.\n► Deals $3 P.DMG to 1 enemy on a critical hit.
+目の前の敵１キャラに物理特大ダメージを与え、物理防御力とＴＰ上昇を小ダウンさせる。自分に【姫吉】を付与する。【姫吉】付与中、自分の攻撃は必ずクリティカルする。=Deals massive physical damage to 1 enemy directly ahead and lowers its Physical Defense and TP Boost by a small amount. Grants [Princess Fortune] to self. While [Princess Fortune] is active, own attacks are guaranteed to critically hit.
+自分の物理攻撃力を小アップし、さらに追加で物理攻撃を行う味方の物理攻撃力を中アップさせる。=Boosts own Physical Attack by a small amount, and additionally boosts the Physical Attack of allies that use physical attacks by a medium amount.
+目の前の敵１キャラに物理大ダメージを２回与え、物理防御力を小ダウンさせる。=Deals large physical damage 2 times to 1 enemy directly ahead and lowers its Physical Defense by a small amount.
+目の前の敵１キャラに物理特大ダメージを２回与え、物理防御力とＴＰ上昇を小ダウンさせる。物理攻撃を行う味方の物理防御力を中アップさせる。自分に【大姫吉】を付与する。【大姫吉】付与中、自分の攻撃は必ずクリティカルする。=Deals massive physical damage 2 times to 1 enemy directly ahead and lowers its Physical Defense and TP Boost by a small amount. Boosts the Physical Defense of allies that use physical attacks by a medium amount. Grants [Grand Princess Fortune] to self. While [Grand Princess Fortune] is active, own attacks are guaranteed to critically hit.
+自分の物理攻撃力を小アップし、さらに追加で物理攻撃を行う味方の物理攻撃力を特大アップ、物理クリティカルを中アップさせる。=Boosts own Physical Attack by a small amount, and additionally boosts the Physical Attack of allies that use physical attacks by a massive amount and their Physical Critical by a medium amount.
+自分の物理攻撃力を特大アップする。物理攻撃を行う味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。【姫吉】または【大姫吉】付与中、さらに物理攻撃を行う味方の物理クリティカルダメージを小アップさせる。初回発動時、ＵＢ、スキル発動時に短時間自分の物理クリティカルを特大ダウンするが、クリティカルした場合、さらに追加で物理大ダメージを与える状態になる。=Boosts own Physical Attack by a massive amount. Boosts the Physical Attack of allies that use physical attacks by a massive amount and their Physical Critical by a large amount. While [Princess Fortune] or [Grand Princess Fortune] is active, also boosts the Physical Critical Damage of allies that use physical attacks by a small amount. Upon first activation, enters a state where activating a Union Burst or skill lowers own Physical Critical by a massive amount for a short time, but if it critically hits, additionally deals large physical damage.

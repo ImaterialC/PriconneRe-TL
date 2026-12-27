@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=108401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 チカ（クリスマス）=Chika (Christmas)
 
 // --- unit_data.comment ---
@@ -14,7 +15,7 @@
 翠霊杖ルーンスノウ=Jadestaff Rune Snow
 
 // --- unique_equipment_data.description ---
-カルミナのクリスマスステージ用の衣装。聖夜を表すデザインが施されこの姿のチカの歌声は、聖歌の如き清らかさと荘厳さを感じさせる。=Carmina's costume for the Christmas stage. Adorned with a design celebrating the holy night, Chika's singing in this outfit evokes the purity and majesty of a sacred hymn.
+カルミナのクリスマスステージ用の衣装。聖夜を表すデザインが施されこの姿のチカの歌声は、聖歌の如き清らかさと荘厳さを感じさせる。=An outfit for Carmina's Christmas stage. Styled after the holy night, Chika's singing voice while wearing it carries the purity and majesty of a sacred hymn.
 
 // (global_master.db_20230330)
 聖夜の精霊たちを宿したチカの魔法杖。唱喚術に呼応した精霊たちによるクリスマスの加護が、対象者の能力を大きく向上させる。=Chika's magical staff, blessed by the spirits of the holy season. Resonates with the spirits Chika summons to provide sacred wards that greatly boost their targets' abilities.
@@ -74,21 +75,21 @@
 ギフテッドアンセム+=Gifted Anthem+
 
 // --- skill_data.description ---
-【召喚】物理攻撃を行う味方の行動速度を大アップさせる。自分が唱喚した精霊が味方にいない場合、さらに自分の目の前に精霊を唱喚し、そうでない場合、さらに精霊の魔法攻撃力を大アップさせ、行動速度のアップ量が増加する。自分の魔法攻撃力に応じて、魔法攻撃力のアップ量が最大２倍まで増加する。精霊のスキルは物理攻撃を行う味方の物理攻撃力を３回中アップ、最もＨＰが低い味方のＨＰを中回復、味方全体のＴＰを小回復させる。=[Summon] Greatly increases the action speed of allies who deal physical attacks. If the spirit summoned by self is absent, summons it directly ahead. Otherwise, greatly increases the spirit's Magic Attack and further increases the action speed boost. The increase to Magic Attack grows based on own Magic Attack, up to twice the original amount. The spirit's skills moderately increase the Physical Attack of allies who deal physical attacks 3 times, moderately restore the HP of the ally with the lowest HP, and slightly restore the TP of all allies.
-最も物理攻撃力が高い味方の物理攻撃力を大アップさせる。=Greatly increases the Physical Attack of the ally with the highest Physical Attack.
-自分を中心とした範囲内の味方の物理防御力を大アップ、ＴＰを中回復させる。=Greatly increases the Physical Defense of allies around self and moderately restores their TP.
-最も物理攻撃力が高い味方の物理攻撃力と物理クリティカルを大アップさせる。対象が水属性かつ自分が唱喚した精霊が味方にいる場合、これを３回行う。=Greatly increases the Physical Attack and Physical Critical of the ally with the highest Physical Attack. If the target has the Water element and the spirit summoned by self is present, repeats this 3 times.
-自分の魔法攻撃力を特大アップし、最も物理攻撃力が高い味方を中心とした範囲内の味方の物理攻撃力を特大アップ、物理防御力を大アップ、ＴＰを中回復させる。自分が唱喚した精霊が味方にいる場合、さらに追加で最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。=Massively increases own Magic Attack, massively increases the Physical Attack and greatly increases the Physical Defense of allies around the ally with the highest Physical Attack, and moderately restores their TP. If the spirit summoned by self is present, additionally massively increases the Physical Attack and greatly increases the Physical Critical of the ally with the highest Physical Attack.
-最も物理攻撃力が高い味方の物理攻撃力と物理クリティカルを大アップさせる。対象が水属性かつ自分が唱喚した精霊が味方にいる場合、これを６回行い、さらにダメージブーストを大アップさせる。初回発動時、さらに自分のＴＰを特大回復する。=Greatly increases the Physical Attack and Physical Critical of the ally with the highest Physical Attack. If the target has the Water element and the spirit summoned by self is present, repeats this 6 times and greatly increases their Damage Boost. On first activation, also massively restores own TP.
+【召喚】物理攻撃を行う味方の行動速度を大アップさせる。自分が唱喚した精霊が味方にいない場合、さらに自分の目の前に精霊を唱喚し、そうでない場合、さらに精霊の魔法攻撃力を大アップさせ、行動速度のアップ量が増加する。自分の魔法攻撃力に応じて、魔法攻撃力のアップ量が最大２倍まで増加する。精霊のスキルは物理攻撃を行う味方の物理攻撃力を３回中アップ、最もＨＰが低い味方のＨＰを中回復、味方全体のＴＰを小回復させる。=[Summon] Boosts the Action Speed of allies that use physical attacks by a large amount. If no spirit summoned by self is present as an ally, also summons a spirit right in front of self; otherwise, boosts the spirit's Magic Attack by a large amount and increases the Action Speed boost. Depending on own Magic Attack, the Magic Attack boost increases up to 2 times. The spirit's skill boosts the Physical Attack of allies that use physical attacks 3 times by a medium amount, restores a medium amount of HP to the ally with the lowest HP, and restores a small amount of TP to all allies.
+最も物理攻撃力が高い味方の物理攻撃力を大アップさせる。=Boosts the Physical Attack of the ally with the highest Physical Attack by a large amount.
+自分を中心とした範囲内の味方の物理防御力を大アップ、ＴＰを中回復させる。=Boosts the Physical Defense of allies in an area around self by a large amount and restores a medium amount of their TP.
+最も物理攻撃力が高い味方の物理攻撃力と物理クリティカルを大アップさせる。対象が水属性かつ自分が唱喚した精霊が味方にいる場合、これを３回行う。=Boosts the Physical Attack and Physical Critical of the ally with the highest Physical Attack by a large amount. If the target is Water-element and a spirit summoned by self is present as an ally, performs this 3 times.
+自分の魔法攻撃力を特大アップし、最も物理攻撃力が高い味方を中心とした範囲内の味方の物理攻撃力を特大アップ、物理防御力を大アップ、ＴＰを中回復させる。自分が唱喚した精霊が味方にいる場合、さらに追加で最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。=Boosts own Magic Attack by a massive amount, boosts the Physical Attack of allies in an area around the ally with the highest Physical Attack by a massive amount, boosts their Physical Defense by a large amount, and restores a medium amount of their TP. If a spirit summoned by self is present as an ally, additionally boosts the Physical Attack of the ally with the highest Physical Attack by a massive amount and their Physical Critical by a large amount.
+最も物理攻撃力が高い味方の物理攻撃力と物理クリティカルを大アップさせる。対象が水属性かつ自分が唱喚した精霊が味方にいる場合、これを６回行い、さらにダメージブーストを大アップさせる。初回発動時、さらに自分のＴＰを特大回復する。=Boosts the Physical Attack and Physical Critical of the ally with the highest Physical Attack by a large amount. If the target is Water-element and a spirit summoned by self is present as an ally, performs this 6 times and also boosts their Damage Boost by a large amount. Upon first activation, additionally restores a massive amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_db6ea7857bed:72c79730fd40869c
-r:"^対象の味方の行動速度50％アップ精霊がいない場合、精霊を唱喚する精霊がいる場合、以下の効果が発動する精霊の魔法攻撃力を(\d+)アップ対象の味方の行動速度100％アップ$"=► Increases the target ally's action speed by 50%.\n► Summons a spirit if none is present (18s).\n\nIf a spirit is present:\n► Raises the spirit's M.ATK by $1 (18s).\n► Increases the target ally's action speed by 100% (18s).
+r:"^対象の味方の行動速度50％アップ精霊がいない場合、精霊を唱喚する精霊がいる場合、以下の効果が発動する精霊の魔法攻撃力を(\d+)アップ対象の味方の行動速度100％アップ$"=► Boost Action Speed of target allies by 50%\n► If no spirit is present, summon a spirit (18s)\n\nIf a spirit is present:\n► Boost the spirit's M.ATK by $1 (18s)\n► Boost Action Speed of target allies by 100% (18s)
 // mimi:sk=sk_baff64b230b4:09534f7aa072c5c9
-r:"^範囲内の味方の物理防御力を(\d+)アップ範囲内の味方のＴＰを108回復$"=Cast time: 1.19s.\n► Raises the P.DEF of allies in range by $1 (12s, 200 range).\n► Restores 108 TP to allies in range (200 range).
+r:"^範囲内の味方の物理防御力を(\d+)アップ範囲内の味方のＴＰを108回復$"=Cast time: 1.19s.\n► Boost P.DEF of allies in range by $1 (12s, 200 range)\n► Restore 108 TP to allies in range (200 range)
 // mimi:sk=sk_e2135e63eec6:b8a0f6be8f2bd97b
-r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ対象が水属性かつ精霊がいる場合、以上の効果が追加で２回発動する$"=Cast time: 1.05s.\n► Raises the P.ATK of 1 ally by $1 (12s).\n► Raises that ally's P.CRIT by 100 (12s).\n► If the target has the Water element and a spirit is present, activates the preceding effects 2 additional times.
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ対象が水属性かつ精霊がいる場合、以上の効果が追加で２回発動する$"=Cast time: 1.05s.\n► Boost P.ATK of 1 ally by $1 (12s)\n► Boost P.CRIT of 1 ally by 100 (12s)\n► If the target is Water-element and a spirit is present, repeat the above effects 2 more times
 // mimi:sk=sk_c465d95c7c4e:c1743aefff57f19c
-r:"^自分の魔法攻撃力を(\d+)アップ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理防御力を(\d+)アップ範囲内の味方のＴＰを108回復精霊がいる場合、以下の効果が発動する味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ$"=Cast time: 1.19s.\n► Raises own M.ATK by $1 (18s).\n► Raises the P.ATK of allies in range by $2 (18s, 400 range).\n► Raises the P.DEF of allies in range by $3 (18s, 400 range).\n► Restores 108 TP to allies in range (400 range).\n\nIf a spirit is present:\n► Raises the P.ATK of 1 ally by $4 (18s).\n► Raises that ally's P.CRIT by 100 (18s).
+r:"^自分の魔法攻撃力を(\d+)アップ範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理防御力を(\d+)アップ範囲内の味方のＴＰを108回復精霊がいる場合、以下の効果が発動する味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ$"=Cast time: 1.19s.\n► Boost own M.ATK by $1 (18s)\n► Boost P.ATK of allies in range by $2 (18s, 400 range)\n► Boost P.DEF of allies in range by $3 (18s, 400 range)\n► Restore 108 TP to allies in range (400 range)\n\nIf a spirit is present:\n► Boost P.ATK of 1 ally by $4 (18s)\n► Boost P.CRIT of 1 ally by 100 (18s)
 // mimi:sk=sk_824a425a42e8:ab66e43f9cc81080
-r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ対象が水属性かつ精霊がいる場合、以上の効果が追加で５回発動する対象が水属性かつ精霊がいる場合、味方単体にダメージブースト50％を付与（上限250万）初回発動時、自分のＴＰを1000回復$"=Cast time: 1.05s.\n► Raises the P.ATK of 1 ally by $1 (18s).\n► Raises that ally's P.CRIT by 100 (18s).\n► If the target has the Water element and a spirit is present, activates the preceding effects 5 additional times.\n► If the target has the Water element and a spirit is present, grants 1 ally 50% Damage Boost (max. 2,500,000) (12s).\n► Restores 1,000 own TP on first activation.
+r:"^味方単体の物理攻撃力を(\d+)アップ味方単体の物理クリティカルを100アップ対象が水属性かつ精霊がいる場合、以上の効果が追加で５回発動する対象が水属性かつ精霊がいる場合、味方単体にダメージブースト50％を付与（上限250万）初回発動時、自分のＴＰを1000回復$"=Cast time: 1.05s.\n► Boost P.ATK of 1 ally by $1 (18s)\n► Boost P.CRIT of 1 ally by 100 (18s)\n► If the target is Water-element and a spirit is present, repeat the above effects 5 more times\n► If the target is Water-element and a spirit is present, grant 50% DMG Boost to 1 ally (cap 2,500,000) (12s)\n► Upon first activation, restore 1,000 own TP

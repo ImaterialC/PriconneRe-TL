@@ -1,19 +1,12 @@
-// [mimi:managed] category=Units unit_id=110301 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=110301 tables=room_unit_comments,skill_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 サレン（サマー）=Saren (Summer)
 
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】中衛で、味方の速攻を支える海辺のサレンママ。バトル開始時に味方全体のＴＰを一気に溜めることで、迅速にユニオンバーストを発動させることを可能にする。=[Physical] The motherly Saren keeps her allies on the offensive from the midguard. Her ability to boost allies' TP at the start of each battle allows for rapid use of powerful Union Bursts.
-
-// --- unique_equipment_data.equipment_name ---
-繊麗剣サマーブライト=Elegant Sword: Summer Bright
-ブライトサマーメモリー=Bright Summer Memory
-
-// --- unique_equipment_data.description ---
-サレンが夏に携えている剣。救護院のママとしてではなく、一人の女性としても夏を楽しんでほしいという子供たちの願いが込められている。=A sword Saren carries in summer. It holds the children's wish that she enjoy summer as a woman in her own right, too, beyond her role as the orphanage's mama.
-休暇として夏の海を楽しむサレンのアクセサリー。髪を結ぶリボンに、救護院の皆が選んでくれた首飾りと海辺に咲く花が添えられている。=Accessories Saren wears to enjoy the summer seaside on vacation. Her hair ribbon is adorned with a necklace chosen by everyone at the orphanage and flowers that bloom by the sea.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -58,30 +51,9 @@
 海に行く前にいろいろ\n調べなきゃね。備え\nあれば憂いなしよ！=If we're going to the beach, then some research is in order. Can't hurt to be prepared!
 
 // --- skill_data.name ---
-スプラッシュトワリング+=Twirling Splash+
-ブライトエール+=Sunlight Cheer+
-
 // (global_master.db_20230330)
 サマーブライトフォース=Summer Bright Force
 スプラッシュトワリング=Twirling Splash
 ブライトエール=Sunlight Cheer
 ノーブルバケーション=Noble Vacation
 ノーブルバケーション+=Noble Vacation+
-
-// --- skill_data.description ---
-味方全体のＴＰを大回復させる。=Greatly restores the TP of all allies.
-味方全体の物理・魔法攻撃力と物理・魔法クリティカルを小アップさせる。=Slightly increases the Physical Attack, Magic Attack, Physical Critical, and Magic Critical of all allies.
-味方全体のＴＰを大回復、物理・魔法攻撃力を大アップさせる。=Greatly restores the TP and greatly increases the Physical Attack and Magic Attack of all allies.
-味方全体の物理・魔法攻撃力を特大アップ、物理・魔法クリティカルを大アップ、物理・魔法防御力を中アップさせる。=Massively increases the Physical Attack and Magic Attack, greatly increases the Physical Critical and Magic Critical, and moderately increases the Physical Defense and Magic Defense of all allies.
-味方全体のＴＰを大回復、物理・魔法攻撃力を小アップさせる。=Greatly restores the TP and slightly increases the Physical Attack and Magic Attack of all allies.
-味方全体のＴＰを大回復、物理・魔法攻撃力を特大アップさせる。=Greatly restores the TP and massively increases the Physical Attack and Magic Attack of all allies.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_68bb7c8419a5:c39aadfdc2dd20b0
-r:"^味方全体のＴＰを(\d+)回復$"=Cast time: 0.74s.\n► Restores $1 TP to all allies.
-// mimi:sk=sk_87be86c011e6:b2c320c8746031a9
-r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の物理クリティカルを20アップ味方全体の魔法クリティカルを20アップ$"=Cast time: 0.74s.\n► Increases the P.ATK of all allies by $1 (12s).\n► Increases the M.ATK of all allies by $2 (12s).\n► Increases the P.CRIT of all allies by 20 (12s).\n► Increases the M.CRIT of all allies by 20 (12s).
-// mimi:sk=sk_0a551b1051a6:b6c823b13c41737d
-r:"^味方全体のＴＰを(\d+)回復味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ$"=Cast time: 0.74s.\n► Restores $1 TP to all allies.\n► Increases the P.ATK of all allies by $2 (20s).\n► Increases the M.ATK of all allies by $3 (20s).
-// mimi:sk=sk_b2ce79c130a8:1b7250cca5eece50
-r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の魔法攻撃力を(\d+)アップ味方全体の物理クリティカルを100アップ味方全体の魔法クリティカルを100アップ味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 0.74s.\n► Increases the P.ATK of all allies by $1 (12s).\n► Increases the M.ATK of all allies by $2 (12s).\n► Increases the P.CRIT of all allies by 100 (12s).\n► Increases the M.CRIT of all allies by 100 (12s).\n► Increases the P.DEF of all allies by $3 (12s).\n► Increases the M.DEF of all allies by $4 (12s).

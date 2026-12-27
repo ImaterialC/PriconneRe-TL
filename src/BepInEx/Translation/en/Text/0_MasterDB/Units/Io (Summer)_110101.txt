@@ -1,19 +1,12 @@
-// [mimi:managed] category=Units unit_id=110101 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=110101 tables=room_unit_comments,skill_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 イオ（サマー）=Io (Summer)
 
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【魔法】後衛で、敵の体力を奪い取る、夏の夜の先生。ダメージを与えつつ味方を回復するスキルを複数持ち、攻守どちらの側でも高い能力を発揮する。=[Magic] A summertime teacher who steals away foes' health from the rearguard. Her posession of multiple skills that both deal damage and heal allies makes her shine on both offensive and defensive fronts.
-
-// --- unique_equipment_data.equipment_name ---
-恵愛剣サマーラブファミリア=Blessed Love Sword: Summer Love Familia
-サマーオブラブ=Summer of Love
-
-// --- unique_equipment_data.description ---
-夏の海辺でイオが生徒を護るために振るう剣。持ち前の生徒を想う心を癒しの力へ変えてくれる。この夏も大活躍間違いなし。=A sword Io wields to protect her students at the summer beach.\nIt turns her natural care for her students into healing power. It will surely be a great help this summer too.
-イオがいつか泳ぎをマスターした際着ようと用意していた水着。水泳の授業で使えるようにシンプルな装飾とシルエットでまとめられている。=A swimsuit Io prepared for the day she finally masters swimming. Its simple decorations and silhouette make it suitable for swimming lessons.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -58,27 +51,9 @@
 夏休み中でも\nしっかりお勉強\nしないと！=Studying's still important, even during the summer holidays!
 
 // --- skill_data.name ---
-ラブスティール+=Love Bandit+
-ラブスプラッシュ+=Love Splash+
-
 // (global_master.db_20230330)
 タイフーン・ラブドリーム=Love Dream Typhoon
 ラブスティール=Love Bandit
 ラブスプラッシュ=Love Splash
 ラブサマーティーチング=Lovely Summer Lesson
 ラブサマーティーチング+=Lovely Summer Lesson+
-
-// --- skill_data.description ---
-敵全体に魔法中ダメージを与え、味方全体のＨＰを中回復させる。=Deals moderate magic damage to all enemies and moderately restores the HP of all allies.
-前方範囲内の敵に魔法小ダメージを与え、最もＨＰが低い味方のＨＰを小回復させる。対象の敵の数に応じて、ＨＰの回復量が増加する。=Deals small magic damage to enemies within a forward range and slightly restores the HP of the ally with the lowest HP. The HP restored increases with the number of enemies targeted.
-前方範囲内の敵に魔法小ダメージを与え、魔法防御力を小ダウンさせる。=Deals small magic damage to enemies within a forward range and slightly reduces their Magic Defense.
-前方範囲内の敵に魔法中ダメージを与え、最もＨＰが低い味方のＨＰを小回復させる。対象の敵の数に応じて、ＨＰの回復量が増加する。=Deals moderate magic damage to enemies within a forward range and slightly restores the HP of the ally with the lowest HP. The HP restored increases with the number of enemies targeted.
-自分の魔法攻撃力を大アップ、魔法クリティカルを大アップする。前方範囲内の敵に魔法中ダメージを与え、魔法防御力を小ダウンさせる。対象の敵の数に応じて、ダメージと魔法防御力のダウン量が増加する。=Greatly increases own Magic Attack and Magic Critical. Deals moderate magic damage to enemies within a forward range and slightly reduces their Magic Defense. The damage and Magic Defense reduction increase with the number of enemies targeted.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_cf85ce26cabf:8878f1c2be0d8e19
-r:"^敵全体に(\d+)の魔法ダメージ味方全体のＨＰを(\d+)回復$"=► Deals $1 M.DMG to all enemies.\n► Restores all allies' HP by $2.
-// mimi:sk=sk_cdad215d94bf:e6d93bbe2a1575ae
-r:"^範囲内の敵すべてに(\d+)の魔法ダメージ味方単体のＨＰを(\d+)回復$"=Cast time: 0.74s.\n► Deals $1 M.DMG to all enemies within range.\n► Restores one ally's HP by $2.
-// mimi:sk=sk_f52953048fe5:a827d8ae653193a7
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン自分の魔法攻撃力を(\d+)アップ自分の魔法クリティカルを150アップ$"=Cast time: 0.74s.\n► Deals $1 M.DMG to enemies within range (1100 range).\n► Reduces the M.DEF of enemies within range by $2 (18s, 1100 range).\n► Increases own M.ATK by $3 (180s).\n► Increases own M.CRIT by 150 (180s).

@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=101801 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 イオ=Io
 
 // --- unit_data.comment ---
@@ -91,21 +92,21 @@
 スウィートラブリーハート+=Sweet, Loving Heart+
 
 // --- skill_data.description ---
-敵全体に魔法小ダメージを与え、誘惑状態にする。=Deals minor magic damage to all enemies and Charms them.
-前から２番目の敵を中心とした範囲内の敵に魔法小ダメージを与える。=Deals minor magic damage to enemies in an area around the second enemy from the front.
-ランダムな敵のＴＰと物理・魔法攻撃力を大ダウンさせる。自分のＴＰを大回復する。=Greatly decreases a random enemy's TP, Physical Attack, and Magic Attack. Greatly restores own TP.
-敵全体に魔法中ダメージを与え、ＴＰ上昇を小ダウンさせ、誘惑状態にし、ＴＰを中ダウンさせる。=Deals medium magic damage to all enemies, slightly decreases their TP Gain, Charms them, and moderately decreases their TP.
-前から２番目の敵を中心とした範囲内の敵に魔法中ダメージを与える。対象が誘惑状態の場合、その敵のＴＰを特大ダウンさせ、そうでない場合、物理・魔法攻撃力を中ダウンさせる。=Deals medium magic damage to enemies in an area around the second enemy from the front. If an enemy is Charmed, greatly decreases their TP; otherwise, moderately decreases their Physical Attack and Magic Attack.
-前から２番目の敵を中心とした範囲内の敵に魔法中ダメージを与える。対象が誘惑状態の場合、その敵のＴＰを特大ダウンさせ、そうでない場合、物理・魔法攻撃力を大ダウンさせ、誘惑状態にする。初回発動後、敵から攻撃を受けるたびに、その敵のＴＰを中ダウンさせ、自分のＴＰを中回復する状態になる。=Deals medium magic damage to enemies in an area around the second enemy from the front. If an enemy is Charmed, greatly decreases their TP; otherwise, greatly decreases their Physical Attack and Magic Attack and Charms them. After this skill activates for the first time, grants a state that, each time an enemy attacks own character, moderately decreases that enemy's TP and moderately restores own TP.
+敵全体に魔法小ダメージを与え、誘惑状態にする。=Deals small magic damage to all enemies and inflicts Charm.
+前から２番目の敵を中心とした範囲内の敵に魔法小ダメージを与える。=Deals small magic damage to enemies in an area around the second enemy from the front.
+ランダムな敵のＴＰと物理・魔法攻撃力を大ダウンさせる。自分のＴＰを大回復する。=Lowers a random enemy's TP and Physical and Magic Attack by a large amount. Restores a large amount of own TP.
+敵全体に魔法中ダメージを与え、ＴＰ上昇を小ダウンさせ、誘惑状態にし、ＴＰを中ダウンさせる。=Deals medium magic damage to all enemies, lowers their TP Boost by a small amount, inflicts Charm, and lowers their TP by a medium amount.
+前から２番目の敵を中心とした範囲内の敵に魔法中ダメージを与える。対象が誘惑状態の場合、その敵のＴＰを特大ダウンさせ、そうでない場合、物理・魔法攻撃力を中ダウンさせる。=Deals medium magic damage to enemies in an area around the second enemy from the front. If a target is Charmed, lowers its TP by a massive amount; otherwise, lowers its Physical and Magic Attack by a medium amount.
+前から２番目の敵を中心とした範囲内の敵に魔法中ダメージを与える。対象が誘惑状態の場合、その敵のＴＰを特大ダウンさせ、そうでない場合、物理・魔法攻撃力を大ダウンさせ、誘惑状態にする。初回発動後、敵から攻撃を受けるたびに、その敵のＴＰを中ダウンさせ、自分のＴＰを中回復する状態になる。=Deals medium magic damage to enemies in an area around the second enemy from the front. If a target is Charmed, lowers its TP by a massive amount; otherwise, lowers its Physical and Magic Attack by a large amount and inflicts Charm. After first activation, enters a state where each time self is attacked by an enemy, lowers that enemy's TP by a medium amount and restores a medium amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_282e348053ab:5c2856e89fabb72b
-r:"^敵全体に(\d+)の魔法ダメージ敵全体を誘惑する$"=► Deals $1 M.DMG to all enemies\n► Charms all enemies (4s)
+r:"^敵全体に(\d+)の魔法ダメージ敵全体を誘惑する$"=► Deal $1 M.DMG to all enemies\n► Charm all enemies (4s)
 // mimi:sk=sk_9385403ade04:7ab04510a2ea137b
-r:"^敵単体のＴＰを310失わせる敵単体の物理・魔法攻撃力を(\d+)ダウン自分のＴＰを310回復$"=Cast time: 1.33s.\n► Reduces 1 enemy's TP by 310\n► Decreases 1 enemy's P.ATK and M.ATK by $1 (18s)\n► Restores 310 TP to self
+r:"^敵単体のＴＰを310失わせる敵単体の物理・魔法攻撃力を(\d+)ダウン自分のＴＰを310回復$"=Cast time: 1.33s.\n► Reduce TP of 1 enemy by 310\n► Lower P.ATK and M.ATK of 1 enemy by $1 (18s)\n► Restore 310 own TP
 // mimi:sk=sk_53b8c947cefb:bc1590318abfeec7
-r:"^敵全体に(\d+)の魔法ダメージ敵全体のＴＰを124失わせる敵全体のＴＰ上昇を15ダウン敵全体を誘惑する$"=► Deals $1 M.DMG to all enemies\n► Reduces TP of all enemies by 124\n► Decreases TP Gain of all enemies by 15 (18s)\n► Charms all enemies (5s)
+r:"^敵全体に(\d+)の魔法ダメージ敵全体のＴＰを124失わせる敵全体のＴＰ上昇を15ダウン敵全体を誘惑する$"=► Deal $1 M.DMG to all enemies\n► Reduce TP of all enemies by 124\n► Lower TP Boost of all enemies by 15 (18s)\n► Charm all enemies (5s)
 // mimi:sk=sk_feeb5078359a:cc7a69f266e23acd
-r:"^範囲内の敵に(\d+)の魔法ダメージ敵が誘惑状態の場合、対象の敵のＴＰを560失わせる敵が誘惑状態でない場合、対象の敵の物理・魔法攻撃力を(\d+)ダウン$"=Cast time: 1.66s.\n► Deals $1 M.DMG to enemies in range (100 range)\n► If an enemy is Charmed, reduces that enemy's TP by 560 (100 range)\n► If an enemy isn't Charmed, decreases that enemy's P.ATK and M.ATK by $2 (12s, 100 range)
+r:"^範囲内の敵に(\d+)の魔法ダメージ敵が誘惑状態の場合、対象の敵のＴＰを560失わせる敵が誘惑状態でない場合、対象の敵の物理・魔法攻撃力を(\d+)ダウン$"=Cast time: 1.66s.\n► Deal $1 M.DMG to enemies in range (100 range)\n► If the enemy is Charmed, reduce its TP by 560 (100 range)\n► If the enemy is not Charmed, lower its P.ATK and M.ATK by $2 (12s, 100 range)
 // mimi:sk=sk_370bd5b2745d:ea1e48d2f8aee139
-r:"^初回発動後、自分を攻撃した敵のＴＰを200失わせ、自分のＴＰを200回復範囲内の敵に(\d+)の魔法ダメージ敵が誘惑状態の場合、対象の敵のＴＰを560失わせる敵が誘惑状態でない場合、以下の効果が発動する対象の敵の物理・魔法攻撃力を(\d+)ダウン対象の敵を誘惑する$"=Cast time: 1.66s.\n► After the first activation, reduces TP of enemies that attack self by 200 and restores 200 TP to self\n► Deals $1 M.DMG to enemies in range (100 range)\n► If an enemy is Charmed, reduces that enemy's TP by 560 (100 range)\n\nIf an enemy isn't Charmed:\n► Decreases that enemy's P.ATK and M.ATK by $2 (18s, 100 range)\n► Charms that enemy (3s, 100 range)
+r:"^初回発動後、自分を攻撃した敵のＴＰを200失わせ、自分のＴＰを200回復範囲内の敵に(\d+)の魔法ダメージ敵が誘惑状態の場合、対象の敵のＴＰを560失わせる敵が誘惑状態でない場合、以下の効果が発動する対象の敵の物理・魔法攻撃力を(\d+)ダウン対象の敵を誘惑する$"=Cast time: 1.66s.\n► After first activation, reduce TP of any enemy that attacks self by 200 and restore 200 own TP\n► Deal $1 M.DMG to enemies in range (100 range)\n► If the enemy is Charmed, reduce its TP by 560 (100 range)\n\nIf the enemy is not Charmed:\n► Lower the target enemy's P.ATK and M.ATK by $2 (18s, 100 range)\n► Charm the target enemy (3s, 100 range)

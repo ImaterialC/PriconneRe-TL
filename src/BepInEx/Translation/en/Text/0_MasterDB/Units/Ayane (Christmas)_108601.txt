@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=108601 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 アヤネ（クリスマス）=Ayane (Christmas)
 
 // --- unit_data.comment ---
@@ -61,7 +62,7 @@
 
 // --- skill_data.name ---
 ぷうきちラッシュ+=Puukichi Rush+
-ぷうきちエール++=Puukichi Cheer++
+ぷうきちエール++=Puukichi Cheering++
 
 // (global_master.db_20230330)
 ぷうきちサンタ・ストーム=Puukichi Santa Storm
@@ -72,18 +73,8 @@
 ホーリーナイトスラッガー+=Holy Night Slugger+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理特大ダメージを与え、自分のＴＰを固定量で中回復するが、自分の残りＨＰの80％を消費し、【ぐるぐる】（上限20）を１個付与する。発動時既に【ぐるぐる】が最大の場合、このスキルによるダメージで自分のＴＰは回復せず、さらに自分がスタンする。=Deals massive physical damage to 1 enemy in front and restores a fixed moderate amount of own TP, but consumes 80% of own remaining HP and grants 1 Round and Round (max. 20). If Round and Round is already at maximum on activation, damage from this skill does not restore own TP and self is also stunned.
-目の前の敵１キャラに物理中ダメージを与え、小さく吹き飛ばす。=Deals medium physical damage to 1 enemy in front and slightly knocks them back.
-自分の物理攻撃力を特大アップ、行動速度を大アップする。=Massively increases own Physical Attack and greatly increases own action speed.
-目の前の敵１キャラに物理大ダメージを２回与え、物理防御力を短時間小ダウンさせ、小さく吹き飛ばす。自分の物理攻撃力を特大アップ、ＴＰを大回復する。=Deals large physical damage to 1 enemy in front twice, briefly reduces their Physical Defense slightly, and slightly knocks them back. Massively increases own Physical Attack and greatly restores own TP.
-自分の物理攻撃力を特大アップ、行動速度を大アップする。【ぐるぐる】が最大の場合、【ぐるぐる】を２個消費する。=Massively increases own Physical Attack and greatly increases own action speed. If Round and Round is at maximum, consumes 2 Round and Round.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_ccd38b244013:a1cff4a2c4be66c7
-r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを固定量で200回復自分の残りＨＰの80%を消費自分にぐるぐるを１個付与するぐるぐるが最大の場合、自分を一定時間行動不能にする$"=► Deals $1 P.DMG to 1 enemy.\n► Restores a fixed 200 own TP.\n► Consumes 80% of own remaining HP.\n► Grants self 1 Round and Round.\n► Inflicts Stun on self for a while if Round and Round is at maximum (3s).
-// mimi:sk=sk_e2251c28bae9:aa6feafa56db84a1
-r:"^自分の物理攻撃力を(\d+)アップ自分の行動速度75％アップ$"=Cast time: 1.05s.\n► Raises own P.ATK by $1 (12s).\n► Increases own action speed by 75% (12s).
-// mimi:sk=sk_bbb2297c8af3:fffac1dcf64fb98c
-r:"^敵単体に(\d+)の物理ダメージを２回与える敵単体の物理防御力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ自分のＴＰを500回復$"=Cast time: 1.19s.\n► Deals $1 P.DMG to 1 enemy twice.\n► Lowers that enemy's P.DEF by $2 (3s).\n► Raises own P.ATK by $3 (180s).\n► Restores 500 own TP.
-// mimi:sk=sk_b0cea8ee6663:bf0f1a6250bf12b0
-r:"^自分の物理攻撃力を(\d+)アップ自分の行動速度100％アップぐるぐるを２個消費する$"=Cast time: 1.05s.\n► Raises own P.ATK by $1 (12s).\n► Increases own action speed by 100% (12s).\n► Consumes 2 Round and Round.
+目の前の敵１キャラに物理特大ダメージを与え、自分のＴＰを固定量で中回復するが、自分の残りＨＰの80％を消費し、【ぐるぐる】（上限20）を１個付与する。発動時既に【ぐるぐる】が最大の場合、このスキルによるダメージで自分のＴＰは回復せず、さらに自分がスタンする。=Deals massive physical damage to 1 enemy directly ahead and restores a medium fixed amount of own TP, but consumes 80% of own remaining HP and grants 1 stack of [Dizzy] (max 20). If [Dizzy] is already at max stacks upon activation, self-damage from this skill does not restore own TP and self is also stunned.
+目の前の敵１キャラに物理中ダメージを与え、小さく吹き飛ばす。=Deals medium physical damage to 1 enemy directly ahead and knocks it back a small distance.
+自分の物理攻撃力を特大アップ、行動速度を大アップする。=Boosts own Physical Attack by a massive amount and Action Speed by a large amount.
+目の前の敵１キャラに物理大ダメージを２回与え、物理防御力を短時間小ダウンさせ、小さく吹き飛ばす。自分の物理攻撃力を特大アップ、ＴＰを大回復する。=Deals large physical damage 2 times to 1 enemy directly ahead, lowers its Physical Defense by a small amount for a short time, and knocks it back a small distance. Boosts own Physical Attack by a massive amount and restores a large amount of own TP.
+自分の物理攻撃力を特大アップ、行動速度を大アップする。【ぐるぐる】が最大の場合、【ぐるぐる】を２個消費する。=Boosts own Physical Attack by a massive amount and Action Speed by a large amount. If [Dizzy] is at max stacks, consumes 2 stacks of [Dizzy].

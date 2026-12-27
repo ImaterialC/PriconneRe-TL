@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=108301 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ミサキ（ハロウィン）=Misaki (Halloween)
 
 // --- unit_data.comment ---
@@ -8,13 +9,13 @@
 【魔法】後衛で、妨害スキルを操るオシャレ魔法少女。相手を誘惑状態にするスキルや、複数の状態異常を同時に付与するユニオンバーストで相手をかく乱する。=[Magical] A fashionable magical girl who obstructs the enemy from the rearguard. With a skill that inflicts Charm and a Union Burst that inflicts multiple ailments at once, her presence throws the enemy ranks into disarray.
 
 // --- unique_equipment_data.equipment_name ---
-魔淑帽レディ・ウィッチ=Lady Witch's Bewitching Hat
+魔淑帽レディ・ウィッチ=Witch Hat Lady Witch
 
 // (global_master.db_20230330)
 魔箒ハロウィン・アイ=Eye of the Hallows' Eve
 
 // --- unique_equipment_data.description ---
-ハロウィン衣装のミサキがかぶる魔女の帽子。内に秘められた強大な魔力と大人なレディの魅力が周囲を特別な空間へと誘う、らしい。=A witch's hat worn by Misaki with her Halloween costume. Apparently, the tremendous magical power hidden within and the charm of a mature lady draw everyone into a special space.
+ハロウィン衣装のミサキがかぶる魔女の帽子。内に秘められた強大な魔力と大人なレディの魅力が周囲を特別な空間へと誘う、らしい。=A witch hat worn by Misaki in her Halloween outfit. Supposedly, the mighty magic sealed within and her mature lady-like charm draw everyone around her into a special space.
 
 // (global_master.db_20230330)
 ミサキにハロウィンコーデされた生ける魔杖アイちゃん。大人のばいおれんすと、ハロウィンコスのかわいさをあわせ持つ完璧な出来らしい。=Misaki's living staff (better known as Ai), dressed up in a costume for Halloween. By its mistress's own estimation, the design is an ideal combination of "very grown-up violence" and "seasonal cuteness."
@@ -35,7 +36,7 @@
 お誕生日おめでと！\nプレゼントは何がいい？\n…え？　\nこのアイちゃんが欲しいの！？=Happy birthday! Is there anything you want? Huh? You want Ai?!
 
 // --- room_unit_comments.description ---
-お、お菓子なんかで\n喜ぶほど、子供じゃ…=I-I'm not enough of a child to get excited over sweets...
+お、お菓子なんかで\n喜ぶほど、子供じゃ…=I-I'm not such a kid that I'd get excited over sweets...
 
 // (global_master.db_20230330)
 魔女以外にも、\n色々な仮装を\nしてみたいわね=There's all sorts of other outfits I'd like to try out.
@@ -62,8 +63,8 @@
 この服かわい～♪\nって、なにこの値段！\nお小遣い何年分よ！？=These clothes are so cute. ♪ Whoa, what's with that price?! I'd need to save up for years!
 
 // --- skill_data.name ---
-ハロウィンブースト+=Halloween Boost+
-レディマジック++=Lady Magic++
+ハロウィンブースト+=Halloween Hype+
+レディマジック++=Lady's Charm++
 
 // (global_master.db_20230330)
 パンプキンデスパーティー=Deadly Pumpkin Party
@@ -74,19 +75,19 @@
 ハロウィンレディ+=Lady of Halloween+
 
 // --- skill_data.description ---
-敵全体に魔法大ダメージを与え、束縛し、呪い状態にし、魔法防御力を小ダウンさせる。味方全体の魔法攻撃力を特大アップさせる。目の前の敵１キャラの弱体効果の種類の数に応じて、魔法攻撃力のアップ量が最大５倍まで増加する。=Deals large magic damage to all enemies, binds and curses them, and slightly reduces their Magic Defense. Massively increases the Magic Attack of all allies. The increase grows up to 5 times based on the number of different debuffs on 1 enemy in front.
-目の前の敵１キャラに魔法小ダメージを与え、誘惑状態にする。=Deals small magic damage to 1 enemy in front and charms them.
-自分を中心とした範囲内の味方の魔法攻撃力を中アップさせる。=Moderately increases the Magic Attack of allies in an area around self.
-目の前の敵１キャラに魔法大ダメージを与え、誘惑状態にし、ＴＰを大ダウンさせる。=Deals large magic damage to 1 enemy in front, charms them, and greatly reduces their TP.
-自分を中心とした範囲内の味方の魔法攻撃力を特大アップ、魔法防御力を大アップさせ、魔法無効バリアを展開し、継続ＴＰ回復状態を付与する。目の前の敵１キャラの弱体効果の種類の数に応じて、魔法攻撃力のアップ量が最大３倍まで増加する。=Massively increases the Magic Attack and greatly increases the Magic Defense of allies around self, deploys a magic nullification barrier, and grants continuous TP recovery. The increase to Magic Attack grows up to 3 times based on the number of different debuffs on 1 enemy in front.
-目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、範囲内の最も攻撃力が高い敵のＴＰを大ダウンさせ、誘惑状態にする。自分を中心とした範囲内の味方の魔法攻撃力を特大アップさせる。目の前の敵１キャラの弱体効果の種類の数に応じて、魔法攻撃力のアップ量が最大３倍まで増加する。=Deals large magic damage to enemies around 1 enemy in front, greatly reduces the TP of the enemy with the highest Attack in range, and charms them. Massively increases the Magic Attack of allies around self. The increase grows up to 3 times based on the number of different debuffs on 1 enemy in front.
+敵全体に魔法大ダメージを与え、束縛し、呪い状態にし、魔法防御力を小ダウンさせる。味方全体の魔法攻撃力を特大アップさせる。目の前の敵１キャラの弱体効果の種類の数に応じて、魔法攻撃力のアップ量が最大５倍まで増加する。=Deals large magic damage to all enemies, inflicts Bind and Curse, and lowers their Magic Defense by a small amount. Boosts Magic Attack of all allies by a massive amount. The Magic Attack boost increases up to 5 times based on the number of debuff types on 1 enemy directly ahead.
+目の前の敵１キャラに魔法小ダメージを与え、誘惑状態にする。=Deals small magic damage to 1 enemy directly ahead and inflicts Charm.
+自分を中心とした範囲内の味方の魔法攻撃力を中アップさせる。=Boosts the Magic Attack of allies in an area around self by a medium amount.
+目の前の敵１キャラに魔法大ダメージを与え、誘惑状態にし、ＴＰを大ダウンさせる。=Deals large magic damage to 1 enemy directly ahead, inflicts Charm, and lowers its TP by a large amount.
+自分を中心とした範囲内の味方の魔法攻撃力を特大アップ、魔法防御力を大アップさせ、魔法無効バリアを展開し、継続ＴＰ回復状態を付与する。目の前の敵１キャラの弱体効果の種類の数に応じて、魔法攻撃力のアップ量が最大３倍まで増加する。=Boosts the Magic Attack of allies in an area around self by a massive amount, boosts their Magic Defense by a large amount, deploys a magic nullifying barrier, and grants continuous TP recovery. The Magic Attack boost increases up to 3 times based on the number of debuff types on 1 enemy directly ahead.
+目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、範囲内の最も攻撃力が高い敵のＴＰを大ダウンさせ、誘惑状態にする。自分を中心とした範囲内の味方の魔法攻撃力を特大アップさせる。目の前の敵１キャラの弱体効果の種類の数に応じて、魔法攻撃力のアップ量が最大３倍まで増加する。=Deals large magic damage to enemies in an area around 1 enemy directly ahead, lowers the TP of the enemy with the highest Attack in that area by a large amount, and inflicts Charm. Boosts the Magic Attack of allies in an area around self by a massive amount. The Magic Attack boost increases up to 3 times based on the number of debuff types on 1 enemy directly ahead.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_cfac29dfb504:46017fdbdab01b19
-r:"^敵全体に(\d+)の魔法ダメージ敵全体を一定時間行動不能にする(\d+)ダメージを与える呪い状態にする敵全体の魔法防御力を(\d+)ダウン味方全体の魔法攻撃力を(\d+)アップ$"=► Deals $1 M.DMG to all enemies.\n► Inflicts Stun on all enemies for a while (3.5s).\n► Inflicts Curse, dealing $2 damage (18.5s).\n► Lowers the M.DEF of all enemies by $3 (18s).\n► Raises the M.ATK of all allies by $4 (18s).
+r:"^敵全体に(\d+)の魔法ダメージ敵全体を一定時間行動不能にする(\d+)ダメージを与える呪い状態にする敵全体の魔法防御力を(\d+)ダウン味方全体の魔法攻撃力を(\d+)アップ$"=► Deal $1 M.DMG to all enemies\n► Bind all enemies for a set time (3.5s)\n► Inflict Curse dealing $2 DMG (18.5s)\n► Lower M.DEF of all enemies by $3 (18s)\n► Boost M.ATK of all allies by $4 (18s)
 // mimi:sk=sk_a0e9e2c181ca:14a7ea664124447b
-r:"^敵単体に(\d+)の魔法ダメージ敵単体を誘惑する敵単体のＴＰを310失わせる$"=Cast time: 1.05s.\n► Deals $1 M.DMG to 1 enemy.\n► Charms that enemy (8s).\n► Drains 310 TP from that enemy.
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を誘惑する敵単体のＴＰを310失わせる$"=Cast time: 1.05s.\n► Deal $1 M.DMG to 1 enemy\n► Charm 1 enemy (8s)\n► Reduce TP of 1 enemy by 310
 // mimi:sk=sk_240d33e989e0:7e19016acb96994c
-r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ(\d+)ダメージ分の魔法無効バリアを展開する毎秒ＴＰを10回復$"=Cast time: 1.19s.\n► Raises the M.ATK of allies in range by $1 (12s, 400 range).\n► Raises the M.DEF of allies in range by $2 (12s, 400 range).\n► Deploys a magic nullification barrier that absorbs $3 damage (12s, 400 range).\n► Restores 10 TP every second (12.5s, 400 range).
+r:"^範囲内の味方の魔法攻撃力を(\d+)アップ範囲内の味方の魔法防御力を(\d+)アップ(\d+)ダメージ分の魔法無効バリアを展開する毎秒ＴＰを10回復$"=Cast time: 1.19s.\n► Boost M.ATK of allies in range by $1 (12s, 400 range)\n► Boost M.DEF of allies in range by $2 (12s, 400 range)\n► Deploy a magic nullifying barrier for $3 DMG (12s, 400 range)\n► Restore 10 TP per second (12.5s, 400 range)
 // mimi:sk=sk_1cd3c368d921:8e7e127979018135
-r:"^範囲内の敵に(\d+)の魔法ダメージ敵単体のＴＰを310失わせる敵単体を誘惑する範囲内の味方の魔法攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Deals $1 M.DMG to enemies in range (300 range).\n► Drains 310 TP from 1 enemy.\n► Charms that enemy (8s).\n► Raises the M.ATK of allies in range by $2 (18s, 400 range).
+r:"^範囲内の敵に(\d+)の魔法ダメージ敵単体のＴＰを310失わせる敵単体を誘惑する範囲内の味方の魔法攻撃力を(\d+)アップ$"=Cast time: 1.05s.\n► Deal $1 M.DMG to enemies in range (300 range)\n► Reduce TP of 1 enemy by 310\n► Charm 1 enemy (8s)\n► Boost M.ATK of allies in range by $2 (18s, 400 range)

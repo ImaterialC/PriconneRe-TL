@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=108201 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ミヤコ（ハロウィン）=Miyako (Halloween)
 
 // --- unit_data.comment ---
@@ -8,13 +9,13 @@
 【物理】中衛から、敵陣の後方を狙い撃つ幽霊狼少女。前方の相手を無視して妨害スキルやユニオンバーストを敵後方に放ち、特に防御力が低いキャラの脅威になる。=[Physical] A were-ghost who attacks the enemy's rear line from the midguard. Ignoring the front line, her skills and Union Burst target the furthest enemy, obstructing their actions and wreaking havoc upon enemies with low defenses.
 
 // --- unique_equipment_data.equipment_name ---
-おおかみおんなせっと=Werewolf Girl Set
+おおかみおんなせっと=Werewolf Set
 
 // (global_master.db_20230330)
 プリンオブハロウィン=Pudding a la Halloween
 
 // --- unique_equipment_data.description ---
-ミヤコがバイト先からもらった仮装用の付け耳とグローブ。あくまでも仮装なのだがプリンをもらえないと本気で呪ってくるので注意が必要。=The costume ears and gloves Miyako received from her part-time job. It's only a costume, but beware. If she doesn't get any pudding, she'll genuinely curse you.
+ミヤコがバイト先からもらった仮装用の付け耳とグローブ。あくまでも仮装なのだがプリンをもらえないと本気で呪ってくるので注意が必要。=A pair of costume ears and gloves Miyako got from her part-time job. They're strictly a costume, though if she doesn't get her pudding she'll curse you for real, so watch out.
 
 // (global_master.db_20230330)
 ハロウィンパーティーが表現された職人自慢のプリン。ほんのりと甘いカボチャ味は、あらゆるプリンを食べつくしたミヤコをも驚愕させた。=A magnificent creation depicting a Halloween party in pudding form. Its delectable sweetness tinged with a subtle pumpkin flavor was enough to surprise even a pudding connoisseur like Miyako.
@@ -35,7 +36,7 @@
 オマエの誕生日パーティーに、\nミヤコの友達の幽霊さんを\nたくさんつれてきたの～！\nどろろろ～おめでとうなの～♪=Miyako brought lots of ghosties to make your special day happy! Spooky-spooky birthday... to you!
 
 // --- room_unit_comments.description ---
-お菓子がたくさんで、\nミヤコはとっても\nハッピーなの♪=With so many sweets, Miyako is suuuper happy♪
+お菓子がたくさんで、\nミヤコはとっても\nハッピーなの♪=There are so many sweets, Miyako is super happy!♪
 
 // (global_master.db_20230330)
 無料でプリンが\nもらえるなんて、\nハロウィンはすごいの=People give out puddings for free? Halloween is way too amazing!
@@ -74,25 +75,25 @@
 
 // --- skill_data.description ---
 最も遠くの敵に物理特大ダメージを与え、呪い状態にする。=Deals massive physical damage to the farthest enemy and inflicts Curse.
-前方範囲内の最も遠くの敵１キャラのＴＰを小ダウンさせ、スタンさせる。=Decreases the TP of the farthest enemy in the area ahead slightly and stuns them.
-最も遠くの敵の物理・魔法攻撃力を中ダウンさせる。=Moderately reduces the Physical Attack and Magic Attack of the farthest enemy.
-前方範囲内の最も遠くの敵のＴＰを小ダウンさせ、スタンさせ、恐慌状態にする。=Slightly reduces the TP of the farthest enemy in the area ahead, stuns them, and inflicts Panic.
-最も遠くの敵の物理・魔法攻撃力を大ダウンさせ、物理特大ダメージを与える。対象が呪いか呪詛状態の場合、ダメージが増加する。=Greatly reduces the Physical Attack and Magic Attack of the farthest enemy and deals massive physical damage to them. Damage increases if the target is afflicted with Curse or Torment.
-前方範囲内の最も遠くの敵のＴＰと物理・魔法攻撃力を小ダウンさせ、スタンさせる。=Slightly reduces the TP, Physical Attack, and Magic Attack of the farthest enemy in the area ahead and stuns them.
-前方範囲内の最も遠くの敵のＴＰと物理・魔法攻撃力を小ダウンさせ、スタンさせ、恐慌状態にする。=Slightly reduces the TP, Physical Attack, and Magic Attack of the farthest enemy in the area ahead, stuns them, and inflicts Panic.
+前方範囲内の最も遠くの敵１キャラのＴＰを小ダウンさせ、スタンさせる。=Lowers the TP of the farthest enemy in a forward range by a small amount and inflicts Stun.
+最も遠くの敵の物理・魔法攻撃力を中ダウンさせる。=Lowers the Physical and Magic Attack of the farthest enemy by a medium amount.
+前方範囲内の最も遠くの敵のＴＰを小ダウンさせ、スタンさせ、恐慌状態にする。=Lowers the TP of the farthest enemy in a forward range by a small amount, inflicts Stun, and inflicts Panic.
+最も遠くの敵の物理・魔法攻撃力を大ダウンさせ、物理特大ダメージを与える。対象が呪いか呪詛状態の場合、ダメージが増加する。=Lowers the Physical and Magic Attack of the farthest enemy by a large amount and deals massive physical damage. If the target is afflicted with Curse or Hex, damage increases.
+前方範囲内の最も遠くの敵のＴＰと物理・魔法攻撃力を小ダウンさせ、スタンさせる。=Lowers the TP and Physical and Magic Attack of the farthest enemy in a forward range by a small amount and inflicts Stun.
+前方範囲内の最も遠くの敵のＴＰと物理・魔法攻撃力を小ダウンさせ、スタンさせ、恐慌状態にする。=Lowers the TP and Physical and Magic Attack of the farthest enemy in a forward range by a small amount, inflicts Stun, and inflicts Panic.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_173b51d83b86:af32a21115a982a6
-r:"^敵単体に(\d+)の物理ダメージ(\d+)ダメージを与える呪い状態にする$"=► Deals $1 P.DMG to 1 enemy.\n► Inflicts Curse, dealing $2 damage (12s).
+r:"^敵単体に(\d+)の物理ダメージ(\d+)ダメージを与える呪い状態にする$"=► Deal $1 P.DMG to 1 enemy\n► Inflict Curse dealing $2 DMG (12s)
 // mimi:sk=sk_df5ee7c29e31:0c5ef31818e78477
-r:"^敵単体のＴＰを(\d+)失わせる敵単体を一定時間行動不能にする$"=Cast time: 0.75s.\n► Drains $1 TP from 1 enemy.\n► Inflicts Stun on that enemy for a while (1.8s).
+r:"^敵単体のＴＰを(\d+)失わせる敵単体を一定時間行動不能にする$"=Cast time: 0.75s.\n► Reduce TP of 1 enemy by $1\n► Stun 1 enemy for a set time (1.8s)
 // mimi:sk=sk_a0be199d83d1:a23fb0a7303e72c0
-r:"^敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン$"=Cast time: 0.55s.\n► Lowers the P.ATK of 1 enemy by $1 (12s).\n► Lowers that enemy's M.ATK by $2 (12s).
+r:"^敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン$"=Cast time: 0.55s.\n► Lower P.ATK of 1 enemy by $1 (12s)\n► Lower M.ATK of 1 enemy by $2 (12s)
 // mimi:sk=sk_f5e9e3f1aa87:1dc760307cc00239
-r:"^敵単体のＴＰを(\d+)失わせる敵単体を一定時間行動不能にする敵単体を恐慌状態にする$"=Cast time: 0.75s.\n► Drains $1 TP from 1 enemy.\n► Inflicts Stun on that enemy for a while (1.8s).\n► Inflicts Panic on that enemy (8s).
+r:"^敵単体のＴＰを(\d+)失わせる敵単体を一定時間行動不能にする敵単体を恐慌状態にする$"=Cast time: 0.75s.\n► Reduce TP of 1 enemy by $1\n► Stun 1 enemy for a set time (1.8s)\n► Inflict Panic on 1 enemy (8s)
 // mimi:sk=sk_a8601ad620c8:7cf44a314dfaf7a7
-r:"^敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体に(\d+)の物理ダメージ対象の敵が呪いまたは呪詛状態の場合、敵単体に(\d+)の物理ダメージ$"=Cast time: 0.55s.\n► Lowers the P.ATK of 1 enemy by $1 (12s).\n► Lowers that enemy's M.ATK by $2 (12s).\n► Deals $3 P.DMG to that enemy.\n► Deals $4 P.DMG to that enemy if they are afflicted with Curse or Torment.
+r:"^敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体に(\d+)の物理ダメージ対象の敵が呪いまたは呪詛状態の場合、敵単体に(\d+)の物理ダメージ$"=Cast time: 0.55s.\n► Lower P.ATK of 1 enemy by $1 (12s)\n► Lower M.ATK of 1 enemy by $2 (12s)\n► Deal $3 P.DMG to 1 enemy\n► If the target enemy is afflicted with Curse or Hex, deal $4 P.DMG to 1 enemy
 // mimi:sk=sk_8ad315461dc0:aee1c5058e212c2d
-r:"^敵単体のＴＰを528失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体を一定時間行動不能にする$"=Cast time: 0.75s.\n► Drains 528 TP from 1 enemy.\n► Lowers that enemy's P.ATK by $1 (12s).\n► Lowers that enemy's M.ATK by $2 (12s).\n► Inflicts Stun on that enemy for a while (1.8s).
+r:"^敵単体のＴＰを528失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体を一定時間行動不能にする$"=Cast time: 0.75s.\n► Reduce TP of 1 enemy by 528\n► Lower P.ATK of 1 enemy by $1 (12s)\n► Lower M.ATK of 1 enemy by $2 (12s)\n► Stun 1 enemy for a set time (1.8s)
 // mimi:sk=sk_a660451056c5:6a4eb24d44f6bd42
-r:"^敵単体のＴＰを528失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体を一定時間行動不能にする敵単体を恐慌状態にする$"=Cast time: 0.75s.\n► Drains 528 TP from 1 enemy.\n► Lowers that enemy's P.ATK by $1 (12s).\n► Lowers that enemy's M.ATK by $2 (12s).\n► Inflicts Stun on that enemy for a while (1.8s).\n► Inflicts Panic on that enemy (8s).
+r:"^敵単体のＴＰを528失わせる敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体を一定時間行動不能にする敵単体を恐慌状態にする$"=Cast time: 0.75s.\n► Reduce TP of 1 enemy by 528\n► Lower P.ATK of 1 enemy by $1 (12s)\n► Lower M.ATK of 1 enemy by $2 (12s)\n► Stun 1 enemy for a set time (1.8s)\n► Inflict Panic on 1 enemy (8s)

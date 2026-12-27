@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=102201 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ヨリ=Yori
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 ヨリの魔力を増幅することに特化された魔槍。生命力と引き換えに得る魔力は、一振りで周囲を灰燼と化すほどのもの。=An arcane throwing spear, tailored to channel Yori's magical energy. By drawing upon her vital force, it can reduce her surroundings to ash in a single fell sweep.
 
 // --- unit_comments.description ---
-進化した私の力…\n甘く見ないでほしいわね！\nどんな相手もみんなまとめて\nやっつけちゃうんだから！=Don't underestimate my evolved power! I'll take down every opponent all at once!
-アンタと私のコンビなら\nなんだって乗り越えていける\n気がするの…不思議とね！\n限界だって振り切ってみせるわ！=With you and me as a team, I feel like we can overcome anything... It's weird! I'll break right through my limits!
-どんどん流れ込んでくる…\nアンタの想い、そして力が…\nこれなら誰にだって負けないわ！\n私の本気、見せてあげる！=It's all flowing into me... your feelings, and your power... With this, I won't lose to anyone! I'll show you what I can really do!
-アンタが見ててくれるから\n私も安心して戦えるっていうか…\nだから…その…こ、これからも\n私のそばにいなさいよねっ=Since you're watching, I can fight without worrying... So... um... y-you'd better stay by my side from now on, okay!
-アンタが一緒にいてくれて\nその…私もちょっとずつ\n変われたっていうか…\n…な、なんでもない！=With you here... I guess I've changed little by little too... ...N-never mind!
+進化した私の力…\n甘く見ないでほしいわね！\nどんな相手もみんなまとめて\nやっつけちゃうんだから！=Don't underestimate my evolved power! I'm gonna wipe out whoever gets in my way all at once!
+アンタと私のコンビなら\nなんだって乗り越えていける\n気がするの…不思議とね！\n限界だって振り切ってみせるわ！=Strangely enough, with the two of us teaming up, I feel like we can get past anything! I'll shatter my limits right before your eyes!
+どんどん流れ込んでくる…\nアンタの想い、そして力が…\nこれなら誰にだって負けないわ！\n私の本気、見せてあげる！=I can feel it pouring in... your feelings, your strength... With this, I won't lose to anyone! I'll show you what I can really do!
+アンタが見ててくれるから\n私も安心して戦えるっていうか…\nだから…その…こ、これからも\n私のそばにいなさいよねっ=Having you watch over me helps me fight without worrying, I guess... So... um... y-you better stay by my side from now on, okay?!
+アンタが一緒にいてくれて\nその…私もちょっとずつ\n変われたっていうか…\n…な、なんでもない！=With you sticking around, I feel like... I've changed a little bit too, maybe... ...N-Nothing! Forget I said anything!
 
 // (global_master.db_20230330)
 ね、ねえ。ちょっと、\nアンタに話したいことが…\nや、やっぱりなんでもない！=S-so, umm, I wanted to ask you if... Uhh, on second thought, never mind!
@@ -37,8 +38,8 @@
 た、誕生日、おめでとう！\nプレゼントは、アンタが私に\nゲームで勝ったらあげるわよ\n…アンタ、このゲーム得意よね？=H... happy... birthday! I'll give you a special present... if you can beat me at a game! You're good at this game, right?
 
 // --- room_unit_comments.description ---
-アイツといると胸が\nぎゅーっとなる…\nこれってもしかして…=When I'm with him, my chest squeezes tight... Could this be...
-アンタとならきっと\nどんなゲームでも…\nそ、その、たた、\n楽しいって思えるわ！=With you, I'm sure any game would be... I-I mean, f-fun!
+アイツといると胸が\nぎゅーっとなる…\nこれってもしかして…=Whenever I'm with him, my chest gets all tight... Could this be...
+アンタとならきっと\nどんなゲームでも…\nそ、その、たた、\n楽しいって思えるわ！=With you, I bet any game would... uh, um, f-f-feel really fun!
 
 // (global_master.db_20230330)
 ねえ、人見知りを\n治すための練習に\n付き合ってくれない？=Uh, hey, can you help me practice how not to be so shy?
@@ -93,19 +94,19 @@
 ライトニングブースト+=Lightning Surge+
 
 // --- skill_data.description ---
-前方範囲内の敵に魔法中ダメージを与える。=Deals medium magic damage to enemies in front.
-自分のＨＰの90％を消費して、自分の魔法攻撃力を大アップする。消費したＨＰ量に応じて、魔法攻撃力のアップ量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to greatly increase own Magic Attack. The amount Magic Attack increases by grows based on the HP consumed, up to 3 times. Damage this skill deals to self does not restore own TP.
-前方範囲内の敵に魔法大ダメージを与える。=Deals major magic damage to enemies in front.
-前方範囲内の敵に魔法中ダメージを２回与え、自分がバリア展開中の場合、さらに追加で魔法中ダメージを与える。自分のＨＰ割合が低いほど、ダメージ倍率が最大1.5倍まで増加する。=Deals medium magic damage to enemies in front twice. If own barrier is active, also deals medium magic damage. The lower own HP percentage is, the more the damage multiplier increases, up to 1.5 times.
-自分のＨＰの90％を消費して、自分の魔法攻撃力を特大アップ、ＴＰを大回復する。消費したＨＰ量に応じて、魔法攻撃力のアップ量とＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to greatly increase own Magic Attack and greatly restore own TP. The amounts Magic Attack increases and TP restores grow based on the HP consumed, up to 3 times. Damage this skill deals to self does not restore own TP.
-自分のＨＰの90％を消費して、自分の魔法攻撃力を特大アップし、前方の自分以外の最も近くの味方と自分のＴＰを大回復させる。消費したＨＰ量に応じて、魔法攻撃力のアップ量とＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to greatly increase own Magic Attack and greatly restore TP to self and the closest ally in front other than self. The amounts Magic Attack increases and TP restores grow based on the HP consumed, up to 3 times. Damage this skill deals to self does not restore own TP.
+前方範囲内の敵に魔法中ダメージを与える。=Deals medium magic damage to enemies in a forward range.
+自分のＨＰの90％を消費して、自分の魔法攻撃力を大アップする。消費したＨＰ量に応じて、魔法攻撃力のアップ量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to boost own Magic Attack by a large amount. Depending on the amount of HP consumed, the Magic Attack boost increases up to 3 times. Self-damage from this skill does not restore own TP.
+前方範囲内の敵に魔法大ダメージを与える。=Deals large magic damage to enemies in a forward range.
+前方範囲内の敵に魔法中ダメージを２回与え、自分がバリア展開中の場合、さらに追加で魔法中ダメージを与える。自分のＨＰ割合が低いほど、ダメージ倍率が最大1.5倍まで増加する。=Deals medium magic damage 2 times to enemies in a forward range, and if a barrier is active on self, deals additional medium magic damage. The lower own HP ratio is, the higher the damage multiplier becomes, up to 1.5 times.
+自分のＨＰの90％を消費して、自分の魔法攻撃力を特大アップ、ＴＰを大回復する。消費したＨＰ量に応じて、魔法攻撃力のアップ量とＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to boost own Magic Attack by a massive amount and restore a large amount of own TP. Depending on the amount of HP consumed, the Magic Attack boost and TP recovery increase up to 3 times. Self-damage from this skill does not restore own TP.
+自分のＨＰの90％を消費して、自分の魔法攻撃力を特大アップし、前方の自分以外の最も近くの味方と自分のＴＰを大回復させる。消費したＨＰ量に応じて、魔法攻撃力のアップ量とＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to boost own Magic Attack by a massive amount and restore a large amount of TP to the closest ally ahead other than self as well as to self. Depending on the amount of HP consumed, the Magic Attack boost and TP recovery increase up to 3 times. Self-damage from this skill does not restore own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_cf4b3d0d5cf3:d8dc269444a29de8
-r:"^自分の残りＨＰを90％消費自分の魔法攻撃力を(\d+)アップ$"=Cast time: 1.25s.\n► Consumes 90% of own remaining HP\n► Increases own M.ATK by $1 (12s)
+r:"^自分の残りＨＰを90％消費自分の魔法攻撃力を(\d+)アップ$"=Cast time: 1.25s.\n► Consume 90% of own remaining HP\n► Boost own M.ATK by $1 (12s)
 // mimi:sk=sk_75e45d78ce7d:1a29c9b920941fd9
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージバリアが展開されている時、範囲内の敵に(\d+)の魔法ダメージ$"=► Deals $1 M.DMG to enemies in range (975 range)\n► Deals $2 M.DMG to enemies in range (975 range)\n► If own barrier is active, deals $3 M.DMG to enemies in range (975 range)
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵に(\d+)の魔法ダメージバリアが展開されている時、範囲内の敵に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to enemies in range (975 range)\n► Deal $2 M.DMG to enemies in range (975 range)\n► While a barrier is active, deal $3 M.DMG to enemies in range (975 range)
 // mimi:sk=sk_1cdae06b1aac:41929c1210228a33
-r:"^自分の残りＨＰを90％消費自分の魔法攻撃力を(\d+)アップ自分のＴＰを360回復$"=Cast time: 1.25s.\n► Consumes 90% of own remaining HP\n► Increases own M.ATK by $1 (12s)\n► Restores 360 TP to self
+r:"^自分の残りＨＰを90％消費自分の魔法攻撃力を(\d+)アップ自分のＴＰを360回復$"=Cast time: 1.25s.\n► Consume 90% of own remaining HP\n► Boost own M.ATK by $1 (12s)\n► Restore 360 own TP
 // mimi:sk=sk_6fe64b93d777:20ab09f08b17275c
-r:"^自分の残りＨＰを90％消費自分の魔法攻撃力を(\d+)アップ味方単体のＴＰを360回復自分のＴＰを360回復$"=Cast time: 1.25s.\n► Consumes 90% of own remaining HP\n► Increases own M.ATK by $1 (18s)\n► Restores 360 TP to 1 ally\n► Restores 360 TP to self
+r:"^自分の残りＨＰを90％消費自分の魔法攻撃力を(\d+)アップ味方単体のＴＰを360回復自分のＴＰを360回復$"=Cast time: 1.25s.\n► Consume 90% of own remaining HP\n► Boost own M.ATK by $1 (18s)\n► Restore 360 TP to 1 ally\n► Restore 360 own TP

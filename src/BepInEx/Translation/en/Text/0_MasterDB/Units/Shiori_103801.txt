@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=103801 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 シオリ=Shiori
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 ハツネからシオリへと贈られた姉お手製の護り石。込められたハツネの想いが妹を勇気づけ、普段出せない力を発揮させる。=A one-of-a-kind amulet that Hatsune gave Shiori as a gift.\nA constant reminder of her sister's affection, it emboldens Shiori to call on her deepest strength.
 
 // --- unit_comments.description ---
-ふふ、心強いですね\nあなたと力を合わせれば\nなんだって射抜ける気がします\n…さあ、いきますよ！=Fufu, that makes me feel reassured. If we combine our strength, I feel like we can pierce through anything... All right, let's go!
-ずっと諦めていたことにも\n向き合っていきます\n生きているかぎり、可能性は\n私の中にあるはずですから=I'll face the things I gave up on long ago. As long as I'm alive, there must be possibilities within me.
-すぅ…はぁ…すぅ…はぁ…\n呼吸を合わすって不思議ですね\nあなたと一つになったみたいで、\n力が湧いてきます！=Breathe in... breathe out... It's strange, syncing our breathing. It feels like we've become one, and I'm full of strength!
-命中したらデートしてください！\nなんて台詞、あこがれちゃいます\n…あ、恋愛小説の話ですよ！\nえ、いいんですか？　うれしい！="If I hit you, will you go on a date with me?" I've always admired a line like that... Ah, I mean from a romance novel! Huh, really? I'm so happy!
-あなたと一緒だと、どんなことも\nドキドキで彩られて、楽しくて…\nそんな毎日を過ごしたいです\nこれからも、ずっとずっと…=When I'm with you, everything's exciting and fun... I want to spend every day like that, from now on, forever and ever...
+ふふ、心強いですね\nあなたと力を合わせれば\nなんだって射抜ける気がします\n…さあ、いきますよ！=Hee hee, that's so reassuring. If we join forces, I feel like I can pierce right through anything... Now then, here we go!
+ずっと諦めていたことにも\n向き合っていきます\n生きているかぎり、可能性は\n私の中にあるはずですから=I'll face even the things I'd long given up on. As long as I'm alive, the possibilities are still inside me.
+すぅ…はぁ…すぅ…はぁ…\n呼吸を合わすって不思議ですね\nあなたと一つになったみたいで、\n力が湧いてきます！=Inhale... exhale... inhale... exhale... Matching our breathing feels so strange. It's like we've become one, and strength is welling up inside me!
+命中したらデートしてください！\nなんて台詞、あこがれちゃいます\n…あ、恋愛小説の話ですよ！\nえ、いいんですか？　うれしい！="If I hit the target, go on a date with me!" I've always dreamed of saying a line like that... Oh, from a romance novel, of course! Huh, you don't mind? I'm so happy!
+あなたと一緒だと、どんなことも\nドキドキで彩られて、楽しくて…\nそんな毎日を過ごしたいです\nこれからも、ずっとずっと…=When I'm with you, everything feels bright and thrilling and fun... I want to keep spending every day like this, forever and ever...
 
 // (global_master.db_20230330)
 おすすめの本があるんです\nお互いに感想をいいあえたら\n楽しいだろうなって…=I know a great book you should read. It'd be fun if we could talk about it together.
@@ -37,8 +38,8 @@
 この本、お誕生日プレゼントです\n恋愛小説なんですけど、たまたま\nヒロインの名前がシオリで、\nしゅ、主人公の名前が…=I bought you this romance novel for your birthday. The heroine's name happens to be Shiori, and h-her love interest's name is...
 
 // --- room_unit_comments.description ---
-話題の新刊…\nあの人も読んでるかな\n今度会う時、感想\n聞いてみたいな…♪=That new book everyone's talking about... I wonder if he's read it, too. Next time we meet, I'd like to hear what he thought...♪
-うにゃっ…あ、熱を\n測ってくれたんですか\nありがとうございます\nバッチリ元気ですよ♪=Eep... Oh, you took my temperature? Thank you. I'm feeling great♪
+話題の新刊…\nあの人も読んでるかな\n今度会う時、感想\n聞いてみたいな…♪=I wonder if he's read that popular new release too... Next time I see him, I'd love to ask what he thought...♪
+うにゃっ…あ、熱を\n測ってくれたんですか\nありがとうございます\nバッチリ元気ですよ♪=Unyaah... Oh, you were checking my temperature? Thank you so much—I'm feeling fit as a fiddle♪
 
 // (global_master.db_20230330)
 大切な人に\n本をすすめるのって\nけっこう難しいなぁ=Choosing a book to recommend to someone I care about sure is tough.
@@ -90,16 +91,16 @@
 エンハンスエイム+=Enhanced Aim+
 
 // --- skill_data.description ---
-目の前の最大３キャラまでの敵に物理小ダメージを与え、自分のＴＰを小回復する。=Deals small physical damage to up to 3 enemies in front and slightly restores own TP.
-目の前の敵１キャラに物理中ダメージを与え、自分のＴＰを小回復する。=Deals medium physical damage to 1 enemy in front and slightly restores own TP.
-目の前の最大２キャラまでの敵に物理特大ダメージを与え、物理防御力を小ダウンさせる。自分の物理攻撃力を特大アップする。=Deals massive physical damage to up to 2 enemies in front and slightly reduces their Physical Defense. Greatly increases own Physical Attack.
-目の前の最大３キャラまでの敵に物理小～中ダメージを与える。自分のＴＰを小回復する。=Deals small to medium physical damage to up to 3 enemies in front. Slightly restores own TP.
-目の前の最大３キャラまでの敵に物理中ダメージを与える。自分のＴＰを小回復する。=Deals medium physical damage to up to 3 enemies in front. Slightly restores own TP.
+目の前の最大３キャラまでの敵に物理小ダメージを与え、自分のＴＰを小回復する。=Deals small physical damage to up to 3 enemies directly ahead and restores a small amount of own TP.
+目の前の敵１キャラに物理中ダメージを与え、自分のＴＰを小回復する。=Deals medium physical damage to 1 enemy directly ahead and restores a small amount of own TP.
+目の前の最大２キャラまでの敵に物理特大ダメージを与え、物理防御力を小ダウンさせる。自分の物理攻撃力を特大アップする。=Deals massive physical damage to up to 2 enemies directly ahead and lowers their Physical Defense by a small amount. Boosts own Physical Attack by a massive amount.
+目の前の最大３キャラまでの敵に物理小～中ダメージを与える。自分のＴＰを小回復する。=Deals small to medium physical damage to up to 3 enemies directly ahead. Restores a small amount of own TP.
+目の前の最大３キャラまでの敵に物理中ダメージを与える。自分のＴＰを小回復する。=Deals medium physical damage to up to 3 enemies directly ahead. Restores a small amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_af40ab21ca4a:b83e49bfb456410d
-r:"^最大３キャラに各(\d+)の物理ダメージ自分のＴＰを(\d+)回復$"=Cast time: 0.76s.\n► Deals $1 P.DMG to each of up to 3 enemies.\n► Restores own TP by $2.
+r:"^最大３キャラに各(\d+)の物理ダメージ自分のＴＰを(\d+)回復$"=Cast time: 0.76s.\n► Deal $1 P.DMG each to up to 3 enemies\n► Restore $2 own TP
 // mimi:sk=sk_2dd4ed0af09e:e8bbb71e0f018f1d
-r:"^１番目に近い敵単体に(\d+)の物理ダメージ１番目に近い敵単体の物理防御力を(\d+)ダウン２番目に近い敵単体に(\d+)の物理ダメージ２番目に近い敵単体の物理防御力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ$"=► Deals $1 P.DMG to the closest enemy.\n► Reduces the closest enemy's P.DEF by $2 (18s).\n► Deals $3 P.DMG to the second-closest enemy.\n► Reduces the second-closest enemy's P.DEF by $4 (18s).\n► Increases own P.ATK by $5 (180s).
+r:"^１番目に近い敵単体に(\d+)の物理ダメージ１番目に近い敵単体の物理防御力を(\d+)ダウン２番目に近い敵単体に(\d+)の物理ダメージ２番目に近い敵単体の物理防御力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ$"=► Deal $1 P.DMG to the closest enemy\n► Lower P.DEF of the closest enemy by $2 (18s)\n► Deal $3 P.DMG to the second-closest enemy\n► Lower P.DEF of the second-closest enemy by $4 (18s)\n► Boost own P.ATK by $5 (180s)
 // mimi:sk=sk_6ae9347e2cc7:e8dd72ec7cb9e5a9
-r:"^１番目に近い敵単体に(\d+)の物理ダメージ２番目に近い敵単体に(\d+)の物理ダメージ３番目に近い敵単体に(\d+)の物理ダメージ自分のＴＰを(\d+)回復$"=Cast time: 0.76s.\n► Deals $1 P.DMG to the closest enemy.\n► Deals $2 P.DMG to the second-closest enemy.\n► Deals $3 P.DMG to the third-closest enemy.\n► Restores own TP by $4.
+r:"^１番目に近い敵単体に(\d+)の物理ダメージ２番目に近い敵単体に(\d+)の物理ダメージ３番目に近い敵単体に(\d+)の物理ダメージ自分のＴＰを(\d+)回復$"=Cast time: 0.76s.\n► Deal $1 P.DMG to the closest enemy\n► Deal $2 P.DMG to the second-closest enemy\n► Deal $3 P.DMG to the third-closest enemy\n► Restore $4 own TP

@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=109301 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ルゥ=Lou
 
 // --- unit_data.comment ---
@@ -56,31 +57,7 @@
 本は…読むと、\nすぐ眠気がぁ…\n…ぐぅ…=Books just... make me... so tired... Zzz...
 
 // --- skill_data.name ---
-オメメちゃんアタック！=Omemé-chan Attack!
-オメメちゃん出番ですぅ！=Time for Omemé-chan!
-オメメちゃん出番ですぅ！+=Time for Omemé-chan!+
-オメメちゃん出番ですぅ！++=Time for Omemé-chan!++
-
 // (global_master.db_20230330)
 ビギナーズラック=Beginner's Luck
 ネバーギブアップ=Never Give Up
 ネバーギブアップ+=Never Give Up+
-
-// --- skill_data.description ---
-目の前の敵１キャラを中心とした範囲内の敵に魔法小ダメージを５回与える。オメメちゃんの数に応じて、ダメージが増加する。=Deals small magic damage 5 times to enemies within range of the frontmost enemy. Damage increases with the number of Omemé-chans.
-オメメちゃんを１体呼び出す。オメメちゃんは自分がダメージを受けるたびに１体逃げてしまうがダメージを無効化し、同時に敵にダメージを与える。=Summons 1 Omemé-chan. Whenever self takes damage, 1 Omemé-chan flees, nullifying the damage and simultaneously dealing damage to the enemy.
-目の前の敵１キャラを中心とした範囲内の敵に魔法小ダメージを与え、自分のＴＰを中回復する。オメメちゃんの数に応じて、効果量が増加する。=Deals small magic damage to enemies within range of the frontmost enemy and moderately restores own TP. The effect increases with the number of Omemé-chans.
-オメメちゃんを２体呼び出し、自分の魔法攻撃力を中アップする。オメメちゃんは自分がダメージを受けるたびに１体逃げてしまうがダメージを無効化し、同時に敵にダメージを与える。=Summons 2 Omemé-chans and moderately increases own Magic Attack. Whenever self takes damage, 1 Omemé-chan flees, nullifying the damage and simultaneously dealing damage to the enemy.
-オメメちゃんを５体呼び出し、自分の魔法攻撃力を大アップする。オメメちゃんは自分がダメージを受けるたびに１体逃げてしまうがダメージを無効化し、同時に敵に魔法大ダメージを与える。このダメージでは敵のＴＰは回復しない。=Summons 5 Omemé-chans and greatly increases own Magic Attack. Whenever self takes damage, 1 Omemé-chan flees, nullifying the damage and simultaneously dealing large magic damage to the enemy. This damage does not restore the enemy's TP.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_3e6457535d54:3702270833583015
-r:"^範囲内の敵に(\d+)の魔法ダメージを５回与える$"=► Deals $1 M.DMG to enemies within range 5 times (300 range).
-// mimi:sk=sk_a4c45b07bfce:604eb313efee93fa
-r:"^攻撃してきた敵に(\d+)ダメージを与えて逃げ出すオメメちゃんを最大５体呼び出す$"=Cast time: 1.7325s.\n► Summons up to 5 Omemé-chans that flee after dealing $1 damage to the attacking enemy.
-// mimi:sk=sk_920d91627a51:84b188efce3839e3
-r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＴＰを200回復$"=Cast time: 1.19s.\n► Deals $1 M.DMG to enemies within range (300 range).\n► Restores own TP by 200.
-// mimi:sk=sk_576add3803af:ba9f61e9d0e5b513
-r:"^攻撃してきた敵に(\d+)ダメージを与えて逃げ出すオメメちゃんを最大５体呼び出す自分の魔法攻撃力を(\d+)アップ$"=Cast time: 1.7325s.\n► Summons up to 5 Omemé-chans that flee after dealing $1 damage to the attacking enemy.\n► Increases own M.ATK by $2 (90s).
-// mimi:sk=sk_7521ef3cb746:475271f46b582777
-r:"^攻撃してきた敵に(\d+)の魔法ダメージを与えて逃げ出すオメメちゃんを最大５体呼び出す自分の魔法攻撃力を(\d+)アップ$"=Cast time: 1.7325s.\n► Summons up to 5 Omemé-chans that flee after dealing $1 M.DMG to the attacking enemy.\n► Increases own M.ATK by $2 (180s).

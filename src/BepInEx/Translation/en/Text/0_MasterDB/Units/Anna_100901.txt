@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=100901 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 アンナ=Anna
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 疾風の冥姫が操りし魔装。凡俗では瞬く間に魔に呑まれ廃人となる。禍々しき宵闇色の刃が艶めく刹那、闇は疾風となり愚者を奈落へ誘う。=Hecate of the Gale's unholy chain. Mere mortals would be reduced to empty shells the instant they touched its dark aura. The twilight glimmer of its blades beckons the unwary to the depths of Gehenna.
 
 // --- unit_comments.description ---
-慄くがいい！\n何人たりとも\n我が魔瞳の魔力には\n抗えはしない！=Tremble in fear! None can resist the power of my magic eye!
-さあ、始めようか！\n破壊と再生…\nあらたな神話を\n目に焼き付けるがいい！=Now, let us begin! Destruction and rebirth... Behold a new myth etched into your very eyes!
-世界が終末を迎えようとも…\n我らの絆は滅びはしない！\nそうだろう？　シグルドよ！=Even if the world meets its end... our bond shall never perish! Isn't that right, Sigurd?
-シグルド、失われし我が半身よ…\nって、聞こえてたのか？\nいや、その…\nな、なんでもないってばぁ！=Sigurd, my lost other half... Wait, you heard that? I mean, um... I-it's nothing!
-我が封印は完全に解かれた！\n魂の盟友と共にある限り、\n疾風の冥姫は止められん！=My seal has been completely broken! So long as I stand with my soulbound ally, the Dark Princess of the Gale cannot be stopped!
+慄くがいい！\n何人たりとも\n我が魔瞳の魔力には\n抗えはしない！=Tremble! Not a single soul can resist the arcane power of my demon eye!
+さあ、始めようか！\n破壊と再生…\nあらたな神話を\n目に焼き付けるがいい！=Now then, shall we begin? Burn into thine eyes a new myth of destruction and rebirth!
+世界が終末を迎えようとも…\n我らの絆は滅びはしない！\nそうだろう？　シグルドよ！=Even should the world meet its end... our bond shall never perish! Isn't that right, Sigurd?!
+シグルド、失われし我が半身よ…\nって、聞こえてたのか？\nいや、その…\nな、なんでもないってばぁ！=O Sigurd, my long-lost other half... W-Wait, you heard that?! N-No, uh, i-it's nothing at all!
+我が封印は完全に解かれた！\n魂の盟友と共にある限り、\n疾風の冥姫は止められん！=My seal has been completely shattered! So long as I stand with my soul-sworn ally, none can stop the Dark Princess of the Gale!
 
 // (global_master.db_20230330)
 貴様も早く前世の記憶を\n取り戻すのだ！　我が宿敵にして\n盟友、閃光のシグルドよ！=The time is nigh for you too to reawaken to your past self! My greatest of allies and direst of foes... Sigurd of the Fulgor!
@@ -37,8 +38,8 @@
 シグルドよ、誕生日おめでとう！\n私からは日記をプレゼントだ！\n我らの活動を書き残すがいい！\n…字は書ける、よな？=Ah, Sigurd! Happy birthday! For your present, I bestow upon you a journal to record our exploits! You... can actually write, yes?
 
 // --- room_unit_comments.description ---
-今回の「冥風戦記」も\nなかなかよく書けたぞ\nふふっ、シグルドも\n喜んでくれるかな？=I wrote this volume of "Chronicles of the Nether Gale" pretty well. Hehe, I wonder if Sigurd will like it?
-貴様のためならば\n我が真なる魔力\nいつでも\n解き放とうぞ！=For your sake, I shall unleash my true magical power at any time!
+今回の「冥風戦記」も\nなかなかよく書けたぞ\nふふっ、シグルドも\n喜んでくれるかな？=This latest volume of the "Chronicles of the Dark Gale" turned out quite well. Heh, I wonder if Sigurd will like it too?
+貴様のためならば\n我が真なる魔力\nいつでも\n解き放とうぞ！=If it is for thy sake, I shall unleash my true arcane power at any time!
 
 // (global_master.db_20230330)
 「第１０部２０章\n終焉戦争、開幕」\n…これでよし！=Volume 10, Chapter 20, The Last War Begins... Perfect!
@@ -85,7 +86,7 @@
 フフフ…\nこれを覚えれば\nもっと強く…！=Heheheh... If I master this, I'll be even stronger!
 
 // --- skill_data.name ---
-羅刹涅槃・《覇極》万象無尽冥壊破=Demonic Nirvana: 《Haki》 Omnipresent Netherworld Ruin
+羅刹涅槃・《覇極》万象無尽冥壊破=Rakshasa Nirvana: Apex Boundless Ruin
 
 // (global_master.db_20230330)
 羅刹涅槃・極光終天冥壊破=Demonic Salvation: Apocalypse Dawn
@@ -96,12 +97,12 @@
 覇叉冥滅獄炎呪+=Hellfire of the Dark Conqueror+
 
 // --- skill_data.description ---
-敵全体に魔法中ダメージを与えるが、バトル終了時まで自分の物理・魔法防御力を特大ダウンする。このステータスダウン効果は解除できない。=Deals medium magic damage to all enemies, but greatly decreases own Physical Defense and Magic Defense until the end of battle. This stat decrease cannot be dispelled.
-【自爆】自分のＨＰが最大ＨＰの１０％以下になった時に発動し、自分を中心とした範囲内の敵に魔法大ダメージを与えるが、自分は戦闘不能になる。=[Self-Destruct]Activates when own HP falls to 10% or less of Max HP and deals major magic damage to enemies in an area around self, but own character is incapacitated.
-自分の魔法攻撃力を短時間特大アップし、敵全体に魔法特大ダメージを与えるが、バトル終了時まで自分の物理・魔法防御力が特大ダウンする。このステータスダウン効果は解除できない。=Temporarily greatly increases own Magic Attack and deals massive magic damage to all enemies, but greatly decreases own Physical Defense and Magic Defense until the end of battle. This stat decrease cannot be dispelled.
+敵全体に魔法中ダメージを与えるが、バトル終了時まで自分の物理・魔法防御力を特大ダウンする。このステータスダウン効果は解除できない。=Deals medium magic damage to all enemies, but lowers own Physical and Magic Defense by a massive amount until the end of battle. This stat reduction effect cannot be removed.
+【自爆】自分のＨＰが最大ＨＰの１０％以下になった時に発動し、自分を中心とした範囲内の敵に魔法大ダメージを与えるが、自分は戦闘不能になる。=[Self-Destruct] Activates when own HP drops to 10% of max HP or lower, dealing large magic damage to enemies in an area around self, but renders self unable to fight.
+自分の魔法攻撃力を短時間特大アップし、敵全体に魔法特大ダメージを与えるが、バトル終了時まで自分の物理・魔法防御力が特大ダウンする。このステータスダウン効果は解除できない。=Boosts own Magic Attack by a massive amount for a short time and deals massive magic damage to all enemies, but lowers own Physical and Magic Defense by a massive amount until the end of battle. This stat reduction effect cannot be removed.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_b4352a8363f1:fa71d37bf7787255
-r:"^敵全体に(\d+)の魔法ダメージ自分の物理防御力を0にする自分の魔法防御力を0にする$"=► Deals $1 M.DMG to all enemies\n► Sets own P.DEF to 0 (99s)\n► Sets own M.DEF to 0 (99s)
+r:"^敵全体に(\d+)の魔法ダメージ自分の物理防御力を0にする自分の魔法防御力を0にする$"=► Deal $1 M.DMG to all enemies\n► Set own P.DEF to 0 (99s)\n► Set own M.DEF to 0 (99s)
 // mimi:sk=sk_455328ddca1c:a92f8ade4e3aabba
-r:"^自分の魔法攻撃力を(\d+)アップ敵全体に(\d+)の魔法ダメージ自分の物理防御力を初期値の100%ダウン自分の魔法防御力を初期値の100%ダウン$"=► Increases own M.ATK by $1 (8s)\n► Deals $2 M.DMG to all enemies\n► Decreases own P.DEF by 100% of its initial value (99s)\n► Decreases own M.DEF by 100% of its initial value (99s)
+r:"^自分の魔法攻撃力を(\d+)アップ敵全体に(\d+)の魔法ダメージ自分の物理防御力を初期値の100%ダウン自分の魔法防御力を初期値の100%ダウン$"=► Boost own M.ATK by $1 (8s)\n► Deal $2 M.DMG to all enemies\n► Lower own P.DEF by 100% of its initial value (99s)\n► Lower own M.DEF by 100% of its initial value (99s)

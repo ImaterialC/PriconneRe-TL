@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=109001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 エリコ（バレンタイン）=Eriko (Valentine)
 
 // --- unit_data.comment ---
@@ -8,14 +9,10 @@
 【物理】前衛で、ピンチをチャンスに変える愛の壊し屋。スキルはＨＰを消費し、自身の攻撃力を高める。また、ユニオンバーストはＨＰが低いほど超絶威力を発揮する。=[Physical] The Destroyer takes the vanguard to snatch opportunity from the claws of despair in the name of love. Her skills drain her own HP to boost her attack power, and her Union Burst boasts terrifying force when her HP is low.
 
 // --- unique_equipment_data.equipment_name ---
-クレイジーラブ=Crazy Love
-
 // (global_master.db_20230330)
 デストロイホイッパー=Whisk of Destruction
 
 // --- unique_equipment_data.description ---
-運命の人に愛のチョコレートを作るため用意したエリコのエプロン。己の身を削ることすら厭わないその姿はまさに愛に殉ずる乙女である。=Eriko's apron, prepared to make chocolate full of love for her destined partner. Willing even to sacrifice her own body, she's truly a maiden devoted to love.
-
 // (global_master.db_20230330)
 運命の人にチョコレートを作るため用意した、エリコにしか御しきれない調理器具。愛の詰まった一撃はあらゆるものを叩き壊し、すり潰す。=A cooking utensil prepared by Eriko to create chocolate for her soulmate, and beyond the ability of any but her to control. Capable of beating anything in its path into a creamy consistency.
 
@@ -60,8 +57,6 @@
 勉強になりますわ\n知識はいくらあっても\n困りませんもの\n特に、人体の知識は…=How informative. One never can have too much knowledge. Particularly about the human body...
 
 // --- skill_data.name ---
-スウィートサクリファイス+=Sweet Sacrifice+
-
 // (global_master.db_20230330)
 ラブパニッシュメント=Love Punishment
 ヘヴィミキシング=Heavy Mixing
@@ -69,16 +64,3 @@
 ヘヴィミキシング+=Heavy Mixing+
 ディープスピリット=Deep Spirit
 ディープスピリット+=Deep Spirit+
-
-// --- skill_data.description ---
-目の前の敵１キャラに物理特大ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。=Deals massive physical damage to 1 enemy in front. Damage increases as own HP decreases.
-目の前の敵１キャラに物理中ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。=Deals medium physical damage to 1 enemy in front. Damage increases as own HP decreases.
-自分のＨＰを消費し、物理攻撃力を中アップする。自分のＨＰが低いほど、物理攻撃力のアップ量が増加する。=Consumes own HP and moderately increases own Physical Attack. The lower own HP, the greater the increase to Physical Attack.
-目の前の敵１キャラに物理大ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。このスキルのクリティカルダメージは４倍になる。=Deals large physical damage to 1 enemy in front. Damage increases as own HP decreases. Critical damage from this skill is multiplied by 4.
-自分のＨＰの50％を消費し、一定時間無敵状態になり、物理攻撃力と物理クリティカルを特大アップ、物理クリティカルダメージを中アップ、ＴＰを大回復する。自分のＨＰが低いほど、物理攻撃力と物理クリティカルと物理クリティカルダメージのアップ量が増加する。=Consumes 50% of own HP, grants invincibility for a while, massively increases own Physical Attack and Physical Critical, moderately increases own Physical Critical Damage, and greatly restores own TP. The lower own HP, the greater the increases to Physical Attack, Physical Critical, and Physical Critical Damage.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_2d61300016cb:8ec57e8be11d2ba6
-r:"^自分のＨＰを(\d+)消費自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.065s.\n► Consumes $1 own HP.\n► Raises own P.ATK by $2 (12s).
-// mimi:sk=sk_07bb7f819151:58f4ae5a5ad7139c
-r:"^自分の残りＨＰの50%を消費一定時間無敵状態になる自分の物理攻撃力を(\d+)アップ自分の物理クリティカルを300アップ自分の物理攻撃クリティカル時のダメージを25％アップ自分のＴＰを500回復$"=Cast time: 1.065s.\n► Consumes 50% of own remaining HP.\n► Grants self invincibility for a while (6s).\n► Raises own P.ATK by $1 (12s).\n► Raises own P.CRIT by 300 (12s).\n► Increases own physical critical damage by 25% (12s).\n► Restores 500 own TP.

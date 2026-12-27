@@ -1,22 +1,14 @@
-// [mimi:managed] category=Units unit_id=109701 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=109701 tables=room_unit_comments,skill_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 レム=Rem
 
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】中衛で、鬼の力で敵を粉砕する、双子の妹。回復スキルの他にも、温度を操るスキルを得意とし、敵を凍結させた上でユニオンバーストで薙ぎ払う。=[Physical] A younger twin who crushes enemies from the midguard with demonic strength. Aside from healing, she can also control temperature, allowing her to freeze enemies in place before obliterating them with her Union Burst.
 
-// --- unique_equipment_data.equipment_name ---
-レムの髪飾り=Rem's Hair Ornament
-
-// --- unique_equipment_data.description ---
-レムが常に身に着けている髪飾り。大好きな姉とお揃いであり、姉の髪色に合わせた赤の紐細工が気に入っているらしい。=A hair ornament Rem always wears.\nIt matches the one worn by her beloved older sister, and she seems fond of its red braided cord, which matches her sister's hair.
-
 // --- unit_comments.description ---
-皆様に喜んでいただけるよう\n心を込めて調理しますね\n材料が魔物だろうと野菜だろうと\nご心配には及びません=I'll put my heart into cooking so everyone can enjoy it. Whether the ingredients are monsters or vegetables, there's no need to worry.
-お任せください\n忠実なるメイドとして冷静に\n姉様のように堂々と\n完璧にお掃除を遂行します！=Leave it to me! As a loyal maid, I'll calmly and confidently carry out a perfect cleaning, just like Nee-sama!
-
 // (global_master.db_20230330)
 家事全般は得意ですので、\nなにかお役に\n立てることがありましたら、\nこのレムにお申し付けください=I'm skilled at all kinds of housework, so please don't hesitate to let me know if there is anything I can help with.
 姉様がメイドの仕事を\nしないで休憩している…ですか？\nさすが姉様！\nお休みする姿もすてきです！=My sister is resting instead of attending to her duties as a maid? Ah, how bold! Even in sleep, she is a wonder to behold!
@@ -32,9 +24,6 @@
 お誕生日おめでとうございます！\n今日のために色々と\n用意させていただきましたので、\n精いっぱいお祝いいたしますね=Happy birthday! I prepared plenty of special treats to celebrate, so let's all have a wonderful time.
 
 // --- room_unit_comments.description ---
-願わずにいられません\nどうかこちらの\n世界には…悲劇が\n生まれませんようにと=I can't help but pray that no tragedies will befall this world...
-食事のご希望があれば\nなんなりと。お腹が\nいっぱいになるまで\n沢山ご用意しますね=If there's anything you'd like to eat, just say the word. I'll make plenty until everyone's full.
-
 // (global_master.db_20230330)
 掃除も終わりましたし\nそろそろ、食事の\n準備をしなくては=That should do for the cleaning... I'd better start on the cooking next.
 倒木の撤去で思わぬ\n収入となりました\nサレン様に\nお渡ししておかないと=The reward for moving that fallen tree was an unexpected windfall. I should share it with Miss Saren before I forget.
@@ -60,25 +49,9 @@
 絵がいっぱい…\n異世界の本は\nとても面白いですね=All these lovely pictures... This world's books are very interesting indeed.
 
 // --- skill_data.name ---
-鬼がかったアル・ヒューマ=Demonically Powerful Al Huma
-エル・ヒューマ+=El Huma+
-
 // (global_master.db_20230330)
 アル・ヒューマ=Al Huma
 エル・ヒューマ=El Huma
 アクアヒーリング=Aqua Healing
 鬼がかってます！=Fanatical as a Demon
 鬼がかってます！+=Fanatical as a Demon+
-
-// --- skill_data.description ---
-前方範囲内の敵に物理大ダメージを与える。敵が行動不能状態の場合、ダメージが増加する。=Deals large physical damage to enemies within a forward range. Damage increases if the enemies are unable to act.
-前方の敵に物理大ダメージを与える。敵が行動不能状態の場合、このダメージが増加する。最も遠くの敵を中心とした範囲内の敵に物理大ダメージを与える。=Deals large physical damage to enemies in front. This damage increases if they are unable to act. Deals large physical damage to enemies within range of the farthest enemy.
-目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与え、凍結させる。=Deals moderate physical damage to enemies within range of the frontmost enemy and freezes them.
-
-// --- Skill Effects (Whole-Popup Regex) ---
-// mimi:sk=sk_977a7dd37108:041d16a17203224b
-r:"^範囲内の行動不能の敵すべてに(\d+)の物理ダメージ範囲内のその他の敵すべてに(\d+)の物理ダメージ$"=► Deals $1 P.DMG to all enemies within range who are unable to act (800 range).\n► Deals $2 P.DMG to all other enemies within range (800 range).
-// mimi:sk=sk_58204b573824:9d0b9fac8fe7a8eb
-r:"^範囲内の行動不能の敵すべてに(\d+)の物理ダメージ範囲内のその他の敵すべてに(\d+)の物理ダメージ範囲内の敵すべてに(\d+)の物理ダメージ$"=► Deals $1 P.DMG to all enemies within range who are unable to act.\n► Deals $2 P.DMG to all other enemies within range.\n► Deals $3 P.DMG to all enemies within range (50 range).
-// mimi:sk=sk_6d4b40348bb2:b736db3870f23ffa
-r:"^範囲内の敵すべてに(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする$"=Cast time: 0.99s.\n► Deals $1 P.DMG to all enemies within range (150 range).\n► Incapacates enemies within range for a time (4s, 150 range).

@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=108501 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 クルミ（クリスマス）=Kurumi (Christmas)
 
 // --- unit_data.comment ---
@@ -14,7 +15,7 @@
 クリスマスアクトベル=Festive Actress Bell
 
 // --- unique_equipment_data.description ---
-スズメがクルミたちのために作ったクリスマスパーティー用の衣装。小さな大女優はどんな場所でも帰るべき家のように暖かく感じさせる。=A Christmas party costume Suzume made for Kurumi and the others. Wherever she goes, this little star makes it feel as warm as home.
+スズメがクルミたちのために作ったクリスマスパーティー用の衣装。小さな大女優はどんな場所でも帰るべき家のように暖かく感じさせる。=An outfit for the Christmas party made by Suzume for Kurumi and the others. This tiny great actress makes any place feel as warm as home.
 
 // (global_master.db_20230330)
 クリスマスの祝福を受けたクルミ愛用のベル。クルミがベルを奏でて託す健気な想いが、仲間に決してくじけない勇気を呼び起こす。=Kurumi's beloved bell, enchanted with seasonal blessings. With each earnest swing, it grants her allies the courage never to give in.
@@ -73,20 +74,20 @@
 セイントエトワール+=Saint Etoile+
 
 // --- skill_data.description ---
-味方全体の魔法防御力を中アップさせ、自分に魔法吸収バリアを展開する。=Moderately increases the Magic Defense of all allies and deploys a magic absorption barrier on self.
-攻撃を受けるか一定時間経過するまでの間、ベルを鳴らして自分を中心とした範囲内の味方の物理防御力を特大アップさせる。=Rings a bell, massively increasing the Physical Defense of allies around self until hit by an attack or a certain amount of time has passed.
-自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。=Deploys a field around self that slightly restores allies' HP.
-５回攻撃を受けるか一定時間経過するまでの間、ベルを鳴らして自分を中心とした範囲内の味方の物理防御力を特大アップさせる。味方全体の物理防御力を中アップさせ、自分のＴＰを小回復する。=Rings a bell, massively increasing the Physical Defense of allies around self until hit 5 times or a certain amount of time has passed. Moderately increases the Physical Defense of all allies and slightly restores own TP.
-自分を中心とした範囲内の味方の物理・魔法攻撃力を特大アップし、ＨＰを小回復させるフィールドを展開する。=Deploys a field around self that massively increases allies' Physical Attack and Magic Attack and slightly restores their HP.
+味方全体の魔法防御力を中アップさせ、自分に魔法吸収バリアを展開する。=Boosts Magic Defense of all allies by a medium amount and deploys a magic absorption barrier on self.
+攻撃を受けるか一定時間経過するまでの間、ベルを鳴らして自分を中心とした範囲内の味方の物理防御力を特大アップさせる。=Rings a bell to boost the Physical Defense of allies in an area around self by a massive amount until attacked or a set time passes.
+自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。=Deploys a field around self that restores a small amount of HP to allies.
+５回攻撃を受けるか一定時間経過するまでの間、ベルを鳴らして自分を中心とした範囲内の味方の物理防御力を特大アップさせる。味方全体の物理防御力を中アップさせ、自分のＴＰを小回復する。=Rings a bell to boost the Physical Defense of allies in an area around self by a massive amount until attacked 5 times or a set time passes. Boosts Physical Defense of all allies by a medium amount and restores a small amount of own TP.
+自分を中心とした範囲内の味方の物理・魔法攻撃力を特大アップし、ＨＰを小回復させるフィールドを展開する。=Deploys a field around self that boosts allies' Physical and Magic Attack by a massive amount and restores a small amount of their HP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_fa1c87c30ac4:fb6886c311d9aa4b
-r:"^味方全体の魔法防御力を(\d+)アップ(\d+)ダメージ分の魔法吸収バリアを展開する$"=► Raises the M.DEF of all allies by $1 (18s).\n► Deploys a magic absorption barrier that absorbs $2 damage (18s).
+r:"^味方全体の魔法防御力を(\d+)アップ(\d+)ダメージ分の魔法吸収バリアを展開する$"=► Boost M.DEF of all allies by $1 (18s)\n► Deploy a magic absorbing barrier for $2 DMG (18s)
 // mimi:sk=sk_2d55db585001:05d09104dfbb3d1e
-r:"^ベルを鳴らしている間、範囲内の味方の物理防御力を(\d+)アップ$"=Cast time: 1.05s.\n► Raises the P.DEF of allies in range by $1 while ringing the bell (10s, 300 range).
+r:"^ベルを鳴らしている間、範囲内の味方の物理防御力を(\d+)アップ$"=Cast time: 1.05s.\n► While ringing the bell, boost P.DEF of allies in range by $1 (10s, 300 range)
 // mimi:sk=sk_dbe3f98be55f:2e00cb38c87247af
-r:"^毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.19s.\n► Deploys a field that restores $1 HP every second (8s, 150 radius).
+r:"^毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.19s.\n► Deploy a field restoring $1 HP per second (8s, 150 radius)
 // mimi:sk=sk_80f4ab1aebd6:9207651818e656c6
-r:"^ベルを鳴らしている間、範囲内の味方の物理防御力を(\d+)アップ味方全体の物理防御力を(\d+)アップ自分のＴＰを(\d+)回復$"=Cast time: 1.05s.\n► Raises the P.DEF of allies in range by $1 while ringing the bell (10s, 300 range).\n► Raises the P.DEF of all allies by $2 (12s).\n► Restores $3 own TP.
+r:"^ベルを鳴らしている間、範囲内の味方の物理防御力を(\d+)アップ味方全体の物理防御力を(\d+)アップ自分のＴＰを(\d+)回復$"=Cast time: 1.05s.\n► While ringing the bell, boost P.DEF of allies in range by $1 (10s, 300 range)\n► Boost P.DEF of all allies by $2 (12s)\n► Restore $3 own TP
 // mimi:sk=sk_131987f08f6f:d0abe6cbb5282701
-r:"^物理攻撃力を(\d+)アップさせるフィールドを展開する魔法攻撃力を(\d+)アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.19s.\n► Deploys a field that raises P.ATK by $1 (12s, 410 radius).\n► Deploys a field that raises M.ATK by $2 (12s, 410 radius).\n► Deploys a field that restores $3 HP every second (12.5s, 410 radius).
+r:"^物理攻撃力を(\d+)アップさせるフィールドを展開する魔法攻撃力を(\d+)アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開する$"=Cast time: 1.19s.\n► Deploy a field boosting P.ATK by $1 (12s, 410 radius)\n► Deploy a field boosting M.ATK by $2 (12s, 410 radius)\n► Deploy a field restoring $3 HP per second (12.5s, 410 radius)

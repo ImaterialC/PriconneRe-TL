@@ -1,10 +1,11 @@
 // [mimi:managed] category=Units unit_id=100301 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 レイ=Rei
 
 // --- unit_data.comment ---
-【物理】前衛で、一点突破で敵を討つ、孤高の剣士。ユニオンバースト、スキル共に眼前の敵を倒す事に優れ、高火力の攻撃スキルを駆使して前線を押し上げる。=[Physical]A lone swordswoman who stands in the front line and cuts down enemies with a single decisive strike. Her Union Burst and skills excel at taking down the enemy right before her, and she pushes the front line forward with high-power attack skills.
+【物理】前衛で、一点突破で敵を討つ、孤高の剣士。ユニオンバースト、スキル共に眼前の敵を倒す事に優れ、高火力の攻撃スキルを駆使して前線を押し上げる。=[Physical] A lone swordswoman on the vanguard who strikes down foes with pinpoint breakthroughs. Excelling at defeating the enemy right ahead with both her Union Burst and skills, she pushes the front line forward with high-power attack skills.
 
 // --- unique_equipment_data.equipment_name ---
 ソードオブゲイル=Sword of Gale
@@ -13,7 +14,7 @@
 ゲイルグローブ=Glove of Gales
 
 // --- unique_equipment_data.description ---
-レイが愛用している剣。レイと共に数多くの戦いとフォームチェンジを経た結果、身体の一部かそれ以上の速さと正確さで扱うことができる。=The sword Rei keeps close. Having passed through countless battles and form changes alongside Rei, it can now be wielded with the speed and precision of its wielder.
+レイが愛用している剣。レイと共に数多くの戦いとフォームチェンジを経た結果、身体の一部かそれ以上の速さと正確さで扱うことができる。=A sword favored by Rei. Having gone through countless battles and form changes alongside Rei, it can be wielded with speed and precision equal to or greater than an extension of her own body.
 
 // (global_master.db_20230330)
 レイが愛用しているグローブ。この攻守一体のグローブからくり出される一突きは、立ちはだかるどんな敵をも貫く。=A glove that Rei wears into battle.\nCombining offense and defense,\nit lends a sharpness to her strikes that allows them to penetrate any obstacle.
@@ -96,15 +97,15 @@
 ラピッドフェンサー+=Rapid Riposte+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理中ダメージを与える。攻撃前の構え中に自分が受けたダメージに応じて、ダメージが増加する。=Deals medium physical damage to 1 enemy in front. Damage increases based on the damage own character takes while preparing to attack.
-目の前の敵１キャラに物理特大ダメージを与え、自分が【風の刃】を纏う。纏っている間、スキルの効果値が２倍になる。=Deals massive physical damage to 1 enemy in front and cloaks own character in [Wind Blade]. While cloaked, skill effect values are doubled.
-目の前の敵１キャラに物理大ダメージを２回与え、自分が敵から受ける行動不能を１回まで無効にし、行動パターンが変化する。=Deals major physical damage to 1 enemy in front twice, nullifies being incapacitated by an enemy once, and changes own action pattern.
-バトル開始時に自分の物理攻撃力を中アップ、最大ＨＰを小アップする。=At the start of battle, moderately increases own Physical Attack and slightly increases own Max HP.
+目の前の敵１キャラに物理中ダメージを与える。攻撃前の構え中に自分が受けたダメージに応じて、ダメージが増加する。=Deals medium physical damage to 1 enemy directly ahead. Damage increases based on the damage self took during the stance before attacking.
+目の前の敵１キャラに物理特大ダメージを与え、自分が【風の刃】を纏う。纏っている間、スキルの効果値が２倍になる。=Deals massive physical damage to 1 enemy directly ahead and surrounds self in [Wind Blade]. While surrounded, skill effect values are doubled.
+目の前の敵１キャラに物理大ダメージを２回与え、自分が敵から受ける行動不能を１回まで無効にし、行動パターンが変化する。=Deals large physical damage to 1 enemy directly ahead 2 times, nullifies 1 instance of inability to act inflicted on self by enemies, and changes own action pattern.
+バトル開始時に自分の物理攻撃力を中アップ、最大ＨＰを小アップする。=Boosts own Physical Attack by a medium amount and max HP by a small amount at the start of battle.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_6e10cd1e9f10:2facab1c9ddeecbe
-r:"^敵単体に(\d+)の物理ダメージ一定時間風の刃を纏う$"=► Deals $1 P.DMG to 1 enemy\n► Wraps self in Wind Blade for a set duration (18s)
+r:"^敵単体に(\d+)の物理ダメージ一定時間風の刃を纏う$"=► Deal $1 P.DMG to 1 enemy\n► Surround self with Wind Blade for a set time (18s)
 // mimi:sk=sk_e2b2cccc54e2:79e7c3cdbf43d1ca
-r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分の受ける行動不能を１回まで無効化する$"=► Deals $1 P.DMG to 1 enemy\n► Deals $2 P.DMG to 1 enemy\n► Nullifies own incapacitation once (12s)
+r:"^敵単体に(\d+)の物理ダメージ敵単体に(\d+)の物理ダメージ自分の受ける行動不能を１回まで無効化する$"=► Deal $1 P.DMG to 1 enemy\n► Deal $2 P.DMG to 1 enemy\n► Nullify 1 instance of inability to act inflicted on self (12s)
 // mimi:sk=sk_c3869bec55b2:7c5577f9385814b4
-r:"^自分の物理攻撃力を(\d+)アップ自分の最大ＨＰを(\d+)アップさせる$"=► Increases own P.ATK by $1\n► Increases own Max HP by $2
+r:"^自分の物理攻撃力を(\d+)アップ自分の最大ＨＰを(\d+)アップさせる$"=► Boost own P.ATK by $1\n► Boost own Max HP by $2

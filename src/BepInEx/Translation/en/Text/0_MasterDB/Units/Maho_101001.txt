@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=101001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 マホ=Maho
 
 // --- unit_data.comment ---
@@ -94,24 +95,24 @@
 メルヘンチャージ+=Fanciful Furor+
 
 // --- skill_data.description ---
-味方全体の魔法攻撃力を大アップ、物理防御力を中アップ、ＴＰを固定量で小回復させる。=Greatly increases all allies' Magic Attack, moderately increases their Physical Defense, and slightly restores a fixed amount of TP.
-最もＨＰの割合が低い味方のＨＰを中回復する。=Moderately restores HP to the ally with the lowest HP percentage.
-前から２番目の敵を暗闇状態にし、物理・魔法攻撃力と物理・魔法クリティカルを大ダウンさせる。=Blinds the second enemy from the front and greatly decreases their Physical Attack, Magic Attack, physical critical rate, and magic critical rate.
-味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、物理防御力を大アップ、ＴＰを固定量で中回復させ、継続ＴＰ回復状態を付与する。=Greatly increases all allies' Magic Attack, greatly increases their magic critical rate, slightly increases their magic critical damage, greatly increases their Physical Defense, moderately restores a fixed amount of TP, and grants them continuous TP recovery.
-最もＨＰの割合が低い味方のＨＰを大回復、物理防御力を中アップさせ、継続ＨＰ回復状態を付与する。=Greatly restores HP to the ally with the lowest HP percentage, moderately increases their Physical Defense, and grants them continuous HP recovery.
-最もＨＰの割合が低い味方のＨＰを大回復、物理防御力を中アップさせ、継続ＨＰ回復状態を付与する。最も攻撃力が高い味方の物理・魔法攻撃力を特大アップ、物理・魔法クリティカルダメージを小アップ、加算行動速度を大アップ、ＴＰを特大回復させる。=Greatly restores HP to the ally with the lowest HP percentage, moderately increases their Physical Defense, and grants them continuous HP recovery. Greatly increases the Physical Attack and Magic Attack of the ally with the highest Attack, slightly increases their physical and magic critical damage, greatly increases their additive action speed, and greatly restores their TP.
-バトル開始時に自分の物理防御力を中アップ、魔法攻撃力を小アップする。=At the start of battle, moderately increases own Physical Defense and slightly increases own Magic Attack.
+味方全体の魔法攻撃力を大アップ、物理防御力を中アップ、ＴＰを固定量で小回復させる。=Boosts Magic Attack of all allies by a large amount, boosts their Physical Defense by a medium amount, and restores a small fixed amount of TP.
+最もＨＰの割合が低い味方のＨＰを中回復する。=Restores a medium amount of HP to the ally with the lowest HP ratio.
+前から２番目の敵を暗闇状態にし、物理・魔法攻撃力と物理・魔法クリティカルを大ダウンさせる。=Inflicts Blind on the second enemy from the front and lowers its Physical and Magic Attack and Physical and Magic Critical by a large amount.
+味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、物理防御力を大アップ、ＴＰを固定量で中回復させ、継続ＴＰ回復状態を付与する。=Boosts Magic Attack of all allies by a massive amount, boosts their Magic Critical by a large amount, boosts their Magic Critical Damage by a small amount, boosts their Physical Defense by a large amount, restores a medium fixed amount of TP, and grants continuous TP recovery.
+最もＨＰの割合が低い味方のＨＰを大回復、物理防御力を中アップさせ、継続ＨＰ回復状態を付与する。=Restores a large amount of HP to the ally with the lowest HP ratio, boosts their Physical Defense by a medium amount, and grants continuous HP recovery.
+最もＨＰの割合が低い味方のＨＰを大回復、物理防御力を中アップさせ、継続ＨＰ回復状態を付与する。最も攻撃力が高い味方の物理・魔法攻撃力を特大アップ、物理・魔法クリティカルダメージを小アップ、加算行動速度を大アップ、ＴＰを特大回復させる。=Restores a large amount of HP to the ally with the lowest HP ratio, boosts their Physical Defense by a medium amount, and grants continuous HP recovery. Boosts Physical and Magic Attack of the ally with the highest Attack by a massive amount, boosts their Physical and Magic Critical Damage by a small amount, boosts their additive Action Speed by a large amount, and restores a massive amount of TP.
+バトル開始時に自分の物理防御力を中アップ、魔法攻撃力を小アップする。=Boosts own Physical Defense by a medium amount and Magic Attack by a small amount at the start of battle.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_093aadc04adb:3c812ce1177ae9ca
-r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の物理防御力を(\d+)アップ味方全体のＴＰを固定量で50回復$"=► Increases all allies' M.ATK by $1 (18s)\n► Increases all allies' P.DEF by $2 (18s)\n► Restores a fixed 50 TP to all allies
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の物理防御力を(\d+)アップ味方全体のＴＰを固定量で50回復$"=► Boost M.ATK of all allies by $1 (18s)\n► Boost P.DEF of all allies by $2 (18s)\n► Restore 50 TP (fixed) to all allies
 // mimi:sk=sk_5a45547ba185:8435a11f9778e964
-r:"^敵単体を暗闇状態にする敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理・魔法クリティカルを150ダウン$"=Cast time: 2.13s.\n► Blinds 1 enemy (8s)\n► Decreases 1 enemy's P.ATK and M.ATK by $1 (18s)\n► Decreases 1 enemy's P.CRIT and M.CRIT by 150 (18s)
+r:"^敵単体を暗闇状態にする敵単体の物理・魔法攻撃力を(\d+)ダウン敵単体の物理・魔法クリティカルを150ダウン$"=Cast time: 2.13s.\n► Inflict Blind on 1 enemy (8s)\n► Lower P.ATK and M.ATK of 1 enemy by $1 (18s)\n► Lower P.CRIT and M.CRIT of 1 enemy by 150 (18s)
 // mimi:sk=sk_2b3205dd2fe1:9d5bda8b3461cb0c
-r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ味方全体の魔法クリダメを5％アップ味方全体の物理防御力を(\d+)アップ味方全体のＴＰを固定量で120回復毎秒ＴＰを10回復する$"=► Increases all allies' M.ATK by $1 (18s)\n► Increases all allies' M.CRIT by 100 (18s)\n► Increases all allies' M.CRIT damage by 5% (18s)\n► Increases all allies' P.DEF by $2 (18s)\n► Restores a fixed 120 TP to all allies\n► Restores 10 TP each second (10s)
+r:"^味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを100アップ味方全体の魔法クリダメを5％アップ味方全体の物理防御力を(\d+)アップ味方全体のＴＰを固定量で120回復毎秒ＴＰを10回復する$"=► Boost M.ATK of all allies by $1 (18s)\n► Boost M.CRIT of all allies by 100 (18s)\n► Boost M.CRIT DMG of all allies by 5% (18s)\n► Boost P.DEF of all allies by $2 (18s)\n► Restore 120 TP (fixed) to all allies\n► Restore 10 TP per second (10s)
 // mimi:sk=sk_575ec5ca8da3:a783850a9b3558d9
-r:"^味方単体のＨＰを(\d+)回復味方単体の物理防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 1.53s.\n► Restores $1 HP to 1 ally\n► Increases 1 ally's P.DEF by $2 (12s)\n► Restores $3 HP each second (8.5s)
+r:"^味方単体のＨＰを(\d+)回復味方単体の物理防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=Cast time: 1.53s.\n► Restore $1 HP to 1 ally\n► Boost P.DEF of 1 ally by $2 (12s)\n► Restore $3 HP per second (8.5s)
 // mimi:sk=sk_b964d6bd8a5e:debe1d29bea0b3a1
-r:"^味方単体のＨＰを(\d+)回復味方単体の物理防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する味方単体の物理・魔法攻撃力を(\d+)アップ味方単体の物理・魔法クリダメを12％アップ味方単体の行動速度50%加算味方単体のＴＰを1000回復$"=Cast time: 1.53s.\n► Restores $1 HP to 1 ally\n► Increases 1 ally's P.DEF by $2 (12s)\n► Restores $3 HP each second (8.5s)\n► Increases 1 ally's P.ATK and M.ATK by $4 (180s)\n► Increases 1 ally's P.CRIT and M.CRIT damage by 12% (180s)\n► Increases 1 ally's action speed additively by 50% (180s)\n► Restores 1,000 TP to 1 ally
+r:"^味方単体のＨＰを(\d+)回復味方単体の物理防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する味方単体の物理・魔法攻撃力を(\d+)アップ味方単体の物理・魔法クリダメを12％アップ味方単体の行動速度50%加算味方単体のＴＰを1000回復$"=Cast time: 1.53s.\n► Restore $1 HP to 1 ally\n► Boost P.DEF of 1 ally by $2 (12s)\n► Restore $3 HP per second (8.5s)\n► Boost P.ATK and M.ATK of 1 ally by $4 (180s)\n► Boost P.CRIT DMG and M.CRIT DMG of 1 ally by 12% (180s)\n► Add 50% Action Speed to 1 ally (180s)\n► Restore 1,000 TP to 1 ally
 // mimi:sk=sk_1d476f278bd2:91ec803d9c25de3d
-r:"^自分の物理防御力を(\d+)アップ自分の魔法攻撃力を(\d+)アップ$"=► Increases own P.DEF by $1\n► Increases own M.ATK by $2
+r:"^自分の物理防御力を(\d+)アップ自分の魔法攻撃力を(\d+)アップ$"=► Boost own P.DEF by $1\n► Boost own M.ATK by $2

@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=107001 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ネネカ=Neneka
 
 // --- unit_data.comment ---
@@ -11,7 +12,7 @@
 ワンドオブミラージュ=Wand of Mirage
 
 // --- unique_equipment_data.description ---
-ネネカが愛用している杖。繰り出される幻影魔法は対象者を完全に欺き魔法にかけられたことすら忘れさせる。全ては変貌大妃の掌の上。=The staff favored by Neneka. Its illusion magic thoroughly deceives its targets, making them forget they were even under a spell. Everything rests in the palm of the Metamorphing Empress's hand.
+ネネカが愛用している杖。繰り出される幻影魔法は対象者を完全に欺き魔法にかけられたことすら忘れさせる。全ては変貌大妃の掌の上。=A staff favored by Neneka. Its illusion magic deceives targets so completely they even forget a spell was cast upon them. All lies within the palm of the Metamorph Regent.
 
 // --- unit_comments.description ---
 // (global_master.db_20230330)
@@ -64,14 +65,14 @@
 ファンタズマゴリア+=Phantasmagoria+
 
 // --- skill_data.description ---
-【召喚】ＵＢを発動しない、自分の分身を生成する。自分を中心とした範囲内の味方の魔法攻撃力を特大アップ、ＴＰ上昇を小アップさせるフィールドを展開する。=[Summon] Creates a double of self without activating a Union Burst. Deploys a field around self that massively increases the Magic Attack and slightly increases the TP Boost of allies within it.
-目の前の敵１キャラを中心とした範囲内の敵に魔法中ダメージを与え、短時間スタンさせる。=Deals medium magic damage to enemies in a small area around 1 enemy in front and briefly stuns them.
-目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、スタンさせる。=Deals large magic damage to enemies in an area around 1 enemy in front, slightly reduces their Magic Defense, and stuns them.
+【召喚】ＵＢを発動しない、自分の分身を生成する。自分を中心とした範囲内の味方の魔法攻撃力を特大アップ、ＴＰ上昇を小アップさせるフィールドを展開する。=[Summon] Creates a mirror clone of self that does not use Union Bursts. Deploys a field around self that boosts allies' Magic Attack by a massive amount and TP Boost by a small amount.
+目の前の敵１キャラを中心とした範囲内の敵に魔法中ダメージを与え、短時間スタンさせる。=Deals medium magic damage to enemies in an area around 1 enemy directly ahead and inflicts Stun for a short time.
+目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、スタンさせる。=Deals large magic damage to enemies in an area around 1 enemy directly ahead, lowers their Magic Defense by a small amount, and inflicts Stun.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_66beec95fcdc:0fe0415e3780fcd0
-r:"^分身を生成する魔法攻撃力を(\d+)アップさせるフィールドを展開するＴＰ上昇を15アップさせるフィールドを展開する$"=► Creates a double of self.\n► Deploys a field that raises M.ATK by $1 (18s, 400 radius).\n► Deploys a field that raises TP Boost by 15 (18s, 400 radius).
+r:"^分身を生成する魔法攻撃力を(\d+)アップさせるフィールドを展開するＴＰ上昇を15アップさせるフィールドを展開する$"=► Create a mirror clone\n► Deploy a field boosting M.ATK by $1 (18s, 400 radius)\n► Deploy a field boosting TP Boost by 15 (18s, 400 radius)
 // mimi:sk=sk_7eb00ad8a50e:0ddc1104c8067d48
-r:"^範囲内の敵すべてに(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする$"=Cast time: 0.75s.\n► Deals $1 M.DMG to all enemies in range (250 range).\n► Inflicts Stun on enemies in range for a while (0.5s, 250 range).
+r:"^範囲内の敵すべてに(\d+)の魔法ダメージ範囲内の敵を一定時間行動不能にする$"=Cast time: 0.75s.\n► Deal $1 M.DMG to all enemies in range (250 range)\n► Stun enemies in range for a set time (0.5s, 250 range)
 // mimi:sk=sk_9e7fbee16b91:ca8dea3a72712a01
-r:"^範囲内の敵すべてに(\d+)の魔法ダメージ範囲内の敵すべての魔法防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする$"=Cast time: 0.75s.\n► Deals $1 M.DMG to all enemies in range (250 range).\n► Lowers the M.DEF of all enemies in range by $2 (12s, 250 range).\n► Inflicts Stun on enemies in range for a while (1.5s, 250 range).
+r:"^範囲内の敵すべてに(\d+)の魔法ダメージ範囲内の敵すべての魔法防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする$"=Cast time: 0.75s.\n► Deal $1 M.DMG to all enemies in range (250 range)\n► Lower M.DEF of all enemies in range by $2 (12s, 250 range)\n► Stun enemies in range for a set time (1.5s, 250 range)

@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=105701 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ジータ=Djeeta
 
 // --- unit_data.comment ---
@@ -16,12 +17,12 @@
 剣の道を極めんとジータが手にした片手剣。寂滅した世界の中で自在の剣を振り続ける者を、いつしかひとは剣の聖と呼んだ。=A blade obtained by Djeeta as a means to perfect her technique. Those who cleave through a tormented world with a clear mind and sound technique are said to be heralded as true masters of the blade.
 
 // --- unit_comments.description ---
-私たちの騎空艇ができたら\nまずはアストライア大陸を\n一周したいな=When our airship is ready, I want to travel all the way around the Astraea Continent first.
-あなたとこの蒼い空を守る…！\n私たちならきっとできるよ！\nさあ立って！　一緒に戦おう！=I'll protect this blue sky with you...! I know we can do it! Come on, get up! Let's fight together!
-新しい力と、新しい姿…！\nあなたがいてくれたから\n私、また強くなれたよ！=A new power and a new form...! It's because you're here that I've gotten stronger again!
-空に剣の光が輝き続ける限り\n私は負けない！　だって私には\nあなたとの冒険が待ってるから！=As long as the light of my sword keeps shining in the sky, I won't lose! Because an adventure with you is waiting for me!
-一人じゃないって\nこんなにも安心できるんだ…\nあなたが不安で寂しい時は\n私が支えてあげるね=It feels so reassuring to know I'm not alone... When you're feeling anxious or lonely, I'll be there to support you.
-私ね、これからもずっと\nずーっと二人で冒険して…\nいつか父さんに会いたいな=I want us to keep adventuring together forever and ever... and someday, I want to see my dad.
+私たちの騎空艇ができたら\nまずはアストライア大陸を\n一周したいな=Once our airship is built, the first thing I want to do is fly all the way around the Astraea Continent!
+あなたとこの蒼い空を守る…！\n私たちならきっとできるよ！\nさあ立って！　一緒に戦おう！=Protect you and this boundless blue sky...! Together, I know we can do it! Come on, stand up—let's fight side by side!
+新しい力と、新しい姿…！\nあなたがいてくれたから\n私、また強くなれたよ！=New power, and a brand-new look...! Because you were there for me, I got even stronger again!
+空に剣の光が輝き続ける限り\n私は負けない！　だって私には\nあなたとの冒険が待ってるから！=As long as the gleam of blades shines in the sky, I won't lose! Because I've got adventures waiting with you!
+一人じゃないって\nこんなにも安心できるんだ…\nあなたが不安で寂しい時は\n私が支えてあげるね=Not being alone feels so reassuring... Whenever you're scared or lonely, I'll be right there to support you.
+私ね、これからもずっと\nずーっと二人で冒険して…\nいつか父さんに会いたいな=I want to keep adventuring together with you for a long, long time... and someday meet my dad again!
 
 // (global_master.db_20230330)
 同じ騎空士として\n一緒に頑張ろうね！\n何か困ったことがあったら\nいつでも相談して！=Let's do our best as fellow skyfarers! Don't hesitate to ask if you ever need anything!
@@ -37,8 +38,8 @@
 誕生日おめでとう！　お祝いに\nパーティーしようよ！　それと何か\n欲しいものがあったらプレゼント\nしてあげるから言ってね！=Happy birthday! Let's throw a party! And if there's anything you want, I'll get it for you as a present!
 
 // --- room_unit_comments.description ---
-仲間のためなら\nきっと…どこまでも\n強くなれるよね=For the sake of my friends, I'm sure... I can grow stronger without end.
-プリンセスフォーム？\n私と同じような力を\n持ってる人がいるの？\n会ってみたいな～！=Princess Form? There are people with power like mine? I want to meet them!
+仲間のためなら\nきっと…どこまでも\n強くなれるよね=For the sake of my friends... I know I can grow endlessly stronger.
+プリンセスフォーム？\n私と同じような力を\n持ってる人がいるの？\n会ってみたいな～！=Princess Form? There's someone else with power like mine? I'd love to meet them~!
 
 // (global_master.db_20230330)
 私たちの騎空艇\nどんなデザインに\nしよう…？=What style of airship should we go with?
@@ -100,6 +101,6 @@
 竜巻の攻刃+=Tornado Blade+
 
 // --- skill_data.description ---
-自分の物理攻撃力を小アップし、ＴＰを特大回復する。=Slightly increases own Physical Attack and greatly restores own TP.
-目の前の敵１キャラに物理大ダメージを与える。自分以外の味方のＴＰを小回復させ、自分のＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。=Deals large physical damage to 1 enemy in front. Slightly restores the TP of all allies except self and moderately restores own TP. On the first activation, whenever an ally activates their UB, grants self 1 stack of CHAIN (max 5).
-目の前の敵１キャラに物理大ダメージを与える。自分以外の味方のＴＰを中回復させ、自分の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。=Deals large physical damage to 1 enemy in front. Moderately restores the TP of all allies except self, greatly increases own Physical Attack and Physical Critical, slightly increases own critical damage, and moderately restores own TP. On the first activation, whenever an ally activates their UB, grants self 1 stack of CHAIN (max 5).
+自分の物理攻撃力を小アップし、ＴＰを特大回復する。=Boosts own Physical Attack by a small amount and restores a massive amount of own TP.
+目の前の敵１キャラに物理大ダメージを与える。自分以外の味方のＴＰを小回復させ、自分のＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。=Deals large physical damage to 1 enemy directly ahead. Restores a small amount of TP to allies other than self and a medium amount of own TP. Upon first activation, enters a state where self gains 1 stack of [CHAIN] (max 5) whenever an ally activates a Union Burst.
+目の前の敵１キャラに物理大ダメージを与える。自分以外の味方のＴＰを中回復させ、自分の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。=Deals large physical damage to 1 enemy directly ahead. Restores a medium amount of TP to allies other than self, boosts own Physical Attack and Physical Critical by a large amount, boosts own Physical Critical Damage by a small amount, and restores a medium amount of own TP. Upon first activation, enters a state where self gains 1 stack of [CHAIN] (max 5) whenever an ally activates a Union Burst.

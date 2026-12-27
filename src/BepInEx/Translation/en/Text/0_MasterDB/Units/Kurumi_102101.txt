@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=102101 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 クルミ=Kurumi
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 クルミがお守りにしているベル。荘厳な見た目から奏でられる可愛らしい音色が、怯える心に勇気を与えてくれる。=The bell that Kurumi always carries as a protective charm. Though ornate in appearance, the delicate tones it produces have a reassuring familiarity that lends courage to its timid wielder.
 
 // --- unit_comments.description ---
-『小さな勇気、小さな一歩！\nみんなの希望の光…\n魔法少女べルルちゃん参上☆』="A little courage, one little step! A light of hope for everyone... Magical Girl Beruru is here☆"
-えへへ…\nお兄ちゃんのおかげで\nお芝居うまくなりました…！\nまた練習に付き合ってくださいね=Ehehe... Thanks to you, I'm getting better at acting...! Please practice with me again sometime.
-ひゃぁ！？　お、お兄ちゃん…！\n急に触っちゃ嫌ぁ…！\n…で、でも…嫌いって言ってる\nわけじゃないですからね…！=Eek!? O-Onii-chan...! Don't touch me all of a sudden...! ...B-but... it's not like I hate it, okay...!
-ステージの上ってこんなに\nキラキラしてるんですね…！\n私、もっとお芝居上手になって\nいろんな人を笑顔にしたいですぅ=The stage is so sparkly...! I want to get better at acting and make lots of people smile.
-私の夢はまだ始まったばかり…\nすごく怖いし、自信はないけど\nお兄ちゃんが応援してくれる…\nだから私、がんばりますぅ…！=My dream's only just begun... I'm really scared and not confident, but Onii-chan is cheering me on... So I'll do my best...
+『小さな勇気、小さな一歩！\nみんなの希望の光…\n魔法少女べルルちゃん参上☆』="A tiny bit of courage, one tiny step! Everyone's light of hope... Magical Girl Belluru-chan is here!☆"
+えへへ…\nお兄ちゃんのおかげで\nお芝居うまくなりました…！\nまた練習に付き合ってくださいね=Ehehe... Thanks to you, Onii-chan, my acting has gotten so much better...! Please practice with me again sometime!
+ひゃぁ！？　お、お兄ちゃん…！\n急に触っちゃ嫌ぁ…！\n…で、でも…嫌いって言ってる\nわけじゃないですからね…！=Hyaah?! O-Onii-chan...! Don't touch me all of a sudden, please...! ...B-But... that doesn't mean I hate it or anything...!
+ステージの上ってこんなに\nキラキラしてるんですね…！\n私、もっとお芝居上手になって\nいろんな人を笑顔にしたいですぅ=It's so sparkly up on stage...! I want to get even better at acting so I can bring smiles to lots of people!
+私の夢はまだ始まったばかり…\nすごく怖いし、自信はないけど\nお兄ちゃんが応援してくれる…\nだから私、がんばりますぅ…！=My dream has only just begun... I'm super scared and not confident at all, but you're cheering for me, Onii-chan... so I'll do my best...!
 
 // (global_master.db_20230330)
 お兄ちゃんのそばにいると\n何だかすごく落ち着きますぅ\nえへ、つい甘えちゃいました…=I feel a lot less nervous when I'm around you. *giggle* I give in to your kindness.
@@ -37,8 +38,8 @@
 お兄ちゃん、お誕生日…\nお、おめでとうございますっ！\nきょ、今日はその…\nい、一緒にお祝いしたいですぅ…=Happy b-birthday! Um, it... it'd be nice if we could celebrate together...
 
 // --- room_unit_comments.description ---
-お芝居の前に\nお兄ちゃんの顔を\n見ると、とっても\n落ち着きますぅ…♪=Seeing Onii-chan's face before I act makes me feel so calm...♪
-お兄ちゃんにもっと\n見てもらいたい…\nだから私…\n強くなりたいです…！=I want Onii-chan to watch me more... That's why... I want to get stronger...!
+お芝居の前に\nお兄ちゃんの顔を\n見ると、とっても\n落ち着きますぅ…♪=Seeing your face before a show makes me feel so much calmer, Onii-chan...♪
+お兄ちゃんにもっと\n見てもらいたい…\nだから私…\n強くなりたいです…！=I want you to look at me even more, Onii-chan... so I... want to get stronger...!
 
 // (global_master.db_20230330)
 はぅぅ…\n部屋のどこにいたら\nいいんだろう…=Ohh... I'm not sure where I should go.
@@ -96,21 +97,21 @@
 ブリリアントアクト+=Brilliant Resolve+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理大ダメージを与え、長時間スタンさせる。=Deals major physical damage to 1 enemy in front and stuns them for a long time.
-前方範囲内の敵に物理中ダメージを与え、スタンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。=Deals medium physical damage to enemies in front and stuns them. If the enemy in front has decreased Magic Defense, this skill always lands a critical hit.
-前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせ、長時間スタンさせる。味方全体の物理・魔法防御力を大アップし、継続ＨＰ回復状態を付与する。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。=Deals major physical damage to enemies in front, slightly decreases their Physical Defense, and stuns them for a long time. Greatly increases all allies' Physical Defense and Magic Defense and grants them continuous HP recovery. If the enemy in front has decreased Magic Defense, this skill always lands a critical hit.
-味方全体の物理・魔法防御力を中アップ、ＴＰを小回復させる。=Moderately increases all allies' Physical Defense and Magic Defense and slightly restores their TP.
-味方全体の物理・魔法防御力を中アップ、ＴＰを小回復させる。目の前の敵が魔法防御力ダウン状態の場合、さらに味方全体の物理攻撃力を特大アップさせ、物理無効バリアと魔法無効バリアを展開し、ＴＰを小回復させる。=Moderately increases all allies' Physical Defense and Magic Defense and slightly restores their TP. If the enemy in front has decreased Magic Defense, also greatly increases all allies' Physical Attack, grants them physical and magic null barriers, and slightly restores their TP.
-バトル開始時に自分の最大ＨＰを大アップ、魔法防御力を小アップする。=At the start of battle, greatly increases own Max HP and slightly increases own Magic Defense.
+目の前の敵１キャラに物理大ダメージを与え、長時間スタンさせる。=Deals large physical damage to 1 enemy directly ahead and inflicts Stun for a long time.
+前方範囲内の敵に物理中ダメージを与え、スタンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。=Deals medium physical damage to enemies in a forward range and inflicts Stun. If the enemy directly ahead has its Magic Defense lowered, this skill is guaranteed to critically hit.
+前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせ、長時間スタンさせる。味方全体の物理・魔法防御力を大アップし、継続ＨＰ回復状態を付与する。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。=Deals large physical damage to enemies in a forward range, lowers their Physical Defense by a small amount, and inflicts Stun for a long time. Boosts Physical and Magic Defense of all allies by a large amount and grants continuous HP recovery. If the enemy directly ahead has its Magic Defense lowered, this skill is guaranteed to critically hit.
+味方全体の物理・魔法防御力を中アップ、ＴＰを小回復させる。=Boosts Physical and Magic Defense of all allies by a medium amount and restores a small amount of TP.
+味方全体の物理・魔法防御力を中アップ、ＴＰを小回復させる。目の前の敵が魔法防御力ダウン状態の場合、さらに味方全体の物理攻撃力を特大アップさせ、物理無効バリアと魔法無効バリアを展開し、ＴＰを小回復させる。=Boosts Physical and Magic Defense of all allies by a medium amount and restores a small amount of TP. If the enemy directly ahead has its Magic Defense lowered, additionally boosts Physical Attack of all allies by a massive amount, deploys a physical nullifying barrier and a magic nullifying barrier, and restores a small amount of TP.
+バトル開始時に自分の最大ＨＰを大アップ、魔法防御力を小アップする。=Boosts own max HP by a large amount and Magic Defense by a small amount at the start of battle.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_3fc21f270deb:61e6d5b2a7bd0ea9
-r:"^味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 1.375s.\n► Increases all allies' P.DEF by $1 (12s, 200 range)\n► Increases all allies' M.DEF by $2 (12s, 200 range)
+r:"^味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ$"=Cast time: 1.375s.\n► Boost P.DEF of all allies by $1 (12s)\n► Boost M.DEF of all allies by $2 (12s)
 // mimi:sk=sk_1925c47fe292:47989307ce3a2347
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする味方全体の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=► Deals $1 P.DMG to enemies in range (400 range)\n► Decreases P.DEF of enemies in range by $2 (18s, 400 range)\n► Incapacitates enemies in range (5.5s, 400 range)\n► Increases all allies' P.DEF and M.DEF by $3 (18s)\n► Restores $4 HP each second (18.5s)
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする味方全体の物理・魔法防御力を(\d+)アップ毎秒ＨＰを(\d+)回復する$"=► Deal $1 P.DMG to enemies in range (400 range)\n► Lower P.DEF of enemies in range by $2 (18s, 400 range)\n► Stun enemies in range for a set time (5.5s, 400 range)\n► Boost P.DEF and M.DEF of all allies by $3 (18s)\n► Restore $4 HP per second (18.5s)
 // mimi:sk=sk_58a15bbbd976:df97c733a30d34eb
-r:"^味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＴＰを50回復$"=Cast time: 1.375s.\n► Increases all allies' P.DEF by $1 (12s)\n► Increases all allies' M.DEF by $2 (12s)\n► Restores 50 TP to all allies
+r:"^味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＴＰを50回復$"=Cast time: 1.375s.\n► Boost P.DEF of all allies by $1 (12s)\n► Boost M.DEF of all allies by $2 (12s)\n► Restore 50 TP to all allies
 // mimi:sk=sk_c88f59aba904:166c7713d0198f07
-r:"^味方全体の物理・魔法防御力を(\d+)アップ味方全体のＴＰを50回復目の前の敵が魔法防御力ダウン状態の場合、以下の効果が発動する味方全体の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する(\d+)ダメージ分の魔法無効バリアを展開する味方全体のＴＰを75回復$"=Cast time: 1.375s.\n► Increases all allies' P.DEF and M.DEF by $1 (18s)\n► Restores 50 TP to all allies\n\nIf the enemy in front has decreased M.DEF:\n► Increases all allies' P.ATK by $2 (180s)\n► Grants a physical null barrier that absorbs $3 damage (18s)\n► Grants a magic null barrier that absorbs $4 damage (18s)\n► Restores 75 TP to all allies
+r:"^味方全体の物理・魔法防御力を(\d+)アップ味方全体のＴＰを50回復目の前の敵が魔法防御力ダウン状態の場合、以下の効果が発動する味方全体の物理攻撃力を(\d+)アップ(\d+)ダメージ分の物理無効バリアを展開する(\d+)ダメージ分の魔法無効バリアを展開する味方全体のＴＰを75回復$"=Cast time: 1.375s.\n► Boost P.DEF and M.DEF of all allies by $1 (18s)\n► Restore 50 TP to all allies\n\nIf the enemy directly ahead has its M.DEF lowered:\n► Boost P.ATK of all allies by $2 (180s)\n► Deploy a physical nullifying barrier for $3 DMG (18s)\n► Deploy a magic nullifying barrier for $4 DMG (18s)\n► Restore 75 TP to all allies
 // mimi:sk=sk_957883f81715:176989fc3be99839
-r:"^自分の最大ＨＰを(\d+)アップさせる自分の魔法防御力を(\d+)アップ$"=► Increases own Max HP by $1\n► Increases own M.DEF by $2
+r:"^自分の最大ＨＰを(\d+)アップさせる自分の魔法防御力を(\d+)アップ$"=► Boost own Max HP by $1\n► Boost own M.DEF by $2

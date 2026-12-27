@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=100501 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 マツリ=Matsuri
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 マツリが大切にしている、騎士団から贈られた勲章。輝くメダルを見る度マツリの正義の心は強くなり、いかなる悪にも立ち向かう。=A medal that Matsuri was awarded by Nightmare. Just gazing at its glistening surface fills her heart with the flames of justice, stoking her resolve to strike down evil.
 
 // --- unit_comments.description ---
-自分たちは正義のヒーローッス！\n種族なんて関係ない…\nみんなを守るために戦う！\n騎士団は、変わったんスよ！=We're heroes of justice! Race doesn't matter... We fight to protect everyone! The Order's changed!
-あんたも困ったことがあったら\n遠慮なく自分たちに相談するッス\nいつだって、力になるッスよ\nそれが、ヒーローッスから♪=If you're ever in trouble, don't hesitate to talk to us! We'll always help you out. That's what heroes do♪
-みんなで力を合わせて\n大切なものを守る…\n一人だけじゃ難しいことも\n仲間がいたらなんとかなるッス！=We join forces to protect what matters... Things that are hard to do alone become possible with friends!
-なんの遠慮もなく、自分が\nこうしてお仕事できるのは\nあんたのおかげッス\nこれからも、ずっと一緒ッス！=I can work without holding back like this thanks to you. Let's stay together forever!
-自分の活躍、見ててほしいッス\nいろんな人のお世話になったッス\nけど、一番辛いとき、あんたは\nそばにいてくれた人ッスから…♪=I want you to watch me shine. Lots of people helped me, but when things were toughest, you were the one who stayed by my side...♪
+自分たちは正義のヒーローッス！\n種族なんて関係ない…\nみんなを守るために戦う！\n騎士団は、変わったんスよ！=We're heroes of justice! Race doesn't matter at all... We fight to protect everyone! The knights have changed!
+あんたも困ったことがあったら\n遠慮なく自分たちに相談するッス\nいつだって、力になるッスよ\nそれが、ヒーローッスから♪=If you ever run into trouble, don't hesitate to come to us! We'll always lend you a hand—that's what heroes do!♪
+みんなで力を合わせて\n大切なものを守る…\n一人だけじゃ難しいことも\n仲間がいたらなんとかなるッス！=Everyone joining forces to protect what's precious... Even things that are tough alone can work out when you've got friends!
+なんの遠慮もなく、自分が\nこうしてお仕事できるのは\nあんたのおかげッス\nこれからも、ずっと一緒ッス！=It's all thanks to you that I can do my job without holding back! Let's stay together from here on out too!
+自分の活躍、見ててほしいッス\nいろんな人のお世話になったッス\nけど、一番辛いとき、あんたは\nそばにいてくれた人ッスから…♪=I want you to watch me in action! Plenty of people have helped me out, sure, but when things were hardest, you were the one right by my side...♪
 
 // (global_master.db_20230330)
 あんたが困ったときは、是非とも\n自分を呼んでほしいッス！\n見習いでも、\n心はヒーローッスから！=If you're ever in trouble, you can always call on me! I may only be an apprentice knight, but I'm a hero at heart!
@@ -37,8 +38,8 @@
 ハッピーバースデー♪\nいつもお世話になってるアンタに\nトラタイガーのカップケーキッス！\n自分、手作りに挑戦したッスよ=Happy birthday! I brought a special Tora Tiger cupcake just for you! I even baked it myself...
 
 // --- room_unit_comments.description ---
-成長した自分に\nあわせて、もっと\nかっこいいポーズを\n研究するッス！=I'll study even cooler poses to match how much I've grown!
-これからも一緒に\n最高のヒーローを\n目指していくッスよ♪=Let's keep aiming to be the greatest heroes together♪
+成長した自分に\nあわせて、もっと\nかっこいいポーズを\n研究するッス！=Now that I've grown stronger, I'm gonna research even cooler poses to match!
+これからも一緒に\n最高のヒーローを\n目指していくッスよ♪=Let's keep aiming to become the greatest heroes together, okay?♪
 
 // (global_master.db_20230330)
 正義の刃で\n悪を挫く！\n…キマったッス♪=The blade of justice strikes down evil! ...Yeah! Nailed it!
@@ -76,14 +77,14 @@
 ヒーローの心得+=Hero's Code+
 
 // --- skill_data.description ---
-前から３番目の敵の目の前に飛び込み、その敵を中心とした範囲内の敵に物理大ダメージを与える。=Leaps in front of the third enemy from the front and deals major physical damage to enemies in an area around that enemy.
-自分を中心とした範囲内の敵に物理小ダメージを与え、スタンさせる。=Deals minor physical damage to enemies in an area around self and stuns them.
-自分を中心とした範囲内の敵に物理小ダメージを与える。=Deals minor physical damage to enemies in an area around self.
-前から３番目の敵の目の前に飛び込み、その敵を中心とした範囲内の敵に物理大ダメージを与える。自分に物理/魔法無効バリアを展開する。自分のＨＰが低いほど、ダメージとバリアの無効ダメージ量が増加する。=Leaps in front of the third enemy from the front and deals major physical damage to enemies in an area around that enemy. Grants self a physical/magic null barrier. The lower own HP is, the more damage dealt and the more damage the barrier nullifies.
-自分を中心とした範囲内の敵に物理小ダメージを与え、スタンさせる。自分の物理・魔法防御力を特大アップする。=Deals minor physical damage to enemies in an area around self and stuns them. Greatly increases own Physical Defense and Magic Defense.
+前から３番目の敵の目の前に飛び込み、その敵を中心とした範囲内の敵に物理大ダメージを与える。=Leaps right in front of the third enemy from the front and deals large physical damage to enemies in an area around that enemy.
+自分を中心とした範囲内の敵に物理小ダメージを与え、スタンさせる。=Deals small physical damage to enemies in an area around self and inflicts Stun.
+自分を中心とした範囲内の敵に物理小ダメージを与える。=Deals small physical damage to enemies in an area around self.
+前から３番目の敵の目の前に飛び込み、その敵を中心とした範囲内の敵に物理大ダメージを与える。自分に物理/魔法無効バリアを展開する。自分のＨＰが低いほど、ダメージとバリアの無効ダメージ量が増加する。=Leaps right in front of the third enemy from the front and deals large physical damage to enemies in an area around that enemy. Deploys a physical/magic nullifying barrier on self. The lower own HP is, the higher the damage and the barrier's nullified damage become.
+自分を中心とした範囲内の敵に物理小ダメージを与え、スタンさせる。自分の物理・魔法防御力を特大アップする。=Deals small physical damage to enemies in an area around self and inflicts Stun. Boosts own Physical and Magic Defense by a massive amount.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_e5bcbcf8435f:a29564539847b5ec
-r:"^範囲内の敵に(\d+)の物理ダメージ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Deals $1 P.DMG to enemies in range (450 range)\n► Grants a physical/magic null barrier that absorbs $2 damage (18s)
+r:"^範囲内の敵に(\d+)の物理ダメージ(\d+)ダメージ分の物理魔法無効バリアを展開する$"=► Deal $1 P.DMG to enemies in range (450 range)\n► Deploy a physical/magic nullifying barrier for $2 DMG (18s)
 // mimi:sk=sk_593236980c6a:5813fa46abd05582
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=Cast time: 0.76s.\n► Deals $1 P.DMG to enemies in range (300 range)\n► Incapacitates enemies in range (2s, 300 range)\n► Increases own P.DEF by $2 (12s)\n► Increases own M.DEF by $3 (12s)
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=Cast time: 0.76s.\n► Deal $1 P.DMG to enemies in range (300 range)\n► Stun enemies in range for a set time (2s, 300 range)\n► Boost own P.DEF by $2 (12s)\n► Boost own M.DEF by $3 (12s)

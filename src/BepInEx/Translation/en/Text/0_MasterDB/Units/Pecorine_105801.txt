@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=105801 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ペコリーヌ=Pecorine
 
 // --- unit_data.comment ---
@@ -14,8 +15,6 @@
 プリンセスソード=Princess Sword
 
 // --- unique_equipment_data.description ---
-ペコリーヌが使う『王家の装備』の一部。多くの闘いを共にした結果、ペコリーヌの身体の一部と言える程馴染んでおり、絶大な力を与える。=Part of the Royal Equipment used by Pecorine. After fighting many battles together, it has become so familiar that it feels like part of Pecorine's body, granting immense power.
-
 // (global_master.db_20230330)
 ペコリーヌが使う『王家の装備』の真なる姿。もともと強力だったが、眠っていた力が解放されたことで、更なる強さを与えてくれる。=The true form of Pecorine's Royal Equipment. Though its abilities have always been potent, this newly unleashed power allows her to tap into a deeper strength.
 
@@ -102,23 +101,23 @@
 プリンセスフォース+=Princess Power+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理大ダメージを与え、自分の物理・魔法防御力を大アップする。=Deals large physical damage to 1 enemy in front and greatly increases own Physical and Magic Defense.
-自分の魔法防御力を中アップし、ＨＰを中回復する。=Moderately increases own Magic Defense and moderately restores own HP.
-目の前の敵１キャラのバリアを解除し、物理特大ダメージを与え、物理防御力を小ダウンさせ、その敵の最大ＨＰに応じて最大200万の物理割合ダメージを与える。自分の物理・魔法防御力を特大アップ、物理攻撃力を大アップ、ＨＰを小回復する。自分のＨＰが高いほど、物理攻撃力のアップ量が最大２倍まで増加する。=Removes the barrier from 1 enemy in front, deals massive physical damage, slightly reduces their Physical Defense, and deals physical damage to them based on their max HP (up to 2,000,000). Massively increases own Physical and Magic Defense, greatly increases own Physical Attack, and slightly restores own HP. The higher her HP, the greater the increase to her Physical Attack, up to 2 times.
-自分の魔法防御力を中アップ、ＨＰを大回復し、物理/魔法吸収バリアを展開する。=Moderately increases own Magic Defense, greatly restores own HP, and creates a physical/magic damage absorbing barrier.
-自分の物理攻撃力を大アップし、目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせ、その敵の最大ＨＰに応じて最大200万の物理割合ダメージを与える。自分に継続ＨＰ回復状態を付与する。=Greatly increases own Physical Attack, deals large physical damage to 1 enemy in front, slightly reduces their Physical Defense, and deals physical damage to them based on their max HP (up to 2,000,000). Grants self a continuous HP recovery effect.
-自分の物理攻撃力を大アップ、物理・魔法防御力を中アップ、ＨＰを大回復し、物理/魔法吸収バリアを展開し、ＴＰを大回復する。=Greatly increases own Physical Attack, moderately increases own Physical and Magic Defense, greatly restores own HP, creates a physical/magic damage absorbing barrier, and greatly restores own TP.
+目の前の敵１キャラに物理大ダメージを与え、自分の物理・魔法防御力を大アップする。=Deals large physical damage to 1 enemy directly ahead and boosts own Physical and Magic Defense by a large amount.
+自分の魔法防御力を中アップし、ＨＰを中回復する。=Boosts own Magic Defense by a medium amount and restores a medium amount of own HP.
+目の前の敵１キャラのバリアを解除し、物理特大ダメージを与え、物理防御力を小ダウンさせ、その敵の最大ＨＰに応じて最大200万の物理割合ダメージを与える。自分の物理・魔法防御力を特大アップ、物理攻撃力を大アップ、ＨＰを小回復する。自分のＨＰが高いほど、物理攻撃力のアップ量が最大２倍まで増加する。=Removes barriers from 1 enemy directly ahead, deals massive physical damage, lowers its Physical Defense by a small amount, and deals proportional physical damage based on its max HP up to 2,000,000. Boosts own Physical and Magic Defense by a massive amount, boosts own Physical Attack by a large amount, and restores a small amount of own HP. The higher own HP is, the more the Physical Attack boost increases, up to 2 times.
+自分の魔法防御力を中アップ、ＨＰを大回復し、物理/魔法吸収バリアを展開する。=Boosts own Magic Defense by a medium amount, restores a large amount of own HP, and deploys a physical/magic absorption barrier.
+自分の物理攻撃力を大アップし、目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせ、その敵の最大ＨＰに応じて最大200万の物理割合ダメージを与える。自分に継続ＨＰ回復状態を付与する。=Boosts own Physical Attack by a large amount, deals large physical damage to 1 enemy directly ahead, lowers its Physical Defense by a small amount, and deals proportional physical damage based on its max HP up to 2,000,000. Grants continuous HP recovery to self.
+自分の物理攻撃力を大アップ、物理・魔法防御力を中アップ、ＨＰを大回復し、物理/魔法吸収バリアを展開し、ＴＰを大回復する。=Boosts own Physical Attack by a large amount, boosts own Physical and Magic Defense by a medium amount, restores a large amount of own HP, deploys a physical/magic absorption barrier, and restores a large amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_76d7098e4cc3:7035a5de317757d1
-r:"^敵単体に(\d+)の物理ダメージ自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=► Deals $1 P.DMG to 1 enemy.\n► Raises own P.DEF by $2 (18s).\n► Raises own M.DEF by $3 (18s).
+r:"^敵単体に(\d+)の物理ダメージ自分の物理防御力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=► Deal $1 P.DMG to 1 enemy\n► Boost own P.DEF by $2 (18s)\n► Boost own M.DEF by $3 (18s)
 // mimi:sk=sk_a6d9958e0ca7:fefad99b6d70e12c
-r:"^自分の魔法防御力を(\d+)アップ自分のＨＰを(\d+)回復$"=Cast time: 0.21s.\n► Raises own M.DEF by $1 (12s).\n► Restores own HP by $2.
+r:"^自分の魔法防御力を(\d+)アップ自分のＨＰを(\d+)回復$"=Cast time: 0.21s.\n► Boost own M.DEF by $1 (12s)\n► Restore $2 own HP
 // mimi:sk=sk_3a4b657cc796:5d0d5b4fbfafdbbd
-r:"^敵単体のバリアを解除する敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に最大200万の物理割合ダメージを与える自分の物理攻撃力を(\d+)アップ自分の物理・魔法防御力を(\d+)アップ自分のＨＰを(\d+)回復$"=► Removes the barrier from 1 enemy.\n► Deals $1 P.DMG to that enemy.\n► Lowers that enemy's P.DEF by $2 (18s).\n► Deals up to 2,000,000 physical percentage damage to that enemy.\n► Raises own P.ATK by $3 (18s).\n► Raises own P.DEF and M.DEF by $4 (18s).\n► Restores own HP by $5.
+r:"^敵単体のバリアを解除する敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に最大200万の物理割合ダメージを与える自分の物理攻撃力を(\d+)アップ自分の物理・魔法防御力を(\d+)アップ自分のＨＰを(\d+)回復$"=► Remove barriers from 1 enemy\n► Deal $1 P.DMG to 1 enemy\n► Lower P.DEF of 1 enemy by $2 (18s)\n► Deal up to 2,000,000 proportional P.DMG to 1 enemy\n► Boost own P.ATK by $3 (18s)\n► Boost own P.DEF and M.DEF by $4 (18s)\n► Restore $5 own HP
 // mimi:sk=sk_4cf77544a490:8cdbe584e8b5c98c
-r:"^自分の魔法防御力を(\d+)アップ自分のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=Cast time: 0.21s.\n► Raises own M.DEF by $1 (12s).\n► Restores own HP by $2.\n► Deploys a physical and magic absorption barrier that absorbs $3 damage (8s).
+r:"^自分の魔法防御力を(\d+)アップ自分のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=Cast time: 0.21s.\n► Boost own M.DEF by $1 (12s)\n► Restore $2 own HP\n► Deploy a physical/magic absorbing barrier for $3 DMG (8s)
 // mimi:sk=sk_1cb50e26aedc:73ddbd151980f517
-r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に最大200万の物理割合ダメージを与える毎秒ＨＰを(\d+)回復する$"=Cast time: 1.21s.\n► Raises own P.ATK by $1 (12s).\n► Deals $2 P.DMG to 1 enemy.\n► Lowers that enemy's P.DEF by $3 (12s).\n► Deals up to 2,000,000 physical percentage damage to that enemy.\n► Restores own HP by $4 every second (12.5s).
+r:"^自分の物理攻撃力を(\d+)アップ敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン敵単体に最大200万の物理割合ダメージを与える毎秒ＨＰを(\d+)回復する$"=Cast time: 1.21s.\n► Boost own P.ATK by $1 (12s)\n► Deal $2 P.DMG to 1 enemy\n► Lower P.DEF of 1 enemy by $3 (12s)\n► Deal up to 2,000,000 proportional P.DMG to 1 enemy\n► Restore $4 HP per second (12.5s)
 // mimi:sk=sk_a4381602ba66:ab93ce1d10c3d5cc
-r:"^自分の物理攻撃力を(\d+)アップ自分の物理・魔法防御力を(\d+)アップ自分のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法吸収バリアを展開する自分のＴＰを500回復$"=Cast time: 0.21s.\n► Raises own P.ATK by $1 (18s).\n► Raises own P.DEF and M.DEF by $2 (18s).\n► Restores own HP by $3.\n► Deploys a physical and magic absorption barrier that absorbs $4 damage (8s).\n► Restores 500 own TP.
+r:"^自分の物理攻撃力を(\d+)アップ自分の物理・魔法防御力を(\d+)アップ自分のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法吸収バリアを展開する自分のＴＰを500回復$"=Cast time: 0.21s.\n► Boost own P.ATK by $1 (18s)\n► Boost own P.DEF and M.DEF by $2 (18s)\n► Restore $3 own HP\n► Deploy a physical/magic absorbing barrier for $4 DMG (8s)\n► Restore 500 own TP

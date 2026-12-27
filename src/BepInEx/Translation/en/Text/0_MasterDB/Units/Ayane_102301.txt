@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=102301 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 アヤネ=Ayane
 
 // --- unit_data.comment ---
@@ -16,10 +17,11 @@
 言わずと知れたアヤネの相棒がパワーアップした姿。大いなる力を得たぷうきちの攻撃は敵の意識を長時間奪うことができる。=Ayane's trusty partner, now more powerful than ever before. The mighty strength he wields knocks Ayane's enemies senseless for extended periods of time.
 
 // --- unit_comments.description ---
-見て見てお兄ちゃん、\nぷうきちがいっぱい！\nえへへ、み～んな私の、\n新しい家族だよ♪=Look, Onii-chan, there's lots of Puukichi! Ehehe, they're all my new family♪
-新しい家族だ～♪\nよ～し、私がお姉ちゃんとして、\nみんなの場所を\n作ってあげるからね=I have a new family♪ All right, as the big sister, I'll make a place for everyone!
-こうやってお兄ちゃんと一緒に\n居ると、本当の兄妹みたいだね\nえへへ♪　今日は妹として、\n思いっきり甘えちゃおうかな♪=When I'm with Onii-chan like this, it feels like we're real siblings. Ehehe♪ Today, I'll really lean on you as your little sister♪
-この子たちは私とお兄ちゃん\nにとって家族…それって…\n『子どもみたいなもんだな』\nち、ちち、違うからぁ！=These kids are family to Onii-chan and me... So that means... "They're like our kids." N-no, that's not what I meant!
+見て見てお兄ちゃん、\nぷうきちがいっぱい！\nえへへ、み～んな私の、\n新しい家族だよ♪=Look, look, Onii-chan—so many Puukichis! Ehehe, they're all part of my brand-new family♪
+新しい家族だ～♪\nよ～し、私がお姉ちゃんとして、\nみんなの場所を\n作ってあげるからね=A brand-new family~♪ All right, as their Onee-chan, I'll make a cozy spot for every single one of them!
+こうやってお兄ちゃんと一緒に\n居ると、本当の兄妹みたいだね\nえへへ♪　今日は妹として、\n思いっきり甘えちゃおうかな♪=Being together like this really makes us feel like real brother and sister, Onii-chan. Ehehe♪ Maybe I'll let myself get super spoiled as your little sister today♪
+この子たちは私とお兄ちゃん\nにとって家族…それって…\n『子どもみたいなもんだな』\nち、ちち、違うからぁ！=These little guys are family to both me and Onii-chan... wait, that's like... "Kind of like our kids, huh." N-N-No, that's NOT what I meant!
+『お、俺の家族がこんなに！？』\n大家族のお兄ちゃんとして、\n頑張らないとね、ぷうきち♪="W-Wait, my family's this big?!" You've gotta do your best as the Onii-chan of a huge family, Puukichi♪
 
 // (global_master.db_20230330)
 ぷうきちは私の大切な\nお友達なんだよ\nお兄ちゃんも、ぷうきちと\n仲良くしてね！=Puukichi's my dearest friend, so try to get along with him!
@@ -36,8 +38,8 @@
 お兄ちゃん、お誕生日おめでと♪\nぷうきちからも\nプレゼントがあるみたいだよ！\nいっぱいもらえて、いいな～！=Happy birthday! ♪ You're getting a present from both me and Puukichi! Must be nice to get so many!
 
 // --- room_unit_comments.description ---
-サンドイッチも\n作ったし、\nお兄ちゃんのお出迎え\n準備は完璧だね♪=I made sandwiches, and I'm all set to welcome Onii-chan home♪
-えへへ、お兄ちゃんと\nぷうきちが居てくれる\nだけで、なんだか\nうれしくなっちゃう♪=Ehehe, just having Onii-chan and Puukichi here makes me so happy♪
+サンドイッチも\n作ったし、\nお兄ちゃんのお出迎え\n準備は完璧だね♪=I've made sandwiches and everything—I'm totally ready to welcome Onii-chan home♪
+えへへ、お兄ちゃんと\nぷうきちが居てくれる\nだけで、なんだか\nうれしくなっちゃう♪=Ehehe, just having Onii-chan and Puukichi here with me makes me feel all warm and happy inside♪
 
 // (global_master.db_20230330)
 じゃんけんぽん！\nあっち向いてほい！\nあ～ん、負けたぁ\n　『勝ったぜ！』=Rock, paper, scissors! Now look... there! Aww, I lost! "I win!"
@@ -65,7 +67,7 @@
 
 // --- skill_data.name ---
 ぷうきちサイクロンアーチ=Puukichi Cyclone Arch
-ぷうきちブレイク++=Puukichi Break++
+ぷうきちブレイク++=Puukichi Pummel++
 
 // (global_master.db_20230330)
 ぷうきちフルスイング=Puukichi Fullswing
@@ -76,16 +78,16 @@
 プリティスラッガー+=Pretty Pulverizer+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理大ダメージを与え、大きく吹き飛ばし、スタンさせる。=Deals major physical damage to 1 enemy in front, knocks them far back, and stuns them.
-自分を中心とした範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。=Deals major physical damage to enemies in an area around self and slightly decreases their Physical Defense. If the enemy in front has decreased Magic Defense, this skill always lands a critical hit.
-前方範囲内の敵に物理特大ダメージを与え、物理防御力を小ダウンさせ、大きく吹き飛ばし、スタンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。=Deals massive physical damage to enemies in front, slightly decreases their Physical Defense, knocks them far back, and stuns them. If the enemy in front has decreased Magic Defense, this skill always lands a critical hit.
-前方範囲内の敵に物理中ダメージを与え、スタンさせる。目の前の敵１キャラに物理小ダメージを与え、行動速度を小ダウンさせる。=Deals medium physical damage to enemies in front and stuns them. Deals minor physical damage to 1 enemy in front and slightly decreases their action speed.
-自分の物理攻撃力を大アップし、前方範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせ、スタンさせる。さらに追加で前方範囲内の敵に物理中ダメージを与え、行動速度を小ダウンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルし、自分のＴＰを大回復する。=Greatly increases own Physical Attack, deals medium physical damage to enemies in front, slightly decreases their Physical Defense, and stuns them. Also deals medium physical damage to enemies in front and slightly decreases their action speed. If the enemy in front has decreased Magic Defense, this skill always lands a critical hit and greatly restores own TP.
+目の前の敵１キャラに物理大ダメージを与え、大きく吹き飛ばし、スタンさせる。=Deals large physical damage to 1 enemy directly ahead, knocks it back a large distance, and inflicts Stun.
+自分を中心とした範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。=Deals large physical damage to enemies in an area around self and lowers their Physical Defense by a small amount. If the enemy directly ahead has its Magic Defense lowered, this skill is guaranteed to critically hit.
+前方範囲内の敵に物理特大ダメージを与え、物理防御力を小ダウンさせ、大きく吹き飛ばし、スタンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。=Deals massive physical damage to enemies in a forward range, lowers their Physical Defense by a small amount, knocks them back a large distance, and inflicts Stun. If the enemy directly ahead has its Magic Defense lowered, this skill is guaranteed to critically hit.
+前方範囲内の敵に物理中ダメージを与え、スタンさせる。目の前の敵１キャラに物理小ダメージを与え、行動速度を小ダウンさせる。=Deals medium physical damage to enemies in a forward range and inflicts Stun. Deals small physical damage to 1 enemy directly ahead and lowers its Action Speed by a small amount.
+自分の物理攻撃力を大アップし、前方範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせ、スタンさせる。さらに追加で前方範囲内の敵に物理中ダメージを与え、行動速度を小ダウンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルし、自分のＴＰを大回復する。=Boosts own Physical Attack by a large amount, deals medium physical damage to enemies in a forward range, lowers their Physical Defense by a small amount, and inflicts Stun. Additionally deals medium physical damage to enemies in a forward range and lowers their Action Speed by a small amount. If the enemy directly ahead has its Magic Defense lowered, this skill is guaranteed to critically hit and restores a large amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_2125318ea0fb:e8c0bd75c6bf1816
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする$"=► Deals $1 P.DMG to enemies in range (400 range)\n► Decreases P.DEF of enemies in range by $2 (18s, 400 range)\n► Incapacitates enemies in range (3s, 400 range)
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする$"=► Deal $1 P.DMG to enemies in range (400 range)\n► Lower P.DEF of enemies in range by $2 (18s, 400 range)\n► Stun enemies in range for a set time (3s, 400 range)
 // mimi:sk=sk_f1bfdea4cb65:9f869124f9e13a4d
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする目の前の敵に(\d+)の物理ダメージ敵単体の行動速度20％ダウン$"=Cast time: 1.125s.\n► Deals $1 P.DMG to enemies in range (325 range)\n► Incapacitates enemies in range (2.5s, 325 range)\n► Deals $2 P.DMG to 1 enemy in front\n► Decreases 1 enemy's action speed by 20% (10.5s)
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を一定時間行動不能にする目の前の敵に(\d+)の物理ダメージ敵単体の行動速度20％ダウン$"=Cast time: 1.125s.\n► Deal $1 P.DMG to enemies in range (325 range)\n► Stun enemies in range for a set time (2.5s, 325 range)\n► Deal $2 P.DMG to 1 enemy directly ahead\n► Lower Action Speed of 1 enemy by 20% (10.5s)
 // mimi:sk=sk_b3e367d5d81e:d056fff6d00bfee5
-r:"^自分の物理攻撃力を(\d+)アップ範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする範囲内の敵に(\d+)の物理ダメージ範囲内の敵の行動速度20％ダウン目の前の敵が魔法防御力ダウン状態の場合、自分のＴＰを500回復$"=Cast time: 1.125s.\n► Increases own P.ATK by $1 (180s)\n► Deals $2 P.DMG to enemies in range (400 range)\n► Decreases P.DEF of enemies in range by $3 (18s, 400 range)\n► Incapacitates enemies in range (2.5s, 400 range)\n► Deals $4 P.DMG to enemies in range (400 range)\n► Decreases action speed of enemies in range by 20% (10.5s, 400 range)\n► If the enemy in front has decreased M.DEF, restores 500 TP to self
+r:"^自分の物理攻撃力を(\d+)アップ範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵を一定時間行動不能にする範囲内の敵に(\d+)の物理ダメージ範囲内の敵の行動速度20％ダウン目の前の敵が魔法防御力ダウン状態の場合、自分のＴＰを500回復$"=Cast time: 1.125s.\n► Boost own P.ATK by $1 (180s)\n► Deal $2 P.DMG to enemies in range (400 range)\n► Lower P.DEF of enemies in range by $3 (18s, 400 range)\n► Stun enemies in range for a set time (2.5s, 400 range)\n► Deal $4 P.DMG to enemies in range (400 range)\n► Lower Action Speed of enemies in range by 20% (10.5s, 400 range)\n► If the enemy directly ahead has its M.DEF lowered, restore 500 own TP

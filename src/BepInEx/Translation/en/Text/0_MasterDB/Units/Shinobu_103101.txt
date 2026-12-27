@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=103101 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 シノブ=Shinobu
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 蒼き霊力の炎をまとった、シノブ愛用の霊衣。霊の依代となる特殊な糸で紡がれ、霊たちの協力を得ることができる。=Shinobu's professional garb, wreathed in blue spectral flames. Woven from special threads that channel spiritual energy, it calls upon departed souls to aid her.
 
 // --- unit_comments.description ---
-あなたがそばにいれば\n何も恐れるものはありません\n降りかかる不安や恐怖は\n私が全て刈りとります=With you by my side, there is nothing to fear. I'll cut down every worry and fear that comes our way.
-たとえ誰からも恐れられようとも\nあなたを守るためなら\n私はためらうことなく\nこの刃を振るいます=Even if everyone fears me, I'll wield this blade without hesitation to protect you.
-キレイな鬼火…\n妖しくもはかなげで\nそして私たちの行く末を照らす\n希望の灯火なんです=Beautiful will-o'-the-wisps... mysterious and fleeting, they're lights of hope that show us where our future lies.
-よければ力をお貸しください\nあなたとは共に助け合い\n守り合う仲でいたいですから=If you don't mind, please lend me your strength. I want us to help and protect each other.
-あなたのそばにいると\n胸が高鳴ってしまいます…\nこれは魂の共鳴？\nあるいはもっと別の…=When I'm by your side, my heart starts racing... Is this our souls resonating? Or perhaps something else...
+あなたがそばにいれば\n何も恐れるものはありません\n降りかかる不安や恐怖は\n私が全て刈りとります=As long as you are by my side, there is nothing to fear. I will reap away every ounce of anxiety and terror that comes our way.
+たとえ誰からも恐れられようとも\nあなたを守るためなら\n私はためらうことなく\nこの刃を振るいます=Even if the whole world fears me, to protect you, I will swing this blade without a moment's hesitation.
+キレイな鬼火…\n妖しくもはかなげで\nそして私たちの行く末を照らす\n希望の灯火なんです=Such lovely will-o'-the-wisps... Eerie yet fleeting—they are the lanterns of hope lighting the path ahead of us.
+よければ力をお貸しください\nあなたとは共に助け合い\n守り合う仲でいたいですから=If you don't mind, please lend me your strength. I want us to be partners who help and protect one another.
+あなたのそばにいると\n胸が高鳴ってしまいます…\nこれは魂の共鳴？\nあるいはもっと別の…=Being beside you makes my heart race... Is this a resonance of souls? Or perhaps something else...?
 
 // (global_master.db_20230330)
 今日の運勢は最悪です\nえっと、気にしないでください\nちなみに…私の占いは、\nよく当たります=Your fortune today is the worst possible. I'm rarely wrong, but, err, don't worry about it.
@@ -37,8 +38,8 @@
 お誕生日おめでとうございます\n今日は、とてもいい運勢ですよ\n金運とか健康運とか…\nその…れ、恋愛運とか…=A very happy birthday to you. I see good things in your fortune today. Portents of good health, and windfalls, and... r-romance...
 
 // --- room_unit_comments.description ---
-あの人との\n最良の未来のために\n占いも霊能力ももっと\n精進しなきゃ=For the best future with him, I need to keep honing my fortune-telling and spiritual powers.
-あなたともっと深く\nつながりたいです\n絆も、そして魂までも=I want to be more deeply connected to you... in our bond, and even in our souls.
+あの人との\n最良の未来のために\n占いも霊能力ももっと\n精進しなきゃ=For the best possible future with him, I'll have to keep training both my fortune-telling and my spirit powers.
+あなたともっと深く\nつながりたいです\n絆も、そして魂までも=I want to connect with you even more deeply—our bond, and even our very souls.
 
 // (global_master.db_20230330)
 お父さん、そろそろ\n子離れを…しない？\nそうですか…=Father, isn't it time... for me to become more independent? If you say so...
@@ -96,17 +97,17 @@
 宵闇の鎮魂歌+=Twilight Elegy+
 
 // --- skill_data.description ---
-【召喚】自分の前に、目の前の敵１キャラを攻撃するドクロを召喚する。=[Summon]Summons a skull in front of self that attacks 1 enemy in front.
-敵全体の物理防御力を小ダウンさせる。=Slightly decreases all enemies' Physical Defense.
-前方範囲内の敵に物理大ダメージを与え、物理防御力を中ダウン、行動速度を大ダウンさせ、恐慌状態にする。【霊力】を解放する。【霊力】解放中、召喚するドクロ親父の各種ステータスがアップする。=Deals major physical damage to enemies in front, moderately decreases their Physical Defense, greatly decreases their action speed, and frightens them. Unleashes [Spirit Power]. While [Spirit Power] is unleashed, increases various stats of summoned Skull Father.
-【召喚】自分の前に、目の前の敵１キャラを攻撃するドクロを召喚し、自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルを中アップさせる。=[Summon]Summons a skull in front of self that attacks 1 enemy in front and moderately increases the Physical Attack and physical critical rate of allies in an area around self.
+【召喚】自分の前に、目の前の敵１キャラを攻撃するドクロを召喚する。=[Summon] Summons a skull in front of self that attacks 1 enemy directly ahead.
+敵全体の物理防御力を小ダウンさせる。=Lowers the Physical Defense of all enemies by a small amount.
+前方範囲内の敵に物理大ダメージを与え、物理防御力を中ダウン、行動速度を大ダウンさせ、恐慌状態にする。【霊力】を解放する。【霊力】解放中、召喚するドクロ親父の各種ステータスがアップする。=Deals large physical damage to enemies in a forward range, lowers their Physical Defense by a medium amount and Action Speed by a large amount, and inflicts Panic. Unleashes [Spirit Power]. While [Spirit Power] is unleashed, the stats of the summoned Skull Father are boosted.
+【召喚】自分の前に、目の前の敵１キャラを攻撃するドクロを召喚し、自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルを中アップさせる。=[Summon] Summons a skull in front of self that attacks 1 enemy directly ahead and boosts the Physical Attack and Physical Critical of allies in an area around self by a medium amount.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_a5d661cdbff8:4add7be7cbff5bf6
-r:"^ドクロ親父を召喚する$"=Cast time: 1.38s.\n► Summons Skull Father.
+r:"^ドクロ親父を召喚する$"=Cast time: 1.38s.\n► Summon Skull Father
 // mimi:sk=sk_a0b132546f6b:da574bf915c3ca38
-r:"^敵全体の物理防御力を(\d+)ダウン$"=Cast time: 2.01s.\n► Reduces all enemies' P.DEF by $1 (12s).
+r:"^敵全体の物理防御力を(\d+)ダウン$"=Cast time: 2.01s.\n► Lower P.DEF of all enemies by $1 (12s)
 // mimi:sk=sk_d0fd66ee9943:7240d9c994c9a484
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の行動速度35％ダウン範囲内の敵を恐慌状態にする霊力を解放する$"=► Deals $1 P.DMG to enemies in range (850 range).\n► Reduces enemies in range's P.DEF by $2 (18s, 850 range).\n► Reduces enemies in range's action speed by 35% (12s, 850 range).\n► Inflicts Panic on enemies in range (12s, 850 range).\n► Unleashes spiritual power.
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン範囲内の敵の行動速度35％ダウン範囲内の敵を恐慌状態にする霊力を解放する$"=► Deal $1 P.DMG to enemies in range (850 range)\n► Lower P.DEF of enemies in range by $2 (18s, 850 range)\n► Lower Action Speed of enemies in range by 35% (12s, 850 range)\n► Inflict Panic on enemies in range (12s, 850 range)\n► Unleash Spirit Power
 // mimi:sk=sk_915211712ba7:c0061caaed82c72b
-r:"^ドクロ親父を召喚する範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ$"=Cast time: 1.38s.\n► Summons Skull Father.\n► Increases allies in range's P.ATK by $1 (12s, 225 range).\n► Increases allies in range's P.CRIT by 50 (12s, 225 range).
+r:"^ドクロ親父を召喚する範囲内の味方の物理攻撃力を(\d+)アップ範囲内の味方の物理クリティカルを50アップ$"=Cast time: 1.38s.\n► Summon Skull Father\n► Boost P.ATK of allies in range by $1 (12s, 225 range)\n► Boost P.CRIT of allies in range by 50 (12s, 225 range)

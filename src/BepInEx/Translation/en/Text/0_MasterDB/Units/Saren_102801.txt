@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=102801 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 サレン=Saren
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 サレン愛用のヘアアクセサリー。優しさの中に秘めた強さが象徴されている。その翼が羽ばたくとき、体は重力から解き放たれる。=Saren's favorite hair accessory, and an emblem of the strength within her kindness. When this tiny wing takes flight, the wearer's body is released from gravity itself.
 
 // --- unit_comments.description ---
-みんなが楽しそうに笑ってるのが\n何よりもうれしいの\nそんな場所であんたと過ごせるの\n本当に幸せよ=I'm happiest when everyone is smiling and having fun. I'm so glad I get to spend time with you in a place like this.
-帰れる場所があるって、本当に\n素敵よね。あんたも疲れたら\nいつでもここに来なさい\n待ってるから=It's so wonderful to have a place to come home to. When you're tired, come by anytime. I'll be waiting.
-見慣れた何気ない光景だけど\nこういう当たり前の日々を\n大切にしていきたいわよね=It's an ordinary scene I'm used to, but I want to treasure these everyday moments.
-あんたもだいぶここに\nなじんでるわよね\nこのままずっと\n居てくれてもいいのよ？=You've really settled in here, haven't you? You could stay forever, if you wanted.
-あんたの前でくらい、肩の力を\n抜いてもいいわよね\nママ・サレンはちょっとお休み\n…なんてね♪=I can let my guard down a little when I'm with you. Mama Akino's taking a tiny break... just kidding♪
+みんなが楽しそうに笑ってるのが\n何よりもうれしいの\nそんな場所であんたと過ごせるの\n本当に幸せよ=Seeing everyone laughing and having fun makes me happier than anything. Getting to spend time with you in a place like this truly is a blessing.
+帰れる場所があるって、本当に\n素敵よね。あんたも疲れたら\nいつでもここに来なさい\n待ってるから=Having a place to come home to really is wonderful. Whenever you're tired, come by anytime—I'll be waiting for you.
+見慣れた何気ない光景だけど\nこういう当たり前の日々を\n大切にしていきたいわよね=It's a plain, familiar sight, sure, but I want to cherish these everyday moments.
+あんたもだいぶここに\nなじんでるわよね\nこのままずっと\n居てくれてもいいのよ？=You've settled in pretty well around here, haven't you? You know, I wouldn't mind if you just stayed for good.
+あんたの前でくらい、肩の力を\n抜いてもいいわよね\nママ・サレンはちょっとお休み\n…なんてね♪=I can afford to let my shoulders drop around you, right? Mama Saren's taking a little break... just kidding♪
 
 // (global_master.db_20230330)
 クレヨンと絵本と積み木が\nいっぺんに買えて\nしかも安い店を見つけたの！\n選ぶのを手伝ってくれない？=I found a store that sells crayons, coloring books, and blocks for cheap! Help me shop!
@@ -37,8 +38,8 @@
 誕生日だったわね？\nお祝いに遊びに行くわよ\nこんな日くらいはしっかり休んで\nたまには楽しみましょ♪=It's your birthday, right? Then let's take the day off and have some fun. Days like this are meant to be enjoyed! ♪
 
 // --- room_unit_comments.description ---
-あんたと一緒に\nいるときが一番楽しい\n一時かもしれないわ=The times I'm with you might be the most fun of all.
-いつかあんたと一緒に\nサレンディア救護院を\n切り盛り…なんてね♪=Maybe someday we'll run Sarendia Orphanage together... Just kidding♪
+あんたと一緒に\nいるときが一番楽しい\n一時かもしれないわ=The time I spend with you might just be the happiest part of my day.
+いつかあんたと一緒に\nサレンディア救護院を\n切り盛り…なんてね♪=Maybe someday the two of us will run Sarendia Orphanage together... just kidding♪
 
 // (global_master.db_20230330)
 子供たちの遊びって\nあたしが子供の頃と\nあまり変わらないのね=Children's games haven’t changed much since I was young.
@@ -83,7 +84,7 @@
 
 // --- skill_data.name ---
 エンドオブフェニックス=End of Phoenix
-ファイアスラッシュ++=Fire Slash++
+ファイアスラッシュ++=Fiery Slash++
 
 // (global_master.db_20230330)
 ファイアスラッシュ=Fiery Slash
@@ -92,16 +93,16 @@
 ノーブルエレガントソウル+=Aristocratic Spirit+
 
 // --- skill_data.description ---
-前方範囲内の敵に物理中ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。=Deals medium physical damage to enemies in front. The lower own HP is, the more damage this skill deals.
-アキノ（同名キャラを除く）が味方にいる場合、前方の火属性の味方の物理・魔法攻撃力を特大アップ、ＴＰを特大回復させる。そうでない場合、最も近くの味方の物理・魔法攻撃力を大アップ、ＴＰを特大回復させる。=If Akino (excluding characters with the same name) is an ally, greatly increases the Physical Attack and Magic Attack of fire-element allies in front and greatly restores their TP. Otherwise, greatly increases the Physical Attack and Magic Attack of the closest ally and greatly restores their TP.
-前方範囲内の敵に物理大ダメージを与え、味方全体の物理・魔法攻撃力を特大アップさせる。アキノ（同名キャラを除く）が味方にいる場合、さらに前方範囲内の敵の物理防御力を小ダウンさせる。自分のＨＰ割合が低いほど、ダメージ倍率と攻撃力のアップ量が最大２倍まで増加する。=Deals major physical damage to enemies in front and greatly increases all allies' Physical Attack and Magic Attack. If Akino (excluding characters with the same name) is an ally, also slightly decreases the Physical Defense of enemies in front. The lower own HP percentage is, the more the damage multiplier and Attack increases grow, up to 2 times.
-前方範囲内の敵に物理中ダメージを与える。自分のＨＰ割合が低いほど、ダメージが増加する。=Deals medium physical damage to enemies in front. The lower own HP percentage is, the more damage this skill deals.
-前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。自分のＨＰ割合が低いほど、ダメージ倍率が最大２倍まで増加する。アキノ（同名キャラを除く）が味方にいる場合、自分のＨＰ回復量が特大ダウン、物理・魔法防御力が大ダウンするが、自分に【競争心】を付与し、前方の火属性の味方の物理攻撃力を特大アップさせる。【競争心】付与時にＨＰが０になるダメージを受けると、ＨＰ１で耐える。=Deals major physical damage to enemies in front and slightly decreases their Physical Defense. The lower own HP percentage is, the more the damage multiplier increases, up to 2 times. If Akino (excluding characters with the same name) is an ally, greatly decreases own HP recovery, greatly decreases own Physical Defense and Magic Defense, grants self [Rivalry], and greatly increases the Physical Attack of fire-element allies in front. When [Rivalry] is granted, if own character takes damage that would reduce HP to 0, survives with 1 HP.
+前方範囲内の敵に物理中ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。=Deals medium physical damage to enemies in a forward range. The lower own HP is, the higher the damage becomes.
+アキノ（同名キャラを除く）が味方にいる場合、前方の火属性の味方の物理・魔法攻撃力を特大アップ、ＴＰを特大回復させる。そうでない場合、最も近くの味方の物理・魔法攻撃力を大アップ、ＴＰを特大回復させる。=If Akino (excluding same-name units) is an ally, boosts the Physical and Magic Attack of Fire-element allies ahead by a massive amount and restores a massive amount of their TP. Otherwise, boosts the Physical and Magic Attack of the closest ally by a large amount and restores a massive amount of their TP.
+前方範囲内の敵に物理大ダメージを与え、味方全体の物理・魔法攻撃力を特大アップさせる。アキノ（同名キャラを除く）が味方にいる場合、さらに前方範囲内の敵の物理防御力を小ダウンさせる。自分のＨＰ割合が低いほど、ダメージ倍率と攻撃力のアップ量が最大２倍まで増加する。=Deals large physical damage to enemies in a forward range and boosts Physical and Magic Attack of all allies by a massive amount. If Akino (excluding same-name units) is an ally, also lowers the Physical Defense of enemies in a forward range by a small amount. The lower own HP ratio is, the higher the damage multiplier and Attack boost become, up to 2 times.
+前方範囲内の敵に物理中ダメージを与える。自分のＨＰ割合が低いほど、ダメージが増加する。=Deals medium physical damage to enemies in a forward range. The lower own HP ratio is, the higher the damage becomes.
+前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。自分のＨＰ割合が低いほど、ダメージ倍率が最大２倍まで増加する。アキノ（同名キャラを除く）が味方にいる場合、自分のＨＰ回復量が特大ダウン、物理・魔法防御力が大ダウンするが、自分に【競争心】を付与し、前方の火属性の味方の物理攻撃力を特大アップさせる。【競争心】付与時にＨＰが０になるダメージを受けると、ＨＰ１で耐える。=Deals large physical damage to enemies in a forward range and lowers their Physical Defense by a small amount. The lower own HP ratio is, the higher the damage multiplier becomes, up to 2 times. If Akino (excluding same-name units) is an ally, lowers own HP recovery by a massive amount and own Physical and Magic Defense by a large amount, but grants [Competitive Spirit] to self and boosts the Physical Attack of Fire-element allies ahead by a massive amount. While [Competitive Spirit] is active, if self takes damage that would reduce HP to 0, self endures with 1 HP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_44ab84ddb976:c7be3f945d4df3e7
-r:"^アキノがいない場合、味方単体の物理・魔法攻撃力を(\d+)アップアキノがいない場合、味方単体のＴＰを725回復アキノがいる場合、範囲内の火属性の味方の物理・魔法攻撃力を(\d+)アップアキノがいる場合、範囲内の火属性の味方のＴＰを500回復$"=Cast time: 1.25s.\n► If Akino isn't an ally, increases 1 ally's P.ATK and M.ATK by $1 (18s)\n► If Akino isn't an ally, restores 725 TP to 1 ally\n► If Akino is an ally, increases P.ATK and M.ATK of fire-element allies in range by $2 (18s)\n► If Akino is an ally, restores 500 TP to fire-element allies in range
+r:"^アキノがいない場合、味方単体の物理・魔法攻撃力を(\d+)アップアキノがいない場合、味方単体のＴＰを725回復アキノがいる場合、範囲内の火属性の味方の物理・魔法攻撃力を(\d+)アップアキノがいる場合、範囲内の火属性の味方のＴＰを500回復$"=Cast time: 1.25s.\n► If Akino is absent, boost P.ATK and M.ATK of 1 ally by $1 (18s)\n► If Akino is absent, restore 725 TP to 1 ally\n► If Akino is present, boost P.ATK and M.ATK of Fire-element allies in range by $2 (18s)\n► If Akino is present, restore 500 TP to Fire-element allies in range
 // mimi:sk=sk_2c6a899973f8:2bd465b4225e7168
-r:"^範囲内の敵に(\d+)の物理ダメージ味方全体の物理・魔法攻撃力を(\d+)アップアキノがいる場合、範囲内の敵の物理防御力を(\d+)ダウン$"=► Deals $1 P.DMG to enemies in range (900 range)\n► Increases all allies' P.ATK and M.ATK by $2 (18s)\n► If Akino is an ally, decreases P.DEF of enemies in range by $3 (18s, 900 range)
+r:"^範囲内の敵に(\d+)の物理ダメージ味方全体の物理・魔法攻撃力を(\d+)アップアキノがいる場合、範囲内の敵の物理防御力を(\d+)ダウン$"=► Deal $1 P.DMG to enemies in range (900 range)\n► Boost P.ATK and M.ATK of all allies by $2 (18s)\n► If Akino is present, lower P.DEF of enemies in range by $3 (18s, 900 range)
 // mimi:sk=sk_f52d99d611af:435f9f05d37671b7
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウンアキノがいる場合、以下の効果が発動する競争心付与中にＨＰが0になった場合、ＨＰ1で耐える範囲内の火属性の味方の物理攻撃力を(\d+)アップ自分のＨＰ回復量を100％ダウン自分の物理・魔法防御力を現在値の50%ダウン$"=Cast time: 1.45s.\n► Deals $1 P.DMG to enemies in range (900 range)\n► Decreases P.DEF of enemies in range by $2 (18s, 900 range)\n\nIf Akino is an ally:\n► While [Rivalry] is active, if own HP would fall to 0, survives with 1 HP\n► Increases P.ATK of fire-element allies in range by $3 (18s)\n► Decreases own HP recovery by 100% (18s)\n► Decreases own P.DEF and M.DEF by 50% of their current values (18s)
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウンアキノがいる場合、以下の効果が発動する競争心付与中にＨＰが0になった場合、ＨＰ1で耐える範囲内の火属性の味方の物理攻撃力を(\d+)アップ自分のＨＰ回復量を100％ダウン自分の物理・魔法防御力を現在値の50%ダウン$"=Cast time: 1.45s.\n► Deal $1 P.DMG to enemies in range (900 range)\n► Lower P.DEF of enemies in range by $2 (18s, 900 range)\n\nIf Akino is present:\n► While Competitive Spirit is active, survive fatal damage with 1 HP\n► Boost P.ATK of Fire-element allies in range by $3 (18s)\n► Lower own HP recovery by 100% (18s)\n► Lower own P.DEF and M.DEF by 50% of their current values (18s)

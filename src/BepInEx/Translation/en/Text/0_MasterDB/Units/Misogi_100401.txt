@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=100401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ミソギ=Misogi
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 ミソギが最高傑作と自負するいたずらボックス。子供の遊びと侮ることなかれ、外見のインパクトと衝撃音で敵の度肝を抜くこと間違いなし。=A handmade box of surprises that Misogi considers her greatest creation. Don't underestimate it as a mere kids' toy—its visual impact and explosive effects are enough to give any foe a mighty shock.
 
 // --- unit_comments.description ---
-にいちゃん！\nパワーアップしたミソギの\nスペシャルなイタズラ\nぜったい見逃さないでね！=Nii-chan! Be sure to watch Misogi's special prank! It's been powered up!
-にいちゃんとミソギなら\nどんな魔物もあっという間に\nやっつけられちゃうよね！\nえへへ～♪=With you and Misogi together, we could take down any monster in no time, right, Nii-chan? Ehehe~♪
-にいちゃんと一緒に居ると\nどんどん力が湧いてくる！\nこの力でにいちゃんに\nすっごいイタズラしちゃお♪=When Misogi's with Nii-chan, she gets stronger and stronger! With this power, Misogi can pull off an amazing prank on Nii-chan♪
-どんどん新しいイタズラが\n浮かんでくるよ！\nあ～早く全部にいちゃんで\n試したいな～！=Misogi keeps coming up with new pranks! Ahh, she can't wait to try them all on Nii-chan!
-にいちゃんも\nミソギのイタズラからは\n逃げられないよ！\n覚悟してね♪=Even you can't escape Misogi's pranks, Nii-chan! You'd better be ready♪
+にいちゃん！\nパワーアップしたミソギの\nスペシャルなイタズラ\nぜったい見逃さないでね！=Nii-chan! Don't you dare miss the powered-up Misogi's super special pranks!
+にいちゃんとミソギなら\nどんな魔物もあっという間に\nやっつけられちゃうよね！\nえへへ～♪=With Nii-chan and Misogi together, we can beat any monster in no time! Ehehe~♪
+にいちゃんと一緒に居ると\nどんどん力が湧いてくる！\nこの力でにいちゃんに\nすっごいイタズラしちゃお♪=Being with Nii-chan makes power keep welling up inside! I'm gonna use this power to pull an awesome prank on you, Nii-chan♪
+どんどん新しいイタズラが\n浮かんでくるよ！\nあ～早く全部にいちゃんで\n試したいな～！=New pranks just keep popping into my head! Ah~ I can't wait to try them all out on Nii-chan!
+にいちゃんも\nミソギのイタズラからは\n逃げられないよ！\n覚悟してね♪=Even you can't escape Misogi's pranks, Nii-chan! Better brace yourself♪
 
 // (global_master.db_20230330)
 あっ、にいちゃんだー！\nねえねえ、\nミソギとなにして遊ぶ？=Oh, hey there, mister! What d'you wanna play today?
@@ -37,8 +38,8 @@
 誕生日おめでと！　ミソギ、\nにいちゃん大好き！　本当だよ！\nんーイタズラばっかりしてるから\n信じてもらえないや…=Happy birthday! I love you, mister! Honest! ...Maybe it's hard to believe me after I pranked you so many times...
 
 // --- room_unit_comments.description ---
-次はにいちゃんに\nどんなイタズラしよう\n早く会いたいな～=What kind of prank should Misogi pull on Nii-chan next? Can't wait to see him~
-ミソギの特別な\nイタズラ見てくれる？\nいいよねっ♪=Wanna see Misogi's special prank? You do, right?♪
+次はにいちゃんに\nどんなイタズラしよう\n早く会いたいな～=What kind of prank should I pull on Nii-chan next? I can't wait to see him~
+ミソギの特別な\nイタズラ見てくれる？\nいいよねっ♪=Will you watch Misogi's special prank? Pretty please?♪
 
 // (global_master.db_20230330)
 お宝の予感！\n部屋中を\n探検しちゃうぞ～=I sense treasure here! I'm gonna turn this room inside out!
@@ -78,7 +79,7 @@
 
 // --- skill_data.name ---
 トリックハート=Trick Heart
-インクシューター++=Ink Shooter++
+インクシューター++=Ink Spray++
 
 // (global_master.db_20230330)
 トリックボマー=Trick Bomber
@@ -89,21 +90,21 @@
 トラップエキスパート+=Professional Prankster+
 
 // --- skill_data.description ---
-２番目に近い敵を中心とした範囲内の敵に物理中ダメージを与える。=Deals medium physical damage to enemies in an area around the second closest enemy.
-２番目に近い敵に物理小ダメージを与え、暗闇状態にする。=Deals minor physical damage to the second closest enemy and blinds them.
-最も物理攻撃力が高い敵に物理小ダメージを与え、物理攻撃力を大ダウン、物理クリティカルダメージを中ダウンさせる。自分の物理攻撃力を大アップする。目の前の敵がマルチターゲットの場合、さらに魔法攻撃力を大ダウン、魔法クリティカルダメージを中ダウンさせる。=Deals minor physical damage to the enemy with the highest Physical Attack, greatly decreases their Physical Attack, and moderately decreases their physical critical damage. Greatly increases own Physical Attack. If the enemy in front is a multi-target enemy, also greatly decreases their Magic Attack and moderately decreases their magic critical damage.
-敵全体に物理大ダメージを与え、物理攻撃力と物理クリティカルを特大ダウン、物理クリティカルダメージを中ダウンさせる。目の前の敵がマルチターゲットの場合、さらに追加で敵全体に物理大ダメージを与え、物理防御力を中ダウンさせる。=Deals major physical damage to all enemies, greatly decreases their Physical Attack and physical critical rate, and moderately decreases their physical critical damage. If the enemy in front is a multi-target enemy, also deals major physical damage to all enemies and moderately decreases their Physical Defense.
-２番目に近い敵に物理中ダメージを与え、暗闇状態にする。その敵を中心とした範囲内の敵の物理攻撃力を大ダウンさせる。=Deals medium physical damage to the second closest enemy and blinds them. Greatly decreases the Physical Attack of enemies in an area around that enemy.
-２番目に近い敵を中心とした範囲内の敵に物理中ダメージを与え、暗闇状態にし、物理攻撃力を大ダウン、ＴＰを小ダウンさせる。目の前の敵がマルチターゲットの場合、さらに追加で範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせる。=Deals medium physical damage to enemies in an area around the second closest enemy, blinds them, greatly decreases their Physical Attack, and slightly decreases their TP. If the enemy in front is a multi-target enemy, also deals medium physical damage to enemies in the area and slightly decreases their Physical Defense.
+２番目に近い敵を中心とした範囲内の敵に物理中ダメージを与える。=Deals medium physical damage to enemies in an area around the second-closest enemy.
+２番目に近い敵に物理小ダメージを与え、暗闇状態にする。=Deals small physical damage to the second-closest enemy and inflicts Blind.
+最も物理攻撃力が高い敵に物理小ダメージを与え、物理攻撃力を大ダウン、物理クリティカルダメージを中ダウンさせる。自分の物理攻撃力を大アップする。目の前の敵がマルチターゲットの場合、さらに魔法攻撃力を大ダウン、魔法クリティカルダメージを中ダウンさせる。=Deals small physical damage to the enemy with the highest Physical Attack, lowers its Physical Attack by a large amount, and lowers its Physical Critical Damage by a medium amount. Boosts own Physical Attack by a large amount. If the enemy directly ahead is a multi-target enemy, also lowers its Magic Attack by a large amount and lowers its Magic Critical Damage by a medium amount.
+敵全体に物理大ダメージを与え、物理攻撃力と物理クリティカルを特大ダウン、物理クリティカルダメージを中ダウンさせる。目の前の敵がマルチターゲットの場合、さらに追加で敵全体に物理大ダメージを与え、物理防御力を中ダウンさせる。=Deals large physical damage to all enemies, lowers their Physical Attack and Physical Critical by a massive amount, and lowers their Physical Critical Damage by a medium amount. If the enemy directly ahead is a multi-target enemy, additionally deals large physical damage to all enemies and lowers their Physical Defense by a medium amount.
+２番目に近い敵に物理中ダメージを与え、暗闇状態にする。その敵を中心とした範囲内の敵の物理攻撃力を大ダウンさせる。=Deals medium physical damage to the second-closest enemy and inflicts Blind. Lowers the Physical Attack of enemies in an area around that enemy by a large amount.
+２番目に近い敵を中心とした範囲内の敵に物理中ダメージを与え、暗闇状態にし、物理攻撃力を大ダウン、ＴＰを小ダウンさせる。目の前の敵がマルチターゲットの場合、さらに追加で範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせる。=Deals medium physical damage to enemies in an area around the second-closest enemy, inflicts Blind, lowers their Physical Attack by a large amount, and lowers their TP by a small amount. If the enemy directly ahead is a multi-target enemy, additionally deals medium physical damage to enemies in that area and lowers their Physical Defense by a small amount.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_ce21fd349133:5882169665dffa3b
-r:"^敵単体に(\d+)の物理ダメージ敵単体を暗闇状態にする$"=Cast time: 1.55s.\n► Deals $1 P.DMG to 1 enemy\n► Blinds 1 enemy (8s)
+r:"^敵単体に(\d+)の物理ダメージ敵単体を暗闇状態にする$"=Cast time: 1.55s.\n► Deal $1 P.DMG to 1 enemy\n► Inflict Blind on 1 enemy (8s)
 // mimi:sk=sk_1814ddfe79c1:872c0d2cb25e5826
-r:"^敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の物理クリダメを25％ダウン自分の物理攻撃力を(\d+)アップ目の前の敵がマルチターゲットの場合、以下の効果が発動する敵単体の魔法攻撃力を(\d+)ダウン敵単体の魔法クリダメを25％ダウン$"=Cast time: 1.18s.\n► Deals $1 P.DMG to 1 enemy\n► Decreases 1 enemy's P.ATK by $2 (180s)\n► Decreases 1 enemy's P.CRIT damage by 25% (180s)\n► Increases own P.ATK by $3 (180s)\n\nIf the enemy in front is a multi-target enemy:\n► Decreases 1 enemy's M.ATK by $4 (180s)\n► Decreases 1 enemy's M.CRIT damage by 25% (180s)
+r:"^敵単体に(\d+)の物理ダメージ敵単体の物理攻撃力を(\d+)ダウン敵単体の物理クリダメを25％ダウン自分の物理攻撃力を(\d+)アップ目の前の敵がマルチターゲットの場合、以下の効果が発動する敵単体の魔法攻撃力を(\d+)ダウン敵単体の魔法クリダメを25％ダウン$"=Cast time: 1.18s.\n► Deal $1 P.DMG to 1 enemy\n► Lower P.ATK of 1 enemy by $2 (180s)\n► Lower P.CRIT DMG of 1 enemy by 25% (180s)\n► Boost own P.ATK by $3 (180s)\n\nIf the enemy directly ahead is multi-target:\n► Lower M.ATK of 1 enemy by $4 (180s)\n► Lower M.CRIT DMG of 1 enemy by 25% (180s)
 // mimi:sk=sk_cc680fd80ec6:ab1db87750eac6cb
-r:"^敵全体に(\d+)の物理ダメージ敵全体の物理攻撃力を(\d+)ダウン敵全体の物理クリティカルを600ダウン敵全体の物理クリダメを25％ダウン目の前の敵がマルチターゲットの場合、以下の効果が発動する敵全体に(\d+)の物理ダメージ敵全体の物理防御力を(\d+)ダウン$"=► Deals $1 P.DMG to all enemies\n► Decreases all enemies' P.ATK by $2 (18s)\n► Decreases all enemies' P.CRIT by 600 (18s)\n► Decreases all enemies' P.CRIT damage by 25% (18s)\n\nIf the enemy in front is a multi-target enemy:\n► Deals $3 P.DMG to all enemies\n► Decreases all enemies' P.DEF by $4 (18s)
+r:"^敵全体に(\d+)の物理ダメージ敵全体の物理攻撃力を(\d+)ダウン敵全体の物理クリティカルを600ダウン敵全体の物理クリダメを25％ダウン目の前の敵がマルチターゲットの場合、以下の効果が発動する敵全体に(\d+)の物理ダメージ敵全体の物理防御力を(\d+)ダウン$"=► Deal $1 P.DMG to all enemies\n► Lower P.ATK of all enemies by $2 (18s)\n► Lower P.CRIT of all enemies by 600 (18s)\n► Lower P.CRIT DMG of all enemies by 25% (18s)\n\nIf the enemy directly ahead is multi-target:\n► Deal $3 P.DMG to all enemies\n► Lower P.DEF of all enemies by $4 (18s)
 // mimi:sk=sk_eea0f63fea17:a899d527f9dee8be
-r:"^敵単体に(\d+)の物理ダメージ敵単体を暗闇状態にする範囲内の敵の物理攻撃力を(\d+)ダウン$"=Cast time: 1.55s.\n► Deals $1 P.DMG to 1 enemy\n► Blinds 1 enemy (10s)\n► Decreases P.ATK of enemies in range by $2 (12s, 200 range)
+r:"^敵単体に(\d+)の物理ダメージ敵単体を暗闇状態にする範囲内の敵の物理攻撃力を(\d+)ダウン$"=Cast time: 1.55s.\n► Deal $1 P.DMG to 1 enemy\n► Inflict Blind on 1 enemy (10s)\n► Lower P.ATK of enemies in range by $2 (12s, 200 range)
 // mimi:sk=sk_12be937a3e77:6f68c1273f9285ae
-r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を暗闇状態にする範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵のＴＰを75失わせる目の前の敵がマルチターゲットの場合、以下の効果が発動する範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン$"=Cast time: 1.55s.\n► Deals $1 P.DMG to enemies in range (300 range)\n► Blinds enemies in range (10s, 300 range)\n► Decreases P.ATK of enemies in range by $2 (12s, 300 range)\n► Reduces TP of enemies in range by 75 (300 range)\n\nIf the enemy in front is a multi-target enemy:\n► Deals $3 P.DMG to enemies in range (300 range)\n► Decreases P.DEF of enemies in range by $4 (12s, 300 range)
+r:"^範囲内の敵に(\d+)の物理ダメージ範囲内の敵を暗闇状態にする範囲内の敵の物理攻撃力を(\d+)ダウン範囲内の敵のＴＰを75失わせる目の前の敵がマルチターゲットの場合、以下の効果が発動する範囲内の敵に(\d+)の物理ダメージ範囲内の敵の物理防御力を(\d+)ダウン$"=Cast time: 1.55s.\n► Deal $1 P.DMG to enemies in range (300 range)\n► Inflict Blind on enemies in range (10s, 300 range)\n► Lower P.ATK of enemies in range by $2 (12s, 300 range)\n► Reduce TP of enemies in range by 75 (300 range)\n\nIf the enemy directly ahead is multi-target:\n► Deal $3 P.DMG to enemies in range (300 range)\n► Lower P.DEF of enemies in range by $4 (12s, 300 range)

@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=101201 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ハツネ=Hatsune
 
 // --- unit_data.comment ---
@@ -16,7 +17,7 @@
 シオリからハツネへと贈られた妹お手製のリボン。綺羅星に込められたシオリの想いが姉の魔力と呼応して敵の魔法防御力を低下させる。=A one-of-a-kind ribbon that Shiori crafted as a present for her sister.\nIts shining star, instilled with pure affection, resonates with Hatsune's magical energy to extinguish the enemy's defenses.
 
 // --- unit_comments.description ---
-お誕生日だね。おめでとうー！\nお祝いに超能力で…\nあっで、でも眠くなっちゃうし～\nじゃあ……………………カプッ♪=It's your birthday! Happy birthday! For your present, I'll use my superpowers... Oh, but then I'll get sleepy~ So... *nom♪*
+お誕生日だね。おめでとうー！\nお祝いに超能力で…\nあっで、でも眠くなっちゃうし～\nじゃあ……………………カプッ♪=It's your birthday! Happy birthday! To celebrate, I'll use my psychic powers—oh, b-but that'll make me sleepy~ So instead... *chomp*♪
 
 // (global_master.db_20230330)
 何かあったら、\n私にどーんと頼っていいんだよ！\nハツネちゃんが、\n全力で助けるのだー！=If you ever need anything, come straight to me! I'll help out with all my powers!
@@ -91,19 +92,19 @@
 ハピネス☆エナジー+=Happy☆Energy+
 
 // --- skill_data.description ---
-物理攻撃を行う敵に魔法小ダメージを与え、敵全体に魔法中ダメージを与える。=Deals minor magic damage to enemies that use physical attacks and medium magic damage to all enemies.
+物理攻撃を行う敵に魔法小ダメージを与え、敵全体に魔法中ダメージを与える。=Deals small magic damage to enemies that use physical attacks and medium magic damage to all enemies.
 最も物理攻撃力が高い敵に魔法中ダメージを与える。=Deals medium magic damage to the enemy with the highest Physical Attack.
-最も物理攻撃力が高い敵に魔法中ダメージを与え、スタンさせる。その敵を中心とした範囲内の敵に魔法中ダメージを与える。=Deals medium magic damage to the enemy with the highest Physical Attack and stuns them. Also deals medium magic damage to enemies in an area around that enemy.
-物理攻撃を行う敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、長時間スタンさせる。敵全体に魔法中ダメージを与える。魔法攻撃を行う敵がいない場合、さらに追加で敵全体に魔法中ダメージを与える。=Deals major magic damage to enemies that use physical attacks, slightly decreases their Magic Defense, and stuns them for a long time. Deals medium magic damage to all enemies. If there are no enemies that use magic attacks, also deals medium magic damage to all enemies.
-最も物理攻撃力が高い敵に魔法中ダメージを与え、魔法防御力を小ダウンさせる。=Deals medium magic damage to the enemy with the highest Physical Attack and slightly decreases their Magic Defense.
-最も物理攻撃力が高い敵を中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。魔法攻撃を行う敵がいない場合、さらに追加で敵全体に魔法中ダメージを与え、物理攻撃力を大ダウンさせ、自分の魔法攻撃力を特大アップし、ＴＰを大回復する。=Deals major magic damage to enemies in an area around the enemy with the highest Physical Attack and slightly decreases their Magic Defense. If there are no enemies that use magic attacks, also deals medium magic damage to all enemies, greatly decreases their Physical Attack, greatly increases own Magic Attack, and greatly restores own TP.
+最も物理攻撃力が高い敵に魔法中ダメージを与え、スタンさせる。その敵を中心とした範囲内の敵に魔法中ダメージを与える。=Deals medium magic damage to the enemy with the highest Physical Attack and inflicts Stun. Deals medium magic damage to enemies in an area around that enemy.
+物理攻撃を行う敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、長時間スタンさせる。敵全体に魔法中ダメージを与える。魔法攻撃を行う敵がいない場合、さらに追加で敵全体に魔法中ダメージを与える。=Deals large magic damage to enemies that use physical attacks, lowers their Magic Defense by a small amount, and inflicts Stun for a long time. Deals medium magic damage to all enemies. If there are no enemies that use magic attacks, additionally deals medium magic damage to all enemies.
+最も物理攻撃力が高い敵に魔法中ダメージを与え、魔法防御力を小ダウンさせる。=Deals medium magic damage to the enemy with the highest Physical Attack and lowers its Magic Defense by a small amount.
+最も物理攻撃力が高い敵を中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。魔法攻撃を行う敵がいない場合、さらに追加で敵全体に魔法中ダメージを与え、物理攻撃力を大ダウンさせ、自分の魔法攻撃力を特大アップし、ＴＰを大回復する。=Deals large magic damage to enemies in an area around the enemy with the highest Physical Attack and lowers their Magic Defense by a small amount. If there are no enemies that use magic attacks, additionally deals medium magic damage to all enemies, lowers their Physical Attack by a large amount, boosts own Magic Attack by a massive amount, and restores a large amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_1c5b92c95dbb:35cbf507aca8ee2c
-r:"^物理攻撃をする敵に(\d+)の魔法ダメージ敵全体に(\d+)の魔法ダメージ$"=► Deals $1 M.DMG to enemies that use physical attacks\n► Deals $2 M.DMG to all enemies
+r:"^物理攻撃をする敵に(\d+)の魔法ダメージ敵全体に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to enemies that use physical attacks\n► Deal $2 M.DMG to all enemies
 // mimi:sk=sk_f5daa57212af:59faa8c0e4f91c08
-r:"^敵単体に(\d+)の魔法ダメージ敵単体を一定時間行動不能にする範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.4s.\n► Deals $1 M.DMG to 1 enemy\n► Incapacitates 1 enemy (1.5s)\n► Deals $2 M.DMG to enemies in range (300 range)
+r:"^敵単体に(\d+)の魔法ダメージ敵単体を一定時間行動不能にする範囲内の敵に(\d+)の魔法ダメージ$"=Cast time: 1.4s.\n► Deal $1 M.DMG to 1 enemy\n► Stun 1 enemy for a set time (1.5s)\n► Deal $2 M.DMG to enemies in range (300 range)
 // mimi:sk=sk_d61e99782a71:c771942126ea098a
-r:"^物理攻撃をする敵に(\d+)の魔法ダメージ物理攻撃をする敵の魔法防御力を(\d+)ダウン物理攻撃をする敵を一定時間行動不能にする敵全体に(\d+)の魔法ダメージ魔法攻撃をする敵がいない場合、敵全体に(\d+)の魔法ダメージ$"=► Deals $1 M.DMG to enemies that use physical attacks\n► Decreases M.DEF of enemies that use physical attacks by $2 (18s)\n► Incapacitates enemies that use physical attacks (6s)\n► Deals $3 M.DMG to all enemies\n► If there are no enemies that use magic attacks, deals $4 M.DMG to all enemies
+r:"^物理攻撃をする敵に(\d+)の魔法ダメージ物理攻撃をする敵の魔法防御力を(\d+)ダウン物理攻撃をする敵を一定時間行動不能にする敵全体に(\d+)の魔法ダメージ魔法攻撃をする敵がいない場合、敵全体に(\d+)の魔法ダメージ$"=► Deal $1 M.DMG to enemies that use physical attacks\n► Lower M.DEF of enemies that use physical attacks by $2 (18s)\n► Stun enemies that use physical attacks for a set time (6s)\n► Deal $3 M.DMG to all enemies\n► If there are no enemies that use magic attacks, deal $4 M.DMG to all enemies
 // mimi:sk=sk_bdde945c331e:36034674c357b671
-r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン魔法攻撃をする敵がいない場合、以下の効果が発動敵全体に(\d+)の魔法ダメージ敵全体の物理攻撃力を(\d+)ダウン自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.4s.\n► Deals $1 M.DMG to enemies in range (300 range)\n► Decreases M.DEF of enemies in range by $2 (18s, 300 range)\n► If there are no enemies that use magic attacks:\n► Deals $3 M.DMG to all enemies\n► Decreases all enemies' P.ATK by $4 (18s)\n► Increases own M.ATK by $5 (180s)\n► Restores 300 TP to self
+r:"^範囲内の敵に(\d+)の魔法ダメージ範囲内の敵の魔法防御力を(\d+)ダウン魔法攻撃をする敵がいない場合、以下の効果が発動敵全体に(\d+)の魔法ダメージ敵全体の物理攻撃力を(\d+)ダウン自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.4s.\n► Deal $1 M.DMG to enemies in range (300 range)\n► Lower M.DEF of enemies in range by $2 (18s, 300 range)\n► If there are no enemies that use magic attacks:\n► Deal $3 M.DMG to all enemies\n► Lower P.ATK of all enemies by $4 (18s)\n► Boost own M.ATK by $5 (180s)\n► Restore 300 own TP

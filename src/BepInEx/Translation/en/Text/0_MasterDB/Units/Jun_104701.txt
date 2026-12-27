@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=104701 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 ジュン=Jun
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 正義の豪炎をまとったジュンの鎧。付与された魔力は敵のいかなる攻撃も寄せ付けず、味方には勇気と活力を与える。=Jun's sturdy suit of armor. Imbued with the blazing flames of justice, it repels all attacks without fail, inspiring Jun's allies to perform remarkable feats.
 
 // --- unit_comments.description ---
-君がそばにいるから…\n限界のその先に手が届く\nこの力は私だけのものじゃない\n君と私…二人の力だ=With you by my side... I can reach beyond my limits. This power isn't mine alone. It's our power, yours and mine.
-みんなが何事もなく\n平和な日常を送れたらうれしい\nそのために私は剣を振るい\n戦っているんだ=I'd be happy if everyone could live their peaceful daily lives without trouble. That's why I wield my sword and fight.
-戦いで臆病になって退くな\n私たちの後ろには\n守るべき者がいると思え\n安心しろ、私がついている=Don't retreat in fear during battle. Remember, there are people behind us we must protect. Don't worry, I'm with you.
-君はまた何かに巻き込まれたのか\n…どうして分かるのかって？\nふふっ、顔を見ればすぐに分かる\n私で良ければ力になろう=Have you gotten caught up in something again? ...How did I know? Fufu, I can tell just by looking at your face. If you don't mind, I'll help.
-君は私を特別扱いしない\nだから、一緒にいると\nとても居心地が良いんだ\nこれからも変わらずに頼むよ=You don't treat me like I'm special. That's why it's so comfortable being with you. I hope things stay that way.
+君がそばにいるから…\n限界のその先に手が届く\nこの力は私だけのものじゃない\n君と私…二人の力だ=Because you're by my side... I can reach beyond my limits. This strength isn't mine alone—it belongs to both of us.
+みんなが何事もなく\n平和な日常を送れたらうれしい\nそのために私は剣を振るい\n戦っているんだ=It would make me glad if everyone could live out their peaceful everyday lives without trouble. That's why I wield my sword and fight.
+戦いで臆病になって退くな\n私たちの後ろには\n守るべき者がいると思え\n安心しろ、私がついている=Never turn tail in fear during battle. Remember the ones behind us who need protecting. Rest assured—I've got your back.
+君はまた何かに巻き込まれたのか\n…どうして分かるのかって？\nふふっ、顔を見ればすぐに分かる\n私で良ければ力になろう=Did you get tangled up in something again? ...How can I tell? Heh, it's written all over your face. If I can be of help, just say the word.
+君は私を特別扱いしない\nだから、一緒にいると\nとても居心地が良いんだ\nこれからも変わらずに頼むよ=You never give me special treatment, and that's what makes being around you so comfortable. Keep treating me just the same from here on out.
 
 // (global_master.db_20230330)
 こう見えて私は女なんだ\nわけあって鎧は外せないが\nよろしく頼むよ=There are reasons why I can't remove my armor, but I'm still a woman under this mask.
@@ -37,8 +38,8 @@
 誕生日おめでとう！　何か\nお願い事はないかい？　そ、それは\nダメだ少年！　兜を脱ぐなんて…\n恥ずかしくて爆発してしまうよ！=Happy birthday, young man! Is there anything you would like from me? ...N-no, not the helmet! I would die of embarrassment!
 
 // --- room_unit_comments.description ---
-少年への感謝をどんな\n形で伝えるべきか…\n言葉よりも物の方が\n良いのだろうか？=How should I show my gratitude to that boy...? Would a gift be better than words?
-話し相手になって\nもらってもいいかな？\n少年と一緒にいると\nとても楽しいんだ=Would you mind keeping me company? I have a lot of fun when I'm with that boy.
+少年への感謝をどんな\n形で伝えるべきか…\n言葉よりも物の方が\n良いのだろうか？=How should I express my gratitude to the boy...? Would a gift be better than words?
+話し相手になって\nもらってもいいかな？\n少年と一緒にいると\nとても楽しいんだ=Mind keeping me company for a chat? Spending time with you is a lot of fun, boy.
 
 // (global_master.db_20230330)
 …\n少しうとうと\nしてしまった=... I dozed off a little.
@@ -76,15 +77,15 @@
 ジャスティスバリア+=Justice Barrier+
 
 // --- skill_data.description ---
-自分に物理/魔法吸収バリアを展開する。=Grants self a physical and magic absorbing barrier.
-自分を中心とした範囲内の味方のうち、最もＨＰの割合が低い味方のＨＰを中回復させる。=Moderately restores HP to the ally with the lowest HP percentage in range centered on self.
-自分に物理/魔法吸収バリアを展開し、自分を中心とした範囲内の味方の物理攻撃力を特大アップ、行動速度を大アップさせるフィールドを展開する。=Grants self a physical and magic absorbing barrier and creates a field that massively increases allies in range centered on self's Physical Attack and greatly increases their action speed.
-自分を中心とした範囲内の味方のうち、最もＨＰの割合が低い味方のＨＰを中回復、物理攻撃力を中アップ、行動速度を小アップさせる。=Moderately restores HP to the ally with the lowest HP percentage in range centered on self, moderately increases their Physical Attack, and slightly increases their action speed.
+自分に物理/魔法吸収バリアを展開する。=Deploys a physical/magic absorption barrier on self.
+自分を中心とした範囲内の味方のうち、最もＨＰの割合が低い味方のＨＰを中回復させる。=Restores a medium amount of HP to the ally with the lowest HP ratio in an area around self.
+自分に物理/魔法吸収バリアを展開し、自分を中心とした範囲内の味方の物理攻撃力を特大アップ、行動速度を大アップさせるフィールドを展開する。=Deploys a physical/magic absorption barrier on self and deploys a field around self that boosts allies' Physical Attack by a massive amount and Action Speed by a large amount.
+自分を中心とした範囲内の味方のうち、最もＨＰの割合が低い味方のＨＰを中回復、物理攻撃力を中アップ、行動速度を小アップさせる。=Restores a medium amount of HP to the ally with the lowest HP ratio in an area around self, boosts their Physical Attack by a medium amount, and boosts their Action Speed by a small amount.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_f39584af4a90:a132c2c54a2b94f8
-r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=► Grants a physical and magic absorbing barrier worth $1 (18s).
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=► Deploy a physical/magic absorbing barrier for $1 DMG (18s)
 // mimi:sk=sk_027e2192e3b3:5d80b623edd0e670
-r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する物理攻撃力を(\d+)アップさせるフィールドを展開する行動速度を55％アップさせるフィールドを展開する$"=► Grants a physical and magic absorbing barrier worth $1 (18s).\n► Creates a field that increases Physical Attack by $2 (18s, 300 radius).\n► Creates a field that increases action speed by 55% (18s, 300 radius).
+r:"^(\d+)ダメージ分の物理魔法吸収バリアを展開する物理攻撃力を(\d+)アップさせるフィールドを展開する行動速度を55％アップさせるフィールドを展開する$"=► Deploy a physical/magic absorbing barrier for $1 DMG (18s)\n► Deploy a field boosting P.ATK by $2 (18s, 300 radius)\n► Deploy a field boosting Action Speed by 55% (18s, 300 radius)
 // mimi:sk=sk_30f476b48c69:0a0b7e6282e8e8f6
-r:"^味方単体のＨＰを(\d+)回復味方単体の物理攻撃力を(\d+)アップ味方単体の行動速度20％アップ$"=Cast time: 0.475s.\n► Restores $1 HP to 1 ally.\n► Increases 1 ally's P.ATK by $2 (12s).\n► Increases 1 ally's action speed by 20% (12s).
+r:"^味方単体のＨＰを(\d+)回復味方単体の物理攻撃力を(\d+)アップ味方単体の行動速度20％アップ$"=Cast time: 0.475s.\n► Restore $1 HP to 1 ally\n► Boost P.ATK of 1 ally by $2 (12s)\n► Boost Action Speed of 1 ally by 20% (12s)

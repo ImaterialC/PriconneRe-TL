@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=104401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 イリヤ=Illya
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 イリヤと共に永き時を過ごした斧。紅き魔力の迸る巨刃は一振りで敵を殲滅、飛び散る鮮血の一滴までも啜り尽くし、主の糧とする。=An axe that Illya has wielded through the centuries. Its mighty blade, surging with crimson magic, sucks the fresh blood from its victims as sustenance for its vampiric mistress.
 
 // --- unit_comments.description ---
-そうじゃ、この威厳ある姿こそ\nわらわの本当の姿\nお主だけは特別じゃ\n存分に見惚れるがよいぞ=Indeed, this dignified form is my true self. Only thou art special, so gaze upon me to thy heart's content.
-わらわこそが夜を統べる者\nさあ、夜の散歩へゆくぞ\nついてくるがよい=I am the ruler of the night. Come, we shall take a walk beneath the moon. Follow me.
-はーっはっはっは！　見よ！\n月までもがわらわたちを\n祝福しておるようじゃ=Ha ha ha! Behold! Even the moon seems to bless us!
-くっくっく……\nこれぞわらわの真の力じゃ\n眷属として誇りに思うがよい=Heh heh heh... This is my true power. Thou shouldst be proud to serve as my familiar.
-なんじゃ？\nそのように見つめられると\nうっかり魅了して\nしまいそうじゃのう=What is it? If thou gazest at me so, I may accidentally charm thee.
+そうじゃ、この威厳ある姿こそ\nわらわの本当の姿\nお主だけは特別じゃ\n存分に見惚れるがよいぞ=Aye, this majestic form is mine true form. Thou alone art special—gaze upon me to thy heart's content.
+わらわこそが夜を統べる者\nさあ、夜の散歩へゆくぞ\nついてくるがよい=I am the ruler of the night. Come, we go for a midnight stroll—follow along.
+はーっはっはっは！　見よ！\n月までもがわらわたちを\n祝福しておるようじゃ=Hahaha! Behold! Even the moon herself seems to be blessing the two of us.
+くっくっく……\nこれぞわらわの真の力じゃ\n眷属として誇りに思うがよい=Heh heh heh... Behold mine true power. Take pride as my familiar.
+なんじゃ？\nそのように見つめられると\nうっかり魅了して\nしまいそうじゃのう=What is it? Shouldst thou gaze upon me like that, I might accidentally enchant thee, thou knowest.
 
 // (global_master.db_20230330)
 お主…わらわと何処かで\n会ったことはないか？\nお主を見ていると、何故か\nなつかしさを覚えるのじゃが…=Have we met before? I have the oddest sense of nostalgia when I look at you.
@@ -37,8 +38,8 @@
 眷属の誕生日を祝して、\nわらわの膝枕を贈呈しようぞ\nどうじゃ、心地よいじゃろう？\n腕枕でも胸枕でも良いのじゃぞ？=As a birthday treat, I will allow you to rest your head on my lap. Comfortable, eh? Any other parts of my body you'd like to rest on?
 
 // --- room_unit_comments.description ---
-絆の契約…\nあやつが望むのなら\n考えぬでもないがのう=A contract of bonds... If that one wishes it, I might consider it.
-なんじゃ？\nわらわの姿に\n見惚れたかの？=What is it? Art thou captivated by my form?
+絆の契約…\nあやつが望むのなら\n考えぬでもないがのう=A pact of bonds... Should he truly desire it, I am not wholly opposed to considering it...
+なんじゃ？\nわらわの姿に\n見惚れたかの？=What is it? Hath mine appearance left thee entranced?
 
 // (global_master.db_20230330)
 世界の前に、\nこの部屋を征服\nしてやろう♪=I will conquer the world, starting with this room!
@@ -66,7 +67,7 @@
 
 // --- skill_data.name ---
 ヴァーミリオンエンプレス=Vermilion Empress
-ブリーディングブラスト++=Bleeding Blast++
+ブリーディングブラスト++=Bloodthirsty Blast++
 
 // (global_master.db_20230330)
 ヴァーミリオンバイト=Vermilion Bite
@@ -77,21 +78,21 @@
 血の契約+=Blood Pact+
 
 // --- skill_data.description ---
-目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、自分のＨＰを中回復する。=Deals large magic damage to enemies in range centered on 1 enemy in front and moderately restores own HP.
-自分のＨＰの90％を消費して、目の前の敵１キャラに魔法中ダメージを与え、自分の魔法攻撃力を中アップ、ＴＰを大回復する。消費したＨＰ量に応じて、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to deal medium magic damage to 1 enemy in front, moderately increase own Magic Attack, and greatly restore own TP. TP restored increases up to 3 times based on the amount of HP consumed. Damage to self from this skill does not restore own TP.
-自分のＨＰの90％を消費して、前方範囲内の敵に魔法中ダメージを与え、自分のＴＰを小回復する。消費したＨＰ量に応じて、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to deal medium magic damage to enemies in front and slightly restore own TP. TP restored increases up to 3 times based on the amount of HP consumed. Damage to self from this skill does not restore own TP.
-目の前の敵１キャラを中心とした範囲内の敵に魔法特大ダメージを与え、自分のＨＰを中回復し、【宵闇の加護】（上限１）を付与する。【宵闇の加護】付与中に１回魔法ダメージを受けると【宵闇の加護】を消費してダメージを無効化する。=Deals massive magic damage to enemies in range centered on 1 enemy in front, moderately restores own HP, and grants Twilight's Protection (max 1). When taking magic damage once while Twilight's Protection is active, consumes it to nullify the damage.
-自分のＨＰの90％を消費して、目の前の敵１キャラに魔法大ダメージを与え、自分の魔法攻撃力を中アップ、ＴＰを大回復する。消費したＨＰ量に応じて、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to deal large magic damage to 1 enemy in front, moderately increase own Magic Attack, and greatly restore own TP. TP restored increases up to 3 times based on the amount of HP consumed. Damage to self from this skill does not restore own TP.
-自分のＨＰの90％を消費して、目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、目の前の敵１キャラが呪い状態の場合、さらに自分を短時間物理回避状態にする。闇属性の味方の行動速度を大アップさせ、自分の魔法攻撃力を大アップ、ＴＰを大回復する。消費したＨＰ量に応じて、物理回避状態の効果時間、魔法攻撃力のアップ量、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to deal large magic damage to enemies in range centered on 1 enemy in front. If the enemy in front is cursed, briefly grants own physical evasion. Greatly increases dark allies' action speed, greatly increases own Magic Attack, and greatly restores own TP. Physical evasion duration, Magic Attack boost, and TP restored increase up to 3 times based on the amount of HP consumed. Damage to self from this skill does not restore own TP.
+目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、自分のＨＰを中回復する。=Deals large magic damage to enemies in an area around 1 enemy directly ahead and restores a medium amount of own HP.
+自分のＨＰの90％を消費して、目の前の敵１キャラに魔法中ダメージを与え、自分の魔法攻撃力を中アップ、ＴＰを大回復する。消費したＨＰ量に応じて、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to deal medium magic damage to 1 enemy directly ahead, boost own Magic Attack by a medium amount, and restore a large amount of own TP. Depending on the amount of HP consumed, TP recovery increases up to 3 times. Self-damage from this skill does not restore own TP.
+自分のＨＰの90％を消費して、前方範囲内の敵に魔法中ダメージを与え、自分のＴＰを小回復する。消費したＨＰ量に応じて、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to deal medium magic damage to enemies in a forward range and restore a small amount of own TP. Depending on the amount of HP consumed, TP recovery increases up to 3 times. Self-damage from this skill does not restore own TP.
+目の前の敵１キャラを中心とした範囲内の敵に魔法特大ダメージを与え、自分のＨＰを中回復し、【宵闇の加護】（上限１）を付与する。【宵闇の加護】付与中に１回魔法ダメージを受けると【宵闇の加護】を消費してダメージを無効化する。=Deals massive magic damage to enemies in an area around 1 enemy directly ahead, restores a medium amount of own HP, and grants [Twilight's Blessing] (max 1) to self. While [Twilight's Blessing] is active, upon taking magic damage once, consumes [Twilight's Blessing] to nullify that damage.
+自分のＨＰの90％を消費して、目の前の敵１キャラに魔法大ダメージを与え、自分の魔法攻撃力を中アップ、ＴＰを大回復する。消費したＨＰ量に応じて、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to deal large magic damage to 1 enemy directly ahead, boost own Magic Attack by a medium amount, and restore a large amount of own TP. Depending on the amount of HP consumed, TP recovery increases up to 3 times. Self-damage from this skill does not restore own TP.
+自分のＨＰの90％を消費して、目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、目の前の敵１キャラが呪い状態の場合、さらに自分を短時間物理回避状態にする。闇属性の味方の行動速度を大アップさせ、自分の魔法攻撃力を大アップ、ＴＰを大回復する。消費したＨＰ量に応じて、物理回避状態の効果時間、魔法攻撃力のアップ量、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。=Consumes 90% of own HP to deal large magic damage to enemies in an area around 1 enemy directly ahead, and if 1 enemy directly ahead is afflicted with Curse, also grants self physical evasion for a short time. Boosts the Action Speed of Dark-element allies by a large amount, boosts own Magic Attack by a large amount, and restores a large amount of own TP. Depending on the amount of HP consumed, the duration of physical evasion, the Magic Attack boost, and the TP recovery increase up to 3 times. Self-damage from this skill does not restore own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_30abf94e681e:e0f43e2c4dcc8308
-r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＨＰを20％回復$"=► Deals $1 M.DMG to enemies in range (250 range).\n► Restores own HP by 20%.
+r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＨＰを20％回復$"=► Deal $1 M.DMG to enemies in range (250 range)\n► Restore 20% of own HP
 // mimi:sk=sk_08ff3803b7b7:f9e4ce8ff6fd20f0
-r:"^自分の残りＨＰの90％を消費敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.125s.\n► Consumes 90% of own remaining HP.\n► Deals $1 M.DMG to 1 enemy.\n► Increases own M.ATK by $2 (12s).\n► Restores own TP by 300.
+r:"^自分の残りＨＰの90％を消費敵単体に(\d+)の魔法ダメージ自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.125s.\n► Consume 90% of own remaining HP\n► Deal $1 M.DMG to 1 enemy\n► Boost own M.ATK by $2 (12s)\n► Restore 300 own TP
 // mimi:sk=sk_a4f2e4e5f860:7bcce4b3d0947424
-r:"^自分の残りＨＰの90％を消費範囲内の敵に(\d+)の魔法ダメージ自分のＴＰを100回復$"=Cast time: 0.865s.\n► Consumes 90% of own remaining HP.\n► Deals $1 M.DMG to enemies in range (600 range).\n► Restores own TP by 100.
+r:"^自分の残りＨＰの90％を消費範囲内の敵に(\d+)の魔法ダメージ自分のＴＰを100回復$"=Cast time: 0.865s.\n► Consume 90% of own remaining HP\n► Deal $1 M.DMG to enemies in range (600 range)\n► Restore 100 own TP
 // mimi:sk=sk_31913f839e3f:78f75c4aba508b53
-r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＨＰを20％回復自分に宵闇の加護を１つ付与する$"=► Deals $1 M.DMG to enemies in range (300 range).\n► Restores own HP by 20%.\n► Grants own 1 Twilight's Protection.
+r:"^範囲内の敵に(\d+)の魔法ダメージ自分のＨＰを20％回復自分に宵闇の加護を１つ付与する$"=► Deal $1 M.DMG to enemies in range (300 range)\n► Restore 20% of own HP\n► Grant 1 Twilight's Blessing to self
 // mimi:sk=sk_67aa2daafdad:aee70ff5058c0181
-r:"^自分の残りＨＰの90％を消費範囲内の敵に(\d+)の魔法ダメージ敵が呪い状態の時、一定時間全ての物理攻撃を回避する闇属性の味方の行動速度55％アップ自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.125s.\n► Consumes 90% of own remaining HP.\n► Deals $1 M.DMG to enemies in range (300 range).\n► If an enemy is cursed, evades all physical attacks for a period of time (2s).\n► Increases dark allies' action speed by 55% (12s).\n► Increases own M.ATK by $2 (12s).\n► Restores own TP by 300.
+r:"^自分の残りＨＰの90％を消費範囲内の敵に(\d+)の魔法ダメージ敵が呪い状態の時、一定時間全ての物理攻撃を回避する闇属性の味方の行動速度55％アップ自分の魔法攻撃力を(\d+)アップ自分のＴＰを300回復$"=Cast time: 1.125s.\n► Consume 90% of own remaining HP\n► Deal $1 M.DMG to enemies in range (300 range)\n► If the enemy is Cursed, evade all physical attacks for a set time (2s)\n► Boost Action Speed of Dark-element allies by 55% (12s)\n► Boost own M.ATK by $2 (12s)\n► Restore 300 own TP

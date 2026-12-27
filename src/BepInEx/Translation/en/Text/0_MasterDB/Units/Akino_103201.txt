@@ -1,6 +1,7 @@
 // [mimi:managed] category=Units unit_id=103201 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
 
 // --- unit_data.unit_name ---
+// (global_master.db_20230330)
 アキノ=Akino
 
 // --- unit_data.comment ---
@@ -16,11 +17,11 @@
 アキノの身を飾るブローチ。ウィスタリア家に代々伝わる輝石であり、所有者に高潔なる精神と類まれなる魔力を授けてくれる。=A brooch that Akino displays with pride. Mounted with a gemstone passed down for generations in the House of Wisteria, it enhances the wearer's noble spirit.
 
 // --- unit_comments.description ---
-おーほっほっほ！\n情熱の炎が燃え滾りますわ！\n今の私は完全無欠！　遅れずに\nついてきてくださいませ！=Ohohoho! The flames of passion blaze within me! I'm invincible now! Please keep up with me!
-やはり私には赤が似合いますわ\nこの全てを焼き尽くす炎でさえ\n私にとっては艶やかに彩る装飾の\n一つでしかありませんわ！=Red truly suits me. Even this flame that burns everything to ash is just another dazzling ornament to me!
-あなたさまがいてくれれば\n私は不死鳥の如く蘇りますわ！\nさあ、一気呵成に\n決めてしまいましょう！=With you here, I'll rise again like a phoenix! Now, let's finish this in one fell swoop!
-あなたさまと一緒にいると\n知らない世界を知ることが\nできますわ。さあ、次は何を\n見せてくださるの？=When I'm with you, I get to discover worlds I've never known. Now, what will you show me next?
-私が背中を任せられるのは\nあなたさまだけですわ\nそして肩を並べ共に歩むのも\n私はあなたさまがいいですわ=You're the only one I can trust to watch my back. And you're the one I want beside me as we walk forward together.
+おーほっほっほ！\n情熱の炎が燃え滾りますわ！\n今の私は完全無欠！　遅れずに\nついてきてくださいませ！=Ohohoho! The flames of passion burn furiously within me! Right now I am utterly peerless—do keep up!
+やはり私には赤が似合いますわ\nこの全てを焼き尽くす炎でさえ\n私にとっては艶やかに彩る装飾の\n一つでしかありませんわ！=Crimson truly does suit me best. Even all-consuming flames are nothing more than a dazzling accessory to adorn my grace!
+あなたさまがいてくれれば\n私は不死鳥の如く蘇りますわ！\nさあ、一気呵成に\n決めてしまいましょう！=So long as you are with me, I shall rise again like a phoenix! Come, let us settle this in one glorious sweep!
+あなたさまと一緒にいると\n知らない世界を知ることが\nできますわ。さあ、次は何を\n見せてくださるの？=Being with you lets me discover worlds I never even knew existed. Now then, what will you show me next?
+私が背中を任せられるのは\nあなたさまだけですわ\nそして肩を並べ共に歩むのも\n私はあなたさまがいいですわ=You are the only one to whom I would entrust my back—and the one I wish to walk shoulder to shoulder with into the future.
 
 // (global_master.db_20230330)
 困ったことがあれば、\n何でも申してくださいな！\n私がなんとかして\n差し上げますわ！=Come to me with any troubles you have! I'll find a way to take care of them!
@@ -37,8 +38,8 @@
 誕生日、おめでとうございます\nあなたさまの誕生日の\n価値の前では、どんな宝石も\nかすんで見えてしまいますわね！=Happy birthday! A special day like this holds more value than any jewel ever could!
 
 // --- room_unit_comments.description ---
-あの方の前では\n常に気高く\nありたいですわね=I always want to carry myself with dignity in front of him.
-どんなに道に迷っても\nあなたさまの元には\n絶対に辿り着く\n自信がありますわ=No matter how lost I get, I'm confident I'll always find my way to you.
+あの方の前では\n常に気高く\nありたいですわね=Before him, I always wish to remain noble and dignified.
+どんなに道に迷っても\nあなたさまの元には\n絶対に辿り着く\n自信がありますわ=No matter how terribly I might lose my way, I am utterly confident I will always find my way back to you.
 
 // (global_master.db_20230330)
 私だって、一人で\n買い物ぐらい\nできますわ…きっと=I'm perfectly capable of going shopping on my own ...I think.
@@ -82,7 +83,7 @@
 
 // --- skill_data.name ---
 ノーブルプロミネンス=Noble Prominence
-プラウドスラッシュ++=Proud Slash++
+プラウドスラッシュ++=Haughty Hack++
 
 // (global_master.db_20230330)
 ノーブルアサルト=Benevolent Beatdown
@@ -93,18 +94,20 @@
 フレイムソウル+=Burning Soul+
 
 // --- skill_data.description ---
-目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を小アップする。その後笑っている間に攻撃された場合、前方範囲内の敵に物理小ダメージを与える。=Deals medium physical damage to 1 enemy in front and slightly increases own Physical Attack. If attacked while laughing afterward, deals minor physical damage to enemies in front.
-自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＨＰを小回復させるフィールドを展開する。サレン（同名キャラを除く）が味方にいる場合、さらにＴＰを小回復させるフィールドを展開する。=Creates a field around self that greatly increases the Physical Attack and greatly increases the physical critical rate of allies in range and slightly restores their HP. If Saren (excluding characters with the same name) is an ally, also creates a field that slightly restores TP.
-サレン（同名キャラを除く）が味方にいる場合、前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。そうでない場合、目の前の敵１キャラに物理特大ダメージを与える。前から２番目の敵を中心に物理ダメージフィールドを展開し、自分の物理攻撃力を特大アップ、ＨＰを小回復し、物理/魔法吸収バリアを展開する。=If Saren (excluding characters with the same name) is an ally, deals major physical damage to enemies in front and slightly decreases their Physical Defense. Otherwise, deals massive physical damage to 1 enemy in front. Creates a physical damage field around the second enemy from the front, greatly increases own Physical Attack, slightly restores own HP, and grants a physical/magic absorption barrier.
-【挑発】目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を中アップ、ＴＰ上昇を小アップし、挑発する。笑っている間に攻撃された場合、前方範囲内の敵に物理大ダメージを与える。=[Taunt]Deals medium physical damage to 1 enemy in front, moderately increases own Physical Attack, slightly increases own TP Gain, and Taunts. If attacked while laughing, deals major physical damage to enemies in front.
-【挑発】自分の物理・魔法防御力を大アップ、物理攻撃力を大アップ、ＴＰ上昇を小アップし、物理・魔法ダメージカット効果を付与する。前方範囲内の敵に物理大ダメージを与え、敵全体を挑発する。笑っている間に攻撃された場合、前方範囲内の敵に物理大ダメージを与え、自分のＴＰを大回復する。=[Taunt]Greatly increases own Physical Defense and Magic Defense, greatly increases own Physical Attack, slightly increases own TP Gain, and grants physical and magic damage reduction. Deals major physical damage to enemies in front and Taunts all enemies. If attacked while laughing, deals major physical damage to enemies in front and greatly restores own TP.
+目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を小アップする。その後笑っている間に攻撃された場合、前方範囲内の敵に物理小ダメージを与える。=Deals medium physical damage to 1 enemy directly ahead and boosts own Physical Attack by a small amount. If attacked while laughing afterward, deals small physical damage to enemies in a forward range.
+自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＨＰを小回復させるフィールドを展開する。サレン（同名キャラを除く）が味方にいる場合、さらにＴＰを小回復させるフィールドを展開する。=Deploys a field around self that boosts allies' Physical Attack by a massive amount, boosts their Physical Critical by a large amount, and restores a small amount of their HP. If Saren (excluding same-name units) is an ally, also deploys a field that restores a small amount of TP.
+サレン（同名キャラを除く）が味方にいる場合、前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。そうでない場合、目の前の敵１キャラに物理特大ダメージを与える。前から２番目の敵を中心に物理ダメージフィールドを展開し、自分の物理攻撃力を特大アップ、ＨＰを小回復し、物理/魔法吸収バリアを展開する。=If Saren (excluding same-name units) is an ally, deals large physical damage to enemies in a forward range and lowers their Physical Defense by a small amount. Otherwise, deals massive physical damage to 1 enemy directly ahead. Deploys a physical damage field centered on the second enemy from the front, boosts own Physical Attack by a massive amount, restores a small amount of own HP, and deploys a physical/magic absorption barrier.
+【挑発】目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を中アップ、ＴＰ上昇を小アップし、挑発する。笑っている間に攻撃された場合、前方範囲内の敵に物理大ダメージを与える。=[Taunt] Deals medium physical damage to 1 enemy directly ahead, boosts own Physical Attack by a medium amount, boosts own TP Boost by a small amount, and taunts enemies. If attacked while laughing, deals large physical damage to enemies in a forward range.
+【挑発】自分の物理・魔法防御力を大アップ、物理攻撃力を大アップ、ＴＰ上昇を小アップし、物理・魔法ダメージカット効果を付与する。前方範囲内の敵に物理大ダメージを与え、敵全体を挑発する。笑っている間に攻撃された場合、前方範囲内の敵に物理大ダメージを与え、自分のＴＰを大回復する。=[Taunt] Boosts own Physical and Magic Defense by a large amount, Physical Attack by a large amount, and TP Boost by a small amount, and grants physical and magic damage reduction. Deals large physical damage to enemies in a forward range and taunts all enemies. If attacked while laughing, deals large physical damage to enemies in a forward range and restores a large amount of own TP.
 
 // --- Skill Effects (Whole-Popup Regex) ---
 // mimi:sk=sk_0e12400e3853:a91834099b397276
-r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.3575s.\n► Deals $1 P.DMG to 1 enemy.\n► Deals $2 P.DMG to enemies in range (280 range).\n► Increases own P.ATK by $3 (12s).
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ$"=Cast time: 1.3575s.\n► Deal $1 P.DMG to 1 enemy\n► Deal $2 P.DMG to enemies in range (280 range)\n► Boost own P.ATK by $3 (12s)
+// mimi:sk=sk_20a8b68ffbcd:235d298d5e53d5f7
+r:"^物理攻撃力を(\d+)アップさせるフィールドを展開する物理クリティカルを100アップさせるフィールドを展開する毎秒ＨＰを(\d+)回復するフィールドを展開するサレンがいる場合、毎秒ＴＰを10回復するフィールドを展開する$"=Cast time: 1.5575s.\n► Deploy a field boosting P.ATK by $1 (12.5s, 300 radius)\n► Deploy a field boosting P.CRIT by 100 (12.5s, 300 radius)\n► Deploy a field restoring $2 HP per second (12.5s, 300 radius)\n► If Saren is present, deploy a field restoring 10 TP per second (12.5s, 300 radius)
 // mimi:sk=sk_a113ae196661:ccd1b6d999af4b22
-r:"^サレンがいない場合、敵単体に(\d+)の物理ダメージサレンがいる場合、範囲内の敵に(\d+)の物理ダメージサレンがいる場合、範囲内の敵の物理防御力を(\d+)ダウン毎秒(\d+)の物理ダメージを与えるフィールドを展開する自分の物理攻撃力を(\d+)アップ自分のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=► Deals $1 P.DMG to 1 enemy.\n► If Saren is present, deals $2 P.DMG to enemies in range (600 range).\n► If Saren is present, reduces enemies in range's P.DEF by $3 (18s, 600 range).\n► Creates a field that deals $4 P.DMG every second (15.5s, 400 radius).\n► Increases own P.ATK by $5 (18s).\n► Restores own HP by $6.\n► Grants own a physical and magic damage-absorbing barrier worth $7 (18s).
+r:"^サレンがいない場合、敵単体に(\d+)の物理ダメージサレンがいる場合、範囲内の敵に(\d+)の物理ダメージサレンがいる場合、範囲内の敵の物理防御力を(\d+)ダウン毎秒(\d+)の物理ダメージを与えるフィールドを展開する自分の物理攻撃力を(\d+)アップ自分のＨＰを(\d+)回復(\d+)ダメージ分の物理魔法吸収バリアを展開する$"=► If Saren is absent, deal $1 P.DMG to 1 enemy\n► If Saren is present, deal $2 P.DMG to enemies in range (600 range)\n► If Saren is present, lower P.DEF of enemies in range by $3 (18s, 600 range)\n► Deploy a field dealing $4 P.DMG per second (15.5s, 400 radius)\n► Boost own P.ATK by $5 (18s)\n► Restore $6 own HP\n► Deploy a physical/magic absorbing barrier for $7 DMG (18s)
 // mimi:sk=sk_3db23bb554b5:b01fc597c95e3b09
-r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ$"=Cast time: 1.3575s.\n► Deals $1 P.DMG to 1 enemy.\n► Deals $2 P.DMG to enemies in range (320 range).\n► Increases own P.ATK by $3 (12s).\n► Increases own TP gain by 15 (12s).
+r:"^敵単体に(\d+)の物理ダメージ範囲内の敵に(\d+)の物理ダメージ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ$"=Cast time: 1.3575s.\n► Deal $1 P.DMG to 1 enemy\n► Deal $2 P.DMG to enemies in range (320 range)\n► Boost own P.ATK by $3 (12s)\n► Boost own TP Boost by 15 (12s)
 // mimi:sk=sk_dc7a49830f7d:6e2701bd779ad537
-r:"^自分の物理・魔法防御力を(\d+)アップ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ自分が受ける物理ダメージを15％カット自分が受ける魔法ダメージを15％カット範囲内の敵に(\d+)の物理ダメージ敵全体を挑発する範囲内の敵に(\d+)の物理ダメージ自分のＴＰを500回復$"=Cast time: 1.3575s.\n► Increases own P.DEF and M.DEF by $1 (18s).\n► Increases own P.ATK by $2 (18s).\n► Increases own TP gain by 15 (18s).\n► Reduces physical damage taken by 15% (18s).\n► Reduces magic damage taken by 15% (18s).\n► Deals $3 P.DMG to enemies in range (600 range).\n► Taunts all enemies (20s).\n► Deals $4 P.DMG to enemies in range (600 range).\n► Restores own TP by 500.
+r:"^自分の物理・魔法防御力を(\d+)アップ自分の物理攻撃力を(\d+)アップ自分のＴＰ上昇を15アップ自分が受ける物理ダメージを15％カット自分が受ける魔法ダメージを15％カット範囲内の敵に(\d+)の物理ダメージ敵全体を挑発する範囲内の敵に(\d+)の物理ダメージ自分のＴＰを500回復$"=Cast time: 1.3575s.\n► Boost own P.DEF and M.DEF by $1 (18s)\n► Boost own P.ATK by $2 (18s)\n► Boost own TP Boost by 15 (18s)\n► Reduce physical DMG taken by self by 15% (18s)\n► Reduce magic DMG taken by self by 15% (18s)\n► Deal $3 P.DMG to enemies in range (600 range)\n► Taunt all enemies (20s)\n► Deal $4 P.DMG to enemies in range (600 range)\n► Restore 500 own TP
