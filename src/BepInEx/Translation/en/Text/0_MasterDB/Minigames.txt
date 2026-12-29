@@ -1,0 +1,4580 @@
+// [mimi:managed] category=Minigames tables=abd_story_data,ais_story_data,alces_story,apg_attraction_data,arcade_description,arcade_list,arcade_story_list,asb_story_data,bmy_story_data,bsm_background,bsm_chara,bsm_default_machines,bsm_mission,bsm_navi_comment,bsm_parts,bsm_parts_bonus,bsm_solo_mode,cgg_completion_data,cgg_gacha_info,cgg_goods_data,dsb_story_data,dvs_story_data,fke_happening_list,fke_reward,fpc_story_data,kmk_navi_comment,lss_story_data,lsv_story_data,lto_story_data,mhp_story_data,mme_story_data,nbb_emblem,nbb_face_icon_action_data,nbb_navi_comment,nbb_score_reward,nyd_story_data,nyx_drama_data,nyx_story_data,obtent_object_list,obtent_tutorial,omp_story_data,pct_reward,pkb_batter_condition,pkb_navi_comment,pkb_pitcher_ball_type,pkb_reward,psy_drama,psy_note,psy_reward,rag_story_data,sjr_chara,sjr_name_former,sjr_name_later,sjr_reward,sjr_ub_data,ske_story_data,srt_action,srt_panel,srt_reward,srt_top_talk,ssp_story_data,svd_story_data,tpr_story_data,ttk_navi_comment,ttk_reward,ttk_story,ttk_weapon,uek_mission,won_story_data,wtm_story_data,wts_story_data,xac_story_data,xeh_story_data
+
+// --- arcade_list ---
+これぞ琉球魂！\n押し寄せるマジムンをなぎ倒す\n爽快アクションゲーム！=The Spirit of Ryukyu! An exhilarating action game where you mow down waves of approaching Majimun!
+
+白熱バトル！\nドラゴンズネスト流\nタイマン式頭脳しりとり！=Fierce battles! A one-on-one brain-teasing word-chain game in the style of Dragon's Nest!
+
+チュウチュウパニック！\nチーズお守り大作戦！=Squeak Squeak Panic! The Great Cheese-Protection Operation!
+キミはチーズを守り抜けるか！？\n瞬発力が試される\n反射神経系カジュアルゲーム！=Can you protect the cheese!? A casual reflex game that puts your quick reactions to the test!
+
+猛訓打撃道！\nミサトのホームランドリル=Intensive Batting Training! Misato's Home Run Drill
+目指せホームランバッター！\nミートタイミングがカギを握る\nスポーツアクションゲーム！=Aim to be a home run hitter! Timing your swing is the key in this sports action game!
+
+カルミナサマーライブ\nライブ会場 グッズエリア=Carmina Summer Live Concert Venue: Merchandise Area
+カルミナファン大興奮！\nライブ応援グッズを手に入れて\n目指せ「カルミナ神推し」！=Carmina fans, get excited! Get some live concert cheering goods and aim to become Carmina's biggest fan!
+
+レッツ・クッキング！\nミヤコとプリンを作って食べて\nプリンの道を極めよう！=Let's cook! Make and eat pudding with Miyako, and master the art of pudding!
+
+Happy Anniv.スペシャル　\nランドソルクイズコネクト！=Happy Anniv. Special: Landosol Quiz Connect!
+５人チームで力を合わせて多種多\n様なジャンルのクイズに挑戦！\n目指せ、クイズプリンセス！=Join forces as a team of five and take on quizzes in all sorts of genres! Aim to become the Quiz Princess!
+ランドソルクイズコネクト！=Landosol Quiz Connect!
+
+砂浜駆けるプリンセス！\nハチャメチャなコースに挑む、\n南の島のビーチフラッグス！=Princesses race across the beach! Take on a wild and crazy course in this beach-flag challenge on a southern island!
+
+キャルとスズナの\n放課後クイズエデュケーション=Kyaru and Suzuna's After-School Quiz Education
+めざせ全問正解！\nキャルとスズナと放課後の教室で\n二人きりのクイズ勉強会！=Get every question right! A one-on-one quiz study session with Kyaru and Suzuna in the classroom after school!
+
+魔物はびこる街道を突き進め！\n【王宮騎士団(NIGHTMARE)】\nの兵たちを率い、訓練に挑戦だ！=Push through monster-infested roads! Lead the soldiers of the Royal Knights (NIGHTMARE) and take on the training challenge!
+行軍（マーチ）A-Go-Go！=March A-Go-Go!
+
+戦車バトル大会開幕！\n組み上げたオリジナルマシンで\n頂点を目指せ！=The tank battle tournament begins! Build your own original machine and aim for the top!
+
+// (global_master.db_20230330)
+お兄ちゃん争奪！\nどっちのチョコがおいしいでSHOW=The Battle for Big Bro!\nStruggle for Chocolatey Dominance
+愛情たっぷりのチョコレートケー\nキを完成させよう！\n超キュートなタップゲーム！=A sweet little game of rhythmic tapping!\nDo your best to bake a chocolate cake full of love!
+
+クウカ大回転\n飛行道中エクスタシー=Kuuka the Whirling Wonder\nFrantic Flight of Ecstasy
+大回転！クウカ！\n最高のエクスタシーここにあり！\n引っ張って飛ばす、空の旅！=Kuuka's spinning out of control!\nPull her back and watch her go!\nSo this is the meaning of true ecstasy...!
+
+// --- arcade_description ---
+５文字の空欄が空けられたクイズに答えるクイズゲームでございます。\n５人チームで協力して、おひとり１文字ずつ答えましょう。\nクイズのジャンルには、さまざまなものがございますよ。=This quiz game asks you to fill in five blank spaces by answering questions.\nWork together as a team of five, with each person supplying one letter.\nThere are all sorts of quiz categories to choose from.
+
+楽しみ方に合わせた、２つのプレイモードがございます。\nご自身の実力に挑戦されたい場合はＣＰＵと遊ぶソロモードを、\nお仲間と協力して遊ばれる場合はマルチモードを選んでくださいまし。=There are two play modes to suit how you want to enjoy the game.\nChoose Solo Mode to play against the CPU and test your own skills, or Multiplayer Mode to team up with your friends.
+
+ランダムで、ヒントが明かされることがございます。\nさらにヒントが欲しい場合は、「ヒントボタン」を使いましょう。\n回数には限りがあるようですので、無駄遣いは『めっ』でございます。=Sometimes, hints are revealed at random.\nUse the Hint Button if you need another clue.\nYou only get a limited number of uses, so don't waste them, okay?
+
+出題されたクイズは、「アーカイブ」機能で振り返ることができます。\nアーカイブを埋めていくと、限定称号などの報酬がいただけますので、\nしっかり復習をしながら、どんどんクイズをプレイいたしましょう。=You can review the quiz questions you've answered using the Archive feature.\nFilling out the Archive earns rewards such as exclusive titles, so make sure to review and keep playing lots of quizzes!
+
+あたしに勉強を教えてほしい？　……しょうがないわね、クイズ形式で\n楽しく学力アップを目指すわよ！　あたしかスズナを選んで勉強会を\n始めなさい。スズナと挑むなら、あんたがちゃんと教えてあげるのよ？=Want me to help you study? ...Fine, let's make learning fun with a quiz! Choose me or Suzuna and start a study session. If you pick Suzuna, make sure you teach her properly, okay?
+
+問題は３つの出題形式からランダムで選ばれるわ。\n「四択問題」と「一問多答」では回数限定でヒントが使えるわよ！\nどのタイミングでヒントを使うかが成績を伸ばすカギになりそうね。=Each question is randomly selected from one of three formats.\nYou can use hints a limited number of times in Multiple Choice and Multiple Answer questions!\nKnowing when to use them may be the key to getting a better score.
+
+一度出題された問題は「アーカイブ」に記録されるらしいわ！　復習も\nこれでバッチリできるわね。アーカイブの中身を埋めると称号がもらえる\nみたいだから、張り切ってコンプリートを目指すわよ！=Every question you've answered is recorded in the Archive! It'll make reviewing them a breeze. Fill out the Archive to earn a title, too, so let's do our best to complete it!
+
+条件を満たすと解放される「やり込みモード」では、制限時間内にどれだ\nけたくさんの問題に正解できるか挑戦することができるわ！\n成長したあんたの実力を見せるチャンスね！頑張りなさい！=Once you've met the requirements, you can unlock Challenge Mode and see how many questions you can answer correctly within the time limit! It's your chance to show off how much you've improved, so give it your best!
+
+賞金獲得目指して『戦車バトル大会』とやらに乗り込むよ！\n最高のマシンを組み上げて他の連中を蹴散らしてやろうじゃないか。=We're entering this so-called Tank Battle Tournament to win some prize money! Let's build the ultimate machine and crush the competition.
+
+マシン同士の戦いは全て自動で行われるみたいだね。\n……じゃあアタシらが乗り込む意味がない？　はん、何言ってんだい。\n搭乗者の持つスキルが勝負を左右するってこと、肝に銘じておくんだよ。=Machine battles are all handled automatically.\n...So what's the point of us getting in there? Hah, what are you talking about?\nRemember this: the skills of the riders are what decide the outcome.
+
+勝負が長引くと、左右から迫り来る壁でマシンがお陀仏になっちまうよ。\nそれから、画面の外にマシンが吹っ飛ばされても負けっつうルールさ。\nこのスリル、なかなか面白いじゃないか。=If the battle drags on, walls will close in from both sides and crush your machine.\nYou'll also lose if your machine gets knocked off-screen.\nNow that's an exciting challenge, isn't it?
+
+『クエスト』モードでは全50ステージのバトルに挑めるって噂だよ。\nへぇ……各世界の姫さんたちとも戦えるのかい。リベンジのついでに、\nマシンに使えそうなパーツでも巻き上げてやろうかねぇ。=They say Quest Mode lets you take on battles across all 50 stages.\nOh? So we can fight the princesses from all sorts of worlds, too? Maybe I'll get some revenge and swipe a few parts that could come in handy for my machine.
+
+え～なに～？　ザコお兄さん、マシンのパーツが欲しいんだ～？\nそ・れ・な・ら～、必死におねだりできたら考えたげちゃおっかな～♡\nジョジに頭下げてモノを恵んでもらうとか～、ダッサダサだけど～ｗ=Ehh, what's up~? You want machine parts, Loser Onii-san~?\nWell, maybe I'll think about it if you beg me real hard~♡\nHaving to bow your head to Joji and beg for handouts is sooo pathetic, though~ lol
+
+ゆっとくけど～、いくらプライドのないザコお兄さんでも無限に媚び媚び\nってのはダ・メ♡　ちゃ～んとぼくの気が向くまでハウスしててよね♪\nあ、でもいらないパーツとか分解させてくれたら気が向いちゃうかも♡=Just so you know~ even a shameless Loser Onii-san can't keep sucking up forever, okay?♡ You'd better stay put until I'm in the mood♪\nOh, but if you let me dismantle some parts you don't need, I might just change my mind♡
+
+ここでは～、持ってるパーツを組み合わせてマシンをカスタムできるって\nよ～？　ってことで、ザコお兄さんなりのザコザコ号を作ってみれば～？\nせーぜーカッコいいザコザコ号になるよーに、がんばれ♡　がんばれ♡=You can customize your machine here by combining the parts you own~! So why not try building a scrappy little machine of your own, Loser Onii-san~?\nDo your best to make that junker look cool, okay?♡ You can do it! You can do it!♡
+
+マシンってのは、ベースのボディに他のパーツを装着して完成するワケ。\nパーツが付けられる場所はボディごとに違うから、まずはそれぞれの\nボディに設定された装着可能位置を確認するといーんじゃなーい？=A machine is built by attaching parts to a base body.\nThe places where parts can be attached differ from body to body, so you should start by checking each body's available mounting points.
+
+あ、そ～そ～。ボディには装着できるパーツのコスト上限があって～、\nそれを超えるようなウェポンやガジェットは付けらんないからね～？\nってザコお兄さんに計算なんてムリか～♡　ぼくが手伝ったげよっか？=Oh, right~ Each body has a cost limit for the parts you can attach, so you can't equip weapons or gadgets that push you over it, okay~?\nBut asking Loser Onii-san to do the math is probably too much, huh~?♡ Want me to help you out?
+
+マシンには～、リーダー１人とメンバー２人、合計３人まで乗せられるん\nだって。誰が乗るかによってマシンの力も変わるから、ちゃーんと\n選んだ方がいいっぽいよ～？　お兄さんは、ぼくを選んでくれるよね～？=Up to three people can ride in a machine: one leader and two members.\nThe machine's performance changes depending on who's riding, so you'd better choose carefully~! You'll pick me, right, Onii-san~?
+
+『ライバルバトル』では、いろんな方のマシンに勝負を挑むことできる\nみたいです。たくさん勝ってポイントを集めると、ミッションから報酬を\nもらえるので、頑張らなきゃ……お夕飯のおかずのためにも……！=In Rival Battle, you can challenge all sorts of players and their machines!\nWin lots of battles to collect points and earn rewards from missions. I've got to work hard... if I want something tasty for dinner, too...!
+
+『仲間とバトル』では、フレンドやクランメンバーのみなさんと\n対戦できるそうです。お、お手柔らかにお願いしますね……\n……ってぇ～！？　フブキちゃん、わたしのこと狙わないで～っ！？=In Friend Battle, you can challenge your friends and clanmates!\nP-Please go easy on me...\n...Whaaaat?! Fubuki-chan, don't target me~!
+
+// --- arcade_story_list ---
+さらなる高みへ！=To New Heights!
+
+チーズを見張ろう！=Keep an Eye on the Cheese!
+
+小さき敵との攻防=Battle of Wits Against a Tiny Foe
+
+チーズの誘惑=The Temptation of Cheese
+
+芽生える愛情？=Love Is Blooming?
+
+労働は続くよどこまでも=Work Goes On and On
+
+究極への道=The Road to the Ultimate
+
+プリンは続くよどこまでも=The Pudding Goes On and On
+
+バカンスは終わらない=Vacation Never Ends
+
+競い、分かり合う絆=Bonds Forged Through Competition and Understanding
+
+教えてキャル先生=Teach me, Kyaru-sensei
+
+甘酸っぱいのは誰のせい？=Who's to blame for these bittersweet feelings?
+
+勉強なんて大嫌い…？=I Hate Studying...?
+
+鉛筆100本分の青春=A Youth of 100 Pencils
+
+ベンキョーできる系女子！=The Girl Who's Good at Studying!
+
+効果エグすぎてワロ=That Effect Is So Ridiculous LOL
+
+好きこそものの上手なれ？=Does Loving It Make You Better at It?
+
+解けない不思議=An Unsolvable Mystery
+
+より高みを目指して=Striving for Greater Heights
+
+限界へのチャレンジ=Pushing the Limits
+
+素晴らしき友情=A Wonderful Friendship
+
+戦車バトル大会、開幕！=The Tank Battle Tournament Begins!
+
+果てしなく続く闘いの走路=The Never-Ending Battlefield Track
+
+正解目指して一致団結！=United We Stand to Find the Right Answer!
+
+// (global_master.db_20230330)
+カオリと海辺で大特訓！=Training on the Beach
+
+礼に始まり礼に終わる=All About Gratitude
+
+挑め、己の限界に=Surpassing Limits
+
+本物が一番=Can't Beat the Real Thing
+
+再び、エルピス島へ！=Return to Elpis Island
+
+過熱する戦い=A Heated Contest
+
+真打登場=The Greatest Challenger
+
+戦いの果てに……=Beyond the Battle...
+
+// --- bsm_background ---
+石橋=Stone Bridge
+
+砂漠=Desert
+
+平原=Plains
+
+// --- bsm_chara ---
+攻撃力と攻撃速度を小アップ=Slightly increases ATK and ATK SPD
+攻撃力を15％アップさせ、攻撃速度を10％\nアップさせる。=Increases ATK by 15% and ATK SPD by 10%.
+
+最大HPと攻撃速度を小アップ=Slightly increases Max HP and ATK SPD
+最大HPを15％アップさせ、攻撃速度を10％\nアップさせる。=Increases Max HP by 15% and ATK SPD by 10%.
+
+敵の移動速度と攻撃速度を小ダウン=Slightly reduces enemy Movement SPD and ATK SPD
+バトル開始から３秒間、敵の移動速度と攻撃\n速度を15%ダウンさせる。=Reduces enemy Movement SPD and ATK SPD by 15% for 3 seconds from the start of battle.
+
+最大HPを中アップ=Moderately increases Max HP
+最大HPを25％アップさせる。=Increases Max HP by 25%.
+
+敵の移動速度を中ダウン=Moderately reduces enemy Movement SPD
+バトル開始から３秒間、敵の移動速度を25％\nダウンさせる。=Reduces enemy Movement SPD by 25% for 3 seconds from the start of battle.
+
+コスト上限を大アップ=Greatly increases the Cost Limit
+コスト上限を50％アップさせる。=Increases the Cost Limit by 50%.
+
+移動速度を中アップ=Moderately increases Movement SPD
+移動速度を25％アップさせる。=Increases Movement SPD by 25%.
+
+攻撃力と移動速度を小アップ=Slightly increases ATK and Movement SPD
+攻撃力を15％アップさせ、移動速度を10％\nアップさせる。=Increases ATK by 15% and Movement SPD by 10%.
+
+最大HPと移動速度を小アップ=Slightly increases Max HP and Movement SPD
+最大HPを15％アップさせ、移動速度を10％\nアップさせる。=Increases Max HP by 15% and Movement SPD by 10%.
+
+コスト上限と移動速度を小アップ=Slightly increases the Cost Limit and Movement SPD
+コスト上限を25％アップさせ、移動速度を\n10％アップさせる。=Increases the Cost Limit by 25% and Movement SPD by 10%.
+
+攻撃力を10％アップさせ、バトル開始から\n３秒間、攻撃速度を15％アップさせる。=Increases ATK by 10% and ATK SPD by 15% for 3 seconds from the start of battle.
+
+攻撃力を中アップ=Moderately increases ATK
+バトル開始から３秒間、攻撃力を25％アップ\nさせる。=Increases ATK by 25% for 3 seconds from the start of battle.
+
+攻撃速度と攻撃力をアップ=Increases ATK SPD and ATK
+バトル開始から３秒間、攻撃速度を10％アッ\nプさせ、その後、攻撃力を25％アップさせる。=Increases ATK SPD by 10% for 3 seconds from the start of battle, then increases ATK by 25%.
+
+自分の攻撃速度と敵の攻撃力をダウン=Reduces own ATK SPD and enemy ATK
+バトル開始から３秒間、自分の攻撃速度を\n10％ダウンさせ、その後、敵の攻撃力を25％\nダウンさせる。=Reduces own ATK SPD by 10% for 3 seconds from the start of battle, then reduces enemy ATK by 25%.
+
+コスト上限とHPを小アップ=Slightly increases the Cost Limit and HP
+コスト上限を25％アップさせ、HPを15％\nアップさせる。=Increases the Cost Limit by 25% and HP by 15%.
+
+相手の攻撃力と攻撃速度を小ダウン=Slightly reduces enemy ATK and ATK SPD
+敵の攻撃力と攻撃速度を10％ダウンさせる。=Reduces enemy ATK and ATK SPD by 10%.
+
+相手の移動速度を大ダウン=Greatly reduces enemy Movement SPD
+バトル開始から1.5秒間、敵の移動速度を\n50％ダウンさせる。=Reduces enemy Movement SPD by 50% for 1.5 seconds from the start of battle.
+
+敵に斬撃を飛ばして攻撃する=Attacks enemies with flying slashes
+残りHPが50％以下になった時に発動する。\n３秒間斬撃を飛ばして、大ダメージを与える。=Activates when HP falls to 50% or below. Fires slashes for 3 seconds, dealing heavy damage.
+
+スパイク・ブラザーズが敵を弾き飛ばす=Spike Brothers knock enemies back
+残りHPが70％以下になった時に発動する。\nスパイク・ブラザーズが出現し、敵に衝突\nすると小ダメージを与え、吹き飛ばす。=Activates when HP falls to 70% or below. Spike Brothers appear and deal minor damage to enemies on collision, knocking them back.
+
+敵の移動と攻撃を１秒間封じる=Seals enemy movement and attacks for 1 second
+バトル開始から３秒後に発動する。\n敵の移動と攻撃を１秒間封じる。=Activates 3 seconds after the start of battle. Seals enemy movement and attacks for 1 second.
+
+最大HPをアップ=Increases Max HP
+最大HPを15％アップさせる。=Increases Max HP by 15%.
+
+敵の移動速度をダウン=Reduces enemy Movement SPD
+バトル開始から３秒間、敵の移動速度を15％\nダウンさせる。=Reduces enemy Movement SPD by 15% for 3 seconds from the start of battle.
+
+コスト上限をアップ=Increases the Cost Limit
+
+移動速度をアップ=Increases Movement SPD
+移動速度を15％アップさせる。=Increases Movement SPD by 15%.
+
+攻撃力と移動速度をアップ=Increases ATK and Movement SPD
+攻撃力を25％アップさせ、移動速度を10％\nアップさせる。=Increases ATK by 25% and Movement SPD by 10%.
+
+最大HPと移動速度をアップ=Increases Max HP and Movement SPD
+最大HPを25％アップさせ、移動速度を10％\nアップさせる。=Increases Max HP by 25% and Movement SPD by 10%.
+
+コスト上限と移動速度をアップ=Increases the Cost Limit and Movement SPD
+
+攻撃力と攻撃速度をアップ=Increases ATK and ATK SPD
+攻撃力を25％アップさせ、バトル開始から\n３秒間、攻撃速度を15％アップさせる。=Increases ATK by 25% and ATK SPD by 15% for 3 seconds from the start of battle.
+
+攻撃力をアップ=Increases ATK
+
+バトル開始から３秒間、攻撃速度を10％アッ\nプさせ、その後、攻撃力を15％アップさせる。=Increases ATK SPD by 10% for 3 seconds from the start of battle, then increases ATK by 15%.
+
+バトル開始から３秒間、自分の攻撃速度を10\n％ダウンさせ、その後、敵の攻撃力を15％ダ\nウンさせる。=Reduces own ATK SPD by 10% for 3 seconds from the start of battle, then reduces enemy ATK by 15%.
+
+コスト上限とHPをアップ=Increases the Cost Limit and HP
+コスト上限を25％アップさせ、HPを50％\nアップさせる。=Increases the Cost Limit by 25% and HP by 50%.
+
+相手の攻撃力と攻撃速度をダウン=Reduces enemy ATK and ATK SPD
+
+相手の移動速度をダウン=Reduces enemy Movement SPD
+バトル開始から1.5秒間、敵の移動速度を\n25％ダウンさせる。=Reduces enemy Movement SPD by 25% for 1.5 seconds from the start of battle.
+
+最大HPを30％アップさせる。=Increases Max HP by 30%.
+
+バトル開始から３秒間、敵の移動速度を20％\nダウンさせる。=Reduces enemy Movement SPD by 20% for 3 seconds from the start of battle.
+
+コスト上限を75％アップさせる。=Increases the Cost Limit by 75%.
+
+移動速度を20％アップさせる。=Increases Movement SPD by 20%.
+
+攻撃力を50％アップさせ、移動速度を15％\nアップさせる。=Increases ATK by 50% and Movement SPD by 15%.
+
+最大HPを50％アップさせ、移動速度を15％\nアップさせる。=Increases Max HP by 50% and Movement SPD by 15%.
+
+コスト上限を30％アップさせ、移動速度を\n15％アップさせる。=Increases the Cost Limit by 30% and Movement SPD by 15%.
+
+攻撃力を50％アップさせ、バトル開始から\n３秒間、攻撃速度を20％アップさせる。=Increases ATK by 50% and ATK SPD by 20% for 3 seconds from the start of battle.
+
+バトル開始から３秒間、攻撃力を30％アップ\nさせる。=Increases ATK by 30% for 3 seconds from the start of battle.
+
+バトル開始から３秒間、攻撃速度を15％アッ\nプさせ、その後、攻撃力を20％アップさせる。=Increases ATK SPD by 15% for 3 seconds from the start of battle, then increases ATK by 20%.
+
+バトル開始から３秒間、自分の攻撃速度を10\n％ダウンさせ、その後、敵の攻撃力を20％ダ\nウンさせる。=Reduces own ATK SPD by 10% for 3 seconds from the start of battle, then reduces enemy ATK by 20%.
+
+コスト上限を30％アップさせ、HPを50％\nアップさせる。=Increases the Cost Limit by 30% and HP by 50%.
+
+敵の攻撃力と攻撃速度を15％ダウンさせる。=Reduces enemy ATK and ATK SPD by 15%.
+
+バトル開始から1.5秒間、敵の移動速度を\n35％ダウンさせる。=Reduces enemy Movement SPD by 35% for 1.5 seconds from the start of battle.
+
+攻撃力を50％アップさせ、移動速度を20％\nアップさせる。=Increases ATK by 50% and Movement SPD by 20%.
+
+バトル開始から３秒間、攻撃速度を20％アッ\nプさせ、その後、攻撃力を50％アップさせる。=Increases ATK SPD by 20% for 3 seconds from the start of battle, then increases ATK by 50%.
+
+最大HPを50％アップさせる。=Increases Max HP by 50%.
+
+コスト上限を100％アップさせる。=Increases the Cost Limit by 100%.
+
+最大HPを50％アップさせ、移動速度を20％\nアップさせる。=Increases Max HP by 50% and Movement SPD by 20%.
+
+コスト上限を50％アップさせ、移動速度を\n20％アップさせる。=Increases the Cost Limit by 50% and Movement SPD by 20%.
+
+攻撃力を50％アップさせ、バトル開始から\n３秒間、攻撃速度を25％アップさせる。=Increases ATK by 50% and ATK SPD by 25% for 3 seconds from the start of battle.
+
+バトル開始から３秒間、攻撃力を35％アップ\nさせる。=Increases ATK by 35% for 3 seconds from the start of battle.
+
+バトル開始から３秒間、攻撃速度を20％アッ\nプさせ、その後、攻撃力を25％アップさせる。=Increases ATK SPD by 20% for 3 seconds from the start of battle, then increases ATK by 25%.
+
+コスト上限を50％アップさせ、HPを50％\nアップさせる。=Increases the Cost Limit by 50% and HP by 50%.
+
+敵の攻撃力と攻撃速度を20％ダウンさせる。=Reduces enemy ATK and ATK SPD by 20%.
+
+バトル開始から1.5秒間、敵の移動速度を\n75％ダウンさせる。=Reduces enemy Movement SPD by 75% for 1.5 seconds from the start of battle.
+
+最大HPを100％アップさせる。=Increases Max HP by 100%.
+
+攻撃力を75％アップさせ、移動速度を30％\nアップさせる。=Increases ATK by 75% and Movement SPD by 30%.
+
+バトル開始から３秒間、攻撃力を75％アップ\nさせる。=Increases ATK by 75% for 3 seconds from the start of battle.
+
+バトル開始から1.5秒間、敵の移動速度を\n90％ダウンさせる。=Reduces enemy Movement SPD by 90% for 1.5 seconds from the start of battle.
+
+最大HPを200％アップさせる。=Increases Max HP by 200%.
+
+// --- bsm_default_machines ---
+バンディタンク・プロト１=Banditank Proto 1
+
+バンディタンク・プロト２=Banditank Proto 2
+
+バンディタンク・プロト３=Banditank Proto 3
+
+// --- bsm_mission ---
+パーツを20個獲得しよう=Obtain 20 parts
+
+パーツを25個獲得しよう=Obtain 25 parts
+
+パーツを30個獲得しよう=Obtain 30 parts
+
+パーツを35個獲得しよう=Obtain 35 parts
+
+パーツを40個獲得しよう=Obtain 40 parts
+
+パーツを45個獲得しよう=Obtain 45 parts
+
+パーツを50個獲得しよう=Obtain 50 parts
+
+総戦力を1500以上にしよう=Reach a total power of 1,500 or higher
+
+総戦力を2000以上にしよう=Reach a total power of 2,000 or higher
+
+総戦力を2500以上にしよう=Reach a total power of 2,500 or higher
+
+総戦力を3000以上にしよう=Reach a total power of 3,000 or higher
+
+総戦力を3500以上にしよう=Reach a total power of 3,500 or higher
+
+総戦力を4000以上にしよう=Reach a total power of 4,000 or higher
+
+総戦力を4500以上にしよう=Reach a total power of 4,500 or higher
+
+総戦力を5000以上にしよう=Reach a total power of 5,000 or higher
+
+総戦力を6000以上にしよう=Reach a total power of 6,000 or higher
+
+総戦力を7000以上にしよう=Reach a total power of 7,000 or higher
+
+総戦力を8000以上にしよう=Reach a total power of 8,000 or higher
+
+総戦力を9000以上にしよう=Reach a total power of 9,000 or higher
+
+総戦力を10000以上にしよう=Reach a total power of 10,000 or higher
+
+バトルポイントを累計100pt獲得しよう=Earn a total of 100 Battle Points
+
+バトルポイントを累計200pt獲得しよう=Earn a total of 200 Battle Points
+
+バトルポイントを累計300pt獲得しよう=Earn a total of 300 Battle Points
+
+バトルポイントを累計400pt獲得しよう=Earn a total of 400 Battle Points
+
+バトルポイントを累計500pt獲得しよう=Earn a total of 500 Battle Points
+
+バトルポイントを累計600pt獲得しよう=Earn a total of 600 Battle Points
+
+バトルポイントを累計700pt獲得しよう=Earn a total of 700 Battle Points
+
+バトルポイントを累計800pt獲得しよう=Earn a total of 800 Battle Points
+
+バトルポイントを累計900pt獲得しよう=Earn a total of 900 Battle Points
+
+バトルポイントを累計1000pt獲得しよう=Earn a total of 1000 Battle Points
+
+フブキから5個パーツを獲得しよう=Obtain 5 parts from Fubuki
+
+フブキから10個パーツを獲得しよう=Obtain 10 parts from Fubuki
+
+フブキから15個パーツを獲得しよう=Obtain 15 parts from Fubuki
+
+フブキから20個パーツを獲得しよう=Obtain 20 parts from Fubuki
+
+フブキから25個パーツを獲得しよう=Obtain 25 parts from Fubuki
+
+フブキから30個パーツを獲得しよう=Collect 30 parts from Fubuki.
+
+フブキから35個パーツを獲得しよう=Collect 35 parts from Fubuki.
+
+フブキから40個パーツを獲得しよう=Collect 40 parts from Fubuki.
+
+フブキから45個パーツを獲得しよう=Collect 45 parts from Fubuki.
+
+フブキから50個パーツを獲得しよう=Collect 50 parts from Fubuki.
+
+バトルポイントを800pt獲得しよう（何度でも）=Earn 800 Battle Points (repeatable).
+
+ステージ14をクリアしよう=Clear Stage 14.
+
+ステージ50をクリアしよう=Clear Stage 50.
+
+// --- bsm_navi_comment ---
+ミッションねえ……\nちょうどいいや\nどこまで片付けられるか\n賭けをしようじゃないか=A mission, huh...\nPerfect timing.\nLet's make a bet on how much of it you can clear.
+
+他人から言われた任務を\n言われるままにやるなんざ\n性に合わないんだがね……\nま、報酬は貰っとこうか=Doing a mission just because someone else told me to\nisn't really my style...\nWell, I suppose I'll take the reward.
+
+なんだい？　やれンなら\nとっとと済ませちまいな。\nフブキが早くやることやれ\nってボヤいてたよ。=What is it? If you can do it,\nthen hurry up and get it over with.\nFubuki was grumbling that you should\nget moving already.
+
+え～？　ぼくに頼みごと～？\nどうしちゃおっかな～\nちゃんとお願いできたら\n考えてあげよっかな～？=Ehh~? You want to ask me for a favor~?\nWhat should I do~?\nMaybe I'll think about it\nif you ask me nicely~?
+
+ほらほらぁ、これが\n欲しいんでしょ～？\nほんと、しょうがないよね～\nザコおに～いさん♡=Come on, come on, you want this,\ndon't you~?\nHonestly, you're such a handful,\nyou pathetic Onii-san♡
+
+へえ～、欲しいんだ～？\nぼくのた・い・せ・つ・な・モ・ノ\nあははっ！　なに考えてんの？\nもうへんふしじゃ～んｗ=Ooh~? You want it~?\nMy precious thiiiing...\nAhaha! What are you thinking?\nYou're already such a weirdo, lol!
+
+なになに～？　もしかしてまた\nおねだりするつもりなんだ？\nとか言って、ほんとはぼくに\n会いたいだけだったりして～？=What, what~? Are you planning\nto beg me for something again?\nOr maybe you just want\nto see me~?
+
+ザコお兄さんってぇ\n頼み方もワンパなのぉ～？\nもっと必死にならないと\nぼくの心は動かせないよ～？=Loser Onii-san, is that really\nthe only way you know how to ask~?\nYou're going to have to beg a lot harder\nif you want to move my heart~!
+
+あのさーザコお兄さん、\nな～んか調子乗ってない？\nぼくのこと、なんでもくれる\nチョロいやつとか思ってたりー？=Hey, Loser Onii-san,\naren't you getting a little full of yourself?\nDo you think I'm some pushover\nwho'll give you anything you want~?
+
+ざんね～ん♪\nうざいお兄さんには、もうな～んにもあげませ～ん♡\nほんとなっさけなーい♪\nばいば～い♡=Too bad~♪\nI'm not giving annoying Onii-san\nanything anymore~♡\nYou're so pathetic~♪\nBye-bye~♡
+
+きゃはは、ほんと必死～♡\nは～、面白かった。\n笑えたからいいよ～\nそれ、恵んだげる～♪=Kya-ha-ha, you're really desperate~♡\nWhew, that was fun.\nYou made me laugh, so I'll give it to you~♪
+
+は～、しょうがないな～♡\nザコお兄さんってば\nほんとよわよわで\n情けないよね～ｗ=Ugh, can't be helped~♡\nLoser Onii-san, you're so weak\nand pathetic, lol.
+
+お兄さんってば、ぼくがいないと\nほんとザッコザコだよね～\nもっと感謝しろし～♪=You're such a weakling without me around.\nYou should be a lot more grateful~♪
+
+// --- bsm_parts ---
+オムレツ=Omelet
+
+ギョーザ=Gyoza
+
+タコヤキ=Takoyaki
+
+オニギリ=Onigiri
+
+ケバブ=Kebab
+
+タイヤ（特大）=Tire (Extra Large)
+
+タイヤ（大）=Tire (Large)
+
+タイヤ（中）=Tire (Medium)
+
+タイヤ（小）=Tire (Small)
+
+キャノン=Cannon
+
+スライサー=Slicer
+
+ハンマー=Hammer
+
+ショットガン=Shotgun
+
+リフト=Lift
+
+フック=Hook
+
+// (global_master.db_20230330)
+ドリル=Drill
+
+// --- bsm_parts_bonus ---
+ドリルに<0>攻撃力+10%=Drill: <0>ATK +10%
+
+ドリルに<0>攻撃力+11%=Drill: <0>ATK +11%
+
+ドリルに<0>攻撃力+12%=Drill: <0>ATK +12%
+
+ドリルに<0>攻撃力+13%=Drill: <0>ATK +13%
+
+ドリルに<0>攻撃力+14%=Drill: <0>ATK +14%
+
+ドリルに<0>攻撃力+15%=Drill: <0>ATK +15%
+
+ドリルに<0>攻撃力+16%=Drill: <0>ATK +16%
+
+ドリルに<0>攻撃力+17%=Drill: <0>ATK +17%
+
+ドリルに<0>攻撃力+18%=Drill: <0>ATK +18%
+
+ドリルに<0>攻撃力+19%=Drill: <0>ATK +19%
+
+ドリルに<0>攻撃力+20%=Drill: <0>ATK +20%
+
+ドリルに<0>攻撃力+21%=Drill: <0>ATK +21%
+
+ドリルに<0>攻撃力+22%=Drill: <0>ATK +22%
+
+ドリルに<0>攻撃力+23%=Drill: <0>ATK +23%
+
+ドリルに<0>攻撃力+24%=Drill: <0>ATK +24%
+
+ドリルに<0>攻撃力+25%=Drill: <0>ATK +25%
+
+ドリルに<0>攻撃力+26%=Drill: <0>ATK +26%
+
+ドリルに<0>攻撃力+27%=Drill: <0>ATK +27%
+
+ドリルに<0>攻撃力+28%=Drill: <0>ATK +28%
+
+ドリルに<0>攻撃力+29%=Drill: <0>ATK +29%
+
+ドリルに<0>攻撃力+30%=Drill: <0>ATK +30%
+
+ドリルに<0>攻撃力+31%=Drill: <0>ATK +31%
+
+ドリルに<0>攻撃力+32%=Drill: <0>ATK +32%
+
+ドリルに<0>攻撃力+33%=Drill: <0>ATK +33%
+
+ドリルに<0>攻撃力+34%=Drill: <0>ATK +34%
+
+ドリルに<0>攻撃力+35%=Drill: <0>ATK +35%
+
+ドリルに<0>攻撃力+36%=Drill: <0>ATK +36%
+
+ドリルに<0>攻撃力+37%=Drill: <0>ATK +37%
+
+ドリルに<0>攻撃力+38%=Drill: <0>ATK +38%
+
+ドリルに<0>攻撃力+39%=Drill: <0>ATK +39%
+
+ドリルに<0>攻撃力+40%=Drill: <0>ATK +40%
+
+ドリルに<0>攻撃力+41%=Drill: <0>ATK +41%
+
+ドリルに<0>攻撃力+42%=Drill: <0>ATK +42%
+
+ドリルに<0>攻撃力+43%=Drill: <0>ATK +43%
+
+ドリルに<0>攻撃力+44%=Drill: <0>ATK +44%
+
+ドリルに<0>攻撃力+45%=Drill: <0>ATK +45%
+
+ドリルに<0>攻撃力+46%=Drill: <0>ATK +46%
+
+ドリルに<0>攻撃力+47%=Drill: <0>ATK +47%
+
+ドリルに<0>攻撃力+48%=Drill: <0>ATK +48%
+
+ドリルに<0>攻撃力+49%=Drill: <0>ATK +49%
+
+ドリルに<0>攻撃力+50%=Drill: <0>ATK +50%
+
+ドリルに<0>攻撃力+51%=Drill: <0>ATK +51%
+
+ドリルに<0>攻撃力+52%=Drill: <0>ATK +52%
+
+ドリルに<0>攻撃力+53%=Drill: <0>ATK +53%
+
+ドリルに<0>攻撃力+54%=Drill: <0>ATK +54%
+
+ドリルに<0>攻撃力+55%=Drill: <0>ATK +55%
+
+ドリルに<0>攻撃力+56%=Drill: <0>ATK +56%
+
+ドリルに<0>攻撃力+57%=Drill: <0>ATK +57%
+
+ドリルに<0>攻撃力+58%=Drill: <0>ATK +58%
+
+ドリルに<0>攻撃力+59%=Drill: <0>ATK +59%
+
+ドリルに<0>攻撃力+60%=Drill: <0>ATK +60%
+
+ドリルに<0>攻撃力+61%=Drill: <0>ATK +61%
+
+ドリルに<0>攻撃力+62%=Drill: <0>ATK +62%
+
+ドリルに<0>攻撃力+63%=Drill: <0>ATK +63%
+
+ドリルに<0>攻撃力+64%=Drill: <0>ATK +64%
+
+ドリルに<0>攻撃力+65%=Drill: <0>ATK +65%
+
+ドリルに<0>攻撃力+66%=Drill: <0>ATK +66%
+
+ドリルに<0>攻撃力+67%=Drill: <0>ATK +67%
+
+ドリルに<0>攻撃力+68%=Drill: <0>ATK +68%
+
+ドリルに<0>攻撃力+69%=Drill: <0>ATK +69%
+
+ドリルに<0>攻撃力+70%=Drill: <0>ATK +70%
+
+ドリルに<0>攻撃力+71%=Drill: <0>ATK +71%
+
+ドリルに<0>攻撃力+72%=Drill: <0>ATK +72%
+
+ドリルに<0>攻撃力+73%=Drill: <0>ATK +73%
+
+ドリルに<0>攻撃力+74%=Drill: <0>ATK +74%
+
+ドリルに<0>攻撃力+75%=Drill: <0>ATK +75%
+
+ドリルに<0>攻撃力+76%=Drill: <0>ATK +76%
+
+ドリルに<0>攻撃力+77%=Drill: <0>ATK +77%
+
+ドリルに<0>攻撃力+78%=Drill: <0>ATK +78%
+
+ドリルに<0>攻撃力+79%=Drill: <0>ATK +79%
+
+ドリルに<0>攻撃力+80%=Drill: <0>ATK +80%
+
+ドリルに<0>攻撃力+81%=Drill: <0>ATK +81%
+
+ドリルに<0>攻撃力+82%=Drill: <0>ATK +82%
+
+ドリルに<0>攻撃力+83%=Drill: <0>ATK +83%
+
+ドリルに<0>攻撃力+84%=Drill: <0>ATK +84%
+
+ドリルに<0>攻撃力+85%=Drill: <0>ATK +85%
+
+ドリルに<0>攻撃力+86%=Drill: <0>ATK +86%
+
+ドリルに<0>攻撃力+87%=Drill: <0>ATK +87%
+
+ドリルに<0>攻撃力+88%=Drill: <0>ATK +88%
+
+ドリルに<0>攻撃力+89%=Drill: <0>ATK +89%
+
+ドリルに<0>攻撃力+90%=Drill: <0>ATK +90%
+
+ドリルに<0>攻撃力+91%=Drill: <0>ATK +91%
+
+ドリルに<0>攻撃力+92%=Drill: <0>ATK +92%
+
+ドリルに<0>攻撃力+93%=Drill: <0>ATK +93%
+
+ドリルに<0>攻撃力+94%=Drill: <0>ATK +94%
+
+ドリルに<0>攻撃力+95%=Drill: <0>ATK +95%
+
+ドリルに<0>攻撃力+96%=Drill: <0>ATK +96%
+
+ドリルに<0>攻撃力+97%=Drill: <0>ATK +97%
+
+ドリルに<0>攻撃力+98%=Drill: <0>ATK +98%
+
+ドリルに<0>攻撃力+99%=Drill: <0>ATK +99%
+
+ドリルに<0>攻撃力+100%=Drill: <0>ATK +100%
+
+// --- bsm_solo_mode ---
+プリンセス・ストライカー１号=Princess Striker No. 1
+
+アビス・パンツァーMk－１=Abyss Panzer Mk-I
+
+第一コッコロ丸=First Kokkoro-maru
+
+フロストアクセル・シングル=Frost Accel Single
+
+勇往邁進号・壱式=Headlong Advance, Type I
+
+ぶんぶんトンカチちゃん１号=Bunbun Hammer-chan No. 1
+
+びっぐたこやき丸・あるふぁ=Big Takoyaki-maru Alpha
+
+ロケット・パンツァーα=Rocket Panzer Alpha
+
+創雷夜転・第一階位=Thunderous Nightfall, Rank I
+
+シンシアリー・ウィーラー１=Sincerely Wheeler 1
+
+ガーベージ・ウィーラー１=Garbage Wheeler 1
+
+ブロンズころろん君=Bronze Kororon-kun
+
+カルティベーターα=Cultivator Alpha
+
+万化黒鉄・壱式=Everchanging Black Iron, Type I
+
+プリンセス・ストライカー２号=Princess Striker No. 2
+
+アビス・パンツァーMk－２=Abyss Panzer Mk-II
+
+第二コッコロ丸=Second Kokkoro-maru
+
+フロストアクセル・ダブル=Frost Accel Double
+
+勇往邁進号・弐式=Headlong Advance, Type II
+
+ぶんぶんトンカチちゃん２号=Bunbun Hammer-chan No. 2
+
+びっぐたこやき丸・べーた=Big Takoyaki-maru Beta
+
+ロケット・パンツァーβ=Rocket Panzer Beta
+
+創雷夜転・第二階位=Thunderous Nightfall, Rank II
+
+シンシアリー・ウィーラー２=Sincerely Wheeler 2
+
+ガーベージ・ウィーラー２=Garbage Wheeler 2
+
+シルバーころろん君=Silver Kororon-kun
+
+カルティベーターβ=Cultivator Beta
+
+万化黒鉄・弐式=Everchanging Black Iron, Type II
+
+タンクオブメイデンMk－１=Tank of Maiden Mk-I
+
+ツインズ・ウィーラー=Twins Wheeler
+
+プリンセス・ストライカー３号=Princess Striker No. 3
+
+アビス・パンツァーMk－３=Abyss Panzer Mk-III
+
+第三コッコロ丸=Third Kokkoro-maru
+
+フロストアクセル・トリプル=Frost Accel Triple
+
+// --- srt_action ---
+// (global_master.db_20230330)
+まずはオレの番だな！=Guess I'm up first!
+
+カヤぴぃ、「ん」がついてるですよ……=Kaya-pii, ending with "X" is against the rules...
+
+覚悟するです！=Hope you're ready for this!
+
+はうっ！ま、間違ったです…=Uerghh! I... I messed up...
+
+どんどんいくですよ！=This ride isn't stopping!
+
+あうぅ…あたしの負けです…=Oh nooo... I guess I lose...
+
+おいおい、「ん」がついてるじゃねえか……=C'mon, girl. You know you can't end in "X."
+
+じ、時間切れですか！？油断したです…=W-we're out of time?! No way...
+
+あたしたちの勝ちですよ！！=We're the winners!
+
+// --- srt_panel ---
+赤くて甘酸っぱい果物。=A red, sweet-and-tart fruit.
+
+「リンゴ」の英語読み。=The English word for apple.
+
+知恵の樹になると言われる果物。実はリンゴじゃなかった説もあるとかないとか。=A fruit said to grow on the Tree of Knowledge. Some say it wasn't actually an apple, though.
+
+強くて黒くてムキムキ。バナナが大好きな生き物。=A strong, black, muscular creature that loves bananas.
+
+動物の分類のうちのひとつ。=One of the classifications of animals.
+
+ゴリラの猛々しい鳴き声をあらわした擬声語。=An onomatopoeic word for a gorilla's fierce roar.
+
+「ルナの塔」に鎮座する強力な仙猿。ゴリラではなく猿だが、親戚みたいなものなので辛うじてセーフ。=A mighty immortal ape enshrined in the Tower of Luna. Not a gorilla, but a monkey—close enough to count as a relative.
+
+特定の金管楽器をひとまとめにした呼び方。=A collective term for a particular group of brass instruments.
+
+金管楽器のうちのひとつ。=One type of brass instrument.
+
+楽器の分類のうちのひとつ。なお「サックスのれんしゅう」などのプリコネ読みは、ありそうで無い。=One of the classifications of musical instruments. Incidentally, the PriConne-style reading of phrases like 'saxophone practice' doesn't actually exist, as far as you'd think.
+
+暖かい地域で育つ、黄色くて甘酸っぱい果物。=A yellow, sweet-and-tart fruit that grows in warm regions.
+
+「パイナップル」のまた別の呼び方。=Another name for pineapple.
+
+宝石の女王とも呼ばれる、鮮やかな赤色の宝石。=A vivid red gemstone, also known as the queen of gems.
+
+装飾品に用いられる、美しく希少価値の高い鉱物。=A beautiful, rare mineral used in jewelry.
+
+ワインレッド色の宝石。ザクロ石とも呼ばれる。=A wine-red gemstone, also known as garnet.
+
+「ほうせき」の英語読み。=The English word for gemstone.
+
+「ウィスタリア家」のご令嬢「アキノ」が身に着けている美しいブローチ。=A beautiful brooch worn by Akino, a young lady of the Wistaria family.
+
+「アキノ」の専用装備。ウィスタリア家に代々伝わる輝石。=Akino's Unique Equipment. A precious gem passed down through the Wistaria family for generations.
+
+「ビール」なる飲み物によく似た飲み物。=A beverage very much like something called 'beer.'
+
+片っ方に取っ手のついた、飲み物用の容器。=A container for drinks, with a handle on one side.
+
+「ユカリ」が「ビールっぽいもの」のことを、こう呼ぶ。飲ませすぎてはいけない。=This is what Yukari calls the 'beer-like stuff.' Don't let her drink too much.
+
+「ユカリ」の専用装備。飲んでも飲んでもエターナルに湧き出てくる。=Yukari's Unique Equipment. It keeps flowing eternally, no matter how much you drink.
+
+弓と矢からなる武器。=A weapon consisting of a bow and arrows.
+
+遠くから飛ばして攻撃するタイプの武器のこと。=A type of weapon that attacks by firing projectiles from a distance.
+
+「矢」の英語読み。=The English word for arrow.
+
+「弓」の英語読み。=The English word for bow.
+
+音楽において音を書き表すための記号。=A symbol used to represent musical notes in writing.
+
+音楽における音の流れの構造。=The structure of the flow of music.
+
+「音楽」のまた別の呼び方。=Another word for music.
+
+声を用いた音楽のこと。=Music that uses the human voice.
+
+音の階名を低い順に３つ並べたもの。=Three solfege syllables arranged from lowest to highest.
+
+絵の色をつけるための材料。=A material used to add color to a picture.
+
+ペースト上のものをつめる容器。=A container for holding paste-like substances.
+
+青色のこと。または憂鬱な様子。=The color blue, or a gloomy mood.
+
+青色の絵の具。=Blue paint.
+
+刃によって攻撃する武器の総称。=A general term for weapons that attack with a blade.
+
+「剣」の英語読み。=The English word for sword.
+
+もろ刃になっている剣。=A sword with two sharpened edges.
+
+刃がついている道具や武器のこと。=A tool or weapon fitted with a blade.
+
+「ペコリーヌ」の専用装備。ペコリーヌに更なる力を与える、『王家の装備』の真なる姿。=Pecorine's Unique Equipment. The true form of the 'Royal Equipment,' which grants Pecorine even greater power.
+
+視力を補正するために、目の辺りに身に着ける道具。=An item worn around the eyes to correct vision.
+
+眼鏡やさまざまなものに用いられる、光を屈折させるための透明な物体。=A transparent object that refracts light, used in glasses and many other things.
+
+ビンの底のような厚いレンズの眼鏡。=Glasses with thick lenses like the bottoms of bottles.
+
+変装に用いられたり、外すと美人だったりする眼鏡。=Glasses used for disguises—or the kind that reveal a beauty when removed.
+
+ギルドハウスの管理人さん「カリン」がかけている眼鏡。=The glasses worn by Karin, the guildhouse manager.
+
+小さいものを拡大して見るための道具。=A tool for magnifying small objects.
+
+虫眼鏡やさまざまなものに用いられる、光を屈折させるための透明な物体。=A transparent object that refracts light, used in magnifying glasses and many other things.
+
+「虫眼鏡」のまた別の呼び方。=Another word for magnifying glass.
+
+レンズを用いて、物を大きく見たり小さく見たりする操作。=The act of using lenses to make objects appear larger or smaller.
+
+名探偵「カスミ」が愛用する探偵道具の一つ。=One of the detective tools favored by the great detective Kasumi.
+
+「カスミ」の専用装備。このルーペと、数々の事件を共にしてきた。=Kasumi's Unique Equipment. This magnifying glass has accompanied her through countless cases.
+
+焼けばジュワっと肉汁あふれる、素敵な食材。=A wonderful ingredient that releases its juices when grilled.
+
+食材を加工して、食べるために味をつけたり整えたりしたも\nの。=Food prepared by processing ingredients and seasoning or otherwise preparing them for a meal.
+
+「肉」の英語読み。=The English word for meat.
+
+骨についたままの肉。また、その状態のまま料理したもの。骨についているだけでなんだか美味しそうに見える。=Meat still attached to the bone, or a dish cooked that way. Somehow, anything on the bone just looks delicious.
+
+こんなに立派な骨付き肉、もしかするとエルピス島に存在すると噂される「ドラゴン」のものなのかもしれない。=With a bone-in cut this impressive, it might even belong to the 'dragon' rumored to live on Elpis Island.
+
+夜空に黄金に輝く美しい衛星。=A beautiful celestial body that shines golden in the night sky.
+
+まん丸に輝いた状態の月。=The moon when it shines as a perfect circle.
+
+「月」の英語読み。=The English word for moon.
+
+「月」のラテン語読み。=The Latin word for moon.
+
+特に美しく見える月。=A moon that looks especially beautiful.
+
+数少ない飛翔する哺乳類。血を吸うイメージだが、吸血種は極わずかしかいない。=One of the few mammals capable of flight. Bats are often associated with bloodsucking, but only a tiny number of species drink blood.
+
+「こうもり」の英語読み。=The English word for bat.
+
+民話や伝説に登場する種族。=A race that appears in folktales and legends.
+
+幼女の頭を撫でたり抱きしめたりするだけの簡単なお仕事。=An easy job that only involves patting little girls on the head and giving them hugs.
+
+鳥類の総称。全身を羽毛に覆われ、翼で飛翔する。=A general term for birds: feather-covered creatures that fly with their wings.
+
+ランドソル全土に現れる怪物の総称。=A general term for monsters that appear all across Landosol.
+
+「とり」の英語読み。=The English word for bird.
+
+本に封じられていた鳥型の魔物。ハツネ・シオリ姉妹が退治した。=A bird-like monster sealed inside a book. The sisters Hatsune and Shiori defeated it.
+
+足に履く物。小石やガムなどから足の裏を護る文明の極み。=Something worn on the feet. The pinnacle of civilization, protecting your soles from pebbles, gum, and the like.
+
+「くつ」のまた別の呼び方。最近あんまり言わなくない？=Another word for shoes. Does anyone even use it much these days?
+
+「くつ」の英語読み。行動速度が５くらい上がりそうな読み\n方。=The English word for shoes. Sounds like it would boost Movement SPD by about 5.
+
+おじさんから女子高生まで幅広く愛用されるおしゃれアイテ\nム。残念ながら煮ても食べられない。=A fashionable item beloved by everyone from middle-aged men to high school girls. Sadly, it can't be eaten, even if boiled.
+
+脚を覆う長い靴。特に編み上げの物はおしゃれ度において他の追随を許さない。=A long shoe that covers the leg. Lace-up styles are especially fashionable and leave all other footwear in the dust.
+
+ネコ科の哺乳類。人間と馴染みの深い動物で、そのかわいさの前に人間はただただ無力。=A feline mammal and a close companion to humans. In the face of their cuteness, people are utterly powerless.
+
+「ねこ」の英語読み。=The English word for cat.
+
+虎のようなしま模様のねこ。タビーとも呼ばれる。=A cat with tiger-like stripes. Also called a tabby.
+
+猫を指す幼児語。意外と大人も言う。=A childish word for cat. Surprisingly, grown-ups use it too.
+
+猫たちのこと。タマキがご飯を与えているが、出費が馬鹿にならないらしい。=A group of cats. Tamaki feeds them, but apparently the expense adds up.
+
+観賞用の赤く小さな魚類。縁日ですくわずにはいられないニクいやつ。=A small red fish kept for display. Impossible to resist scooping one up at a festival.
+
+魚類の一般的な呼び方。食べると頭がよくなるという噂。=A common term for fish. Rumor has it that eating them makes you smarter.
+
+魚類の一般的な呼び方。年をとると肉より食べたくなるといわれている。=A common term for fish. They say that as you get older, you start craving fish more than meat.
+
+金魚の一種。ずんぐりとした体型で顔がこぶ状に隆起しているのが特徴。=A type of goldfish, known for its plump body and a face with a raised, wen-like growth.
+
+げっ歯類の一種。=A type of rodent.
+
+「ねずみ」の英語読み。かわいくて愛される方は大体マウス。=The English word for mouse. The cute, beloved kind is usually called a mouse.
+
+ねずみの鳴き声、あるいは愛称。=A mouse's squeak, or an affectionate nickname.
+
+「ねずみ」の英語読み。科学実験に用いられる方は大体ラッ\nト。=The English word for rat. The kind used in scientific experiments is usually called a rat.
+
+鳥などの雌が産む殻に包まれた球状の物体。=A round object enclosed in a shell and laid by female birds and other animals.
+
+「たまご」の英語読み。=The English word for egg.
+
+幼い生き物。基本小さくてかわいい。=A young creature. Usually small and cute.
+
+鳥のすみかで、ここで産卵を行ったりする。=A bird's home, where it may also lay its eggs.
+
+人や物を載せて水上を進む乗り物。=A vehicle that carries people or cargo across the water.
+
+大型の船で航海すること。=To travel by sea in a large ship.
+
+帆を張って風力で進む船。=A ship that travels using the power of the wind in its sails.
+
+「ふね」の英語読み。=The English word for ship.
+
+牛がだす乳汁。そのまま飲むのはもちろん、チーズやバターなどに加工できる優れもの。=The milk produced by cows. Wonderful stuff that can be drunk as is or made into cheese, butter, and more.
+
+「ぎゅうにゅう」の英語読み。=The English word for milk.
+
+「ぎゅうにゅう」のまた別の呼び方。口に出すのはちょっと恥ずかしい。=Another word for milk. A little embarrassing to say out loud.
+
+エリザベスパークにいる牛の名前にしてマヒルのパートナー。=The name of the cow at Elizabeth Park, and Mahiru's partner.
+
+カカオを加工したお菓子。２月14日に大量消費される。=A confection made from processed cacao. Vast quantities are consumed on February 14.
+
+通常の食事以外で食す嗜好品。=A treat eaten for pleasure rather than as part of a regular meal.
+
+甘い味のするもの。疲れた時にほしくなる。=Something that tastes sweet. Just what you crave when you're tired.
+
+チョコレートの原料。含有量が多いほどビターな味わいにな\nる。=The raw ingredient used to make chocolate. The higher the cacao content, the more bitter the taste.
+
+味をしめたらしい。=Seems they've acquired a taste for it.
+
+硬い木の実。人が食すにはあまり適さないが、子どもの収集欲を刺激する魅惑の木の実。=A hard nut. Not very suitable for people to eat, but irresistible to children who love collecting them.
+
+木になる実。=A fruit that grows on a tree.
+
+硬い殻に包まれた食用の実。お菓子に入れたり酒のつまみにと色々重宝する。=An edible nut encased in a hard shell. Useful in all sorts of ways, from sweets to snacks with drinks.
+
+アンパンほどではないが、好きらしい。バトルのときは敵にぶつけてスタンさせる。=Apparently, they like it, though not as much as anpan. In battle, it can be thrown at enemies to stun them.
+
+小さく甘酸っぱい果物。種と思われる粒々は実は果実。=A small, sweet-and-tart fruit. The little bits that look like seeds are actually fruits themselves.
+
+「いちご」の英語読み。=The English word for strawberry.
+
+果物を加工した食品。パンやクラッカーに塗ったり、紅茶に入れたりする。=A food made by processing fruit. Spread it on bread or crackers, or add it to tea.
+
+大型のネコ科の猛獣。肉食。酔っぱらいを指す言葉としても使われる。=A large, carnivorous feline beast. Also used to refer to a drunkard.
+
+「とら」の英語読み。=The English word for tiger.
+
+ネコ科の哺乳類。人間となじみの深い動物で、そのかわいさの前に人間はただただ無力。=A feline mammal and a familiar companion to humans. In the face of its cuteness, people are utterly powerless.
+
+全身を毛におおわれ、四足で歩く哺乳類。=A four-legged mammal covered all over in fur.
+
+トラタイガー！=Tora Tiger!
+
+マツリが憧れる正義のヒーロー。名前にツッコんではいけな\nい。=A hero of justice whom Matsuri admires. Don't question the name.
+
+布を縫合し綿などを詰めて人や動物を似せて形作ったもの。=A figure of a person or animal made by sewing fabric and stuffing it with cotton or similar material.
+
+長い耳と短い尻尾がかわいい哺乳類。ペットとしても人気が高い。=A mammal with long ears and a short tail. Cute, and very popular as a pet.
+
+人や生き物を模ったもの。材質も様々で、玩具や観賞用、祭礼と用途は様々。=An object shaped like a person or other living creature. Made from many kinds of materials and used as a toy, decoration, or in ceremonies.
+
+「うさぎ」の英語読み。=The English word for rabbit.
+
+爆発による熱と衝撃で対象を破壊、殺傷する兵器。超危ない。=A weapon that destroys or kills its target with heat and shock from an explosion. Extremely dangerous.
+
+「ばくだん」の英語読み。=The English word for bomb.
+
+生物や環境に危険を及ぼす可能性のある物質。取り扱いには資格が必要になることもある。=A substance that may pose a danger to living things or the environment. Special qualifications may be required to handle it.
+
+遠くから飛ばして攻撃するタイプの武器のこと。反則的な発想やアイデアという意味で使われることもある。=A type of weapon that attacks by firing projectiles from a distance. Also used to describe an unfairly clever idea or approach.
+
+一度ちゃんと怒られた方がいい。=Someone really ought to give them a proper scolding.
+
+ウリ科の大きな果実。緑のしま模様の皮、赤い果肉と黒い種が印象的。=A large fruit from the gourd family, with a green striped rind, red flesh, and black seeds.
+
+小ぶりのスイカ。小玉といえどまあまあデカい。=A small watermelon. Even the mini kind is pretty big.
+
+夏の感じを表す物事。スイカの他に海や花火など。=Things that evoke summer, such as watermelons, the sea, and fireworks.
+
+ウマ科の大型の哺乳類。力が強く速く走れるため、家畜や競走馬としてなじみ深い。=A large mammal in the horse family. Strong and fast, it is familiar as both a farm animal and a racehorse.
+
+ウマ科の哺乳類。馬に比べて小型だが力が強く労働力として重宝される。=A mammal in the horse family. Smaller than a horse but strong, and prized as a working animal.
+
+「うま」の英語読み。=The English word for horse.
+
+馬が歩く時のひづめの音。=The sound of a horse's hooves as it walks.
+
+馬の種類で競走用に品種改良されたもの。=A breed of horse developed specifically for racing.
+
+クランバトルに登場する馬型の魔物。=A horse-like monster that appears in Clan Battle.
+
+腰かけるための家具。役職、地位を示す意味もある。=A piece of furniture for sitting. It can also represent a title or position.
+
+室内に配置して日常的に使用する道具の総称。=A general term for items placed indoors and used in everyday life.
+
+「いす」の英語読み。=The English word for chair.
+
+ギルドハウスに置く家具や装飾品。豪華なデザインからユニークなものまで、そのバリエーションは非常に豊か。=Furniture and decorations for the guildhouse. The selection ranges from luxurious designs to quirky pieces.
+
+陸地以外の凹所にひとつづきに水がたたえている場所。=A place where water collects in a continuous body in a depression away from the land.
+
+陸地が海と接する部分。=The part of the land that meets the sea.
+
+海辺。海水浴場として用いられることもある。ここでものを食べるとなんだかとても美味い。=The seaside. Sometimes used as a swimming beach. Somehow, food tastes especially good when eaten here.
+
+寄せてくる波が立てる音。貝殻に耳を当ててもそれっぽい音が聞こえる。=The sound made by waves rolling in. Press a seashell to your ear and you can hear something like it.
+
+砂ばかりの浜辺。城を建てたり埋まってみたりと楽しみ方は無限大。=A beach covered in sand. The ways to enjoy it are endless, from building castles to burying yourself.
+
+ランドソルから徒歩で行ける人気のビーチだが、よく魔物が現れるので意外と物騒。=A popular beach within walking distance of Landosol, though monsters often appear there, making it surprisingly dangerous.
+
+貝殻を背負って生活する甲殻類。=A crustacean that lives with a seashell on its back.
+
+貝類の外側を覆う殻。砂浜に落ちているとつい集めたくなる。=The shell covering a mollusk. When you find one on the beach, it's hard to resist collecting it.
+
+硬い外骨格を持つ節足動物。エビ、カニはもちろんミジンコもこれにあたる。=Arthropods with hard exoskeletons. Shrimp and crabs are crustaceans, as are even tiny water fleas.
+
+ランドソルのいたる所に現れる魔物。鎧のような見た目の通り硬くて厄介な敵。=A monster that appears all over Landosol. As its armor-like appearance suggests, it's a tough and troublesome foe.
+
+一般的に木管楽器を指す言葉。縦笛と横笛に分けられる。=A general term for woodwind instruments. They are divided into recorders and transverse flutes.
+
+木管楽器の一種。チャンバラごっこに使ってはいけない。=A type of woodwind instrument. Don't use it to play at sword fights.
+
+楽器の分類のうちのひとつ。息を吹き込み管内の空気を振動させ音を出す。=One of the classifications of musical instruments. Sound is produced by blowing air into the instrument and making the air inside vibrate.
+
+縦に構えて吹く笛。リコーダーやクラリネットなど。=A flute held vertically while playing, such as a recorder or clarinet.
+
+紙の束に文字や図画を印刷し製本したもの。=A collection of pages printed with text or illustrations and bound together.
+
+文字や絵を書き記すための文房具。=A writing instrument used to put words or pictures on paper.
+
+創作の物語。恋愛、歴史、ミステリーなどジャンルは多岐にわたる。=A work of fiction. Genres range from romance and history to mystery.
+
+「ほん」の英語読み。=The English word for book.
+
+本なの？　それとも杖なの？=Is it a book? Or is it a staff?
+
+魚の一種。刺身が美味い。かつおぶしなどの加工品でもおなじみ。=A type of fish. Delicious as sashimi, and familiar in processed foods such as bonito flakes.
+
+魚の一種。でかくて美味い高級魚。寿司といえばこれ。=A type of fish. A large, delicious, high-end fish—the one that comes to mind when you think of sushi.
+
+「さかな」の英語読み。=The English word for fish.
+
+「さかな」のまた別の呼び方。=Another word for fish.
+
+樹木のこと。=Another word for trees.
+
+いつから、どうしてなのかは不明だがサンタクロースがプレゼントをくれる日。=The day when Santa Claus gives out presents. No one knows when or why it started.
+
+クリスマスツリーに用いられる針葉樹。大きいものは40ｍにもなる。=A conifer used as a Christmas tree. The largest ones can grow up to 40 meters tall.
+
+クリスマスに歌われる祝歌。=A festive song sung at Christmas.
+
+チカとサレンディア救護院に起きた、聖なる夜の奇跡の物語。=A story about a Christmas Eve miracle that happened to Chika and the Sarendia Orphanage.
+
+砂糖などを煮詰め固めた菓子。=A sweet made by boiling down sugar or similar ingredients until they set.
+
+「あめ」の英語読み。=The English word for candy.
+
+棒つきの飴。=A piece of candy on a stick.
+
+持ってるだけで絵になる。=Just holding it makes for a great picture.
+
+頭が金属でできた鈍器。叩かれるととても痛い。=A blunt weapon with a metal head. Getting hit by one really hurts.
+
+頭がやわらかいじゃばらでできたおもちゃ。叩かれるとコミカルな音が鳴る。=A toy hammer with a soft accordion-like head. It makes a comical sound when it hits something.
+
+小さな槌。振ることによりいろんなものがでてくるとかこないとか。=A small hammer. Shake it and all sorts of things might—or might not—come out.
+
+イノリの得物。かわいらしい動作から繰り広げられる攻撃は凶悪。=Inori's weapon. Its attacks are vicious, despite its adorable motions.
+
+夜空に光る天体。=A celestial body that shines in the night sky.
+
+５つの頂点と辺を持つ多角形。=A polygon with five vertices and five sides.
+
+「ほし」の英語読み。=The English word for star.
+
+面や点、線、立体、またはそれらの集まり。=A collection of surfaces, points, lines, or solids.
+
+星形の海洋生物。食用には適さない。=A star-shaped marine creature. Not suitable for eating.
+
+光る様子の表現の一つ。=One way to describe something shining.
+
+空から見ないと分からない。=You'd never know unless you looked down from the sky.
+
+頭にかぶる装身具。=An accessory worn on the head.
+
+「ぼうし」の英語読み。=The English word for hat.
+
+「ぼうし」の種類の一部。=One type of hat.
+
+飲み物などを入れる容器。=A container for holding drinks.
+
+苦い飲み物。大人の味。=A bitter drink. An acquired taste for adults.
+
+「コップ」の種類の一部。=One type of drinking cup.
+
+ワンワン吠える動物。=An animal that goes 'woof woof.'
+
+「いぬ」の英語読み。=The English word for dog.
+
+「いぬ」の仲間。野生の力だ。=A member of the dog family. The power of the wild.
+
+「いぬ」の仲間。ワイルドの力だ。=A member of the dog family. Truly wild.
+
+「いぬ」のまた別の呼び方。=Another word for dog.
+
+ひらひらした布。=A piece of cloth that flutters in the wind.
+
+「はた」の英語読み。=The English word for flag.
+
+素敵なおかし。甘くて美味しい。=A wonderful sweet. It's sugary and delicious.
+
+素敵な食べ物。=A wonderful food.
+
+贈り物に最適。=Perfect for giving as a present.
+
+絆の深さは共に過ごす時間だけではない。カロリーもまた絆の証…=The bond between us isn't measured only by the time we spend together. Calories are proof of our bond, too...
+
+みんな大好き。何がとは言わないが30Pt加算される。=Everyone loves it. I won't say what it is, but it adds 30 Pt.
+
+音を信号に変換する装置。=A device that converts sound into signals.
+
+マイクは歌の必需品！=A microphone is essential for singing!
+
+ステージでの生演奏。=A live performance on stage.
+
+これがなくちゃはじまらない。=You can't get started without this.
+
+「ノゾミ」の専用装備。カルミナマーク入り！=Exclusive Equipment for "Nozomi". Decorated with the Carmina logo!
+
+口元を引き立たせる化粧品。=Cosmetics that accentuate the lips.
+
+「くちべに」の英語読み。=The English word for "lipstick."
+
+「くちべに」のまた別の呼び方。本来は赤の意味。=Another name for "lipstick." It originally means red.
+
+穀物を蒸してついた。縁起物でもある。=Made by steaming and pounding grains. It's also considered an auspicious food.
+
+「もち」のまた別の呼び方。=Another name for "mochi."
+
+正月に神仏に供える、大小ふたつ重ねの餅。=Two rice cakes, one large and one small, stacked together and offered to the gods at New Year's.
+
+もちの主な栄養素。とりすぎに注意。=The main nutrient in mochi. Don't eat too much.
+
+「もち」の英語読み。=The English word for "mochi."
+
+小さくて羽の生えた種族。=A small, winged race.
+
+「ようせい」の英語読み。=The English word for "fairy."
+
+ギルドハウスに住んでいるいたずら妖精。=A mischievous fairy who lives in the Guildhouse.
+
+雨や日差しを避ける道具。=Something used to shield you from rain or sunlight.
+
+主に雨を避けるためのかさ。=An umbrella mainly used to keep off the rain.
+
+主に日差しを避けるためのかさ。=A parasol mainly used to keep off the sun.
+
+真夏のビーチプリンセスの必需品！=A must-have for a midsummer beach princess!
+
+乱数を発生させるための道具。=A tool for generating random numbers.
+
+「さいころ」の英語読み。=The English word for "dice."
+
+賭け事。さいころの目で一喜一憂。=Gambling. The roll of the dice can make or break your day.
+
+一般的なさいころの形。=The standard shape of a die.
+
+サイコロを使ったボードゲーム。=A board game played with dice.
+
+言葉では伝えられない思いを文字にして。=Put feelings that words can't convey into writing.
+
+「てがみ」の英語読み。=The English word for "letter."
+
+「てがみ」のまた別の呼び方。=Another name for a "letter."
+
+愛を伝えるための手紙。=A letter for expressing love.
+
+房になる。となりのものは酸っぱいらしい。=They grow in bunches. Apparently, the ones next to them are sour.
+
+「ぶどう」の英語読み。=The English word for "grapes."
+
+「ぶどう」の種類の一部。=One variety of grape.
+
+「ぶどう」の種類の一部。たねがない。=One variety of grape. Seedless.
+
+もこもこの毛の動物。=A fluffy, woolly animal.
+
+「ひつじ」の英語読み。=The English word for "sheep."
+
+かわいいな～♪=So cute~♪
+
+豆からつくられるトーゴク料理。=A Tōgoku dish made from beans.
+
+「とうふ」の種類の一部。ワイルドなくちあたり。=One kind of tofu. It has a bold, robust texture.
+
+「とうふ」の種類の一部。繊細なくちあたり。=One kind of tofu. It has a delicate texture.
+
+代表的なとうふ料理。=A classic tofu dish.
+
+飛べない鳥。がーがーなく。=A flightless bird that goes "honk, honk."
+
+飛べない鳥。ぐわぐわなく。=A flightless bird that goes "quack, quack."
+
+「がちょう」の英語読み。=The English word for "goose."
+
+「あひる」の英語読み。=The English word for "duck."
+
+飛べる鳥もいる。飛べない鳥もいる。=Some birds can fly. Others can't.
+
+空を飛ぶ昆虫。=An insect that flies through the sky.
+
+「とんぼ」の種類の一部。=One type of dragonfly.
+
+「とんぼ」の種類の一部。大きい。=One kind of dragonfly. It's big.
+
+「とんぼ」の英語読み。強そう。=The English word for "dragonfly." Sounds strong.
+
+葉。=A leaf.
+
+木のはっぱ。=A leaf from a tree.
+
+「葉っぱ」の英語読み。=The English word for "leaf."
+
+樹木にならない植物。雑草。=A plant that doesn't grow into a tree. A weed.
+
+アオイが気兼ねなく話せる数少ないともだち。ともだちです。=One of the few friends Aoi can talk to without feeling self-conscious. That's right, a friend.
+
+指につける装身具。=An ornament worn on a finger.
+
+「ゆびわ」の英語読み。輪。=The English word for "ring." A circle.
+
+まーるい輪。=A nice, round ring.
+
+麻などで編まれた頑丈なひも。いろいろなものを縛ったりす\nる。=A sturdy cord braided from hemp or similar fibers. Used to tie all sorts of things up.
+
+「なわ」の英語読み。=The English word for "rope."
+
+細いなわ。=A thin rope.
+
+「ロープ」のまた別の呼び方。=Another name for "rope."
+
+ぐふふふふ。=Heh heh heh.
+
+クウカは、クウカはぁ～！=Kuuka is... Kuuka is...!
+
+攻撃を防ぐための板状の防具。=A plate of armor used to block attacks.
+
+「たて」の英語読み。=The English word for "shield."
+
+何かを防ぐものの総称。=A general term for something that protects against things.
+
+身を守る装具。=Protective gear.
+
+攻撃を受けるのではなく逸らすための盾。=A shield used to deflect attacks rather than take them head-on.
+
+ジュンのユニオンバースト。あらゆる攻撃を受け止める！=Jun's Union Burst. Blocks all attacks!
+
+貨幣。食べ物ではない。=Currency. Not food.
+
+「おかね」のまた別の呼び方。食べ物ではない。=Another name for "money." Not food.
+
+「おかね」の英語読み。食べ物ではない。=The English word for "money." Not food.
+
+少額の貨幣。食べ物ではない。=A small denomination of currency. Not food.
+
+金でできた貨幣。食べ物ではない。=A coin made of gold. Not food.
+
+ランドソルで使われる通貨単位。食べ物ではない。=The currency used in Landosol. Not food.
+
+ルピの主な使い道。食べ物も、ある。=The main use of rupies. Sometimes food, too.
+
+全てのおやつを総べるおやつのなかのおやつなの。=The snack to rule all snacks, the ultimate snack!
+
+食後に食べるの。プリンが最適なの。=Something eaten after a meal. Pudding is the best.
+
+甘い物なの。つまりプリンなの。=It's something sweet. In other words, pudding.
+
+全てのプリンはミヤコのものなの。=All pudding belongs to Miyako!
+
+首元を彩るアクセサリー。=An accessory that adorns the neck.
+
+首から下げるアクセサリー。=An accessory worn around the neck.
+
+装身具。オシャレするならマストアイテム。=Jewelry. A must-have for dressing up.
+
+「ネックレス」のまた別の呼び方。=Another name for a "necklace."
+
+稲の穂。お米がとれる。=The ears of rice. They produce rice.
+
+稲作用の耕作地。水を張るなど管理が大変。=A field for growing rice. It takes a lot of work to manage, including flooding it with water.
+
+稲を精製した穀物。ごはん！=A grain processed from rice plants. Rice!
+
+「こめ」のまた別の呼び方。=Another name for "rice."
+
+パンのもとになる穀物。=A grain used to make bread.
+
+豆からつくるトーゴク独自のソース。=A Tōgoku-style sauce made from beans.
+
+「しょうゆ」の英語読み。お豆のソース。=The English word for "soy sauce." A bean-based sauce.
+
+味付けに使う。=Used for seasoning.
+
+流れ作業を行うための機械。=A machine used to perform assembly-line work.
+
+製品の大量生産を行う施設。=A facility for mass-producing products.
+
+「こうじょう」の英語読み。=The English word for "factory."
+
+【メルクリウス財団】の威信をかけた一大事業。あの時爆発さえしなければ…=A major project that staked the prestige of the Mercurius Foundation. If only it hadn't exploded back then...
+
+きらびやかで豪華な照明器具。=A dazzling, luxurious lighting fixture.
+
+暗闇を照らす光。=Light that illuminates the darkness.
+
+しょっぱい。=Salty.
+
+「しお」の英語読み。=The English word for "salt."
+
+激しく渦を巻く潮の流れ。=A violently swirling ocean current.
+
+目で追うとフラフラしてくる。=It makes you dizzy if you follow it with your eyes.
+
+魚をとるための道具。うまく扱うにはコツが必要。=A tool for catching fish. It takes a knack to use well.
+
+「つりざお」の英語読み。=The English word for "fishing rod."
+
+腕前はプロ級らしい。=Apparently, a pro-level angler.
+
+食べ物などを煮るための調理器具。=A cooking utensil for boiling food.
+
+「なべ」のまた別の呼び方。=Another name for a "pot."
+
+「なべ」の一種。大きい。=A type of pot. Large.
+
+みんな大好き。においを嗅いだ瞬間にもう食べたくなるスパイスの魔術。=Everyone loves it. The magic of spices makes you crave it the instant you smell it.
+
+肉や野菜を入れた煮込み料理。これをおかずにご飯が食べられるかで議論が起こる。=A stew made with meat and vegetables. People debate whether it counts as a side dish to eat with rice.
+
+両端に乗ってギッタンバッコン。=Sit on opposite ends and go up and down.
+
+公園においてある遊び道具。=A playground toy.
+
+シーソーの音。=The sound of a seesaw.
+
+公園に集合ね！=Let's Meet at the Park!
+
+絵や字を書くどうぐ。=A tool for writing or drawing.
+
+トーゴクの文化デース！=Tōgoku culture, desu!
+
+「ふで」のまた別の呼び方。=Another name for a "brush."
+
+習い事の定番。=A staple of traditional lessons.
+
+墨をする道具。=A tool for grinding ink.
+
+ランドソルから遙か東の方にあるという国の文化。ニンジャ、サムライ、フジヤマ、ゲイシャなどがある。ニノンの憧れ。=The culture of a country far to the east of Landosol. It has ninjas, samurai, Mt. Fuji, geisha, and more. It's Ninon's dream.
+
+主にパワーをアップさせるためのトレーニング。=A workout mainly intended to build strength.
+
+トレーニング器具。=A piece of exercise equipment.
+
+筋肉！=Muscles!
+
+重い物をもちあげるトレーニング。=A workout involving lifting heavy objects.
+
+おばけなの。プリンをよこすの。=I'm a ghost. Give me pudding.
+
+ゆうれいなの。プリンをよこすの。=I'm a spirit. Give me pudding.
+
+ミヤコなの！　プリンをよこすの。=It's Miyako! Give me pudding.
+
+むてきなの！　プリンをよこすの。=I'm invincible! Give me pudding.
+
+【トゥインクルウィッシュ】の人助け大好き格闘少女。=The Twinkle Wish guild's fighting girl who loves helping people.
+
+ヒヨリの口癖で、座右の銘。=Hiyori's catchphrase and personal motto.
+
+【トゥインクルウィッシュ】の一途な純情ヒーラー。=The pure-hearted healer who is devoted to the Twinkle Wish guild.
+
+全てを癒すユイの得意技。=Yui's special technique that heals everything.
+
+まわりからは意外だと思われているらしい。=Apparently, people around her find this surprising.
+
+【トゥインクルウィッシュ】のクールな剣士。釣りが趣味でもある。=The cool swordswoman of the Twinkle Wish guild. She also enjoys fishing.
+
+レイの隠れた特技。=Rei's hidden talent.
+
+【リトルリリカル】のいたずら担当。３人のなかでもムードメーカーである。=The prankster of Little Lyrical. She's the mood-maker of the three.
+
+いたずらスキルにおいて右に出る者はいないといわれるほどのいたずらの達人。=A prankster so skilled that they say no one can outdo her.
+
+【王宮騎士団（ＮＩＧＨＴＭAＲＥ）】所属。ヒーローに憧れる少女。=A girl in the Royal Knights (NIGHTMARE) who looks up to heroes.
+
+正義を愛する熱いハートは誰にも負けないッス！=No one can beat her hot-blooded love of justice, dude!
+
+【悪魔偽王国軍（ディアボロス）】の双子で、おしゃまな妹。=The precocious younger twin of the Diabolos guild.
+
+そっくりだけど性格は正反対？=They look alike, but have opposite personalities?
+
+文字通り、その可愛さで人を惑わす。=Literally, she charms people with her cuteness.
+
+【悪魔偽王国軍（ディアボロス）】のプリン大好き幽霊。=The Diabolos guild's pudding-loving ghost.
+
+浮遊や壁のすり抜けなどが可能だが、やることはプリンの盗み食いくらいである。=She can float and pass through walls, but all she really does is sneak bites of other people's pudding.
+
+なの！=NANO!
+
+【ヴァイスフリューゲル　ランドソル支部】の美しさ担当。=The beauty representative of the Weissflügel Landosol Branch.
+
+罪だね。=That's a crime.
+
+ボクが美しすぎるのが悪いのかな？=Is it my fault that I'm just too beautiful?
+
+【トワイライトキャラバン】メンバーにして熾炎戦鬼煉獄血盟暗黒団団長。暗黒騎士にして終焉戦争を終わらせし旧世界の英雄。=A member of the Twilight Caravan and leader of the Blazing Flame Demons' Purgatorial Blood Pact Dark Order.\nA dark knight and hero of the old world who brought the End War to a close.
+
+またの名を！=Also known as!
+
+思春期なのでそっとしておいてあげて。=They're going through adolescence, so let's leave them be.
+
+【自警団（カォン）】の頼れるはんなりギルドマスター。=The dependable, graceful guild master of Caon.
+
+杖をくるくるまわすかわいらしい動作から繰り出される魔法の威力は侮れない…=The magic she unleashes with her adorable staff-twirling is not to be underestimated...
+
+【ラビリンス】所属の自称妹。がんばりやの受験生。=A self-proclaimed little sister of Labyrinth. A hard-working student preparing for entrance exams.
+
+妹だ。たとえ自称でも妹なのである。=She's my little sister. Even if she only says so herself, she's still my little sister.
+
+あほでもいい。健やかに生きて欲しい。=It's okay if she's a bit of an airhead. I just want her to live a happy, healthy life.
+
+【フォレスティエ】の眠れるサイキック少女。=A sleepy psychic girl from Forestier.
+
+ちょうのうりょくのことはひみつだよ。=Keep my psychic powers a secret, okay?
+
+あと５分だけ……=Just five more minutes...
+
+シオリンだーいすき！=I love Shiorin soooo much!
+
+【トワイライトキャラバン】のぐうかわサイツヨ魔法少女。=The Twilight Caravan's super-cute, super-strong magical girl.
+
+魔法を使う少女。何歳まで魔法少女を名乗れるのかは識者の間でも見解が分かれる。=A girl who uses magic. Even experts can't agree on how old you can be and still call yourself a magical girl.
+
+最高にかわいいの意。=It means extremely cute.
+
+【自警団（カォン）】の頭脳派美少女名探偵。=Caon's brilliant young detective and brains of the guild.
+
+解いた謎は数えきれない。事件が名探偵を呼び寄せるのか…=She's solved countless mysteries. Do the cases summon the great detective, or...?
+
+真実を追い求める気高き職業。探偵には助手がつき物である。=An honorable profession devoted to seeking the truth. A detective always has an assistant.
+
+【フォレスティエ】のギルドマスター。母性が溢れに溢れているお姉さん。=Forestier's guild master, an older sister overflowing with maternal affection.
+
+魔物すら保育してしまう。=She even takes care of monsters.
+
+【ルーセント学院】の勉強が苦手な、天真爛漫ギャル。九九はできるようになった…？=A cheerful, carefree gal at Lucent Academy who's terrible at studying. Has she finally learned her multiplication tables...?
+
+カリスマ性に満ち溢れたモデル。=A model brimming with charisma.
+
+イケてる女の子。=A stylish girl.
+
+【自警団（カォン）】所属の歌と踊りを愛する南国少女。=A tropical girl from Caon who loves singing and dancing.
+
+琉球犬ナックルアロー！=Ryukyu Hound Knuckle Arrow!
+
+カオリの故郷の挨拶。はいた～い！=A greeting from Kaori's homeland. Haitai~!
+
+【ルーセント学院】のセクシーな新米教師。=A sexy rookie teacher at Lucent Academy.
+
+新米だけど、生徒に寄り添ういい先生。=Though she's new to teaching, she's a good teacher who cares about her students.
+
+スズナがイオを呼ぶ際の呼称。イオちゃんの意味。=What Suzuna calls Io. It's the equivalent of Io-chan.
+
+【リトルリリカル】の甘えん坊担当。るんたった～るんたっ\nた～♪=The affectionate one of Little Lyrical. ♪La-di-da~ La-di-da~♪
+
+ぴょんぴょ～ん♪=Boing-boing~♪
+
+【サレンディア救護院】の泣き虫でも、臆病でも、勇気を出してがんばる女の子。=A girl from Sarendia Orphanage who works hard with courage, despite being a crybaby and a coward.
+
+ちいさくても名女優。=A great actress, no matter how small she is.
+
+【悪魔偽王国軍（ディアボロス）】の双子で、姉のツンデレ\nシャイガール。=The tsundere, shy older twin of the Diabolos guild.
+
+顔は似てても性格は異なる。=They may look alike, but their personalities are different.
+
+照れの裏返しで、つい強めのことを…=She says harsh things because she's embarrassed...
+
+華麗なる指さばき。=Dazzling finger work.
+
+【サレンディア救護院】所属。おとなしそうに見えて彼女が振るうぷうきちは意外と強烈。=A member of Sarendia Orphanage. She looks quiet, but the Puukichi she wields is surprisingly powerful.
+
+ぷうきちといつも一緒の一心同体。=She's inseparable from Puukichi.
+
+【サレンディア救護院】の愛すべきドジっ子ご奉仕メイド。=Sarendia Orphanage's beloved, clumsy maid who loves to serve.
+
+ご主人様に心よりお仕えしちゃいます。=I'll serve my master with all my heart!
+
+いろいろ壊して大変。=She's always breaking things, and it's a real handful.
+
+【牧場（エリザベスパーク）】に派遣されている護衛。サボっているわけではない。スローライフを満喫しているだけであ\nる。=A guard assigned to Elizabeth Park. She's not slacking off; she's just enjoying the slow life.
+
+だらけていても、やるときはやる…たぶん…きっと…=Even when she's lazing around, she gets the job done... probably... maybe...
+
+【トワイライトキャラバン】メンバー。愛が重い。とても、重い。=A member of the Twilight Caravan. Her love is intense. Very intense.
+
+エリコの通り名。愛のためならいろいろなものを破壊する。=Eriko's nickname. She'll destroy all sorts of things for the sake of love.
+
+【サレンディア救護院】の頼れるギルドマスター。元王宮騎士団副団長でもある。=The dependable guildmaster of the Sarendia Orphanage. She was also once the vice-captain of the Royal Knights.
+
+ママと呼ばれるような年齢ではなくとも、子どもがいなくて\nも、ママはママ。=Even if you're not old enough to be called a mom, and even if you don't have children,\na mom is still a mom.
+
+【カルミナ】不動のセンター。トップ・オブ・アイドル。=Carmina's unshakable center. The top of the idol world.
+
+お忍びで行動するのが大変。=It's tough having to go around incognito.
+
+【ヴァイスフリューゲル　ランドソル支部】のトーゴクかぶれの戦士。天下統一デス！=A Tōgoku-obsessed warrior from the Weissflügel Landosol Branch. Unify the realm, desu!
+
+トーゴクの文化が大好きだが、間違って覚えていることも多\nい。=She loves Tōgoku culture, but often gets things wrong when learning about it.
+
+愛読書は『BUSHIDO』デース！=My favorite book is BUSHIDO, desu!
+
+【悪魔偽王国軍（ディアボロス）】所属の占い師。ドクロは実は父親。=A fortune-teller with Diabolos. The skull is actually her father.
+
+当たるも八卦、当たらぬも八卦。=Whether it comes true or not, fortune-telling is fortune-telling.
+
+【メルクリウス財団】を立ち上げたギルドマスター。彼女の商いは世界を変える。=The guildmaster who founded the Mercurius Foundation. Her business will change the world.
+
+商才溢れるお嬢様。=A shrewd Ojou-sama with a knack for business.
+
+【牧場（エリザベスパーク）】のマスター。個性豊かなギルドメンバーを温かく束ねるお姉さん。=The master of Elizabeth Park. A big-sisterly figure who warmly keeps its colorful guild members together.
+
+牧場の経営はお任せだべ。=Leave running the ranch to me, y'hear?
+
+それは、高く険しい。=It's a steep and treacherous climb.
+
+【メルクリウス財団】財務担当の敏腕お姉さん。…普段は。=The Mercurius Foundation's talented big-sisterly treasurer... Usually.
+
+ユカリのような大人のこと。=An adult like Yukari.
+
+【リトルリリカル】最年少だが、勉強熱心で頭がとても良い。ニンジンやピーマンが苦手。=The youngest member of Little Lyrical, but very studious and smart. She can't stand carrots or green peppers.
+
+リトルリリカルの中でも一番の真面目でしっかり者。=The most serious and dependable member of Little Lyrical.
+
+【王宮騎士団（ＮＩＧＨＴＭAＲＥ）】団員。団長の懐刀？=A member of the Royal Knights (NIGHTMARE). The captain's right-hand woman?
+
+トモの家に伝わる神速の剣技。奥義は阿修羅。=The family sword style passed down by Tomo, renowned for its blinding speed. Its secret technique is Ashura.
+
+【牧場（エリザベスパーク）】のメンバー。病弱ながらもひたむきにがんばる少女。=A member of Elizabeth Park. A frail girl who keeps giving her all.
+
+お姉ちゃんが大好き。=She adores her big sister.
+
+【フォレスティエ】のぼっちアーチャー。植物とお話しはできるがそれはそれとしてぼっち。=Forestier's lone archer. She can talk to plants, but she's still all alone.
+
+ぼっち。咳をしてもぼっち。=All alone. Even when she coughs, she's all alone.
+
+バイバイぼっちできる日は近い！！　…はず。=The day she can say goodbye to being alone is just around the corner!! ...Probably.
+
+【カルミナ】メンバー。精霊を友とする風の唱喚歌姫。=A member of Carmina. A wind-summoning songstress who befriends spirits.
+
+唱喚術師。歌により精霊を呼び出す幻の秘術を使う。字の間違いに注意。=A spirit-summoning songstress. She uses a rare art to call spirits through song. Mind the kanji!
+
+その歌はあらゆる者を魅了する。=Her song enchants everyone who hears it.
+
+【自警団（カォン）】の突撃隊長。面倒見のいい獣人族の\n少女。=Caon's assault captain. A caring beastfolk girl.
+
+【悪魔偽王国軍（ディアボロス）】マスターであり、伝説の吸血鬼。世界征服のため今日もがんばる。=The master of Diabolos and a legendary vampire. She works hard every day toward world domination.
+
+血を吸う生き物。恐ろしい化け物のはずだが、なぜか弱点は多いらしい。=A creature that sucks blood. It should be a fearsome monster, but apparently it has plenty of weaknesses.
+
+かつてランドソル中を恐怖のるつぼにたたき落としたといわれる。=It's said to have once plunged all of Landosol into a maelstrom of terror.
+
+夜を統べているらしい。=Apparently, she reigns over the night.
+
+【ヴァイスフリューゲル　ランドソル支部】の妄想担当。=The Weissflügel Landosol Branch's resident daydreamer.
+
+淑女の嗜み…？=A lady's pastime... maybe?
+
+【メルクリウス財団】所属のタイヤキ屋。しかしてその正体は…にゃっ！にゃにゃっ！=A taiyaki seller with the Mercurius Foundation. But her true identity is... Meow! Meow-meow!
+
+猫のような姿をした女の子。=A girl with a catlike appearance.
+
+ランドソルを騒がす謎の義賊。その正体は謎に包まれている。=A mysterious phantom thief who stirs up trouble in Landosol. Her true identity is shrouded in mystery.
+
+【王宮騎士団（ＮＩＧＨＴＭAＲＥ）】団長。仮面の下は、誰も知らない知られちゃいけない。=The captain of the Royal Knights (NIGHTMARE). No one knows what's beneath that mask—and no one must ever know.
+
+とっても強い団長だ。=She's one incredibly strong captain.
+
+【メルクリウス財団】所属のバイト戦士。実はドラゴンスレイヤー。=A part-time warrior with the Mercurius Foundation. She's actually a Dragon Slayer.
+
+手取り足取り教えてくれるぞ。もちろん有償だぞ。=She'll teach you every little thing, hands-on. Of course, there's a fee.
+
+徹底して効率にこだわる人のこと。ゲームのプレイスタイルの一つ。=Someone who is utterly devoted to efficiency. A style of playing games.
+
+【ラビリンス】所属の自称お姉ちゃん。お姉ちゃんにまかせなさい。=Labyrinth's self-proclaimed big sister. Leave it to Big Sis!
+
+おねえちゃんだよ！！=I'm your big sis!!
+
+【ルーセント学院】の生徒。大人のレディにして、罪な女らしい。=A student at Lucent Academy. A mature lady—and apparently quite the heartbreaker.
+
+おとなのレディっていったらおとなのレディ！=I'm a mature lady, so I'm a mature lady!
+
+【トワイライトキャラバン】所属の危険な科学者。実験に\n夢中。=A dangerous scientist with the Twilight Caravan. She's completely absorbed in her experiments.
+
+実験の犠牲になった者、数知れず。=Countless victims have fallen prey to her experiments.
+
+隻眼の悪魔。近づかぬが吉。=The One-Eyed Devil. Best not to get too close.
+
+【牧場（エリザベスパーク）】のリマ。実はギルドメンバーで一番の乙女ハートの持ち主。=Elizabeth Park's Lima. Surprisingly, she has the biggest girlish heart of anyone in the guild.
+
+魅惑の毛並。=A bewitching coat.
+
+【ヴァイスフリューゲル　ランドソル支部】のギルドマスターで軍人。いつもメンバーにふりまわされる苦労人の白翼の指揮官。=The military guildmaster of the Weissflügel Landosol Branch. A White-Wing commander who is always being run ragged by her members.
+
+こ、子どもではない！=I-I'm not a child!
+
+【カルミナ】メンバーで本職はテーラー。華麗な糸さばきでいろいろなものを縛り上げる。=A member of Carmina whose day job is tailoring. With deft fingers and thread, she ties up all sorts of things.
+
+裁縫はお任せ。=Leave the sewing to me.
+
+悪い虫を近づけさせない。=She keeps troublesome suitors away.
+
+【ヴァイスフリューゲル　ランドソル支部】の隠密担当。どこにでもいて、どこにもいない。=The Weissflügel Landosol Branch's stealth specialist. She's everywhere, yet nowhere.
+
+そんな名前じゃないですよ～！=That's not my name~!
+
+【トワイライトキャラバン】ギルドマスター。気っ風のいい釣り人。剣の腕もすごい。=The guildmaster of the Twilight Caravan. A free-spirited fisher with formidable sword skills.
+
+魔物も姉御と慕っている。=Even monsters look up to her as their big sis.
+
+蒼空の騎空士、を目指す女の子。=A girl who dreams of becoming a Skyfarer of the Azure.
+
+空を巡る者達のこと。もっとも自由でもっとも危険な職業と言われる。=People who travel across the skies. It's said to be the freest—and most dangerous—profession of all.
+
+【美食殿】ギルドマスター。何でもおいしく食べてしまう。やばいですね☆=The guildmaster of the Gourmet Guild. She'll eat just about anything. Yabai desu ne☆
+
+食べるのが大好きだ。=She absolutely loves eating.
+
+装備すると大幅にパワーアップするが、お腹が減ってしまうらしい。=Equipping it gives you a huge power boost, but apparently makes you hungry.
+
+アストライア王家の王女。=A princess of the Astoria Royal Family.
+
+【美食殿】所属のエルフの少女。主さまファースト。=An elf girl with the Gourmet Guild. Aruji-sama comes first.
+
+女神アメスの神託を受けた導き手。=A guide who received an oracle from the goddess Ameth.
+
+神に仕える女性のこと。=A woman who serves the gods.
+
+なりゆきで【美食殿】に所属している謎のネコミミ少女。ヤバイわよ！=A mysterious cat-eared girl who somehow ended up in the Gourmet Guild. Yabai wa yo!
+
+は？　意味わかんないんだけど！=Huh? What are you even talking about?!
+
+世界を敵に回して戦う自称・大罪人。天楼覇断剣はすべてを断ち切る！=A self-proclaimed great sinner who wages war against the whole world. The Tenrou Hadan Sword cuts through everything!
+
+いつか必ず森番になると誓うエルフの少女。=An elf girl who swore she'd become a forest keeper someday.
+
+エルフの女性。=An elven woman.
+
+森の守護者として一人前になるべく、日々修行に打ち込んでいる。=She trains day after day to become a full-fledged guardian of the forest.
+
+七冠（セブンクラウンズ）の一人。千変万化の変貌大妃。=One of the Seven Crowns. The Metamorphosis Empress of a Thousand Forms.
+
+ネネカの二つ名。変貌大妃。=Neneka's title: the Metamorphosis Empress.
+
+もう一人の私。=My other self.
+
+【王宮騎士団（ＮＩＧＨＴＭAＲＥ）】副団長にして、七冠\n（セブンクラウンズ）の一人。かなりの享楽主義者。=The vice-captain of the Royal Knights (NIGHTMARE) and one of the Seven Crowns. Quite the hedonist.
+
+クリスティーナの二つ名。誓約女君。=Christina's title: Regina Geas.
+
+別名、問題児。=Also known as a troublemaker.
+
+【ドラゴンズネスト】所属のドラゴン族。可愛い顔して意外と毒舌。=A dragonkin with Dragon's Nest. She's got a surprisingly sharp tongue for someone with such a cute face.
+
+イノリの得意技。=Inori's specialty.
+
+【ドラゴンズネスト】の幹部であるあたしにひれ伏すですよ！=Bow before me, for I am an executive of Dragon's Nest!
+
+【ドラゴンズネスト】所属のドラゴン族の喧嘩屋。=A dragonkin brawler from Dragon's Nest.
+
+喧嘩上等。=Bring it on!
+
+【ドラゴンズネスト】の謎多きギルドマスター。ボス。=The enigmatic guildmaster of Dragon's Nest. The Boss.
+
+親分、首領の意味。=A boss or head honcho.
+
+【聖テレサ女学院（なかよし部）】メンバー。ガチめのバイブスの持ち主。=A member of the Friendship Club at St. Theresa's Academy. She's got seriously intense vibes.
+
+別に怒っていたり機嫌が悪いわけではないらしい。=Apparently, she's not angry or in a bad mood.
+
+テレ女のやべーやつ。すなわち、クロエのこと。=The wild one at Terujo. In other words, Chloe.
+
+【聖テレサ女学院（なかよし部）】のちぇる～ん☆担当。=The Friendship Club's resident Cheru~n☆ girl.
+
+ちぇるりれれろりろりろ。=Cherurirerero-riroriro.
+
+テレ女のやべーやつ。すなわち、チエルのこと。=The wild one at Terujo. In other words, Chieru.
+
+【ユニちゃんズ】のギルドマスター。天才とは孤独なものである。=The guildmaster of Yuni-chan's. Genius is a lonely thing.
+
+象牙の塔にひきこもり、日々勉学に勤しんでいる。=She shuts herself away in an Ivory Tower and devotes every day to her studies.
+
+テレ女のやべーやつ。すなわち、ユニのこと。=The wild one at Terujo. In other words, Yuni.
+
+人に代わり労働を行う機械。人型はロマン。=A machine that does work in place of a person. A humanoid design is the dream.
+
+魔法で駆動する機械。人を助けたり、戦うこともできる。=A machine powered by magic. It can help people and even fight.
+
+歯車等の組み合わせで複雑な動きが出来る仕組み。=A mechanism that produces complex movements through combinations of gears and other parts.
+
+なかよし部の粋を集めたサイキョウのロボット。=The strongest robot, crafted from the very best of the Friendship Club.
+
+不細工ポンコツ丸とは聞き捨てならんな…大概にしたまえ。=I won't stand for you calling me an ugly old scrapheap... That's quite enough.
+
+じめじめしたところに生える。植物ではなく菌糸類。=It grows in damp places. It's not a plant, but a fungus.
+
+その多くは鮮やかな色をしており、食べると脳や体に支障をきたす。=Many have vivid colors, and eating them can harm the brain and body.
+
+ピザやパスタに合うおいしいきのこ。=A delicious mushroom that goes well with pizza and pasta.
+
+歩くきのこ。ペコリーヌ曰く、煮込むと意外とおいしいらし\nい。=A walking mushroom. According to Pecorine,\nit's surprisingly tasty when stewed.
+
+百獣の王ともいわれるネコ科の大型肉食獣。=A large carnivorous feline, known as the king of beasts.
+
+ライオンの別称。とある国では守護動物とされていた。=Another name for a lion. In one country, it was revered as a guardian animal.
+
+立派なたてがみを持つ最強の獣。=The mightiest beast, with a magnificent mane.
+
+馬や雄のライオンの首周りに生えている毛。=The hair that grows around a horse's or male lion's neck.
+
+獅子座の魔星獣。刃向かうものは灼熱の咆哮で焼き尽くす。=The Star Beast of Leo. It burns anyone who dares oppose it with its scorching roar.
+
+色のついた芯を木で覆った筆記用具。=A writing tool with a colored core encased in wood.
+
+赤い色の鉛筆。テストの丸つけといえばこれ。=A red pencil. Perfect for marking answers on a test.
+
+先が尖っていて、細かいものを書くのに適している。=It has a sharp tip, making it ideal for writing small details.
+
+鉛筆、消しゴムなど、机まわりの道具の総称。=A general term for items used at a desk, such as pencils and erasers.
+
+クロエお気に入りの棒状に尖った武器。=Chloe's favorite pointy, rod-shaped weapon.
+
+自らエネルギーを作り出す、熱と光を放つ星。=A star that generates its own energy and gives off heat and light.
+
+太陽を親しんで呼ぶときの呼称。=An affectionate name for the sun.
+
+太陽が発している光のこと。=The light emitted by the sun.
+
+空に雲が少なく、太陽が出ていて、あたたかい日。=A warm, sunny day with few clouds in the sky.
+
+魔法の浮力で空を飛ぶ風船の乗り物。=A balloon vehicle that flies through the sky using magical lift.
+
+風船などで機体を浮かせ、動力や舵をつけた空を飛ぶ船。=A flying ship lifted by balloons and equipped with an engine and rudder.
+
+飛行できる乗り物に乗って空を移動すること。=Traveling through the sky aboard a flying vehicle.
+
+モニカ提督が指揮する（予定の）飛空艇艦隊。=The fleet of airships that Admiral Monika is (supposed to) command.
+
+茎にとげがある、美しい赤い花。=A beautiful red flower with thorns along its stem.
+
+人里近くに多い、とげのある低木の総称。=A general term for thorny shrubs commonly found near human settlements.
+
+植物の繁殖用の器官。きれいなものが多い。=The reproductive part of a plant. Many are beautiful.
+
+バラの花の別称。色の名前を指すときにも使われる。=Another name for a rose. It can also refer to the color.
+
+小さく握ったご飯の上に魚などをのせたトーゴク料理。=A Tōgoku dish made by placing fish or other toppings on a small ball of rice.
+
+一口大の酢飯に新鮮な魚介の切り身を乗せたごちそう。=A delicacy of fresh seafood slices atop bite-sized balls of vinegared rice.
+
+赤身のおいしい魚。=A delicious fish with rich red flesh.
+
+捕獲するのが一苦労なトゥンヌスを贅沢に使ったにぎりずし。=A luxurious nigiri sushi made with Tunnus, a fish that's incredibly hard to catch.
+
+オーマでとれるのは最高級の魚、トゥンヌス。=The finest fish caught in Ooma is Tunnus.
+
+自分の姿をうつすふしぎなどうぐ。=A mysterious tool that reflects your own image.
+
+光を反射させることができるどうぐ。=A tool that reflects light.
+
+身だしなみを整えるためにつかうどうぐ。=A tool used to tidy up your appearance.
+
+ああ、ボクは今日も美しいね！=Ah, I'm beautiful today, too!
+
+女王や姫が頭頂部に着用する豪華な装飾品。=A lavish ornament worn atop the head by queens and princesses.
+
+王族などが身に着ける豪華なかぶりもの。=An elaborate headpiece worn by royalty and others of high rank.
+
+主に飾り付けるため身に着けるもの。=A general term for things worn as decoration.
+
+装飾品。オシャレするならマストアイテム。=An ornament. A must-have item when dressing up.
+
+実は強大な力を秘めた王家の装備の一部。=A piece of the Royal Equipment, which secretly holds immense power.
+
+肉や野菜をダシでじっくり煮込んだ熱々の料理。=A piping-hot dish of meat and vegetables slowly simmered in broth.
+
+肉や野菜を煮込んだ料理。=A dish made by simmering meat and vegetables.
+
+ラースドラゴンの尻尾のダシで煮込んだ至高のおでん。=The ultimate oden, simmered in a broth made from the tail of the Rage Dragon.
+
+魔法の力で光を発するどうぐ。=A tool that produces light through magical power.
+
+熱による放射を利用して発光するガラスの球。=A glass sphere that emits light using heat radiation.
+
+小さめの電球のこと。=A small light bulb.
+
+光がまたたく様をあらわす擬音。=An onomatopoeia for the way light twinkles.
+
+真実導く閃きの力。名探偵にかかればどんな難事件も解決！=A flash of insight that leads to the truth. A great detective can solve even the toughest cases!
+
+空に浮かぶ、水滴や氷の粒のかたまり。雨や雷の生みの親。=A mass of water droplets and ice crystals floating in the sky. The source of rain and thunder.
+
+夏の空でよく見られるもくもくと盛り上がった大きな雲。=A huge, billowing cloud often seen in the summer sky.
+
+雲がかかり太陽が見えない天気。=Weather in which clouds cover the sun.
+
+口にいれるとシュワっと溶ける、白くてふわふわな甘いおか\nし。=A fluffy white sweet that melts and fizzes in your mouth.
+
+雷雲を従え、無邪気に暴れるカミナリ娘。=A carefree, rambunctious girl who commands thunderclouds.
+
+木を切ったりできるどうぐ。武器にもなる。=A tool for chopping wood. It can also be used as a weapon.
+
+石でできた斧。武器や農工具として使われる。=An axe made of stone. Used as a weapon or farming tool.
+
+柄の先に厚くて重い刃のついた武器。=A weapon with a thick, heavy blade attached to the end of a handle.
+
+熟練のゴブリン戦士が持つ武器。=A weapon carried by seasoned goblin warriors.
+
+自然に湧き上がるお湯でつくったお風呂。よくあたたまろう。=A bath filled with naturally hot spring water. Warm yourself right up!
+
+岩の間にお湯をためてつくったお風呂。=A bath made by filling a gap between rocks with hot spring water.
+
+野外や屋外に設置された屋根のないお風呂。=An outdoor bath with no roof overhead.
+
+体の疲れや不調に効く有名な温泉。=A famous hot spring said to ease fatigue and other ailments.
+
+牧場に湧き出た天然温泉の施設。入浴して疲れを癒そう。=A natural hot spring facility on the ranch. Take a soak and relax.
+
+快眠の必需品。=A must-have for a good night's sleep.
+
+抱くようにして使用する大型のまくら。=A large pillow designed to be hugged while sleeping.
+
+ふとん、まくら、寝間着など、寝るときに使うものの総称。=A general term for things used for sleep, such as futons, pillows, and pajamas.
+
+「枕」の英語読み。=The English word for makura: “pillow.”
+
+シオリからのプレゼント。本当はいつでもどこでも持ち歩きたい。=A present from Shiori. She really wishes she could carry it with her everywhere, all the time.
+
+絵や写真がのっている楽しい読みもの。=An entertaining read filled with pictures and photographs.
+
+インタビューやエンタメ等色々なものが盛り込まれた読み物。=A publication packed with all sorts of things, including interviews and entertainment.
+
+ファッションに関する記事が載った雑誌。=A magazine featuring articles about fashion.
+
+ランドソルで性別年代を問わず大人気。=A huge hit in Landosol with people of every age and gender.
+
+叩いて音を出す楽器。ドンドコドン！=A musical instrument played by striking it. Boom-ba-dum!
+
+叩くと高い音が出る小型の太鼓。=A small drum that makes a high-pitched sound when struck.
+
+太鼓やシンバル等の打楽器を一人の奏者で演奏可能にした物。=An instrument that lets a single performer play percussion such as drums and cymbals.
+
+底面の膜に金属線が張られている小型の太鼓。=A small drum with metal wires stretched across its bottom head.
+
+打つ、こする、振るなどして音を出す楽器の総称。=A general term for instruments that make sounds by being struck, rubbed, shaken, and so on.
+
+夜空に見える星を線でつないで様々な事物に見立てた物。=A pattern formed by connecting stars in the night sky, representing various objects.
+
+宇宙に存在する星々の総称。地球も月も太陽も。=A general term for the stars and celestial bodies in space. That includes Earth, the Moon, and the Sun.
+
+様々な星やガス状の物質、宇宙の塵等が集まった巨大な天体。=A vast celestial body made up of stars, gaseous matter, cosmic dust, and more.
+
+太陽が沈み、月や星が見えるくらい暗くなった空。=The sky after sunset, once it's dark enough to see the Moon and stars.
+
+夜空を彩る主役たち。=The stars that take center stage in the night sky.
+
+あの星座…おにぎりに見えませんか？やばいですね☆=That constellation... doesn't it look like a rice ball? Yabai desu ne☆
+
+あまくてすっぱい夏の野菜。実はナスの仲間。=A sweet-and-sour summer vegetable. It's actually related to eggplants.
+
+一口サイズのトマト。黄色の種類もある。=A bite-sized tomato. Some varieties are yellow, too.
+
+「蕃茄」トマトの別名。=Another name for tomatoes.
+
+トマトなどを煮詰めて味をつけた調味料。=A condiment made by boiling down tomatoes and adding seasoning.
+
+草が生い茂る広い空き地。=A wide, open area overgrown with grass.
+
+木がほとんどなく、花や草に覆われた大地。=An expanse of land with few trees, covered in flowers and grass.
+
+草などが生えた広い平地。=A wide, flat stretch of land covered in grass and other plants.
+
+雨上がりの空でたまに見られる、太陽光の反射でできる奇跡。=A miracle sometimes seen after rain, formed by sunlight reflecting in the sky.
+
+虹の別称。虹の七色のことでもある。=Another name for a rainbow. It can also refer to the rainbow's seven colors.
+
+虹にみられる七種の色。赤橙黄緑青藍紫で構成される。=The seven colors of the rainbow: red, orange, yellow, green, blue, indigo, and violet.
+
+空に向かって伸びるように現れた虹。=A rainbow that appears to stretch upward toward the sky.
+
+雨が止んでから少しの間のこと。=The brief period just after the rain stops.
+
+真っ青でさわやかな海のような、かき氷などにかける蜜。=A vivid blue, refreshing syrup for shaved ice, like the sea on a clear day.
+
+アイスクリームや果物等をカラフルにのせた豪華なかき氷。=A lavish shaved-ice treat topped with colorful ice cream, fruit, and more.
+
+美しい羽でひらひらと舞う、妖精みたいな虫。=A fairy-like insect that flutters about on beautiful wings.
+
+大型で美しい蝶の一種。多くは後翅に長い突起を持つ。=A large, beautiful butterfly. Many have long, tail-like projections on their hindwings.
+
+大きな黒い羽で舞う美しい蝶。=A beautiful butterfly that flutters on large black wings.
+
+人や獣、鳥や魚以外の小動物の総称。大抵のものは数が多い。=A general term for small creatures other than people, beasts, birds, and fish. Most are found in large numbers.
+
+昆虫網に分類される、足が六本ある節足動物の総称。=A general term for six-legged arthropods classified as insects.
+
+蝶の別称。又は泳ぐ姿が蝶に似ている泳ぎ方。=Another name for a butterfly. It can also refer to the swimming stroke that imitates a butterfly's movements.
+
+空高くそびえ立つ建物。=A building that towers high into the sky.
+
+「とう」の英語読み。=The English word for tō: “tower.”
+
+はるか遠くを見渡すための建物。=A building from which to look out over distant surroundings.
+
+目的の地点を監視するための高い建物。=A tall building used to keep watch over a designated area.
+
+天に届きそうなほど高い建物。=A building so tall it seems to reach the heavens.
+
+冷た～い甘～いおかし。=A cold, sweeeeet treat.
+
+アイスクリームより少しだけヘルシー。=Just a little healthier than ice cream.
+
+甘くてスーッと口いっぱいに広がる爽やかさ。=A sweet, refreshing coolness that spreads through your mouth.
+
+「アイス」の別の言い方。=Another word for ice cream.
+
+シェフィはチョコミン党。=Sheffy is firmly on Team Choco-Mint.
+
+真ん中に穴があいた輪っか状の甘いおかし。=A ring-shaped sweet with a hole in the middle.
+
+間食として食べる甘いもの。=Something sweet eaten as a snack between meals.
+
+チョコレートのかかったスタンダードなドーナツ。=A classic doughnut coated in chocolate.
+
+食べ物と交換できたり、施設に入場できたりする券。=A ticket that can be exchanged for food or used to enter a facility.
+
+約束や権利を表すための紙片。=A slip of paper that represents a promise or a right.
+
+一度クリアしたクエストをスキップできる便利なアイテム。=A handy item that lets you skip a quest you've already cleared.
+
+水に浮かぶ道具。プカプカ漂うのが気持ちいい。=A float that lets you bob on the water. Drifting along is so relaxing.
+
+「うきわ」の英語読み。=The English word for ukiwa: “inner tube.”
+
+これがあれば泳げなくても大丈夫。=With this, even people who can't swim will be fine.
+
+泳ぐのが苦手なキャル愛用の可愛いネコ型浮き輪。=A cute cat-shaped float beloved by Kyaru, who's not very good at swimming.
+
+眩しい日差しや強い照明からオシャレに守ってくれる。=Keeps you looking stylish while protecting you from glaring sunlight and harsh lights.
+
+「サングラス」の別の言い方。=Another word for “sunglasses.”
+
+レンズが黒い眼鏡。=Glasses with dark lenses.
+
+サングラスもバッチリ似合うクールな生き様。=A cool way of life that looks great with sunglasses, too.
+
+キャルのお洒落アイテム。似合いすぎてヤバイわよ！=A stylish accessory for Kyaru. It suits her so well it's unbelievable!
+
+忍者が投げる武器。=A weapon thrown by ninjas.
+
+諜報活動など、暗闇で秘密裏に活動する存在。=Someone who works in secret under cover of darkness, such as an intelligence operative.
+
+オーエドのお土産品として人気。=A popular souvenir from Ooedo.
+
+暮らしの拠点。暗くなる前に帰りたい。=A place to call home. I'd like to be back before dark.
+
+家のこと。帰ると安心する。=A home. It's reassuring to come back to one.
+
+「いえ」の英語読み。=The English word for “ie.”
+
+人が住んだり物を保管したりする為に建てられたもの。=A building made for people to live in or store things in.
+
+「ギルド」の活動の拠点。みんなの大切な場所。=The base of operations for the Guild. A place everyone holds dear.
+
+炊いたお米を握った料理。中に具材を入れても美味しい。=A dish made by shaping cooked rice into a ball. It's delicious with a filling inside, too.
+
+「おにぎり」の英語読み。=The English word for “onigiri.”
+
+食べても食べても無くならない夢のようなおにぎり。=A dreamlike rice ball that never runs out, no matter how much you eat.
+
+戦闘中でも手放せないですね☆=I can't go without it, even in battle☆
+
+緑色のにがーい野菜。=A green, bitter vegetable.
+
+ピーマンに似ているけど苦くない野菜。カラフル。=A colorful vegetable that's like a bell pepper, but not bitter.
+
+積極的に食べるといいらしい。=Apparently, it's good to eat plenty of these.
+
+にんじんも嫌いなのですがピーマンはもっとダメです。=I don't like carrots, either, but I can't stand green peppers even more.
+
+トゲトゲのいがに守られた甘い木の実。=A sweet nut protected by a prickly burr.
+
+「くり」の英語読み。=The English word for “kuri.”
+
+中の木の実を守っている。刺さると痛い。=It protects the nut inside. Getting pricked by it hurts.
+
+秋を代表する美味しいもの。=A delicious food that represents autumn.
+
+おいもを焼いた料理。=A dish made by roasting sweet potatoes.
+
+芋の種類の一部。甘くて美味しい素敵なお味。=One kind of potato. Sweet, delicious, and wonderful.
+
+「サツマイモ」の英語読み。=The English word for “satsumaimo.”
+
+焼き芋の一番おいしいタイミング。やけどに注意。=The perfect moment to eat a roasted sweet potato. Be careful not to burn yourself.
+
+とっても辛い香辛料。ピーマンの仲間。=A very spicy seasoning. A relative of bell peppers.
+
+「とうがらし」の種類の一部。=One variety of chili pepper.
+
+「とうがらし」の英語読み。=The English word for “togarashi.”
+
+料理のアクセントとなる香辛料のこと。=A seasoning that adds a little something extra to a dish.
+
+ドラモのとっておき。=Dramo's prized possession.
+
+水の中や湿った陸上に暮らす甲殻類。=A crustacean that lives in water or on damp land.
+
+「エビ」の英語読み。=The English word for “ebi.”
+
+海からの美食の贈り物。=A gourmet gift from the sea.
+
+海産物は新鮮さが命。=Freshness is everything when it comes to seafood.
+
+腰から下の部分に着ける筒状の衣服。=A tube-shaped garment worn below the waist.
+
+丈の短いスカートのこと。=A short skirt.
+
+ウエストから裾までひだを繰り返し重ねたスカートのこと。=A skirt with pleats running from the waist to the hem.
+
+腰から下の部分に着ける衣服。股のある形状をしている。=A garment worn below the waist, with separate sections for each leg.
+
+腰から下に身に着ける衣服全般のこと。=A general term for clothing worn below the waist.
+
+「ズボン」の別の言い方。=Another word for “pants.”
+
+丈の短いズボンのこと。=A pair of short pants.
+
+空を飛ぶことができる乗り物。鳥じゃないけど翼がある。=A vehicle that can fly through the sky. It has wings, but isn't a bird.
+
+船や飛行機を動かすために着いている、回転式の羽。=A rotating blade attached to a ship or aircraft to propel it.
+
+無人での遠隔操縦のこと。=Operating something remotely without a person on board.
+
+「ひこうき」の英語読み。=The English word for “hikouki.”
+
+空から降る水滴。主に雲から生ずる。=Drops of water that fall from the sky, usually from clouds.
+
+雨の日の天気のこと。=The weather on a rainy day.
+
+とても強い雨。=A very heavy rain.
+
+細長い棒状の道具。=A long, slender rod used as a tool.
+
+「つえ」の英語読み。=The English word for “tsue.”
+
+魔法を使う為の道具。振って呪文を唱えよう。=A tool for using magic. Wave it and chant a spell.
+
+長い柄の先に刃物を付けた武器。=A weapon with a blade attached to the end of a long shaft.
+
+「やり」の英語読み。=The English word for “yari.”
+
+「やり」の別の言い方。矛と盾。=Another word for “spear,” as in “spear and shield.”
+
+柄の長い道具や武器のこと。=A tool or weapon with a long handle.
+
+頭を守るための防具。=Protective gear for the head.
+
+頑丈な素材でつくられた身を守るための防具。=Protective gear made from sturdy materials to keep the body safe.
+
+「かっちゅう」の英語読み。=The English word for “kacchū.”
+
+名誉ある王宮騎士団の鎧。ランドソルの治安を守ろう。=The armor of the honorable Royal Knights. Protect the peace of Landosol!
+
+金属を喰らい、武具を操る謎の魔物。=A mysterious monster that devours metal and manipulates weapons.
+
+錠をかけたり開けたりするための道具。無くすと大変。=A tool for locking and unlocking things. Losing it is a real pain.
+
+「かぎ」の英語読み。=The English word for “kagi.”
+
+対応する全ての錠を開けることができる鍵。=A key that can open every lock it matches.
+
+中に何が入っているかは開けてからのお楽しみ。=The fun is in finding out what's inside after you open it.
+
+「たからばこ」の英語読み。=The English word for “takarabako.”
+
+手に入ればガッポガッポ。=Get your hands on one and you'll be rolling in it!
+
+稀にゲットできる特別なお宝。=A special treasure that can only be obtained on rare occasions.
+
+とても強力な生き物。貴重な存在で数々の伝説に残っている。=An incredibly powerful creature. A rare being featured in many legends.
+
+大昔に存在したと言われている生き物。=A creature said to have existed in ancient times.
+
+「きょうりゅう」の英語読み。=The English word for “kyōryū.”
+
+探求心を掻き立てる存在。ロマンに溢れている。=Something that stirs the spirit of exploration and is full of romance.
+
+忘却の秘境、緑龍の骸領に住まう若き巨竜。=A young giant dragon living in the Forgotten Wilderness, in the Green Dragon's Graveyard.
+
+言葉を書き記すのに使う記号。=A symbol used to write down words.
+
+文字の一種。=A type of written character.
+
+チエルの発する口癖。世界共通語になる予定？=A catchphrase used by Chieru. Could it become a universal language someday?
+
+手の動きを封じる拘束具。=Restraints that keep the hands from moving.
+
+足の動きを封じる拘束具。=Restraints that keep the legs from moving.
+
+動きを封じるために身に着ける器具。=An item worn to restrict movement.
+
+こうして強く拘束されると、クウカは…ぐふふふふ。=When Kuuka is tied up this tightly, she goes... heh heh heh.
+
+壁に囲まれた敷地の出入り口。=An entrance or exit in a wall surrounding a property.
+
+学校の門。遅刻すると閉じられたりする。=A school gate. It may be closed if you arrive late.
+
+鉄でできた扉。=A door made of iron.
+
+ランドソル随一のお嬢様校。通称テレ女。=One of the most prestigious girls' schools in Landosol. Commonly called Terejo.
+
+希少なドラゴン族の女の子。=A rare girl of the dragon clan.
+
+【ギルド管理協会】で働いている優しいしっかり者。=A kind and dependable woman who works for the Guild Management Association.
+
+ギルドを管理する公的な機関。申請の承認や管理をサポート。=A public organization that manages guilds. It helps with application approvals and administration.
+
+冒険を陰から支える案内役。=A guide who supports adventurers from behind the scenes.
+
+素敵な仲間！=A wonderful companion!
+
+気象を自在に操り、雷を落とす雲の魔物。=A cloud monster that freely controls the weather and strikes with lightning.
+
+雷を落とす黒い雲。=A dark cloud that brings down lightning.
+
+寝不足で気怠げなフクロウの魔物。=An owl monster that looks drowsy from lack of sleep.
+
+鳥の一種。森の哲学者。=A type of bird. The philosopher of the forest.
+
+豆狸の魔物。幼いながら必死に戦っている。=A young tanuki monster. Though still little, it fights with all its might.
+
+ふかふかのしっぽを持つ動物。お腹をぽんぽこ叩くとか。=An animal with a fluffy tail. Apparently, it goes “pon-poko” when it pats its belly.
+
+たぬきのこども。=A baby tanuki.
+
+トーゴクに伝わる茶道具デス。たまに爆発するデース。=A tea utensil from Togoku. Sometimes it explodes, desu.
+
+大仙狸の眷属。たくさんいる。=A follower of the Great Tanuki. There are lots of them.
+
+頑丈な身体を持つ岩の魔物。=A rock monster with a tough body.
+
+岩石でできた魔物。ゴーレムのこと。=A monster made of rock. In other words, a golem.
+
+広場に並んでたお地蔵さんたち。=The Jizo statues that were lined up in the square.
+
+魔法の国からやってきた謎の生物。魔法少女の力を与える。=A mysterious creature from the Land of Magic. It grants the power to become a magical girl.
+
+生命活動を魔力によって維持している生物のこと。=A creature that sustains its life through magic.
+
+モニカちゃん！ラブリー★モニカに変身だ！=Monika-chan! Transform into Lovely★Monika!
+
+ちょっと強引だったかもしれない。=Maybe I was a little too pushy.
+
+// (global_master.db_20230330)
+ヤバイわよ！=Beyond Wild!
+
+アタシはノウェムだ！=Call Me Noemu!
+
+// --- srt_reward ---
+// (global_master.db_20230330)
+スコアを累計で300000獲得しよう=Achieve a total score of 300,000.
+
+// --- srt_top_talk ---
+// (global_master.db_20230330)
+ふっふっふ、これでカヤぴぃとボスを見返してやるです！=Heh heh heh. I'll show Kaya-pii and the boss I'm no pushover!
+
+しりとりでの戦い、お兄さんにも手伝ってもらうです=You're helping me choose these words too, you know.
+
+どんなケンカも売られた以上は買うのが喧嘩屋だ！やってやるぜ！=A  brawler never backs down from a fight! Let's do this!
+
+石板でしりとりか……イノリのヤツおもしろいこと考えるな=Linking words on stone tablets... You have the wildest ideas, Inori.
+
+しりとりだろうがなんだろうが返り討ちにしてやるぜ=I don't lose any fight, whether it's with fists or words!
+
+ぐもも……（オデ、ハラヘッタ）=Mrghhh... (Me hungry...)
+
+ぐもももも（シリトリ タノシイ）=Mrrghhhh. (This game fun.)
+
+ぐもももも！（イノリ イイヤツ）=Mrrrghhhhh! (Inori nice girl!)
+
+カヤぴぃ相手でも手加減しないです=Even against you, Kaya-pii, I won't hold back!
+
+上等だ！やるからには本気で来いよな=Hell yeah! Let's go all out, no holds barred!
+
+カヤぴぃ、謝るなら今のうちです=Kaya-pii, this is your last chance to say sorry!
+
+イノリこそ泣きを入れるなら今のうちだぜ？=Sure it's not you who should be begging for mercy?
+
+カヤぴぃ、これからは知性の時代ですよ？=Kaya-pii, brains are stronger than brawn nowadays.
+
+待て！オレがバカみたいにいうな！！=Hold it! Don't make it sound like I'm an idiot!
+
+さあ、あたしたちの力を見せてやるです=Now, let's show off what we can do!
+
+ぐも！（マカセロ！）=Mrghh! (All right!)
+
+よしよし、いいですようまくできたらチョコをあげるです！=Good boy... If you play well, I'll give you a chocolate treat!
+
+ぐも！（オデ チョコスキ）=Mrghh! (I love choc'late!)
+
+なあイノリ……もしかして当初の目的見失ってないよな？=Hey, Inori... Have you forgotten why we're doing this?
+
+もちろん覚えてるですカヤぴぃを倒し我々の知能を証明するです=Of course I remember! It's to defeat you and prove we're the smartest!
+
+いくらイノリ相手でも勝ちを譲る気はないからな！=Even against you, I'm not going for anything less than gold!
+
+望むところです手加減はなしですよ=Good! I won't hold back, so neither should you!
+
+へっ、なかなかやるじゃねえか=Heh... You're not half bad at this.
+
+カヤぴぃも思ったよりやるですね！=You're doing better than I thought, too!
+
+お～い、ドラゴンもどき？=Hey, Pseudo-Dragon?
+
+ぐもっ！？（ヒッ！）=Mrghh?! (Eek!)
+
+いやあ、あんときは悪かったなはっはっは=Maaaan, I'm real sorry about back there! Hahaha!
+
+ぐももも……（かやピィ コワカッタ）=Mrghhhh... (Kaya-P is scary...)
+
+お前ってさ……ほんとマヌケな顔してるよな=Hey, big guy... You've got a really dumb face, huh?
+
+ぐも……（オマエガ イウカ）=Mrghh... (Look who talking.)
+
+ぐも……（ハラヘッタ チョコホシイ）=Mrgh... (Me hungry. Want choc'late.)
+
+なんだ？眠いのか？=What's that? You sleepy?
+
+ぐもも（コイツ……キケン）=Mrghhh... (This girl... dangerous.)
+
+うん？　なんだ？オレの舎弟にでもなりたいのか？=Hm? What's that? You wanna become my underling or something?
+
+ぐも…（かやピィノウキン）=Mrghh... (Kaya-P is musclehead.)
+
+おい、今失礼なこと考えてるだろ？=Hey. I didn't like the sound of that growl!
+
+なあ、これいつまで続けるんだ？=Hey, how long are we doing this for?
+
+カヤぴぃが降参するまでです！=Until you give up and admit defeat!
+
+ぐもも！（コウサンシロ！）=Mrghh! (Surrender now!)
+
+ぐも！（イノリ チョコホシイ）=Mrghh! (Inori. Give choc'late.)
+
+しょうがないですね、食べ過ぎはダメですよ=Oh, all right. But don't eat too much, OK?
+
+土産のチョコ、そうとう気に入ったみたいだな=He's really taken to those chocolate treats, huh...
+
+ぐも！（かやピィニハ マケナイ！）=Mrghh! (Me not lose to Kaya-P!)
+
+お？なんだ？腹でも減ってるのか？=Hm? What's that? You feeling hungry?
+
+……全然話が通じてないです=...She doesn't understand a word he says.
+
+// --- apg_attraction_data ---
+縦横無尽に飛び回るハチさんに乗って\nパンケーキを焼いているかばばん君に\nハチミツを届けてあげましょう♪\nアトラクション最大の絶叫ポイントは、\nパーク名物・ハチミツ池への急降下！\n魔法の写真撮影サービスも\n大好評実施中ですます～♪=Hop aboard a bee zipping all over the place and deliver honey to Kababan-kun while he makes pancakes!♪\nThe ride's biggest scream-inducing moment is the steep dive into the park's famous Honey Pond!\nOur magical photo service is also a huge hit~♪
+
+遊園地デートの定番といえば観覧車♪\nでも二人っきりはちょっとドキドキ…\nそんな恥ずかしがり屋さんでも安心の\nとある秘密が隠されていますです♪\nその秘密とは、乗ってみてのお楽しみ♪\nお付き合いしたてのお二人も\nおひとり様にもオススメです♪=A Ferris wheel is a must for any amusement park date!♪\nBut being alone together can make your heart race...\nEven shy types can relax here, thanks to a certain little secret!\nWhat is that secret? You'll have to ride to find out!♪\nIt's recommended for couples who just started dating, as well as solo riders!♪
+
+甘いお菓子の後はコーヒーブレイク♪\n回転するカップ、かわいいですよね～♪\n真ん中のハンドルを回すと、ぐんぐん\nスピードが上がりますので、回転数の\n競い合いも楽しめちゃいますです～♪\nハンドルのドーナツはおやつに\n召し上がってくださいませ～♪=After all those sweet treats, it's time for a coffee break!♪\nThe spinning cups are so cute, aren't they?♪\nTurn the wheel in the middle to pick up speed, and you can even compete to see who can spin the fastest!\nYou can eat the donut on the wheel as a snack, too~♪
+
+マジックアイテム、３Dメガネが見せる\n立体映像の新感覚アトラクションです♪\n誰でも座れるフラットシートですので\n体の大きさが違うお友達同士でも\n一緒に大盛り上がりできちゃいますよ♪\nさあ、果てしない大空へ\n飛び込んじゃいましょう♪=A brand-new attraction where magical 3D glasses bring lifelike images right before your eyes!♪\nWith flat seats that anyone can sit on, friends of different sizes can all have a blast together!♪\nCome on, let's take off into the endless blue sky!♪
+
+// --- cgg_completion_data ---
+グッズ全体の50%獲得しよう=Collect 50% of all goods
+グッズ全体の50％を集めたため\n称号「[FFBB00,CE4F00]カルミナ箱推し[-]」を\n獲得しました。=You collected 50% of all the goods, so you earned the title "[FFBB00,CE4F00]Carmina Superfan[-]."
+
+全種類のグッズを獲得しよう=Collect every type of good
+全種類のグッズを集めたため\n称号「[FFBB00,CE4F00]カルミナ神推し[-]」を\n獲得しました。=You collected every type of good, so you earned the title "[FFBB00,CE4F00]Carmina's Greatest Fan[-]."
+
+// --- cgg_gacha_info ---
+スタンダードコレクション=Standard Collection
+スタンダードコレクションではポスターやペナントなど\n部屋に飾れる定番グッズが盛りだくさん！\nあなたの部屋をカルミナで彩ろう！=The Standard Collection is packed with classic room decorations like posters and pennants!\nAdd a touch of Carmina to your room!
+
+プレミアムコレクション=Premium Collection
+プレミアムコレクションではサイン色紙や\nブロマイドなど、★★以上のグッズが盛りだくさん！\nレアグッズをたくさんゲットしよう！=The Premium Collection is packed with goodies rated ★★ or higher, including signed boards and bromides!\nGet your hands on lots of rare goods!
+
+フェスコレクション=Festival Collection
+フェスコレクションではカルミナサマーライブで\n大活躍するグッズが勢ぞろい！\nゲットしたグッズを片手に、いざライブ会場へ！=The Festival Collection is packed with goods perfect for Carmina's Summer Live!\nGrab your goodies and head to the concert venue!
+
+// --- cgg_goods_data ---
+ツムギのフィギュア=Tsumugi Figure
+細かいディテールにこだわった躍動感あふれる至高のツムギフィ\nギュア。最高のライブの熱気と感動が鮮明に思い起こされ、日々に\n活力を与えてくれる。=A superb, dynamic Tsumugi figure crafted with meticulous attention to detail. It vividly brings back the passion and excitement of the greatest live performances, giving you energy every day.
+
+ノゾミのフィギュア=Nozomi Figure
+細かいディテールにこだわった躍動感あふれる至高のノゾミフィ\nギュア。最高のライブの熱気と感動が鮮明に思い起こされ、日々に\n活力を与えてくれる。=A superb, dynamic Nozomi figure crafted with meticulous attention to detail. It vividly brings back the passion and excitement of the greatest live performances, giving you energy every day.
+
+チカのフィギュア=Chika Figure
+細かいディテールにこだわった躍動感あふれる至高のチカフィ\nギュア。最高のライブの熱気と感動が鮮明に思い起こされ、日々に\n活力を与えてくれる。=A superb, dynamic Chika figure crafted with meticulous attention to detail. It vividly brings back the passion and excitement of the greatest live performances, giving you energy every day.
+
+ツムギ直筆サイン色紙=Tsumugi Autograph Board
+ツムギの個性が光る直筆のサイン色紙。想いがこもったメッセージ\nが入っている。家宝にしているファンも多いらしい。=A personally signed autograph board showcasing Tsumugi's unique personality. It includes a heartfelt message, and many fans apparently treasure it as a family heirloom.
+
+ノゾミ直筆サイン色紙=Nozomi Autograph Board
+ノゾミの個性が光る直筆のサイン色紙。想いがこもったメッセージ\nが入っている。家宝にしているファンも多いらしい。=A personally signed autograph board showcasing Nozomi's unique personality. It includes a heartfelt message, and many fans apparently treasure it as a family heirloom.
+
+チカ直筆サイン色紙=Chika Autograph Board
+チカの個性が光る直筆のサイン色紙。想いがこもったメッセージ\nが入っている。家宝にしているファンも多いらしい。=A personally signed autograph board showcasing Chika's unique personality. It includes a heartfelt message, and many fans apparently treasure it as a family heirloom.
+
+ツムギのメモリアルピンバッジ=Tsumugi Memorial Pin Badge
+ツムギのサマーライブ限定メモリアルピンバッジ。高級感があり、\nおしゃれなデザイン。各メンバーデザインはパーソナルカラーを\n再現。目指せ、フルコンプリート！=A limited-edition memorial pin badge for Tsumugi, released for the Summer Live concert. It has a luxurious, stylish design, with each member's personal color faithfully reproduced. Aim to collect them all!
+
+ノゾミのメモリアルピンバッジ=Nozomi Memorial Pin Badge
+ノゾミのサマーライブ限定メモリアルピンバッジ。高級感があり、\nおしゃれなデザイン。各メンバーデザインはパーソナルカラーを\n再現。目指せ、フルコンプリート！=A limited-edition memorial pin badge for Nozomi, released for the Summer Live concert. It has a luxurious, stylish design, with each member's personal color faithfully reproduced. Aim to collect them all!
+
+チカのメモリアルピンバッジ=Chika Memorial Pin Badge
+チカのサマーライブ限定メモリアルピンバッジ。高級感があり、\nおしゃれなデザイン。各メンバーデザインはパーソナルカラーを\n再現。目指せ、フルコンプリート！=A limited-edition memorial pin badge for Chika, released for the Summer Live concert. It has a luxurious, stylish design, with each member's personal color faithfully reproduced. Aim to collect them all!
+
+カルミナメモリアルピンバッジ=Carmina Memorial Pin Badge
+サマーライブ開催を記念し作られた限定メモリアルピンバッジ。\nエンブレムが刻印された高級感のある珠玉の一品。各メンバーの\nバッジと一緒にそろえよう！=A limited-edition memorial pin badge made to celebrate the Summer Live concert. This luxurious gem is engraved with the emblem. Collect it alongside the badges for each member!
+
+ツムギのブロマイド=Tsumugi Photo Print
+ツムギのブロマイド。厳選セレクトされた愛らしい表情を眺めれ\nば、ツムギへの熱い思いがいっそう高まること間違いなし。=A photo print of Tsumugi. Its carefully selected, adorable expressions are sure to make your affection for Tsumugi grow even stronger.
+
+ツムギのサマーブロマイド=Tsumugi Summer Photo Print
+ツムギのサマー衣装のブロマイド。熱い夏を感じさせる、まぶしく\nて魅力的な姿を収めた素晴らしい姿を眺めて、彼女と共に最高の夏\nを。=A photo print of Tsumugi in her summer outfit. This wonderful shot captures her dazzling, alluring look in the heat of summer. Enjoy an amazing summer with her!
+
+ツムギのハロウィンブロマイド=Tsumugi Halloween Photo Print Set
+ツムギのハロウィン衣装のブロマイドセット。ハロウィンの時しか\n見られない貴重なショットの数々。甘いお菓子と悪戯、どっちも\n魅力的。ハッピーハロウィン！=A set of Tsumugi photo prints in her Halloween outfit. These rare shots can only be seen at Halloween. Sweet treats and pranks are both enticing. Happy Halloween!
+
+ノゾミのブロマイド=Nozomi Photo Print
+ノゾミのブロマイド。厳選セレクトされた愛らしい表情を眺めれ\nば、ノゾミへの熱い思いがいっそう高まること間違いなし。=A photo print of Nozomi. Its carefully selected, adorable expressions are sure to make your affection for Nozomi grow even stronger.
+
+ノゾミのサマーブロマイド=Nozomi Summer Photo Print
+ノゾミのサマー衣装のブロマイド。熱い夏を感じさせる、まぶしく\nて魅力的な姿を収めた素晴らしい姿を眺めて、彼女と共に最高の夏\nを。=A photo print of Nozomi in her summer outfit. This wonderful shot captures her dazzling, alluring look in the heat of summer. Enjoy an amazing summer with her!
+
+ノゾミのクリスマスブロマイド=Nozomi Christmas Photo Print
+ノゾミのクリスマス衣装のブロマイド。クリスマスシーズンしか\n見られない貴重な姿は、カルミナファンへの最高のプレゼント。=A photo print of Nozomi in her Christmas outfit. This rare sight, only available during the Christmas season, is the perfect gift for Carmina fans.
+
+チカのブロマイド=Chika Photo Print
+チカのブロマイド。厳選セレクトされた愛らしい表情を眺めれ\nば、チカへの熱い思いがいっそう高まること間違いなし。=A photo print of Chika. Its carefully selected, adorable expressions are sure to make your affection for Chika grow even stronger.
+
+チカのサマーブロマイド=Chika Summer Photo Print
+チカのサマー衣装のブロマイド。熱い夏を感じさせる、まぶしく\nて魅力的な姿を収めた素晴らしい姿を眺めて、彼女と共に最高の夏\nを。=A photo print of Chika in her summer outfit. This wonderful shot captures her dazzling, alluring look in the heat of summer. Enjoy an amazing summer with her!
+
+チカのクリスマスブロマイド=Chika Christmas Photo Print
+チカのクリスマス衣装のブロマイド。クリスマスシーズンしか\n見られない貴重な姿は、カルミナファンへの最高のプレゼント。=A photo print of Chika in her Christmas outfit. This rare sight, only available during the Christmas season, is the perfect gift for Carmina fans.
+
+ツムギのリストバンド=Tsumugi's Wristband
+ツムギのネーム入りリストバンド。入退場券の代わりとして肌身\n離さず身につけよう！=A wristband printed with Tsumugi's name. Wear it at all times as your admission pass!
+
+ノゾミのリストバンド=Nozomi's Wristband
+ノゾミのネーム入りリストバンド。入退場券の代わりとして肌身\n離さず身につけよう！=A wristband printed with Nozomi's name. Wear it at all times as your admission pass!
+
+チカのリストバンド=Chika's Wristband
+チカのネーム入りリストバンド。入退場券の代わりとして肌身\n離さず身につけよう！=A wristband printed with Chika's name. Wear it at all times as your admission pass!
+
+ツムギのポスター=Tsumugi's Poster
+ツムギの華麗な姿を収めた大型ポスター。部屋に貼っておけば、\nいつでもあなただけに向けた彼女の笑顔をひとり占め。今日も明日\nも頑張ろう！=A large poster capturing Tsumugi in all her dazzling glory. Hang it in your room to keep her smile—meant just for you—all to yourself anytime. Let's do our best today and tomorrow too!
+
+ノゾミのポスター=Nozomi's Poster
+ノゾミの華麗な姿を収めた大型ポスター。部屋に貼っておけば、\nいつでもあなただけに向けた彼女の笑顔をひとり占め。今日も明日\nも頑張ろう！=A large poster capturing Nozomi in all her dazzling glory. Hang it in your room to keep her smile—meant just for you—all to yourself anytime. Let's do our best today and tomorrow too!
+
+チカのポスター=Chika's Poster
+チカの華麗な姿を収めた大型ポスター。部屋に貼っておけば、\nいつでもあなただけに向けた彼女の笑顔をひとり占め。今日も明日\nも頑張ろう！=A large poster capturing Chika in all her dazzling glory. Hang it in your room to keep her smile—meant just for you—all to yourself anytime. Let's do our best today and tomorrow too!
+
+カルミナのポスター=Carmina Poster
+メンバー３人が写った大迫力の大型ポスター。部屋に貼っておけば\nおはようからおやすみまで、いつでも彼女たちの笑顔に会える。\n今日も明日も頑張ろう！=An impressive large poster featuring all three members. Hang it in your room and you can see their smiles from morning till night, anytime you like. Let's do our best today and tomorrow too!
+
+会場限定会員カード=Venue-Exclusive Membership Card
+イベント会場でのみ入手できるサマーライブ限定デザインの会員\nカード。会場でしか手に入らないためプレミア度高め。真のファン\nならぜひともゲットしたい。=A Summer Live limited-edition membership card available only at the event venue. Its exclusivity makes it a true collector's item—a must-have for any real fan.
+
+ツムギのマフラータオル=Tsumugi's Muffler Towel
+ツムギのパーソナルカラーで彩られたサマーライブデザインの\nマフラータオル。ライブの汗で濡れた肌を拭くことはもちろん、\n応援グッズとして使うことも可能。=A Summer Live muffler towel in Tsumugi's signature color. Not only great for wiping away sweat during the concert, it also doubles as cheering merch.
+
+ノゾミのマフラータオル=Nozomi's Muffler Towel
+ノゾミのパーソナルカラーで彩られたサマーライブデザインの\nマフラータオル。ライブの汗で濡れた肌を拭くことはもちろん、\n応援グッズとして使うことも可能。=A Summer Live muffler towel in Nozomi's signature color. Not only great for wiping away sweat during the concert, it also doubles as cheering merch.
+
+チカのマフラータオル=Chika's Muffler Towel
+チカのパーソナルカラーで彩られたサマーライブデザインの\nマフラータオル。ライブの汗で濡れた肌を拭くことはもちろん、\n応援グッズとして使うことも可能。=A Summer Live muffler towel in Chika's signature color. Not only great for wiping away sweat during the concert, it also doubles as cheering merch.
+
+カルミナのマフラータオル=Carmina Muffler Towel
+カルミナのサマーライブデザインのマフラータオル。汎用性の高い\n定番アイテム。ライブの汗で濡れた肌を拭くことはもちろん、応援\nグッズとして使うことも可能。=A classic, versatile Carmina muffler towel with a Summer Live design. Not only great for wiping away sweat during the concert, it also doubles as cheering merch.
+
+ツムギの応援うちわ=Tsumugi's Cheering Fan
+ツムギの公式応援うちわ。推しへの全力アピールに最適な一品。\nライブ会場での熱狂のお供に！=An official cheering fan for Tsumugi. Perfect for cheering your favorite on with everything you've got—bring it along to fuel the hype at the concert!
+
+ノゾミの応援うちわ=Nozomi's Cheering Fan
+ノゾミの公式応援うちわ。推しへの全力アピールに最適な一品。\nライブ会場での熱狂のお供に！=An official cheering fan for Nozomi. Perfect for cheering your favorite on with everything you've got—bring it along to fuel the hype at the concert!
+
+チカの応援うちわ=Chika's Cheering Fan
+チカの公式応援うちわ。推しへの全力アピールに最適な一品。\nライブ会場での熱狂のお供に！=An official cheering fan for Chika. Perfect for cheering your favorite on with everything you've got—bring it along to fuel the hype at the concert!
+
+カルミナの応援うちわ=Carmina Cheering Fan
+カルミナの公式応援うちわ。シンプルなデザインのため、普段使い\nにも最適な一品。いつでもどこでも彼女たちを応援できるぞ。=An official Carmina cheering fan. Its simple design makes it great for everyday use, too—so you can cheer them on anytime, anywhere.
+
+ツムギのステッカー=Tsumugi's Sticker
+飾ってよし、貼ってよしのかわいいステッカー。目立つところに\nぺたっと貼れば、目に入るたび笑顔になれること間違いなし！=A cute sticker that's great for displaying or sticking anywhere. Slap it somewhere easy to spot, and it's guaranteed to make you smile every time you see it!
+
+ノゾミのステッカー=Nozomi's Sticker
+
+チカのステッカー=Chika's Sticker
+
+ツムギの缶バッジ=Tsumugi's Can Badge
+定番グッズの１つ。全種類をコンプリートするのも、同じ種類をた\nくさん集めるのもあなた次第！自分だけのコレクションを作ろう。=A classic piece of merch. Whether you collect the whole set or stack up loads of the same design, it's up to you! Build a collection all your own.
+
+ノゾミの缶バッジ=Nozomi's Can Badge
+
+チカの缶バッジ=Chika's Can Badge
+
+カルミナライブのペンライト=Carmina Live Penlight
+ライブで一緒に盛り上がるための必携アイテム。いろんな色に切り\n替えができ、場面や曲で使い分けることが可能。カラフルにライブ\nを盛り上げよう。=A must-have item for hyping up the crowd at a concert. It switches between multiple colors so you can match each song and moment—light up the show in color!
+
+ツムギのマグカップ=Tsumugi's Mug
+ツムギがデザインされたマグカップ。毎日の休憩やティータイムが\nもっと楽しくなるアイテム。彼女との素敵な時間をあなたに。=A mug featuring Tsumugi. Makes daily breaks and teatime even more enjoyable—bringing you a lovely moment with her.
+
+ノゾミのマグカップ=Nozomi's Mug
+ノゾミがデザインされたマグカップ。毎日の休憩やティータイムが\nもっと楽しくなるアイテム。彼女との素敵な時間をあなたに。=A mug featuring Nozomi. Makes daily breaks and teatime even more enjoyable—bringing you a lovely moment with her.
+
+チカのマグカップ=Chika's Mug
+チカがデザインされたマグカップ。毎日の休憩やティータイムが\nもっと楽しくなるアイテム。彼女との素敵な時間をあなたに。=A mug featuring Chika. Makes daily breaks and teatime even more enjoyable—bringing you a lovely moment with her.
+
+ツムギのペナント=Tsumugi's Pennant
+思い出を振り返るアイテムと言えばこれ。サマー衣装のツムギが\n眩しいペナントは、いつでもライブの興奮とアイドルの輝きを思い\n出させてくれる。=Nothing brings back memories quite like this. Featuring a radiant Tsumugi in her summer outfit, this pennant recalls the thrill of the concert and the sparkle of an idol anytime.
+
+ノゾミのペナント=Nozomi's Pennant
+思い出を振り返るアイテムと言えばこれ。サマー衣装のノゾミが\n眩しいペナントは、いつでもライブの興奮とアイドルの輝きを思い\n出させてくれる。=Nothing brings back memories quite like this. Featuring a radiant Nozomi in her summer outfit, this pennant recalls the thrill of the concert and the sparkle of an idol anytime.
+
+チカのペナント=Chika's Pennant
+思い出を振り返るアイテムと言えばこれ。サマー衣装のチカが\n眩しいペナントは、いつでもライブの興奮とアイドルの輝きを思い\n出させてくれる。=Nothing brings back memories quite like this. Featuring a radiant Chika in her summer outfit, this pennant recalls the thrill of the concert and the sparkle of an idol anytime.
+
+ツムギのピンバッジ=Tsumugi's Pin Badge
+ポップでキュートに描かれたツムギのピンバッジ。つやつやキラキ\nラのコインのような質感が、コレクター心を刺激するアイテム。=A pin badge featuring Tsumugi in a cute, pop-art style. Its glossy, sparkling coin-like finish is sure to tempt any collector.
+
+ツムギのサマーピンバッジ=Tsumugi's Summer Pin Badge
+サマー衣装のツムギがかわいく描かれたピンバッジ。限定バージョ\nンのデザインはサマーライブ参加の証。夏を満喫中のツムギの表情\nが魅力的な一品。=A pin badge featuring an adorable Tsumugi in her summer outfit. This limited-edition design is proof you attended the Summer Live, highlighted by Tsumugi's charming summer-loving expression.
+
+ノゾミのピンバッジ=Nozomi's Pin Badge
+ポップでキュートに描かれたノゾミのピンバッジ。つやつやキラキ\nラのコインのような質感が、コレクター心を刺激するアイテム。=A pin badge featuring Nozomi in a cute, pop-art style. Its glossy, sparkling coin-like finish is sure to tempt any collector.
+
+ノゾミのサマーピンバッジ=Nozomi's Summer Pin Badge
+サマー衣装のノゾミがかわいく描かれたピンバッジ。限定バージョ\nンのデザインはサマーライブ参加の証。夏を満喫中のノゾミの表情\nが魅力的な一品。=A pin badge featuring an adorable Nozomi in her summer outfit. This limited-edition design is proof you attended the Summer Live, highlighted by Nozomi's charming summer-loving expression.
+
+チカのピンバッジ=Chika's Pin Badge
+ポップでキュートに描かれたチカのピンバッジ。つやつやキラキ\nラのコインのような質感が、コレクター心を刺激するアイテム。=A pin badge featuring Chika in a cute, pop-art style. Its glossy, sparkling coin-like finish is sure to tempt any collector.
+
+チカのサマーピンバッジ=Chika's Summer Pin Badge
+サマー衣装のチカがかわいく描かれたピンバッジ。限定バージョ\nンのデザインはサマーライブ参加の証。夏を満喫中のチカの表情\nが魅力的な一品。=A pin badge featuring an adorable Chika in her summer outfit. This limited-edition design is proof you attended the Summer Live, highlighted by Chika's charming summer-loving expression.
+
+ツムギのボトルキャップ=Tsumugi's Bottle Cap
+ツムギ・オンステージ！ツムギがキャップのステージでかわいく\nポーズを決めている。どこでも好きな場所に気軽に飾ることが可\n能。=Tsumugi on stage! Tsumugi strikes a cute pose atop a bottle-cap stage—easy to display anywhere you like.
+
+ツムギのサマーボトルキャップ=Tsumugi's Summer Bottle Cap
+サマー衣装のツムギが、キャップでオンステージ！涼しげな衣装を\nまとい、熱いステージを繰り広げた彼女の勇姿を思い出すことがで\nきる。=Tsumugi takes the bottle-cap stage in her summer outfit! A reminder of her dazzling performance, dressed cool while heating up the show.
+
+ノゾミのボトルキャップ=Nozomi's Bottle Cap
+ノゾミ・オンステージ！ノゾミがキャップのステージでかわいく\nポーズを決めている。どこでも好きな場所に気軽に飾ることが可\n能。=Nozomi on stage! Nozomi strikes a cute pose atop a bottle-cap stage—easy to display anywhere you like.
+
+ノゾミのサマーボトルキャップ=Nozomi's Summer Bottle Cap
+サマー衣装のノゾミが、キャップでオンステージ！涼しげな衣装を\nまとい、熱いステージを繰り広げた彼女の勇姿を思い出すことがで\nきる。=Nozomi takes the bottle-cap stage in her summer outfit! A reminder of her dazzling performance, dressed cool while heating up the show.
+
+チカのボトルキャップ=Chika's Bottle Cap
+チカ・オンステージ！チカがキャップのステージでかわいく\nポーズを決めている。どこでも好きな場所に気軽に飾ることが可\n能。=Chika on stage! Chika strikes a cute pose atop a bottle-cap stage—easy to display anywhere you like.
+
+チカのサマーボトルキャップ=Chika's Summer Bottle Cap
+サマー衣装のチカが、キャップでオンステージ！涼しげな衣装を\nまとい、熱いステージを繰り広げた彼女の勇姿を思い出すことがで\nきる。=Chika takes the bottle-cap stage in her summer outfit! A reminder of her dazzling performance, dressed cool while heating up the show.
+
+ツムギのミニタペストリー=Tsumugi's Mini Tapestry
+ツムギのキーホルダーサイズのタペストリー。どこにでも飾れる\nうえに、身につけてお出掛けもできてしまう万能な一品。=A keychain-sized tapestry of Tsumugi. Versatile enough to hang anywhere or clip on and take out with you.
+
+ノゾミのミニタペストリー=Nozomi's Mini Tapestry
+ノゾミのキーホルダーサイズのタペストリー。どこにでも飾れる\nうえに、身につけてお出掛けもできてしまう万能な一品。=A keychain-sized tapestry of Nozomi. Versatile enough to hang anywhere or clip on and take out with you.
+
+チカのミニタペストリー=Chika's Mini Tapestry
+チカのキーホルダーサイズのタペストリー。どこにでも飾れる\nうえに、身につけてお出掛けもできてしまう万能な一品。=A keychain-sized tapestry of Chika. Versatile enough to hang anywhere or clip on and take out with you.
+
+// --- fke_happening_list ---
+// (global_master.db_20230330)
+バナナジャンプ=Banana Jump
+
+バナナスライド=Banana Slide
+
+アユミのうちわ=Ayumi's Fan
+
+アクダイカン像=The Magistrate
+
+間欠泉=Geyser
+
+トルネード=Tornado
+
+向かい風=Headwind
+
+土砂降り雨=Downpour
+
+落雷=Lightning
+
+スーパーボール=Pinball
+
+超低空飛行=Low Swoop
+
+成層圏突入=Among the Stars
+
+ロケット=Rocket
+
+ニノンの爆裂忍法=Ninon's Ninpo
+
+腹すべり=Stomach Slide
+
+追い風=Tailwind
+
+目回し=All Spun Out
+
+// --- fke_reward ---
+// (global_master.db_20230330)
+クウカ大回転で合計30000m飛ばそう=Fly 30,000 m total in Kuuka the Whirling Wonder.
+
+// --- kmk_navi_comment ---
+// (global_master.db_20230330)
+あうぅ～残念さ～\nマジムンに魂を\n奪われちゃったかな～？=Aww, what a shame. I wonder if\nthe Majimun's got my soul now?
+
+今日は踊りのキレも悪いよ～\nゴーヤーっぽいもの食べて、元気回復さ～！=My dancing's all off beat today!\nI gotta eat some goya veggies\nand get back in high spirits!
+
+マジムンだらけで目が回るさ～！\nふらふらさ～！=There's Majimuns all over\nthe place! My head's getting\nall spinny!
+
+なんくるない、なんくるない\n次、頑張ればいいんだよ～！\n海で泳いで\nリフレッシュするさー！=There's always next time,\nso don't sweat it! Let's go\nfor a nice, refreshing swim!
+
+恥ずかしいところ\n見られちゃったね～\n水着？　水着のことじゃないよー？=That sure was embarrassing.\nHuh? Who said anything about\nmy swimsuit?
+
+絶好調さ～！　この調子で\n海の平和を取り戻すよ～！\n楽しい夏が待ってるさ～！=Doing great! Let's bring back\npeace to the ocean! A super fun\nsummer's waiting for us!
+
+何匹で襲ってきたって\n私はマブイを落っことさないよ～！\nくしゅん！　あ……\n今のくしゃみで落っこちたかも～？=You can keep coming at me, but\nmy anima's going nowhere!\nAchoo! Oh no! I might have lost it!
+
+ひーやーさーさー♪\n戦いの後は、踊りを踊って\n気分スッキリさ～！=Hiyasasa! ♪ Nothing like a\ngood dance after fighting to\nget all refreshed!
+
+あれ～？　戦ってるうちに\n水着がどっか行っちゃった～？\nねぇキミ、どっかで見なかった～？\nなんで離れるさ～？=Huh? My swimsuit disappeared in\nthe middle of that fight. Do you\nknow where it is? Hey, don't leave!
+
+まだまだ私は元気だよ～！\nマジムンでもなんでも、\nどんとこーいさー♪=I've got plenty left in the tank!\nNo Majimun or anything else is\ngonna take me down! ♪
+
+私の空手は世界最強さ～！\n夏の陽射しと青い海も合わされば、\n向かうところ敵なしだよー！=My karate's the best in the world!\nI'm unstoppable when I've got the sun and ocean on my side!
+
+// --- nbb_emblem ---
+エリコでスコアを累計50000獲得しよう=Earn a total score of 50,000 with Eriko.
+
+マコトでスコアを累計50000獲得しよう=Earn a total score of 50,000 with Makoto.
+
+CHALLENGEモードで1度にスコアを50000以上獲得しよう=Score 50,000 or more in a single run in CHALLENGE mode.
+
+// --- nbb_face_icon_action_data ---
+訓練はまだ\nここからですわ=Training has only just begun.
+調子が上がって\nきたなっ=I'm really getting into the groove!
+
+クスクス、悪くない\n流れですわね=Hehe, things are going pretty well, aren't they?
+ほらほら、\nまだいけるだろ？=Hey, hey, we're still going strong!
+
+すばらしい\n記録ですわ=That's an excellent record!
+へへっ、おまえら\nやるじゃねえか！=Heh, you guys are pretty good!
+
+乗りに乗って\nいますわね=You're really on a roll!
+あたしたちはまだ\n止まらねえぜ！=We're not stopping yet!
+
+まだまだ行きます\nついてきなさい=I'm not done yet. Keep up!
+見てろよ！\nマコト班の快進撃だ！=Watch this! Makoto's squad is on a roll!
+
+エリコ班の\n本領発揮ですわ！=It's time for Eriko's squad to show what they're made of!
+うおぉぉっ！\n絶好調だぜ！=Wooo! I'm in top form!
+
+ここからは\n前人未到の領域です！=From here on, we're entering\nuncharted territory!
+どこまで行けるか\n楽しみだなっ！=Can't wait to see\nhow far we can go!
+
+厄介でしたわ…=That was quite troublesome...
+まだ諦めんなよっ=Don't give up yet!
+
+油断大敵です=Never let your guard down.
+冷やっとしたぜ…！=That was a close one...!
+
+忌々しいっ…=Damn it...
+弱音を吐くなっ=Don't whine!
+
+大所帯ですわね=That's quite a crowd.
+マコト班集合！=Makoto's squad, assemble!
+
+エリコ班へようこそ=Welcome to Eriko's squad.
+連携してくぞ！=Let's coordinate our moves!
+
+ナナカちゃんに\nお任せあれ=Leave it to Nanaka-chan!
+みんなに力を！=Give everyone strength!
+
+はっはっは！\n任せろ！=Hahaha! Leave it to me!
+任せてくれたまえ=You can count on me.
+
+どんどんいくわよ=Let's keep going!
+ほな、いきまひょか=Well then, let's get moving.
+
+// --- nbb_navi_comment ---
+よし、いい訓練になったな\nおまえたちもよく動けてたし、\nちゃんと成長できてると思うぜ\nその調子で頑張れよっ=All right, that was good training. You all moved well, too, and I think you've really grown. Keep up the good work!
+
+ひとまずゴールおめでとう！\nでも、努力は継続してこそだからな\nおまえたちにやる気があるなら、\n何度だって付き合ってやるよ=First of all, congratulations on reaching the goal! But effort only counts when you keep it up. As long as you're motivated, I'll join you as many times as you like.
+
+行軍訓練はこれにて完了！\n…なーんて思ってないよな？\n学んだことが体に染みつくまで\n地道に繰り返すのが練習ってもんさ=And that's the end of the marching drills! ...You don't think it's over now, do you? Practice means repeating what you've learned steadily until it becomes second nature.
+
+みんなに無理をさせちまったか…\nでもこれで諦めることはないぜ\n次はきっとうまくいく。そう信じて\n鍛え続ければ、道は開けるはずだ！=I guess I pushed everyone too hard... But that doesn't mean we should give up. Believe that next time will go better, and keep training. You'll find a way forward!
+
+こいつは悔しい結果だな…\nま、反省点はいろいろあったし\nひとつずつ乗り越えていこう\nあたしたちで力を合わせて、なっ！=That's a frustrating result... Well, there were plenty of things to reflect on. Let's overcome them one by one. We'll join forces and get through this!
+
+おまえたちはまだ未熟な訓練兵、\n失敗を必要以上に悔やむことはねえよ\nでも実戦じゃこうはいかないからな\n次は気合を入れ直していけよっ！=You're still inexperienced recruits, so there's no need to regret your failures too much. But things won't be this easy in a real battle. Next time, get fired up and give it your all!
+
+これがおまえたちの全力？\nいやいや、そんなはずはないよなっ\nおまえらならもっと強くなれる！\nあたしが言うんだ、間違いないぜ！=Is that really your best? No, no, that can't be it! You can all become even stronger! I'm saying it, so you know it's true!
+
+おまえたちの実力を考えりゃ、\nベストを尽くせたとは言えない成績だ\nなら、次やるべきことも決まってる\n気持ちを切り替えて、鍛え直すんだ！=Considering your abilities, that's not a result you can call your best. So the next step is obvious: change your mindset and train harder!
+
+まだまだ課題がある内容だったな～\n無駄な動き、判断の遅れ…\nそういうのをしっかり直していけば、\n記録ももっと伸びるはずだっ=There's still plenty to work on~ Wasteful movements, slow decisions... If you fix those things properly, your records should improve even more!
+
+ここまでいけりゃ、合格点！\nむしろ、最初の頼りなさを思えば\nすげえ成長してるんじゃねえか？\n胸を張れる結果だと思うぜっ！=If you can make it this far, you've passed! Considering how unreliable you seemed at first, you've grown a ton. I think you can be proud of this result!
+
+なかなかハードな訓練だったけど、\nみんなしっかりついてこられたな\n地道に続けた基礎トレの成果が\n形になってる、その証だぜっ=That was some pretty tough training, but you all kept up nicely. It's proof that the results of all those steady basic-training sessions are finally taking shape!
+
+今回の訓練もよく頑張ったな！\nしっかり休んで次に備えろよ！\nなんつーか、教え子が成長してくのを\n見るのは楽しいもんだな…=You did great in this training, too! Get some good rest and prepare for the next one! Somehow, it's fun watching your students grow...
+
+おまえら、すげえじゃねえか！\nこれならもう、ひよっこ新兵なんて\n言えねえな。きっと騎士団でも\n大活躍間違いなしだぜ！=You guys are amazing! I can't call you rookie recruits anymore. I'm sure you'll make a huge splash in the knight order!
+
+敵との戦い方、状況判断の正確さ\n何より根性…どれも最高だったぞ！\nうかうかしてたら、教官のあたしまで\n追い抜かれちまうかもな…へへっ=The way you fight enemies, your situational judgment, and above all, your grit... Every bit of it was superb! At this rate, even I, your instructor, might get overtaken... Heh heh.
+
+あたしの指導が良かった？\nいやいや、ここまで強くなれたのは、\n他でもないおまえたち自身が努力した\nおかげだよ。改めて…おめでとうっ！=Was my instruction that good? No, no. You got this strong thanks to your own hard work and no one else's. Once again... congratulations!
+
+// --- nbb_score_reward ---
+累計スコアを2500pt 獲得しよう=Earn a total score of 2500 pt
+
+累計スコアを5000pt 獲得しよう=Earn a total score of 5000 pt
+
+累計スコアを10000pt 獲得しよう=Earn a total score of 10000 pt
+
+累計スコアを12500pt 獲得しよう=Earn a total score of 12500 pt
+
+累計スコアを15000pt 獲得しよう=Earn a total score of 15000 pt
+
+累計スコアを20000pt 獲得しよう=Earn a total score of 20000 pt
+
+累計スコアを25000pt 獲得しよう=Earn a total score of 25000 pt
+
+累計スコアを30000pt 獲得しよう=Earn a total score of 30000 pt
+
+累計スコアを35000pt 獲得しよう=Earn a total score of 35000 pt
+
+累計スコアを40000pt 獲得しよう=Earn a total score of 40000 pt
+
+累計スコアを45000pt 獲得しよう=Earn a total score of 45000 pt
+
+累計スコアを50000pt 獲得しよう=Earn a total score of 50000 pt
+
+// --- nyx_drama_data ---
+// (global_master.db_20230330)
+特別講座プレゼンレポート=Special Lesson Report
+ちぇるるんインパクト=Cherurun Impact
+
+クロエご明察=Chloe's Intuition
+
+吹き散らせ先輩風=An Elder's Pride
+
+メルクリウス財団活動日誌=Mercurius Foundation Journal
+アキノのリーダーシップ=Akino Takes Charge
+
+燃えろたい焼き魂=Burning Taiyaki Soul
+
+麦しゅわに不可能なし=Barley Broth Power
+
+ミフユの説教１日コース=The Fury of Mifuyu
+
+ユニのメモ帳=Yuni's Notes
+発泡と生菓子の哲学=The Beverage-Snack Conundrum
+
+虎穴に潜らずんば=Nothing Ventured, Nothing Gained
+
+動作試験と破滅の誘惑=Hazardous Procedures
+
+// --- nyx_story_data ---
+// (global_master.db_20230330)
+高等部１年　チエル=1st Year—Chieru
+次世代へ継承すべき新言語=A Language for the Masses
+
+高等部２年　クロエ=2nd Year—Chloe
+私はとても作文が苦手です=I'm Pretty Bad at Essays
+
+高等部３年　ユニ=3rd Year—Yuni
+飛翔へと至るまで=The Call of the Heavens
+
+記入担当　アキノ=Akino's Log
+閃きましたわ！=Eureka!
+
+記入担当　タマキ=Tamaki's Log
+組み立てにゃ！=Time to Build!
+
+記入担当　ユカリ=Yukari's Log
+私こんなの書いたっけ…？=When Did I Write This...?
+
+記入担当　ミフユ=Mifuyu's Log
+このままにしておけないわ=I Can't Let This Continue
+
+総括=Conclusion
+特別講座を終えて=Beyond the Special Lesson
+
+浪漫継承計画=Thesis on Inherited Inspiration
+開発記－考察=Dev Log: Brainstorming
+
+未全充溢計画=Thesis on Deficient Drive
+開発記－試作機完成=Dev Log: Prototyping
+
+画竜点睛計画=Thesis on Aesthetic Achievement
+開発記－最終工程=Dev Log: Refinement
+
+// --- obtent_object_list ---
+カメレオンのぬいぐるみ=Chameleon Plush
+
+オンライン会議_ログ=Online Meeting Log
+
+モンスター設定資料=Monster Design Notes
+
+企画資料=Planning Materials
+
+インタビュー記事_校閲用=Interview Article - Proofreading Copy
+
+アバター衣装設定資料=Avatar Outfit Design Notes
+
+種族設定資料=Beastfolk Race Notes
+
+資料に埋もれた写真=A Photo Buried Under Documents
+
+PC画面へ=To the PC Screen
+
+エアリアル解説=Aerial Explained
+
+アイラの世界=The World of Aira
+
+シナツの世界=The World of Shinatsu
+
+ライラエルのメニュー=Lyrael's Menu
+
+ネフィ＝ネラのメニュー=Nephi Nela's Menu
+
+ヴァイオレットのメニュー=Violet's Menu
+
+戦車、作ります！　おまけ写真=We're Building a Tank! - Bonus Photo
+
+1R ランドソル=Round 1: Landosol
+
+1R リザルトADV=Round 1: Results ADV
+
+1R 速報新聞=Round 1: Breaking News
+
+2R リザルトADV=Round 2: Results ADV
+
+2R 速報新聞=Round 2: Breaking News
+
+3R リザルトADV=Round 3: Results ADV
+
+3R 速報新聞=Round 3: Breaking News
+
+4R リザルトADV=Round 4: Results ADV
+
+4R 速報新聞=Round 4: Breaking News
+
+// --- obtent_tutorial ---
+ようこそ我ら七冠の開発室へ。ここにはアタシたちがレジェンドオブ\nアストルムを開発していた時の記録が残されているらしい。当時の\n極秘データも見れちゃったりするけど、口外禁止で頼むよ、少年。=Welcome to the Seven Crowns' development room. Apparently, records from when we were developing Legend of Astrum are kept here.\nYou might even get to see some top-secret data, but keep it under wraps, kid.
+
+裏世界のプリンセスのみなさまが、きたる『ビストロプリンセス』に備え\nお料理の練習に励まれるようです。『福弾けさせりゃ、一人前』……。\nいったい、どのような反応を意味するお言葉なのでしょうか。=The princesses of the Underworld are apparently hard at work practicing their cooking in preparation for the upcoming "Bistro Princess."\n"Make the fortune burst and you're a pro"... What kind of reaction could that phrase mean?
+
+『出張ビストロ』オープンの噂は瞬く間に広まり、早くも来訪のご予約が\n殺到しているのだとか。これも、お三方が持つ『カリスマ性』によるもの\nでございますね。主さまもみなさまのお手伝い、頑張ってくださいまし。=Rumors of the "Traveling Bistro" opening spread in no time, and reservations are already flooding in.\nThat's all thanks to the "charisma" of you three. Aruji-sama, please do your best to help everyone.
+
+// --- pct_reward ---
+// (global_master.db_20230330)
+二人のお手伝いの合計で200000pt獲得しよう=Achieve a total of 200,000 points helping both girls.
+
+// --- pkb_batter_condition ---
+逆境に屈することなく、部員たちを引っ張る主将。ミート力を活かした安定感のある打撃が持ち味。=A captain who leads the team through adversity and earns everyone's trust. His steady batting, powered by his contact skills, is his strong suit.
+
+アドレナリン=Adrenaline
+ホームランを連発すると、連発数に応じてパワーアップする=Powers up with each consecutive home run.
+無愛想だが仲間を大切に想う気持ちは誰よりも強い男。ケンカで鍛えた腕っぷしが自慢のパワーヒッター。=He's gruff, but cares more about his teammates than anyone. A power hitter proud of the strength he built through brawling.
+
+ラッキー=Lucky
+幸運のハプニングを呼び込む=Brings about lucky mishaps.
+みんなからの厚い信頼を集める期待の助っ人部員。実力は未知数だが幸運なハプニングを呼び込む。=A promising substitute member who has earned everyone's trust. No one knows what he's capable of yet, but he has a knack for bringing about lucky mishaps.
+
+みんなの知らない極秘情報がのっているおまけページ。決して誰かに見せてはいけない。=A bonus page containing top-secret information that nobody knows. Under no circumstances should you show it to anyone.
+
+// --- pkb_navi_comment ---
+やったね、ぷうきち！\nこれならお兄ちゃんたちの\nお手本になれたよね！=We did it, Puukichi!\nThat makes us a great example\nfor Onii-chan and the others, right?
+
+私たちの勝ちだね！\nぷうきちと一緒なら\nどんなボールでも\nホームランを打ってみせるよ！=We win!\nAs long as I'm with Puukichi,\nI can hit a home run\noff any pitch!
+
+やったやったぁ！\nお兄ちゃん、見ててくれた？\n私、すっごくがんばったよ！=Yay, yay!\nOnii-chan, were you watching?\nI tried super hard!
+
+特訓の成果が出たみたいだ！\nもっと練習を重ねて\nこの調子で上達していこう！=Looks like our special training paid off!\nLet's keep practicing hard\nand keep getting better!
+
+よし、いい感じだ！\nキャプテンとしての仕事は\nきっちり果たせそうだよ=All right, feeling good!\nLooks like I'll be able to\ndo my job as captain properly.
+
+試合に向けて\nいい感覚を掴めた気がするよ！\nこのまま一気に全国大会だ！=I feel like I'm getting a great\nfeel for the big match!\nStraight to nationals at this rate!
+
+このくらい余裕だ\nオレたちは全国大会を\n目指してるんだからな=That much is a breeze.\nWe're aiming for\nnationals, after all.
+
+オレだって\nビーチベースボール選手だ\nどんな球だろうが\n全部スタンドまで飛ばしてやる=I'm a beach baseball\nplayer too, you know.\nNo matter what pitch you throw,\nI'll send 'em all into the stands.
+
+いい感じだ\nこれなら試合でも活躍できそうだ\n大暴れしてやる！=Feels good.\nI'll be able to shine in the match too.\nI'm gonna tear it up!
+
+やった！=Yes!
+
+勝ったよ！=I won!
+
+いい調子！=Looking good!
+
+あら～…もしかして\n勝っちゃったのかしら？\nみんなの練習を見ていたから\nかもしれないわね=Oh my~... Did I actually\njust win?\nMaybe it's because I've been\nwatching everyone practice.
+
+みんなの力になりたくて\n先生も頑張ってみました～！\nうまく投げられたみたいで\nよかったわ～！=I wanted to help everyone out,\nso Sensei gave it her best~!\nI'm glad my pitches\nturned out well~!
+
+練習お疲れさま～！\n先生も協力できて\nとってもうれしいわ～♪\n次も頑張りましょうね～！=Good work on practice~!\nSensei's so happy she could\nhelp out too~♪\nLet's keep it up next time~!
+
+まだ練習が足りねえみてえだな\nこれっぽっちも本気で\n投げてねえっつーの\nもう一回やんぞ！=Looks like you still need more practice.\nI wasn't even throwing seriously\nin the slightest.\nLet's go another round!
+
+ふん、当然の結果だな\n俺の球は、誰にも打てねえよ！\nまたやりてえっつーなら\nとことん付き合ってやるぜ！=Hmph, what else did you expect?\nNobody can hit my pitches!\nIf you want another shot,\nI'll humor you as long as you want!
+
+おっしゃあ！\nこの勢いで全国に行ってやるぜ！\n全員三振で仕留めてやる！=Awright!\nWe're riding this momentum to nationals!\nI'll strike 'em all out!
+
+きらーん☆\nハツネちゃんの大勝利なのだ～！\nみんながもっと上達できるように\n私もまだまだ頑張るからね！=Kira~n☆\nIt's a huge victory for Hatsune-chan~!\nI'll keep doing my best too,\nso everyone can get even better!
+
+やったあ！　私の勝ちだね！\nチアリーダーもピッチャーも\nハツネちゃんに任せてよ！=Yay! I win!\nLeave both cheerleading and pitching\nto Hatsune-chan!
+
+よお～し、この調子でもっと\n頑張ろう…と思ったけど\n超能力を使ったから…\n眠くなってきちゃった…すやぁ…=All riiight, I'll keep working even\nharder like this... or so I thought,\nbut using my superpowers made me...\nso sleepy... zzz...
+
+いい勝負だったぜ！\nたぎっちまって\nつい本気で投げちまったよ=That was a great match!\nI got so fired up\nI ended up throwing for real.
+
+どうだ？\nオレ様のボールは熱かっただろ！\nま、でもおまえらの根性も\nなかなかのもんだったぜ=Well? How'd you like that?\nMy pitches were blazing hot, right?\nStill, gotta admit you guys\nshowed some decent guts too.
+
+なんだよ、そんなもんか？\nこっちはまだまだ投げたりねえ\nもっと勝負しようぜ！=What, is that all you've got?\nI've still got plenty of pitches left.\nLet's play some more!
+
+あとちょっとだったのに～！\n次こそぷうきちと一緒に\n勝ってみせるからね！=We were so close~!\nNext time, I'll win for sure\ntogether with Puukichi!
+
+いい勝負だったね！\nでも、やっぱり悔しいな…\nもっと練習して\n今度は絶対に俺が勝つから！=That was a great match!\nStill, it really stings to lose...\nI'm gonna practice harder,\nand next time I'll win for sure!
+
+ちっ…あと一歩足りなかったか\n次こそは絶対に勝つから\nそのつもりでいろ=Tch... Just one step short, huh?\nNext time I'll win for sure,\nso be ready for it.
+
+いい勝負だったよ\nまたやろうね=That was a good match.\nLet's play again sometime.
+
+とってもよくできました～♪\n頑張ってくれて先生うれしいわ\nこれからも試合に向けて\n練習していきましょうね～=Very well done~♪\nSensei's so proud of your hard work.\nLet's keep practicing hard\nfor the upcoming match~
+
+頑張った成果ね～！\nこのまま練習を続ければ\nもっとすごい成績を残せそうよ\n期待してますからね～！=All that effort paid off~!\nIf you keep practicing like this,\nyou'll put up even better results.\nI'm counting on you~!
+
+いい子、いい子～♪\n頑張り屋さんのあなたを\nたっくさん褒めてあげますからね=Good job, good job~♪\nYou're such a hard worker—\nI'll give you lots and lots of praise.
+
+夢に向けて、一歩前進できたわね\nこの調子で、夢を叶えましょう\n目指せ、全国大会～！=That's one step closer to your dream.\nKeep it up and make it come true!\nAim for nationals~!
+
+絶好調ね～♪\nきっと試合でも大活躍\n間違いなしだわ\n楽しみにしていますからね～！=You're in top form~♪\nI'm sure you'll shine\nin the match too.\nI'm looking forward to it~!
+
+// --- pkb_pitcher_ball_type ---
+ストレート=Straight
+
+カーブ=Curve
+
+シンカー=Sinker
+
+Sカーブ=S-Curve
+
+ハツネ☆イリュージョン=Hatsune☆Illusion
+
+ハツネ☆バニッシュ=Hatsune☆Vanish
+
+シュート=Shoot
+
+スライダー=Slider
+
+ドラゴンズエンドボール=Dragon's End Ball
+
+ドラゴンズテイル=Dragon's Tail
+
+// --- pkb_reward ---
+スコアを累計で50000獲得しよう=Achieve a total score of 50000
+
+// --- psy_drama ---
+ミヤコ’s キッチン=Miyako's Kitchen
+
+幽霊よりも怖いもの？=What's Scarier Than a Ghost?
+
+宴はプリン作りとともに=A Feast of Pudding
+
+愛はプリンのために=Love Is for Pudding
+
+ちょびっと成長？=A Little Growth?
+
+キュッキュ～！=Squeak-Squeak~!
+
+３人のかわいい手下=Three Cute Henchmen
+
+変な趣味なの=That's a Weird Hobby
+
+入れるな危険なの=Do Not Insert: Dangerous
+
+レシピなの？=A Recipe?
+
+// --- psy_note ---
+カスミのプリン=Kasumi's Pudding
+勘の鋭いやつが好きな食べ物を\nたくさん入れてみたの\n難しいこと考えるのにぴったり\nらしいけど、なんでなの？=I used lots of foods that sharp-minded people like. They say it's perfect for thinking through tough problems... but why?
+むむむ…なるほどなの\n上質な糖分をふんだんに\n使うことで、脳をより活性化\nできるからなの！=Hmm... I see! It's because using plenty of high-quality sugar helps activate the brain even more!
+ふふん。簡単な推理なの=Heh heh. That's elementary deduction.
+
+マヒルのプリン=Mahiru's Pudding
+搾りたての牛乳を\nたっぷり使ったプリンなの～\nマヒルに手伝ってもらって\nミヤコ直々に搾ってきたの！=It's pudding made with plenty of freshly squeezed milk! With Mahiru's help, I had Miyako milk it personally!
+ミルクがとっても濃厚で\nほっぺたが落ちちゃうの～♪\nこのプリンからは牧場の…\n自然の息吹を感じるの！=The milk is so rich and creamy, it's absolutely heavenly~♪ This pudding lets me feel the breath of nature from the... farm!
+エリザベス～！なの～！=Elizabeth~! It's Elizabeth~!
+
+シオリのプリン=Shiori's Pudding
+マヒルからやさしいヤツだって\n聞いたの。やさしさを表現\nするために奥ゆかしい甘さに\n仕上げてみたの=Mahiru told me they're a kind person. I made it with a delicate sweetness to express that kindness.
+ほのかな甘さでありながら\nしっかりとした主張も\n感じさせる\n味わい深いプリンなの=It's a flavorful pudding with a subtle sweetness, yet a distinct character.
+私の好きな本…読んで\nもらえたらうれしいです…\nなの=I'd be happy if you read my favorite book...
+
+リマのプリン=Lima's Pudding
+牧場にいるヤツらしいの\n牛とは違うらしいの\nもふもふ気持ちいいらしいから\n食感にこだわって作ったの=Apparently, this one's from someone at a farm. Not a cow, apparently. They say it's fluffy and feels so nice, so I focused on the texture.
+こ、これは…！口の中に入れた\n瞬間にふんわり溶けて\nなくなっちゃうの！\nその食感がやみつきなの！=W-wow...! The moment it enters your mouth, it melts away so softly! That texture is seriously addictive!
+もふもふにしてあげるなの！=I'll make you all fluffy!
+
+いっつも寝てるやつらしいの\nぐっすり眠れる薬草をたくさん\n入れてみたの。プリンとして\nおいしくなるかはわからないの=Apparently, this one's for someone who sleeps all the time. I added lots of herbs to help them sleep soundly. No idea if they'll make it taste good as pudding, though.
+んむぅ…評価が難しい味なの…\nおいしいのはおいしいの…\nん～考えてたら…\n眠くなってきたの…=Mmm... It's hard to judge this flavor... It is tasty, though... Hmm... Thinking about it is making me... sleepy...
+めんどくさいな～なの…=What a hassle...
+
+ラビリスタのプリン=Labyrista's Pudding
+クレープ屋の真っ赤な人に\n教わったプリンなの\n作り方を丁寧に教えてくれて\nとっても優しい人だったの！=I learned how to make this pudding from the red-haired person at the crepe shop. They carefully taught me the recipe and were really kind!
+プ…プリンなのにクレープの味\nがするの。味もすごく普通なの\nでも…なんだかプリンの新しい\n扉を開けそうな気がするの…！=I-it's pudding, but it tastes like crepes. The flavor's pretty ordinary, too. But... somehow I feel like it's opening a whole new door for pudding...!
+プリンの権能を解放するの～！=I'll unleash the power of pudding~!
+
+シズルのプリン=Shizuru's Pudding
+お店に落ちてた謎のレシピの\nプリンなの。レシピの表紙には\n『お姉ちゃんの愛情たっぷり』\nって書いてあったの=It's a pudding from a mysterious recipe I found lying around the shop. The cover said, "Made with lots of Onee-chan's love."
+とろける食感が絶品なの～♪\n食べるとなんだか幸せな\n気持ちになれるの…これが\n愛情ってやつなの？=Its melt-in-your-mouth texture is exquisite~♪ Eating it makes me feel so happy... Is this what they call love?
+お姉ちゃんパワー全開！なの！=Onee-chan power at full throttle!
+
+リノのプリン=Rino's Pudding
+リノから作り方を教わったの！\nさすがクレープ屋で働いてる\nだけあって美味しそうなの！=Rino taught me how to make it! As you'd expect from someone who works at a crepe shop, it looks delicious!
+これで妹力？があがるらしいの。\n妹になればお兄ちゃんに\nプリンをたかり放題なの！\n最高なの～！=Apparently, this boosts my little-sister power? If I become a little sister, I can mooch pudding off Onii-chan all I want! The best~!
+お兄ちゃん、プリンをよこすの！=Onii-chan, hand over the pudding!
+
+ヒヨリのプリン=Hiyori's Pudding
+プリンのレシピで悩んでたら\n通りすがりのおねーさんが\n一緒に考えてくれたプリンなの\nいいヤツもたまにはいるの～♪=When I was struggling with a pudding recipe, a lady passing by helped me think it through. There are good people out there after all~♪
+食べたら元気が湧いてくるの\nだからプリンのレシピのお礼に\nミヤコも人助けを手伝って\nやったの。ミヤコはえらいの！=Eating it fills you with energy, so to thank her for the pudding recipe, I helped Miyako do a good deed too. Miyako is so great!
+困った時はお互いさまさま！\nなの！=A favor for a favor! That's how it goes!
+
+ユイのプリン=Yui's Pudding
+ミヤコががんばって作った\nこだわりのプリンなの～\nプリンは癒しなの。だから優しい\n気持ちで丁寧に作ったの=This is a special pudding that Miyako worked so hard to make~ Pudding is soothing, so I made it carefully with a gentle heart.
+はっ…思わずお花畑が見えたの\n身も心も包まれるような\nとっても優しい味がするの\nこれは…まさに癒しなの～♪=Ah... I could practically see a field of flowers! It has such a gentle flavor, wrapping around both body and soul. This is... true healing~♪
+フラワリングヒールなの～♪=Flowering Heal~♪
+
+レイのプリン=Rei's Pudding
+究極のプリンを作るため\nミヤコは厳しい修行をしたの…\nその結果あって完成した\nクールで完璧なプリンなの！=To make the ultimate pudding, Miyako went through some intense training... And that's how this cool, perfect pudding was born!
+確かに完璧なプリンなの\nでも究極のプリンと呼ぶには\nまだまだ修行が必要なの…\nプリン作りは奥が深いの…！=It's certainly a perfect pudding. But there's still a long way to go before I can call it the ultimate pudding... There's so much depth to making pudding!
+スラッシュテンペスト！なの。=Slash Tempest!
+
+アキノのプリン=Akino's Pudding
+豪華で高級な\nお嬢様プリンなの\n中には宝石みたいな\n大きいイチゴを入れるの！=It's a luxurious, high-class Ojou-sama pudding! I'll add big strawberries like jewels!
+味にも素材にもこだわりが\nあるの。一流は妥協しないの\nもっと豪華に、もっとおいしく\nできるはず…=I care about both the flavor and the ingredients. The finest never compromise. It can be more luxurious, more delicious...
+おーほっほほほ！なの！=O-ho-ho-ho!
+
+ユカリのプリン=Yukari's Pudding
+外はしっかり、中はふわとろの\nプリンにするの\n泡みたいなしゅわしゅわの\n生クリームも入れるの♪=I'll make a pudding that's firm on the outside and fluffy and melty inside. I'll add bubbly whipped cream, too♪
+プリンは飲み物とも言うの\nぐいっていってみるの\n…ふわしゅわでとろけるの～！\n体に染みわたるの～=They say pudding is a drink, too. Give it a big gulp... It's fluffy, bubbly, and melts away~! It sinks right into my body~
+プリしゅわ最高～！なの！=Pudding-bubbly is the best~!
+
+タマキのプリン=Tamaki's Pudding
+餡子を入れて\nオーブンでこんがり焼くの\nたい…焼きプリンなの\n斬新なの！=I'll add red bean paste and bake it until golden in the oven. Tai...yaki pudding! How novel!
+このプリンは焼きたてのうちに\n食べるのが一番なの…！\n熱いけどおいしくて\nうずうずしてきたの…！=This pudding is best eaten fresh from the oven...! It's hot, but so tasty... I can hardly wait!
+にゃにゃにゃ！なの！=Nya-nya-nya!
+
+ミフユのプリン=Mifuyu's Pudding
+栄養バランスを考えて\n木の実をたくさん入れるの\nあれこれ忙しいときでも\n頼りになるプリンなの！=I thought about nutritional balance and added plenty of nuts. It's a reliable pudding, even when you're busy with all sorts of things!
+プリンはいつでも手軽に\n食べられるのも魅力なの\nこれは食べ応えもあるから一つ\n食べればいっぱい動けるの=One great thing about pudding is how easy it is to eat anytime. This one's filling, too, so one serving gives you the energy to keep going.
+効率全開！なの！=Maximum efficiency!
+
+ミサトのプリン=Misato's Pudding
+エルフの森で子どもにもらった\n薬草を使って作ったの\nこんな優しい味のプリンは\n初めてなの…=I made this with herbs a child gave me in the Elf Forest. I've never tasted such a gentle pudding before...
+このプリンを食べてから\nいい子になった気がするの\n大好きなプリンを泣いてる子に\nあげたの。いい気分なの=After eating this pudding, I feel like I've become a good girl. I gave my favorite pudding to a crying child. It feels nice.
+あらあら～なの～♪=Oh my, oh my~♪
+
+ハツネのプリン=Hatsune's Pudding
+お昼寝でみた夢の中に\nでてきた不思議なプリンを\n作ってみたの。見てたらまた\n眠くなってきたの…=I tried making the mysterious pudding I saw in a dream during my nap. Just looking at it is making me sleepy again...
+あまいプリンが口の中で\nぽんぽん弾ける未知の味なの！\n今なら不思議な力で世界も\n救えそうなの！でも眠くなるの…=It's an unknown flavor, with sweet pudding popping and bursting in your mouth! I feel like I could save the world with mysterious powers right now! But I'm getting sleepy...
+スヤスヤ～…なの…=Zzz...
+
+アオイのプリン=Aoi's Pudding
+お店のはしっこに一つだけ\n残ったおもちゃを見て思い\nついたの。他のプリンと一緒に\n置いておくと震えだすの=I got the idea after seeing a single toy left in the corner of the shop. When you put it next to the other puddings, it starts trembling.
+知らないうちにはしっこに\n隠れちゃってたの。食べたら\nミヤコ、シノブたちに会いに\nいきたくなってきたの=It had hidden itself in the corner without anyone noticing. After eating it, I feel like going to visit Miyako and Shinobu!
+ぼっちは卒業なの～！=No more being a loner~!
+
+ノゾミのプリン=Nozomi's Pudding
+トップオブアイドルの\nプリンなの。キラキラした\nものを入れて、あつ～い\nオーブンで焼いてみたの=It's the top idol's pudding! I added all sorts of sparkly things and baked it in a super-hot oven.
+口の中に華やかな甘さが\n広がる…これがアイドルなの？\n急に歌って踊りたく\nなってきたの！=A gorgeous sweetness spreads through my mouth... Is this what being an idol is? I suddenly feel like singing and dancing!
+リズムあげるのー！=I'll give you rhythm!
+
+チカのプリン=Chika's Pudding
+ミヤコにプリンをくれるすごく\nいいヤツのプリンなの\n精霊に呼びかけながら\n一生懸命かき混ぜたの=It's the pudding of a really nice person who gives Miyako pudding. I stirred it with all my might while calling out to the spirits.
+プリンの生地がとっても\nなめらかで最高の舌触りなの！\n精霊、ミヤコのプリンのために…=The pudding mixture is incredibly smooth, with the most amazing texture! Spirits, for Miyako's pudding...
+風の加護を！なの！=Blessing of the Wind!
+
+ツムギのプリン=Tsumugi's Pudding
+歌って踊って衣装も作れるヤツ\nのプリンなの。このプリンは\nきれいに包装するの。プリンを\n最高の形で着飾らせるの=It's the pudding of someone who can sing, dance, and make costumes. I'll wrap it up beautifully, dressing the pudding in its finest form.
+包装は食べるまでの手間が\n増えてめんどくさいの。でも\nそのめんどくささもプリンの\n味を引き立てるの=Wrapping it adds an extra hassle before you can eat it. But that very hassle brings out the pudding's flavor.
+騎士さんのために\nしたんじゃありません！なの！=It's not like I did it for Kishi-san!
+
+クリスティーナのプリン=Christina's Pudding
+プリンをくれないならどうでも\nいいヤツなの。でも横で\nいろいろ言ってきたから\nがんばって作ったの=If someone won't give me pudding, they're no good to me. But they kept saying all sorts of things beside me, so I did my best to make it.
+んむっ！？\nく、口のなかでプリンの\nおいしさが大暴れなの！\n止まらないの！=Mmm!? T-the deliciousness of this pudding is running wild in my mouth! It won't stop!
+宴の始まりなの！=Let the banquet begin!
+
+ルカのプリン=Ruka's Pudding
+大人な甘さ控えめのプリンを\n作るの。試しにお魚を入れて\nみるの。プリンの可能性は\n無限大なの！=I'll make an adult-style pudding with less sweetness. Let's try adding some fish. The possibilities for pudding are endless!
+大人の味なの。今やミヤコは\nみんなの頼れる姐御なの！\n悪さするやつはミヤコが\n許さないの！=It's an adult flavor. Now Miyako is everyone's dependable big sis! Miyako won't let anyone get away with causing trouble!
+一刀両断、覚悟しな！なの！=I'll cut you down in one stroke—prepare yourself!
+
+ナナカのプリン=Nanaka's Pudding
+サイカワサイツヨな\n魔法のプリンなの\n中身をカラフルにするの～\n甘いプリンは頭が冴えるの！=It's a super-cute, super-strong magical pudding! I'll make the inside colorful~ Sweet pudding keeps your mind sharp!
+一口食べる度に味が変わって\n魔法みたいなの！\nもしかして全部食べたら\nミヤコも魔法少女になれるの？=The flavor changes with every bite—it's like magic! Could eating the whole thing turn Miyako into a magical girl, too?
+きゅぴーん！キタコレ！なの！=Kyu-piin! Now that's what I'm talking about!
+
+アンナのプリン=Anna's Pudding
+小難しい言葉をささやきながら\n作ったら魔力あふれるプリンが\n爆誕したの！でも、不思議と\nイタイタしいのはなぜなの～？=I whispered some fancy-sounding words while making it, and a pudding overflowing with magical power was born! But why is it so embarrassingly over-the-top~?
+一口食べたら謎の組織に\n狙われたり、前世の記憶が蘇る\n気がするの～設定盛りすぎなの\nミヤコは、ミヤコは…=After one bite, I feel like a mysterious organization will target me, or memories of a past life will come rushing back~ That's way too much backstory! Miyako is, Miyako is...
+人呼んで、疾風のミヤコなの！=They call me the Gale, Miyako!
+
+エリコのプリン=Eriko's Pudding
+甘酸っぱい赤い木の実を\n切り刻んで入れるの\n甘くてちょっぴり刺激的な\nヤンデレのプリンなの=I'll chop up sweet-and-sour red berries and add them in. It's a sweet, slightly stimulating yandere pudding.
+なんか普通のプリンよりも\nいい匂いがするの～…\nプリンのことがもっともっと\n好きになっちゃうの…=Somehow it smells even better than ordinary pudding... I'm falling more and more in love with pudding...
+クスクス…クスクスクス…なの=Heh heh... Heh heh heh...
+
+ミツキのプリン=Mitsuki's Pudding
+健康に気を遣うミヤコは\nプリンにお薬を入れてみたの～\nでもなんだか毒々しいから\n彩りにバラを添えてみたの～=Miyako, who's careful about her health, tried adding medicine to the pudding~ But it looked poisonous, so I added a rose for color~
+鼻に抜ける薬のにおいがアレ\nだけど大人っぽくて頭が\nよくなった気がするの。無性に\n実験したくてしかたないの=The medicinal smell that rises into your nose is... something, but it feels mature and makes me feel smarter. I can't stop wanting to experiment!
+どんなプリンも\nミヤコの隻眼からは\n逃れられないの～！=No pudding can escape Miyako's watchful eye!
+
+モニカのプリン=Monika's Pudding
+小さいけどしっかりした\n軍人のプリンなの\nちょっと固めにして\n砂糖はいっぱい入れるの=It's the pudding of a small but sturdy soldier. I'll make it a little firm and add plenty of sugar.
+ん～王道なプリンは\n甘くて安定したおいしさなの～\n思わず笑顔になっちゃうの\nにこにこなの～♪…はっ！=Mmm, a classic pudding has a sweet, reliably delicious taste~ It makes you smile without even thinking. So smiley~♪ ...Ahem!
+私は子どもではない！なの！=I am not a child!
+
+ニノンのプリン=Ninon's Pudding
+オーエド町で手に入れた素材と\nトーゴクに伝わる術をかけて\nプリンを作るの。シュババ！\n忍法隠し味の術なの！=I made this pudding with ingredients from Oedo Town and techniques passed down in Togoku. Shaba-ba! The Ninja Art of Hidden Flavor!
+このプリンを食べてから\n誰かにお仕えしなきゃ\nいけない気がするデースなの\nそれはショ、ショー…=After eating this pudding, I feel like I must serve someone. That would be Sho-Sho...
+
+クウカのプリン=Kuuka's Pudding
+オマエが持ってきた手錠を\nヒントに作ったプリンなの\nプリンが動けないように\nカチカチに固めたの=I made this pudding based on the handcuffs you brought. I hardened it until the pudding couldn't move.
+カチカチに固めたせいで食感が\nプリンのようで\nプリンじゃないの…でもこの\nもどかしさが癖になるの…=I made it so hard that it feels like pudding, but isn't... Yet this frustration is strangely addictive...
+…ぐふふ、じゅるり～なの=...Guhuhu, drool~
+
+ユキのプリン=Yuki's Pudding
+とっても美しいプリンなの\n美しいものを手当たり次第\n入れたらすごいことになったの=It's an incredibly beautiful pudding. I threw in every beautiful thing I could find, and it turned out amazing!
+味も美しい以外の感想が\n出てこないの。ていうかこれを\n食べたミヤコも美しいの！\n鏡、鏡はどこなの！=I can't think of anything to say about the flavor except that it's beautiful. Actually, even Miyako looks beautiful after eating it! Mirror, mirror, where are you!
+あぁ、ミヤコはなんて美しいの～=Ah, how beautiful Miyako is~
+
+アユミのプリン=Ayumi's Pudding
+知らないうちにお菓子が売れた\n時に思いついたプリンなの。\n作り方もよく覚えてない…\nけど、きっとおいしいの！=I came up with this pudding when the sweets sold without me even realizing it. I don't really remember how I made it... but I'm sure it's delicious!
+うん、やっぱりおいしく…\nん？あそこにいるのは\nアイツなの。あれ？\n体が勝手にアイツの方に…=Mm, it's delicious after all... Huh? Who's that over there? It's that person. Wait, what? My body is moving toward them on its own...
+ジー…ってミヤコなにしてるの\nミヤコはストーカーじゃないの！=Staaare... What are you doing, Miyako? Miyako isn't a stalker!
+
+ミソギのプリン=Misogi's Pudding
+イタズラ好きの手下と一緒に\n作ったプリンなの。見た目は\nかわいいけど、作り方は\n意外と複雑なの～=I made this pudding with my prank-loving underlings. It looks cute, but the recipe is surprisingly complicated~
+見た目通り甘々で優しい味なの\nでも、レシピを見たら裏面に\n別の作り方が書いてあるの。\nこれだと激辛プリンに…=It tastes as sweet and gentle as it looks. But when I checked the recipe, there was another way to make it written on the back. That version would make an extremely spicy pudding...
+にひひ…イタズラの時間なの！=Heh heh... Time for mischief!
+
+ミミのプリン=Mimi's Pudding
+素直でやさしい手下と一緒に\n動物のぬいぐるみをいっぱい\n並べて作ったの=I made it with my honest, kind underling, lining up lots of animal plushies.
+ん～、ふわふわの甘々なの！\nなんだか楽しくなって\n心も体もるんたったしてくるの=Mmm, it's so fluffy and sweet! It makes me feel all happy, like my heart and body are dancing!
+ぴょんぴょこぴょーん、なの♪=Boingity boing boing!
+
+キョウカのプリン=Kyouka's Pudding
+幽霊を怖がっている手下と\n一緒に作ったプリンなの。\n小さいクセにきっちりしてて\nとってもかわいいプリンなの=I made this pudding with an underling who's afraid of ghosts. It's tiny, but very meticulous and such a cute pudding.
+ひんやりしてて暑い日でも\nおいしく食べられそうなの！\nん？これを買いたい大人が\nいる？それって…=It's nice and cool, so it seems like it'd be delicious even on a hot day! Hm? There's an adult who wants to buy it? Could that be...
+へんたいふしんしゃさんなの！=Hentai Fushinsha-san!
+
+スズナのプリン=Suzuna's Pudding
+カリスマモデルなプリンなの\nモリモリにデコレーションして\nカリスマ感を演出したの=It's a charismatic model's pudding! I piled on the decorations to give it that charismatic look.
+見て食べて楽しめる新機軸の\nプリンなの。ミヤコは幽霊\nだけど自分の足でランウェイを\n歩きたくなってきたの！=It's a new kind of pudding you can enjoy with your eyes and your taste buds. Even though Miyako is a ghost, I feel like walking the runway on my own two feet!
+ハート狙い撃ち！なの！=Straight for the heart!
+
+イオのプリン=Io's Pudding
+学校の先生をしてるヤツの\nプリンなの。お堅くしようと\nしたら、いつの間にか色っぽく\nなっちゃったの。なんでなの？=It's the pudding of someone who teaches at a school. I tried to make it proper and formal, but somehow it turned out alluring. Why?
+プ、プリンは全部ミヤコのもの\nなのに、なんだかこのプリンは\nいろんな人に教えたく\nなっちゃう不思議な味なの！=P-pudding is all Miyako's, but somehow this pudding has a mysterious flavor that makes me want to tell all sorts of people about it!
+授業を始めます♪なの！=Class is in session♪
+
+ミサキのプリン=Misaki's Pudding
+少し背伸びしたおませな子を\n表現したプリンなの。あえて\n甘さ控えめなの。カラメルは\n後乗せできるから安心するの=It's a pudding that captures a slightly precocious girl trying to act grown-up. I deliberately kept it less sweet. You can add the caramel later, so no worries.
+ミヤコはプリンならどんなもの\nでも食べるの。でもカラメルを\nちょっとだけ足すの。\nちょっとだけなら…=Miyako will eat any kind of pudding. But I'll add just a little caramel. Just a little...
+立派なレディ、なの！=A proper lady!
+
+ホマレのプリン=Homare's Pudding
+謎に包まれたプリンができたの\n何か隠してるようなの…\nこれは危険なプリンなの！=A mysterious pudding shrouded in secrets came into being. It's as if it's hiding something... This is a dangerous pudding!
+味はすごいゴージャスなの！\nボスの風格があるの！\nビッグなミヤコに\nプリンを捧げるの！=The flavor is incredibly luxurious! It has the presence of a boss! Offer this pudding to the mighty Miyako!
+プリンを持ってこないと\nお仕置きだよ～☆なの！=Bring me pudding, or you'll be punished~☆!
+
+カヤのプリン=Kaya's Pudding
+ワイルドな見た目なの！\nこれは期待できそうなの。\nきっと躍動感あふれる味なの！=It has such a wild appearance! This looks promising. I'm sure it'll have a lively, action-packed flavor!
+最初の一口目が\nすごいインパクトなの！\n無性にケンカしたくなるの！\nプリンをよこせなの！=That first bite has such an impact! It makes me want to pick a fight! Hand over the pudding!
+たぎってきたの！=I'm getting fired up!
+
+イノリのプリン=Inori's Pudding
+なんか見た目がパッとしないの\nこれほんとに大丈夫なの？\nなんか頼りないの…=Its appearance is kind of plain. Is this really going to be okay? It seems a little unreliable...
+見た目はアレだけど味はおいし\nいの…あと主張もはっきりして\nるの！やる気と自信だけは\n出てきたのうおおおーなの！=It may not look like much, but it tastes good... and it has a strong personality, too! At least it's given me motivation and confidence! Raaah!
+下剋上、やってやるですなの！=I'll overthrow the hierarchy! Just watch me!
+
+ムイミのプリン=Muimi's Pudding
+天下の大悪党のプリンなの\nこれまでのジョーシキに\n捉われないプリンを\n作ってみたの～=It's the pudding of a notorious villain! I tried making a pudding that isn't bound by conventional wisdom~
+むむむ…食べたら\nやる気が湧いてきたの！\nミヤコを邪魔するやつはみんな\nまとめてぶっ飛ばしてやるの～=Mmm... Eating it fills me with motivation! Anyone who gets in Miyako's way is getting blasted away, all at once!
+どけどけ～！なの～！=Out of the way~!
+
+ネネカのプリン=Neneka's Pudding
+いろんなものに変身したり\n分身したりできるヤツの\nプリンなの。型で同じプリンを\nたくさんたくさん作ったの=It's the pudding of someone who can transform into all sorts of things and make duplicates. I used a mold to make lots and lots of identical puddings.
+いつのまにか作ったの全部\n食べちゃったの。なんで\nプリンは分身しないの？\n無限に増えろなの！=Before I knew it, I'd eaten every last one. Why can't pudding make duplicates? Multiply infinitely!
+ミラーミラー！なの！=Mirror, mirror!
+
+クレジッタのプリン=Creditta's Pudding
+金の亡者のプリンなの\n金にものを言わせて作って\nみたの。おばあちゃんの\nプリンと対極なの=It's a money-grubber's pudding. I tried making it by throwing money at it. It's the complete opposite of Grandma's pudding.
+むぅ…認めたくないけど\nおいしいの…これを何個も\n作れるほどのお金を稼ぐのは\n大変なの…でもおいしいから…=Ugh... I hate to admit it, but it's delicious... Earning enough money to make lots of these would be really hard... But it tastes so good...
+プリンに忠誠を誓いますわ！\nなの！=I pledge my loyalty to pudding!
+
+カリンのプリン=Karin's Pudding
+みんなお世話になるギルド\n管理協会職員のプリンなの\nお役所感を出すために手堅く\n王道に作ったの=It's the pudding of an employee at the Guild Management Association, which everyone relies on. I made it solid and classic to give it that official-government feel.
+手堅い…！手堅いの…！\n隙のないプリンなの！\n今のミヤコなら完璧な\n書類作成ができそうなの！=Solid...! So solid...! This is a flawless pudding! I feel like Miyako could prepare perfect paperwork now!
+ギルド管理協会へようこそ！\nなの！=Welcome to the Guild Management Association!
+
+// --- psy_reward ---
+プリンを15種類食べよう=Eat 15 different kinds of pudding.
+
+プリンを30種類食べよう=Eat 30 different kinds of pudding.
+
+プリンを40種類食べよう=Eat 40 different kinds of pudding.
+
+プリンを50種類食べよう=Eat 50 different kinds of pudding.
+
+プリンを55種類食べよう=Eat 55 different kinds of pudding.
+
+プリンを60種類食べよう=Eat 60 different kinds of pudding.
+
+プリンノートを25％コンプリートしよう=Complete 25% of the Pudding Notes.
+
+プリンノートを50％コンプリートしよう=Complete 50% of the Pudding Notes.
+
+プリンノートを75％コンプリートしよう=Complete 75% of the Pudding Notes.
+
+// --- sjr_chara ---
+仲間と夏を楽しむ、夏海の魔法士。自分を変えたいという固い決意で、障害物を無効化して走り続ける。=A mage of the summer sea who enjoys the season with her friends. With an unwavering resolve to change herself, she keeps running while nullifying obstacles.
+
+太陽よりも輝く、夏海の元気娘。　持ち前の身体能力で、どんなコースも柔軟に対応し、駆け抜ける。=A lively girl of the summer sea who shines brighter than the sun. She uses her natural athleticism to adapt to any course and race all the way to the finish.
+
+波打ち際に煌めく、夏海の剣士。　日々の鍛錬で鍛えた脚で、長い距離も速度を落とさず走り切る。=A swordfighter of the summer sea, sparkling in the surf. Her well-trained legs let her race the full distance without losing speed.
+
+海の幸に目がない、渚のお姫様。　『王家の装備』の力を解放し、障害物をものともせず前へと進む。=A princess by the shore who loves seafood. She unleashes the power of Royal Equipment and presses onward, undeterred by obstacles.
+
+海でも主さまをお世話する、白浜の巫女。精霊の力で自身を加速させ、誰よりも速くゴールを目指す。=A shrine maiden of the white-sand beach who looks after Aruji-sama even by the sea. She uses the spirits' power to accelerate herself and race toward the goal faster than anyone.
+
+水着姿を恥じらう、ツンデレ猫娘。お得意の魔法で、対戦相手の走りを妨害し、レースを有利に進める。=A tsundere catgirl who's shy about wearing a swimsuit. She uses her specialty magic to disrupt her opponents' racing and gain the upper hand.
+
+浜の平和を守る、真夏の狼娘。　　獣人の強靭なスタミナで、レース　後半にスパートをかける。=A wolf girl who protects the peace of the beach in midsummer. With a beastfolk's tremendous stamina, she kicks into high gear in the latter half of the race.
+
+浜に力強く舞う、真夏の南国娘。　レースの喧噪の中でも精神を乱さず後半に大きな捲りを見せる。=A powerful tropical girl dancing across the beach in midsummer. She keeps her cool amid the chaos of the race, then makes a major late-race move.
+
+浜の事件を嗅ぎ付けた、真夏の　　名探偵。高い推理力と魔法で、的確に対戦相手の走りを乱す。=A midsummer master detective who's caught wind of a beachside incident. Her keen deduction and magic let her throw her opponents off their game with precision.
+
+再び鎧を脱いだ、灼熱の騎士団長。実戦で培った判断力で、瞬時にバリアを展開し、障害物を無力化する。=The captain of the blazing knights has taken off her armor once more. Her combat-honed judgment lets her instantly deploy a barrier and neutralize obstacles.
+
+水が苦手な、海辺の気まぐれ猫娘。浜に現れた美少女義賊は、対戦相手のスピードを奪いとる。=A fickle catgirl who can't stand water. This beautiful cat burglar has appeared on the beach to steal her opponents' speed.
+
+バカンスも効率第一な、海の傭兵。レースでも最高効率を求め、どんな状況でも隙のない走りを見せる。=A beach mercenary who puts efficiency first, even on vacation. She strives for maximum efficiency on the track, delivering flawless performance in any situation.
+
+真夏の太陽が良く似合う、海辺の　サレンママ。多才で器用、どんな　障害物もエレガントに越えていく。=Saren Mama by the sea, perfectly at home under the midsummer sun. Talented and dexterous, she clears every obstacle with elegance.
+
+海に嵐を呼ぶ夏のドジっ娘メイド。日頃から災難に慣れており、多少　のトラブルには動じたりしない。=A clumsy summer maid who brings storms to the sea. Used to misfortune in her daily life, she doesn't let minor troubles faze her.
+
+粋な夏を愉しむ、若夏の姉御。　　流麗な身体捌きで、始・継・終と、UBを重ねるごとに、加速する。=An older sister who knows how to enjoy a stylish summer. With graceful movements, she accelerates as she strings together her opening, follow-up, and finishing UBs.
+
+夏のトキメキに触れた、オタク魔法少女。多彩な魔法を操り、少しずつ他の走者の速度を落とし続ける。=An otaku magical girl swept up in the excitement of summer. She wields a variety of magic to gradually slow down the other racers.
+
+海獄に降臨せし、真夏の冥姫。　　レース後半に魔力を全解放し、　　蒼き疾風と成りて浜を駆け抜ける。=The midsummer dark princess descended upon the Sea of Perdition. In the latter half of the race, she unleashes all her magic and races across the beach like a blue gale.
+
+夏の夕を火花で彩る、渚の壊し屋。『壊し屋』の異名と過激な愛情は、対戦相手にプレッシャーを与える。=A beachside destroyer who lights up summer evenings with sparks. Her fearsome nickname, 'The Demolisher,' and her intense affection put pressure on her opponents.
+
+青春に生きる者を導く、夏の先生。夢へと邁進する聖母の加護が、その身をあらゆる困難から守る。=A summer teacher who guides those living their youth. The blessings of a saintly mother pressing toward her dreams protect her from every hardship.
+
+笑顔の応援が眩しい、夏の超能力　ガール。超能力を駆使して、どんな障害物もひとっ飛びで乗り越える。=A psychic girl with a dazzling smile who cheers everyone on. She uses her psychic powers to leap over any obstacle in her path.
+
+海辺で大人の魅力を放つ、夏の　　セクシー先生。その魅力に囚われた対戦相手は、走りを乱してしまう。=A sultry summer teacher who exudes grown-up charm by the seaside. Her opponents get so captivated by her allure that their racing falls apart.
+
+水着も絶対外さない、夏のカリスマモデル。走りのバイブスは超テンアゲで、スピードはおにやば。=A charismatic summer model who never leaves home without her swimsuit. Her racing vibes are through the roof, and her speed is absolutely insane!
+
+南の島も盛り上げる、真夏のアイドル。悪天候でも笑顔を絶やさず後半もリズムを上げて走り切る。=A midsummer idol who gets even the southern islands buzzing. She never stops smiling, even in bad weather, and picks up the pace to race through the latter half.
+
+海原に美声を響かす、渚の歌姫。　守護の賛歌と精霊の加護により、　障害物から身を守る。=A songstress whose beautiful voice rings out across the ocean. Her hymns of protection and the spirits' blessings shield her from obstacles.
+
+夏でも天邪鬼な、夕凪のテーラー。張り巡らされた魔法の糸で、他の走者の自由を奪う。=A contrarian tailor of the summer sunset. She uses the magical threads woven around the course to rob other racers of their freedom.
+
+向日葵が良く似合う、海辺の　　　お姉ちゃん。秘密結社の一員で、　抜群の身体能力が一番の武器。=Onee-chan by the seaside, with sunflowers suiting her perfectly. A member of a secret society, she boasts exceptional physical abilities.
+
+渚でおっとり、夏色うさぎっこ。　うさぎさんパワー全開で、ぴょん　ぴょんとコースを跳ね回る。=A laid-back summer bunny girl by the shore. She unleashes her bunny power and hops all around the course.
+
+無邪気さ弾ける、夏色いたずら娘。砂浜でも、いたずらの準備は万端！レースに大波乱が巻き起こる！？=An innocent, mischievous girl bursting with summer spirit. Even on the sandy beach, she's ready to pull a prank—and turn the race upside down!
+
+海でも真面目な、夏色優等生。　　高めた魔力を解き放ち、一瞬の内に他の走者を置き去りにする。=An earnest honor student of the summer sea. She unleashes her heightened magic and leaves the other racers behind in an instant.
+
+// --- sjr_name_former ---
+唯一無二の=One of a Kind
+
+完全無欠の=Flawless
+
+ランドソル最速の=Landosol's Fastest
+
+明鏡止水の=Calm and Collected
+
+史上最速の=Fastest in History
+
+最強最速の=Strongest and Fastest
+
+百点満点=Perfect Score
+
+最優秀=Top of the Class
+
+一騎当千の=One Against a Thousand
+
+天下無双の=Peerless
+
+泰然自若の=Calm and Unflappable
+
+ハイパー=Hyper
+
+光速の=Supersonic
+
+稀代の=Once-in-a-Generation
+
+極限の=Ultimate
+
+至高の=Supreme
+
+煌めく=Glimmering
+
+百戦錬磨の=Battle-Hardened
+
+疾風迅雷の=Swift as the Wind, Fierce as Lightning
+
+電光石火の=Lightning-Fast
+
+変幻自在の=Ever-Changing
+
+空前絶後の=Unprecedented
+
+レペゼン=Reppin'
+
+音速の=Supersonic
+
+常識外れの=Beyond Common Sense
+
+獅子奮迅の=Lionhearted
+
+勇猛果敢なる=Bold and Fearless
+
+威風堂々たる=Majestic
+
+急がば回れ=More Haste, Less Speed
+
+心頭滅却=Mind Over Matter
+
+夢見る=Dreaming
+
+ナイス=Nice
+
+いぶし銀の=Seasoned
+
+天下の=The Great
+
+レッツゴー=Let's Go
+
+グッド=Good
+
+ホップ・ステップ・=Hop, Step,
+
+伸びしろのある=With Room to Grow
+
+ブロンズメダル=Bronze Medal
+
+期待の=Promising
+
+ジャンピング=Jumping
+
+新時代の=Of a New Era
+
+知る人ぞ知る=A Hidden Gem
+
+// --- sjr_name_later ---
+ひよっこ=Greenhorn
+
+未熟者=Novice
+
+稚魚=Fry
+
+ビギナーランナー=Beginner Runner
+
+赤ちゃん=Baby
+
+ベイビー=Baby
+
+小物=Small Fry
+
+へっぽこ=Hopeless Amateur
+
+素人=Amateur
+
+小魚=Minnow
+
+初心者=Beginner
+
+エンジョイランナー=Fun-Loving Runner
+
+若輩者=Youngster
+
+ルーキー=Rookie
+
+ガール=Girl
+
+注目株=Rising Star
+
+原石=Rough Diamond
+
+ニューホープ=New Hope
+
+探究者=Seeker
+
+暴れん坊=Ruffian
+
+申し子=Chosen One
+
+奇才=Genius
+
+大物=Big Shot
+
+麒麟児=Prodigy
+
+ホープ=Hope
+
+新星=Rising Star
+
+逸材=Rare Talent
+
+マーメイド=Mermaid
+
+先輩=Senpai
+
+中級者=Intermediate
+
+ビーチフラッガー=Beach Flagger
+
+魚=Fish
+
+チーフ=Chief
+
+キャプテン=Captain
+
+// --- sjr_reward ---
+スコアを累計で20000獲得しよう=Achieve a total score of 20000
+
+スコアを累計で40000獲得しよう=Achieve a total score of 40000
+
+スコアを累計で60000獲得しよう=Achieve a total score of 60000
+
+スコアを累計で80000獲得しよう=Achieve a total score of 80000
+
+スコアを累計で100000獲得しよう=Achieve a total score of 100000
+
+スコアを累計で120000獲得しよう=Achieve a total score of 120000
+
+スコアを累計で140000獲得しよう=Achieve a total score of 140000
+
+スコアを累計で160000獲得しよう=Achieve a total score of 160000
+
+スコアを累計で180000獲得しよう=Achieve a total score of 180000
+
+スコアを累計で200000獲得しよう=Achieve a total score of 200000
+
+スコアを累計で220000獲得しよう=Achieve a total score of 220000
+
+スコアを累計で240000獲得しよう=Achieve a total score of 240000
+
+スコアを累計で260000獲得しよう=Achieve a total score of 260000
+
+スコアを累計で280000獲得しよう=Achieve a total score of 280000
+
+// --- sjr_ub_data ---
+長時間、ジャンプを特大アップ　　（ＴＰ上昇率：中）=Greatly increases Jump for a long duration (TP Gain: Medium)
+長時間、ジャンプ特大アップ！=Greatly increases Jump for a long time!
+
+累積で、先頭の対戦相手のスピードを大ダウン（ＴＰ上昇率：中）=Stacks to greatly reduce the speed of the opponent in the lead (TP Gain: Medium)
+累積で、先頭の対戦相手が大きく減速！=The opponent in the lead gets slowed down significantly!
+
+短時間スピード大アップ後、　　　スピードダウン（ＴＰ上昇率：大）=Greatly increases Speed briefly, then briefly reduces Speed (TP Gain: High)
+短時間大きく加速した後、ごく短時間減速！=Greatly increases speed for a short time, then slows down very briefly!
+
+長時間、スピードを中アップ　　　（ＴＰ上昇率：大）=Moderately increases Speed for a long duration (TP Gain: High)
+長時間、スピード中アップ！=Moderately increases speed for a long time!
+
+短時間、障害物バリアを展開する　（ＴＰ上昇率：中）=Deploys an obstacle barrier briefly (TP Gain: Medium)
+
+長時間、スピードを特大アップ　　（ＴＰ上昇率：特小）=Greatly increases Speed for a long duration (TP Gain: Extra Small)
+長時間、スピード特大アップ！=Greatly increases speed for a long time!
+
+短時間、ジャンプを特大アップ　　（ＴＰ上昇率：大）=Greatly increases Jump briefly (TP Gain: High)
+短時間、ジャンプ特大アップ！=Greatly increases jump for a short time!
+
+短時間、対戦相手のスピードを　　特大ダウン（ＴＰ上昇率：大）=Greatly reduces opponents' Speed briefly (TP Gain: High)
+短時間、対戦相手のスピード特大ダウン！=Greatly reduces opponents' speed for a short time!
+
+短時間、スピードを特大アップ　　（ＴＰ上昇率：大）=Greatly increases Speed briefly (TP Gain: High)
+
+// --- ttk_navi_comment ---
+あたしだって\nやるときはやるよ！=I get the job done\nwhen it counts, too!
+
+ふぅ…\nこれであたしの仕事は\n終わりだね=Whew...\nGuess that wraps up\nmy work.
+
+終わった終わった\n一人でもなんとか\nなるもんだね=All done, all done.\nI managed to pull it off\neven by myself.
+
+やったね！\nこれでようやく\nサボれるよ…=Nice!\nNow I can finally\nslack off...
+
+チーズが欲しいなら\nきちんと働いて\n買いに来なよ=If you want cheese,\nwork properly and\ncome buy it.
+
+あたしを敵に回した\n恐ろしさ\n思い知ったか！=Now you know\nhow scary it is\nto make an enemy of me!
+
+あたしも意外と\nやるもんでしょ？=I'm not so bad\nwhen it comes down to it, huh?
+
+疲れた…\nねずみの逃げ足\n速すぎるよ…=I'm beat...\nThose mice run away\nway too fast...
+
+このままじゃ\nまっひ～に\n叱られちゃうよ=At this rate,\nMahhi~ is gonna\nscold me.
+
+まじめに\nやったんだけどな…\n悔しいな～=I actually tried\nseriously, too...\nHow frustrating~
+
+やられた…\nねずみって意外と\nてごわいね=They got me...\nMice are surprisingly\ntough opponents.
+
+おのれ～\nあたしのチーズを\n盗みやがって～！=Damn you~\nHow dare you steal\nmy cheese~!
+
+疲れた…\nけど、次こそは\n守り抜くよ…=I'm exhausted...\nStill, next time\nI'll defend it to the end...
+
+// --- ttk_reward ---
+スコアを累計で192000獲得しよう=Achieve a total score of 192000
+
+スコアを累計で480000獲得しよう=Achieve a total score of 480000
+
+// --- ttk_story ---
+観察開始！=Observation Begins!
+
+熟成=Maturation
+
+麗しき青=Beautiful Blue
+
+誘惑=Temptation
+
+謎は謎のままに=Let the Mystery Remain a Mystery
+
+// --- ttk_weapon ---
+木槌=Mallet
+
+魔法の小槌=Magic Mallet
+
+マヒルお手製ハリセン=Mahiru's Handmade Harisen
+
+打ちでの小槌=Magic Mallet
+
+// --- uek_mission ---
+// (global_master.db_20230330)
+イベントストーリー前編　第3話を見よう=View Part 1, Episode 3 of the Event Story
+
+イベントストーリー前編　エンディングを見よう=View the Part 1 Ending of the Event Story
+
+イベント前編HARDクエスト1-1を3回クリアしよう=Clear Part 1 Event Quest 1-1 (HARD) 3 times
+
+イベント前編HARDボスを3回倒そう=Defeat the Part 1 boss (HARD) 3 times
+
+イベントストーリー後編　第1話を見よう=View Part 2, Episode 1 of the Event Story
+
+討伐証交換リセットを1回しよう=Reset the Victory Medal Exchange 1 time
+
+イベント後編HARDクエスト1-1を3回クリアしよう=Clear Part 2 Event Quest 1-1 (HARD) 3 times
+
+イベント後編HARDボスを3回倒そう=Defeat the Part 2 boss (HARD) 3 times
+
+イベントストーリー後編　第3話を見よう=View Part 2, Episode 3 of the Event Story
+
+ミオ（デレマス）の★を2にしよう=Raise Mio (Deremas) to 2★
+
+討伐証交換リセットを3回しよう=Reset the Victory Medal Exchange 3 times
+
+ミオ（デレマス）を編成してイベント後編HARDボスを倒そう=Defeat the Part 2 boss (HARD) using Mio (Deremas)
+
+イベントストーリー後編　エンディングを見よう=View the Part 2 Ending of the Event Story
+
+討伐証交換リセットを5回しよう=Reset the Victory Medal Exchange 5 times
+
+イベント前編VERY HARDボスを倒そう=Defeat the Part 1 boss (VERY HARD)
+
+イベント後編VERY HARDボスを倒そう=Defeat the Part 2 boss (VERY HARD)
+
+// --- abd_story_data ---
+出張！　アルケス錬金堂=Alces Atelier's Traveling Shop
+
+抜け駆け禁止！=No Cutting in!
+
+空飛ぶお友だち=Flying Friends
+
+ハイになれるミルク？ あるよ=Got Any Milk That'll Get You Buzzed? We've Got It!
+
+一日アイドル記？=Idol for a Day?
+
+// --- ais_story_data ---
+ぶらり\n基本世界の旅=A Casual Journey Through\nthe Basic World
+
+ファンの目は\n針の穴も通す=Nothing Escapes\na Fan's Eye
+
+あなたの名前は=What's Your Name?
+
+すれ違いの\n昼下がり=An Afternoon of Crossed Paths
+
+お姉さん\nだから大丈夫！=I'm the Big Sister,\nSo It'll Be Fine!
+
+あなたは\n忍者ですか？=Are You a Ninja?
+
+世界を越えても\n大悪党=An Archvillain, Even Beyond Worlds
+
+風と冥風=Wind and Netherwind
+
+他人の空似の\nこわ～い話=A Terrifying Tale of Mistaken Identity
+
+同じ星空の下=Under the Same Starry Sky
+
+笑う侵入者=The Grinning Intruder
+
+慣れ親しんだ初対面=A Familiar Stranger
+
+大人の話は夜の間に=Adult Talk Is for After Dark
+
+寂しがり屋じゃない=I'm Not a Lonely Soul
+
+ランドソルに乾杯=A Toast to Landosol
+
+エリスの餞別=Eris's Parting Gift
+
+もう一つのギルド=Another Guild
+
+// --- alces_story ---
+アルケス３分錬金術=Alkes's Three-Minute Alchemy
+
+大口取引ゲットうれ死♡=Scored a Huge Deal! I'm Dying of Joy♡
+
+小柄でエルフで緑=Small, Elven, and Green
+
+よしよししたげるから=I'll Give You a Pat-Pat
+
+恋はいつでも=Love Is Always...
+
+よいではないか～♪=Oh, Come Now~♪
+
+イロハの体力づくり法=Iroha's Fitness Routine
+
+ザ・違和感=The Big Disconnect
+
+ハツネは眠くなりたくない=Hatsune Doesn't Want to Get Sleepy
+
+やりがいのあるお仕事です=A Rewarding Job
+
+夢の中だけにしとけ=Keep That to Your Dreams
+
+妖艶女子の温泉旅行計画=A Hot Spring Getaway for Bewitching Beauties
+
+うっふん、大人ソノ？=Ooh, an Adult Sono?
+
+美、限界突破=Beauty: Limit Broken
+
+そろそろ卒業できるかな？=Can I Finally Graduate Soon?
+
+入れ替わったらできること=What You Can Do After Switching Bodies
+
+イロハだってできるもん=Even Iroha Can Do It!
+
+千変万化の秘薬=The Elixir of a Thousand Transformations
+
+大人になったソノさん=Grown-Up Sono-san
+
+大人の特権=The Perks of Being an Adult
+
+素材じゃない=It's Not an Ingredient
+
+鹿と竜なんですけど…=It's a Deer and a Dragon, But...
+
+ルイズマリーの贈り物①=Louise Marie's Gift ①
+
+ルイズマリーの贈り物②=Louise Marie's Gift ②
+
+ルイズマリーの贈り物③=Louise Marie's Gift ③
+
+イロハの贈り物①=Iroha's Gift ①
+
+イロハの贈り物②=Iroha's Gift ②
+
+イロハの贈り物③=Iroha's Gift ③
+
+ソノの贈り物①=Sono's Gift ①
+
+ソノの贈り物②=Sono's Gift ②
+
+ソノの贈り物③=Sono's Gift ③
+
+ソノの贈り物④=Sono's Gift ④
+
+// --- asb_story_data ---
+1枚目の写真=Photo No. 1
+
+1番目のメッセージ=Message 1
+
+立派な冒険者めざして=Aiming to Be a Fine Adventurer
+
+2枚目の写真=Photo No. 2
+
+2番目のメッセージ=Message 2
+
+3枚目の写真=Photo No. 3
+
+3番目のメッセージ=Message 3
+
+4枚目の写真=Photo No. 4
+
+4番目のメッセージ=Message 4
+
+5枚目の写真=Photo No. 5
+
+5番目のメッセージ=Message 5
+
+6枚目の写真=Photo No. 6
+
+6番目のメッセージ=Message 6
+
+7枚目の写真=Photo No. 7
+
+7番目のメッセージ=Message 7
+
+8番目のメッセージ=Message 8
+
+9番目のメッセージ=Message 9
+
+10番目のメッセージ=Message 10
+
+11番目のメッセージ=Message 11
+
+12番目のメッセージ=Message 12
+
+13番目のメッセージ=Message 13
+
+14番目のメッセージ=Message 14
+
+// --- bmy_story_data ---
+ボクのギルド仲間の美しさ=The Beauty of My Guildmates
+
+【美食殿】の美しさ=The Beauty of the [Gourmet Guild]
+
+【トゥインクルウィッシュ】\n の美しさ=The Beauty of\n[Twinkle Wish]
+
+【ラビリンス】の美しさ=The Beauty of [Labyrinth]
+
+【カルミナ】の美しさ=The Beauty of [Carmina]
+
+【リトルリリカル】の美しさ=The Beauty of [Little Lyrical]
+
+【フォレスティエ】の美しさ=The Beauty of [Forestier]
+
+【悪魔偽王国軍（ディアボロス）】\n の美しさ=The Beauty of\n[Diabolos]
+
+【王宮騎士団（NIGHTMARE）】\n の美しさ=The Beauty of\n[Nightmare]
+
+【サレンディア救護院】の美しさ=The Beauty of [Sarendia Orphanage]
+
+【自警団（カォン）】の美しさ=The Beauty of [Caon]
+
+【牧場（エリザベスパーク）】\n の美しさ=The Beauty of\n[Elizabeth Park]
+
+【メルクリウス財団】の美しさ=The Beauty of [Mercurius Foundation]
+
+【トワイライトキャラバン】\n の美しさ=The Beauty of\n[Twilight Caravan]
+
+【ルーセント学院】の美しさ=The Beauty of [Lucent Academy]
+
+【聖テレサ女学院（なかよし部）】\n の美しさ=The Beauty of\n[Friendship Club]
+
+【ドラゴンズネスト】の美しさ=The Beauty of [Dragon's Nest]
+
+？？？の美しさ　その１=The Beauty of ???, Part 1
+
+？？？の美しさ　その２=The Beauty of ???, Part 2
+
+？？？の美しさ　その３=The Beauty of ???, Part 3
+
+// --- dsb_story_data ---
+我慢くらべはほどほどに　火の実の湯=Don't Push Your Limits: Firefruit Bath
+エルピス島原産　火の実、オオトウガラシ=Native to Elpis Island: Firefruit and Giant Chili Peppers
+冷え性改善、代謝促進、保温効果\n※長時間の入浴にはご注意ください=Relieves sensitivity to cold, boosts metabolism, and keeps you warm.\n*Please be careful not to bathe for too long.
+エルピス島のドラゴンもどきから分けて\nもらった火の実をふんだんにつかった\n情熱的な温泉。ひとたび浸かれば汗が\n滝のように噴き出してくる。その熱さは\n己の限界を極めようとする漢・漢女たちの\n勝負心をがっちりと掴んで離さない。=A passionate hot spring lavishly using firefruit obtained from a dragon-like creature on Elpis Island.\nOnce you step in, sweat pours from you like a waterfall. Its heat seizes the competitive spirit of men and women who seek to test their limits, and refuses to let go.
+
+心華やぐリラクゼーション　アロマの湯=A Soothing, Uplifting Escape: Aroma Bath
+エルフの森産　かぐわし花のエッセンス=Fragrant Flower Essence from the Elven Forest
+美肌効果、リラックス効果、保香効果\n※甘酸っぱい気持ちになることがあります=Skin-beautifying, relaxing, and fragrance-retaining effects.\n*May leave you feeling bittersweet.
+香り高い花とその花のアロマエッセンスを\n使用した目にも鮮やかな温泉。時間を\n忘れるほどのリラクゼーション効果は\n忙しい都会人のニーズにピッタリ。高い\n美容効果もあいまって、若い女性たちの\n間で大注目のスポットになりつつある。=A colorful hot spring made with fragrant flowers and their aromatic essence.\nIts relaxing effect makes you forget the passage of time, perfectly suited to the needs of busy city dwellers. Combined with its powerful beauty benefits, it's becoming a popular spot among young women.
+
+童心くすぐる微炭酸　メロンソーダの湯=A Fizzy Melon Soda Bath to Bring Out Your Inner Child
+仲居特製の炭酸泉、メロンエッセンス=The Innkeeper's Special Carbonated Spring, Melon Essence
+血行促進、ピーリング効果\n童心に帰る効果=Improves circulation and exfoliates the skin.\nBrings out your inner child.
+優しい微炭酸と甘いメロンの香りに満ちた\n遊び心をくすぐる温泉。子どもたちが喜ぶ\nような温泉を、というミツキの想いが形に\nなったもの。いつもは大人びている優等生\nさんも、この湯舟に浸かればつい年相応に\nはしゃいでしまうのだとか。=A playful hot spring filled with gentle carbonation and the sweet aroma of melon.\nIt was created to fulfill Mitsuki's wish for a bath that children would love. Apparently, even the usually mature honor student can't help but frolic like a kid her age when she steps into this bath.
+
+ときめき電撃かけながし☆　ビリビリの湯=Heart-Pounding Electric Shock ☆ Zappy Bath
+若女将の魔法（電撃）=The Young Proprietress's Magic (Electric Shock)
+腰痛・肩こりの解消、血行促進\nビリビリエクスタシートリップ（？）=Relieves back pain and stiff shoulders, and improves circulation.\nA tingly, electrifying trip (?)
+当旅館自慢の源泉に若女将の電撃を加えた\n刺激的な温泉。体中のがんこなコリに効果\nてき面と大好評。今日もデスクワーカー\nから老人たちまで、コリをほぐしに足を\n運んでいる。ちょっぴり痛みを感じるのも\nクセになる理由の一つなのだとか。=A stimulating hot spring combining our inn's signature spring water with an electric shock from the young proprietress.\nIt's earned rave reviews for its effectiveness against stubborn muscle knots throughout the body. From desk workers to the elderly, people come here every day to loosen up their knots. Apparently, the slight pain is part of the appeal.
+
+明日への活力をあなたに　疲労回復の湯=Give Yourself Vitality for Tomorrow: Fatigue Recovery Bath
+エルフの森産　ヒールリーフの根っこ=Heal Leaf Root from the Elven Forest
+超・肉体疲労回復、超・神経疲労回復\n超・精神疲労回復=Super recovery from physical, nervous, and mental fatigue.
+あらゆる疲労を回復すると名高い温泉。\nエルフの森自慢の薬草類を調合し、その\n効果を高めた薬湯は、疲れ切った人々の\nいこいの場。世の働き者たちは、この湯\nに浸かっては働き、また浸かっては働く\nのを繰り返して精を出すのだとか。=A famous hot spring said to cure all kinds of fatigue.\nMedicinal herbs from the Elven Forest are blended to enhance their effects, making this a haven for the exhausted. Apparently, diligent workers repeatedly soak in this bath, return to work, then come back for another soak to keep going.
+
+荒業デトックス！　ヒリヒリの湯=Extreme Detox Through Tough Love! Stingy Bath
+仲居特製のカンポー、希少なトウガラシ=The Innkeeper's Special Herbal Medicine, Rare Chili Peppers
+脂肪燃焼効果、高デトックス効果\n※長時間の入浴には十分にご注意ください=Fat-burning and powerful detox effects.\n*Please be very careful not to bathe for too long.
+あまりの辛さで一般市場では流通できない\nとまで言われるトウガラシをぜいたくに\n使用した高デトックス効果のある温泉。\n湯気も刺激的なため、希望者には目を守る\nゴーグルも貸し出している（お気軽に\nフロントまでお申しつけください）=A hot spring with powerful detox effects, lavishly using chili peppers said to be too hot to sell in regular markets.\nThe steam is just as intense, so goggles are available for anyone who wishes to protect their eyes (please feel free to ask at the front desk).
+
+高粘度の新感覚温泉　ゼラチナの湯=A New Sensation in High-Viscosity Hot Springs: Gelatina Bath
+若女将特製のポーション、元気なゼラチナ=The Young Proprietress's Special Potion, Lively Gelatinas
+魔力回復、美肌効果、保湿効果\n※お湯に甘噛みされることがあります=Restores magical energy, beautifies the skin, and moisturizes.\n*The water may nibble on you.
+魔力を回復するポーションとゼラチナを\nかけ合わせた異色の温泉。ゼラチナたちは\n若女将がスカウトしてきたアルバイトとの\nこと。その不思議な湯ざわりと確かな魔力\n回復効果は、新しもの好きの魔法使いや\n魔族たちの間で話題になっているとか。=An unusual hot spring made by combining a potion that restores magical energy with Gelatinas.\nApparently, the Gelatinas were recruited by the young proprietress as part-time workers. Its peculiar feel and reliable magical energy recovery have made it a hot topic among novelty-loving mages and demonfolk.
+
+心と体に爽やかな癒しを♪　スースーの湯=Refreshing Healing for Body and Soul♪ Cool Bath
+エルフの森産　スースー草のシードオイル=Suu-Suu Herb Seed Oil from the Elven Forest
+清涼効果、のど・鼻の保湿効果\n※鼻歌が旅館内に届く可能性があります=Cooling effect, moisturizes the throat and nose.\n*Your humming may be heard throughout the inn.
+清涼効果のある薬草類を調合した薬湯。\n湯気を吸うことでのどや鼻が保湿され、\n声の通りが格段によくなると好評。\n湯上がり後のスッキリ感も相まって\nリピーターが多い。歌手やアイドルたちも\nお忍びでこっそり訪れているとか。=A medicinal bath made with a blend of cooling herbs.\nThe steam moisturizes the throat and nose, reportedly making your voice ring much clearer. Combined with the refreshing feeling after bathing, it has many repeat visitors. Apparently, singers and idols also sneak in incognito.
+
+ああバラ色の人生　美肌の湯=Oh, What a Rose-Colored Life: Beauty Bath
+仲居特製の超美肌薬、大輪のバラ=The Innkeeper's Special Beauty Medicine, Large Roses
+美肌効果、保湿効果、保温効果\nバラの香りによるリラックス効果=Skin-beautifying, moisturizing, and warming effects.\nRelaxing effect from the scent of roses.
+とにもかくにも肌を美しくする効果を追求\nした珠玉の温泉。お湯を軽く浴びただけで\n違いが分かるとウワサになり、このお湯を\n利用した化粧水の発売も模索されている\nとか。ちなみにバラはあくまで香りづけの\nものであり、美肌効果はないとのこと。=A supreme hot spring dedicated above all to making your skin beautiful.\nRumor has it you can tell the difference just by splashing a little water on your skin, and there's talk of releasing a moisturizing lotion made with this water. The roses are only there for fragrance, by the way; they don't have any skin-beautifying effects.
+
+// --- dvs_story_data ---
+ペコリーヌとの出会い=Meeting Pecorine
+青空の下で謁見=An Audience Beneath the Blue Sky
+フリーマーケットを訪れたジータが出会ったのは\n城をこっそり抜け出していたペコリーヌだった。=At the flea market, Djeeta meets\nPecorine, who has secretly slipped out of the castle.
+
+未来の騎空団\nマスコット？=A Future Skyfarers\nMascot?
+
+アキノとの出会い=Meeting Akino
+お嬢さまからの\n緊急依頼=An Ojou-sama's\nUrgent Request
+ランドソル市街地=Landosol City Streets
+ジータが騎空団への依頼を確認していると、\n高笑いをしながらアキノが現れる。=While Djeeta is checking a request for the Skyfarer crew,\nAkino appears, laughing triumphantly.
+
+ジュンとの出会い=Meeting Jun
+黄金色の悩みごと=A Golden-Hued Worry
+ジータたちは、フリーマーケット会場で\n少し困った様子のジュンを見かける。=At the flea market, Djeeta and the others spot\nJun looking a little troubled.
+
+カオリとの出会い=Meeting Kaori
+白熱！　格闘大会！=The Heated Martial Arts Tournament!
+フリーマーケットの隅で開かれる格闘大会──\nそこにはカオリもいて……？=A martial arts tournament is being held in a corner of the flea market—\nKaori is there, too...?
+
+ニノンとの出会い=Meeting Ninon
+祭り太鼓はオーエドの華=Festival Drums: Ooedo's Pride
+太鼓祭を控えるオーエド町──\nジータは、困った様子のニノンと出会う。=With the Taiko Festival approaching in Ooedo Town—\nDjeeta meets Ninon, who seems troubled.
+
+スズナとの出会い=Meeting Suzuna
+人気者は遅れて\nやってくる=The Popular Girl Arrives\nLate
+ビカラはイベントに出演中のスズナを見かける。\nしかし、スズナはどこか困っているようで……？=Vikala spots Suzuna performing at an event.\nBut Suzuna seems to be having some kind of trouble...?
+
+ナナカとの出会い=Meeting Nanaka
+巫女・ミーツ・魔法少女=Shrine Maiden Meets Magical Girl
+ビカラたちが街を散策していると、通りかかった\nナナカが興奮した様子で近づいてきて……？=As Vikala and the others stroll through town, Nanaka passes by,\nthen excitedly rushes over to them...?
+
+キャル＆コッコロとの出会い=Meeting Kyaru & Kokkoro
+ネズ耳は二度なくなる=The Mouse Ears Go Missing Again
+ネズ耳をなくしてしまい絶望するビカラ。同じ頃\nキャルとコッコロは落とし物を拾っており……=Devastated after losing her mouse ears, Vikala despairs. Meanwhile,\nKyaru and Kokkoro find something someone dropped...
+
+ユカリとの出会い=Meeting Yukari
+この出会いにカンパイ！=A Toast to This Encounter!
+街外れでひと休みをしていたビカラたちは、\nすっかりゴキゲンな様子のユカリと出会う。=While taking a break on the outskirts of town,\nVikala and the others meet Yukari, who's in great spirits.
+
+アオイとの出会い=Meeting Aoi
+陰陽アンサンブル=A Yin-Yang Ensemble
+ビカラは、人混みに怯えるアオイを心配し、\n陽気に声をかけるも……=Concerned for Aoi, who's frightened by the crowd,\nVikala cheerfully calls out to her, but...
+
+シノブとの出会い=Meeting Shinobu
+運試し十番勝負！=Ten Rounds of Fortune!
+ビカラがフリーマーケット会場を歩いていると\n占いをしていたシノブに声をかけられる。=As Vikala walks around the flea market,\nShinobu, who's telling fortunes, calls out to her.
+
+彼女たちの新たな日常=Their New Daily Life
+
+// --- fpc_story_data ---
+浮き輪泳ぎ（黄）=Inner-Tube Swim (Yellow)
+
+浮き輪泳ぎ（青）=Inner-Tube Swim (Blue)
+
+浮き輪泳ぎ（ピンク）=Inner-Tube Swim (Pink)
+
+バタ足=Flutter Kick
+
+平泳ぎ=Breaststroke
+
+潜水=Underwater Swimming
+
+浮き輪+バタ足（黄）=Inner Tube + Flutter Kick (Yellow)
+
+浮き輪+バタ足（青）=Inner Tube + Flutter Kick (Blue)
+
+浮き輪+バタ足（ピンク）=Inner Tube + Flutter Kick (Pink)
+
+ビート板+バタ足（ピンク）=Kickboard + Flutter Kick (Pink)
+
+ビート板+バタ足（青）=Kickboard + Flutter Kick (Blue)
+
+漂う（ノーマル）=Drifting (Standard)
+
+漂う（子供）=Drifting (Child)
+
+クロール=Crawl
+
+サーフィン=Surfing
+
+ぺコリーヌ / コッコロ / キャル=Pecorine / Kokkoro / Kyaru
+
+ヒヨリ / ユイ / レイ=Hiyori / Yui / Rei
+
+チカ / ノゾミ / ツムギ=Chika / Nozomi / Tsumugi
+
+ミソギ / ミミ / キョウカ=Misogi / Mimi / Kyouka
+
+ハツネ / ミサト=Hatsune / Misato
+
+サレン / スズメ=Saren / Suzume
+
+ミフユ / アキノ / タマキ / ユカリ=Mifuyu / Akino / Tamaki / Yukari
+
+エリコ / アンナ / ナナカ / ルカ=Eriko / Anna / Nanaka / Ruka
+
+イオ / スズナ=Io / Suzuna
+
+チエル / ユニ / クロエ=Chieru / Yuni / Chloe
+
+ネネカ / アキノ / ユカリ=Neneka / Akino / Yukari
+
+シノブ / クウカ / ランファ=Shinobu / Kuuka / Ranpha
+
+キャル / スズナ=Kyaru / Suzuna
+
+サレン / ルカ=Saren / Ruka
+
+ハツネ / カスミ=Hatsune / Kasumi
+
+アンナ / シノブ=Anna / Shinobu
+
+エリコ / シズル=Eriko / Shizuru
+
+スズナ / カオリ=Suzuna / Kaori
+
+イオ / クウカ / シズル=Io / Kuuka / Shizuru
+
+レイ / ツムギ=Rei / Tsumugi
+
+サレン / アキノ=Saren / Akino
+
+マコト / カスミ=Makoto / Kasumi
+
+ユイ / マコト=Yui / Makoto
+
+クロエ / ミフユ=Chloe / Mifuyu
+
+ユニ / シズル=Yuni / Shizuru
+
+チエル / ノゾミ / ツムギ / チカ=Chieru / Nozomi / Tsumugi / Chika
+
+コッコロ / ユイ=Kokkoro / Yui
+
+ユニ / サレン=Yuni / Saren
+
+ユニ / ミサト=Yuni / Misato
+
+タマキ / ミフユ=Tamaki / Mifuyu
+
+マコト / カオリ / カスミ / ヒヨリ=Makoto / Kaori / Kasumi / Hiyori
+
+ネネカ / ペコリーヌ=Neneka / Pecorine
+
+スズメ / コッコロ=Suzume / Kokkoro
+
+ルカ / レイ=Ruka / Rei
+
+スズメ / キョウカ=Suzume / Kyouka
+
+プールサイドを走るミソギ=Misogi Running Along the Poolside
+
+プールサイドを走るタマキ=Tamaki Running Along the Poolside
+
+バタ足で逆走するヒヨリ=Hiyori Swimming Backward with a Flutter Kick
+
+ボートの上で怖がるタマキ=Tamaki Scared on a Boat
+
+ボートの上で怖がるキャル=Kyaru Scared on a Boat
+
+クラゲと一緒に流れるクウカ=Kuuka Drifting Along with a Jellyfish
+
+浮き輪で流れるキャル=Kyaru Floating on an Inner Tube
+
+浮き輪で流れるネネカ=Neneka Floating on an Inner Tube
+
+麦しゅわ飲んでも飲まれるな=Don't Let Barley Fizz Get the Better of You
+
+流れる大妃=The Drifting Empress
+
+彼女が伝説に着替えたら=When She Dons the Mantle of Legend
+
+同年代だ、いいね？=Same Age, Isn't It Great?
+
+流れるオーラ=A Flowing Aura
+
+セッション・イン・ザ・プール=Session in the Pool
+
+水も滴る下心=A Soaked Hidden Agenda
+
+うかぶぺんぽこりん=Floating Penpokorin
+
+彼女のドレスコード=Her Dress Code
+
+商魂、水泡に帰す=A Merchant's Ambitions Go Up in Bubbles
+
+楽しいリトルリリカル一家=The Fun Little Lyrical Family
+
+おわかりいただけただろうか=Did You See That?
+
+水切りドM=Stone-Skipping's Ultimate Masochist
+
+出発！　リゾートクルーズ=Set Sail! A Resort Cruise
+
+プールサイド・メイド=Poolside Maid
+
+釣り好きのサガ=The Angler's Nature
+
+アキノ・ザ・ループ=Akino - The Loop
+
+先生だって頑張る子！=Even Sensei's Trying Their Best!
+
+キラキラ☆インフルエンサー=Sparkling☆Influencer
+
+名探偵カスミのメルクリゾート事件簿①=Detective Kasumi's Mercruis Resort Case Files ①
+
+名探偵カスミのメルクリゾート事件簿②=Detective Kasumi's Mercruis Resort Case Files ②
+
+名探偵カスミのメルクリゾート事件簿③=Detective Kasumi's Mercruis Resort Case Files ③
+
+名探偵カスミのメルクリゾート事件簿④=Detective Kasumi's Mercruis Resort Case Files ④
+
+エンジョイリゾート！　美食殿♪=Enjoy the Resort! Gourmet Guild♪
+
+あれからの冒険譚=Adventures Since Then
+
+魚心わかれば釣心？=Understand the Fish, Understand the Fishing?
+
+STOP！　無許可営業=STOP! Unauthorized Business
+
+恋愛トークはご用心？=Beware of Love Talk?
+
+十猫十色=Ten Cats, Ten Colors
+
+ほの明るい水の底から=From the Gently Lit Depths
+
+ウキキーのおもちゃ=Uki-Kii Toy
+
+カカオーラのおもちゃ=Cacaola Toy
+
+ゴーレムのおもちゃ=Golem Toy
+
+ジズのおもちゃ=Jiz Toy
+
+スリーピィーオウルのおもちゃ=Sleepy Owl Toy
+
+ゼラチナのおもちゃ=Gelatina Toy
+
+ニャットちゃんのおもちゃ=Nyatto-chan Toy
+
+バルーンバードのおもちゃ=Balloon Bird Toy
+
+プチグリフォンのおもちゃ=Petit Griffin Toy
+
+ベニタケのおもちゃ=Benitake Toy
+
+モーラのおもちゃ=Mora Toy
+
+ラットンのおもちゃ=Ratton Toy
+
+ロックフラワーのおもちゃ=Rock Flower Toy
+
+ワッパタヌキのおもちゃ=Wappa Tanuki Toy
+
+ドラゴンもどきのおもちゃ=Dragon Lookalike Toy
+
+タマキのビーチボール=Tamaki's Beach Ball
+
+キャルのうきわ=Kyaru's Inner Tube
+
+赤い魚=Red Fish
+
+大きな貝殻=Large Seashell
+
+すいか=Watermelon
+
+ヒヨリのイルカ=Hiyori's Dolphin
+
+ミソギの水風船=Misogi's Water Balloon
+
+ミミのプチグリフォン=Mimi's Mini Griffin
+
+ユニのビーチボール=Yuni's Beach Ball
+
+クロエのサーフボード=Chloe's Surfboard
+
+すし、すし、すし=Sushi, Sushi, Sushi
+
+すし、すし、プリン=Sushi, Sushi, Pudding
+
+// --- lss_story_data ---
+ネビアの悪戯道=Nebbia's Mischief Trail
+
+あいず・おん・ゆ～=Eyes on You~
+
+基本に忠実に=Stick to the Basics
+
+デンジャラスなあの人=That Dangerous Person
+
+強制変身=Forced Transformation
+
+アーマーパージ=Armor Purge
+
+お姉ちゃんに相談♪=Ask Big Sis for Advice♪
+
+ラーゴは見ていた=Lago Was Watching
+
+ゼロ距離の触れ合い=Getting Up Close and Personal
+
+答えは同じ=The Answer Is the Same
+
+// --- lsv_story_data ---
+みゅ～ちゃんすくすく日記その1=Myu's Growth Diary 1
+
+みゅ～ちゃんすくすく日記その2=Myu's Growth Diary 2
+
+みゅ～ちゃんすくすく日記その3=Myu's Growth Diary 3
+
+みゅ～ちゃんすくすく日記その4=Myu's Growth Diary 4
+
+みゅ～ちゃんすくすく日記その5=Myu's Growth Diary 5
+
+みゅ～ちゃんすくすく日記その6=Myu's Growth Diary 6
+
+みゅ～ちゃんすくすく日記その7=Myu's Growth Diary 7
+
+みゅ～ちゃんすくすく日記その8=Myu's Growth Diary 8
+
+みゅ～ちゃんすくすく日記その9=Myu's Growth Diary 9
+
+みゅ～ちゃんすくすく日記その10=Myu's Growth Diary 10
+
+みゅ～ちゃんすくすく日記その11=Myu's Growth Diary 11
+
+みゅ～ちゃんすくすく日記その12=Myu's Growth Diary 12
+
+みゅ～ちゃんすくすく日記その13=Myu's Growth Diary 13
+
+みゅ～ちゃんすくすく日記その14=Myu's Growth Diary 14
+
+みゅ～ちゃんすくすく日記その15=Myu's Growth Diary 15
+
+// --- lto_story_data ---
+ラフィからのおてがみ=A Letter from Rafi
+
+// --- mhp_story_data ---
+若さと微熱=Youth and a Slight Fever
+ユイのカルテ　その１=Yui's Medical Chart, Part 1
+
+この胸の高鳴りを=The Beating of My Heart
+ユイのカルテ　その２=Yui's Medical Chart, Part 2
+
+狂おしき病の名は=The Name of This Maddening Disease
+ユイのカルテ　その３=Yui's Medical Chart, Part 3
+
+予期せぬ来訪者=An Unexpected Visitor
+ユニのカルテ　その１=Yuni's Medical Chart, Part 1
+
+お薬の時間=Time for Your Medicine
+ユニのカルテ　その２=Yuni's Medical Chart, Part 2
+
+親愛なるあなたへ=Dear You
+ユニのカルテ　その３=Yuni's Medical Chart, Part 3
+
+奇妙な外来患者=A Strange Outpatient
+スズメのカルテ　その１=Suzume's Medical Chart, Part 1
+
+恐るべき症例=A Terrifying Case
+スズメのカルテ　その２=Suzume's Medical Chart, Part 2
+
+現代医学の限界=The Limits of Modern Medicine
+スズメのカルテ　その３=Suzume's Medical Chart, Part 3
+
+夜を統べる者の受難=The Sufferings of the Ruler of the Night
+イリヤのカルテ　その１=Illya's Medical Chart, Part 1
+
+美しきプロデュース=A Beautiful Production
+イリヤのカルテ　その２=Illya's Medical Chart, Part 2
+
+麗しのレッスン=A Lovely Lesson
+イリヤのカルテ　その３=Illya's Medical Chart, Part 3
+
+見えない敵=An Invisible Enemy
+アンナのカルテ　その１=Anna's Medical Chart, Part 1
+
+封じられた魔法=Sealed Magic
+アンナのカルテ　その２=Anna's Medical Chart, Part 2
+
+隻眼の悪魔の特別診療=Special Treatment from the One-Eyed Devil
+アンナのカルテ　その３=Anna's Medical Chart, Part 3
+
+スカルサプライズ=Skull Surprise
+シノブのカルテ　その１=Shinobu's Medical Chart, Part 1
+
+迷える少女に救いの手を=Extend a Helping Hand to a Lost Girl
+シノブのカルテ　その２=Shinobu's Medical Chart, Part 2
+
+// --- mme_story_data ---
+懐かしき過去の結晶=Crystallized Memories of the Past
+
+オクトーの追想　その1=Octo's Recollections, Part 1
+リーダーはどっちだ！=Who's the Leader?
+
+オクトーの追想　その2=Octo's Recollections, Part 2
+勝ちたい理由=Why We Want to Win
+
+クリスティーナの追想　その1=Christina's Recollections, Part 1
+聞き上手な誓約女君=A Regina Geas Who Knows How to Listen
+
+ダイゴの追想　その1=Daigo's Recollections, Part 1
+秘めたる本当の実力……？=His True Strength...?
+
+ラビリスタの追想　その1=Labyrista's Recollections, Part 1
+友と書いてライバルと読む=Friends in Name, Rivals in Spirit
+
+悪と正義の高笑い=The Raucous Laughter of Good and Evil
+
+ラジラジの追想　その1=Rajiraji's Recollections, Part 1
+プリンセスナイトとは=What Is a Princess Knight?
+
+オクトーの追想　その3=Octo's Recollections, Part 3
+まだ見ぬ日々に想い馳せて=Longing for Days Yet Unseen
+
+ラジラジの追想　その2=Rajiraji's Recollections, Part 2
+跳躍王のお仕置き=The Leaping King's Punishment
+
+クリスティーナの追想　その2=Christina's Recollections, Part 2
+二人なら絶対だって=With Two of Us, We're Invincible
+
+ダイゴの追想　その2=Daigo's Recollections, Part 2
+虎の尾を踏む=Treading on a Tiger's Tail
+
+ラビリスタの追想　その2=Labyrista's Recollections, Part 2
+一番怪しい七冠は誰だ=Which of the Seven Crowns Is the Most Suspicious?
+
+ネネカの追想=Neneka's Recollections
+簡単すぎる問題=A Problem That's Far Too Easy
+
+オクトーの追想　その4=Octo's Recollections, Part 4
+魔物使いは語る=The Monster Tamer Speaks
+
+オクトーの追想　その5=Octo's Recollections, Part 5
+悪党たちの目指す未来=The Future the Villains Seek
+
+過去を超える思い出を=Memories to Surpass Those of the Past
+
+// --- nyd_story_data ---
+ハツネの初夢=Hatsune's First Dream of the Year
+
+イノリの初夢=Inori's First Dream of the Year
+
+カスミの初夢=Kasumi's First Dream of the Year
+
+リンの初夢=Rin's First Dream of the Year
+
+シオリの初夢=Shiori's First Dream of the Year
+
+ミツキの初夢=Mitsuki's First Dream of the Year
+
+エリコの初夢=Eriko's First Dream of the Year
+
+// --- omp_story_data ---
+// (global_master.db_20230330)
+ウヅキとリンのメモリー=Uzuki and Rin's Memory
+
+ニュージェネレーションズのメモリー=New Generations Memory
+
+ウヅキとミオのメモリー=Uzuki and Mio's Memory
+
+美食殿のメモリー=Gourmet Guild Memory
+
+リンとミオのメモリー=Rin and Mio's Memory
+
+ニュージェネレーションズと美食殿のメモリー=New Generations & Gourmet Guild Memory
+
+// --- rag_story_data ---
+オコサマタイソー=Kids' Exercise Routine
+
+アイドルタイソー=Idol Exercise Routine
+
+タンキュータイソー=Thank-You Exercise Routine
+
+グータラタイソー=Lazybones' Exercise Routine
+
+シンレータイソー=Spiritual Exercise Routine
+
+ラジーオタイソー=Radio Exercise Routine
+
+コンプリート演出=Completion Animation
+
+// --- ske_story_data ---
+絆ダイアリーその1=Bond Diary 1
+
+絆ダイアリーその2=Bond Diary 2
+
+絆ダイアリーその3=Bond Diary 3
+
+絆ダイアリーその4=Bond Diary 4
+
+絆ダイアリーその5=Bond Diary 5
+
+絆ダイアリーその6=Bond Diary 6
+
+絆ダイアリーその7=Bond Diary 7
+
+絆ダイアリーその8=Bond Diary 8
+
+絆ダイアリーその9=Bond Diary 9
+
+絆ダイアリーその10=Bond Diary 10
+
+絆ダイアリーその11=Bond Diary 11
+
+エクストラページ=Extra Page
+
+// --- ssp_story_data ---
+開会式=Opening Ceremony
+
+徒競走=Footrace
+
+騎馬戦=Cavalry Battle
+
+昼休憩=Lunch Break
+
+学術文化出展各種=Academic and Cultural Exhibits
+
+侍女風給仕喫茶=Maid Café
+
+総合リレー=Grand Relay
+
+セレモニーステージ=Ceremonial Stage
+
+閉会式=Closing Ceremony
+
+// --- svd_story_data ---
+絵日記その1=Picture Diary 1
+
+絵日記その2=Picture Diary 2
+
+絵日記その3=Picture Diary 3
+
+絵日記その4=Picture Diary 4
+
+絵日記その5=Picture Diary 5
+
+絵日記その6=Picture Diary 6
+
+絵日記その7=Picture Diary 7
+
+絵日記その8=Picture Diary 8
+
+エリコの絵日記=Eriko's Illustrated Diary
+
+シズルの絵日記=Shizuru's Illustrated Diary
+
+絵日記その1(添削)=Illustrated Diary, Part 1 (Corrections)
+
+絵日記その2(添削)=Illustrated Diary, Part 2 (Corrections)
+
+絵日記その3(添削)=Illustrated Diary, Part 3 (Corrections)
+
+絵日記その4(添削)=Illustrated Diary, Part 4 (Corrections)
+
+絵日記その5(添削)=Illustrated Diary, Part 5 (Corrections)
+
+絵日記その6(添削)=Illustrated Diary, Part 6 (Corrections)
+
+絵日記その7(添削)=Illustrated Diary, Part 7 (Corrections)
+
+絵日記その8(添削)=Illustrated Diary, Part 8 (Corrections)
+
+エリコの絵日記(添削)=Eriko's Illustrated Diary (Corrections)
+
+シズルの絵日記(添削)=Shizuru's Illustrated Diary (Corrections)
+
+// --- tpr_story_data ---
+スイーツ早食いクラブ=Sweets Speed-Eating Club
+
+ぺんぽこりんの正体…？=What's the True Identity of Penpokorin...?
+
+夜凪の恋バナ？=Love Talk on a Calm Night?
+
+麦しゅわアブダクション=A Barley-Fizz Abduction
+
+ピッカピカのボードで=On a Sparkling Board
+
+Mって何ですか？=What Does 'M' Mean?
+
+スイカの次はミルク？=Watermelon Today, Milk Tomorrow?
+
+騎士きゅんセラピー=Kishi-kyun Therapy
+
+パチパチとフーフー=Snap, Crackle, and Blow
+
+火遁の術でチャメシ！=Fire Style: A Piece of Cake!
+
+耳を澄ませば=Listen Closely
+
+祓った方がよくねー？=Shouldn't We Exorcise It?
+
+爆誕ホットヒップドロップ=The Hot Hip Drop Is Born!
+
+スーパースライム戦士=Super Slime Warrior
+
+バラバラな写真と証言=Scattered Photos and Testimonies
+
+写真アルバム復元完了！=Photo Album Restoration Complete!
+
+記念の集合写真★=Commemorative Group Photo★
+
+// --- won_story_data ---
+イワアライグマの生態メモ①=Rock Raccoon Field Notes ①
+
+イワアライグマの生態メモ②=Rock Raccoon Field Notes ②
+
+イワアライグマの生態メモ③=Rock Raccoon Field Notes ③
+
+イワアライグマの生態メモ④=Rock Raccoon Field Notes ④
+
+洗い物のお師匠さま=The Master of Dishwashing
+
+ワッパダヌキの生態メモ①=Wappa Tanuki Field Notes ①
+
+ワッパダヌキの生態メモ②=Wappa Tanuki Field Notes ②
+
+ワッパダヌキの生態メモ③=Wappa Tanuki Field Notes ③
+
+ワッパダヌキの生態メモ④=Wappa Tanuki Field Notes ④
+
+小さな再会と一化かし=A Little Reunion and a Clever Trick
+
+ゴブリングレートの生態メモ①=Goblingrate Field Notes ①
+
+ゴブリングレートの生態メモ②=Goblingrate Field Notes ②
+
+ゴブリングレートの生態メモ③=Goblingrate Field Notes ③
+
+ゴブリングレートの生態メモ④=Goblingrate Field Notes ④
+
+学びはまず形から=Learning Starts with Imitation
+
+スリーピィオウルの生態メモ①=Sleepy Owl Field Notes ①
+
+スリーピィオウルの生態メモ②=Sleepy Owl Field Notes ②
+
+スリーピィオウルの生態メモ③=Sleepy Owl Field Notes ③
+
+スリーピィオウルの生態メモ④=Sleepy Owl Field Notes ④
+
+天にも昇る寝心地=A Sleep So Good It Sends You to Heaven
+
+それぞれの在り方を大切に=Respecting Each Other's Ways
+
+ニャットの生態メモ①=Nyatto Field Notes ①
+
+ニャットの生態メモ②=Nyatto Field Notes ②
+
+ニャットの生態メモ③=Nyatto Field Notes ③
+
+ニャットの生態メモ④=Nyatto Field Notes ④
+
+あなたが教えてくれたこと=Everything You Taught Me
+
+// --- wtm_story_data ---
+二人だけの時間=Just the Two of Us
+
+新居の必須条件=Must-Haves for a New Home
+
+本当は誰よりも=More Than Anyone Else, Deep Down
+
+家族で大切に\nしたいこと=What We Want to Cherish\nAs a Family
+
+誓いの言葉=Words of Vows
+
+血の婚約報告=A Bloody Engagement Announcement
+
+風来人の家探し=A Wanderer's House Hunt
+
+愛おしい時間=Precious Time
+
+トーゴクの\n家族文化=Tougoku's\nFamily Culture
+
+飾らない愛を=A Love Without Pretenses
+
+口約束は災いのもと=Careless Promises Bring Trouble
+
+譲れない家庭の味=The Family Flavor We Won't Compromise On
+
+夢の語り部に誘われて=Led Away by the Dream Storyteller
+
+// --- wts_story_data ---
+アオイの秘密=Aoi's Secret
+
+ミヤコの秘密=Miyako's Secret
+
+イオの秘密=Io's Secret
+
+ミフユの秘密=Mifuyu's Secret
+
+マヒルの秘密=Mahiru's Secret
+
+カズマサの秘密=Kazumasa's Secret
+
+エリコの秘密=Eriko's Secret
+
+// --- xac_story_data ---
+１２月１日のエピソード=December 1st Episode
+焦りと不安の準備期間=Preparing Amid Impatience and Anxiety
+
+１２月１０日のエピソード=December 10th Episode
+チーズが繋ぐ縁=A Bond Forged by Cheese
+
+１２月１５日のエピソード=December 15th Episode
+刻まれし二つ名=An Epithet Etched in Memory
+
+１２月２０日のエピソード=December 20th Episode
+敏腕プロデューサーは語る=A Top-Notch Producer Speaks
+
+１２月２１日のエピソード=December 21st Episode
+麗しのお召し物=Exquisite Attire
+
+１２月２２日のエピソード=December 22nd Episode
+クリスマスはバラの香り=Christmas Smells Like Roses
+
+１２月２３日のエピソード=December 23rd Episode
+
+１２月２４日のエピソード=December 24th Episode
+思い馳せる聖夜=Dreaming of Christmas Night
+
+１２月２５日のエピソード=December 25th Episode
+宴の前にて=Before the Festivities
+
+// --- xeh_story_data ---
+聖夜の幽霊×吸血鬼=Christmas Eve: Ghost × Vampire
+
+小さなサンタの贈り物=A Little Santa's Gift
+
+嗚呼美しきクリスマス=Oh, What a Beautiful Christmas
+
+輝け！　クリスマスライブ=Shine Bright! Christmas Live
+
+エンジェル占いにご用心=Beware the Angel's Fortune-Telling
+
+サンタともふもふトナカイ=Santa and His Fluffy Reindeer
+
+お姉ちゃんの愛さえあれば=All You Need Is Onee-chan's Love
+
+素直になれないクリスマス=A Christmas When We Can't Be Honest
+
+狙え！　新事業！=Aim for a New Business!
+
+清き心のクリスマス=A Christmas with a Pure Heart
+
+// --- arcade_list.clan_chat_title (template regex) ---
+// mimi:tr=71133b222c297300:d24f454e422f842a
+sr:"^放課後クイズエデュケーション　(.+?)$"=After-School Quiz Education $1
+
+// --- srt_action.talk_text (template regex) ---
+// (global_master.db_20230330)
+// mimi:tr=7f81f68e443436af:1cc5f9b87ecf276b
+r:"^じ、時間切れですか！？油断したです… \\n「(.+?)」があったです…$"="W-we're out of time?! No way...\nAnd "$1" was right there, too..."
+// (global_master.db_20230330)
+// mimi:tr=a0f07056a8f06ccc:4edeace0194bacb1
+r:"^なるほど「(.+?)」ですね\\nふむふむ、「(.+?)」で始まる言葉は…$"="I see... "$1."\nNow, what begins with "$2"..."
+// (global_master.db_20230330)
+// mimi:tr=fd2924507ecf7586:80876de7a6466678
+r:"^あうぅ…あたしの負けです…\\n「(.+?)」があったです…$"="Oh nooo... I guess I lose...\nAnd "$1" was right there, too..."
+// (global_master.db_20230330)
+// mimi:tr=8ed218b2ed49430c:62af428e945924d2
+r:"^「(.+?)」ですか\\nうーん、「(.+?)」で始まる言葉は…$"="Did you say "$1"?\nHmm, what starts with "$2"?"
+// (global_master.db_20230330)
+// mimi:tr=91abe76c90d1dc5b:4b4530a65f5af8b2
+r:"^「(.+?)」か\\nうーん、「(.+?)」で始まる言葉ねえ…$"="Oh, "$1"?\nHmm, a word that starts with "$2"..."
+// (global_master.db_20230330)
+// mimi:tr=23ed3dada79a54a7:ff0d234c5c372dfa
+r:"^「(.+?)」ですか\\n次は「(.+?)」で始まる言葉ですね$"="Oh, "$1"?\nI need something starting with "$2," then..."
+// (global_master.db_20230330)
+// mimi:tr=37f1f7c34e02503f:e8da01c0c1d2fd11
+r:"^「(.+?)」か\\nオッケー、次は「(.+?)」だな$"="We're on "$1"...\nOK, so it's "$2" next."
+// (global_master.db_20230330)
+// mimi:tr=1386b24388e2c8f1:5fd65aef95f3454a
+r:"^ひらめいたです！\\n「(.+?)」ですね！$"="Wait, I've got it!\nTake this: "$1"!"
+// (global_master.db_20230330)
+// mimi:tr=b9a44ec5f0ff6dba:d43047e34d8a2f4c
+r:"^ふっふっふ、ずばり\\n「(.+?)」です！$"="Heh heh heh...\nHow does "$1" sound?!"
+// (global_master.db_20230330)
+// mimi:tr=3a205763740c85a8:93067308713e9d98
+r:"^「(.+?)」か\\n「(.+?)」で始まるのは…$"="Huh, "$1"...\nWhat starts with "$2"...?"
+// (global_master.db_20230330)
+// mimi:tr=8f17ef98cd90ae4e:3ab98250d847b06a
+r:"^「(.+?)」ってのはどうだ！$"="I like the sound of "$1"!"
+// (global_master.db_20230330)
+// mimi:tr=3433637d8cfbb12f:b14ffc8012c067ce
+r:"^「(.+?)」なんてどうです！$"="How about "$1"?!"
+// (global_master.db_20230330)
+// mimi:tr=8e16165bd1557037:fd0ab8db352af0bd
+r:"^ふふ～ん♪「(.+?)」です！$"="Heheh! ♪ How about "$1"?!"
+// (global_master.db_20230330)
+// mimi:tr=1ad06c57de84b3cb:9986b9168b10d205
+r:"^へっへーん！「(.+?)」だ！$"="Hahah! How about "$1"?!"
+// mimi:tr=1650360df8c0f536:b29ff45ecb5349b5
+r:"^「(.+?)」ですね！$"=""That's $1, right?""
+// (global_master.db_20230330)
+// mimi:tr=0f66f76ab495db0c:ad04c906b6ad8691
+r:"^「(.+?)」だぜ！$"="How about "$1"?!"
+// (global_master.db_20230330)
+// mimi:tr=d38f664358a68a15:76a2b754de9bf4d4
+r:"^「(.+?)」だな！$"="Let's go with "$1"!"
+// mimi:tr=815053cb4bcb34d8:f06aa0022c94b46f
+r:"^「(.+?)」です！$"=""It's $1!""
+// (global_master.db_20230330)
+// mimi:tr=be7f70fd7fac872a:19b3696060381132
+r:"^「(.+?)」だ！$"="I say... "$1"!"
+
+// --- cgg_gacha_info.gacha_intro (template regex) ---
+// mimi:tr=1a869fff3ef1b719:e90986e509c62546
+r:"^1回メダル([0-9,]+)枚！\\nメンバー直筆サイン色紙など、★★以上のグッズを確定でゲット！$"=One pull costs $1 medals!\nGet guaranteed ★★-or-higher goods, including autographed boards from the members!
+// mimi:tr=30bf35af452d12dd:603ea8974d874148
+r:"^1回メダル([0-9,]+)枚！\\nカルミナライブに参加する際のマストアイテムをゲットしよう！$"=One pull costs $1 medals!\nGet all the must-have items for the Carmina live show!
+// mimi:tr=846da9763fb83f29:58295d7b85d1603a
+r:"^1回メダル([0-9,]+)枚！\\n定番グッズであなたの部屋をカルミナで彩ろう！$"=One pull costs $1 medals!\nAdd a touch of Carmina to your room with classic goods!

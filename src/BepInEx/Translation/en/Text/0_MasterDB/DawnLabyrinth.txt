@@ -1,0 +1,1165 @@
+// [mimi:managed] category=DawnLabyrinth tables=labyrinth_difficulty_effect,labyrinth_enhance_information,labyrinth_event,labyrinth_event_choice,labyrinth_event_effect_reward_empty,labyrinth_ex_quest_data_display,labyrinth_mission,labyrinth_quest_data_display,labyrinth_relic,labyrinth_relic_mark_effect,labyrinth_summon_unit
+
+// --- labyrinth_quest_data_display ---
+バトルマス（NORMAL）=Battle Space (NORMAL)
+
+バトルマス（EXTREME）=Battle Space (EXTREME)
+
+バトルマス（HELL）=Battle Space (HELL)
+
+// --- labyrinth_ex_quest_data_display ---
+ボスバトルマス=Boss Battle Space
+
+// --- labyrinth_difficulty_effect ---
+HELLマス出現=HELL Space Appears
+バトルマス（HELL）が出現する。=Battle Spaces (HELL) appear.
+
+アルファルピ獲得量ダウン=Alpha Rupies Earned Down
+バトル勝利時のアルファルピ獲得量がダウンする。=Reduces Alpha Rupies earned from winning battles.
+
+継続ダメージ発生間隔/効果時間延長=Continuous Damage Interval/Duration Extended
+すべてのモンスターが受ける継続ダメージの発生間隔と効果時間が延長される。=Extends the tick interval and duration of continuous damage taken by all monsters.
+
+バトル時間が85秒になる。=Battle duration becomes 85 seconds.
+
+// --- labyrinth_enhance_information ---
+全キャラ ＨＰ強化=All Characters: HP Up
+[3C404E]全キャラの{parameterName}が[-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E]アップ[-]=[3C404E]All characters' {parameterName} increased by [-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E].[-]
+
+全キャラ 物理攻撃力強化=All Characters: Physical Attack Up
+
+全キャラ 通常攻撃強化=All Characters: Normal Attack Boost
+[3C404E]全キャラの通常攻撃強化ステータスが[-][FFBB00,CE4F00]20[-][3C404E]アップ[-]=[3C404E]All characters' Normal Attack Boost stat increased by [-][FFBB00,CE4F00]20[-][3C404E].[-]
+
+全キャラ 魔法攻撃力強化=All Characters: Magic Attack Up
+
+全キャラ 物理防御力強化=All Characters: Physical Defense Up
+
+全キャラ 回復強化=All Characters: Recovery Boost
+[3C404E]全キャラの回復強化ステータスが[-][FFBB00,CE4F00]10[-][3C404E]アップ[-]=[3C404E]All characters' Recovery Boost stat increased by [-][FFBB00,CE4F00]10[-][3C404E].[-]
+
+全キャラ 魔法防御力強化=All Characters: Magic Defense Up
+
+全キャラ 物理クリティカル強化=All Characters: Physical Critical Up
+
+全キャラ 状態異常命中強化=All Characters: Ailment Accuracy Up
+[3C404E]全キャラの状態異常命中ステータスが[-][FFBB00,CE4F00]20[-][3C404E]アップ[-]=[3C404E]All characters' Ailment Accuracy stat increased by [-][FFBB00,CE4F00]20[-][3C404E].[-]
+
+全キャラ 魔法クリティカル強化=All Characters: Magic Critical Up
+
+挑戦開始時のアルファルピ増加=Starting Alpha Rupies Up
+[3C404E]挑戦開始時、アルファルピを[-][FFBB00,CE4F00]1000[-][3C404E]多く所持して出発できる[-]=[3C404E]Start each run with [-][FFBB00,CE4F00]1,000[-][3C404E] extra Alpha Rupies.[-]
+
+全キャラ 物理クリダメ強化=All Characters: Physical CRIT DMG Up
+[3C404E]全キャラの物理クリティカルダメージが[-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E]アップ[-]=[3C404E]All characters' Physical Critical Damage increased by [-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E].[-]
+
+全キャラ バフ強化=All Characters: Buff Boost
+[3C404E]全キャラのバフ強化ステータスが[-][FFBB00,CE4F00]10[-][3C404E]アップ（※対象となる強化効果はロールマスタリーと共通）[-]=[3C404E]All characters' Buff Boost stat increased by [-][FFBB00,CE4F00]10[-][3C404E] (applies to the same buff effects as Role Mastery).[-]
+
+全キャラ 魔法クリダメ強化=All Characters: Magic CRIT DMG Up
+[3C404E]全キャラの魔法クリティカルダメージが[-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E]アップ[-]=[3C404E]All characters' Magic Critical Damage increased by [-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E].[-]
+
+全キャラ 物理与ダメージ強化=All Characters: Physical Damage Dealt Up
+[3C404E]全キャラの物理与ダメージが[-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E]アップ[-]=[3C404E]All characters' Physical Damage Dealt increased by [-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E].[-]
+
+全キャラ デバフ強化=All Characters: Debuff Boost
+[3C404E]全キャラのデバフ強化ステータスが[-][FFBB00,CE4F00]10[-][3C404E]アップ（※対象となる弱体化効果はロールマスタリーと共通）[-]=[3C404E]All characters' Debuff Boost stat increased by [-][FFBB00,CE4F00]10[-][3C404E] (applies to the same debuff effects as Role Mastery).[-]
+
+全キャラ 魔法与ダメージ強化=All Characters: Magic Damage Dealt Up
+[3C404E]全キャラの魔法与ダメージが[-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E]アップ[-]=[3C404E]All characters' Magic Damage Dealt increased by [-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E].[-]
+
+アルファルピショップ割引=Alpha Rupie Shop Discount
+[3C404E]挑戦中、ショップに並ぶアイテムの価格が[-][FFBB00,CE4F00]25％OFF[-][3C404E]になる（「アルファルピ」を使用して購入するショップのみ有効）[-]=[3C404E]Items in shops during a run are [-][FFBB00,CE4F00]25% OFF[-][3C404E] (applies only to shops using "Alpha Rupies").[-]
+
+[3C404E]全キャラの通常攻撃強化ステータスが[-][FFBB00,CE4F00]30[-][3C404E]アップ[-]=[3C404E]All characters' Normal Attack Boost stat increased by [-][FFBB00,CE4F00]30[-][3C404E].[-]
+
+[3C404E]全キャラの回復強化ステータスが[-][FFBB00,CE4F00]15[-][3C404E]アップ[-]=[3C404E]All characters' Recovery Boost stat increased by [-][FFBB00,CE4F00]15[-][3C404E].[-]
+
+[3C404E]全キャラの状態異常命中ステータスが[-][FFBB00,CE4F00]30[-][3C404E]アップ[-]=[3C404E]All characters' Ailment Accuracy stat increased by [-][FFBB00,CE4F00]30[-][3C404E].[-]
+
+挑戦開始時の迷宮遺物追加=Starting Labyrinth Relic Bonus
+[3C404E]挑戦開始時、選択したギルドに応じた[-][FFBB00,CE4F00]迷宮遺物[-][3C404E]を追加獲得できる[-]=[3C404E]Obtain an extra [-][FFBB00,CE4F00]Labyrinth Relic[-][3C404E] at the start of a run based on your chosen guild.[-]
+
+[3C404E]全キャラのバフ強化ステータスが[-][FFBB00,CE4F00]15[-][3C404E]アップ（※対象となる強化効果はロールマスタリーと共通）[-]=[3C404E]All characters' Buff Boost stat increased by [-][FFBB00,CE4F00]15[-][3C404E] (applies to the same buff effects as Role Mastery).[-]
+
+[3C404E]全キャラのデバフ強化ステータスが[-][FFBB00,CE4F00]15[-][3C404E]アップ（※対象となる弱体化効果はロールマスタリーと共通）[-]=[3C404E]All characters' Debuff Boost stat increased by [-][FFBB00,CE4F00]15[-][3C404E] (applies to the same debuff effects as Role Mastery).[-]
+
+バトル勝利時報酬増加=Battle Victory Reward Up
+[3C404E]バトル勝利時のアルファルピ獲得量が[-][FFBB00,CE4F00]50％[-][3C404E]増加する[-]=[3C404E]Alpha Rupies earned from winning battles increased by [-][FFBB00,CE4F00]50%[-][3C404E].[-]
+
+[3C404E]全キャラの通常攻撃強化ステータスが[-][FFBB00,CE4F00]10[-][3C404E]アップ[-]=[3C404E]All characters' Normal Attack Boost stat increased by [-][FFBB00,CE4F00]10[-][3C404E].[-]
+
+[3C404E]全キャラの回復強化ステータスが[-][FFBB00,CE4F00]5[-][3C404E]アップ[-]=[3C404E]All characters' Recovery Boost stat increased by [-][FFBB00,CE4F00]5[-][3C404E].[-]
+
+[3C404E]全キャラの状態異常命中ステータスが[-][FFBB00,CE4F00]10[-][3C404E]アップ[-]=[3C404E]All characters' Ailment Accuracy stat increased by [-][FFBB00,CE4F00]10[-][3C404E].[-]
+
+[3C404E]全キャラのバフ強化ステータスが[-][FFBB00,CE4F00]5[-][3C404E]アップ（※対象となる強化効果はロールマスタリーと共通）[-]=[3C404E]All characters' Buff Boost stat increased by [-][FFBB00,CE4F00]5[-][3C404E] (applies to the same buff effects as Role Mastery).[-]
+
+[3C404E]全キャラのデバフ強化ステータスが[-][FFBB00,CE4F00]5[-][3C404E]アップ（※対象となる弱体化効果はロールマスタリーと共通）[-]=[3C404E]All characters' Debuff Boost stat increased by [-][FFBB00,CE4F00]5[-][3C404E] (applies to the same debuff effects as Role Mastery).[-]
+
+挑戦開始時のコネクトサイン追加=Starting Connect Sign Bonus
+[3C404E]挑戦開始時、選択したギルドに応じた[-][FFBB00,CE4F00]コネクトサイン[-][3C404E]を追加獲得できる[-]=[3C404E]Obtain an extra [-][FFBB00,CE4F00]Connect Sign[-][3C404E] at the start of a run based on your chosen guild.[-]
+
+[3C404E]挑戦開始時、アルファルピを[-][FFBB00,CE4F00]2000[-][3C404E]多く所持して出発できる[-]=[3C404E]Start each run with [-][FFBB00,CE4F00]2,000[-][3C404E] extra Alpha Rupies.[-]
+
+// --- labyrinth_event ---
+ギルド管理協会です！どんなお仲間をお探しですか？=This is the Guild Management Association! What kind of ally are you looking for?
+
+魔物たちが集まる闘技場を見つけた！=Found an arena where monsters gather!
+
+不思議な石板を発見！どうする？=Discovered a mysterious stone tablet! What will you do?
+
+ダンジョンで迷った！どっちに進む？=Lost in the dungeon! Which way will you go?
+
+じゃんけん……ぽん！=Rock, paper... scissors!
+
+箱の中から声が聞こえる……=A voice is coming from inside the box...
+
+イベント会場に魔物が現れた！=Monsters appeared at the event venue!
+
+釣りスポットを発見！=Discovered a fishing spot!
+
+絶好のピクニック日和だ！=What a perfect day for a picnic!
+
+スロットマシンだ！挑戦する？=A slot machine! Want to give it a spin?
+
+ラッキー！もう一回釣れるぞ！=Lucky! You can fish one more time!
+
+料理ができた！でも、まだ材料はあるぞ！=The dish is done! Wait—there are still ingredients left!
+
+もう一勝負だ！=One more round!
+
+ラストもう一回！=One last time!
+
+完璧！でも、まだまだ材料はあるぞ！=Perfect! Wait—there are still plenty of ingredients left!
+
+ラスト一発！=One last shot!
+
+// --- labyrinth_event_choice ---
+タンクロールの\nランダムサイン×2\n＋アルファルピ×200=2 random Tank-role Signs + 200 Alpha Rupies
+タンクを\n仲間にしたい！=I want a Tank as an ally!
+
+ヒーラーロールの\nランダムサイン×2\n＋アルファルピ×200=2 random Healer-role Signs + 200 Alpha Rupies
+ヒーラーを\n仲間にしたい！=I want a Healer as an ally!
+
+ブースターロールの\nランダムサイン×2\n＋アルファルピ×200=2 random Booster-role Signs + 200 Alpha Rupies
+ブースターを\n仲間にしたい！=I want a Booster as an ally!
+
+バッファーロールの\nランダムサイン×2\n＋アルファルピ×200=2 random Buffer-role Signs + 200 Alpha Rupies
+バッファーを\n仲間にしたい！=I want a Buffer as an ally!
+
+デバッファーロールの\nランダムサイン×2\n＋アルファルピ×200=2 random Debuffer-role Signs + 200 Alpha Rupies
+デバッファーを\n仲間にしたい！=I want a Debuffer as an ally!
+
+ジャマーロールの\nランダムサイン×2\n＋アルファルピ×200=2 random Jammer-role Signs + 200 Alpha Rupies
+ジャマーを\n仲間にしたい！=I want a Jammer as an ally!
+
+アタッカーロールの\nランダムサイン×2\n＋アルファルピ×200=2 random Attacker-role Signs + 200 Alpha Rupies
+アタッカーを\n仲間にしたい！=I want an Attacker as an ally!
+
+ブレイカーロールの\nランダムサイン×2\n＋アルファルピ×200=2 random Breaker-role Signs + 200 Alpha Rupies
+ブレイカーを\n仲間にしたい！=I want a Breaker as an ally!
+
+バトルマス(NORMAL)の\n敵に挑戦する\n＋アルファルピ×200=Challenge enemies from a Battle Space (NORMAL) + 200 Alpha Rupies
+腕試しッス！=Time to test my skills!
+
+バトルマス(EXTREME)の\n敵に挑戦する\n＋アルファルピ×300=Challenge enemies from a Battle Space (EXTREME) + 300 Alpha Rupies
+強敵との戦いは心躍る！=Fighting strong foes gets my heart racing!
+
+50％で★2迷宮遺物×1\n50％で★3迷宮遺物×1=50% chance for ★2 Labyrinth Relic ×1; 50% chance for ★3 Labyrinth Relic ×1
+用心して近づきましょう=Let's approach with caution.
+
+50％でランダムなロールの\nセレクトサイン×1\n50％でオールセレクトサイン×1=50% chance for random-role Select Sign ×1; 50% chance for All-Select Sign ×1
+ぷうきち\nフルスイ～ング☆=Puukichi, full swing~☆
+
+50％でアルファルピ×1500\n50％でアルファルピ×2000=50% chance for 1,500 Alpha Rupies; 50% chance for 2,000 Alpha Rupies
+触っても\n大丈夫かな……？=I wonder if it's safe to touch...?
+
+50％で★1迷宮遺物×1\n50％でランダムなロールの\nランダムサイン×2=50% chance for ★1 Labyrinth Relic ×1; 50% chance for random-role Random Sign ×2
+右に決まっていますわ！=It's obviously to the right!
+
+アルファルピ×1000=1,000 Alpha Rupies
+左じゃないかしら？=Maybe it's to the left?
+
+バトルマス(NORMAL)の\n敵に挑戦する\n＋アルファルピ×300=Challenge enemies from a Battle Space (NORMAL) + 300 Alpha Rupies
+
+バトルマス(EXTREME)の\n敵に挑戦する\n＋アルファルピ×450=Challenge enemies from a Battle Space (EXTREME) + 450 Alpha Rupies
+
+勝つとアルファルピ×3000\n負けるとアルファルピ×1000=Win: 3,000 Alpha Rupies; Lose: 1,000 Alpha Rupies
+グー！！！=Rock!!!
+
+チョキにしよう=I'll go with scissors.
+
+パーにしようかな=Maybe I'll pick paper?
+
+アルファルピ×2000=2,000 Alpha Rupies
+弟くん\nこっちこっち♪=Otouto-kun, over here, over here♪
+
+★1～3迷宮遺物×１=★1–3 Labyrinth Relic ×1
+お兄ちゃん\nこっちですよ♪=Onii-chan, this way♪
+
+ミクマ流の\n剣技にかけて！=By the swordsmanship of the Mikuma style!
+
+ジュンが仲間になる\n＋オールランダムサイン×2～4=Jun joins your party + All-Random Sign ×2–4
+ここは私たちに\n任せて！=Leave this to us!
+
+バトルマス(NORMAL)の\n敵に挑戦する\n＋アルファルピ×400=Challenge enemies from a Battle Space (NORMAL) + 400 Alpha Rupies
+
+バトルマス(EXTREME)の\n敵に挑戦する\n＋アルファルピ×600=Challenge enemies from a Battle Space (EXTREME) + 600 Alpha Rupies
+
+バトルマス(NORMAL)の\n敵に挑戦する\n＋アルファルピ×500=Challenge enemies from a Battle Space (NORMAL) + 500 Alpha Rupies
+
+バトルマス(EXTREME)の\n敵に挑戦する\n＋アルファルピ×750=Challenge enemies from a Battle Space (EXTREME) + 750 Alpha Rupies
+
+50％で★1迷宮遺物×1\nさらに次のイベントへ=50% chance for ★1 Labyrinth Relic ×1; proceeds to next event
+のんびり\n釣りでもしようか=Shall we relax and do some fishing?
+
+50％で次のイベントへ=50% chance to proceed to next event
+みんなで\n料理を作りましょう☆=Let's all cook together☆
+
+50％でアルファルピ×2000\nさらに次のイベントへ=50% chance for 2,000 Alpha Rupies; proceeds to next event
+やってやるですよ！=I'm gonna do it!
+
+25％で★2迷宮遺物×1\nさらに次のイベントへ=25% chance for ★2 Labyrinth Relic ×1; proceeds to next event
+もう一回挑戦だ！=Let's try one more time!
+
+まだまだ\n食べ足りません☆=I'm still not full yet☆
+
+ランダムなロールの\nランダムサイン×2=Random-role Random Sign ×2
+それくらいで\nいいんじゃない？=Isn't that about good enough?
+
+50％でアルファルピ×4000\nさらに次のイベントへ=50% chance for 4,000 Alpha Rupies; proceeds to next event
+今日はツイてるです！=I'm feeling lucky today!
+
+挑戦終了=End challenge
+もうこの辺で……=Let's call it here...
+
+10％で★3迷宮遺物×1=10% chance for ★3 Labyrinth Relic ×1
+最後にもうひと勝負！=One final round!
+
+50％でオールセレクトサイン×２=50% chance for All-Select Sign ×2
+えへへ～\nもうちょっとだけ……=Ehehe~ Just a little bit more...
+
+ランダムなロールの\nセレクトサイン×2=Random-role Select Sign ×2
+そんなに\n食べきれないでしょ！=You can't possibly eat that much!
+
+50％でアルファルピ×8000=50% chance for 8,000 Alpha Rupies
+今日のあたしは\n負け知らずです！=I'm unbeatable today!
+
+そろそろやめた方が……=Maybe we should stop soon...
+
+// --- labyrinth_event_effect_reward_empty ---
+獲得できる迷宮遺物がありませんでした。=There were no Labyrinth Relics available to obtain.
+
+獲得できるコネクトサインがありませんでした。=There were no Connect Signs available to obtain.
+
+報酬を獲得できませんでした。=Could not obtain reward.
+
+アルファルピを獲得できませんでした。=Could not obtain Alpha Rupies.
+
+スロットを終了しました。=Slot ended.
+
+// --- labyrinth_relic ---
+加速の玉飾り=Jade Earring of Haste
+迷宮内で見つかったイヤリング。\n装備者に活力加速を与える。=An earring found inside the labyrinth. Grants the wearer a surge of vitality and haste.
+ＴＰ上昇＋5=TP Gain +5
+
+水蓮の盾=Water Lily Shield
+迷宮内で見つかった円盾。受けた\n攻撃をエネルギーに変換できる。=A round shield found inside the labyrinth. Converts incoming attacks into energy.
+ダメージを受けるたびＴＰ100回復（最大１回）=Restores 100 TP whenever taking damage (max 1 time).
+
+青輝の環=Azure Radiance Bracelet
+迷宮内で見つかった腕輪。戦いの\n始まりとともに、装備者にエネル\nギーを与える。=A bracelet found inside the labyrinth. Grants the wearer energy as battle begins.
+バトル開始時ＴＰ100回復=Restores 100 TP at the start of battle.
+
+冷玉の杖=Chilled Jade Staff
+迷宮内で⾒つかった杖。装備者に\n力を温存させる効果をもたらす。=A staff found inside the labyrinth. Helps the wearer conserve their strength.
+ＴＰ消費軽減＋2=TP Retain +2
+
+風渡りの靴=Windstrider Boots
+迷宮内で⾒つかった靴。装備した\n者は迅速に動くことができる。=Boots found inside the labyrinth. Allows the wearer to move swiftly.
+重複可能の行動速度＋10％=Stackable Action Speed +10%
+
+迷宮内で見つかった首飾り。\n敵に異常を与えやすくなる。=A necklace found inside the labyrinth. Makes it easier to inflict ailments on enemies.
+状態異常命中＋20=Ailment Accuracy +20
+
+魔杖メジナエ=Magic Staff Mejinae
+迷宮内で見つかった杖。所持する\nだけで敵を呪うことができる。=A staff found inside the labyrinth. Merely holding it curses your enemies.
+敵全体に呪い付与（毎秒【弱体】数×500ダメージ）=Inflicts Curse on all enemies ([Debuff] stacks × 500 damage per second).
+
+暗剣ポワゾン=Dark Dagger Poison
+迷宮内で見つかった短剣。持つだ\nけで敵を毒にすることができる。=A dagger found inside the labyrinth. Merely holding it poisons your enemies.
+敵全体に毒付与（毎秒【弱体】数×500ダメージ）=Inflicts Poison on all enemies ([Debuff] stacks × 500 damage per second).
+
+破守帽ディスペル=Wardbreak Hat Dispel
+迷宮内で見つかった帽子。装備す\nると敵の攻撃を弱体させる。=A hat found inside the labyrinth. Wearing it weakens enemy attacks.
+敵の物理/魔法攻撃力－10％=Enemy Physical/Magic ATK -10%
+
+崩刀ヤマツキ=Rending Blade Yamatsuki
+迷宮内で見つかった刀。\n敵の守りを断ち崩す力がある。=A katana found inside the labyrinth. Holds the power to shatter enemy defenses.
+敵の物理/魔法防御力－10％=Enemy Physical/Magic DEF -10%
+
+キラースピア=Killer Spear
+迷宮内で見つかった槍。鋭い一撃\nで敵に深い傷を負わせる。=A spear found inside the labyrinth. Inflicts deep wounds with a piercing strike.
+敵の物理/魔法被クリダメ＋10％=Enemy Physical/Magic CRIT DMG Taken +10%
+
+ハナミノカタナ=Hanamino Katana
+迷宮内で見つかった刀。致命の攻\n撃を与えたときの威力を高める。=A katana found inside the labyrinth. Amplifies the power of critical strikes.
+物理/魔法クリダメ＋10％=Physical/Magic CRIT DMG +10%
+
+クリーヴフィスト=Cleave Fist
+迷宮内で見つかった籠手。強化\nされた一撃を放つことができる。=Gauntlets found inside the labyrinth. Lets the wearer unleash empowered blows.
+通常攻撃強化＋30=Normal Attack Boost +30
+
+クリティカルアーク=Critical Arc
+迷宮内で⾒つかった⼸。装備する\nと致命の一射を与えやすくなる。=A bow found inside the labyrinth. Makes it easier to land fatal shots.
+物理/魔法クリティカル＋10％=Physical/Magic Critical +10%
+
+アブゾーブハチェット=Absorb Hatchet
+迷宮内で見つかった斧。攻撃と共\nに敵の体力を吸い取る力を宿す。=An axe found inside the labyrinth. Holds the power to drain enemy vitality with each strike.
+ＨＰ吸収＋10=HP Drain +10
+
+強化のジェム=Gem of Enhancement
+迷宮内で見つかった耳飾り。装備\n者の強化効果を高める。=An earring found inside the labyrinth. Enhances the wearer's buff effects.
+バフ強化＋30=Buff Boost +30
+
+抗鉄のプレート=Ironward Plate
+迷宮内で⾒つかった鎧。同朋の\n強靭を、自身の攻撃に変換する。=Armor found inside the labyrinth. Converts a comrade's toughness into attack power.
+物理/魔法攻撃力アップ\n（先頭キャラの物理防御力×5）=Physical/Magic ATK Up (frontmost character's Physical DEF × 5)
+
+抗魔のドレス=Magicward Dress
+迷宮内で⾒つかったドレス。装備\n者の抗魔の才を攻撃⼒に換える。=A dress found inside the labyrinth. Converts the wearer's magic resistance into attack power.
+物理/魔法攻撃力アップ\n（先頭キャラの魔法防御力×5）=Physical/Magic ATK Up (frontmost character's Magic DEF × 5)
+
+蛇紋のツルギ=Serpent-Crest Blade
+迷宮内で見つかった大剣。装備者\nの攻撃力を強化する。=A greatsword found inside the labyrinth. Strengthens the wearer's attack power.
+物理/魔法攻撃力＋20％=Physical/Magic ATK +20%
+
+防守のメイル=Bulwark Mail
+迷宮内で見つかった鎧。装備者の\n守りの力を高めることができる。=Armor found inside the labyrinth. Raises the wearer's defensive strength.
+物理/魔法防御力＋10％=Physical/Magic DEF +10%
+
+回生杖=Staff of Revival
+迷宮内で⾒つかった杖。\n癒しの⼒を高めてくれる。=A staff found inside the labyrinth. Boosts healing power.
+回復強化＋10=Recovery Boost +10
+
+豊命輪=Ring of Abundance
+迷宮内で見つかった指輪。\n装備者の生命力を強化する。=A ring found inside the labyrinth. Strengthens the wearer's vitality.
+ＨＰ＋10％=HP +10%
+
+鉄防甲=Ironward Armor
+迷宮内で見つかった鎧。\n装備者を物理攻撃から守る。=Armor found inside the labyrinth. Protects the wearer from physical attacks.
+15秒ごとに物理無効バリア展開（【守備】数×500無効）=Deploys a physical-nullifying barrier every 15s (nullifies [Defense] stacks × 500 DMG).
+
+魔封衣=Spellseal Robe
+迷宮内で見つかったローブ。\n装備者を魔法攻撃から守る。=A robe found inside the labyrinth. Protects the wearer from magic attacks.
+15秒ごとに魔法無効バリア展開（【守備】数×500無効）=Deploys a magic-nullifying barrier every 15s (nullifies [Defense] stacks × 500 DMG).
+
+再生ノ腕輪=Bracelet of Regeneration
+迷宮内で見つかった腕輪。\n装備者に再生の力を与える。=A bracelet found inside the labyrinth. Grants the wearer regenerative power.
+継続ＨＰ回復（毎秒【守備】数×500回復）=Continuous HP Recovery ([Defense] stacks × 500 HP per second)
+
+流烈の耳飾り=Rushing Stream Earrings
+迷宮内部で発見された耳飾りの形\nをした遺物。流水の激しさのよう\nに、活力加速を増幅させる。=Relic earrings found deep in the labyrinth. Amplifies vitality and haste like a surging torrent.
+ＴＰ上昇＋10=TP Gain +10
+
+星涙の輝盾=Star-Tear Radiant Shield
+迷宮内部で発見された円盾の形を\nした遺物。装備者に星の癒しを与\nえ攻撃をエネルギーに変換する。=A round shield relic found deep in the labyrinth. Bestows starlit healing and converts attacks into energy.
+ダメージを受けるたびＴＰ100回復（最大２回）=Restores 100 TP whenever taking damage (max 2 times).
+
+蒼珠の腕輪=Azure Pearl Bracelet
+迷宮内部で発⾒された腕輪の遺物\nあしらわれた蒼珠が、敵を感知し\n力を授ける。=A bracelet relic found deep in the labyrinth. Its inlaid azure pearl senses foes and bestows strength.
+バトル開始時ＴＰ200回復=Restores 200 TP at the start of battle.
+
+星明りの儀杖=Starlight Ritual Staff
+迷宮内部で発⾒された杖の遺物。\n封じられた星々の神秘が、力の消\n耗を肩代わりしてくれる。=A staff relic found deep in the labyrinth. The sealed mysteries of the stars shoulder the cost of expended power.
+ＴＰ消費軽減＋4=TP Retain +4
+
+疾風の翼靴=Gale Winged Boots
+迷宮内部で発見された、翼の生え\nた靴形の遺物。装備した者に疾風\nの力を施し、行動を速める。=Winged boot relics found deep in the labyrinth. Grants the wearer gale-force speed to act swiftly.
+重複可能の行動速度＋20％=Stackable Action Speed +20%
+
+闇至宝アノマリーラ=Dark Relic Anomalyra
+迷宮内部で発⾒された、⾸飾りの\n遺物。宝⽯の輝きで敵を虜にし、\n怪異をもたらすという。=A necklace relic found deep in the labyrinth. Its jewel's gleam captivates foes and brings uncanny misfortune.
+状態異常命中＋40=Ailment Accuracy +40
+
+邪眼杖ドゥーム=Evil-Eye Staff Doom
+迷宮内部で発見された、杖の形を\nした遺物。杖先のコアから流れる\n邪気が敵に呪いを付与する。=A staff relic found deep in the labyrinth. Miasma flowing from its core curses enemies.
+敵全体に呪い付与（毎秒【弱体】数×1000ダメージ）=Inflicts Curse on all enemies ([Debuff] stacks × 1,000 damage per second).
+
+影刃剣プラール=Shadowblade Prahl
+迷宮内部で発見された、短剣の形\nをした遺物。刃に仕込まれた毒が\n気化し、接敵と共に毒を与える。=A dagger relic found deep in the labyrinth. Vaporized venom on its blade poisons foes on contact.
+敵全体に毒付与（毎秒【弱体】数×1000ダメージ）=Inflicts Poison on all enemies ([Debuff] stacks × 1,000 damage per second).
+
+薔薇飾帽イレース=Rose-Trim Hat Erase
+迷宮内部で発見された、帽子の形\nをした遺物。絡みつく茨の様に、\n敵の攻撃力を阻害する。=A hat relic found deep in the labyrinth. Hampers enemy attack power like entangling thorns.
+敵の物理/魔法攻撃力－20％=Enemy Physical/Magic ATK -20%
+
+斬赤刃ディバイド=Crimson Edge Divide
+迷宮内部で発⾒された、⼑の遺物\n血で⾚く染まった⼑⾝で、敵の装\n甲をたやすく断ち割る。=A katana relic found deep in the labyrinth. Its blood-stained blade effortlessly cleaves enemy armor.
+敵の物理/魔法防御力－20％=Enemy Physical/Magic DEF -20%
+
+フェイタリティ=Fatality
+迷宮内部で発見された、槍の遺物\n特殊な形の穂先が、敵により深い\n傷を刻み込む。=A spear relic found deep in the labyrinth. Its uniquely shaped tip carves deeper wounds into foes.
+敵の物理/魔法被クリダメ＋20％=Enemy Physical/Magic CRIT DMG Taken +20%
+
+クレナイノタチ=Crimson Blade Kurenai
+迷宮内部で発見された、刀の形を\nした遺物。秋の紅を映す美しき刃\nは致命の攻撃をさらに強化する。=A katana relic found deep in the labyrinth. Its lovely autumn-crimson blade further amplifies critical strikes.
+物理/魔法クリダメ＋20％=Physical/Magic CRIT DMG +20%
+
+ラプチャーガントレット=Rapture Gauntlets
+迷宮内部で発⾒された籠⼿の遺\n物。装備者は研ぎ澄まされた強\n力な一撃を放つことができる。=Gauntlet relics found deep in the labyrinth. Lets the wearer unleash finely honed, powerful blows.
+通常攻撃強化＋60=Normal Attack Boost +60
+
+スカイストライク=Sky Strike
+迷宮内部で発⾒された、⼸の遺物\n装備者は烈⾵の⼒を授かり、獲物\nの急所を貫きやすくなる。=A bow relic found deep in the labyrinth. Grants the wearer gale-force power to pierce vital spots more easily.
+物理/魔法クリティカル＋20％=Physical/Magic Critical +20%
+
+インヘイルアックス=Inhale Axe
+迷宮内部で発⾒された斧の遺物。\n繰り出される⼀撃は、掠めるだけ\nで獲物の魂を吸い取る。=An axe relic found deep in the labyrinth. Each swing drains the prey's soul with a mere graze.
+ＨＰ吸収＋20=HP Drain +20
+
+進化のイヤリング=Earrings of Evolution
+迷宮内部で発見された、耳飾りの\n形をした遺物。魔石に込められた\n魔力が強化の力を増幅させる。=Relic earrings found deep in the labyrinth. Magic sealed within its gem amplifies buff effects.
+バフ強化＋60=Buff Boost +60
+
+紅反鋼のアーマー=Crimson-Steel Counter Armor
+迷宮内部で発⾒された、鎧の遺物\n紅き鋼の加護は、守備力を攻撃力\nへと変換する力を持つ。=An armor relic found deep in the labyrinth. The blessing of crimson steel converts defense into attack power.
+物理/魔法攻撃力アップ\n（先頭キャラの物理防御力×10）=Physical/Magic ATK Up (frontmost character's Physical DEF × 10)
+
+聖減術のテラドレス=Terra Dress of Holy Ward
+迷宮内部で発⾒された、ドレスの\n遺物。精霊の加護が、防魔結界か\nら力を集めてくれる。=A dress relic found deep in the labyrinth. A spirit's blessing draws power from the anti-magic barrier.
+物理/魔法攻撃力アップ\n（先頭キャラの魔法防御力×10）=Physical/Magic ATK Up (frontmost character's Magic DEF × 10)
+
+炎王のグレートソード=Flame King's Greatsword
+迷宮内部で発見された、大剣の形\nをした遺物。湧き出る炎の力が、\n攻撃の能力を大きく高める。=A greatsword relic found deep in the labyrinth. Surging flames greatly boost attack power.
+物理/魔法攻撃力＋40％=Physical/Magic ATK +40%
+
+桜堅牢のコート=Sakura Bastion Coat
+迷宮内部で発⾒された鎧の遺物。\n千年咲く桜の如く、盤石な堅牢さ\nを装備者に与える。=An armor relic found deep in the labyrinth. Grants rock-solid sturdiness like a millennium-blooming cherry tree.
+物理/魔法防御力＋20％=Physical/Magic DEF +20%
+
+創世緑杖=Genesis Verdant Staff
+迷宮内部で発⾒された杖の遺物。\n装備者に⼤樹の恵みを施し、治癒\n術の才覚を授けてくれる。=A staff relic found deep in the labyrinth. Bestows the Great Tree's blessing and grants talent for healing magic.
+回復強化＋20=Recovery Boost +20
+
+空命護珠=Sky-Life Ward Orb
+迷宮内部で発見された、指輪の形\nをした遺物。装備者を天空の護り\nで包み込み生命力を増幅させる。=A ring relic found deep in the labyrinth. Wraps the wearer in heavenly protection and amplifies vitality.
+ＨＰ＋20％=HP +20%
+
+鋼装堅鎧=Tempered Bastion Armor
+迷宮内部で発見された、鎧の形を\nした遺物。高度な技術で精錬され\nた鋼は、物理攻撃から身を護る。=An armor relic found deep in the labyrinth. Its highly refined steel shields the wearer from physical attacks.
+15秒ごとに物理無効バリア展開（【守備】数×1000無効）=Deploys a physical-nullifying barrier every 15s (nullifies [Defense] stacks × 1,000 DMG).
+
+魔護霊装=Spiritward Garb
+迷宮内部で発⾒された、ローブの\n遺物。神樹の蔦が織り込まれ、装\n備者を魔法から護る。=A robe relic found deep in the labyrinth. Woven with sacred tree vines to protect the wearer from magic.
+15秒ごとに魔法無効バリア展開（【守備】数×1000無効）=Deploys a magic-nullifying barrier every 15s (nullifies [Defense] stacks × 1,000 DMG).
+
+緑護ノ盾輪=Verdant Shield Bracelet
+迷宮内部で発⾒された、腕輪の遺\n物。溢れ出す⾃然の⼒は装備者に\n生命の息吹をもたらす。=A bracelet relic found deep in the labyrinth. Overflowing natural power breathes vitality into the wearer.
+継続ＨＰ回復（毎秒【守備】数×1000回復）=Continuous HP Recovery ([Defense] stacks × 1,000 HP per second)
+
+エレメントサージオーブ=Element Surge Orb
+迷宮中枢部に隠された黎明の秘宝\nデータ保管のため属性の⼒の断⽚\nが封じられており、内なるアスト\nラルを著しく上昇させる。=A secret treasure of Dawn hidden in the labyrinth's heart. Sealed with fragments of elemental power for data archival, it dramatically amplifies inner Astral.
+属性ボーナス＋100％=Elemental Bonus +100%
+
+瞬閃蝶の月飾り=Flash-Butterfly Moon Earrings
+迷宮の奥深くに眠っていた月を象\nる耳飾り。内部から発する魔力は\n装備者に蝶のような瞬麗さを授け\n活力加速を大きく上昇させる。=Moon-shaped earrings slumbering deep in the labyrinth. Their magic grants butterfly-like swiftness and greatly boosts vitality and haste.
+ＴＰ上昇＋15=TP Gain +15
+
+海宝華の煌盾=Sea-Jewel Radiant Shield
+迷宮の奥深くに眠る宝石を飾った\n円盾。海のような青き魔力は装備\n者に庇護を与え、迫り来る脅威す\nらエネルギーへと昇華させる。=A jewel-adorned round shield slumbering deep in the labyrinth. Its ocean-blue magic shields the wearer and turns looming threats into energy.
+ダメージを受けるたびＴＰ100回復（最大３回）=Restores 100 TP whenever taking damage (max 3 times).
+
+碧貴石の聖輪=Azure-Gem Sacred Bracelet
+迷宮の奥深くに眠る聖なる腕輪。\n失われた技術で装飾された宝石が\n装備者に加護を齎し、危機が迫る\nと膨大な力を分け与える。=A sacred bracelet slumbering deep in the labyrinth. Gems crafted with lost technology bless the wearer and lend vast power when danger draws near.
+バトル開始時ＴＰ300回復=Restores 300 TP at the start of battle.
+
+永天鏡の王笏=Eternal Sky-Mirror Scepter
+迷宮の奥深くに眠る、かつて天界\nに伝えられし杖。天にかざすと鏡\n⽟に篭められた祈りが溢れ出して\n尽きることなき力を授ける。=A staff slumbering deep in the labyrinth, once passed down in heaven. Raised skyward, prayers stored in its mirror orb overflow to grant endless power.
+ＴＰ消費軽減＋6=TP Retain +6
+
+熾天使の翔靴=Seraph's Soaring Boots
+迷宮の奥深くに眠る、天使の加護\nを宿した戦靴。装備するだけで神\n性を授かり、天使のような自在さ\nで空を翔ることができる。=Battle boots slumbering deep in the labyrinth, blessed by angels. Merely wearing them grants divinity to soar through the skies with angelic freedom.
+重複可能の行動速度＋30％=Stackable Action Speed +30%
+
+風神の護風恩寵=Wind God's Gale Blessing
+迷宮最奥部に鎮祀されし神業の遺\n物。風を司る神々の恩寵が宿され\nており、装備者は無尽蔵の活力が\n疾風の如き速さで体を駆け巡る。=A divine relic enshrined in the labyrinth's deepest sanctum. Blessed by the gods of wind, boundless vitality courses through the wearer like a raging gale.
+ＴＰ上昇＋100=TP Gain +100
+
+幻獣飾テンタシオン=Phantasm Pendant Tentacion
+迷宮の奥深くに眠る、幻獣を象る\n首飾り。この宝石の神秘に魅せら\nれた者は、一切の異変や脅威に抗\nうことができなくなってしまう。=A necklace shaped like a mythical beast, slumbering deep in the labyrinth. Those captivated by its jewel's mystery become unable to resist any ailment or threat.
+状態異常命中＋60=Ailment Accuracy +60
+
+深淵蝕杖マリディクト=Abyss-Eclipse Staff Maledict
+迷宮の奥深くに眠る、月を蝕む杖\n存在するだけで、絶えず呪力の奔\n流を溢れさせ、近づく全ての敵を\n呪いで浸食していく。=A moon-eclipsing staff slumbering deep in the labyrinth. Its mere presence unleashes torrents of hexing power, corroding every approaching foe with curses.
+敵全体に呪い付与（毎秒【弱体】数×1500ダメージ）=Inflicts Curse on all enemies ([Debuff] stacks × 1,500 damage per second).
+
+滅刻凶刃ヴェノマス=Doom-Clock Blade Venomous
+迷宮の奥深くに眠る、黒刃の刺剣\n刃に埋め込まれた宝玉が、絶え間\nなく邪毒を撒き散らし、破滅へと\n刻々と時を数える。=A black-bladed rapier slumbering deep in the labyrinth. The jewel set in its blade ceaselessly scatters vile venom, counting down the moments to ruin.
+敵全体に毒付与（毎秒【弱体】数×1500ダメージ）=Inflicts Poison on all enemies ([Debuff] stacks × 1,500 damage per second).
+
+燦然御纏アノラ・ベイラ=Radiant Veil Anora-Veila
+迷宮の奥深くに眠る、宝飾をあし\nらったベール。蔽布の下から滲み\n出るオーラが、相手の敵意を解き\nほぐし、無力化させてしまう。=A bejeweled veil slumbering deep in the labyrinth. An aura seeping beneath its fabric melts away enemies' hostility and renders them powerless.
+敵の物理/魔法攻撃力－30％=Enemy Physical/Magic ATK -30%
+
+断壁鎖刃フラグメント=Wallbreaker Chainblade Fragment
+迷宮の奥深くに眠る、⼑⾝に鎖を\n這わせた妖⼑。主の意思に逆らい\n暴れる鎖が怨敵の守りを打ち崩し\n紫黒の凶刃が悉くを断ち斬る。=A cursed katana wound in chains, slumbering deep in the labyrinth. Defying its master's will, the raging chains shatter enemy guards while the dark-violet blade cleaves all.
+敵の物理/魔法防御力－30％=Enemy Physical/Magic DEF -30%
+
+霜影虚装アビスモナーク=Frostshade Vestment Abyss Monarch
+敵の物理/魔法与ダメ－25％\n敵の物理/魔法被ダメ＋25％=Enemy Physical/Magic Damage Dealt -25%; Enemy Physical/Magic Damage Taken +25%
+
+リーサルハルバード=Lethal Halberd
+迷宮の奥深くに眠る、地神の力を\n宿した烈槍。大地の力を糧に放つ\n無比の一閃は、地に立つすべての\n敵に甚大なダメージを与える。=A fierce halberd infused with the earth god's power, slumbering deep in the labyrinth. A peerless slash fueled by the earth deals tremendous damage to every foe standing upon it.
+敵の物理/魔法被クリダメ＋30％=Enemy Physical/Magic CRIT DMG Taken +30%
+
+オオトリノカタナ=Phoenix Blade Ootori
+迷宮の奥深くに眠る、伝説に語ら\nれる極みの一振り。鳳凰の力を宿\nした真紅の刃は、焔の如き赫く激\n烈な一撃を与える。=A supreme katana told of in legend, slumbering deep in the labyrinth. Infused with the phoenix's power, its crimson edge delivers a blazing, ferocious strike.
+物理/魔法クリダメ＋30％=Physical/Magic CRIT DMG +30%
+
+アースデストラクション=Earth Destruction
+迷宮の奥深くに眠る、地核のエネ\nルギーを封じた籠手。振るう一撃\nは、世界を破壊するかの如く、通\n常攻撃を大きく強化する。=Gauntlets slumbering deep in the labyrinth, sealed with planetary-core energy. Each strike greatly empowers normal attacks as if shattering the world itself.
+通常攻撃強化＋90=Normal Attack Boost +90
+
+ジャッジメントアロー=Judgment Arrow
+迷宮の奥深くに眠る、咎⼈を裁き\nし聖⼸。この弓に選ばれし装備者\nは神⾵の加護を得て、対象に慈悲\nを与えず一瞬で急所を射貫く。=A sacred bow slumbering deep in the labyrinth that judged the wicked. Blessed by divine winds, its chosen wielder mercilessly pierces vital spots in an instant.
+物理/魔法クリティカル＋30％=Physical/Magic Critical +30%
+
+ザ・ハーヴェスト=The Harvest
+迷宮の奥深くに眠る、金色の⼤戦\n斧。刈り取った獲物の魂を糧に、\nその絢爛なる刃は燦燦と輝きを増\nしてゆく。=A golden great battleaxe slumbering deep in the labyrinth. Fed by the souls of reaped prey, its magnificent blade shines ever brighter.
+ＨＰ吸収＋30=HP Drain +30
+
+セレスティアルエイジ=Celestial Age
+迷宮最深部に残された久遠の遺物\n神代の大戦より聖騎士に脈々と受\nけ継がれ、装備者へ戦いの記憶と\nともに不滅の力を分け与える。=An eternal relic left in the labyrinth's deepest reach. Passed down among paladins since the gods' great war, it grants both memories of battle and undying strength.
+通常攻撃強化＋500\nＨＰ吸収＋50=Normal Attack Boost +500; HP Drain +50
+
+極醒のアミュレット=Amulet of Ultimate Awakening
+迷宮の奥深くに眠る、炎天の魔力\nを封じた耳飾り。潜在能力を究極\nまで呼び覚まし、強化の力を大幅\nに上昇させる。=Earrings slumbering deep in the labyrinth, sealed with blazing-sky magic. Awakens latent potential to its peak and vastly amplifies buff effects.
+バフ強化＋90=Buff Boost +90
+
+断刃拒絶のアルギュロス=Bladedefier Argyros
+迷宮の奥深くに眠る、⽩⾦の鎧。\n⽩⻯の鱗を繋ぎ合わせた外装が盟\n友の力を集結させる効果を持ち強\n力無比な一撃を可能にする。=Platinum armor slumbering deep in the labyrinth. Interlocking white-dragon scales unite the strength of allies to unleash peerless strikes.
+物理/魔法攻撃力アップ\n（先頭キャラの物理防御力×15）=Physical/Magic ATK Up (frontmost character's Physical DEF × 15)
+
+緋華栄華のグラナート=Crimson-Bloom Glory Granat
+迷宮の奥深くに眠る、栄華の象徴\nとして仕立てられたドレス。深紅\nに咲き乱れる花の加護は、装備者\nの絶魔の⼒を攻撃⼒へ変換する。=A dress tailored as a symbol of splendor, slumbering deep in the labyrinth. Blessed by blooming crimson flowers, it converts anti-magic power into attack.
+物理/魔法攻撃力アップ\n（先頭キャラの魔法防御力×15）=Physical/Magic ATK Up (frontmost character's Magic DEF × 15)
+
+覇光帝龍のグローリア=Radiant Dragon Emperor's Gloria
+迷宮の奥深くに眠る、光⿓の⼒を\n授かりし⼤剣。その⼀振りはかつ\nての栄光の羽ばたきを想起させ、\n極限の覇気を世界に放つ。=A greatsword granted the light dragon's power, slumbering deep in the labyrinth. One swing recalls ancient wings of glory, unleashing supreme fighting spirit upon the world.
+物理/魔法攻撃力＋60％=Physical/Magic ATK +60%
+
+華舞玲瓏のハルナデシコ=Blossom-Dance Harunadeshiko
+迷宮の奥深くに眠る、東の国に伝\nわりし聖鎧。玉の様に透き通る輝\nきを放つ鎧は、装備者に華の加護\nを授け、守護の力を高める。=Sacred armor passed down in the Eastern Lands, slumbering deep in the labyrinth. Radiating gem-like clarity, it bestows floral protection to heighten defense.
+物理/魔法防御力＋30％=Physical/Magic DEF +30%
+
+天戴冠のゼニスブレード=Sky-Crowned Zenith Blade
+迷宮深淵部に佇む歴戦無敗の⼤剣\n台座から剣を⼿にした者は天その\nものを冠すかの如き全能感を得て\n千軍を容易く退ける剛⼒を得る。=An undefeated greatsword resting in the labyrinth's abyss. Whoever draws it from its pedestal feels as though crowned by the heavens themselves, effortlessly turning back a thousand armies.
+バトル開始時、物理/魔法攻撃力アップフィールド展開\n（現在値＋50％）=At the start of battle, deploys a Physical/Magic ATK Up field (current value +50%).
+
+妖精霊杖・癒光=Fey Spirit Staff: Healing Light
+迷宮の奥深くに眠る、妖精の輝き\nを封じた杖。宝⽟から無限の⽣命\n⼒が溢れ出し、増幅された快癒の\n⼒であらゆる苦しみを取り除く。=A staff slumbering deep in the labyrinth, sealed with fairy radiance. Endless vitality overflows from its gem, amplifying healing magic to banish all suffering.
+回復強化＋30=Recovery Boost +30
+
+泉湧命環・豊穣=Spring-Life Ring: Abundance
+迷宮の奥深くに眠る、翠緑に彩ら\nれた指輪。装備者に、かつて豊穣\nに溢れた楽園の光景を想起させ、\n際限なき⽣命⼒を与える。=An emerald-hued ring slumbering deep in the labyrinth. Evokes visions of a bountiful paradise of old, granting boundless vitality.
+ＨＰ＋30％=HP +30%
+
+白光輝鎧・断壁=Radiant Platinum Armor: Severed Wall
+迷宮の奥深くに眠る、白金の輝き\nを放つ鎧。顕現する翅は、意思を\n持つかのよう、装備者に呼応して\n物理攻撃を断つ障壁を展開する。=Armor gleaming with platinum light, slumbering deep in the labyrinth. Manifested wings seem to move of their own will, raising a barrier that blocks physical attacks.
+15秒ごとに物理無効バリア展開（【守備】数×1500無効）=Deploys a physical-nullifying barrier every 15s (nullifies [Defense] stacks × 1,500 DMG).
+
+幽玄煌装・絶魔=Mystic Radiant Armor: Magic Ward
+迷宮の奥深くに眠る、幽庵の煌き\nを宿す鎧。顕現する翅は、意思を\n持つかのよう、装備者に呼応して\n魔法攻撃を絶つ障壁を展開する。=Armor housing an ethereal gleam, slumbering deep in the labyrinth. Manifested wings seem to move of their own will, raising a barrier that blocks magic attacks.
+15秒ごとに魔法無効バリア展開（【守備】数×1500無効）=Deploys a magic-nullifying barrier every 15s (nullifies [Defense] stacks × 1,500 DMG).
+
+輪廻ノ翡翠珠輪=Samsara Jade Bead Bracelet
+迷宮の奥深くに眠る、翠宝玉をあ\nしらった腕輪。常に滾々とマナが\n湧き出し、生命力を湛え続ける。=A bracelet adorned with green gems, slumbering deep in the labyrinth. Mana wells up ceaselessly from within, keeping vitality brimming.
+継続ＨＰ回復（毎秒【守備】数×1500回復）=Continuous HP Recovery ([Defense] stacks × 1,500 HP per second)
+
+天命授環・伊邪那=Heavenly Destiny Ring: Izana
+迷宮最下層に供奉された伝承の環\n選ばれし者がひとたび⼿にすれば\n創造神話の如く、千万無量の⽣命\n⼒を齎すと云われる。=A legendary ring enshrined on the labyrinth's lowest floor. It is said that once the chosen one claims it, boundless vitality pours forth like a creation myth.
+ＨＰ＋100％=HP +100%
+
+【美⾷殿】と共に迷宮を冒険する\nための遺物。王家の装備を精巧に\n模しており、味方の⾝体能⼒を⼤\nきく向上させてくれる。=A relic for exploring the labyrinth alongside the Gourmet Guild. Faithfully modeled after the Royal Equipment, it greatly enhances allies' physical capabilities.
+ＨＰ＋15％\n物理/魔法与ダメ＋15％=HP +15%; Physical/Magic Damage Dealt +15%
+
+アストラルブースト=Astral Boost
+【トゥインクルウィッシュ】と共\nに迷宮を冒険するための遺物。\n３人のアストラルに呼応して、属\n性の力を増幅させてくれる。=A relic for exploring the labyrinth alongside Twinkle Wish. Resonating with the three's Astral energy, it amplifies elemental power.
+属性ボーナス＋50％=Elemental Bonus +50%
+
+サレンディアエンゲージ=Sarendia Engage
+【サレンディア救護院】と共に迷\n宮を冒険するための遺物。主人が\n築いた信頼関係のおかげで、商品\nの価格を値引きしてもらえる。=A relic for exploring the labyrinth alongside Sarendia Orphanage. Thanks to the trust built by its proprietor, shop prices are discounted.
+ショップの販売価格－10％=Shop Prices -10%
+
+ナイツオブフェイス=Knights of Faith
+【王宮騎士団】と共に迷宮を冒険\nするための遺物。団長の愛⽤品を\n模し会⼼率と引き換えに、会⼼時\nの威⼒を⾼めてくれる。=A relic for exploring the labyrinth alongside NIGHTMARE. Modeled after the captain's favorite gear, it trades crit rate for heightened critical strike power.
+物理/魔法クリダメ＋50％\n物理/魔法クリティカル－25％=Physical/Magic CRIT DMG +50%; Physical/Magic Critical -25%
+
+ラビリンスオーソリティ=Labyrinth Authority
+【ラビリンス】と共に迷宮を冒険\nするための遺物。迷宮女王はその\n権能でナイトがどこに居ようとも\n即座に参戦してくれる。=A relic for exploring the labyrinth alongside Labyrinth. By Queen Labyrinth's authority, the knight joins the fight immediately no matter where he is.
+挑戦開始時にラビリスタが加入=Labyrista joins at the start of the run.
+
+イルミネイトカルミナ=Illuminate Carmina
+【カルミナ】と共に迷宮を冒険す\nるための遺物。これを振るう者の\n熱き声援は、ステージに立つ者の\n能力をより一層高めてくれる。=A relic for exploring the labyrinth alongside Carmina. The passionate cheers of whoever waves it elevate the abilities of those standing onstage.
+物理/魔法攻撃力＋15％\nバフ強化＋15=Physical/Magic ATK +15%; Buff Boost +15
+
+ブルートナハト=Blut Nacht
+【悪魔偽王国軍】と共に迷宮を冒\n険するための遺物。紅き両刃から\n禍々しく迸る魔力の前では、いか\nなる敵だろうと戦意を失う。=A relic for exploring the labyrinth alongside Diabolos. Before the ominous magic surging from its crimson twin blades, any foe loses the will to fight.
+敵のＴＰ上昇－15=Enemy TP Gain -15
+
+エリザベスガーディアン=Elizabeth Guardian
+【牧場】と共に迷宮を冒険するた\nめの遺物。被ったらたちまちその\n場で最も目立つ存在となり、すべ\nての攻撃を引きつけてしまう。=A relic for exploring the labyrinth alongside Elizabeth Park. Put it on and you immediately stand out above all others, drawing every attack to yourself.
+バトル開始時に最もＨＰが多いキャラが敵を挑発=At the start of battle, the character with the highest HP taunts all enemies.
+
+ノブレスウィスタリア=Noblesse Wisteria
+【メルクリウス財団】と共に迷宮\nを冒険するための遺物。人から決\nして多く受け取らず、生まれ持っ\nた財のみで戦いぬく高潔さの証。=A relic for exploring the labyrinth alongside Mercurius Foundation. A mark of noble pride—taking little from others and fighting solely with one's own birthright fortune.
+初期アルファルピ+3000\nアルファルピ獲得量－10%=Starting Alpha Rupies +3,000; Alpha Rupies Earned -10%
+
+兵法二海一流=Art of Two Seas, One Style
+【トワイライトキャラバン】と共\nに迷宮を冒険するための遺物。二\n本の刀が見せる煌めきは、悪党ど\nもの気炎を容易く挫く。=A relic for exploring the labyrinth alongside Twilight Caravan. The gleam of two blades effortlessly crushes the bravado of villains.
+デバフ強化＋20=Debuff Boost +20
+
+絆のリボン=Ribbon of Bonds
+【リトルリリカル】と共に迷宮を\n冒険するための遺物。中に宿って\nいる強い絆が、どこにいても３人\nをふたたび繋いでくれる。=A relic for exploring the labyrinth alongside Little Lyrical. The strong bond sealed within reunites the three no matter where they are.
+挑戦開始時にミソギ＆ミミ＆キョウカが加入=Misogi&Mimi&Kyouka joins at the start of the run.
+
+琉球犬甲唄=Ryukyu Guard Verse
+【自警団】と共に迷宮を冒険する\nための遺物。護りの奥義が記され\nており、読み込めば攻撃から身を\n守る技術を得ることができる。=A relic for exploring the labyrinth alongside the Caon. Inscribed with secret techniques of protection, reading it grants the art of defending against attacks.
+バトル開始時に先頭キャラに物理/魔法防御力+50%=At the start of battle, grants Physical/Magic DEF +50% to the frontmost character.
+
+フォレストハーモニー=Forest Harmony
+【フォレスティエ】と共に迷宮を\n冒険するための遺物。森の息吹を\n内に秘め、所持しているだけで味\n方に調和の力を授ける。=A relic for exploring the labyrinth alongside Forestier. Holding the breath of the forest within, merely possessing it grants allies the power of harmony.
+バトル開始時に調和状態=Grants Harmony state at the start of battle.
+
+チャームファタール=Charm Fatale
+【ルーセント学院】と共に迷宮を\n冒険するための遺物。誘惑した相\n手の生気を少しずつ削ぎ、気付か\nぬ間に甘い終焉を迎えさせる。=A relic for exploring the labyrinth alongside Lucent Academy. Gradually saps the life of charmed foes, leading them to a sweet end before they even realize it.
+1秒ごとに誘惑状態の敵に最大ＨＰの5％の魔法割合ダメージ（最大50万ダメージ）=Every second, deals Magic % Damage equal to 5% of Max HP to Charmed enemies (max 500,000 damage).
+
+プリンセスエンチャント=Princess Enchant
+【美⾷殿】と共に迷宮を冒険する\nための遺物。冒険の道中で絆を結\nべば結ぶほどに、味⽅の攻撃⼒を\n⾼めてくれる。=A relic for exploring the labyrinth alongside the Gourmet Guild. The more bonds you forge along the journey, the more it raises allies' attack power.
+物理/魔法攻撃力アップ（加入キャラ数×4％、最大100％）=Physical/Magic ATK Up (recruited characters × 4%, max 100%)
+
+トゥインクルブレス=Twinkle Breath
+【トゥインクルウィッシュ】と共\nに迷宮を冒険するための遺物。ギ\nルドマスターの諦めない心が、味\n方を一度だけ敗北から守る。=A relic for exploring the labyrinth alongside Twinkle Wish. The guild master's unyielding heart shields allies from defeat just once.
+ボスバトルを除いて一度だけバトル敗北を免除=Negates defeat in battle once (excluding Boss Battles).
+
+サレンディアノーブル=Sarendia Noble
+【サレンディア救護院】と共に迷\n宮を冒険するための遺物。主人の\n気品を漂わせる剣は、築いた富を\n⼒に変転させる効果を持つ。=A relic for exploring the labyrinth alongside Sarendia Orphanage. This sword radiating its proprietor's grace turns accumulated wealth into strength.
+通常攻撃強化アップ（アルファルピ所持数×0.01、最大100）=Normal Attack Boost Up (held Alpha Rupies × 0.01, max 100)
+
+レジーナガーラ=Regina Gala
+【王宮騎士団】と共に迷宮を冒険\nするための遺物。副団長の催す闘\n争の宴は、敵味⽅が受けるダメー\nジをみな悉く増加させる。=A relic for exploring the labyrinth alongside NIGHTMARE. The vice-captain's banquet of strife increases damage taken by both allies and enemies alike.
+敵の物理/魔法被ダメ＋25％\n味方の物理/魔法被ダメ＋25％=Enemy Physical/Magic Damage Taken +25%; Ally Physical/Magic Damage Taken +25%
+
+マスターオブラビリンス=Master of Labyrinth
+【ラビリンス】と共に迷宮を冒険\nするための遺物。マスターの⼒を\n冠した剣は、開発者権限の⼀部を\n解放し、遺物を即座に獲得する。=A relic for exploring the labyrinth alongside Labyrinth. Crowned with the Master's power, this sword unlocks partial developer privileges to immediately obtain a relic.
+挑戦開始時にランダムな★1の迷宮遺物を１個獲得=Obtain 1 random ★1 Labyrinth Relic at the start of the run.
+
+ヴォイスフォーユー=Voice For You
+【カルミナ】と共に迷宮を冒険す\nるための遺物。ハンドマイクを通\nじて拡がっていく歌声は、味方の\n疲労をふき飛ばす。=A relic for exploring the labyrinth alongside Carmina. The singing voice carried through this handheld mic blows away allies' fatigue.
+30秒ごとに物理/魔法攻撃力ダウン解除=Removes Physical/Magic ATK Down every 30s.
+
+ディアボロスフィアー=Diabolos Fear
+【悪魔偽王国軍】と共に迷宮を冒\n険するための遺物。重く振りかざ\nす一撃は、斬り裂いた獲物の生気\nを我が物とする。=A relic for exploring the labyrinth alongside Diabolos. Its heavy, sweeping blow steals the life force of the prey it cleaves.
+15秒ごとにＴＰ固定量100回復\n敵のＴＰ100ダウン=Every 15s, restores 100 fixed TP and lowers enemies' TP by 100.
+
+ドングリースピリット=Acorn Spirit
+【牧場】と共に迷宮を冒険するた\nめの遺物。持ち主のやる気を呼び\n起こし、ぐうたらさを１回だけ無\n効化できる。あくまで１回だけ。=A relic for exploring the labyrinth alongside Elizabeth Park. Awakens the bearer's motivation to nullify incapacitation just once. Strictly once.
+行動不能無効１回=Nullifies Incapacitation once.
+
+リヴァイアサンコール=Leviathan Call
+【メルクリウス財団】と共に迷宮\nを冒険するための遺物。富を積め\nば積むほど精神を集中させ、必殺\nの一突きを敵に見舞う。=A relic for exploring the labyrinth alongside Mercurius Foundation. The more wealth you amass, the sharper your focus becomes for a lethal thrust.
+物理/魔法クリダメアップ（アルファルピ所持数×0.01%、最大100%）=Physical/Magic CRIT DMG Up (held Alpha Rupies × 0.01%, max 100%)
+
+バインディングローズ=Binding Rose
+【トワイライトキャラバン】と共\nに迷宮を冒険するための遺物。さ\nまざまな者たちの個性を学習し、\n敵を苦しめる術に転化する。=A relic for exploring the labyrinth alongside Twilight Caravan. Learns the quirks of many people and turns them into ways to torment foes.
+敵への継続ダメージアップ（加入キャラ数×10％、最大50万ダメージ）=Continuous Damage to Enemies Up (recruited characters × 10%, max 500,000 damage)
+
+トリックランナー=Trick Runner
+【リトルリリカル】と共に迷宮を\n冒険するための遺物。履くと元気\nが溢れ出し、走り回ってより多く\nの仲間を勧誘できる。=A relic for exploring the labyrinth alongside Little Lyrical. Putting them on fills you with energy to dash around and recruit even more allies.
+コネクトサインマスの抽選回数+1（1回）=Connect Sign Space draws +1 (1 time).
+
+姫さま親衛隊勧誘係=Princess Guard Recruiter
+【自警団】と共に迷宮を冒険する\nための遺物。姫さま親衛隊の精鋭\n隊員たちで、仲間をより増やすた\nめに日夜勤しんでいる。=A relic for exploring the labyrinth alongside the Caon. Elite members of the Princess's royal guard working day and night to recruit more allies.
+バトル勝利後時の仲間キャラ加入数+1（3回）=Allies recruited after winning a battle +1 (3 times).
+
+フォーチュンミーティア=Fortune Meteor
+【フォレスティエ】と共に迷宮を\n冒険するための遺物。きらりと輝\nく流れ星が、多くのアイテムを手\nに入れる幸運を呼び寄せる。=A relic for exploring the labyrinth alongside Forestier. A gleaming shooting star that summons the luck to obtain lots of items.
+迷宮遺物マスの抽選回数+1（1回）=Labyrinth Relic Space draws +1 (1 time).
+
+ベルベットルージュ=Velvet Rouge
+【ルーセント学院】と共に迷宮を\n冒険するための遺物。悪魔的なほ\nどに真紅の艶めきは、見た者の目\nを釘付けにし、二度と逃さない。=A relic for exploring the labyrinth alongside Lucent Academy. Its devilishly crimson luster rivets the viewer's gaze and never lets go.
+敵の誘惑時間+50％=Enemy Charm Duration +50%
+
+// --- labyrinth_relic_mark_effect ---
+【加速】15以上：\n9秒ごとにＴＰ1000回復=[Haste] 15+: Restores 1,000 TP every 9 seconds.
+
+【加速】4以上：\nＴＰ上昇＋30\n重複可能の行動速度＋100％=[Haste] 4+: TP Gain +30. Stackable Action Speed +100%.
+
+【加速】9以上：\nユニオンバースト発動時に【烈風】＋１（最大99）\n20秒ごとに物理/魔法与ダメアップフィールド展開\n（【烈風】数×1％）=[Haste] 9+: +1 [Gale] upon using Union Burst (max 99). Every 20s, deploys a field boosting Physical/Magic Damage dealt ([Gale] stacks × 1%).
+
+【弱体】15以上：\n弱体効果数に応じて敵の被ダメアップ（対象の弱体効果数\n×50％、最大＋500％）\nさらに敵への継続ダメージ＋1000％（最大50万ダメージ）=[Debuff] 15+: Boosts damage taken by enemies based on their debuff count (debuffs × 50%, max +500%). Also boosts continuous damage to enemies by +1,000% (max 500,000 damage).
+
+【弱体】4以上：\n敵全体に黒炎付与（毎秒1万ダメージ、毎回5％ずつダメージ上昇）=[Debuff] 4+: Inflicts Black Flame on all enemies (10,000 damage per second, increasing by 5% each tick).
+
+【弱体】9以上：\n敵への継続ダメージ＋1000％（最大50万ダメージ）=[Debuff] 9+: Boosts continuous damage to enemies by +1,000% (max 500,000 damage).
+
+【会心】15以上：\n攻撃時追加ダメージ（【会心】数×2％）=[Crit] 15+: Bonus damage on attack ([Crit] stacks × 2%).
+
+【会心】4以上：\n物理/魔法クリダメアップ（【会心】数×10％）\n物理/魔法クリティカルアップ（【会心】数×400）=[Crit] 4+: Physical/Magic CRIT DMG Up ([Crit] stacks × 10%). Physical/Magic Critical Up ([Crit] stacks × 400).
+
+【会心】9以上：\n敵全体に物理/魔法被クリダメアップ（【会心】数×5％）\nダメージブースト（【会心】数×2％）=[Crit] 9+: Inflicts Physical/Magic CRIT DMG Taken Up on all enemies ([Crit] stacks × 5%). Damage Boost ([Crit] stacks × 2%).
+
+【強化】15以上：\nさらにバトル開始60秒後、物理/魔法攻撃力アップフィールド展開（現在値＋70％）\nさらに敵へのダメージ減衰量緩和=[Buff] 15+: Also deploys a Physical/Magic ATK Up field 60s after battle starts (current value +70%). Further eases damage attenuation against enemies.
+
+【強化】4以上：\nバトル開始20秒後、物理/魔法攻撃力アップフィールド展開（現在値＋30％）\n敵へのダメージ減衰量緩和=[Buff] 4+: Deploys a Physical/Magic ATK Up field 20s after battle starts (current value +30%). Eases damage attenuation against enemies.
+
+【強化】9以上：\nさらにバトル開始40秒後、物理/魔法攻撃力アップフィールド展開（現在値＋50％）\nさらに敵へのダメージ減衰量緩和=[Buff] 9+: Also deploys a Physical/Magic ATK Up field 40s after battle starts (current value +50%). Further eases damage attenuation against enemies.
+
+【守備】15以上：\n残りＨＰ割合に応じたダメージブースト（最大60％）\nＨＰが0になった場合、戦闘不能になる前にＨＰを100％回復（1回）=[Defense] 15+: Damage Boost based on remaining HP ratio (max 60%). When HP hits 0, restores 100% HP before being knocked out (1 time).
+
+【守備】4以上：\n全ダメージ33％カット=[Defense] 4+: 33% All Damage Cut.
+
+【守備】9以上：\nＨＰ回復量ダウン耐性付与\n味方からバフを受けるか、敵から攻撃を受けるたびに【闘志】＋１（最大50）\n【闘志】の数に応じて与ダメアップ（【闘志】数×3％）=[Defense] 9+: Grants resistance to HP Recovery Down. Gains +1 [Fighting Spirit] whenever buffed by an ally or hit by an enemy (max 50). Boosts damage dealt based on [Fighting Spirit] stacks (stacks × 3%).
+
+// --- labyrinth_summon_unit ---
+全対象のセレクトサイン=All-Target Select Sign
+全対象のキャラから1人選んで仲間にできる。=Allows you to choose 1 character from all eligible characters to recruit.
+
+プリンセスフェスのセレクトサイン=Princess Gala Select Sign
+プリンセスフェスのキャラから1人選んで仲間にできる。=Allows you to choose 1 Princess Gala character to recruit.
+
+アタッカーロールのセレクトサイン=Attacker Select Sign
+アタッカーロールのキャラから1人選んで仲間にできる。=Allows you to choose 1 Attacker-role character to recruit.
+
+ブレイカーロールのセレクトサイン=Breaker Select Sign
+ブレイカーロールのキャラから1人選んで仲間にできる。=Allows you to choose 1 Breaker-role character to recruit.
+
+バッファーロールのセレクトサイン=Buffer Select Sign
+バッファーロールのキャラから1人選んで仲間にできる。=Allows you to choose 1 Buffer-role character to recruit.
+
+デバッファーロールのセレクトサイン=Debuffer Select Sign
+デバッファーロールのキャラから1人選んで仲間にできる。=Allows you to choose 1 Debuffer-role character to recruit.
+
+ブースターロールのセレクトサイン=Booster Select Sign
+ブースターロールのキャラから1人選んで仲間にできる。=Allows you to choose 1 Booster-role character to recruit.
+
+ヒーラーロールのセレクトサイン=Healer Select Sign
+ヒーラーロールのキャラから1人選んで仲間にできる。=Allows you to choose 1 Healer-role character to recruit.
+
+タンクロールのセレクトサイン=Tank Select Sign
+タンクロールのキャラから1人選んで仲間にできる。=Allows you to choose 1 Tank-role character to recruit.
+
+ジャマーロールのセレクトサイン=Jammer Select Sign
+ジャマーロールのキャラから1人選んで仲間にできる。=Allows you to choose 1 Jammer-role character to recruit.
+
+【美食殿】のセレクトサイン=[Gourmet Guild] Select Sign
+【美食殿】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Gourmet Guild characters to recruit.
+
+【トゥインクルウィッシュ】のセレクトサイン=[Twinkle Wish] Select Sign
+【トゥインクルウィッシュ】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Twinkle Wish characters to recruit.
+
+【ラビリンス】のセレクトサイン=[Labyrinth] Select Sign
+【ラビリンス】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Labyrinth characters to recruit.
+
+【カルミナ】のセレクトサイン=[Carmina] Select Sign
+【カルミナ】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Carmina characters to recruit.
+
+【リトルリリカル】のセレクトサイン=[Little Lyrical] Select Sign
+【リトルリリカル】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Little Lyrical characters to recruit.
+
+【フォレスティエ】のセレクトサイン=[Forestier] Select Sign
+【フォレスティエ】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Forestier characters to recruit.
+
+【悪魔偽王国軍（ディアボロス）】のセレクトサイン=[Diabolos] Select Sign
+【悪魔偽王国軍（ディアボロス）】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Diabolos characters to recruit.
+
+【王宮騎士団（NIGHTMARE）】のセレクトサイン=[Nightmare] Select Sign
+【王宮騎士団（NIGHTMARE）】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Nightmare characters to recruit.
+
+【サレンディア救護院】のセレクトサイン=[Sarendia Orphanage] Select Sign
+【サレンディア救護院】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Sarendia Orphanage characters to recruit.
+
+【自警団（カォン）】のセレクトサイン=[Caon] Select Sign
+【自警団（カォン）】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Caon characters to recruit.
+
+【牧場（エリザベスパーク）】のセレクトサイン=[Elizabeth Park] Select Sign
+【牧場（エリザベスパーク）】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Elizabeth Park characters to recruit.
+
+【メルクリウス財団】のセレクトサイン=[Mercurius Foundation] Select Sign
+【メルクリウス財団】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Mercurius Foundation characters to recruit.
+
+【トワイライトキャラバン】のセレクトサイン=[Twilight Caravan] Select Sign
+【トワイライトキャラバン】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Twilight Caravan characters to recruit.
+
+【ルーセント学院】のセレクトサイン=[Lucent Academy] Select Sign
+【ルーセント学院】のキャラから3人選んで仲間にできる。=Allows you to choose 3 Lucent Academy characters to recruit.
+
+バトル報酬ランダムサイン=Battle Reward Random Sign
+
+全対象のランダムサイン=All-Target Random Sign
+全対象のキャラからランダムに1人仲間にできる。=Randomly recruits 1 character from all eligible characters.
+
+プリンセスフェスのランダムサイン=Princess Gala Random Sign
+プリンセスフェスのキャラからランダムに1人仲間にできる。=Randomly recruits 1 Princess Gala character.
+
+アタッカーロールのランダムサイン=Attacker Random Sign
+アタッカーロールのキャラからランダムに1人仲間にできる。=Randomly recruits 1 Attacker-role character.
+
+ブレイカーロールのランダムサイン=Breaker Random Sign
+ブレイカーロールのキャラからランダムに1人仲間にできる。=Randomly recruits 1 Breaker-role character.
+
+バッファーロールのランダムサイン=Buffer Random Sign
+バッファーロールのキャラからランダムに1人仲間にできる。=Randomly recruits 1 Buffer-role character.
+
+デバッファーロールのランダムサイン=Debuffer Random Sign
+デバッファーロールのキャラからランダムに1人仲間にできる。=Randomly recruits 1 Debuffer-role character.
+
+ブースターロールのランダムサイン=Booster Random Sign
+ブースターロールのキャラからランダムに1人仲間にできる。=Randomly recruits 1 Booster-role character.
+
+ヒーラーロールのランダムサイン=Healer Random Sign
+ヒーラーロールのキャラからランダムに1人仲間にできる。=Randomly recruits 1 Healer-role character.
+
+タンクロールのランダムサイン=Tank Random Sign
+タンクロールのキャラからランダムに1人仲間にできる。=Randomly recruits 1 Tank-role character.
+
+ジャマーロールのランダムサイン=Jammer Random Sign
+ジャマーロールのキャラからランダムに1人仲間にできる。=Randomly recruits 1 Jammer-role character.
+
+ラビリスタサイン=Labyrista Sign
+ラビリスタを仲間にできる。=Recruits Labyrista.
+
+ジュンサイン=Jun Sign
+ジュンを仲間にできる。=Recruits Jun.
+
+ミソギ＆ミミ＆キョウカサイン=Misogi & Mimi & Kyouka Sign
+ミソギ＆ミミ＆キョウカを仲間にできる。=Recruits Misogi&Mimi&Kyouka.
+
+火属性のランダムサイン=Fire-Element Random Sign
+火属性のキャラからランダムに1人仲間にできる。=Randomly recruits 1 Fire-element character.
+
+水属性のランダムサイン=Water-Element Random Sign
+水属性のキャラからランダムに1人仲間にできる。=Randomly recruits 1 Water-element character.
+
+風属性のランダムサイン=Wind-Element Random Sign
+風属性のキャラからランダムに1人仲間にできる。=Randomly recruits 1 Wind-element character.
+
+光属性のランダムサイン=Light-Element Random Sign
+光属性のキャラからランダムに1人仲間にできる。=Randomly recruits 1 Light-element character.
+
+闇属性のランダムサイン=Dark-Element Random Sign
+闇属性のキャラからランダムに1人仲間にできる。=Randomly recruits 1 Dark-element character.
+
+// --- labyrinth_mission ---
+難易度1以上で1回クリアしよう=Clear 1 time on Difficulty 1 or higher.
+
+難易度2以上で1回クリアしよう=Clear 1 time on Difficulty 2 or higher.
+
+難易度3以上で1回クリアしよう=Clear 1 time on Difficulty 3 or higher.
+
+難易度4以上で1回クリアしよう=Clear 1 time on Difficulty 4 or higher.
+
+難易度5以上で1回クリアしよう=Clear 1 time on Difficulty 5 or higher.
+
+迷宮遺物を累計10個集めよう=Collect a total of 10 Labyrinth Relics.
+
+迷宮遺物を累計50個集めよう=Collect a total of 50 Labyrinth Relics.
+
+迷宮遺物を累計100個集めよう=Collect a total of 100 Labyrinth Relics.
+
+キャラを累計で10人勧誘しよう=Recruit a total of 10 characters.
+
+キャラを累計で50人勧誘しよう=Recruit a total of 50 characters.
+
+キャラを累計で100人勧誘しよう=Recruit a total of 100 characters.
+
+キャラを累計で150人勧誘しよう=Recruit a total of 150 characters.
+
+アルファ強化でノードを1個解放しよう=Unlock 1 node in Alpha Enhancement.
+
+アルファ強化でノードを5個解放しよう=Unlock 5 nodes in Alpha Enhancement.
+
+アルファ強化でノードを10個解放しよう=Unlock 10 nodes in Alpha Enhancement.
+
+アルファ強化でノードを15個解放しよう=Unlock 15 nodes in Alpha Enhancement.
+
+アルファ強化でノードを20個解放しよう=Unlock 20 nodes in Alpha Enhancement.
+
+アルファ強化でノードを25個解放しよう=Unlock 25 nodes in Alpha Enhancement.
+
+アルファ強化でノードを30個解放しよう=Unlock 30 nodes in Alpha Enhancement.
+
+アルファ強化でノードを40個解放しよう=Unlock 40 nodes in Alpha Enhancement.
+
+難易度2以上で3回クリアしよう（スキップを除く）=Clear 3 times on Difficulty 2 or higher (excluding skips).
+
+難易度2以上で5回クリアしよう（スキップを除く）=Clear 5 times on Difficulty 2 or higher (excluding skips).
+
+難易度2以上で10回クリアしよう（スキップを除く）=Clear 10 times on Difficulty 2 or higher (excluding skips).
+
+難易度2以上で12回クリアしよう（スキップを除く）=Clear 12 times on Difficulty 2 or higher (excluding skips).
+
+難易度2以上で14回クリアしよう（スキップを除く）=Clear 14 times on Difficulty 2 or higher (excluding skips).
+
+難易度2以上で16回クリアしよう（スキップを除く）=Clear 16 times on Difficulty 2 or higher (excluding skips).
+
+難易度2以上で18回クリアしよう（スキップを除く）=Clear 18 times on Difficulty 2 or higher (excluding skips).
+
+難易度2以上で20回クリアしよう（スキップを除く）=Clear 20 times on Difficulty 2 or higher (excluding skips).
+
+キャラを20人以上勧誘した状態でクリアしよう=Clear while having recruited 20 or more characters.
+
+キャラを25人以上勧誘した状態でクリアしよう=Clear while having recruited 25 or more characters.
+
+キャラを30人以上勧誘した状態でクリアしよう=Clear while having recruited 30 or more characters.
+
+迷宮遺物を15個以上所持した状態でクリアしよう=Clear while holding 15 or more Labyrinth Relics.
+
+迷宮遺物を20個以上所持した状態でクリアしよう=Clear while holding 20 or more Labyrinth Relics.
+
+迷宮遺物を25個以上所持した状態でクリアしよう=Clear while holding 25 or more Labyrinth Relics.
+
+【美食殿】難易度3以上で1回クリアしよう=[Gourmet Guild] Clear Difficulty 3 or higher 1 time
+
+【美食殿】難易度4以上で1回クリアしよう=[Gourmet Guild] Clear Difficulty 4 or higher 1 time
+
+【美食殿】難易度5以上で1回クリアしよう=[Gourmet Guild] Clear Difficulty 5 or higher 1 time
+
+【トゥインクルウィッシュ】難易度3以上で1回クリアしよう=[Twinkle Wish] Clear Difficulty 3 or higher 1 time
+
+【トゥインクルウィッシュ】難易度4以上で1回クリアしよう=[Twinkle Wish] Clear Difficulty 4 or higher 1 time
+
+【トゥインクルウィッシュ】難易度5以上で1回クリアしよう=[Twinkle Wish] Clear Difficulty 5 or higher 1 time
+
+【サレンディア救護院】難易度3以上で1回クリアしよう=[Sarendia Orphanage] Clear Difficulty 3 or higher 1 time
+
+【サレンディア救護院】難易度4以上で1回クリアしよう=[Sarendia Orphanage] Clear Difficulty 4 or higher 1 time
+
+【サレンディア救護院】難易度5以上で1回クリアしよう=[Sarendia Orphanage] Clear Difficulty 5 or higher 1 time
+
+【王宮騎士団（NIGHTMARE）】難易度3以上で1回クリアしよう=[Nightmare] Clear Difficulty 3 or higher 1 time
+
+【王宮騎士団（NIGHTMARE）】難易度4以上で1回クリアしよう=[Nightmare] Clear Difficulty 4 or higher 1 time
+
+【王宮騎士団（NIGHTMARE）】難易度5以上で1回クリアしよう=[Nightmare] Clear Difficulty 5 or higher 1 time
+
+【ラビリンス】難易度3以上で1回クリアしよう=[Labyrinth] Clear Difficulty 3 or higher 1 time
+
+【ラビリンス】難易度4以上で1回クリアしよう=[Labyrinth] Clear Difficulty 4 or higher 1 time
+
+【ラビリンス】難易度5以上で1回クリアしよう=[Labyrinth] Clear Difficulty 5 or higher 1 time
+
+【カルミナ】難易度3以上で1回クリアしよう=[Carmina] Clear Difficulty 3 or higher 1 time
+
+【カルミナ】難易度4以上で1回クリアしよう=[Carmina] Clear Difficulty 4 or higher 1 time
+
+【カルミナ】難易度5以上で1回クリアしよう=[Carmina] Clear Difficulty 5 or higher 1 time
+
+【悪魔偽王国軍（ディアボロス）】難易度3以上で1回クリアしよう=[Diabolos] Clear Difficulty 3 or higher 1 time
+
+【悪魔偽王国軍（ディアボロス）】難易度4以上で1回クリアしよう=[Diabolos] Clear Difficulty 4 or higher 1 time
+
+【悪魔偽王国軍（ディアボロス）】難易度5以上で1回クリアしよう=[Diabolos] Clear Difficulty 5 or higher 1 time
+
+【牧場（エリザベスパーク）】難易度3以上で1回クリアしよう=[Elizabeth Park] Clear Difficulty 3 or higher 1 time
+
+【牧場（エリザベスパーク）】難易度4以上で1回クリアしよう=[Elizabeth Park] Clear Difficulty 4 or higher 1 time
+
+【牧場（エリザベスパーク）】難易度5以上で1回クリアしよう=[Elizabeth Park] Clear Difficulty 5 or higher 1 time
+
+【メルクリウス財団】難易度3以上で1回クリアしよう=[Mercurius Foundation] Clear Difficulty 3 or higher 1 time
+
+【メルクリウス財団】難易度4以上で1回クリアしよう=[Mercurius Foundation] Clear Difficulty 4 or higher 1 time
+
+【メルクリウス財団】難易度5以上で1回クリアしよう=[Mercurius Foundation] Clear Difficulty 5 or higher 1 time
+
+【トワイライトキャラバン】難易度3以上で1回クリアしよう=[Twilight Caravan] Clear Difficulty 3 or higher 1 time
+
+【トワイライトキャラバン】難易度4以上で1回クリアしよう=[Twilight Caravan] Clear Difficulty 4 or higher 1 time
+
+【トワイライトキャラバン】難易度5以上で1回クリアしよう=[Twilight Caravan] Clear Difficulty 5 or higher 1 time
+
+難易度6以上で1回クリアしよう=Clear 1 time on Difficulty 6 or higher.
+
+難易度7以上で1回クリアしよう=Clear 1 time on Difficulty 7 or higher.
+
+難易度8以上で1回クリアしよう=Clear 1 time on Difficulty 8 or higher.
+
+難易度9以上で1回クリアしよう=Clear 1 time on Difficulty 9 or higher.
+
+難易度10で1回クリアしよう=Clear 1 time on Difficulty 10.
+
+アルファ強化でノードを45個解放しよう=Unlock 45 nodes in Alpha Enhancement.
+
+アルファ強化でノードを50個解放しよう=Unlock 50 nodes in Alpha Enhancement.
+
+アルファ強化でノードを55個解放しよう=Unlock 55 nodes in Alpha Enhancement.
+
+アルファ強化でノードを60個解放しよう=Unlock 60 nodes in Alpha Enhancement.
+
+【美食殿】難易度6以上で1回クリアしよう=[Gourmet Guild] Clear Difficulty 6 or higher 1 time
+
+【美食殿】難易度7以上で1回クリアしよう=[Gourmet Guild] Clear Difficulty 7 or higher 1 time
+
+【美食殿】難易度8以上で1回クリアしよう=[Gourmet Guild] Clear Difficulty 8 or higher 1 time
+
+【美食殿】難易度9以上で1回クリアしよう=[Gourmet Guild] Clear Difficulty 9 or higher 1 time
+
+【美食殿】難易度10で1回クリアしよう=[Gourmet Guild] Clear Difficulty 10 1 time
+
+【トゥインクルウィッシュ】難易度6以上で1回クリアしよう=[Twinkle Wish] Clear Difficulty 6 or higher 1 time
+
+【トゥインクルウィッシュ】難易度7以上で1回クリアしよう=[Twinkle Wish] Clear Difficulty 7 or higher 1 time
+
+【トゥインクルウィッシュ】難易度8以上で1回クリアしよう=[Twinkle Wish] Clear Difficulty 8 or higher 1 time
+
+【トゥインクルウィッシュ】難易度9以上で1回クリアしよう=[Twinkle Wish] Clear Difficulty 9 or higher 1 time
+
+【トゥインクルウィッシュ】難易度10で1回クリアしよう=[Twinkle Wish] Clear Difficulty 10 1 time
+
+【サレンディア救護院】難易度6以上で1回クリアしよう=[Sarendia Orphanage] Clear Difficulty 6 or higher 1 time
+
+【サレンディア救護院】難易度7以上で1回クリアしよう=[Sarendia Orphanage] Clear Difficulty 7 or higher 1 time
+
+【サレンディア救護院】難易度8以上で1回クリアしよう=[Sarendia Orphanage] Clear Difficulty 8 or higher 1 time
+
+【サレンディア救護院】難易度9以上で1回クリアしよう=[Sarendia Orphanage] Clear Difficulty 9 or higher 1 time
+
+【サレンディア救護院】難易度10で1回クリアしよう=[Sarendia Orphanage] Clear Difficulty 10 1 time
+
+【王宮騎士団（NIGHTMARE）】難易度6以上で1回クリアしよう=[Nightmare] Clear Difficulty 6 or higher 1 time
+
+【王宮騎士団（NIGHTMARE）】難易度7以上で1回クリアしよう=[Nightmare] Clear Difficulty 7 or higher 1 time
+
+【王宮騎士団（NIGHTMARE）】難易度8以上で1回クリアしよう=[Nightmare] Clear Difficulty 8 or higher 1 time
+
+【王宮騎士団（NIGHTMARE）】難易度9以上で1回クリアしよう=[Nightmare] Clear Difficulty 9 or higher 1 time
+
+【王宮騎士団（NIGHTMARE）】難易度10で1回クリアしよう=[Nightmare] Clear Difficulty 10 1 time
+
+【ラビリンス】難易度6以上で1回クリアしよう=[Labyrinth] Clear Difficulty 6 or higher 1 time
+
+【ラビリンス】難易度7以上で1回クリアしよう=[Labyrinth] Clear Difficulty 7 or higher 1 time
+
+【ラビリンス】難易度8以上で1回クリアしよう=[Labyrinth] Clear Difficulty 8 or higher 1 time
+
+【ラビリンス】難易度9以上で1回クリアしよう=[Labyrinth] Clear Difficulty 9 or higher 1 time
+
+【ラビリンス】難易度10で1回クリアしよう=[Labyrinth] Clear Difficulty 10 1 time
+
+【カルミナ】難易度6以上で1回クリアしよう=[Carmina] Clear Difficulty 6 or higher 1 time
+
+【カルミナ】難易度7以上で1回クリアしよう=[Carmina] Clear Difficulty 7 or higher 1 time
+
+【カルミナ】難易度8以上で1回クリアしよう=[Carmina] Clear Difficulty 8 or higher 1 time
+
+【カルミナ】難易度9以上で1回クリアしよう=[Carmina] Clear Difficulty 9 or higher 1 time
+
+【カルミナ】難易度10で1回クリアしよう=[Carmina] Clear Difficulty 10 1 time
+
+【悪魔偽王国軍（ディアボロス）】難易度6以上で1回クリアしよう=[Diabolos] Clear Difficulty 6 or higher 1 time
+
+【悪魔偽王国軍（ディアボロス）】難易度7以上で1回クリアしよう=[Diabolos] Clear Difficulty 7 or higher 1 time
+
+【悪魔偽王国軍（ディアボロス）】難易度8以上で1回クリアしよう=[Diabolos] Clear Difficulty 8 or higher 1 time
+
+【悪魔偽王国軍（ディアボロス）】難易度9以上で1回クリアしよう=[Diabolos] Clear Difficulty 9 or higher 1 time
+
+【悪魔偽王国軍（ディアボロス）】難易度10で1回クリアしよう=[Diabolos] Clear Difficulty 10 1 time
+
+【牧場（エリザベスパーク）】難易度6以上で1回クリアしよう=[Elizabeth Park] Clear Difficulty 6 or higher 1 time
+
+【牧場（エリザベスパーク）】難易度7以上で1回クリアしよう=[Elizabeth Park] Clear Difficulty 7 or higher 1 time
+
+【牧場（エリザベスパーク）】難易度8以上で1回クリアしよう=[Elizabeth Park] Clear Difficulty 8 or higher 1 time
+
+【牧場（エリザベスパーク）】難易度9以上で1回クリアしよう=[Elizabeth Park] Clear Difficulty 9 or higher 1 time
+
+【牧場（エリザベスパーク）】難易度10で1回クリアしよう=[Elizabeth Park] Clear Difficulty 10 1 time
+
+【メルクリウス財団】難易度6以上で1回クリアしよう=[Mercurius Foundation] Clear Difficulty 6 or higher 1 time
+
+【メルクリウス財団】難易度7以上で1回クリアしよう=[Mercurius Foundation] Clear Difficulty 7 or higher 1 time
+
+【メルクリウス財団】難易度8以上で1回クリアしよう=[Mercurius Foundation] Clear Difficulty 8 or higher 1 time
+
+【メルクリウス財団】難易度9以上で1回クリアしよう=[Mercurius Foundation] Clear Difficulty 9 or higher 1 time
+
+【メルクリウス財団】難易度10で1回クリアしよう=[Mercurius Foundation] Clear Difficulty 10 1 time
+
+【トワイライトキャラバン】難易度6以上で1回クリアしよう=[Twilight Caravan] Clear Difficulty 6 or higher 1 time
+
+【トワイライトキャラバン】難易度7以上で1回クリアしよう=[Twilight Caravan] Clear Difficulty 7 or higher 1 time
+
+【トワイライトキャラバン】難易度8以上で1回クリアしよう=[Twilight Caravan] Clear Difficulty 8 or higher 1 time
+
+【トワイライトキャラバン】難易度9以上で1回クリアしよう=[Twilight Caravan] Clear Difficulty 9 or higher 1 time
+
+【トワイライトキャラバン】難易度10で1回クリアしよう=[Twilight Caravan] Clear Difficulty 10 1 time
+
+【リトルリリカル】難易度3以上で1回クリアしよう=[Little Lyrical] Clear Difficulty 3 or higher 1 time
+
+【リトルリリカル】難易度4以上で1回クリアしよう=[Little Lyrical] Clear Difficulty 4 or higher 1 time
+
+【リトルリリカル】難易度5以上で1回クリアしよう=[Little Lyrical] Clear Difficulty 5 or higher 1 time
+
+【リトルリリカル】難易度6以上で1回クリアしよう=[Little Lyrical] Clear Difficulty 6 or higher 1 time
+
+【リトルリリカル】難易度7以上で1回クリアしよう=[Little Lyrical] Clear Difficulty 7 or higher 1 time
+
+【リトルリリカル】難易度8以上で1回クリアしよう=[Little Lyrical] Clear Difficulty 8 or higher 1 time
+
+【リトルリリカル】難易度9以上で1回クリアしよう=[Little Lyrical] Clear Difficulty 9 or higher 1 time
+
+【リトルリリカル】難易度10で1回クリアしよう=[Little Lyrical] Clear Difficulty 10 1 time
+
+【自警団（カォン）】難易度3以上で1回クリアしよう=[Caon] Clear Difficulty 3 or higher 1 time
+
+【自警団（カォン）】難易度4以上で1回クリアしよう=[Caon] Clear Difficulty 4 or higher 1 time
+
+【自警団（カォン）】難易度5以上で1回クリアしよう=[Caon] Clear Difficulty 5 or higher 1 time
+
+【自警団（カォン）】難易度6以上で1回クリアしよう=[Caon] Clear Difficulty 6 or higher 1 time
+
+【自警団（カォン）】難易度7以上で1回クリアしよう=[Caon] Clear Difficulty 7 or higher 1 time
+
+【自警団（カォン）】難易度8以上で1回クリアしよう=[Caon] Clear Difficulty 8 or higher 1 time
+
+【自警団（カォン）】難易度9以上で1回クリアしよう=[Caon] Clear Difficulty 9 or higher 1 time
+
+【自警団（カォン）】難易度10で1回クリアしよう=[Caon] Clear Difficulty 10 1 time
+
+【フォレスティエ】難易度3以上で1回クリアしよう=[Forestier] Clear Difficulty 3 or higher 1 time
+
+【フォレスティエ】難易度4以上で1回クリアしよう=[Forestier] Clear Difficulty 4 or higher 1 time
+
+【フォレスティエ】難易度5以上で1回クリアしよう=[Forestier] Clear Difficulty 5 or higher 1 time
+
+【フォレスティエ】難易度6以上で1回クリアしよう=[Forestier] Clear Difficulty 6 or higher 1 time
+
+【フォレスティエ】難易度7以上で1回クリアしよう=[Forestier] Clear Difficulty 7 or higher 1 time
+
+【フォレスティエ】難易度8以上で1回クリアしよう=[Forestier] Clear Difficulty 8 or higher 1 time
+
+【フォレスティエ】難易度9以上で1回クリアしよう=[Forestier] Clear Difficulty 9 or higher 1 time
+
+【フォレスティエ】難易度10で1回クリアしよう=[Forestier] Clear Difficulty 10 1 time
+
+【ルーセント学院】難易度3以上で1回クリアしよう=[Lucent Academy] Clear Difficulty 3 or higher 1 time
+
+【ルーセント学院】難易度4以上で1回クリアしよう=[Lucent Academy] Clear Difficulty 4 or higher 1 time
+
+【ルーセント学院】難易度5以上で1回クリアしよう=[Lucent Academy] Clear Difficulty 5 or higher 1 time
+
+【ルーセント学院】難易度6以上で1回クリアしよう=[Lucent Academy] Clear Difficulty 6 or higher 1 time
+
+【ルーセント学院】難易度7以上で1回クリアしよう=[Lucent Academy] Clear Difficulty 7 or higher 1 time
+
+【ルーセント学院】難易度8以上で1回クリアしよう=[Lucent Academy] Clear Difficulty 8 or higher 1 time
+
+【ルーセント学院】難易度9以上で1回クリアしよう=[Lucent Academy] Clear Difficulty 9 or higher 1 time
+
+【ルーセント学院】難易度10で1回クリアしよう=[Lucent Academy] Clear Difficulty 10 1 time

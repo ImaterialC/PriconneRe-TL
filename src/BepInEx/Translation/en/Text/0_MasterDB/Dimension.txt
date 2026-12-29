@@ -1,0 +1,653 @@
+// [mimi:managed] category=Dimension tables=hunt_battle_effect,hunt_mission_data,hunt_quest_data,hunt_schedule,invasion_difficulty_effect,invasion_mission_data,invasion_quest_data,invasion_relic,invasion_relic_mark_effect,mirage_battle_effect,mirage_floor_quest_display,mirage_nemesis_area,mirage_nemesis_quest_display,zodiac_area_setting,zodiac_banner,zodiac_mission,zodiac_quest
+
+// --- invasion_quest_data ---
+１戦目=Battle 1
+
+２戦目=Battle 2
+
+３戦目=Battle 3
+
+４戦目=Battle 4
+
+５戦目=Battle 5
+
+// --- invasion_difficulty_effect ---
+火属性ボーナスアップ=Fire Element Bonus Up
+火属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。火属性と風属性以外の属性ボーナスを無効化する。=When 4 or more Fire-element characters are in the party, their elemental bonus is enhanced. Nullifies elemental bonuses other than Fire and Wind.
+
+風属性ボーナスアップ=Wind Element Bonus Up
+風属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。火属性と風属性以外の属性ボーナスを無効化する。=When 4 or more Wind-element characters are in the party, their elemental bonus is enhanced. Nullifies elemental bonuses other than Fire and Wind.
+
+// --- invasion_relic ---
+不思議な効果を持つイヤリング。\n装備者に活力加速を与える。=Earrings with a mysterious effect. Grants the wearer a surge of vitality and haste.
+
+不思議な効果を持つ円盾。受けた\n攻撃をエネルギーに変換できる。=A round shield with a mysterious effect. Converts incoming attacks into energy.
+
+不思議な効果を持つ腕輪。戦いの\n始まりとともに、装備者にエネル\nギーを与える。=A bracelet with a mysterious effect. Grants the wearer energy as battle begins.
+
+不思議な効果を持つ杖。装備者に\n力を温存させる効果をもたらす。=A staff with a mysterious effect. Helps the wearer conserve their strength.
+ＴＰ消費軽減＋1=TP Retain +1
+
+不思議な効果を持つ靴。装備した\n者は迅速に動くことができる。=Boots with a mysterious effect. Allows the wearer to move swiftly.
+
+不思議な効果を持つ首飾り。\n敵に異常を与えやすくなる。=A necklace with a mysterious effect. Makes it easier to inflict ailments on enemies.
+デバフ強化＋10=Debuff Boost +10
+
+不思議な効果を持つ杖。所持する\nだけで敵を呪うことができる。=A staff with a mysterious effect. Merely holding it curses your enemies.
+敵全体に呪い付与（毎秒【弱体】数×300ダメージ）=Inflicts Curse on all enemies ([Debuff] stacks × 300 damage per second).
+
+不思議な効果を持つ短剣。持つだ\nけで敵を毒にすることができる。=A dagger with a mysterious effect. Merely holding it poisons your enemies.
+敵全体に毒付与（毎秒【弱体】数×300ダメージ）=Inflicts Poison on all enemies ([Debuff] stacks × 300 damage per second).
+
+不思議な効果を持つ帽子。装備す\nると敵の攻撃を弱体させる。=A hat with a mysterious effect. Wearing it weakens enemy attacks.
+
+不思議な効果を持つ刀。\n敵の守りを断ち崩す力がある。=A katana with a mysterious effect. Holds the power to shatter enemy defenses.
+
+不思議な効果を持つ槍。鋭い一撃\nで敵に深い傷を負わせる。=A spear with a mysterious effect. Inflicts deep wounds with a piercing strike.
+
+不思議な効果を持つ刀。致命の攻\n撃を与えたときの威力を高める。=A katana with a mysterious effect. Amplifies the power of critical strikes.
+
+不思議な効果を持つ籠手。強化\nされた一撃を放つことができる。=Gauntlets with a mysterious effect. Lets the wearer unleash empowered blows.
+
+不思議な効果を持つ⼸。装備する\nと致命の一射を与えやすくなる。=A bow with a mysterious effect. Makes it easier to land fatal shots.
+
+不思議な効果を持つ斧。攻撃と共\nに敵の体力を吸い取る力を宿す。=An axe with a mysterious effect. Holds the power to drain enemy vitality with each strike.
+
+不思議な効果を持つ耳飾り。装備\n者の強化効果を高める。=Earrings with a mysterious effect. Enhances the wearer's buff effects.
+バフ強化＋10=Buff Boost +10
+
+不思議な効果を持つ鎧。同朋の\n強靭を、自身の攻撃に変換する。=Armor with a mysterious effect. Converts a comrade's toughness into attack power.
+
+不思議な効果を持つドレス。装備\n者の抗魔の才を攻撃⼒に換える。=A dress with a mysterious effect. Converts the wearer's magic resistance into attack power.
+
+不思議な効果を持つ大剣。装備者\nの攻撃力を強化する。=A greatsword with a mysterious effect. Strengthens the wearer's attack power.
+物理/魔法攻撃力＋10％=Physical/Magic ATK +10%
+
+不思議な効果を持つ鎧。装備者の\n守りの力を高めることができる。=Armor with a mysterious effect. Raises the wearer's defensive strength.
+
+不思議な効果を持つ杖。\n癒しの⼒を高めてくれる。=A staff with a mysterious effect. Boosts healing power.
+
+不思議な効果を持つ指輪。\n装備者の生命力を強化する。=A ring with a mysterious effect. Strengthens the wearer's vitality.
+
+不思議な効果を持つ鎧。\n装備者を物理攻撃から守る。=Armor with a mysterious effect. Protects the wearer from physical attacks.
+
+不思議な効果を持つローブ。\n装備者を魔法攻撃から守る。=A robe with a mysterious effect. Protects the wearer from magic attacks.
+
+不思議な効果を持つ腕輪。\n装備者に再生の力を与える。=A bracelet with a mysterious effect. Grants the wearer regenerative power.
+
+不思議な効果を持った耳飾りの形\nをした遺物。流水の激しさのよう\nに、活力加速を増幅させる。=Relic earrings with a mysterious effect. Amplifies vitality and haste like a surging torrent.
+
+不思議な効果を持った円盾の形を\nした遺物。装備者に星の癒しを与\nえ攻撃をエネルギーに変換する。=A round shield relic with a mysterious effect. Bestows starlit healing and converts attacks into energy.
+
+不思議な効果を持った腕輪の遺物\nあしらわれた蒼珠が、敵を感知し\n力を授ける。=A bracelet relic with a mysterious effect. Its inlaid azure pearl senses foes and bestows strength.
+
+不思議な効果を持った杖の遺物。\n封じられた星々の神秘が、力の消\n耗を肩代わりしてくれる。=A staff relic with a mysterious effect. The sealed mysteries of the stars shoulder the cost of expended power.
+ＴＰ消費軽減＋3=TP Retain +3
+
+不思議な効果を持った、翼の生え\nた靴形の遺物。装備した者に疾風\nの力を施し、行動を速める。=Winged boot relics with a mysterious effect. Grants the wearer gale-force speed to act swiftly.
+
+不思議な効果を持った、⾸飾りの\n遺物。宝⽯の輝きで敵を虜にし、\n怪異をもたらすという。=A necklace relic with a mysterious effect. Its jewel's gleam captivates foes and brings uncanny misfortune.
+
+不思議な効果を持った、杖の形を\nした遺物。杖先のコアから流れる\n邪気が敵に呪いを付与する。=A staff relic with a mysterious effect. Miasma flowing from its core curses enemies.
+敵全体に呪い付与（毎秒【弱体】数×600ダメージ）=Inflicts Curse on all enemies ([Debuff] stacks × 600 damage per second).
+
+不思議な効果を持った、短剣の形\nをした遺物。刃に仕込まれた毒が\n気化し、接敵と共に毒を与える。=A dagger relic with a mysterious effect. Vaporized venom on its blade poisons foes on contact.
+敵全体に毒付与（毎秒【弱体】数×600ダメージ）=Inflicts Poison on all enemies ([Debuff] stacks × 600 damage per second).
+
+不思議な効果を持った、帽子の形\nをした遺物。絡みつく茨の様に、\n敵の攻撃力を阻害する。=A hat relic with a mysterious effect. Hampers enemy attack power like entangling thorns.
+敵の物理/魔法攻撃力－15％=Enemy Physical/Magic ATK -15%
+
+不思議な効果を持った、⼑の遺物\n血で⾚く染まった⼑⾝で、敵の装\n甲をたやすく断ち割る。=A katana relic with a mysterious effect. Its blood-stained blade effortlessly cleaves enemy armor.
+敵の物理/魔法防御力－15％=Enemy Physical/Magic DEF -15%
+
+不思議な効果を持った、槍の遺物\n特殊な形の穂先が、敵により深い\n傷を刻み込む。=A spear relic with a mysterious effect. Its uniquely shaped tip carves deeper wounds into foes.
+
+不思議な効果を持った、刀の形を\nした遺物。秋の紅を映す美しき刃\nは致命の攻撃をさらに強化する。=A katana relic with a mysterious effect. Its lovely autumn-crimson blade further amplifies critical strikes.
+
+不思議な効果を持った籠⼿の遺\n物。装備者は研ぎ澄まされた強\n力な一撃を放つことができる。=Gauntlet relics with a mysterious effect. Lets the wearer unleash finely honed, powerful blows.
+
+不思議な効果を持った、⼸の遺物\n装備者は烈⾵の⼒を授かり、獲物\nの急所を貫きやすくなる。=A bow relic with a mysterious effect. Grants the wearer gale-force power to pierce vital spots more easily.
+
+不思議な効果を持った斧の遺物。\n繰り出される⼀撃は、掠めるだけ\nで獲物の魂を吸い取る。=An axe relic with a mysterious effect. Each swing drains the prey's soul with a mere graze.
+
+不思議な効果を持った、耳飾りの\n形をした遺物。魔石に込められた\n魔力が強化の力を増幅させる。=Relic earrings with a mysterious effect. Magic sealed within its gem amplifies buff effects.
+バフ強化＋20=Buff Boost +20
+
+不思議な効果を持った、鎧の遺物\n紅き鋼の加護は、守備力を攻撃力\nへと変換する力を持つ。=An armor relic with a mysterious effect. The blessing of crimson steel converts defense into attack power.
+
+不思議な効果を持った、ドレスの\n遺物。精霊の加護が、防魔結界か\nら力を集めてくれる。=A dress relic with a mysterious effect. A spirit's blessing draws power from the anti-magic barrier.
+
+不思議な効果を持った、大剣の形\nをした遺物。湧き出る炎の力が、\n攻撃の能力を大きく高める。=A greatsword relic with a mysterious effect. Surging flames greatly boost attack power.
+
+不思議な効果を持った鎧の遺物。\n千年咲く桜の如く、盤石な堅牢さ\nを装備者に与える。=An armor relic with a mysterious effect. Grants rock-solid sturdiness like a millennium-blooming cherry tree.
+
+不思議な効果を持った杖の遺物。\n装備者に⼤樹の恵みを施し、治癒\n術の才覚を授けてくれる。=A staff relic with a mysterious effect. Bestows the Great Tree's blessing and grants talent for healing magic.
+
+不思議な効果を持った、指輪の形\nをした遺物。装備者を天空の護り\nで包み込み生命力を増幅させる。=A ring relic with a mysterious effect. Wraps the wearer in heavenly protection and amplifies vitality.
+
+不思議な効果を持った、鎧の形を\nした遺物。高度な技術で精錬され\nた鋼は、物理攻撃から身を護る。=An armor relic with a mysterious effect. Its highly refined steel shields the wearer from physical attacks.
+
+不思議な効果を持った、ローブの\n遺物。神樹の蔦が織り込まれ、装\n備者を魔法から護る。=A robe relic with a mysterious effect. Woven with sacred tree vines to protect the wearer from magic.
+
+不思議な効果を持った、腕輪の遺\n物。溢れ出す⾃然の⼒は装備者に\n生命の息吹をもたらす。=A bracelet relic with a mysterious effect. Overflowing natural power breathes vitality into the wearer.
+
+不思議な効果を持っている秘宝。\nデータ保管のため属性の⼒の断⽚\nが封じられており、内なるアスト\nラルを著しく上昇させる。=A secret treasure with a mysterious effect. Sealed with fragments of elemental power for data archival, it dramatically amplifies inner Astral.
+
+不思議な効果を持っている月を象\nる耳飾り。内部から発する魔力は\n装備者に蝶のような瞬麗さを授け\n活力加速を大きく上昇させる。=Moon-shaped earrings with a mysterious effect. Their magic grants butterfly-like swiftness and greatly boosts vitality and haste.
+
+不思議な効果を持つ宝石を飾った\n円盾。海のような青き魔力は装備\n者に庇護を与え、迫り来る脅威す\nらエネルギーへと昇華させる。=A jewel-adorned round shield with a mysterious effect. Its ocean-blue magic shields the wearer and turns looming threats into energy.
+
+不思議な効果を持つ聖なる腕輪。\n失われた技術で装飾された宝石が\n装備者に加護を齎し、危機が迫る\nと膨大な力を分け与える。=A sacred bracelet with a mysterious effect. Gems crafted with lost technology bless the wearer and lend vast power when danger draws near.
+
+不思議な効果を持つ、かつて天界\nに伝えられし杖。天にかざすと鏡\n⽟に篭められた祈りが溢れ出して\n尽きることなき力を授ける。=A staff once passed down in heaven, with a mysterious effect. Raised skyward, prayers stored in its mirror orb overflow to grant endless power.
+ＴＰ消費軽減＋5=TP Retain +5
+
+不思議な効果を持つ、天使の加護\nを宿した戦靴。装備するだけで神\n性を授かり、天使のような自在さ\nで空を翔ることができる。=Battle boots blessed by angels, with a mysterious effect. Merely wearing them grants divinity to soar through the skies with angelic freedom.
+
+不思議な効果を持つ、幻獣を象る\n首飾り。この宝石の神秘に魅せら\nれた者は、一切の異変や脅威に抗\nうことができなくなってしまう。=A necklace shaped like a mythical beast, with a mysterious effect. Those captivated by its jewel's mystery become unable to resist any ailment or threat.
+デバフ強化＋30=Debuff Boost +30
+
+不思議な効果を持つ、月を蝕む杖\n存在するだけで、絶えず呪力の奔\n流を溢れさせ、近づく全ての敵を\n呪いで浸食していく。=A moon-eclipsing staff with a mysterious effect. Its mere presence unleashes torrents of hexing power, corroding every approaching foe with curses.
+敵全体に呪い付与（毎秒【弱体】数×900ダメージ）=Inflicts Curse on all enemies ([Debuff] stacks × 900 damage per second).
+
+不思議な効果を持つ、黒刃の刺剣\n刃に埋め込まれた宝玉が、絶え間\nなく邪毒を撒き散らし、破滅へと\n刻々と時を数える。=A black-bladed rapier with a mysterious effect. The jewel set in its blade ceaselessly scatters vile venom, counting down the moments to ruin.
+敵全体に毒付与（毎秒【弱体】数×900ダメージ）=Inflicts Poison on all enemies ([Debuff] stacks × 900 damage per second).
+
+不思議な効果を持つ、宝飾をあし\nらったベール。蔽布の下から滲み\n出るオーラが、相手の敵意を解き\nほぐし、無力化させてしまう。=A bejeweled veil with a mysterious effect. An aura seeping beneath its fabric melts away enemies' hostility and renders them powerless.
+
+不思議な効果を持つ、⼑⾝に鎖を\n這わせた妖⼑。主の意思に逆らい\n暴れる鎖が怨敵の守りを打ち崩し\n紫黒の凶刃が悉くを断ち斬る。=A cursed katana wound in chains, with a mysterious effect. Defying its master's will, the raging chains shatter enemy guards while the dark-violet blade cleaves all.
+
+不思議な効果を持つ、地神の力を\n宿した烈槍。大地の力を糧に放つ\n無比の一閃は、地に立つすべての\n敵に甚大なダメージを与える。=A fierce halberd infused with the earth god's power, with a mysterious effect. A peerless slash fueled by the earth deals tremendous damage to every foe standing upon it.
+
+不思議な効果を持つ、伝説に語ら\nれる極みの一振り。鳳凰の力を宿\nした真紅の刃は、焔の如き赫く激\n烈な一撃を与える。=A supreme katana told of in legend, with a mysterious effect. Infused with the phoenix's power, its crimson edge delivers a blazing, ferocious strike.
+
+不思議な効果を持つ、地核のエネ\nルギーを封じた籠手。振るう一撃\nは、世界を破壊するかの如く、通\n常攻撃を大きく強化する。=Gauntlets sealed with planetary-core energy, with a mysterious effect. Each strike greatly empowers normal attacks as if shattering the world itself.
+
+不思議な効果を持つ、咎⼈を裁き\nし聖⼸。この弓に選ばれし装備者\nは神⾵の加護を得て、対象に慈悲\nを与えず一瞬で急所を射貫く。=A sacred bow that judged the wicked, with a mysterious effect. Blessed by divine winds, its chosen wielder mercilessly pierces vital spots in an instant.
+
+不思議な効果を持つ、金色の⼤戦\n斧。刈り取った獲物の魂を糧に、\nその絢爛なる刃は燦燦と輝きを増\nしてゆく。=A golden great battleaxe with a mysterious effect. Fed by the souls of reaped prey, its magnificent blade shines ever brighter.
+
+不思議な効果を持つ、炎天の魔力\nを封じた耳飾り。潜在能力を究極\nまで呼び覚まし、強化の力を大幅\nに上昇させる。=Earrings sealed with blazing-sky magic, with a mysterious effect. Awakens latent potential to its peak and vastly amplifies buff effects.
+
+不思議な効果を持つ、⽩⾦の鎧。\n⽩⻯の鱗を繋ぎ合わせた外装が盟\n友の力を集結させる効果を持ち強\n力無比な一撃を可能にする。=Platinum armor with a mysterious effect. Interlocking white-dragon scales unite the strength of allies to unleash peerless strikes.
+
+不思議な効果を持つ、栄華の象徴\nとして仕立てられたドレス。深紅\nに咲き乱れる花の加護は、装備者\nの絶魔の⼒を攻撃⼒へ変換する。=A dress tailored as a symbol of splendor, with a mysterious effect. Blessed by blooming crimson flowers, it converts anti-magic power into attack.
+
+不思議な効果を持つ、光⿓の⼒を\n授かりし⼤剣。その⼀振りはかつ\nての栄光の羽ばたきを想起させ、\n極限の覇気を世界に放つ。=A greatsword granted the light dragon's power, with a mysterious effect. One swing recalls ancient wings of glory, unleashing supreme fighting spirit upon the world.
+物理/魔法攻撃力＋30％=Physical/Magic ATK +30%
+
+不思議な効果を持つ、東の国に伝\nわりし聖鎧。玉の様に透き通る輝\nきを放つ鎧は、装備者に華の加護\nを授け、守護の力を高める。=Sacred armor passed down in the Eastern Lands, with a mysterious effect. Radiating gem-like clarity, it bestows floral protection to heighten defense.
+
+不思議な効果を持つ、妖精の輝き\nを封じた杖。宝⽟から無限の⽣命\n⼒が溢れ出し、増幅された快癒の\n⼒であらゆる苦しみを取り除く。=A staff sealed with fairy radiance, with a mysterious effect. Endless vitality overflows from its gem, amplifying healing magic to banish all suffering.
+
+不思議な効果を持つ、翠緑に彩ら\nれた指輪。装備者に、かつて豊穣\nに溢れた楽園の光景を想起させ、\n際限なき⽣命⼒を与える。=An emerald-hued ring with a mysterious effect. Evokes visions of a bountiful paradise of old, granting boundless vitality.
+
+不思議な効果を持つ、白金の輝き\nを放つ鎧。顕現する翅は、意思を\n持つかのよう、装備者に呼応して\n物理攻撃を断つ障壁を展開する。=Armor gleaming with platinum light, with a mysterious effect. Manifested wings seem to move of their own will, raising a barrier that blocks physical attacks.
+
+不思議な効果を持つ、幽庵の煌き\nを宿す鎧。顕現する翅は、意思を\n持つかのよう、装備者に呼応して\n魔法攻撃を絶つ障壁を展開する。=Armor housing an ethereal gleam, with a mysterious effect. Manifested wings seem to move of their own will, raising a barrier that blocks magic attacks.
+
+不思議な効果を持つ、翠宝玉をあ\nしらった腕輪。常に滾々とマナが\n湧き出し、生命力を湛え続ける。=A bracelet adorned with green gems, with a mysterious effect. Mana wells up ceaselessly from within, keeping vitality brimming.
+
+// --- invasion_relic_mark_effect ---
+【加速】15以上：\n【烈風】20：【烈風】をすべて消費して\nＴＰ1000回復\nダメージブースト＋10％=[Haste] 15+: At 20 [Gale], consumes all [Gale] to restore 1,000 TP and gain Damage Boost +10%.
+
+【加速】4以上：\n重複可能の行動速度アップ（【加速】数×5％）=[Haste] 4+: Stackable Action Speed Up ([Haste] stacks × 5%).
+
+【加速】9以上：\nユニオンバースト発動時に【烈風】＋１（最大20）\nＴＰ上昇アップ（【烈風】数×2）=[Haste] 9+: +1 [Gale] upon using Union Burst (max 20). TP Gain Up ([Gale] stacks × 2).
+
+【弱体】15以上：\n敵の【衰弱】66以上：１秒ごとに最大ＨＰの5％の\n割合ダメージ（最大200万）=[Debuff] 15+: When enemy has 66+ [Frailty], deals % damage equal to 5% of Max HP every second (max 2,000,000).
+
+【弱体】4以上：\n敵への継続ダメージアップ（【弱体】数×50％）=[Debuff] 4+: Continuous Damage to Enemies Up ([Debuff] stacks × 50%).
+
+【弱体】9以上：\n敵にデバフを付与するたびに敵に【衰弱】＋１\n（最大99）\n敵の物理/魔法被ダメアップ（【衰弱】数×4％）=[Debuff] 9+: Inflicts +1 [Frailty] on the enemy whenever applying a debuff (max 99). Enemy Physical/Magic Damage Taken Up ([Frailty] stacks × 4%).
+
+【会心】15以上：\n敵の【看破】99：攻撃時追加ダメージ＋30％=[Crit] 15+: When enemy has 99 [Insight], bonus damage on attack +30%.
+
+【会心】4以上：\n物理/魔法クリダメアップ（【会心】数×5％）\n物理/魔法クリティカルアップ（【会心】数×200）=[Crit] 4+: Physical/Magic CRIT DMG Up ([Crit] stacks × 5%). Physical/Magic Critical Up ([Crit] stacks × 200).
+
+【会心】9以上：\nクリティカルするたびに敵に【看破】＋１（最大99）\n敵の物理/魔法被クリダメアップ（【看破】数×1％）=[Crit] 9+: Inflicts +1 [Insight] on the enemy whenever landing a critical hit (max 99). Enemy Physical/Magic CRIT DMG Taken Up ([Insight] stacks × 1%).
+
+【強化】15以上：\n【高揚】99：１秒ごとに物理/魔法攻撃力ダウンと\n物理/魔法防御力ダウン効果解除\n物理/魔法攻撃力アップ（現在値＋10％）=[Buff] 15+: At 99 [Uplift], removes Physical/Magic ATK Down and Physical/Magic DEF Down every second. Physical/Magic ATK Up (current value +10%).
+
+【強化】4以上：\nダメージブーストアップ（【強化】数×2％）=[Buff] 4+: Damage Boost Up ([Buff] stacks × 2%).
+
+【強化】9以上：\n味方からバフを受けるたびに【高揚】＋１（最大99）\n物理/魔法攻撃力アップ（【高揚】数×1％）=[Buff] 9+: +1 [Uplift] whenever buffed by an ally (max 99). Physical/Magic ATK Up ([Uplift] stacks × 1%).
+
+【守備】15以上：\n【闘志】15：【闘志】をすべて消費して\n与ダメ＋50％\nダメージブースト＋25％=[Defense] 15+: At 15 [Fighting Spirit], consumes all [Fighting Spirit] for Damage Dealt +50% and Damage Boost +25%.
+
+【守備】4以上：\n全ダメージカット（【守備】数×2％）=[Defense] 4+: All Damage Cut ([Defense] stacks × 2%).
+
+【守備】9以上：\n敵から攻撃かデバフを受けるたびに【闘志】＋１\n（最大15）\n与ダメアップ（【闘志】数×5％）\nＨＰ吸収アップ（【闘志】数×5）=[Defense] 9+: +1 [Fighting Spirit] whenever hit by an enemy attack or debuff (max 15). Damage Dealt Up ([Fighting Spirit] stacks × 5%). HP Drain Up ([Fighting Spirit] stacks × 5).
+
+// --- invasion_mission_data ---
+難易度VERY HARDのゴブリングレートを0:30秒以上残してクリアしよう=Clear Goblin Great on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのトライロッカーを0:30秒以上残してクリアしよう=Clear Trirocker on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのマスター・ウキキーを0:30秒以上残してクリアしよう=Clear Master Senri on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDの歪音の精霊を0:30秒以上残してクリアしよう=Clear Spirit of Discord on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのラストドラゴンを0:30秒以上残してクリアしよう=Clear Last Dragon on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのラストドラゴンをパーティ2までにクリアしよう=Clear Last Dragon on VERY HARD using up to 2 parties.
+
+難易度VERY HARDのラストドラゴンをパーティ1までにクリアしよう=Clear Last Dragon on VERY HARD using 1 party.
+
+風属性か水属性だけを編成して難易度VERY HARDのラストドラゴンをパーティ1までにクリアしよう=Clear Last Dragon on VERY HARD using 1 party of only Wind- or Water-element characters.
+
+光属性か闇属性だけを編成して難易度VERY HARDのラストドラゴンをパーティ1までにクリアしよう=Clear Last Dragon on VERY HARD using 1 party of only Light- or Dark-element characters.
+
+難易度VERY HARDのタフガイストを0:30秒以上残してクリアしよう=Clear Toughgeist on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのドロゲーターを0:30秒以上残してクリアしよう=Clear Mudgator on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのサイクロプスを0:30秒以上残してクリアしよう=Clear Cyclops on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのフラワーシュバリエを0:30秒以上残してクリアしよう=Clear Flower Chevalier on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのジャバウォックを0:30秒以上残してクリアしよう=Clear Jabberwock on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのジャバウォックをパーティ2までにクリアしよう=Clear Jabberwock on VERY HARD using up to 2 parties.
+
+難易度VERY HARDのジャバウォックをパーティ1までにクリアしよう=Clear Jabberwock on VERY HARD using 1 party.
+
+火属性か水属性だけを編成して難易度VERY HARDのジャバウォックをパーティ1までにクリアしよう=Clear Jabberwock on VERY HARD using 1 party of only Fire- or Water-element characters.
+
+難易度EXTREMEのタフガイストをクリアしよう=Clear Toughgeist on EXTREME.
+
+難易度EXTREMEのドロゲーターをクリアしよう=Clear Mudgator on EXTREME.
+
+難易度EXTREMEのサイクロプスをクリアしよう=Clear Cyclops on EXTREME.
+
+難易度EXTREMEのフラワーシュバリエをクリアしよう=Clear Flower Chevalier on EXTREME.
+
+難易度EXTREMEのジャバウォックをクリアしよう=Clear Jabberwock on EXTREME.
+
+難易度HARDのタフガイストを0:30秒以上残してクリアしよう=Clear Toughgeist on HARD with 0:30 or more remaining.
+
+難易度HARDのドロゲーターを0:30秒以上残してクリアしよう=Clear Mudgator on HARD with 0:30 or more remaining.
+
+難易度HARDのサイクロプスを0:30秒以上残してクリアしよう=Clear Cyclops on HARD with 0:30 or more remaining.
+
+難易度HARDのフラワーシュバリエを0:30秒以上残してクリアしよう=Clear Flower Chevalier on HARD with 0:30 or more remaining.
+
+難易度HARDのジャバウォックを0:30秒以上残してクリアしよう=Clear Jabberwock on HARD with 0:30 or more remaining.
+
+風属性か闇属性だけを編成して難易度VERY HARDのジャバウォックをパーティ1までにクリアしよう=Clear Jabberwock on VERY HARD using 1 party of only Wind- or Dark-element characters.
+
+火属性か光属性だけを編成して難易度VERY HARDのジャバウォックをパーティ1までにクリアしよう=Clear Jabberwock on VERY HARD using 1 party of only Fire- or Light-element characters.
+
+難易度HARDのゴブリンランサーを0:30秒以上残してクリアしよう=Clear Goblin Lancer on HARD with 0:30 or more remaining.
+
+難易度HARDのライデンを0:30秒以上残してクリアしよう=Clear Raiden on HARD with 0:30 or more remaining.
+
+難易度HARDのイワノヅチを0:30秒以上残してクリアしよう=Clear Iwanozuchi on HARD with 0:30 or more remaining.
+
+難易度HARDのゴブリンソーサラーを0:30秒以上残してクリアしよう=Clear Goblin Sorcerer on HARD with 0:30 or more remaining.
+
+難易度HARDのキマイラを0:30秒以上残してクリアしよう=Clear Chimera on HARD with 0:30 or more remaining.
+
+難易度VERY HARDのゴブリンランサーを0:30秒以上残してクリアしよう=Clear Goblin Lancer on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのライデンを0:30秒以上残してクリアしよう=Clear Raiden on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのイワノヅチを0:30秒以上残してクリアしよう=Clear Iwanozuchi on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのゴブリンソーサラーを0:30秒以上残してクリアしよう=Clear Goblin Sorcerer on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのキマイラを0:30秒以上残してクリアしよう=Clear Chimera on VERY HARD with 0:30 or more remaining.
+
+難易度VERY HARDのキマイラをパーティ2までにクリアしよう=Clear Chimera on VERY HARD using up to 2 parties.
+
+難易度VERY HARDのキマイラをパーティ1までにクリアしよう=Clear Chimera on VERY HARD using 1 party.
+
+水属性か風属性だけを編成して難易度VERY HARDのキマイラをパーティ1までにクリアしよう=Clear Chimera on VERY HARD using 1 party of only Water- or Wind-element characters.
+
+難易度EXTREMEのゴブリンランサーをクリアしよう=Clear Goblin Lancer on EXTREME.
+
+難易度EXTREMEのライデンをクリアしよう=Clear Raiden on EXTREME.
+
+難易度EXTREMEのイワノヅチをクリアしよう=Clear Iwanozuchi on EXTREME.
+
+難易度EXTREMEのゴブリンソーサラーをクリアしよう=Clear Goblin Sorcerer on EXTREME.
+
+難易度EXTREMEのキマイラをクリアしよう=Clear Chimera on EXTREME.
+
+光属性か闇属性だけを編成して難易度VERY HARDのキマイラをパーティ1までにクリアしよう=Clear Chimera on VERY HARD using 1 party of only Light- or Dark-element characters.
+
+火属性か風属性だけを編成して難易度VERY HARDのキマイラをパーティ1までにクリアしよう=Clear Chimera on VERY HARD using 1 party of only Fire- or Wind-element characters.
+
+// --- mirage_floor_quest_display ---
+記憶領域1層=Memory Realm: Floor 1
+
+記憶領域2層=Memory Realm: Floor 2
+
+記憶領域3層=Memory Realm: Floor 3
+
+記憶領域4層=Memory Realm: Floor 4
+
+記憶領域5層=Memory Realm: Floor 5
+
+記憶領域6層=Memory Realm: Floor 6
+
+記憶領域7層=Memory Domain: Floor 7
+
+記憶領域8層=Memory Domain: Floor 8
+
+記憶領域9層=Memory Domain: Floor 9
+
+記憶領域10層=Memory Domain: Floor 10
+
+記憶領域11層=Memory Domain: Floor 11
+
+記憶領域12層=Memory Domain: Floor 12
+
+// --- mirage_nemesis_area ---
+覇瞳皇帝の領域=Kaiser Insight's Domain
+
+ゼーンの領域=Zane's Domain
+
+ミロクの領域=Miroku's Domain
+
+アラクネの領域=Arachne's Domain
+
+// --- mirage_nemesis_quest_display ---
+覇瞳皇帝の領域1層=Kaiser Insight's Domain: Floor 1
+
+覇瞳皇帝の領域2層=Kaiser Insight's Domain: Floor 2
+
+覇瞳皇帝の領域3層=Kaiser Insight's Domain: Floor 3
+
+覇瞳皇帝の領域4層=Kaiser Insight's Domain: Floor 4
+
+覇瞳皇帝の領域5層=Kaiser Insight's Domain: Floor 5
+
+覇瞳皇帝の領域6層=Kaiser Insight's Domain: Floor 6
+
+覇瞳皇帝の領域7層=Kaiser Insight's Domain: Floor 7
+
+覇瞳皇帝の領域8層=Kaiser Insight's Domain: Floor 8
+
+覇瞳皇帝の領域9層=Kaiser Insight's Domain: Floor 9
+
+覇瞳皇帝の領域10層=Kaiser Insight's Domain: Floor 10
+
+ゼーンの領域1層=Zane's Domain: Floor 1
+
+ゼーンの領域2層=Zane's Domain: Floor 2
+
+ゼーンの領域3層=Zane's Domain: Floor 3
+
+ゼーンの領域4層=Zane's Domain: Floor 4
+
+ゼーンの領域5層=Zane's Domain: Floor 5
+
+ゼーンの領域6層=Zane's Domain: Floor 6
+
+ゼーンの領域7層=Zane's Domain: Floor 7
+
+ゼーンの領域8層=Zane's Domain: Floor 8
+
+ゼーンの領域9層=Zane's Domain: Floor 9
+
+ゼーンの領域10層=Zane's Domain: Floor 10
+
+ミロクの領域1層=Miroku's Domain: Floor 1
+
+ミロクの領域2層=Miroku's Domain: Floor 2
+
+ミロクの領域3層=Miroku's Domain: Floor 3
+
+ミロクの領域4層=Miroku's Domain: Floor 4
+
+ミロクの領域5層=Miroku's Domain: Floor 5
+
+ミロクの領域6層=Miroku's Domain: Floor 6
+
+ミロクの領域7層=Miroku's Domain: Floor 7
+
+ミロクの領域8層=Miroku's Domain: Floor 8
+
+ミロクの領域9層=Miroku's Domain: Floor 9
+
+ミロクの領域10層=Miroku's Domain: Floor 10
+
+アラクネの領域1層=Arachne's Domain: Floor 1
+
+アラクネの領域2層=Arachne's Domain: Floor 2
+
+アラクネの領域3層=Arachne's Domain: Floor 3
+
+アラクネの領域4層=Arachne's Domain: Floor 4
+
+アラクネの領域5層=Arachne's Domain: Floor 5
+
+// --- mirage_battle_effect ---
+バトル中、「バトル中継続物理攻撃力アップ」、「バトル中継続魔法攻撃力アップ」効果が発動する。=During battle, activates the "Continuous Physical Attack Boost" and "Continuous Magic Attack Boost" effects.
+
+バトル中継続物理攻撃力アップ=Continuous Physical Attack Boost
+バトル開始後一定時間ごとに、すべてのモンスターの物理攻撃力をアップさせる。=At regular intervals after battle starts, boosts the Physical Attack of all monsters.
+
+バトル中継続魔法攻撃力アップ=Continuous Magic Attack Boost
+バトル開始後一定時間ごとに、すべてのモンスターの魔法攻撃力をアップさせる。=At regular intervals after battle starts, boosts the Magic Attack of all monsters.
+
+バトル中、「バトル中継続物理攻撃力アップ」効果が発動する。=During battle, activates the "Continuous Physical Attack Boost" effect.
+
+バトル中、「バトル中継続魔法攻撃力アップ」効果が発動する。=During battle, activates the "Continuous Magic Attack Boost" effect.
+
+// --- hunt_schedule ---
+今回の達成数=This Round's Completions
+
+// --- hunt_quest_data ---
+ステージ1=Stage 1
+
+ステージ2=Stage 2
+
+ステージ3=Stage 3
+
+ステージ4=Stage 4
+
+ステージ5=Stage 5
+
+ステージ6=Stage 6
+
+ステージ7=Stage 7
+
+ステージ8=Stage 8
+
+ステージ9=Stage 9
+
+ステージ10=Stage 10
+
+// --- hunt_battle_effect ---
+バトル開始時、すべてのキャラのＴＰ上昇を小ダウンさせる。=At the start of battle, decreases all characters' TP Gain by a small amount.
+
+バトル開始時、すべてのキャラのＴＰ上昇を中ダウンさせる。=At the start of battle, decreases all characters' TP Gain by a medium amount.
+
+バトル開始時、すべてのキャラのＴＰ上昇をダウンさせる。=At the start of battle, decreases all characters' TP Gain.
+
+// --- hunt_mission_data ---
+★を累計3個獲得しよう=Collect a total of 3 ★
+
+★を累計6個獲得しよう=Collect a total of 6 ★
+
+★を累計9個獲得しよう=Collect a total of 9 ★
+
+★を累計12個獲得しよう=Collect a total of 12 ★
+
+★を累計15個獲得しよう=Collect a total of 15 ★
+
+★を累計18個獲得しよう=Collect a total of 18 ★
+
+★を累計21個獲得しよう=Collect a total of 21 ★
+
+★を累計24個獲得しよう=Collect a total of 24 ★
+
+★を累計27個獲得しよう=Collect a total of 27 ★
+
+★を累計30個獲得しよう=Collect a total of 30 ★
+
+// --- zodiac_area_setting ---
+第4部第1章=Part 4, Chapter 1
+
+// --- zodiac_quest ---
+ボスバトル（N）=Boss Battle (N)
+
+ボスバトル（H）=Boss Battle (H)
+
+ボスバトル（VH）=Boss Battle (VH)
+
+ボスバトル（HELL-1）=Boss Battle (HELL-1)
+
+ボスバトル（HELL-2）=Boss Battle (HELL-2)
+
+ボスバトル（HELL-3）=Boss Battle (HELL-3)
+
+// --- zodiac_mission ---
+暴風のランドソル N-1をクリアしよう=Clear Stormy Landosol N-1
+
+暴風のランドソル N-2をクリアしよう=Clear Stormy Landosol N-2
+
+暴風のランドソル N-3をクリアしよう=Clear Stormy Landosol N-3
+
+暴風のランドソル N-4をクリアしよう=Clear Stormy Landosol N-4
+
+暴風のランドソル N-5をクリアしよう=Clear Stormy Landosol N-5
+
+暴風のランドソル N-6をクリアしよう=Clear Stormy Landosol N-6
+
+暴風のランドソル ボスバトル（N）をクリアしよう=Clear Stormy Landosol Boss Battle (N)
+
+暴風のランドソル H-1をクリアしよう=Clear Stormy Landosol H-1
+
+暴風のランドソル H-2をクリアしよう=Clear Stormy Landosol H-2
+
+暴風のランドソル H-3をクリアしよう=Clear Stormy Landosol H-3
+
+暴風のランドソル H-4をクリアしよう=Clear Stormy Landosol H-4
+
+暴風のランドソル H-5をクリアしよう=Clear Stormy Landosol H-5
+
+暴風のランドソル H-6をクリアしよう=Clear Stormy Landosol H-6
+
+暴風のランドソル ボスバトル（H）をクリアしよう=Clear Stormy Landosol Boss Battle (H)
+
+暴風のランドソル VH-1をクリアしよう=Clear Stormy Landosol VH-1
+
+暴風のランドソル VH-2をクリアしよう=Clear Stormy Landosol VH-2
+
+暴風のランドソル VH-3をクリアしよう=Clear Stormy Landosol VH-3
+
+暴風のランドソル VH-4をクリアしよう=Clear Stormy Landosol VH-4
+
+暴風のランドソル VH-5をクリアしよう=Clear Stormy Landosol VH-5
+
+暴風のランドソル VH-6をクリアしよう=Clear Stormy Landosol VH-6
+
+暴風のランドソル ボスバトル（VH）をクリアしよう=Clear Stormy Landosol Boss Battle (VH)
+
+暴風のランドソル ボスバトル（HELL-1）をクリアしよう=Clear Stormy Landosol Boss Battle (HELL-1)
+
+暴風のランドソル ボスバトル（HELL-2）をクリアしよう=Clear Stormy Landosol Boss Battle (HELL-2)
+
+暴風のランドソル ボスバトル（HELL-3）をクリアしよう=Clear Stormy Landosol Boss Battle (HELL-3)
+
+人馬弓カウス・メディア《R》を1個作成しよう=Craft 1 Centaur Bow Kaus Media 《R》
+
+人馬衣アルカブ《R》を1個作成しよう=Craft 1 Centaur Garb Arkab 《R》
+
+人馬環アルナスル《R》を1個作成しよう=Craft 1 Centaur Ring Alnasl 《R》
+
+人馬弓カウス・メディアを1個作成しよう=Craft 1 Centaur Bow Kaus Media
+
+人馬衣アルカブを1個作成しよう=Craft 1 Centaur Garb Arkab
+
+人馬環アルナスルを1個作成しよう=Craft 1 Centaur Ring Alnasl
+
+射手座のEX装備を1個以上装備して暴風のランドソルのクエストをクリアしよう=Clear a Stormy Landosol quest with 1 or more pieces of Sagittarius EX Equipment equipped
+
+射手座のEX装備を3個以上装備して暴風のランドソルのクエストをクリアしよう=Clear a Stormy Landosol quest with 3 or more pieces of Sagittarius EX Equipment equipped
+
+射手座のEX装備を5個以上装備して暴風のランドソルのクエストをクリアしよう=Clear a Stormy Landosol quest with 5 or more pieces of Sagittarius EX Equipment equipped
+
+射手座のEX装備を10個以上装備して暴風のランドソルのクエストをクリアしよう=Clear a Stormy Landosol quest with 10 or more pieces of Sagittarius EX Equipment equipped
+
+射手座のEX装備を15個装備して暴風のランドソルのクエストをクリアしよう=Clear a Stormy Landosol quest with 15 pieces of Sagittarius EX Equipment equipped
+
+暴風のランドソルのクエストを1回クリアしよう=Clear a Stormy Landosol quest 1 time
+
+暴風のランドソルのクエストを5回クリアしよう=Clear Stormy Landosol quests 5 times
+
+暴風のランドソルのクエストを10回クリアしよう=Clear Stormy Landosol quests 10 times
+
+暴風のランドソルのクエストを20回クリアしよう=Clear Stormy Landosol quests 20 times
+
+暴風のランドソルのクエストを30回クリアしよう=Clear Stormy Landosol quests 30 times
+
+暴風のランドソルのクエストを40回クリアしよう=Clear Stormy Landosol quests 40 times
+
+暴風のランドソルのクエストを50回クリアしよう=Clear Stormy Landosol quests 50 times
+
+暴風のランドソルのクエストを100回クリアしよう=Clear Stormy Landosol quests 100 times
+
+暴風のランドソルのクエストを150回クリアしよう=Clear Stormy Landosol quests 150 times
+
+暴風のランドソルのクエストを300回クリアしよう=Clear Stormy Landosol quests 300 times
+
+暴風のランドソルのクエストを500回クリアしよう=Clear Stormy Landosol quests 500 times
+
+暴風のランドソルのクエストを10回スキップしよう=Skip Stormy Landosol quests 10 times
+
+暴風のランドソルのクエストを20回スキップしよう=Skip Stormy Landosol quests 20 times
+
+暴風のランドソルのクエストを30回スキップしよう=Skip Stormy Landosol quests 30 times
+
+暴風のランドソルのクエストを40回スキップしよう=Skip Stormy Landosol quests 40 times
+
+暴風のランドソルのクエストを50回スキップしよう=Skip Stormy Landosol quests 50 times
+
+暴風のランドソルのクエストを60回スキップしよう=Skip Stormy Landosol quests 60 times
+
+暴風のランドソルのクエストを70回スキップしよう=Skip Stormy Landosol quests 70 times
+
+暴風のランドソルのクエストを80回スキップしよう=Skip Stormy Landosol quests 80 times
+
+暴風のランドソルのクエストを90回スキップしよう=Skip Stormy Landosol quests 90 times
+
+暴風のランドソルのクエストを100回スキップしよう=Skip Stormy Landosol quests 100 times
+
+暴風のランドソル ボスバトル（N）を火属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (N) with a party of 5 Fire characters
+
+暴風のランドソル ボスバトル（N）を水属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (N) with a party of 5 Water characters
+
+暴風のランドソル ボスバトル（N）を風属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (N) with a party of 5 Wind characters
+
+暴風のランドソル ボスバトル（N）を光属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (N) with a party of 5 Light characters
+
+暴風のランドソル ボスバトル（N）を闇属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (N) with a party of 5 Dark characters
+
+暴風のランドソル ボスバトル（H）を火属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (H) with a party of 5 Fire characters
+
+暴風のランドソル ボスバトル（H）を水属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (H) with a party of 5 Water characters
+
+暴風のランドソル ボスバトル（H）を風属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (H) with a party of 5 Wind characters
+
+暴風のランドソル ボスバトル（H）を光属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (H) with a party of 5 Light characters
+
+暴風のランドソル ボスバトル（H）を闇属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (H) with a party of 5 Dark characters
+
+暴風のランドソル ボスバトル（VH）を火属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (VH) with a party of 5 Fire characters
+
+暴風のランドソル ボスバトル（VH）を水属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (VH) with a party of 5 Water characters
+
+暴風のランドソル ボスバトル（VH）を風属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (VH) with a party of 5 Wind characters
+
+暴風のランドソル ボスバトル（VH）を光属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (VH) with a party of 5 Light characters
+
+暴風のランドソル ボスバトル（VH）を闇属性5人編成でクリアしよう=Clear Stormy Landosol Boss Battle (VH) with a party of 5 Dark characters
+
+暴風のランドソル ボスバトル（VH）を0:30以上残してクリアしよう=Clear Stormy Landosol Boss Battle (VH) with 0:30 or more remaining
+
+// --- zodiac_banner ---
+期間限定ミッション：09/30～12/31=Limited Missions: 09/30–12/31

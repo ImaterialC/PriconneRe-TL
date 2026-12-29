@@ -1,0 +1,44 @@
+// [mimi:managed] category=Units unit_id=136001 tables=skill_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+アラクネ=Arachne
+
+// --- unit_data.comment ---
+【物理】後衛で、喪われた光を求めてもがく元『六凶』。敵のＵＢを遅延する【遮絶の操糸】や、味方単体のＵＢを連続発動可能にする【賦活の糸】を戦場に張り巡らせる。=[Physical] A former member of the Six Calamities in the back row struggling in search of lost light. She weaves threads across the battlefield—[Severing Marionette] to delay enemy UBs and [Revitalizing Thread] to let a single ally fire UBs back to back.
+
+// --- unit_comments.description ---
+生きている…\nそれだけでも幸運なのはわかって\nいるのです。それでも、求めて\nしまうわたしがいるのです=Just being alive... I know I'm fortunate for that alone. Yet even so, there is a part of me that keeps yearning for more.
+記憶を失う前でしたら、きっと\nこの世界をご案内できたと思うの\nですが…あ、おいしい虫が獲れる\n場所なら、ご案内できます=Before losing my memories, I surely could have guided you through this world... Oh, though I can show you where to catch tasty bugs.
+あなたと出会えたこと…\nそれは間違いなく、わたしに\nとっての幸せ。そしてできること\nなら、ずっとあなたのそばに…=Meeting you... is undeniably my happiness. And if I may, I wish to stay by your side forever...
+記憶については今はこのままで…\n過去の行いのことを思うと、\n記憶を取り戻したとき、わたしが\nどうなるか分かりませんので…=As for my memories, perhaps it's best to leave them as they are for now... Thinking of what I might have done, I don't know what would become of me if I remembered...
+あぁ…ここは冷たい…\nそれに、何も思い出せません…\n誰か…いらっしゃいませんか\nわたしを救ってくれる方は…=Oh... it's so cold here... And I can't remember a thing... Excuse me... is anyone there...? Anyone who can save me...?
+寒い…一人でいるというのは、\nこんなにも寒いものなのですね\nぬくもりが欲しい…耐えがたい…\nあぁ…騎士さま…=So cold... Being all alone really is this bitterly cold, isn't it. I want warmth... it's unbearable... Oh... Kishi-sama...
+お腹が空いて、空いて…\nほんとうに、苦しいです…\n…でも、本当に飢えているのは\n体より、心の方なのかも…=I'm hungry, so hungry... it truly hurts... ...Though maybe what's really starving isn't my body, but my heart...
+あたたかい光の先には、なにが\n待っているのでしょう…安全な\n場所から動くのは怖い…それでも\nこの光に惹かれてしまうのです=What awaits beyond that warm light, I wonder...? Leaving a safe place is frightening... yet I still find myself drawn to that light.
+騎士さまとお会いできなければ\nわたしの心は闇に囚われたまま…\n命がけでお守りし、お仕えします\n騎士さま…わたしの光=Had I never met Kishi-sama, my heart would still be trapped in darkness... I will protect and serve you with my very life. Kishi-sama... my light.
+お誕生日、おめでとうございます\nあなたが生まれた日にご一緒\nできたことを、うれしく思います=Happy birthday. I'm glad I could be with you on the day you were born.
+誕生日…それはとても素敵な日\n本人にとっても、周りの人に\nとっても、きっと。わたしも、\nその輪の中に入れたら…=A birthday... what a truly lovely day. Both for the person themselves and everyone around them, I'm sure. If only I could be part of that circle too...
+
+// --- skill_data.name ---
+ウィドウ・ウェヴ・ウィーヴ=Widow Web Weave
+忘却の財禍=Ruin of Oblivion
+粘つく白糸=Sticky White Thread
+逃れ得ぬカルマ=Inescapable Karma
+光射す方へ=Toward the Shining Light
+光射す方へ+=Toward the Shining Light+
+
+// --- skill_data.description ---
+味方全体に物理/魔法無効バリアを展開し、継続ＨＰ回復状態を付与する。自分以外の物理攻撃を行う味方のうち最も物理攻撃力が高い味方の物理攻撃力を特大アップさせ、【賦活の糸】（上限１）を１個付与する。【賦活の糸】付与中の味方がＵＢを発動した場合、その味方の【賦活の糸】を１個消費し、さらにＴＰを特大回復させる。=Grants all allies a Physical/Magic-nullifying barrier and continuous HP recovery. Boosts the Physical Attack of the ally other than self who deals physical attacks and has the highest Physical Attack by a massive amount, and grants them 1 [Revitalizing Thread] (max 1). When an ally with [Revitalizing Thread] uses a UB, consumes 1 [Revitalizing Thread] and restores their TP by a massive amount.
+味方全体のＴＰ上昇を小アップし、自分以外の味方のＴＰを小回復させる。味方全体の物理攻撃力を特大アップ、物理・魔法防御力を中アップさせる。=Boosts all allies' TP Boost by a small amount and restores TP to all allies other than self by a small amount. Boosts all allies' Physical Attack by a massive amount and Physical and Magic Defense by a medium amount.
+目の前の敵１キャラの物理・魔法攻撃力を大ダウン、物理防御力を小ダウンさせ、受ける物理ダメージを小アップさせる。=Lowers 1 enemy directly in front's Physical and Magic Attack by a large amount and Physical Defense by a small amount, and increases their physical damage taken by a small amount.
+最も攻撃力が高い敵を遮絶の操糸状態にする。遮絶の操糸状態中はＴＰが増加しない。=Inflicts Severing Marionette on the enemy with the highest Attack. While afflicted with Severing Marionette, TP cannot increase.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7b7fd43772f8:5bfeaad4fb7b2a0d
+r:"^(\d+)ダメージ分の物理魔法無効バリアを展開する毎秒ＨＰを(\d+)回復する対象の味方の物理攻撃力を(\d+)アップ対象の味方に賦活の糸を付与する対象の味方がＵＢを使用した時に、賦活の糸を１つ消費し、ＴＰを1000回復$"=► Apply a Physical/Magic-nullifying barrier for $1 damage (18s)\n► Restore $2 HP per second (10.5s)\n► Increase target ally's P.ATK by $3 (18s)\n► Apply Revitalizing Thread to target ally\n► When target ally uses a UB, consume 1 Revitalizing Thread and restore 1,000 TP
+// mimi:sk=sk_dae4850388c0:cc8dba909b8ab159
+r:"^味方全体の物理攻撃力を(\d+)アップ味方全体の物理防御力を(\d+)アップ味方全体の魔法防御力を(\d+)アップ味方全体のＴＰ上昇を5アップ自分以外の味方全体のＴＰを100回復$"=Cast time: 1.05s.\n► Increase all allies' P.ATK by $1 (12s)\n► Increase all allies' P.DEF by $2 (12s)\n► Increase all allies' M.DEF by $3 (12s)\n► Increase all allies' TP Boost by 5 (12s)\n► Restore 100 TP to all allies other than self
+// mimi:sk=sk_5d7059e32b02:ee3d07b30dbdee8a
+r:"^敵単体の物理攻撃力を(\d+)ダウン敵単体の魔法攻撃力を(\d+)ダウン敵単体の物理防御力を(\d+)ダウン敵単体の受ける物理ダメージを3％アップ$"=Cast time: 1.05s.\n► Reduce 1 enemy's P.ATK by $1 (18s)\n► Reduce 1 enemy's M.ATK by $2 (18s)\n► Reduce 1 enemy's P.DEF by $3 (18s)\n► Increase 1 enemy's P.DMG taken by 3% (18s)
+// mimi:sk=sk_cf4f284b7eca:7592f3294c9371d3
+r:"^敵単体を遮絶の操糸状態にする$"=Cast time: 1.05s.\n► Inflict Severing Marionette on 1 enemy (4s)

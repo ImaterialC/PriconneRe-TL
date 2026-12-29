@@ -1,0 +1,37 @@
+// [mimi:managed] category=Units unit_id=134001 tables=skill_data,unit_comments,unit_data
+
+// --- unit_data.unit_name ---
+フィオ=Fio
+
+// --- unit_data.comment ---
+【魔法】後衛で、アストルムの冒険へと導くガイド妖精。バフとバリアで味方を護りバリアを起点とする攻撃支援、風属性の味方への行動速度とＴＰの支援で仲間を支える。=[Magic] A guide fairy in the back row who leads you on adventures across Astrum. She supports allies with buffs and barriers, enables offensive support triggered by active barriers, and aids Wind allies with Action Speed and TP.
+
+// --- unit_comments.description ---
+おはよ♪\n今日はどこに行きたい？\nどこへだって案内するわよ\nあたしはガイド妖精なんだから=Morning♪ Where do you wanna go today? I'll guide you anywhere—I'm your guide fairy, after all!
+ちっこい体って便利なのよね\nあんたの肩の上に乗って\n楽できるし、頭の上に乗って\n広い世界を見下ろせるし♪=Having a tiny body is super convenient, y'know. I can ride on your shoulder to take it easy, or sit on your head and overlook the whole wide world♪
+ひゃっ！？　こらーっ！\n羽をつまむんじゃないわよ！\n妖精サイズでも女の子なのよ？\nもっと丁寧に扱いなさい！=Hyah?! Hey, cut it out! Don't pinch my wings! Even at fairy size I'm still a girl, y'know? Handle me with care!
+この姿だといろいろ思い出すわね\n今よりもお調子者なあんたに\n振り回されたり、振り回したり\n毎日が大騒ぎだったんだから♪=Being in this form brings back so many memories. Getting dragged around by an even goofier you, dragging you right back—every single day was total chaos♪
+行きたい場所があるの？\nどこ？　案内なら任せなさい♪\n…あたしの、好きなところに？\nなら…迷うことはないわね♪=Is there somewhere you want to go? Where? Leave the guiding to me♪ ...Somewhere I like? Then... I don't even have to hesitate♪
+ようこそ、アストルムへ♪\nあたしは妖精のフィオ！\nあんたを導く、一番の相棒よ♪\nこれからも…よろしくね=Welcome to Astrum♪ I'm the fairy Fio! Your number-one partner and guide♪ I'm counting on you... from here on out too!
+あたしのあるべき姿はこれよね♪\nさぁ、一緒に冒険に出発よ！\nあたしがガイドしてあげるから\nなんでも聞きなさいっ？=This is how I'm really meant to be♪ Come on, let's head out on an adventure! I'll guide you, so ask me anything, okay?
+このメンバーで冒険してると\nなんだか…ううん、なんでもない\n行きましょ、願いを叶える旅に！\nどこまでもついていくわよっ♪=Adventuring with this crew somehow feels... nah, never mind. Let's go—on our journey to grant wishes! I'll follow you anywhere♪
+この姿でいるとさ、あんたとの\n距離が近くなる気がするのよね\n一人の─\nあんただけの、妖精でいられる=When I'm in this form, I feel like we're even closer together. Just one—just your fairy alone.
+妖精のおまじないをしてあげる\nちょっと、目を閉じなさい\n…～～～フィオ、ぱーんちっ！\nダマされたわね？　…ふぅ～=I'll cast a fairy charm on you. Come on, close your eyes. ...~ Fio Punch! Fell for it, didn't you? ...Heh~
+誕生日おめでとう♪\n長い付き合いだもの\n二人っきりのお祝いも\nいいものよね…♪=Happy birthday♪ We've known each other so long—celebrating with just the two of us is kinda nice, isn't it...♪
+ハッピーバースデー！\n優秀なガイド妖精は\n記念日を忘れたりしないのよ？\n妖精の祝福を受け取りなさいっ♪=Happy birthday! A top-notch guide fairy never forgets an anniversary, y'know? Now accept this fairy's blessing♪
+
+// --- skill_data.name ---
+ルーチェ・プロデューレ=Luce Produrre
+ファータ・パルピト=Fata Palpito
+リトルノピウマ=Ritorno Piuma
+リトルノピウマ+=Ritorno Piuma+
+
+// --- skill_data.description ---
+バリア展開中の味方すべてに物理・魔法ダメージカット効果を付与する。風属性の味方のＨＰを中回復、行動速度を大アップさせる。=Grants a Physical/Magic damage reduction effect to all allies with an active barrier. Restores HP by a medium amount and boosts Action Speed by a large amount for Wind allies.
+味方全体の物理・魔法攻撃力を大アップ、物理・魔法クリティカルダメージを小アップさせる。この効果はバリア展開中の味方に対して効果量が増加する。風属性の味方のＴＰを中回復させる。=Boosts all allies' Physical and Magic Attack by a large amount and Physical and Magic Critical Damage by a small amount. These effects increase for allies with an active barrier. Restores TP by a medium amount for Wind allies.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_7fa053d47ceb:124b75ea76436b45
+r:"^バリアが展開されている味方が受ける物理ダメージを15％カットバリアが展開されている味方が受ける魔法ダメージを15％カット風属性の味方のＨＰを(\d+)回復風属性の味方の行動速度100％アップ$"=Cast time: 1.05s.\n► Reduce P.DMG taken by allies with an active barrier by 15% (12s)\n► Reduce M.DMG taken by allies with an active barrier by 15% (12s)\n► Restore $1 HP to Wind allies\n► Increase Action Speed of Wind allies by 100% (12s)
+// mimi:sk=sk_795052026f85:a4579ce2bc7fa453
+r:"^バリアが展開されている味方の物理攻撃力と魔法攻撃力を(\d+)アップバリアが展開されている味方の物理クリダメと魔法クリダメを16％アップバリアが展開されていない味方の物理攻撃力と魔法攻撃力を(\d+)アップバリアが展開されていない味方の物理クリダメと魔法クリダメを8％アップ風属性の味方のＴＰを200回復$"=Cast time: 1.05s.\n► Increase P.ATK and M.ATK of allies with an active barrier by $1 (12s)\n► Increase P.CRIT DMG and M.CRIT DMG of allies with an active barrier by 16% (12s)\n► Increase P.ATK and M.ATK of allies without an active barrier by $2 (12s)\n► Increase P.CRIT DMG and M.CRIT DMG of allies without an active barrier by 8% (12s)\n► Restore 200 TP to Wind allies

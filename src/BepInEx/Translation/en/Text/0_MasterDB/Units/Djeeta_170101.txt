@@ -1,0 +1,15 @@
+// [mimi:managed] category=Units unit_id=170101 tables=skill_data
+
+// --- skill_data.name ---
+トリプルアタック=Triple Attack
+アウレア+=Aurea+
+剣聖の賦性=Blademaster's Talent
+
+// --- skill_data.description ---
+目の前の敵１キャラに物理中ダメージを与え、自分のＴＰを中回復する。これを３回行う。=Deals medium physical damage to 1 enemy directly in front and grants a medium TP restore to self. Performs this 3 times.
+目の前の敵１キャラに物理特大ダメージを与える。自分以外の味方のＴＰを小回復させ、自分のＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。=Deals massive physical damage to 1 enemy directly in front. Grants a small TP restore to all allies other than self, and a medium TP restore to self. On first activation, grants self a state that adds 1 stack of [CHAIN] (max 5) whenever an ally activates their UB.
+目の前の敵１キャラに物理特大ダメージを与える。自分以外の味方のＴＰを中回復させ、自分の物理攻撃力、物理クリティカルを大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。=Deals massive physical damage to 1 enemy directly in front. Grants a medium TP restore to all allies other than self, grants a large boost to own physical attack and physical critical, a small boost to own physical critical damage, and a medium TP restore to self. On first activation, grants self a state that adds 1 stack of [CHAIN] (max 5) whenever an ally activates their UB.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_80e43dd62062:6eb9c90a7a3d1fad
+r:"^敵単体に(\d+)の物理ダメージ自分のＴＰを190回復敵単体に(\d+)の物理ダメージ自分のＴＰを190回復敵単体に(\d+)の物理ダメージ自分のＴＰを190回復$"=Cast time: 0.66s.\n► Deals $1 P.DMG to 1 enemy\n► Restores own TP by 190\n► Deals $2 P.DMG to 1 enemy\n► Restores own TP by 190\n► Deals $3 P.DMG to 1 enemy\n► Restores own TP by 190
