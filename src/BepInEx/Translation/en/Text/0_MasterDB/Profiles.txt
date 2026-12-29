@@ -1,4 +1,4 @@
-// [mimi:managed] category=Profiles tables=album_production_list,album_voice_list,character_love_rankup_text,clanprofile_content,guild,myprofile_content,profile_frame,unit_profile,unit_profile_display_override
+// [mimi:managed] category=Profiles tables=actual_unit_background,album_production_list,album_voice_list,character_love_rankup_text,clanprofile_content,custom_mypage,custom_mypage_group,guild,mypage_frame,myprofile_content,profile_frame,unit_profile,unit_profile_display_override,unlock_unit_condition
 
 // --- unit_profile.catch_copy ---
 記憶喪失のドラゴン娘=An amnesiac dragon girl
@@ -375,7 +375,7 @@
 エルフ=elvenfolk
 ドラゴン族=dragonfolk
 半人半竜=half-dragon
-鬼族=demon clan
+鬼族=Oni
 ハーフエルフ=half elf
 
 // --- unit_profile.age ---
@@ -391,6 +391,8 @@
 青=Blue
 
 // --- guild.description ---
+禁断の秘薬を完成させるため奮闘する錬金術ギルド。妄想爆発な天才錬金術師ルイズマリー。クワガタ推しの美女剣士イロハ。怠惰な子ども店長ソノの３人組。=An alchemy guild working tirelessly to complete the forbidden elixir. Its trio consists of the genius alchemist Louise Marie, whose imagination runs wild; the beautiful swordswoman Iroha, who's obsessed with stag beetles; and Sono, the lazy child shopkeeper.
+
 // (global_master.db_20230330)
 特別な飲食店に入店するため、ペコリーヌが結成したギルド。主な目的は食べ歩き。=The guild created by Pecorine so they could eat out together. Their main objective is to seek out new eating experiences.
 ヒヨリがギルドマスターとなり、人助けを中心に活動しているギルド。本当の目的は、同じ夢を見てきた３人がともに願う「ソルの塔の頂上への到達」。=A guild led by Hiyori that strives to help anyone in need. Spurned on by a dream they all shared, their true motive is to reach the peak of the Tower of Sol.
@@ -410,8 +412,33 @@
 奨学金審査に通過することを目的として、その達成条件である「親和性の高い共同体」をアピールするためノリで結成された、新感覚の部活風ギルド。=With the goal of securing a hefty scholarship, this school club guild was formed on a whim by its members in an attempt to prove their sociable nature.
 希少な種族、ドラゴン族の発見と保護を目的に結成。各地の探索などを行なっているが、裏ではギャングとつながっているという黒い噂も絶えないギルド。=A guild formed to locate and protect members of the rare dragonfolk race. Their official activities include exploring, but dark rumors abound of hidden connections to gangster activity.
 
+// --- actual_unit_background.unit_name_jp ---
+リーザ・ヴェーダ=Liza Veda
+
+// --- unlock_unit_condition.unit_name ---
+虹村雪=Yuki Nijimura
+遠見空花=Kuuka Tomi
+
 // --- unit_profile_display_override.unknown_3 ---
+身長=Height
+体重=Weight
 誕生日=Birthday
+種族=Race
+趣味=Hobbies
+
+// --- unit_profile_display_override.unknown_4 ---
+測定不能=Unmeasurable
+完璧、よ=Perfect, right?
+たおやかな推移=Graceful progression
+自然な推移=Natural progression
+3月6日=March 6
+3月10日=March 10
+4月3日=April 3
+4月15日=April 15
+他愛もない可愛いイタズラ=Playing harmless little pranks
+ゆっくりお風呂につかること=Taking long, leisurely baths
+花のお世話=Taking care of flowers
+ジャズを聴くこと=Listening to jazz
 
 // --- character_love_rankup_text.serif_1 ---
 // (global_master.db_20230330)
@@ -538,7 +565,11 @@
 そ、そこまでいうなら\nもらってやる=I-if you insist,\nI'll take it.
 
 // --- clanprofile_content.name ---
+不思議の国のお城=Alice in Wonderland Castle
+不思議の国の平原=Alice in Wonderland Plains
 天の川=Milky Way
+願い竹の村の昼=Wishing Bamboo Village - Day
+願い竹の村の夜=Wishing Bamboo Village - Night
 
 // (global_master.db_20230330)
 サマービーチの朝日=Summer Beach (Sunrise)
@@ -553,6 +584,8 @@
 初日の出=First Sunrise
 
 // --- myprofile_content.name ---
+グレー=Gray
+
 // (global_master.db_20230330)
 ピンク=Pink
 レッド=Red
@@ -567,6 +600,135 @@
 おまかせ=Auto
 デフォルト=Default
 アニバーサリー=Anniversary
+
+// --- custom_mypage_group.group_name ---
+プリンセスコネクト！Re:Dive 1=Princess Connect! Re:Dive 1
+プリンセスコネクト！Re:Dive 2=Princess Connect! Re:Dive 2
+プリンセスコネクト！Re:Dive 3=Princess Connect! Re:Dive 3
+プリンセスコネクト！Re:Dive 4=Princess Connect! Re:Dive 4
+プリンセスコネクト！Re:Dive Season2 1=Princess Connect! Re:Dive Season 2 1
+プリンセスコネクト！Re:Dive Season2 2=Princess Connect! Re:Dive Season 2 2
+プリンセスコネクト！Re:Dive Season2 3=Princess Connect! Re:Dive Season 2 3
+プリンセスコネクト！Re:Dive Season2 全巻購入特典=Princess Connect! Re:Dive Season 2 - Complete Series Purchase Bonus
+CD購入特典=CD Purchase Bonus
+Shadowverse EVOLVE 特典=Shadowverse EVOLVE Bonus
+プリンセスコネクト！Re:Dive 3周年記念=Princess Connect! Re:Dive 3rd Anniversary
+公式アートワークス Vol.3 発売記念アイテム=Official Artworks Vol. 3 Release Commemorative Items
+プリンセスコネクト！Re:Dive 3.5周年記念=Princess Connect! Re:Dive 3.5th Anniversary
+プリンセスコネクト！Re:Dive 4周年記念=Princess Connect! Re:Dive 4th Anniversary
+プリンセスコネクト！Re:Dive 4.5周年記念=Princess Connect! Re:Dive 4.5th Anniversary
+プリンセスコネクト！Re:Dive 5周年記念=Princess Connect! Re:Dive 5th Anniversary
+プリンセスコネクト！Re:Dive 6周年記念=Princess Connect! Re:Dive 6th Anniversary
+プリンセスコネクト！Re:Dive 7周年記念=Princess Connect! Re:Dive 7th Anniversary
+プリンセスコネクト！Re:Dive 8周年記念=Princess Connect! Re:Dive 8th Anniversary
+ストーリーイベント=Story Events
+ミニゲーム・ミニコンテンツ=Mini-Games & Mini-Content
+ローソンコラボ記念=Lawson Collaboration Commemoration
+TANITAコラボ記念=TANITA Collaboration Commemoration
+2024年バレンタイン記念=2024 Valentine's Day Commemoration
+銀だこハイボール酒場コラボ記念=Gindaco Highball Sakaba Collaboration Commemoration
+豊島園 庭の湯コラボ記念=Toshimaen Niwa-no-Yu Collaboration Commemoration
+劇場版『ゾンビランドサガ ゆめぎんがパラダイス』コラボ記念=Zombie Land Saga: Yumeginga Paradise Movie Collaboration Commemoration
+プリコネフェス2026 特別協賛記念=PriConne Fes 2026 Special Sponsor Commemoration
+
+// --- custom_mypage.still_name ---
+アニメオリジナル　コッコロカスタムマイページ=Anime Original Kokkoro Custom My Page
+アニメオリジナル　キャルカスタムマイページ=Anime Original Karyl Custom My Page
+アニメオリジナルカスタムマイページ=Anime Original Custom My Page
+アニメオリジナル　ペコリーヌカスタムマイページ=Anime Original Pecorine Custom My Page
+3周年記念カスタムマイページ1=3rd Anniversary Custom My Page 1
+3周年記念カスタムマイページ2=3rd Anniversary Custom My Page 2
+3周年記念カスタムマイページ3=3rd Anniversary Custom My Page 3
+公式アートワークス Vol.3 発売記念アイテム1=Official Artworks Vol. 3 Release Commemorative Item 1
+公式アートワークス Vol.3 発売記念アイテム2=Official Artworks Vol. 3 Release Commemorative Item 2
+公式アートワークス Vol.3 発売記念アイテム3=Official Artworks Vol. 3 Release Commemorative Item 3
+3.5周年記念カスタムマイページ1=3.5th Anniversary Custom My Page 1
+3.5周年記念カスタムマイページ2=3.5th Anniversary Custom My Page 2
+ミヤコ's キッチン 究極への道=Miyako's Kitchen: The Road to the Ultimate
+4周年記念カスタムマイページ=4th Anniversary Custom My Page
+みんなの好きなもの=Everyone's Favorite Things
+みんなでお花見=Cherry Blossom Viewing Together
+5月の連休！=Golden Week Holidays!
+梅雨の合唱隊=Rainy Season Choir
+夏の森の探検隊=Summer Forest Explorers
+夏の思い出=Summer Memories
+夏のピクニック=Summer Picnic
+4.5周年記念カスタムマイページ1=4.5th Anniversary Custom My Page 1
+4.5周年記念カスタムマイページ2=4.5th Anniversary Custom My Page 2
+みんなでお月見=Moon Viewing Together
+ハロウィンパーティ=Halloween Party
+秋といえば......=When You Think of Autumn...
+正月のひと時=A Moment of New Year
+追想のデフラグ カスタムマイページ=Recollection Defrag Custom My Page
+ローソンコラボ記念カスタムマイページ=Lawson Collaboration Commemorative Custom My Page
+5周年記念カスタムマイページ=5th Anniversary Custom My Page
+そしてまた、春の訪れ=And Then, Spring Comes Again
+太鼓の匠のポスター=Taiko Master Poster
+思い出の軌跡=A Trail of Memories
+TANITAコラボ記念カスタムマイページ=TANITA Collaboration Commemorative Custom My Page
+アドベントカレンダー カスタムマイページ=Advent Calendar Custom My Page
+サウンドトラックVol.6 購入特典カスタムマイページ=Soundtrack Vol. 6 Purchase Bonus Custom My Page
+キャラクターソングアルバムVol.5 購入特典カスタムマイページ=Character Song Album Vol. 5 Purchase Bonus Custom My Page
+「I Wish　握りしめるこの手を」キービジュアル カスタムマイぺージ="I Wish: The Hand I Clasp" Key Visual Custom My Page
+6周年記念カスタムマイページ　ロゴあり=6th Anniversary Custom My Page (with Logo)
+6周年記念カスタムマイページ　ロゴなし=6th Anniversary Custom My Page (without Logo)
+2024年バレンタイン記念カスタムマイページ　ペコリーヌ=2024 Valentine's Day Commemorative Custom My Page Pecorine
+2024年バレンタイン記念カスタムマイページ　コッコロ=2024 Valentine's Day Commemorative Custom My Page Kokkoro
+2024年バレンタイン記念カスタムマイページ　キャル=2024 Valentine's Day Commemorative Custom My Page Kyaru
+2024年バレンタイン記念カスタムマイページ　シェフィ=2024 Valentine's Day Commemorative Custom My Page Sheffy
+アナザーウィッシュ・ログ カスタムマイページ=Another Wish Log Custom My Page
+サマーフォトフィックス カスタムマイページ=Summer Photofix Custom My Page
+銀だこハイボール酒場コラボ記念カスタムマイページ=Gindaco Highball Sakaba Collaboration Commemorative Custom My Page
+おかえりシェフィ！ カスタムマイページ=Welcome Back, Sheffy! Custom My Page
+キャラクターソングアルバムVol.6 購入特典カスタムマイページ=Character Song Album Vol. 6 Purchase Bonus Custom My Page
+「ダイブ・アストルム　七つの願いと創世の残響」キービジュアル カスタムマイぺージ="Dive Astrum: The Seven Wishes and the Echoes of Creation" Key Visual Custom My Page
+7周年記念カスタムマイページ=7th Anniversary Custom My Page
+「, And I Will　掴み取るこの手で」特別イラスト カスタムマイぺージ=", And I Will: With These Hands, I'll Seize It" Special Illustration Custom My Page
+豊島園 庭の湯コラボ記念カスタムマイページ　【なかよし部】=Toshimaen Niwa no Yu Collaboration Commemorative Custom My Page [Friendship Club]
+豊島園 庭の湯コラボ記念カスタムマイページ　ユニ=Toshimaen Niwa no Yu Collaboration Commemorative Custom My Page Yuni
+豊島園 庭の湯コラボ記念カスタムマイページ　クロエ=Toshimaen Niwa no Yu Collaboration Commemorative Custom My Page Chloe
+豊島園 庭の湯コラボ記念カスタムマイページ　チエル=Toshimaen Niwa no Yu Collaboration Commemorative Custom My Page Chieru
+劇場版『ゾンビランドサガ ゆめぎんがパラダイス』コラボ記念 カスタムマイページ=Zombie Land Saga: Yumeginga Paradise Film Collaboration Commemorative Custom My Page
+Shadowverse EVOLVE 特典カスタムマイページA=Shadowverse EVOLVE Bonus Custom My Page A
+Shadowverse EVOLVE 特典カスタムマイページB=Shadowverse EVOLVE Bonus Custom My Page B
+Shadowverse EVOLVE 特典カスタムマイページC=Shadowverse EVOLVE Bonus Custom My Page C
+福弾ける出張ビストロ　サレン=A Burst of Good Fortune: Traveling Bistro Saren
+福弾ける出張ビストロ　アオイ=A Burst of Good Fortune: Traveling Bistro Aoi
+福弾ける出張ビストロ　ユカリ=A Burst of Good Fortune: Traveling Bistro Yukari
+福弾ける出張ビストロ　トモ=A Burst of Good Fortune: Traveling Bistro Tomo
+福弾ける出張ビストロ　シズル=A Burst of Good Fortune: Traveling Bistro Shizuru
+福弾ける出張ビストロ　スズメ=A Burst of Good Fortune: Traveling Bistro Suzume
+福弾ける出張ビストロ　クウカ=A Burst of Good Fortune: Traveling Bistro Kuuka
+福弾ける出張ビストロ　ルカ=A Burst of Good Fortune: Traveling Bistro Ruka
+福弾ける出張ビストロ　ジュン=A Burst of Good Fortune: Traveling Bistro Jun
+福弾ける出張ビストロ　シオリ=A Burst of Good Fortune: Traveling Bistro Shiori
+福弾ける出張ビストロ　アンナ=A Burst of Good Fortune: Traveling Bistro Anna
+福弾ける出張ビストロ　エリコ=A Burst of Good Fortune: Traveling Bistro Eriko
+福弾ける出張ビストロ　イリヤ=A Burst of Good Fortune: Traveling Bistro Illya
+福弾ける出張ビストロ　リノ=A Burst of Good Fortune: Traveling Bistro Rino
+福弾ける出張ビストロ　チカ=A Burst of Good Fortune: Traveling Bistro Chika
+福弾ける出張ビストロ　アキノ=A Burst of Good Fortune: Traveling Bistro Akino
+福弾ける出張ビストロ　ミヤコ=A Burst of Good Fortune: Traveling Bistro Miyako
+福弾ける出張ビストロ　スズナ=A Burst of Good Fortune: Traveling Bistro Suzuna
+福弾ける出張ビストロ　アカリ=A Burst of Good Fortune: Traveling Bistro Akari
+福弾ける出張ビストロ　ハツネ=A Burst of Good Fortune: Traveling Bistro Hatsune
+「Grand Cru Royal　召しませ！ハートフルコース」KV カスタムマイぺージA="Grand Cru Royal: Let's Enjoy a Heartwarming Course!" Key Visual Custom My Page A
+「Grand Cru Royal　召しませ！ハートフルコース」KV カスタムマイぺージB="Grand Cru Royal: Let's Enjoy a Heartwarming Course!" Key Visual Custom My Page B
+8周年記念カスタムマイページ=8th Anniversary Custom My Page
+プリコネフェス2026 特別協賛記念カスタムマイぺージA=Princess Connect! Fes 2026 Special Sponsor Commemorative Custom My Page A
+プリコネフェス2026 特別協賛記念カスタムマイぺージB=Princess Connect! Fes 2026 Special Sponsor Commemorative Custom My Page B
+キャラクターソングアルバムVol.7 購入特典カスタムマイページ=Character Song Album Vol. 7 Purchase Bonus Custom My Page
+
+// --- mypage_frame.frame_name ---
+トゥインクルサマーゲーム　夏海にきらめく三つの想い=Twinkle Summer Game: Three Hearts Shining on the Summer Sea
+浮島と飛空艇フレーム=Floating Island and Airship Frame
+
+// --- mypage_frame.description ---
+ストーリーイベント「エンジョイ＆リフレッシュ！　でこぼこガールズ・キャンプ」の\nミッション「アストライアタケモドキを1体倒そう（HARD限定）」を達成すると確認できます。=You can view it after completing the Story Event "Enjoy & Refresh! Bumpy Girls' Camp" mission "Defeat 1 Astraia Bamboo Mimic (HARD only)."
+ストーリーイベント「トゥインクルサマーゲーム　夏海にきらめく三つの想い」の\nミッション「海将タツノココマンダーを1体倒そう（HARD限定）」を達成すると確認できます。=You can view it after completing the Story Event "Twinkle Summer Game: Three Feelings Shining on the Summer Sea" mission "Defeat 1 Sea General Tatsunoko Commander (HARD only)."
+ストーリーイベント「リトル・サマー・メモリーズ　渚でみつけた小さな幸せ」の\nミッション「ムーンレイゲートを1体倒そう（HARD限定）」を達成すると確認できます。=You can view it after completing the Story Event "Little Summer Memories: A Little Happiness Found at the Shore" mission "Defeat 1 Moonray Gate (HARD only)."
+ストーリーイベント「マホマホ・ミラクル・ジャーニー！　旅する少女と最果ての大樹」の\nミッション「哀執のバロメッツを1体倒そう（HARD限定）」を達成すると確認できます。=You can view it after completing the Story Event "Maho-Maho Miracle Journey! The Traveling Girl and the Tree at the World's End" mission "Defeat 1 Baromett of Grief (HARD only)."
+ストーリーイベント「コネクト・ウィズ・ブルー　少女が空に至るまで」の\nミニコンテンツ「ランドソル一期一会」の「人気者は遅れてやってくる」を閲覧すると確認できます。=You can view it by watching "The Popular One Arrives Late" in the "A Chance Encounter in Landosol" mini-content of the Story Event "Connect with Blue: The Girl's Journey to the Sky."
 
 // --- album_production_list.title ---
 // (global_master.db_20230330)

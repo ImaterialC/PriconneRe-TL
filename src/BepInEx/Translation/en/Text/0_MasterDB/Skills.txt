@@ -1,6 +1,93 @@
-// [mimi:managed] category=Skills tables=ailment_data,team_skill_title
+// [mimi:managed] category=Skills tables=ailment_data,param_type,quest_guide_skill_description,spskill_label_data,talent_skill_title,team_skill_title
+
+// --- spskill_label_data ---
+通常時=Normal
+装備中=Equipped
+
+特殊スキル=Special Skill
+
+権能解放中=Power Unleashed
+
+パターン変化中=Pattern Shift Active
+
+変身中=Transformed
+
+初回発動時=On First Activation
+
+共闘中=During Co-op Battle
+
+【フルチャージ】中=During [Full Charge]
+
+鬼化中=In Oni Mode
+
+召喚体スキル=Summoned Unit Skill
+
+特殊効果=Special Effect
+
+パターン変化後=After Pattern Shift
+
+// --- quest_guide_skill_description ---
+味方全体の物攻/魔攻[#up:+500％]=All allies' physical/magic attack [#up:+500％]
+
+味方全体の物防/魔防[#up:+250％]=All allies' physical/magic defense [#up:+250％]
+
+味方全体の物理/魔法与ダメ[#up:+100％]=All allies' physical/magic damage dealt [#up:+100％]
 
 // --- ailment_data ---
+時間停止=Time Stop
+
+ＨＰ回復量減少=HP Recovery Reduction
+
+被ダメージアップ（弱体効果数）=Damage Taken Up (Number of Debuffs)
+
+結晶化=Crystallization
+
+スロウ(重複可能)=Slow (Stackable)
+
+ヘイスト(重複可能)=Haste (Stackable)
+
+ステータスアップ解除=Stat Buff Removal
+
+バリア解除=Barrier Removal
+
+黒炎=Black Flame
+
+行動速度アップフィールド=Action Speed Up Field
+
+行動速度ダウンフィールド=Action Speed Down Field
+
+殴り刻印（攻撃ヒット）=Strike Mark (On Hit)
+
+状態異常時間延長=Ailment Duration Extension
+
+執着=Fixation
+
+操糸=Puppet Strings
+
+絶怠霊度=Absolute Sloth Gauge
+
+割合ダメージ=Percentage Damage
+
+遮絶の操糸=Sealing Puppet Strings
+
+聖浄の光=Light of Purification
+
+殴り刻印（クリティカル）=Strike Mark (Critical)
+
+ＨＰ回復無効=HP Recovery Nullification
+
+継続ダメージ上昇=Damage Over Time Up
+
+無敵=Invincibility
+
+物理回避=Physical Evasion
+
+魔法回避=Magic Evasion
+
+凍傷=Frostbite
+
+凍蝕=Frost Corrosion
+
 // (global_master.db_20230330)
 スロウ=Slow
 
@@ -56,5 +143,111 @@
 
 ＨＰ変化=HP Change
 
+// --- param_type ---
+ＨＰ=HP
+
+物理攻撃力=Physical Attack
+
+物理防御力=Physical Defense
+
+魔法攻撃力=Magic Attack
+
+魔法防御力=Magic Defense
+
+物理クリティカル=Physical Critical Rate
+
+魔法クリティカル=Magic Critical Rate
+
+回避=Evasion
+
+ＨＰ吸収=HP Drain
+
+ＨＰ自動回復=HP Auto Recovery
+
+ＴＰ自動回復=TP Auto Recovery
+
+物理貫通ダメージ=Physical Penetration Damage
+
+魔法貫通ダメージ=Magic Penetration Damage
+
+ＴＰ上昇=TP Gain
+
+回復量上昇=Healing Amount Up
+
+ＴＰ消費軽減=TP Cost Reduction
+
+命中=Accuracy
+
+物理クリティカルダメージ=Physical Critical Damage
+
+魔法クリティカルダメージ=Magic Critical Damage
+
+物理与ダメージ=Physical Damage Dealt
+
+魔法与ダメージ=Magic Damage Dealt
+
+属性ボーナス=Elemental Bonus
+
+状態異常命中=Ailment Accuracy
+
+通常攻撃強化=Normal Attack Boost
+
+バフ強化=Buff Effect Boost
+
+回復強化=Healing Boost
+
 // --- team_skill_title ---
+ＨＰ強化=HP Boost
+
+物理攻撃力強化=Physical Attack Boost
+
+物理防御力強化=Physical Defense Boost
+
+魔法攻撃力強化=Magic Attack Boost
+
+魔法防御力強化=Magic Defense Boost
+
+物理クリティカル強化=Physical Critical Rate Boost
+
+魔法クリティカル強化=Magic Critical Rate Boost
+
+回避強化=Evasion Boost
+
+ＨＰ吸収強化=HP Drain Boost
+
+ＨＰ自動回復強化=HP Auto Recovery Boost
+
+ＴＰ自動回復強化=TP Auto Recovery Boost
+
+物理貫通ダメージ強化=Physical Penetration Damage Boost
+
+魔法貫通ダメージ強化=Magic Penetration Damage Boost
+
+ＴＰ上昇強化=TP Gain Boost
+
+回復量上昇強化=Healing Amount Up Boost
+
+ＴＰ消費軽減強化=TP Cost Reduction Boost
+
+命中強化=Accuracy Boost
+
+物理・魔法攻撃力強化=Physical/Magic Attack Boost
+
+物理・魔法防御力強化=Physical/Magic Defense Boost
+
+物理・魔法クリティカル強化=Physical/Magic Critical Rate Boost
+
+物理クリティカルダメージ強化=Physical Critical Damage Boost
+
+魔法クリティカルダメージ強化=Magic Critical Damage Boost
+
+物理与ダメージ強化=Physical Damage Dealt Boost
+
+魔法与ダメージ強化=Magic Damage Dealt Boost
+
 属性ボーナス強化=Elemental Bonus Up
+
+// --- talent_skill_title ---
+物理クリダメ強化=Physical Crit Damage Boost
+
+魔法クリダメ強化=Magic Crit Damage Boost

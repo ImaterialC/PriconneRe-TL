@@ -1,6 +1,160 @@
-// [mimi:managed] category=Raids tables=kaiser_quest_data,sekai_top_data,space_battle_data,space_top_data,sre_mission_data
+// [mimi:managed] category=Raids tables=acn_mission_data,acn_quest_data,empress_sfc_navi_comment,kaiser_quest_data,legion_battle_bonus,legion_mission_category_data,legion_mission_data,mre_mission_data,mre_navi_comment,mre_setting,mre_story_data,mre_tutorial_data,sekai_top_data,sfc_group_name,sfc_navi_comment,sfc_schedule,space_battle_data,space_top_data,sre_announce_data,sre_battle_bonus,sre_boss_data,sre_mission_category_data,sre_mission_data,sre_tutorial_data
+
+// --- legion_battle_bonus ---
+ＴＰ250アップ=TP +250
+バトル開始時、味方のＴＰが250アップ=At the start of battle, all allies' TP increases by 250.
+
+物理攻撃ダウン90秒=Physical ATK Down: 90 Seconds
+バトル開始から90秒間、敵の物理攻撃力がダウン=Enemies' physical attack is reduced for 90 seconds at the start of battle.
+
+物理防御ダウン90秒=Physical DEF Down: 90 Seconds
+バトル開始から90秒間、敵の物理防御力がダウン=Enemies' physical defense is reduced for 90 seconds at the start of battle.
+
+魔法防御ダウン90秒=Magic DEF Down: 90 Seconds
+バトル開始から90秒間、敵の魔法防御力がダウン=Enemies' magic defense is reduced for 90 seconds at the start of battle.
+
+ＴＰ150アップ=TP +150
+バトル開始時、味方のＴＰが150アップ=All allies' TP increases by 150 at the start of battle.
+
+無敵10秒=Invincibility: 10 Seconds
+バトル開始から10秒間、味方が無敵状態になる=Allies are invincible for 10 seconds at the start of battle.
+
+魔法攻撃アップ90秒=Magic ATK Up: 90 Seconds
+バトル開始から90秒間、味方の魔法攻撃力がアップ=All allies' magic attack increases for 90 seconds at the start of battle.
+
+物理攻撃アップ90秒=Physical ATK Up: 90 Seconds
+バトル開始から90秒間、味方の物理攻撃力がアップ=All allies' physical attack increases for 90 seconds at the start of battle.
+
+毎秒ＨＰ回復90秒=HP Regen: 90 Seconds
+バトル開始から90秒間、味方のＨＰが毎秒回復=Allies recover HP every second for 90 seconds at the start of battle.
+
+毎秒ＴＰアップ90秒=TP Regen: 90 Seconds
+バトル開始から90秒間、味方のＴＰが毎秒アップ=Allies gain TP every second for 90 seconds at the start of battle.
+
+ＴＰ50アップ=TP +50
+バトル開始時、味方のＴＰが50アップ=All allies' TP increases by 50 at the start of battle.
+
+火傷ダメージ10秒=Burn: 10 Seconds
+バトル開始から10秒間、敵が火傷状態になる=Enemies are inflicted with Burn for 10 seconds at the start of battle.
+
+ＴＰ100アップ=TP +100
+バトル開始時、味方のＴＰが100アップ=All allies' TP increases by 100 at the start of battle.
+
+毒ダメージ10秒=Poison: 10 Seconds
+バトル開始から10秒間、敵が毒状態になる=Enemies are inflicted with Poison for 10 seconds at the start of battle.
+
+魔法攻撃ダウン90秒=Magic ATK Down: 90 Seconds
+バトル開始から90秒間、敵の魔法攻撃力がダウン=Enemies' magic attack is reduced for 90 seconds at the start of battle.
+
+// --- legion_mission_category_data ---
+共通=Common
+
+// --- legion_mission_data ---
+1回バトルしよう=Battle 1 time.
+
+5回バトルしよう=Battle 5 times.
+
+10回バトルしよう=Battle 10 times.
+
+15回バトルしよう=Battle 15 times.
+
+20回バトルしよう=Battle 20 times.
+
+25回バトルしよう=Battle 25 times.
+
+30回バトルしよう=Battle 30 times.
+
+35回バトルしよう=Battle 35 times.
+
+40回バトルしよう=Battle 40 times.
+
+ミソラに累積300万ダメージ与えよう=Deal a total of 3,000,000 damage to Misora.
+
+ミソラに累積900万ダメージ与えよう=Deal a total of 9,000,000 damage to Misora.
+
+ミソラに累積1500万ダメージ与えよう=Deal a total of 15,000,000 damage to Misora.
+
+ミソラに1度のバトルで100万ダメージ与えよう=Deal 1,000,000 damage to Misora in a single battle.
+
+ミソラに1度のバトルで300万ダメージ与えよう=Deal 3,000,000 damage to Misora in a single battle.
+
+ランファに累積500万ダメージ与えよう=Deal a total of 5,000,000 damage to Ranpha.
+
+ランファに累積1500万ダメージ与えよう=Deal a total of 15,000,000 damage to Ranpha.
+
+ランファに累積2400万ダメージ与えよう=Deal a total of 24,000,000 damage to Ranpha.
+
+ランファに1度のバトルで200万ダメージ与えよう=Deal 2,000,000 damage to Ranpha in a single battle.
+
+ランファに1度のバトルで500万ダメージ与えよう=Deal 5,000,000 damage to Ranpha in a single battle.
+
+アゾールドに累積300万ダメージ与えよう=Deal 3,000,000 damage to Azold in total
+
+アゾールドに累積900万ダメージ与えよう=Deal 9,000,000 damage to Azold in total
+
+アゾールドに累積1500万ダメージ与えよう=Deal 15,000,000 damage to Azold in total
+
+アゾールドに1度のバトルで100万ダメージ与えよう=Deal 1,000,000 damage to Azold in one battle
+
+アゾールドに1度のバトルで300万ダメージ与えよう=Deal 3,000,000 damage to Azold in one battle
+
+カリザに累積500万ダメージ与えよう=Deal 5,000,000 damage to Kariza in total
+
+カリザに累積1500万ダメージ与えよう=Deal 15,000,000 damage to Kariza in total
+
+カリザに累積2400万ダメージ与えよう=Deal 24,000,000 damage to Kariza in total
+
+カリザに1度のバトルで200万ダメージ与えよう=Deal 2,000,000 damage to Kariza in one battle
+
+カリザに1度のバトルで500万ダメージ与えよう=Deal 5,000,000 damage to Kariza in one battle
+
+// --- sre_boss_data ---
+アルマ＆オラム=Alma & Oram
+
+なかよしX＆名もなき芸術=Besties X & Nameless Art
+
+// --- sre_battle_bonus ---
+TP250アップ=TP +250
+
+TP1000アップ=TP +1,000
+バトル開始時、味方のＴＰが1000アップ=At the start of battle, all allies' TP increases by 1,000.
+
+無敵15秒=Invincibility: 15 Seconds
+バトル開始から15秒間、味方が無敵状態になる=Allies are invincible for 15 seconds at the start of battle.
+
+スタン15秒=Stun: 15 Seconds
+バトル開始から15秒間、敵がスタン状態になる=Enemies are stunned for 15 seconds at the start of battle.
+
+TP150アップ=TP +150
+
+// --- sre_mission_category_data ---
+フェーズ1=Phase 1
+
+フェーズ2=Phase 2
+
+フェーズ3=Phase 3
 
 // --- sre_mission_data ---
+黒の王ジャバウォックに累積500万ダメージ与えよう=Deal 5,000,000 damage to Jabberwock, the Black King in total
+
+黒の王ジャバウォックに累積750万ダメージ与えよう=Deal 7,500,000 damage to Jabberwock, the Black King in total
+
+黒の王ジャバウォックに累積1000万ダメージ与えよう=Deal 10,000,000 damage to Jabberwock, the Black King in total
+
+黒の王ジャバウォックに1度のバトルで250万ダメージ与えよう=Deal 2,500,000 damage to Jabberwock, the Black King in one battle
+
+黒の王ジャバウォックに1度のバトルで500万ダメージ与えよう=Deal 5,000,000 damage to Jabberwock, the Black King in one battle
+
+暴走のイノセントボウに累積500万ダメージ与えよう=Deal 5,000,000 damage to Rampaging Innocent Bow in total
+
+暴走のイノセントボウに累積750万ダメージ与えよう=Deal 7,500,000 damage to Rampaging Innocent Bow in total
+
+暴走のイノセントボウに累積1000万ダメージ与えよう=Deal 10,000,000 damage to Rampaging Innocent Bow in total
+
+暴走のイノセントボウに1度のバトルで250万ダメージ与えよう=Deal 2,500,000 damage to Rampaging Innocent Bow in one battle
+
+暴走のイノセントボウに1度のバトルで500万ダメージ与えよう=Deal 5,000,000 damage to Rampaging Innocent Bow in one battle
+
 ファントムバロンに累積500万ダメージ与えよう=Deal 5,000,000 damage to Phantom Baron in total
 
 ファントムバロンに累積750万ダメージ与えよう=Deal 7,500,000 damage to Phantom Baron in total
@@ -21,6 +175,1003 @@
 
 テンタパスに1度のバトルで500万ダメージ与えよう=Deal 5,000,000 damage to Tentapus in one battle
 
+ゴウシンに累積500万ダメージ与えよう=Deal 5,000,000 damage to Goushin in total
+
+ゴウシンに累積750万ダメージ与えよう=Deal 7,500,000 damage to Goushin in total
+
+ゴウシンに累積1000万ダメージ与えよう=Deal 10,000,000 damage to Goushin in total
+
+ゴウシンに累積1億1000万ダメージ与えよう=Deal 110,000,000 damage to Goushin in total
+
+ゴウシンに1度のバトルで250万ダメージ与えよう=Deal 2,500,000 damage to Goushin in one battle
+
+ゴウシンに1度のバトルで500万ダメージ与えよう=Deal 5,000,000 damage to Goushin in one battle
+
+ゴウシンに1度のバトルで2200万ダメージ与えよう=Deal 22,000,000 damage to Goushin in one battle
+
+アルマ＆オラムに累積500万ダメージ与えよう=Deal 5,000,000 damage to Alma & Oram in total
+
+アルマ＆オラムに累積750万ダメージ与えよう=Deal 7,500,000 damage to Alma & Oram in total
+
+アルマ＆オラムに累積1000万ダメージ与えよう=Deal 10,000,000 damage to Alma & Oram in total
+
+アルマ＆オラムに累積1億ダメージ与えよう=Deal 100,000,000 damage to Alma & Oram in total
+
+アルマ＆オラムに1度のバトルで250万ダメージ与えよう=Deal 2,500,000 damage to Alma & Oram in one battle
+
+アルマ＆オラムに1度のバトルで500万ダメージ与えよう=Deal 5,000,000 damage to Alma & Oram in one battle
+
+アルマ＆オラムに1度のバトルで2000万ダメージ与えよう=Deal 20,000,000 damage to Alma & Oram in one battle
+
+なかよしX＆名もなき芸術に累積500万ダメージ与えよう=Deal 5,000,000 damage to Besties X & Nameless Art in total
+
+なかよしX＆名もなき芸術に累積750万ダメージ与えよう=Deal 7,500,000 damage to Besties X & Nameless Art in total
+
+なかよしX＆名もなき芸術に累積1000万ダメージ与えよう=Deal 10,000,000 damage to Besties X & Nameless Art in total
+
+なかよしX＆名もなき芸術に累積1億2000万ダメージ与えよう=Deal 120,000,000 damage to Besties X & Nameless Art in total
+
+なかよしX＆名もなき芸術に1度のバトルで250万ダメージ与えよう=Deal 2,500,000 damage to Besties X & Nameless Art in one battle
+
+なかよしX＆名もなき芸術に1度のバトルで500万ダメージ与えよう=Deal 5,000,000 damage to Besties X & Nameless Art in one battle
+
+なかよしX＆名もなき芸術に1度のバトルで2400万ダメージ与えよう=Deal 24,000,000 damage to Besties X & Nameless Art in one battle
+
+1回ボスに挑戦しよう=Challenge a boss once.
+
+5回ボスに挑戦しよう=Challenge a boss 5 times.
+
+10回ボスに挑戦しよう=Challenge a boss 10 times.
+
+20回ボスに挑戦しよう=Challenge a boss 20 times.
+
+30回ボスに挑戦しよう=Challenge a boss 30 times.
+
+リーザに累計5000万ダメージ与えよう=Deal a total of 50,000,000 damage to Liza.
+
+リーザに累計1億ダメージ与えよう=Deal a total of 100,000,000 damage to Liza.
+
+リーザに累計2億ダメージ与えよう=Deal a total of 200,000,000 damage to Liza.
+
+リーザに1度のバトルで1億ダメージ与えよう=Deal 100,000,000 damage to Liza in a single battle.
+
+リーザに1度のバトルで2億ダメージ与えよう=Deal 200,000,000 damage to Liza in a single battle.
+
+アルシャトに累計5000万ダメージ与えよう=Deal 50,000,000 damage to Alshat in total
+
+アルシャトに累計1億ダメージ与えよう=Deal 100,000,000 damage to Alshat in total
+
+アルシャトに累計2億ダメージ与えよう=Deal 200,000,000 damage to Alshat in total
+
+アルシャトに1度のバトルで1億ダメージ与えよう=Deal 100,000,000 damage to Alshat in one battle
+
+アルシャトに1度のバトルで2億ダメージ与えよう=Deal 200,000,000 damage to Alshat in one battle
+
+フレイヤに累計7500万ダメージ与えよう=Deal 75,000,000 damage to Freyja in total
+
+フレイヤに累計1億5000万ダメージ与えよう=Deal 150,000,000 damage to Freyja in total
+
+フレイヤに累計3億ダメージ与えよう=Deal 300,000,000 damage to Freyja in total
+
+フレイヤに1度のバトルで1億5000万ダメージ与えよう=Deal 150,000,000 damage to Freyja in one battle
+
+フレイヤに1度のバトルで3億ダメージ与えよう=Deal 300,000,000 damage to Freyja in one battle
+
+ミロクに累計6250万ダメージ与えよう=Deal 62,500,000 damage to Miroku in total
+
+ミロクに累計1億2500万ダメージ与えよう=Deal 125,000,000 damage to Miroku in total
+
+ミロクに累計2億5000万ダメージ与えよう=Deal 250,000,000 damage to Miroku in total
+
+ミロクに1度のバトルで1億2500万ダメージ与えよう=Deal 125,000,000 damage to Miroku in one battle
+
+ミロクに1度のバトルで2億5000万ダメージ与えよう=Deal 250,000,000 damage to Miroku in one battle
+
+覇瞳皇帝に累計6250万ダメージ与えよう=Deal a total of 62,500,000 damage to Kaiser Insight.
+
+覇瞳皇帝に累計1億2500万ダメージ与えよう=Deal a total of 125,000,000 damage to Kaiser Insight.
+
+覇瞳皇帝に累計2億5000万ダメージ与えよう=Deal a total of 250,000,000 damage to Kaiser Insight.
+
+覇瞳皇帝に1度のバトルで1億2500万ダメージ与えよう=Deal 125,000,000 damage to Kaiser Insight in a single battle.
+
+覇瞳皇帝に1度のバトルで2億5000万ダメージ与えよう=Deal 250,000,000 damage to Kaiser Insight in a single battle.
+
+幻境竜后＆ソルドラゴンに累計1億2500万ダメージ与えよう=Deal 125,000,000 damage to Vision Empress & Sol Dragon in total
+
+幻境竜后＆ソルドラゴンに累計2億5000万ダメージ与えよう=Deal 250,000,000 damage to Vision Empress & Sol Dragon in total
+
+幻境竜后＆ソルドラゴンに累計5億ダメージ与えよう=Deal 500,000,000 damage to Vision Empress & Sol Dragon in total
+
+幻境竜后＆ソルドラゴンに累計20億ダメージ与えよう=Deal 2,000,000,000 damage to Vision Empress & Sol Dragon in total
+
+幻境竜后＆ソルドラゴンに1度のバトルで1億2500万ダメージ与えよう=Deal 125,000,000 damage to Vision Empress & Sol Dragon in one battle
+
+幻境竜后＆ソルドラゴンに1度のバトルで2億5000万ダメージ与えよう=Deal 250,000,000 damage to Vision Empress & Sol Dragon in one battle
+
+幻境竜后＆ソルドラゴンに1度のバトルで5億ダメージ与えよう=Deal 500,000,000 damage to Vision Empress & Sol Dragon in one battle
+
+// --- sre_tutorial_data ---
+因縁の強敵たち…更に幻境竜后を倒さねば、未来はありません。\n皆様と力を合わせて全てのボスを完全討伐し、\n全フェーズの攻略を目指しましょう。=Our bitter rivals... We must also defeat the Vision Empress,\nor there will be no future. Join forces with everyone to\ncompletely defeat every boss and clear all phases.
+
+皆様で協力して『Total HP』を0にすると完全討伐となります。\nこの戦いに参加した皆様全員が報酬を獲得できるようです。\n受け取りは期間中のみのようなので、注意してくださいませ。=Work together to reduce 'Total HP' to 0 and completely defeat the bosses.\nEveryone who takes part in the battle will receive rewards.\nPlease note that rewards can only be claimed during the event period.
+
+特定のお仲間は、バトルでより力を発揮しやすいようです。\nもし育成ができていないお仲間がいる場合は、今回はマナを使わずに\nサポートキャラを編成できますので試してみましょう。=Certain allies seem to be more effective in battle.\nIf you have allies who aren't fully trained, try deploying support characters\nthis time, since you can do so without spending Mana.
+
+皆様で力を合わせて『Total HP』を減らすと、バーストダウンが発生\nするようです。一定時間、バトルが有利になる効果が発動するように\nなります。時間経過で特別なバーストダウンも発生するようです。=When everyone works together to reduce 'Total HP', a Burst Down will occur.\nIt activates effects that give everyone an advantage in battle for a set time.\nSpecial Burst Downs may also occur as time passes.
+
+ボスを完全討伐する度に、バーストエンドが発生するようです。\n残りのボスとのバトルが有利になる効果が発動いたしますので、\n苦戦していたボスにももう一度挑戦してみると良いかもしれません。=It seems a Burst End occurs each time a boss is completely defeated.\nIt activates effects that give you an advantage against the remaining bosses,\nso why not challenge a boss you've struggled with again?
+
+全てのフェーズを攻略すると、いよいよ最終決戦です。\n各ボスは次のフェーズが始まると戦えなくなるので、完全討伐まで\nたくさん撃退して報酬をたくさん獲得いたしましょう。=Once all phases have been cleared, the final battle awaits.\nEach boss becomes unavailable once the next phase begins, so defeat as many as you can\nand earn lots of rewards before achieving total victory.
+
+幻境竜后との最終決戦の時がやってまいりました。\n最終決戦には何度でも挑戦が可能でございます。\n失敗しても編成を考え直せるので、焦らずに最終決戦にのぞみましょう。=The time for the final battle against the Vision Empress has come.\nYou can challenge it as many times as you like. Even if you fail, rethink your party,\nso take your time and don't rush.
+
+因縁の強敵たち…更に幻境竜后を倒さねば、未来はありません。\n全てのボスを討伐し、全フェーズの攻略を目指しましょう。=Our formidable old rivals... Unless we also defeat the Vision Empress, there will be no future.\nDefeat every boss and aim to clear all phases.
+
+全てのフェーズを攻略すると、いよいよ最終決戦です。\nキャラを育成して、幻境竜后との戦いに臨みましょう。=Once you've cleared every phase, the final battle awaits.\nTrain your characters and take on the Vision Empress.
+
+// --- sre_announce_data ---
+どんなに敵が大勢でも、みんなで\n力を合わせれば絶対大丈夫だよ！\nだから顔を上げてこう！\nごーごー！=No matter how many enemies we're up against,\nwe'll be fine if we all work together!\nSo heads up, everyone!\nLet's go, go, go!
+
+ううっ、何度も戦う相手もいるけど\nあたし、負けたりなんてしないよ！\n今回だってみんなや騎士くんがいる\nフルパワーでいくよーっ！=Ugh, even if we have to fight some enemies\nmore than once, I'm not going to lose!\nThis time, too, I've got everyone and Kishi-kun with me.\nLet's go all out!
+
+うぅ…すごい力…！\n…でも、なんだか悲しそう\nこの人の気持ちを知りたい\nだからこそ…勝たなきゃ…！=Ugh... Such incredible power...!\n...But somehow, she seems sad.\nI want to understand how she feels.\nThat's why... I have to win...!
+
+騎士くんの力があれば、\nあたしは絶対負けないよ！\nみんなが笑顔でいられるように\n一緒にがんばろう！=With Kishi-kun by my side,\nI'll never lose!\nLet's work together to keep\neveryone smiling!
+
+わたしたちの世界のためにも\nこの世界のためにも、\n絶対に負けられない…！\nがんばろうね、騎士クン=For the sake of our world,\nand for the sake of this world, too,\nI absolutely can't lose...!\nLet's do our best, Kishi-kun!
+
+みんな、怪我したらすぐに教えて！\n…もう誰も失いたくないの\nそのために修行もしたんだから…\n大丈夫、絶対なんとかしてみせる！=Everyone, tell me right away if you get hurt!\n...I don't want to lose anyone else.\nThat's why I've trained so hard...\nDon't worry, I'll find a way!
+
+世界を『書き換え』するなんて…\nそんな未来、寂しいだけだよ…！\nお願い、これ以上みんなを\n傷つけないで…話を聞いて！=To think you'd 'rewrite' the world...\nThat kind of future would be so lonely...!\nPlease, don't hurt everyone anymore...\nListen to me!
+
+感じるよ、騎士クンの気持ち…\n抱きしめられてるみたいに\nあったかい…\nぜんぶ終わらせよう！=I can feel your heart, Kishi-kun...\nIt's so warm, almost like\nI'm being held close...\nLet's bring this all to an end!
+
+厳しい戦いになるだろうな\n安心してくれ、何があっても\nキミは守る。…いや、違うな\n一緒に、世界を守ろう=This will be a tough fight.\nBut don't worry. No matter what happens,\nI'll protect you. ...No, that's not right.\nLet's protect the world together.
+
+手ごわい相手ばかりだな…\nだが引き下がるわけにはいかない\nこちらにだって譲れないものが\nあるんだ！=They're all formidable opponents...\nBut we can't back down.\nWe have things we can't afford\nto give up, too!
+
+くっ…なんて力だ…！\n防ぐだけで精一杯…だが、\n例え剣が折れたとしても、\n私は最後まで戦い続ける！=Guh... What incredible power...!\nJust defending is all I can manage... But\neven if my sword breaks,\nI'll keep fighting to the very end!
+
+感じるよ、キミからの愛\nこれがあれば、私はどんな\n敵にだって打ち勝てる！\n見せてやろう、一緒に！=I can feel your love.\nWith that, I can overcome any foe!\nLet's show them what we can do,\ntogether!
+
+ミソギとにいちゃんはこれからも\n世界中を冒険して、ワクワクする\nお宝をたくさん見つけるんだ！\nワルモノなんかに邪魔させないよ！=From now on, Misogi and Nii-chan\nwill keep adventuring around the world,\nfinding all kinds of exciting treasure!\nWe won't let any villains get in our way!
+
+わわ、なんかヤバそうな雰囲気…\nこういう時こそミソギの出番だね！\nとっておきのイタズラ決めて、\nピンチもひっくり返しちゃうよ！=Whoa, this feels pretty dangerous...\nThis is where Misogi comes in!\nI'll pull off my best prank\nand turn this crisis right around!
+
+うぅ…あの悪者、すごい迫力だよ…\nもしミソギたちが負けちゃったら、\nミソギもにいちゃんもこの世界も…\n全部おしまい、なんだよね…？=Ugh... That bad guy looks terrifying...\nIf Misogi and the others lose,\nthen Misogi, Nii-chan, and this world...\nIt'll all be over, right...?
+
+ミソギたちが世界を救っちゃったら\nきっとみんなびっくりするよね！\nどんな顔して驚いてくれるかな…\nにひひ、なんかワクワクしてきた！=If Misogi and the others save the world,\neveryone's going to be so surprised!\nI wonder what faces they'll make...\nHehe, this is getting exciting!
+
+歴代オールヒーロー大進撃ッス～！\n自分は新世代のエースってとこッス\nかね？　さあ、ついてくるッス……\nあれ？　みんなどこ？　待って～=All the heroes throughout history are marching in!\nGuess that makes me the new generation's ace, huh?\nNow, follow me...!\nHuh? Where'd everyone go? Wait up~!
+
+敵は圧倒的な力で、こっちを絶望\nさせる気ッスかね？　だとしたら\n大誤算ッスよ！　むしろ自分の\n正義の魂に火をつけたんスから！=Are they trying to make us despair\nwith their overwhelming power? If so,\nthey've made a huge mistake! They've only\nignited the flame of my sense of justice!
+
+足が……震えるッス……けど！\nこれは武者震いッス……！　だって\nヒーローは絶対に絶対にっ！\n敗北なんてしないんスから……っ！=My legs... They're shaking...! But!\nThis is just a warrior's tremble...!\nBecause heroes absolutely, positively\nnever suffer defeat...!
+
+さあ、手と手をつないで、\n二人で教えてやるッスよ！\nどんな物語でも、悪は必ずヒーロー\nに打ち倒されるってことを！=Come on, let's join hands,\nand the two of us will show them!\nNo matter what the story,\nheroes always defeat evil!
+
+ひゃぁんっ！\nもう、敵さんが脅かしてくるから\nアカリ、ヘンな声出ちゃいました…\nこういうの、よくないですよっ=Eeeek!\nThe enemy startled me, and Akari\nlet out a weird noise...\nThat's not nice, you know!
+
+アカリ、お兄ちゃんとシタイコトが\nまだまだいっぱいあるんです！\nだから、私たちの大事な世界も…\n本気で守り抜いてみせますっ！=Akari still has so many things\nshe wants to do with Onii-chan!\nThat's why we'll protect our precious world...\nwith everything we've got!
+
+うぅ…こんなに激しく攻められたら\nアカリ、もう壊れちゃいそうです…\nだけどまだまだ…戦えますっ！\nお兄ちゃんが一緒なんですからっ…=Ugh... If they keep attacking so fiercely,\nAkari might just break...\nBut I can still fight!\nOnii-chan is here with me...!
+
+お兄ちゃんの愛を注いでもらって\nアカリ超絶パワーアップです！\nアカリらしく世界一かわいく、\n世界を救ってみせちゃいますよ！=With Onii-chan showering her with love,\nAkari has powered up to the max!\nI'll save the world in Akari's own way:\nthe cutest way in the whole world!
+
+アイツらが野放しだと、ミヤコは\n安心してプリンを食べられないの\n今日のプリンと明日のプリンの\nためにも、絶対負けないの！=If those guys are left alone, Miyako\nwon't be able to eat pudding in peace.\nFor the sake of today's pudding and tomorrow's,\nI absolutely won't lose!
+
+前はミヤコ、悪いヤツに捕まって\n消されそうになって怖かったの…\nでも今度は全然怖くないの！\nオマエが一緒なら平気なの！=Last time, Miyako was caught by bad guys\nand almost erased... It was scary...\nBut I'm not scared at all this time!\nAs long as you're with me, I'm fine!
+
+むうぅ～っ、アイツしつこいの！\nこうなったら、オマエにも\nミヤコのプリン分けてやるの！\nダブルプリンパワーで頑張るの！=Mmm! That guy just won't quit!\nIn that case, I'll share some of\nMiyako's pudding with you!\nLet's fight on with double pudding power!
+
+アイツはどんなに強くたって、\n独りぼっちのさびしいヤツなの\nでもオマエにはミヤコがいるの！\nミヤコたちなら絶対に勝てるの！=No matter how strong he is,\nhe's all alone and lonely.\nBut he's got Miyako!\nTogether, Miyako and you can definitely win!
+
+相手が誰であれ、やることは同じ…\nそう…ボクの美しさを見せてあげる\nことさ！　予言しよう…絶世の美の\n前にはどんな敵もひれ伏すと、ね！=No matter who the opponent is, my goal\nis the same... Yes, to show you\nmy beauty! I predict that every foe\nwill kneel before my peerless beauty!
+
+少し待っていてくれる？　メイクを\n直さないと。避けられない戦いなら\nせめて美しいボクと戦えることを\n彼らには誇りに思ってほしいからね=Would you wait a moment? I need\nto touch up my makeup. If this fight\nis unavoidable, I want them to be proud\nto have faced me at my most beautiful.
+
+どうせ倒れるなら美しいままで散り\nたいな。ふふ、難しい望みかな…？\nそれでもボクは、最後まで美しく\nあがいてみせるよ、キミと一緒にね=If I have to fall, I'd rather fade away\nwhile I'm still beautiful. Hehe, is that\ntoo much to ask...? Even so, I'll keep\nstruggling beautifully until the end, with you.
+
+ボクがいて、キミがいる。ボクたち\nが勝つのに、これ以上の理由はない\nよね。だって美しい者が勝つ未来の\nほうが、美しいエンディングだもの=With me here and you by my side,\nthat's all the reason we need to win.\nAfter all, a future where beauty triumphs\nis the most beautiful ending of all.
+
+災厄の嵐が吹き荒れ、世界の命運は\n風前の灯が如く儚い。だが絶望には\nまだ早い！　希望はここに在り！\n灯火を掲げよう、盟友シグルドよ！=A storm of calamity rages,\nand the world's fate flickers like a dying flame.\nBut it's too soon to despair! Hope is here!\nRaise your torch, my comrade Sigurd!
+
+終焉の日、滅びの刻来たれり、か…\nだが、幾度も転生を繰り返しながら\n戦いつづけた我らの宿命を思えば、\nこの程度取るに足らない…はずだ！=So the day of the end has come,\nand the hour of ruin draws near...\nBut after countless reincarnations spent fighting,\nthis should be nothing... or so it ought to be!
+
+くっ…なんという禍々しい魔力…！\nもはや世界の滅びも間近…しかし\n疾風の冥姫がここで退くわけには\nいかぬ！　しぶとく抗ってみせるぞ=Guh... What sinister magical power...!\nThe world's destruction may be near...\nBut the Gale Nether Princess won't retreat here!\nI'll keep resisting to the bitter end!
+
+永遠の盟約で結ばれし魂の伴侶…\n世界を滅ぼさんとする災禍の剣も\nこの絆を断ち切ることはできない！\n覚悟するがいい、幻境竜后！！=Our souls are bound by an eternal pact...\nNot even the calamity's blade that would\nbring ruin to the world can sever this bond!\nPrepare yourself, Vision Empress!
+
+【自警団】のギルドマスターとして\nしゃんとして恥ずかしない姿を\n見せなあきまへんなぁ…王子はん\nしゃなりしゃなり、いきまひょ！=As the guild master of the Vigilante Corps,\nI should stand tall and set a proper example...\nOuji-han, come along now—\nlet's go with grace and poise!
+
+王子はん、服が破れてますえ？\nこれでよし…うん、完璧や♪\n戦いの中でも、王子はんには\n格好良う居てもらいたいさかいに♪=Ouji-han, your clothes are torn!\nThere, all fixed... Mm, perfect♪\nEven in the middle of battle, Ouji-han\nshould always look his handsome best♪
+
+幻境竜后…大層なお名前してはる\nお后さまが勝負を挑んできはるなら\nうちも、マホマホ王国の姫として…\n正々堂々受けて立ちますえ！=Vision Empress... Such a grand name.\nIf an empress is challenging us,\nthen as a princess of the Maho-Maho Kingdom...\nI'll face you fair and square!
+
+強い愛で結ばれた王子と姫を\n引き裂くことは誰にもできまへん\n王子はん…ふたりで一緒に！\nハッピーエンドを迎えまひょ！=No one can tear apart a prince and princess\nbound by true love.\nOuji-han... Let's reach our happy ending\ntogether!
+
+お兄ちゃんがいれば百人力士っ！\n妹パワーも全開でいきますよ～♪\nどんな敵でもドンドンこいですっ！\nあれ？　ちょっと違いました？=With Onii-chan around, I'm worth a hundred men!\nMy little-sister power is at full throttle~♪\nBring on any enemy, one after another!\nHuh? Did I get that saying wrong?
+
+これぞまさに『四面そば』…\n敵多すぎでもう大盛りですけど\n秘密結社の一員として、妹として\nこの世界の平和は守り通しますっ！=This is the perfect example of 'four-sided soba'...\nThere are so many enemies, it's practically a feast!\nAs a member of the secret society and as a little sister,\nI'll protect the peace of this world!
+
+あれが幻境竜后…不思議な服…\nじゃなくて、空気がピリピリです…\nちょっとだけ怖いけど…妹として\n絶対に降参なんてしませんよ！=So that's the Vision Empress... What a strange outfit...\nNo, it's the atmosphere that's making me nervous...\nI'm a little scared, but as a little sister,\nI absolutely won't surrender!
+
+私、もう迷いません！\nお兄ちゃんと一緒なら\nどんな敵だって倒しちゃいます！\n妹のポテンシャルは無限大ですよ！=I won't hesitate anymore!\nWith Onii-chan by my side,\nI'll defeat any enemy!\nA little sister's potential is limitless!
+
+どんなに大変な時でもキミと一緒に\nず～っと乗り越えてきたんだもん！\nだからっ、今回もきっと大丈夫！\n私の魔法できらーん☆　だよっ！=No matter how hard things get, we've always\ngotten through them together!\nSo this time will be okay, too!\nI'll make it sparkle with my magic!
+
+力を使いすぎると眠く…スヤァ…\nはっ、いけないいけない！\nキミ、私が寝ちゃったら起こして！\n…お、王子様のキスとかで…=When I use too much power, I get sleepy... zzz...\nAh! No, no!\nHey, wake me up if I fall asleep!\n...M-maybe with a prince's kiss...
+
+も～！　容赦なさすぎだよぉ！\nそっ、それにさっきまでの戦いの\nせいで、ね、眠気がぁ～っ…\nハ、ハツネちゃん、ピ～ンチ…=Geez! You're being way too merciless!\nA-and all those battles have made me\nso... s-so sleepy...!\nH-Hatsune-chan is in a pinch...
+
+幻境竜后さんがどんなに強くても\n今のハツネちゃんは無敵なのだ～！\n大好きなキミと！　シオリンと！\nみんながいる世界を守っちゃうよ！=No matter how strong Miss Vision Empress is,\nHatsune-chan is invincible now~!\nI'll protect the world with you, my beloved,\nShiorin, and everyone else!
+
+この世界にはね、たくさんの人の\n『好き』が詰まってるんだよ\nそれをぶち壊すなんて鬼畜の所業\nナナカちゃんが許しはしないぜ！=This world is filled with so many people's\n'likes' and 'love.'\nDestroying all that is utterly cruel!\nNanaka-chan won't stand for it!
+
+見るからにヤバい奴らが勢ぞろい！\nでもみんなの世界が狙われてんのに\n日和ってる奴いる？いねえよなぁ！\n全員ぶっ飛ばして世界を救うぞ！！=Look at all these terrifying foes gathered here!\nBut while everyone's world is under attack,\nwho's going to sit around doing nothing?\nWe'll knock them all out and save the world!!
+
+あとはラスボスを倒せば勝利ッ！\n第３部完！　…とはいかない感じ？\nていうか逆にピンチな気配？\nどっどうしよう、どうすれば！？=All that's left is to beat the final boss and win!\nThat's the end of Part 3! ...Or not?\nActually, things feel even more dangerous now!\nW-What should I do? What now?!
+
+幻境竜后…確かに強敵だったね\nでも今はもう負ける気がしないかな\nだって私は、ただのナナカじゃない\n超ナナカちゃんだから…！=Vision Empress... You really are powerful.\nBut I don't think I can lose anymore.\nBecause I'm not just Nanaka now...\nI'm Super Nanaka-chan...!
+
+あちらにもなかなかの陰謀家がいる\nようだね。彼女らの最大の誤算は\nここに希代の名探偵がいることさ！\nさあ助手くん。真実を勝ち取ろう！=Looks like they've got quite a schemer over there, too.\nTheir biggest miscalculation is that a\nonce-in-a-generation great detective is here!\nNow, Assistant-kun, let's claim the truth!
+
+仕方ない、こうなったら奥の手だ\nミスティ！　セオリー！　…って\nこらぁっ！　変身の最中は待って\nくれるのがお約束だよ！？=Fine, then I'll use my trump card!\nMisty! Theory! ...Hey!\nYou're supposed to wait while we transform!\nThat's how it goes, okay?!
+
+なっ…なんだい、この悪寒は…\n触れてはならない何か…いいや！\n名探偵たるもの巨悪に恐れをなす\nわけにはいかない。絶対に…！=W-What is this chill...?\nSomething I mustn't touch... No!\nA great detective should never fear\nsome colossal evil. Never...!
+
+どんな哀しみでさえ、道理を穢す\n理由にしてはならない。さあ、\nお縄につくんだ。史上最大の迷宮\n事件…終わらせるのは…この私だ！=No matter how deep the sorrow,\nit must never justify defiling what is right.\nNow, surrender. The greatest labyrinth case in history...\nI'll be the one to end it!
+
+先生は…ううん、先生たちは。\n絶対に負けません。みんなに傷一つ\nつけさせたりはしないわ…！=Teacher... No, all of you teachers.\nWe won't lose.\nI won't let anyone get hurt...!
+
+とっても強大な敵ばかりね…\nでも、大丈夫。焦らず落ち着いて\n戦いましょう。先生がついてるわ\n長引いても、あきらめないで…！=They're all incredibly powerful foes...\nBut it's okay. Stay calm and fight.\nYour teacher is here with you.\nEven if it takes a while, don't give up...!
+
+幻境竜后さんの力…すごいわ…\nううん、怖がってる暇なんてないの\n森のみんなを守るためにも…！\n好き勝手したら「めっ」ですからね=The Vision Empress's power... It's incredible...\nNo, I can't waste time being afraid.\nI have to protect everyone in the forest...!\nNo doing as you please, okay? That's a 'no-no'!
+
+あなたと一緒なら\n負けたりなんか絶対にしないわ\n最後の一撃まで、\nがんばりましょうね♪=As long as I'm with you,\nI absolutely won't lose.\nLet's fight together until the very last blow,\nand give it our all♪
+
+ツヨそーな敵ばっかりで\nテン下げってカンジだけど\nとりま、うちとヒデサイが\n一緒なら乗り越えられるっしょ！=They're all super-strong, so the vibes are totally down...\nBut if Hide-sai and I are together,\nwe can get through this, right?!\nLet's do it!
+
+あっ、まってヒデサイ\nマントずれてるから直してあげる\n…よし！　こーゆう時こそ\nおしゃれでテン上げしなきゃね♪=Oh, wait, Hide-sai!\nYour cape's crooked, let me fix it...\nThere! Times like this are when\na little fashion can lift our mood♪
+
+おにヤバすぎて超わろ～…でもでも\nどうにかやるしかないっしょ～\n勝利のランウェイ遠すぎだけど\nうちら諦めんのはダメだよね～！=These guys are insanely scary, LOL...\nBut we've gotta do something about it~\nThe runway to victory is so far away,\nbut we can't give up, right~?!
+
+アオハルでバイブス爆上げ♪\n今のうちらは、ムテキだよ～\nハッピーで、もにカワな未来だって\n一緒にゲットするしかないっしょ♪=Our youth's got the vibes soaring♪\nWe're invincible right now~\nWe'll snag a happy, super-cute future\ntogether, no doubt♪
+
+歌ったり踊ったり、\nキミと一緒にやりたいことが\nばんないあるからね～！\n絶対に負けられないさ～！=There's so much I wanna do,\nlike singing and dancing with you~!\nI've got tons of things I want to do~!\nThere's no way we can lose~!
+
+ううっ強そうな敵ばっかりさ～！\n長丁場の戦いにはやっぱりこれよ～\nサーターアンダギー！\n栄養付けて平和を守るさ～♪=Ugh, these enemies sure look tough~!\nFor a long battle, there's nothing like this~\nSata Andagi!\nGotta fuel up to protect the peace~♪
+
+うぅ～、幻境竜后、でーじ強いね～\n私たちも引き下がる気はないよ～！\nどんなに時間がかかっても、絶対に\n諦めたりしないさ～！　だよね～？=Ugh, the Vision Empress is seriously strong~\nBut we're not backing down either~!\nNo matter how long it takes,\nwe won't give up! Right~?
+
+キミのくれた情熱が、\n私の中で熱く燃え滾ってるよ！\n最高の一撃、キミに見せるさ～！=The passion you've given me\nis burning fiercely inside me!\nI'll show you my ultimate strike~!
+
+学校生活の邪魔はさせないわ\nだって私、みんなの先生だもの\n明日の授業も世界のことも\n全部守ってみせるんだから！=I won't let anyone disrupt school life.\nAfter all, I'm everyone's teacher.\nI'll protect tomorrow's lessons and the world,\neverything!
+
+やん！　なんて手ごわい人たちなの\nでも諦めないわ。難しい問題だって\n落ち着いてやればちゃんと解けるの\n戦いも同じよ…いきましょう！=Oh my! What formidable opponents!\nBut I won't give up. Even difficult problems\ncan be solved if you stay calm.\nBattles are the same... Let's go!
+
+これが、幻境竜后さんの力…圧倒\nされちゃいそう。でも、怖がってる\n場合じゃないわ。先生は絶対に、\nここから退かないわ！=So this is the Vision Empress's power... It's\nalmost overwhelming. But this is no time\nto be afraid. As a teacher, I absolutely\nwon't back down!
+
+二人の絆があれば、\n怖いものなんてないわ\n先生と力を合わせて─\nいきましょう♪=As long as we have each other's bond,\nthere's nothing to be afraid of.\nLet's join forces with your teacher—\nhere we go♪
+
+す、すごく強そうな人がいっぱい…\nミミ、怖くてぶるぶるしちゃうけど\nでも泣いちゃったりはしないよっ\nおにいちゃんがいっしょだもん…！=S-So many scary-looking people...\nMimi is trembling with fear, but\nI'm not going to cry!\nBecause Onii-chan is here with me...!
+
+プチグリフォンさんもハナちゃんも\nみゅ～ちゃんも…きっとみんな、\nミミのこと応援してくれてるよね\nだからミミも、がんばるよっ…！=Petit Griffin, Hana-chan, Myu-chan...\nI'm sure they're all cheering for\nMimi, too!\nSo Mimi will do my best...!
+
+あ、あの竜の人…本気になったら、\nすごく強そうだよ…！このままじゃ\nみんなもミミたちも負けちゃう…？\nやだ、ミミそんなのいやだよっ…=Th-That dragon person... She looks super strong\nif she gets serious...! If this keeps up,\nwill everyone and Mimi's group lose...?\nNo, Mimi doesn't want that...!
+
+おにいちゃんがくれた元気、\n今度はミミたちから届けようね\nもう大丈夫、心配しないでって…\n世界中の、大切なお友だちに…！=The energy Onii-chan gave us,\nnow let's pass it on from Mimi and the others.\nLet's tell all our precious friends\naround the world, 'It's okay now'...!
+
+怖い人たちがいっぱいですぅ…！\n…でも、みんな頑張ってる…私も\nベルルちゃんみたいに勇気を出して\n…祝福の音を鳴らしましょう！=There are so many scary people...!\n...But everyone's doing their best...\nI should find the courage, just like Beruru-chan...\nLet's ring the bells of blessing!
+
+お兄ちゃん、私、がんばりますぅ\n『ロスト』したお父さんたちの\nためにも…！　怖い時こそ前を見て\n戦ってみせますからっ…！=Onii-chan, I'll do my best.\nFor Papa and the others who've been 'Lost,' too...!\nEspecially when I'm scared, I'll look ahead\nand keep fighting...!
+
+っ…すごい迫力ですぅ…！\nでも…絶望は必ず乗り越えられる\n胸の中の、希望の音色を信じて…\n逃げたりなんか、しませんよぅ…っ=S-Such an overwhelming presence...!\nBut despair can always be overcome.\nTrusting the hopeful melody in my heart...\nI won't run away...!
+
+みんなに勇気を与えるために\n主役にも英雄にもなってみせますぅ\nお兄ちゃんがいてくれるなら\n私はなんでもできるんです…！=I'll become the star and the hero\nwho give everyone courage!\nWith Onii-chan here,\nI can do anything...!
+
+こ、これくらいの敵、問題ないわ！\nほんとはちょっと怖いけど…\nゲームの世界を救うことくらい\nこっちは慣れっこなんだから…！=I-It's no big deal dealing with enemies like these!\nI'm a little scared, but...\nSaving a game world is something\nI'm used to by now...!
+
+ここで私たちが負けたら、\n世界が終わっちゃうなんて…\n絶対に認めるわけにはいかないわ！\nアンタも覚悟決めなさいよっ！=If we lose here,\nthe world will come to an end...\nI won't let that happen!\nYou'd better steel yourself, too!
+
+ここからが本当の戦いってこと？\nならもう、とことんやってやるわ！\nゲーマーってのは、敵が手強いほど\n燃えてくる生き物なのよ！=So this is where the real battle begins?\nThen I'll give it everything I've got!\nGamers get fired up all the more\nwhen their enemies are tough!
+
+絶対に帰りたい理由ができた…\nそう思うだけで、いくらでも力が\n湧いてくるの。これならもう、\n文句なしの勝ち確よねっ！=I've got a reason I absolutely have to go home...\nJust thinking that gives me\nall the strength I need.\nWith this, victory's guaranteed, no question!
+
+私もみんなと一緒に戦うよ！\n悪い人たちはフルスイングで\nあっという間に倒しちゃうから！\n『おうっ！　全員かかってこい！』=I'll fight alongside everyone, too!\nI'll knock the bad guys down\nwith a full swing in no time!\n'Yeah! Bring it on, all of you!'
+
+本当はちょっとだけ怖いけど…\nぷうきちもお兄ちゃんも一緒だもん\n力を合わせて世界を守っちゃうよ\n絶対に負けないんだから！=I'm a little scared, honestly...\nBut Puukichi and Onii-chan are here with me.\nTogether we'll protect the world.\nWe absolutely won't lose!
+
+ううっあの人、すごく怖いけど\n逃げないよ、戦うって決めたもん\nね、お兄ちゃん、ぷうきち！\n『ここが踏ん張りどころだぞ！』=U-Ugh, that person is really scary,\nbut I'm not running away. I decided to fight.\nRight, Onii-chan, Puukichi?\n'Now's the time to hold the line!'
+
+お兄ちゃんが約束してくれたもん\n今の私ならどんな悪いやつにも\n負けないよ！　宇宙人でもなんでも\n一撃で追い返しちゃうんだから♪=Onii-chan promised me...\nNow I won't lose to any bad guy!\nEven aliens, I'll send them flying\nwith a single blow♪
+
+大変なことになっちゃいましたね…\nで、でも怖がっていられません！\nお嬢さまのことも、あなたのことも\n私が精一杯お支えします！=Things have gotten serious...\nB-But I can't be scared!\nI'll support my lady and you\nwith everything I've got!
+
+世界の命運がかかってますから\nドジなんてしてられません！\n…って、ああっ！　言ったそばから\nまた魔法が暴走しちゃいましたっ！=The fate of the world is at stake,\nso I can't afford to be clumsy!\n...Oh no! I spoke too soon!\nMy magic's gone wild again!
+
+す、すごい力です…！\nでもお嬢さまや大切な人をおいて\n逃げるわけにはいきません！\nどこまでもお供します…！=S-Such incredible power...!\nBut I can't run away and leave\nmy lady or my loved ones behind!\nI'll stay by your side to the very end...!
+
+大切な人と力を合わせれば、\nドジな私でも世界を救えるんです！\n世界規模…いえ、宇宙規模の大掃除\n始めちゃいますよ～っ！=As long as I'm with someone precious to me,\neven a klutz like me can save the world!\nA cleanup on a global scale...\nNo, a cosmic scale! Let's get started~!
+
+ええー？　こんだけ人数いるならさ\n一人ぐらいいなくても…\n…って空気じゃないわけね\nはいはい、あたしも働きますよー=Huh? With this many people here,\nsurely one person could sit this out...\n...Oh, so that's not the mood?\nFine, fine, I'll help too~!
+
+うぅ…あんなのもうバグでしょ！？\nこんな無理ゲーに参戦したんだもん\n終わったらしばらく働かないから！\nダラダラゴロゴロするからね～！=Ugh... That's got to be a bug, right?!\nI joined this impossible game,\nso after it's over, I'm not working for a while!\nI'm going to laze around all day~!
+
+見てよあのビジュアルさー\nまさにラスボスって感じじゃん…\nでも、どんなゲームでもボスは\n倒せるわけだし…はぁ、やるかー=Look at that design...\nThat's totally a final boss...\nBut you can beat the boss in any game, right?\n...Sigh, let's do this.
+
+ここまで来たら後には退けないし\n正真正銘のラスボス戦ってんなら\nあたしも─気合い入れて\n少しぐらいイイとこ見せないとね！=We've come too far to turn back now,\nand if this really is the final boss fight,\nI'll... put in some effort\nand show off a little!
+
+有象無象のクズ虫が、私たちの\n幸せを阻もうとしているようですね\nあぁ、なんて忌々しいのでしょう…\n残らずすり潰しますわ、クスクス…=Those worthless insects are trying\nto stand in the way of our happiness.\nAh, how detestable...\nI'll crush every last one of them, hehe...
+
+クスクス…あら、失礼しましたわ\nこの連中を駆逐すれば、私たちの\n絆はより強く…そんな想像をしたら\n思わず…クスクスクス、クスクス=Hehe... Oh, forgive me.\nJust imagining that driving them away\nwill strengthen our bond...\nI couldn't help myself... Hehehe...
+
+あの女…下らない言葉であなた様を\n誑かそうとしたとか。万死に値する\n罪…身の程を思い知らせてやるまで\n決して退きはしませんわ…=That woman... I hear she tried to\nbeguile you with such foolish words.\nA sin worthy of death...\nI'll never retreat until I teach her her place...
+
+『壊し屋』と呼ばれる私ですが…\n今はこの力、創るために振るいます\nあなた様との愛、未来…\nクスクス…さあ参りましょう…♪=I may be called the 'Destroyer'...\nbut now I'll use this power to create.\nOur love, our future together...\nHehe... Come, let's go...♪
+
+しっかり頭数揃えてきたわね…\nでもこの程度の力に屈するような\nあたしたちじゃないんだから\nあんたも、サポート頼んだわよ！=They've brought quite a crowd...\nBut we're not the sort to be defeated\nby a force like this.\nI need you to back us up, too!
+
+ちょっと！　なんか向こうに\n教育に悪そうなのがいるんだけど！\nあいつは子どもたちの目に入る前に\nあたしたちで倒すわよ。いい？=Hey! There's someone over there\nwho's really inappropriate for children!\nLet's take him down before the kids see him.\nGot it?
+
+もう、強すぎて参っちゃうわね…\nでも諦めるわけにはいかないわ\nこっちだって守らなきゃいけない\nものがたくさんあるんだから！=They're so strong, it's almost exhausting...\nBut we can't give up.\nWe have so much to protect,\ntoo!
+
+いつも以上に負ける気がしないわ\nこれもあんたと気持ちが通じた\nおかげね。あんたが側にいる限り、\nあたしはずっと無敵なんだから！=I don't feel like we can lose,\nmore than ever before.\nIt's because you and I are in sync.\nAs long as you're by my side, I'm invincible!
+
+この世界が終わっちゃうって…\nアイドル活動も卒業ってコト！？\nファンのみんなが黙ってないよ！\nもちろん私だって…！=The world is going to end...?\nDoes that mean my idol career is over, too?!\nThe fans won't stand for that!\nAnd of course, neither will I...!
+
+どんな強い敵にだって屈しない…\n歌って踊って戦うアイドルになる！\nあの日に誓った願い、私の希望！\n今こそ、果たして見せるんだから！=I won't yield to any powerful foe...\nI'll become an idol who sings, dances, and fights!\nThe wish I made that day, my hope...\nNow I'll make it come true!
+
+幻境竜后…ダンスも歌も、あなたに\nとって価値はないかもしれないけど\n私はこのステージから逃げたり\nなんてしない！　アイドルとして！=Vision Empress... Maybe dancing and singing\nmean nothing to you, but I won't run away\nfrom this stage!\nNot as an idol!
+
+星を書き換えるなんてすごい発想…\nプロデューサーとか向いてるかも？\nって、今はそんな場合じゃないか！\n覚悟してよね、幻境竜后！=Rewriting the stars... What an incredible idea...\nMaybe you'd make a good producer?\n...Wait, this isn't the time for that!\nBrace yourself, Vision Empress!
+
+むむむ…待ち受けているのは強敵\nばかり…それでも退きまセン！\n超烈火之紅蓮旋風で、\nまとめて討ち取ってみせまショウ！=Mmm... All I see ahead are powerful foes...\nBut I won't retreat!\nWith my Super Blazing Crimson Gale,\nI'll take them all down at once!
+
+この世界が、明日を迎えることなく\n滅んでしまうかもしれない…\n運命の岐路が、目の前にあります\n抗えるのは、私たちだけです…！=This world may be destroyed\nbefore it ever sees tomorrow...\nThe crossroads of fate are before us.\nWe're the only ones who can fight back...!
+
+何よりも色濃い死の気配が、\n世界に満ちていくのを感じます\nでも、倒れるわけにはいきません\n最後まで戦いましょう、全力で=I can feel the overwhelming presence of death\nfilling the world.\nBut we cannot fall.\nLet's fight with all our might until the very end.
+
+これほどまでに強大な力なんて…\n占いも、未来は滅びの闇に覆われ\nつつある、と出ています…それでも\n希望を手放すわけには…！=Such immense power...\nMy fortune-telling says the future\nis being swallowed by the darkness of ruin...\nBut even so, I can't give up hope...!
+
+命ある者にとって、死の運命は\n決して避けられないもの…\nでも、今この時ではないはずです\n戦いましょう、未来のために…！=For all living things,\nthe fate of death is unavoidable...\nBut this is not that time.\nLet us fight for the future...!
+
+これ以上の狼藉は許しません！\nウィスタリア家の名に懸けて、\nこの世界の人々を守ります…必ずや\n貴人としての役目を果たしますわ！=I will not allow any more atrocities!\nIn the name of House Wistaria,\nI will protect the people of this world...\nI swear to fulfill my duty as a noble!
+
+互いを利するウィンウィンの関係\nそれが商売の鉄則です。力を振るい\n一方的に望みを押し付けるなんて、\n倒産まっしぐらですわよっ！=A win-win relationship,\nwhere both sides benefit—that's\nthe golden rule of business.\nForcing your wishes on others leads to bankruptcy!
+
+幻境竜后…すさまじい力ですわね\n世界を意のままにするという野望も\n決して絵空事ではないのでしょう…\nそれでも私は…諦めませんわよ！=Vision Empress... What tremendous power.\nYour ambition to bend the world to your will\nmay not be a mere fantasy...\nBut I... I will not give up!
+
+人々を守ることが力ある者の務め…\nそしてあなたさまと共に生きること\nそれが私の務めであり願いですわ！\nこの想いは、止まりませんわよ！=It is the duty of the strong to protect the people...\nAnd to live together with you—\nthat is my duty and my wish!\nThis feeling will never be stopped!
+
+こんな舞台で漫才したって\nみんなもお天道さんもどんよりだべ\n安心して笑ってられる世界を\nオラたちで取り戻すど！　おー！=Doing a comedy routine on a stage like this\nwould make everyone—and even the sun—gloomy.\nWe'll bring back a world where everyone\ncan laugh in peace! Yeah!
+
+お、おっかねぇ連中だ…！\nでも…スベっちまう怖さに比べりゃ\nマシだべな！　あははっ！\nみんなの笑顔は、オラが守るべ！=Th-Those are some scary folks...!\nBut that's still better than the fear\nof bombing onstage! Haha!\nI'll protect everyone's smiles!
+
+あの子、芸人として光りそうだべな\n幻境竜后なんて仰々しい名前も…\nノーヴィジョンズノープロブレム！\n…あたた！　激しいツッコミだべ！=That girl looks like she'd shine as a comedian.\nEven a grand name like Vision Empress...\n'No visions, no problem!'\n...Ow! What a fierce retort!
+
+逆境も笑顔で切り開く…\nあんちゃんと一緒なら\nできる気がすんだ\nオラたちの芸人魂、見せてやるべ！=I'll overcome even adversity with a smile...\nI feel like I can do it\nwith An-chan by my side.\nI'll show you our comedian spirit!
+
+元…ううん、正しき聖騎士として\nここでやらなきゃいつやるのよ…！\n必ずみんなを守りきってみせるわ\n怪我をした人は私のところへ！=A former... No, as a true holy knight,\nif I don't act now, when will I...?!\nI'll protect everyone, no matter what!\nAnyone who's hurt, come to me!
+
+…んぐっ…ごくっ…ぷは～っ♪\nよぉし気合十分らわ～っ！\nこら～幻境竜后～っ！　隠れて\nないでかかってきなさ～い！=...Mmph... gulp... Ahh~♪\nAll right, I'm all fired up now~!\nHey, Vision Empress! Stop hiding\nand come out~!
+
+ひっく…ふぇ？　な、なに……？\nと、とっても大きいのが見えりゅ…\n…なっ、なによこれえぇぇ！\nこ、これが幻境竜后の姿なのぉ～っ=Hic... Huh? Wh-What...?\nI-I can see something huge...\nWh-What is that?!\nIs that what the Vision Empress looks like?!
+
+私は無敵らのよ～♪　この世界と\nキミと築く\n素敵な未来のために…幻境竜后！\nぶっとばしてやるわぁ～っ！=I'm invincible, y'know~♪ For the sake of\nthe wonderful future I'll build with you\nand this world... Vision Empress!\nI'll knock you flying~!
+
+ここで私たちが諦めたら、このまま\n世界が終わっちゃう！　そんなの\n絶対ダメです！　負けられません！\n私たちで全部退治しちゃいますよ！=If we give up here, the world will end...\nThat's absolutely unacceptable!\nWe can't lose!\nWe'll take them all down ourselves!
+
+うぅ、ふしんしゃがいっぱいです！\n…でも、このくらいへっちゃらです\nお母さんが心配する前に、早く\n片付けておうちに帰りましょう！=Ugh, there are so many suspicious people!\n...But this is nothing we can't handle.\nLet's finish them off and head home\nbefore Mom starts worrying!
+
+あれが私たちの敵、幻境竜后…\nほ、本当に勝てるんでしょうか…？\n立ってるだけで体が震えて…でも、\n弱気になっちゃダメですよねっ…！=So that's our enemy, the Vision Empress...\nC-can we really win against her...?\nMy whole body trembles just standing here...\nB-but I can't lose heart now!
+
+正直に言うと…まだ少し怖いです\n我慢したって怖くて体が震えます\nでも、あなたがいてくれるから…\n勇気だって同じくらい湧いてきます=Honestly... I'm still a little scared.\nEven when I try to bear it, I tremble.\nBut because you're here with me...\nI feel just as much courage welling up.
+
+滅ぼすための力に、守るための力が\n屈するわけにはいかないよ。\nこの剣の誇りに賭けて、必ず止める\nさあ、来い！　ミクマ流が相手だ！=The power that protects must never bow\nto the power that destroys.\nI swear on the honor of this sword\nthat I'll stop you! Come on!\nFace the Mikuma Style!
+
+追いかけっこでもしようか\n鬼さんこちら♪　…って、まだ\n来るの！？　不意打ちされる側に\nなるのは趣味じゃないんだけどな！=How about a little game of tag?\n♪ Here comes the bogeyman! ...Wait,\nthere are still more coming!? I don't\nlike being the one caught off guard!
+
+踏み込めない…踏み込む隙がない…\n向きあってるだけで精一杯なんて…\nで、でも…こんなところで\n剣を捨てるわけにはっ…！=I can't close in... There's no opening...\nJust facing them is all I can manage...\nB-but... I can't throw away my sword\nin a place like this...!
+
+勝機は私の中にあったんだ…！\nあなたとの、\n一番強くて絶対に消えない絆\nそれが、あいつを倒す力をくれる！=The chance to win was inside me all along...!\nThe bond I share with you,\nthe strongest bond that will never fade...\nThat's what gives me the strength to defeat them!
+
+手ごわい相手ですね…\nでも、不思議と怖くありません\nあなたと力を合わせれば\n何とかなるって信じていますから=They're a formidable opponent...\nBut strangely, I'm not afraid.\nI believe that if we combine our strength,\nwe'll find a way through this.
+
+あなたの応援で、私の胸に\n愛と希望が満ち溢れています…\n今こそ魔法狩人ピュアリー★シオリ\nに大変身する時なのかも…？=Your support has filled my heart\nwith love and hope...\nMaybe now's the time to transform into\nMagical Huntress Purely★Shiori...!
+
+とてつもない力ですね…\nでも、諦めたくありません\n何度だって立ち上がってみせます\n今までと同じように…！=What incredible power...\nBut I don't want to give up.\nI'll get back up as many times as it takes,\njust like I always have...!
+
+今の私に怖いものなんてありません\nあなたとの愛の力がありますから♪\n…少し舞い上がり過ぎですかね？\nふふ、気を引き締めてがんばります=There's nothing left to scare me now.\nI have the power of our love, after all♪\n...Am I getting a little carried away?\nHehe. I'll stay focused and do my best.
+
+進んで目立ちたくはないですけど…\nと、ともっ…友達を守るためなら！\nＢＢ団として、勇気を振り絞って…\n団長さんと一緒に戦います！=I don't exactly want to stand out...\nB-but if it's to protect my friends!\nI'll summon up all my courage as a member\nof the BB Gang and fight beside you, Captain!
+
+いいい、一緒に戦う仲間がこんなに\nいてくれるなんて、こ、心強いの\n助太郎～っ！　私も末席で参加し…\nじゃなくてっ！　全力で戦います！=T-there are so many allies fighting with us!\nI-it's so reassuring, I could cry!\nI was going to join in from the back row...\nNo! I'll fight with all I've got!
+
+ううっ、手も足も声も震えてます…\nで、でも逃げも隠れもしませんよっ\n逃げたらぼっちが廃ります！=My hands, feet, even my voice are shaking...\nB-but I'm not going to run or hide!\nA loner who runs away would be a disgrace!
+
+私はひとりぼっちじゃない…\n団長さんと繋がった絆があるから\nどんな敵だって怖くないですっ！\n行きましょう、団長さんっ！=I'm not all alone anymore...\nI have the bond that connects me to you,\nso no enemy can frighten me!\nLet's go, Captain!
+
+やめてくれる気はなさそうです\nそれなら私も、絶対にここを\n動きはしません…！　だって\n私は……ワガママですからっ！=It doesn't look like they'll stop.\nThen I won't move from this spot, either...!\nBecause I... I'm selfish like that!
+
+私の唱喚術は人を守るためのもの…\nこの世界の森羅万象を護るための\nもの。今こそ、声の限り歌います\nこの子たちと、あなたと共に！=My summoning arts exist to protect people...\nto safeguard all things in this world.\nNow, I'll sing with all my heart,\ntogether with these little ones and you!
+
+精霊たちが震えてる…今までの\n敵とは訳が違うってことですよね…\n私もここに立っているのが精一杯…\n怖いけど…でも！　退きません…！=The spirits are trembling... This enemy\nis on a whole different level, isn't it...?\nI'm barely holding my ground, too...\nI'm scared, but... I won't retreat!
+
+今なら歌える気がします。ずっと\n探していた、誰かの心を震わせる歌\n幻境竜后…孤独なあなたの心にも\n私たちの歌が届くように…！=I think I can sing now. A song that can\nstir someone's heart... the one I've\nbeen searching for all this time.\nMay our song reach even your lonely heart,\nVision Empress...!
+
+敵さんがどんだけ強くったって\n後には退けねぇんだ！　そうだろ、\nさぁ、覚悟しやがれよ！=No matter how strong the enemy is,\nwe can't back down! Isn't that right?\nNow, get ready!
+
+くっ、敵の連中、ずいぶんな戦力\n揃えてきやがった。けど、\n数でも気合でも負けやしねぇ！\nあたしが嚙み砕いてやる！=Damn, they've brought quite a force...\nBut we won't lose in numbers or spirit!\nI'll crush them to bits!
+
+幻境竜后とやら…マジで\n洒落になんねえな。だからって\n引き下がるわけにゃいかねえ！\n持ちこたえてやるぜ！=The Vision Empress, huh...? She's\nseriously no joke. But that doesn't mean\nwe can back down! I'll hold out!
+
+どんな強い敵でも\n恐れる必要なんてないよな\nさあ、いっしょに─最大パワーで\nブチのめしてやろうぜっ！=No matter how strong the enemy is,\nthere's no reason to be afraid!\nCome on, let's beat them to a pulp\nwith everything we've got!
+
+ここはいずれわらわが支配する世界\nつまり、わが領地に等しきもの…\n奴らのような不届き者の蛮行、\n見過ごすわけにはいかぬわ！=This world will one day be mine to rule.\nIn other words, it is practically my domain...\nI cannot overlook the atrocities\nof such insolent miscreants!
+
+厳しい戦いになりそうじゃな…\nお主もわらわから離れるでないぞ\nも、もちろん、大人の姿を保つのに\n都合がいいからというだけじゃ！=This looks to be a harsh battle...\nYou are not to leave my side, either.\nN-not that it has anything to do with\nmaintaining my grown-up form, of course!
+
+何とも恐ろしく禍々しい力じゃ…\nだが、我が意志は決して挫けぬ\n高貴なる吸血鬼の誇りに懸けて、\n最後まで戦い抜いてみせようぞ=What a dreadful, wicked power...\nBut my resolve shall never be broken.\nOn the pride of a noble vampire,\nI shall fight until the very end!
+
+己が誰を敵に回したのかを、\n骨の髄まで知らしめてやろうぞ\nここにいるのは固き絆で結ばれし\n伝説の吸血鬼とその眷属じゃ！=I shall make you understand to your very core\nwho you have chosen to make an enemy of!\nHere stands a legendary vampire,\nbound by an unbreakable bond to her kin!
+
+とっても強そうな敵ですっ…\n当然、攻撃も強烈になるはず…\nドＳさん、ここはどうかクウカに、\n先頭をお任せください！　ぐふふ♪=Those enemies look awfully strong...\nTheir attacks will surely be devastating...\nDo-S-san, please let Kuuka\nlead the charge! Hehe♪
+
+安心してドＳさんに虐げてもらう\nためにもクウカは負けられませんっ\nこの世界で一番のドＭとして、\n全力で責められに行ってきますっ！=Kuuka can't afford to lose!\nI need to be here so Do-S-san can\npunish me to their heart's content!\nAs the world's greatest masochist,\nI'll rush straight into the fray!
+
+ううっ、刺激が強すぎますよ…っ\nだけど、ドＭのプライドにかけて\nここで退くわけにはいきませんっ！\nドＳさんのこと、守り抜きます…っ=Uugh, that's too much stimulation...!\nBut on my pride as a masochist,\nI can't retreat here!\nI'll protect you, Do-S-san...!
+
+その視線は、『全部終わったらたっ\nぷり調教してやるからな』という\n意味ですね！　ぐふふっ…♪　負け\nられない理由がまた一つできました=That look means, 'Once this is all over,\nI'll give you a thorough training session,'\ndoesn't it? Hehe...♪ Now I have one more\nreason I absolutely cannot lose!
+
+強そうなやつらが目白押しにゃ～\n短期戦でどうにかならないなら…\n長丁場に向けて、特別価格の\nたい焼きはいかがかにゃ～？=So many strong ones lined up, nya~\nIf we can't wrap this up quickly...\nHow about some taiyaki at a special price\nto keep us going for the long haul, nya~?
+
+ファントムキャッツは\n狙った獲物を逃がさないにゃ！\nあたしたちの未来を手に入れるまで\nとことんやってやるにゃ～！=The Phantom Cats never let their prey escape, nya!\nWe'll keep at it until we seize our future,\nno matter how long it takes, nya~!
+
+にゃにゃっ、これが幻境竜后…\nとんでもない力だにゃ\nでも、ここで逃げたらファントム\nキャッツの名が廃るにゃ～！=Nya-nya! So this is the Vision Empress...\nWhat unbelievable power, nya.\nBut if we run away now, the Phantom Cats\nwill be a laughingstock, nya~!
+
+ファントムキャッツにかかれば\nどんなに強い悪党でも\n滅びる運命にゃ！\nとっておきの一撃、キメるにゃ～！=No matter how powerful the villain,\nthe Phantom Cats will bring them down!\nTime to unleash our secret weapon, nya~!
+
+全軍展開！　敵の一体たりとも\nこの先へは進ませるな\n苦しいときは、私の背中を見るんだ\n我々は決して折れはしない！=Deploy all forces! Don't let a single enemy\nadvance any farther!\nWhen things get tough, look to my back.\nWe will never break!
+
+少年…\n最前線は危険だが、下がるつもりは\nないのか？　ふふ、やはり強情だな\nならば、私の隣を絶対に離れるな=Young man...\nThe front line is dangerous. You still don't\nintend to fall back? Heh, stubborn as ever.\nThen do not leave my side. Not for a moment.
+
+な…なんだ…この冷たい闘気は…！\nみんな、いったん退がれ！\n安心しろ、ここは私が防ぎきる\n…たとえ…この身に代えても=W-what is this freezing battle aura...?!\nEveryone, fall back for now!\nDon't worry. I'll hold them off here...\neven if it costs me my life.
+
+幻境竜后、貴様は絶対に勝てないよ\n自分の身以上に、大切な誰かを\n守りたいという、人間の持つ尊い\n想いを、知ることのない貴様は…！=You will never win, Vision Empress.\nYou cannot understand the noble human desire\nto protect someone more precious than oneself...\nand that is why you will never prevail!
+
+バイト仲間とこの世界のみんなを\n守るために！　私たちのやるべき\nことはただ一つ！　いいわね？\n─最高の効率で倒すわよ！=To protect my fellow part-timers\nand everyone in this world!\nThere's only one thing we have to do, right?\nLet's take them down with maximum efficiency!
+
+相手も数が多いし、短期決戦とは\nいかないわね…って！　早く\n勝たなきゃバイトに遅刻しちゃう\nもっと効率アップしていくわよ！=There are so many of them; this won't be\na quick battle... Wait! If we don't win soon,\nI'll be late for my part-time job!\nTime to boost our efficiency even more!
+
+幻境竜后……本当に圧倒的な力ね\nだからってそう簡単に諦められる\nわけはないわよね。たとえそれが\n非効率的な判断だとしても……！=The Vision Empress... Her power really is overwhelming.\nBut that doesn't mean we can just give up,\neven if refusing to do so is inefficient...!
+
+こんなに迂遠で非効率的な計画を\n立てる敵になんて負けないわ！\n効率を極めた私たちの一撃を\n叩きつけてやりましょう！=We won't lose to an enemy who makes\nsuch a roundabout, inefficient plan!\nLet's hit them with a strike refined\nto the very peak of efficiency!
+
+安心していいよ、弟くん♪\n弟くんには指一本触れさせない！\n絶対に弟くんを守るから…だって\nそれがお姉ちゃんの役目だもんね！=Don't worry, Otouto-kun♪\nI won't let them lay a finger on Otouto-kun!\nI'll protect Otouto-kun no matter what...\nThat's what Onee-chan is here for!
+
+準備はできてる、弟くん？\n不安なら手をつないであげよっか？\n大丈夫、お姉ちゃんと弟くんなら\n悪いやつらを全部倒せるはず♪=Are you ready, Otouto-kun?\nWould you like me to hold your hand\nif you're feeling nervous?\nDon't worry. Onee-chan and Otouto-kun\ncan beat all the bad guys♪
+
+幻境竜后…手強そうだね…\nでも諦めないよ、絶対に！\n弟くんとお姉ちゃんの大切な世界\nきっと守り抜いてみせるんだから！=The Vision Empress looks tough...\nBut I won't give up. Not ever!\nThis precious world that Otouto-kun\nand Onee-chan cherish,\nI'll protect it to the very end!
+
+お姉ちゃんと弟くんの力を合わせて\n二人の未来を、みんなの未来を\n一緒に守ろっ！　あ、終わったら\nたくさん甘えさせてあげるからね♪=Let's combine Onee-chan's strength with Otouto-kun's\nto protect both your futures and everyone's!\nOh, and when this is over,\nI'll spoil you as much as you like♪
+
+アブナイキレイなお姉さんはね\n『ふれーばー』だから許されるの！\nこんなメチャクチャにするなんて…\n本物の大人のレディが勝負よ勝負！=A dangerously beautiful big sister is\nallowed to get away with it because it's\nall part of the 'flavor'!\nBut this is too much... Time for a real,\ngrown-up lady to show you how it's done!
+
+アタシは全世界代表の\n大人のレディなんだから！\nアンタ！\nしっかりエスコートしてよね！=I'm the grown-up lady representing\nthe whole world, you know!\nYou there! Make sure you escort me properly!
+
+コ、コイツが幻境竜后…っ\n…正直怖いけど…絶対に逃げないわ\n大人のレディのプライドにかけて\n戦い抜いてやるんだから…！=S-so this is the Vision Empress...\n...I'm honestly scared, but I won't run.\nOn my pride as a grown-up lady,\nI'll fight to the bitter end...!
+
+終わったらデートよ！　だって…\n約束があった方がやる気出るもん♪\nよーし！　大人のレディとして\n最後はエレガントに決めるわよ！=It's a date when we're done! Having a\npromise to look forward to gives me drive♪\nAll right! As a grown-up lady,\nI'll finish this off with elegance!
+
+なんて重圧かしら…でも、あいにく\n私も伊達に修羅場をくぐってないの\nさあ、かかってきなさい！\n裏の人生経験、見せてあげるわ…♪=What immense pressure... But I've been\nthrough my share of rough situations.\nCome on, bring it on!\nI'll show you what my life behind the scenes\nhas taught me...♪
+
+私は闇医者である前に科学者なの\nあなたたち、実験に協力してくれる\nわよね？　隻眼の悪魔の名は\n伊達じゃないのよ？　覚悟しなさい=Before I'm an underground doctor,\nI'm a scientist. You'll cooperate\nwith my experiment, won't you?\nThe name One-Eyed Devil isn't for show.\nPrepare yourselves!
+
+到底不可能に思える挑戦こそ\n科学者の腕の見せどころなのよ\n青い薔薇のごとく、人の信念が\n起こす奇跡を見せてあげるわ…！=A challenge that seems utterly impossible\nis where a scientist gets to shine.\nLike a blue rose, I'll show you the miracle\nthat human conviction can bring about...!
+
+迷いのない言葉をもらったんだもの\n私だってもう、覚悟を決めたわ\nこの先の未来を君と生きていく…\nそのために全力をぶつけるだけよ！=You gave me such a decisive answer.\nI've made up my mind, too.\nI'll live out the future ahead with you...\nAll I have to do is give it everything I've got!
+
+私のお友達をいじめるなら\n相手になるわ！\nたとえ魔物に間違えられても\n絶対にここを引かないから！=If you're going to bully my friends,\nthen I'll take you on!\nEven if you mistake me for a monster,\nI won't give up this ground!
+
+ね、ねぇ…\nちょっと聞きたいんだけど\n毛皮もないのにあの姿なのよね？\n風邪引いたりしないのかしら？=H-hey...\nI wanted to ask something.\nThey don't even have fur, yet they go around\nlike that, right? Don't they catch colds?
+
+ひづめは割れちゃいそうだし…\n毛並みだってボロボロだし…\nでも後ろには彼がいるんだもの\n恋する乙女の負けられない戦いよ！=Their hooves look like they'll crack...\nTheir coats are all ragged, too...\nBut he's right behind me.\nThis is a battle I can't lose,\nnot when I'm a girl in love!
+
+私はもう恋する女の子じゃないわ…\n王子様の愛を受け取ったお姫様よ！\n彼が私を守ってくれるように\n私が彼を守ってみせるわ！=I'm not just a girl in love anymore...\nI'm a princess who has received her prince's love!\nJust as he protects me,\nI'll protect him in turn!
+
+どれほど強大な敵であろうと、\n我々【ヴァイスフリューゲル\nランドソル支部】がいれば安心…\nこら！　皆纏まって行動しろー！=No matter how mighty the enemy,\nwe'll be safe with the\nWeissflügel Landosol Branch...!\nHey! Everyone, stick together!
+
+敵戦力は強大無比…だが、\n私たちなら必ず倒せるはずだ！\n白き翼の名のもとに、今こそ\n正義の鉄槌を下してやる！=The enemy's forces are overwhelmingly strong...\nBut we can surely defeat them!\nIn the name of the White Wings,\nnow is the time to deliver the hammer of justice!
+
+これが幻境竜后の底力か…\n名にし負う圧倒的な強さだな…\nだが！　長期戦になろうとも必ずや\n私たちが勝利の旗を掲げるのだ！=So this is the Vision Empress's true power...\nA strength worthy of her reputation...\nBut even if this becomes a long battle,\nwe will be the ones to raise the banner of victory!
+
+貴公と一緒ならば\nなんだってできるとも\nさあ、最後の一撃を加えてやろう！=With you by my side,\nthere's nothing we can't do.\nCome, let's land the finishing blow!
+
+強そうな相手ばかりですけど\nだからなんだっていうんですか！\nほら、騎士さんも気合い入れて！\n一緒に戦いますよ！=They're all tough-looking opponents,\nbut so what!? Kishi-san, get fired up!\nCome on, let's fight together!
+
+なんか敵に下着姿…っていうか\nほぼ裸みたいな人いません？\n…え？　あれ趣味なんですか？\nあの人の？　…正気ですか？=Isn't there someone among the enemies\nwearing underwear... or practically naked?\n...Huh? That's their hobby?\nThat person's? Are you serious?
+
+世界を作り変えようなんて\n幻境竜后、絶対許せません…！\nあとその服！　そんなに破いて！\nデザイナーが泣いてますよ！=Vision Empress, I won't forgive you\nfor trying to remake the world...!\nAnd those clothes! You've torn them up so badly!\nThe designer must be crying!
+
+私と騎士さんの糸は\n絶対に切れません！\nだから…今ここで\nすべてを終わらせましょう！=The thread connecting me and Kishi-san\ncan never be severed!\nSo... let's bring everything to an end,\nright here and now!
+
+つ、強そうな人たちばっかり…\n逃げたいくらいだけど、\nそれはダメ。先輩をケガさせない\nためにも、私も頑張らなくちゃ！=S-so many strong-looking people...\nI want to run away, but I can't.\nI have to do my best, too,\nso that my senpai doesn't get hurt!
+
+私なんかが大それたことを言うのは\n笑われるかも…でも…！\n先輩を守るために、\n世界を守ってみせます…！=Maybe people will laugh at me\nfor saying something so presumptuous...\nBut...! I'll protect the world,\nto protect my senpai!
+
+な、なんて大きさ、存在感…！\nまるで私とは真逆の人…\nこうして立ってるだけで、\n私、消えちゃいそうです～っ…！=W-what size, what presence...!\nShe's the complete opposite of me...\nJust standing here,\nI feel like I'll disappear...!
+
+先輩がそばにいてくれる…\nそれだけで勇気が湧いてきて\n前へ進む力がもらえるんです\n行きましょう、先輩！=With senpai here beside me...\nThat alone gives me courage\nand the strength to move forward.\nLet's go, senpai!
+
+雁首並べてよくもまあ…\nこりゃ長丁場になりそうだ\n釣りと同じくじっくり腰を据えて\n勝負しようじゃないか=Look at this whole crowd of them...\nThis is going to be a long haul.\nJust like fishing, let's settle in\nand take our time with this match.
+
+世界の危機とあっちゃあ\nアタシたち黄昏時の住人でも\n黙っちゃいられないね！\nひとっ働きさせてもらおうかい！=With the world in danger,\neven we residents of the twilight\ncan't just sit around quietly!\nLet us lend a hand!
+
+へぇ、これが幻境竜后かい…\nたいそうな強さだけど、アタシも\nここで退くわけにはいかないんだ\n心に差した刃に懸けて、いくよ！=Heh, so this is the Vision Empress...\nShe's certainly powerful, but I can't\nback down here, either.\nI'll stake everything on the blade in my heart!\nLet's go!
+
+刀も恋も揃ったアタシは天下無双！\nお前さんが側にいてくれれば、\nどんな巨悪にだって勝てるよ！=With my sword and my love,\nI'm peerless under heaven!\nAs long as you're by my side,\nI can defeat even the greatest evil!
+
+また一緒に、みんなで\nおいしいごはんを食べるために！\nわたしたちは、絶対に負けません！=So we can all sit down together again\nand enjoy a delicious meal!\nWe absolutely won't lose!
+
+フレイヤさんだけじゃなく、\n覇瞳皇帝やミロクまで！\n長丁場になりそうです…\n栄養補給はしっかりしましょうね！=Not just Freyja-san, but\nKaiser Insight and Miroku, too!\nThis looks like a long battle...\nLet's make sure we keep our strength up!
+
+これが、幻境竜后の力…\nやばいですね。正直、どうやって\n止めればいいのか分かりません\nでもここで引き下がるわけには…っ=So this is the Vision Empress's power...\nThat's pretty bad. Honestly, I don't know\nhow we're supposed to stop her.\nBut... we can't back down here!
+
+あなたの愛情でお腹いっぱいの\n無敵ペコリーヌ参上です☆\nわたしたちの明日を、この世界を\n全力全開で取り戻しましょう！=Arriving, invincible Pecorine,\nwith a belly full of your love☆\nLet's reclaim our tomorrow\nand this world with all we've got!
+
+みなさまとのおいしいごはんのため\n負けるわけにはまいりません\n主さま、お背中はお任せください\nわたくしがお守りいたします！=For the sake of sharing delicious meals\nwith everyone, I cannot lose.\nAruji-sama, leave your back to me.\nI shall protect you!
+
+敵は強大…ですが、心強い仲間の\nみなさまが一緒でございます\n…全員主さまとお知り合いなのは\n未だに信じられませんが…=The enemy is powerful... But I am blessed\nto have such reliable companions with me.\n...I still cannot believe that all of you\nknow Aruji-sama, though...
+
+まだこのような力が…！？\n主さま、ここはお下がりください\nたとえこの身に何があろうと、\nあなただけはお守りいたします…！=They still have this much power...!?\nAruji-sama, please fall back.\nNo matter what happens to me,\nI will protect you...!
+
+主さまとの絆がある限り\nわたくしは絶対に負けません！\nいついかなるときも、何があろうと\nわたくしが導いてみせます！=As long as I have my bond with Aruji-sama,\nI will never lose!\nNo matter when or what may happen,\nI shall be the one to guide you!
+
+また陛下と戦うのね…大丈夫、一番\n大事なものが何なのかは分かってる\n…だから、あたしも負けないわ\n─陛下、よろしくお願いします！=I'm fighting His Majesty again...\nIt's all right. I know what matters most.\n...So I won't lose, either.\nYour Majesty, please guide me!
+
+この世界を好き勝手しようだなんて\nそういう連中に人生振り回されるの\nこちとらもううんざりなのよ！\n全員ぶっ飛ばしてやるんだから！=The nerve of these people, thinking\nthey can do whatever they want with this world!\nI'm sick of having my life pushed around\nby people like that! I'll knock them all flat!
+
+なんなのよあの力、反則でしょ…\nだけどさ、どんなに怖くたって\nあたしはここから退かないわ\n他に行くとこも、ないんだからっ…=What the hell is that power? It's cheating...\nBut no matter how scared I am,\nI'm not leaving this place.\nIt's not like I have anywhere else to go...
+
+絆の力でパワーアップ、なんて\nガラじゃないと思ってたけど…\n今だけは調子に乗らせてもらうわ\nもう負ける気がしないってねっ！=I never thought the power of bonds\nwould power me up. That's not my style...\nBut just this once, I'll let myself get carried away.\nI don't feel like I can lose anymore!
+
+真那、覚悟しとけよ！\nオマエが積み上げてきた悪事…\nこの大悪党がまとめて\nぶっ壊してやるからな！=Mana, brace yourself!\nAll the evil you've piled up over the years...\nThis great villain is going to smash\nall of it to pieces!
+
+今までの借り…ここでまとめて\n返してやるって、決めてたんだ\nオマエだけは絶対に、許さない\n…オマエが、どれだけ強くても…っ=I've decided to settle all the scores\nI've been carrying around until now.\nI will never forgive you...\nNo matter how strong you are...!
+
+大悪党のプリンセス？\nなんだかよくわからないけど──\nとにかく、あの化け物ぶった斬りに\n行くぞ！　ついてこい！=A princess of the great villain?\nI don't really get it, but—\nWhatever! I'm going to cut that monster down!\nFollow me!
+
+絶対に負けられない戦いね\nおいしいごはんと、本当の\nハッピーエンドのために\n気を引き締めていきましょう=This is a battle we absolutely cannot lose.\nFor delicious food and a truly\nhappy ending, let's stay sharp.
+
+ミロク…まだ生きていたのね…！\nあの男は私が相手するわ\n兄さんの分もまとめて、\n今ここで借りを返さないと！=Miroku... You're still alive...!\nI'll take that man on myself.\nI'll settle the score here and now,\nfor my brother's sake, too!
+
+こんな力を隠してたなんて…！\n…まだよ。まだ諦めないわ\nどんな方法を使ってでも\nみんなだけは助けてみせる…！=To think you were hiding this much power...!\n...Not yet. I won't give up yet.\nNo matter what it takes,\nI'll save everyone...!
+
+不思議ね…あなたとの思い出で\n全身に力が満ちていくような気持ち\n…私たちが紡いできた絆を\n幻境竜后に見せてやりましょう=Strange... Memories of you make me feel\nas if strength is filling my entire body.\nLet's show the Vision Empress\nthe bond we've woven together.
+
+おまえら、ケンカ売りたいんだろ？\nこの世界そのものに！\nならこっち向けよ。喧嘩屋のオレが\nまとめて買ってやるぜ！=You guys want to pick a fight, don't you?\nWith this whole world itself!\nThen face this way. I'm a brawler,\nand I'll take on every last one of you!
+
+オレがドラゴン族なのも、\nこんな力を持ってるのも…きっと\n今日、この時のためだったんだ\nそうだろ？=The fact that I'm dragonkind,\nand that I have this power... I'm sure\nit was all for this very moment today.\nRight?
+
+ウソだろ…オレが竦んじまってる…\nアイツのあの赤い眼から、眼を\nそらすんじゃねぇ…！　ドラゴン族\nのケンカ最強は…オレ様だろッ…！=No way... I'm actually frozen in fear...\nDon't look away from those red eyes...!\nThe strongest fighter among dragonkind...\nThat's me, isn't it!?
+
+自分の力に、ずっとビビッてた\nでも今は何よりこの力を頼もしく\n感じるぜ。テメェをぶっ倒し…\n明日を迎えるための力がなァ！=I've always been scared of my own power.\nBut now, more than anything, I feel\nI can rely on it. It's the power to crush you\nand welcome tomorrow!
+
+どきやがれです！　最強ギャングが\nおまえのシマ分捕りにきたですよ！\nこんだけ仲間がいりゃ楽勝ですね♪\n尻尾巻いて逃げ出しやがれです！！=Out of the way! The strongest gang is\nhere to take over your turf!\nWith this many allies, it's an easy win♪\nNow run away with your tails between your legs!
+
+あっちもゾロゾロつれてきやがり\nましたね…へんっ、このあたしが\nビビビビるとでもおお思うですか\n…お、お兄さん、どどどこです？=They've dragged a whole crowd along, too...\nHmph! D-do you really think I'd be s-sc-scared?\n...O-Onii-san, wh-where are you?
+
+…！　あたしと同じドラゴン族？\nボスをプリンセスナイトに従えて\nたとか…へんっ、信じねーです！\nまあボスより性悪そ…ぴゃああっ=...! You're dragonkind, too?\nI heard you had a boss who was a Princess Knight...\nHmph! I don't believe it!\nWell, you look meaner than the boss... Pyaaah!
+
+ふっふっふ～ん！　熱い力が\nどんどん溢れてくるですよっ！\nさあ、懲らしめてやるですっ！\nおしりペンペンですよ！=Hehehe~! My fiery power\njust keeps overflowing!\nNow, I'll teach you a lesson!\nTime for a spanking!
+
+ふふっ、強そうな子がいっぱいだね\nそれじゃあ、誰が一番か決めよっか\nヴィーちゃんのプリンセスナイトで\n歴代最強は誰なのかを、ね♪=Hehe, there are so many strong-looking kids.\nThen let's see who's the strongest...\nWho is the strongest Princess Knight\nto have ever served Vee-chan?♪
+
+ヴィーちゃんてば、そんな子たちと\n一緒にいるほうが楽しいんだ～？\nじゃ、私たちも見せつけないとだね\n遠慮なくやっちゃおう☆　あははっ=So, Vee-chan has more fun\nbeing with those kids, huh~?\nThen we'd better show them what we've got, too.\nLet's go all out☆ Aha-ha!
+
+これが、ヴィーちゃんの本気…\nとってもとってもすごいなぁ\n怖がりだからこそ、そんなに\n強くなれちゃったのかな…=So this is Vee-chan's true strength...\nIt's really, really amazing.\nMaybe being such a scaredy-cat\nis what made her this strong...?
+
+残念だけど、ヴィーちゃん…\nもうゲームオーバーみたいだよ\nあなたとのどんなゲームも私には…\n全部ドキドキして、楽しかったな=I'm sorry, Vee-chan...\nLooks like it's game over now.\nEvery game I played with you...\nThey all made my heart race. I had so much fun.
+
+毎度、予想を超える困難ばかり\n押し寄せてくるんだからさ～\nま、アタシと少年が居る以上、\n好きにはさせないよ、ってね！=One impossible challenge after another\nalways comes rushing our way...\nWell, as long as the boy and I are here,\nwe won't let them do as they please!
+
+よりによって真那まで相手かぁ…\nこりゃ一筋縄じゃいかなそうだ\n誰に対応するかは任せるけど、\n真那を相手取るなら頼ってよ=Of all people, Mana's on the other side, too...\nThis won't be easy to deal with.\nI'll leave it to you who you take on,\nbut count on me if you go after Mana.
+
+当然、奥の手も用意してくるよね\n次から次へと用意周到だこと…\nとはいえこっちも負けられない\nこの難局の突破口を探すとしよう！=Of course they'd have a trump card ready, too.\nThey're prepared for absolutely everything...\nBut we can't afford to lose, either.\nLet's find a way through this crisis!
+
+七冠…しかも幻境竜后が相手なら\n手は抜けそうにもないね\nはは、でもアタシたちならきっと\n乗り越えられーる！　だよね少年♪=The Seven Crowns... and the Vision Empress, too.\nWe can't afford to hold back against them.\nHaha, but I'm sure we can overcome this!\nWe can do it, right, boy?♪
+
+数で私たちを圧倒しようなど…\n底の浅い戦略ですね。返り討ちに\nしてあげましょう…この世界を\nまだ失うわけにはいきませんから=Trying to overwhelm us with numbers...\nWhat a shallow strategy.\nI'll turn the tables on you. We cannot\nlose this world just yet.
+
+この力…計算外ではありますが\nそれは予想外という意味では\nありません。ええ、楽しみましょう\n不可能を解く、方程式の探求を=This power... It wasn't accounted for,\nbut that doesn't mean it was unexpected.\nYes, let's enjoy the pursuit of an equation\nthat can solve the impossible.
+
+特等席で観察させてもらいましょう\n貴方の『心』という変数が\n『レジェンドオブアストルム』に\nどのような影響を与えるのかを…=I'll observe from the best seat in the house.\nTo see how the variable known as your 'heart'\nwill affect 'Legend of Astrum'...
+
+クリスティーナさんのご登場だよ☆\nあっははは……☆　またとない宴だ\n心行くまで愉しもうじゃあないか\n血で血を洗うダンス…滾るな♪=The arrival of Christina-san☆\nAhahaha...☆ What a once-in-a-lifetime feast.\nLet us enjoy it to our heart's content!\nA dance washed in blood... How thrilling♪
+
+真那さまがお出ましか…ワタシは\n本当に運がいいと見える♪　本気で\n刃を交える機会が巡ってくるなど\n願ってもない幸運だよ☆=Lady Mana has made her entrance...\nI must truly be blessed by fortune♪\nTo have the chance to cross blades with her\nin earnest is a dream come true!
+
+…ここで退くなど興冷めだろう？\nたとえ足が竦んだとしても…退屈に\n食われるよりもよほどいい！\n最後まで愉しみつくしてやるさ…☆=...Retreating now would spoil the fun, wouldn't it?\nEven if my legs are trembling... that's still\nfar better than letting boredom devour me!\nI'll enjoy this to the very end...☆
+
+誤算だったなあ、『幻境竜后』\n他の者ならいざ知らず…\nキサマを殺せる唯一の力\n手にしたのはこの『誓約女君』だ！=What a miscalculation, Vision Empress.\nAnyone else might have been a problem...\nBut the one who holds the only power\ncapable of killing you is Regina Geas!
+
+ざーす。世界を救う系の光バイトで\n来たんすけど…あ、説明とかは\n大丈夫っす。慣れてるんでノリで\n入れます─おのれ世界の敵め！=Yo. I'm here for a light gig saving the world...\nOh, no need to explain anything.\nI'm used to this, so I can just wing it—\nDamn you, enemy of the world!
+
+なっつ、狐のねえさんいるじゃん\nまだ現役で悪モンやってたんだ\nてか中ボスポジに降格してるくね？\n世界の敵界隈、意外とせちがれーな=Whoa, the fox lady's here.\nShe's still working as a villain?\nWait, she got demoted to a mid-boss?\nThe world-of-evil scene is rougher than I thought.
+
+なんかヤベーの出てきたな…\nこのカンジ、若干最悪っていうか\nぶっちゃけ流れ変わったくない？\nこっから捲るのは…結構ダルいわ=Something nasty just showed up...\nThis vibe is pretty much the worst.\nHonestly, hasn't the whole tide turned?\nMaking a comeback from here sounds... like a pain.
+
+ちぇるーん☆　ボス敵のみんな～！\n初めまして＆お久しブリリアント！\n世界の美少女ちえるんでっす！\n今からぼっこぼこにしてあげるね！=Chierun~☆ Hello and welcome, boss enemies!\nLong time no see, and nice to meet you!\nI'm Chierun, the world's beautiful girl!\nNow I'm gonna beat you all to a pulp!
+
+クリスＰの敵はカルミナの敵！\nカルミナの敵はなかよし部の敵！\nツアー全通めざして戦います！\n現場の平和はチエルが守る！=An enemy of Chris-P is an enemy of Carmina!\nAnd an enemy of Carmina is an enemy\nof the Friendship Club!\nI'll fight to complete the whole tour!\nThe peace at the venue is Chieru's to protect!
+
+あ、あのう…ヤバくないです？\n敵のねえさん、急に年末歌合戦の\nラスボス衣装みたくなりましたけど\nえ、どーしよ…揚げます白旗？=U-uh, isn't this bad...?\nThat enemy lady suddenly looks like the final boss\nin some year-end singing contest outfit...\nW-what do we do? Wave the white flag?
+
+世界の敵さん、ごめんちゃい！\nなんか愛だか絆だかの超理論的な\nアレでチエル覚醒しちゃいました！\nちぇるっと終わらせてあげますね！=Sorry, enemies of the world!\nSome super-theoretical thing about love and bonds\nmade Chieru awaken!\nI'll Chieru-finish this in no time!
+
+世界の危機だって？　何度目だね？\nざまあみろだよ、勝手に滅べば…\nなに、地球の危機？　この箱庭の\n話ではなく？　何ソレ一大事！=A crisis for the world? How many times now?\nServes you right. Let it all get destroyed...\nWait, a crisis for Earth? Not just this little\nsandbox? What's that? This is a huge deal!
+
+お、おい…敵が多すぎないか…？\n端の方でわちゃわちゃしてるだけの\n数合わせ要員として来たのだが…\nどういう事だ、聞いてた話と違うぞ=H-hey... aren't there too many enemies?\nI only came to stand off to the side\nand be one of the extras filling out the numbers...\nWhat's going on? This isn't what I was told!
+
+あばば…なんだ、あの奇怪な姿は…\nあれが理系をこじらせた者の末路か\n宇宙暗黒理系女…どうしてあんなに\nなるまで放っておいたんだ…=A-ababa... What is that bizarre appearance...?\nIs that what happens when someone takes science\nway too far? Cosmic Dark Science Lady...\nWhy did nobody stop her before she got like that...?
+
+はん、驕ったな理系の女王よ\n世界は君が思うほど四角くない\n高機能計算機の弾いた数字ごときで\nぼくと彼の行間までは測れまいよ！=Hmph, you've grown arrogant, Queen of Science.\nThe world isn't as square as you think.\nThose numbers from your high-performance computer\ncould never measure the space between him and me!
+
+ですからわたくしは商人で、\n戦いなどは不向き…などと\n言ってる場合ではありませんわね！\n参りますわよ、我が陛下のために！=As a merchant, I am ill-suited to battle...\nOr so I might say, but this is no time for that!\nLet us go, for the sake of my liege!
+
+ああもうはあもう、あっちこっち\n滅茶苦茶にしてくださってからに！\n復興費用の賠償はどなたに\n請求すればよろしいのかしら！？=Oh, honestly! You've made a complete mess\nof everything, here and there!\nWho am I supposed to bill for the\nreconstruction costs!?
+
+でっか！？　でっっっっか！！！\n幻境竜后でしたかしら！？\nなんなんですのあの高層建築な方、\n建築基準法違反ですわよ～っ！？=So huge!? HUUUUGE!!!\nWas that the Vision Empress?\nWhat is that skyscraper of a person?\nThat's a violation of the building code!
+
+ホーッホッホッホ！　幻境竜后さん\n貴方にはいらっしゃるのかしら！\n利害でなくその理想のために\n命を賭ける、真実の忠臣が！=Hohohoho! Vision Empress,\ndo you have true loyal retainers?\nPeople who would stake their lives on your ideals,\nnot on their own interests?
+
+恐ろしくて強そうな音が…たくさん\nでも…きっと、大丈夫。あなたや、\nミソラちゃん…みんなが一緒で…\nあたたかい音も、たくさんだもの…=There are so many frightening, powerful sounds...\nBut... I'm sure it'll be all right.\nWith you, Misora-chan, and everyone together...\nThere are plenty of warm sounds, too...
+
+緊張、してる…？　そ、それなら、\nわたしに、任せて…わたし、歌を、\n歌うわね…聴けばきっと、いつも\n通りの力を、出せると思うから…=Are you nervous...? Th-then,\nleave it to me... I'll sing a song.\nIf you listen, I think you'll be able\nto summon your usual strength...
+
+お、音と声が、すごい…\nなんて…なんて恐ろしいのかしら…\n…？　で、でも…この音。\n幻境竜后も、恐怖…している…？=T-the sounds and voices are incredible...\nHow... how terrifying...\n...Huh? B-but this sound...\nIs the Vision Empress... afraid, too...?
+
+わたしの歌が、どれほど役立つかは\nわからない…そ、それでもっ、\nあなたの力になりたいの…だから\nわたし、精一杯、歌うわね…=I don't know how much my singing will help...\nB-but even so, I want to be there for you...\nSo I'll sing with all my heart...
+
+わー、ミロクさんや覇瞳皇帝さんも\nいるじゃないですか★\nそれじゃあわたしのガトリングで\nご挨拶といきましょっか♪=Wow, Miroku-san and Kaiser Insight-san\nare here, too!★\nThen how about I greet everyone\nwith my gatling gun?♪
+
+復讐って、イイコトですかね？\n悪いコトですかね？まぁとりあえず\nぶっ壊してから考えましょうか\nね、幻境竜后さん─=Is revenge a good thing or a bad thing?\nWho knows? Anyway, let's smash them first\nand think about it afterward.\nRight, Vision Empress?
+
+騎士さんに選んでもらっちゃいまし\nたし、いらない縁とはバイバイした\nいんですよねー♪　ってわけで、\nここで終わりにさせてもらいます★=Kishi-san chose me, after all.\nI want to say goodbye to all the ties I don't need♪\nSo, with that said,\nlet's bring this to an end here★
+
+みなさんの力を信じて、\n私も全力でサポートします\n連携と創意工夫があれば、きっと\nこの難局も乗り越えられます！=I'll believe in everyone's strength\nand support you with everything I've got.\nWith teamwork and a little ingenuity,\nwe can overcome even this crisis!
+
+過去最大級の強敵が現れました！\nギルド管理協会を代表して…\nあなたに討伐を依頼します！\n報酬はお望みのままに、ですよ♪=The strongest enemy we've ever faced has appeared!\nOn behalf of the Guild Management Association...\nI'm requesting that you defeat them!\nYour reward can be whatever you wish♪
+
+…っ。さすがの強敵ですね…\nだからこそ、焦りは禁物…です\nあらゆる事態を想定して、ギルドの\nみなさんを支援するのが私の仕事…=...As expected, they're a formidable enemy.\nThat's exactly why we mustn't rush...\nIt's my job to support everyone in the guild\nby preparing for every possible situation...
+
+あなたと共に進めば\nどんな壁も越えられます\n私の、大切な人の無事を信じて…\n今こそ全力を尽くします！=As long as I move forward with you,\nI can overcome any obstacle.\nBelieving that my precious one is safe...\nNow is the time to give this my all!
+
+あんな奴らを野放しにしてたら\nこの世界が滅茶苦茶にされちゃう！\nでもまぁこれはこれでチャンスよ♪\n最っ高の悪戯の標的にしてあげる！=If we leave those guys alone,\nthey'll make a mess of this whole world!\nBut, well, this is a chance, too♪\nI'll make them the target of my greatest prank!
+
+私はただのガイド妖精、みんなに\n比べれば大した力も持ってない…\nでも悪戯妖精なりの意地があんのよ\nあいつらに一泡吹かせてやるわ♪=I'm just a guide fairy. Compared to everyone else,\nI don't have much power...\nBut even a mischievous fairy has her pride.\nI'll give those guys a nasty surprise♪
+
+幻境竜后、なんて力の持ち主なの\n正直きっついわ…でもまだやれる\n私はデータよ、壊れたって\nあんたを守る壁くらいにはなれる…=Vision Empress... What power she wields.\nHonestly, this is rough... But I can still go on.\nI'm just data. Even if I break,\nI can at least be a wall to protect you...
+
+覚悟しなさいっ！\n出来損ないの悪戯妖精をなめたら\n痛い目に遭うって教えてあげる\nさぁ、最高のショーの始まりよ！=Prepare yourself!\nI'll teach you what happens when you\nunderestimate a defective prank fairy!\nNow, let the greatest show begin!
+
+むー！　いたずらっこの暴れんぼ\nさんたちは、ヴァンピィちゃんが\nきつーくおしおきしちゃうよ！\n真祖のおつとめですから！=Mmm! Those mischievous little troublemakers\nare going to get a very strict punishment\nfrom Vampy-chan!\nIt's a duty of the True Ancestor, after all!
+
+けんぞくはヴァンピィちゃんの\n背中に隠れてなさいっ。え？\n背中を守りたい？　うん、それなら\nよろしい！　一緒だよ、けんぞく！=Servants, hide behind Vampy-chan!\nHuh? You want to protect my back?\nOh, that's fine, then!\nLet's do this together, servants!
+
+幻境竜后？　ふーんだ！\nベスちゃんのほーが、ずーっと\n強くてカッコいいですし！\nいくよっ、けんぞくぅ！=The Vision Empress? Hmph!\nBeth-chan is way stronger and cooler!\nLet's go, servants!
+
+ここはみんなの『いばしょ』！\n壊しちゃうなんて、許さないもん\nヴァンピィちゃん、本気で怒ったよ\nやっちゃうよ、けんぞく！=This is everyone's place to belong!\nI won't let you destroy it!\nVampy-chan is really angry now!\nLet's do this, servant!
+
+ほら、あんたは余計な心配しないの\nあいつらに好き勝手させないように\n全力でぶつかっていくだけよ\nあたしたちの未来のためにね♪=Come on, don't worry about anything extra.\nAll we have to do is give it everything we've got\nand stop them from doing as they please.\nIt's all for the sake of our future♪
+
+…あの連中も強くてやばいけど…\n一番やばいのは、こんなにたくさん\n女の子の知り合いがいる\nあんたかもしれないわね…=...Those people are strong and dangerous, too...\nBut the most dangerous one might be you,\nwith so many girl acquaintances...
+
+なんて相手なの…さすがに想定を\n超えてるわよ…こんなの卑怯よね\nだからってここで逃げやしないわよ\nせめて、あんたを守るくらいは…！=What kind of opponent is this...?\nThis is beyond anything I imagined...\nIt's just unfair. But I won't run away here.\nAt the very least, I'll protect you...!
+
+敵がどれだけ強くたって関係ないわ\nあんたの行く道はあたしが照らす\n迷ったらあたしを見なさい\nどこまでだって導いてあげる！=No matter how strong the enemy is,\nit doesn't matter.\nI'll light the way ahead for you.\nIf you lose your way, look at me.\nI'll guide you wherever you go!
+
+『レギオンウォー』思い出すな～\nあん時は敵側だったけどー\n今回は騎士きゅんたちの隣で\nネアおねえちゃんもがんばるぞ～♡=This takes me back to the Legion War~\nI was on the enemy's side back then, but...\nThis time, I'll fight alongside Kishi-kyun,\nand Nea-oneechan will give it her all~♡
+
+だる～、激ヤバなテキばっかじゃん\n騎士きゅんパワー充電しねーと\nおねえちゃんもギリギリかもー\nとりま、ちゅっちゅ♡　してい？=Ugh, all these enemies are super dangerous...\nIf I don't recharge Kishi-kyun's power,\neven big sis might hit her limit...\nHow about a little kiss-kiss first?♡
+
+激ヤバドラゴン、ガチしんどー…\nま、だからって負ける気ねーけど\nこーゆう時こそ、スライムの\n粘り強さの見せ所っしょ～　ね♪=That crazy dragon is seriously exhausting...\nWell, that doesn't mean I'm gonna lose.\nThis is exactly when a slime's persistence\ngets to shine, right?♪
+
+ンフフフフ～♪　今のアタシ、\n騎士きゅんと一心同体ってやつ～？\nめちゃめちゃアガるわ～♪\n愛の力パねぇ～♡=Nfufufufu~♪ Right now, Kishi-kyun and I\nare practically one and the same, huh~?\nI'm getting so hyped~♪\nThe power of love is incredible~♡
+
+ビーッ！　ビーッ！\nあっちもこっちもそっちも\n強そうな人たちでいっぱいですっ！\nセンサーが壊れちゃいそう～っ！=Beep! Beep!\nThere are strong-looking people everywhere!\nMy sensors are about to break!
+
+世界が大変なことになってますっ！\nでもわたしたちは今までだって、\n大変な戦いを乗り越えてきましたっ\nきっと…ううん、絶対勝てますっ！=The world is in terrible danger!\nBut we've overcome tough battles before.\nI'm sure... No, I know we can win!
+
+ビビービビビーッ！　…ひゃあっ！\nセンサーが壊れちゃいました…！\nしかも、照準が震えちゃって…\n…これが…この感情が、恐怖…？=Beeep-beeep-beeep! ...Eek!\nMy sensors broke...!\nAnd my targeting reticle is shaking...\n...Is this... this feeling called fear...?
+
+今のわたしたちに、怖いものなんて\nありませんっ！　敵さんがどんなに\n強くても…わたしとナイトさんの\n特別なパワーは、もっと強いです！=There's nothing for us to fear now!\nNo matter how strong the enemy is...\nThe special power shared by me and Naito-san\nis even stronger!
+
+穢らわしい、色狂いの山羊めが\n我が従僕を傀儡としてくれた借り、\n兆倍──否、京倍にして\n返してくれようぞ。崩雷夜天！=You filthy, lust-crazed goat...\nFor turning my retainer into your puppet,\nI shall repay you a trillionfold—no,\na ten-quadrillionfold! Crashing Thunder Night Sky!
+
+幻境竜后。迷いなく、圧倒的な力で\nわたしたちの調和を滅しようとする\nそんな力を、認めたくはないのに…\nなんて、困難な戦いなのでしょう…=Vision Empress... You seek to destroy\nour harmony with such overwhelming power.\nI cannot bear to accept such a force...\nWhat a difficult battle this is...
+
+この星には、あなたがいる…\n悪辣な侵略者と戦う理由など、\nただそれだけで十分です\n守りましょう。わたしたちの世界を=You are here on this star...\nThat alone is reason enough to fight\nagainst such cruel invaders.\nLet us protect our world together.
+
+あそこにヴルムを傷つけた人が…！\n…騎士さん、絶対勝ちましょうね\nあの人たちのやったこと、私\n絶対ぜったい許しませんから！=There's the person who hurt Wurm...!\nKishi-san, let's win this, all right?\nI will never, ever forgive them\nfor what they've done!
+
+騎士さんたちと出会えたこの世界を\n悪いことになんか使わせません\n作り物だなんて信じられませんけど\n失っちゃいけないものはわかります=I won't let anyone use this world,\nwhere I met Kishi-san and everyone, for evil.\nI still can't believe it's artificial,\nbut I know what must never be lost.
+
+まだこんな力が残ってるの…！？\n考えなきゃ、私にできること…\n何か…何かないの…！？\nまた私、何もできないの…？=There's still this much power left...!?\nI have to think. What can I do...?\nIsn't there... isn't there anything...?\nAm I going to be helpless again...?
+
+あなたが側にいてくれるから、\n私もこうして戦えます\nチョロいって言われてもいいです\n私にとって、大切なひとですから=Because you're here by my side,\nI can fight like this, too.\nI don't mind if people call me a pushover.\nYou're someone precious to me.
+
+騎士さん…アルシャトのこと\nあたしにも一発殴らせてください\nふざけた真似してくれたお礼…\n倍にして返してやりますよ=Kishi-san... Let me take a swing\nat Alshat, too.\nI'll repay them double for pulling\nthat ridiculous stunt!
+
+冗談きついです、こんなの…\n勝てっこないじゃないですか\nあたしだってドラゴン族なのに\nこれほどまでに差があるだなんて…=You've got to be kidding me...\nThere's no way we can win against this.\nI'm dragonkind, too, and yet...\nI never imagined the gap could be this huge...
+
+もう後先考えずにいきますよ\n面倒見てくれる人がここにいるので\nあたしと騎士さんが揃えば\n無敵だってとこ見せてやります=I'll go all out without worrying about what comes next.\nI've got someone here who'll look after me.\nWith me and Kishi-san together,\nI'll show you what it means to be invincible!
+
+覇瞳皇帝…わたしの邪魔をするなら\nかつてのように、消去するだけ\nミロクも…わたしを草野優衣の\n複製と呼んだこと、後悔させてやる=Kaiser Insight... If you get in my way,\nI'll erase you just like I did before.\nMiroku, too... I'll make you regret\ncalling me a copy of Yui Kusano.
+
+管理者の座は失っても\nわたしの意志は揺らがない…\n騎士クンの物語を紡ぐために…\nそれが、わたしの全てだから=Even if I've lost my place as Administrator,\nmy will has not wavered...\nTo weave Kishi-kun's story...\nThat is everything to me.
+
+これが七冠、幻境竜后の全力…\n管理者だったかつてのわたしを、\n超えるほどの脅威…でも、\n騎士クンだけは、守ってみせる…=This is the full power of the Seven Crowns,\nthe Vision Empress...\nA threat that surpasses what I was\nwhen I was an Administrator. But I'll\nprotect Kishi-kun...
+
+孤独も絶望も越えてきた\nもうどんな闇にも迷わない\n騎士クンが隣にいる限り\nわたしは、負けない=I've overcome loneliness and despair.\nNo darkness can lead me astray anymore.\nAs long as Kishi-kun is at my side,\nI won't lose.
+
+リアを──媛を、傷つけたひとたち\n笑ってられるのも今だけです──\nアルラウネの棘の鋭さ、\n教えてあげますから──=Those who hurt Ria—Hime...\nYou can keep smiling for now...\nI'll teach you just how sharp\nan Alraune's thorns can be...
+
+騎士のひと──背中は、任せます\n貴方のこと、\n媛と同じくらい、信じてるので──\n自分でも、びっくりですけど=Kishi-Person... I'll leave my back to you.\nI trust you just as much as I trust Hime...\nEven I'm surprised by that.
+
+私、ずっと抗ってきたんです\nそのために、強くなったはず──\nだから──諦めたく、ないです…=I've been fighting against this all along.\nI thought I'd become stronger for that very reason...\nSo... I don't want to give up...
+
+体が熱くて、思考がまとまらなくて\nなのに負ける気がしない──なんて\nよくわからないです。どうしてか、\n後で教えてください──騎士のひと=My body is burning, and I can't think straight...\nYet I don't feel like I can lose—\nI don't understand it. Why is that?\nTell me later, Kishi-Person.
+
+難敵強敵揃い踏みなれど\nわっちらが退く理はありんせん\n騎士殿や、手を携えて此度の争乱\n鎮めて見せましょう也=Though mighty enemies stand before us,\nthere is no reason for us to retreat.\nKishi-dono, take my hand.\nTogether, we shall quell this turmoil.
+
+今のわっちが萎弱であろうとて\n貴様等如き梟悪に斃される訳には\nゆかぬ也。再び足甲を舐めさせ\n地に臥すまで仕置きを致しんしょう=Even if I am weak as I am now,\nI will not be felled by scoundrels like you.\nI shall make you kiss my greaves again\nand punish you until you lie prostrate!
+
+我が矜持『不退転』─如何なる敵で\nあろうとも揺らぐ仕儀はなし。斯様\nな邪竜程度、退けむと思い侍りしが\n─難儀な由、残念至極─…=My pride, 'Unyielding Resolve'—no enemy\nshall ever shake it. I thought I could\nrepel even a wicked dragon like this...\nHow regrettable that it proved so difficult...
+
+参りまする也、騎士殿や\n懼るること等何一つ御座りんせん\n唯わっちらの勇儀を以て、此の星の\n明日を再び…掌中に致しんしょう=Let us go, Kishi-dono.\nThere is nothing to fear.\nWith our courage alone, we shall seize\nthis star's tomorrow once more...
+
+─おや、フレイヤじゃないか\nずいぶん様変わりしたようだが\n今の方がアタシとしちゃ好みだね\nお礼参りのしがいもあるってもんさ=Oh? Freyja, is that you?\nYou've changed quite a bit...\nBut I like this look better.\nIt makes my return visit all the more worthwhile.
+
+…フゥン？　あっちもこっちも\n『王家の装備』を持ってるらしいね\n宝の山ってのはこのことかい\nまとめて搔っ攫ってやろうかね…！=...Hm? It seems they're all carrying\n'Royal Equipment' over there.\nNow that's what I'd call a treasure trove.\nMaybe I'll snatch the whole lot...!
+
+ちっ…、幻境竜后つったかい\n世界を奪おうってのも冗談じゃ\nなさそうだ。…ワカナ、フブキ…\nお前たちだけでも、逃げな…=Tch... So you're the Vision Empress.\nLooks like you're serious about stealing\nthe world, too. ...Wakana, Fubuki...\nAt least you two should get away...
+
+アタシらの住み家を奪おうだぁ？\nハッ、笑わせてくれるね\n盗賊は盗むモンであって、\n盗まれるモンじゃあないンだよ！=You want to take our home away?\nHa! You've got to be kidding.\nThieves are the ones who steal things;\nthey don't get robbed themselves!
+
+つ、強そうな人たちがたくさん…\nなのに姉さんもフブキちゃんも\nやる気満々だし…\nわたし、どうすればいいのぉ～っ=S-so many strong-looking people...\nBut big sis and Fubuki-chan\nare both raring to go...\nWhat am I supposed to do~?
+
+きっと、長期戦になりますよね…\nあ、あの…ご飯、食べませんか？\nお腹が空くといけないと思って、\n作ってきたので…よろしければっ=This is sure to be a long battle...\nU-um... Would you like something to eat?\nI made some food in case you get hungry...\nPlease, help yourself...!
+
+む…むりっ！　無理ですよ～っ！\nあんなおっきいドラゴンなんて、\n勝てるわけないじゃないですかっ\nに、逃げちゃいましょ、ねっ…！？=N-no! I can't! There's no way!\nA dragon that huge...\nThere's no way we can beat it!\nL-let's run away, okay...?
+
+と、盗られるぐらいなら盗るのが\n【バンディ・シスターズ】流ですっ\n騎士さん、わたしたちの未来を\n掴み取りにいきましょう…っ！=The Bandy Sisters' way is to steal\nbefore someone steals from us!\nKishi-san, let's seize our future\nwith our own hands...!
+
+だる～、ささっと片付けてきてよ～\nムリ？　知ってる～だってザコザコ\nお兄さんだもんね♪　しょーがない\n助けてあげよっかな～？きゃはは♡=Ugh, what a drag~ Just hurry up and finish them!\nCan't? I know, since you're such a useless\nOnii-san♪ Maybe I'll help you out?\nKya-ha-ha♡
+
+あの陰気ダサダサメガネさー、\n仲間集めてチョーシ乗ってねー？\nザコは何匹集まったってザコだって\nフブキちゃんが教えてあげまーす♪=That gloomy, lame, glasses-wearing guy...\nHe got a whole group of friends and thinks he's hot stuff?\nNo matter how many small fries gather,\nthey're still small fries! Fubuki-chan will teach you♪
+
+ふぇぇ…まじムリ、アイツムリ～！\n全然ラスボスってカンジじゃん！？\nぼくお家かえるぅ～っ！\nお兄さんも一緒にかえろっ、ねっ？=Fwee... This is seriously impossible!\nThat thing totally feels like the final boss!\nI wanna go home~!\nOnii-san, come home with me, okay?
+
+お兄さん、やる気漲っちゃってる？\nだよねー、世界が滅んじゃったら\nぼくとも永遠のお別れなんだし？\n必死になるのもトーゼンっしょ～♡=Onii-san, you're really fired up, huh?\nWell, if the world gets destroyed,\nyou and I will be separated forever, right?\nOf course you'd be desperate~♡
+
+はわっ！？　すっごくすっごく\n悪そうな人達いっぱいですますぅ！\nかばばん君、警備員モードです！\nぴっぴーーーー！=Hawaa!? There are so many, so many\nreally evil-looking people here!\nKababan-kun, switching to security guard mode!\nPiiiiiip!
+
+この戦いが終わったら、みなさんと\nパークで凱旋パレードですぅ♪\n…ふぇっ？\n気が早いですますか？=When this battle is over, let's have\na victory parade at the park, everyone♪\n...Huh?\nAm I getting ahead of myself?
+
+はわわっ！　幻境竜后さん、\n強そうすぎですっ…でもっ！\nやっと再建したパークも世界も\nぜったい壊させないですよ～っ！=Hawawaa! Vision Empress,\nyou look way, way too strong... But!\nWe won't let you destroy the park\nwe just rebuilt or the world!
+
+ヒーローさんのこと、\nクルルの全部でお助けしますです！\nジオ・テオゴニアでも、どんな世界\nでも…ずっと、ず～っとですっ！=I'll help Hero-san with everything\nKururu has to offer!\nIn Gio Teogonia, or in any other world...\nI'll be with you forever and ever!
+
+なっなんなのよこいつらっ！\nダーリンとの恋路を邪魔する気…？\nそんなことさせないわ…だって、\n二人の恋はエターナルですからっ！=W-what are these people!?\nAre they trying to get in the way of my romance\nwith Darling...? I won't let that happen!\nOur love is eternal, after all!
+
+愛情×愛情＝無限大…\n遂に錬金術の神髄に辿り着いたわ…\nさあ…お見舞いしてやりましょう！\n私とダーリンの究極錬成をっ！=Love times love equals infinity...\nI've finally reached the essence of alchemy...\nNow... let's give them a taste!\nThe ultimate synthesis of me and Darling!
+
+あ、あなたがどんなに強くても、\n私は逃げないわ！　ダーリンに\nちょっかいかける奴は絶対に\n許さないって決めてるから…っ！！=N-no matter how strong you are,\nI won't run away!\nI've sworn that I'll never forgive anyone\nwho tries to mess with Darling...!
+
+悪いけど速攻で終わらせちゃうわ！\n早く帰ってダーリンと心行くまで\n破廉恥な乳繰り合い…じゃなくて！\n愛を確かめ合うんだからっ！=Sorry, but I'll finish this in a flash!\nI have to get home quickly and spend\nall the time I want with Darling in a lewd\ncanoodling session... I mean, to reaffirm our love!
+
+わわっ、敵がいっぱい！\nこれがクワガタだったら最高…よし\n新種のクワガタって事にしちゃお！\nあははっ！　待て待て～っ！！=W-whoa, there are so many enemies!\nIf they were all stag beetles, that'd be amazing...\nThat's it! I'll just call them a new species\nof stag beetle! Ahaha! Wait up~!
+
+あはは、まだまだ出てくるね～！\nなら新しい技いっぱい\n試しちゃおっか…さあ、いくよ！\n──イスルギ流奥義っ！！=Ahaha, they just keep coming!\nThen let's try out a whole bunch of new moves...\nAll right, here I go!\nThe secret ultimate technique of the Isurugi Style!!
+
+あのおねーさんもなかなか良いツノ\n持ってるねえ♪　イロハが勝ったら\nルイちゃんと二人でクワガタ相撲\nごっこやってもらおっと！=That lady has some pretty nice horns, too♪\nIf Iroha wins,\nI'll have her play stag-beetle sumo\nwith Lou-chan!
+
+おねーさんがどんなに強くたって\nイロハは絶対に負けない！\nおじちゃんが見ててくれてる時の\nイロハは、サイキョーなんだから！=No matter how strong that lady is,\nIroha will never lose!\nWhen Uncle is watching,\nIroha is the strongest there is!
+
+いや無理無理、戦いとか苦手過ぎる\n…でも君となら、奇跡起こせるかも\n…うわやば、今の忘れて\n若者みたいなこと言っちゃったよ…=No, no way. I'm terrible at fighting...\nBut maybe, with you, we could make a miracle happen...\n...Whoa, no, forget I said that.\nI'm talking like some young person...
+
+敵、まだいっぱいいるじゃん…\nはあ…残業したくないけど頑張るか\n全部終わったら君からのマッサージ\n期待しとくから、ね=There are still so many enemies...\nSigh... I don't want to work overtime,\nbut I guess I'll do my best.\nI'll be expecting a massage from you\nwhen it's all over, okay?
+
+はあ…はあ…幻境竜后だっけ？\nルイちゃんの錬金術より\n出鱈目な強さだね…！\nでもまだまだ諦めない…いくよ！=Haa... haa... Was that the Vision Empress?\nShe's even more absurdly strong than\nLou-chan's alchemy...!\nBut I won't give up yet... Let's go!
+
+こんなに強い敵が相手でも\n諦めなきゃ勝てるんだって\n教えてくれたのは君だよ\nふふ…ありがとね、若者♪=You taught me that even against\nan enemy this strong, we can win\nas long as we don't give up.\nHehe... Thanks, young man♪
+
+うーわ。あっちもこっちも\nボス級だらけじゃないですか\nま、ヴァイオレット姫には\n指一本触れさせませんけどね=Whoa. There are bosses everywhere!\nWell, I won't let any of them lay\na finger on Princess Violet.
+
+リーザ…今度こそ、決着の時ね\nいくら頭数を揃えても私は…いえ\n私と騎士氏は絶対に負けないわ\nこの槍で、冥界に送り返してあげる=Liza... This time, we'll settle things.\nNo matter how many allies they gather,\nI... no, Kishi-shi and I will never lose.\nI'll send them back to the underworld with this spear.
+
+ぐっ…圧倒的ですね『幻境竜后』\nですが…決してあきらめません\n私には、生きていてほしい人が\nたくさんいますので…！=Guh... The 'Vision Empress' is overwhelming.\nBut... I will never give up.\nThere are so many people\nI want to see keep living...!
+
+とてつもない強敵を前にしてるのに\nまるで恐怖心を感じません…\n…恋とは、心霊現象よりも\n不思議なものらしいですよ=I'm facing an unbelievably powerful enemy,\nyet I don't feel afraid at all...\n...It seems love is even stranger\nthan supernatural phenomena.
+
+恐るべき方々ばかりです…\nですがわたくしは絶対に退きません\nジオ・ニヴルヘルの姫として\nこの世界を守ると決めたのです！=Every one of them is formidable...\nBut I will never retreat.\nAs the princess of Gio Nivlhel,\nI've sworn to protect this world!
+
+リーザ…どうしてもわたくしたちの\n前に立ちはだかるというのですね\nならばわたくしも覚悟を決めました\nこの手であなたを、倒します…！=Liza... So you insist on\nstanding in our way.\nThen I, too, have made my resolve.\nI will defeat you with my own hands...!
+
+これが、彼女の本気の力…！\n異質で…故に、とても寂しい…\n本当の意味で彼女に届く声が、\nこの世界に存在するのでしょうか…=So this is her true power...!\nIt's so alien... and because of that,\nso terribly lonely...\nDoes anyone in this world have a voice\nthat can truly reach her...?
+
+あなたとの「繋がり」がある限り\n死が牙を剥くことはありません\n手を取り合い、共に参りましょう\nわたくしたちの未来のために！=As long as our 'connection' remains,\ndeath will never sink its fangs into us.\nLet us join hands and move forward together,\nfor the sake of our future!
+
+フンっ、次から次へと…！　なら\n思う存分、大暴れしてやるから♪\nやっちゃうわよ、メドゥシアナ！\nアンタも！！=Hmph! One after another...!\nFine, I'll rampage to my heart's content♪\nLet's do this, Medusiana!\nYou, too!!
+
+どこの誰だか知らないけれど、\nアタシの魔眼でまとめて石に…って\nきゃああああ！　こんなバケモン級\nなら先に教えときなさいよ～っ！=I don't know who you are, but I'll turn\nyou all to stone with my evil eye... Waaaah!\nIf they're monsters on this level,\nyou should've warned me first!
+
+な…なんなの、アイツの『眼』…\nでもねっ、アタシはメドゥーサ\nゴルゴーンの、お姉ちゃんの妹よ！\n睨みあいで負けるわけがないわ！=W-what is that thing's 'eye'...?\nBut listen! I'm Medusa\nof the Gorgons, little sister to my big sister!\nThere's no way I'll lose a staring contest!
+
+知ってる？　蛇って執念深いのよ\nこの『眼』で見つけてやったわ\n幻境竜后、アンタが一番恐れること\nアタシとこいつが手をつなぐこと！=You know, snakes hold grudges.\nI used this 'eye' to track you down.\nVision Empress, the thing you fear most\nis me and this one joining hands!
+
+この大地と大空を守るため、\n人の子らだけに任せてはおけません\n鳳凰のはばたきで、その野望ごと\n跡形もなく吹き飛ばしましょう！=To protect this land and sky,\nwe cannot leave it to humankind alone.\nWith the beating of the phoenix's wings,\nlet us blow away your ambitions without a trace!
+
+さあ皆さん、ここが正念場です！\n私がいれば楽勝圧勝間違いなし！\n…えっ？　私が先頭？　えーと…\nあっちょっと待って押さないで！=Come, everyone! This is the decisive moment!\nWith me here, victory is practically guaranteed!\n...Huh? I'm taking the lead?\nU-um... Wait, don't push me!
+
+羽が散って、ちっ、力が…\n幻境竜后、やるではないですか…\nしかし、私も不死鳥と呼ばれた身…\nただでやられは…ぴ、ぴよぉぉ～…=My feathers are falling... M-my strength...\nVision Empress, well played...\nBut I am called the Immortal Phoenix...\nI won't be defeated so easily... Peep, peeeep...
+
+幻境竜后、でしたか？\nあなたも運のない方ですね\n今の私は輪廻史上最強の鳳凰\nその鱗一つ残さず焼き尽くします！=Vision Empress, was it?\nYou are rather unlucky.\nI am now the strongest phoenix in the history\nof reincarnation. I'll burn every last scale away!
+
+ヲ～ッホッホ！　どいつもこいつも\n大層なおツラ構えしてますけどぉ？\nあたくし様の敵じゃありませんわ！\nほら馬ボーン！　お強化なさいな！=Wooo-hohoho! Every last one of you\nmay look rather imposing, but...\nYou are no match for yours truly!\nCome now, Lowborn! Make me stronger!
+
+いってぇ～ですわ！　あたくし様の\nお美しいお肌を傷つけましたわね！\nまとめてお成敗して差し上げますわ\nついてらっしゃいな！　馬ボーン！=Owwww! You've damaged my beautiful skin!\nHow dare you hurt my gorgeous complexion!\nI'll punish every last one of you!\nFollow me, Lowborn!
+
+なんてタマですの…アースハイドラ\nよりデカいなんて聞いてませんわ！\nでも…ここでお尻尾巻いて逃げる\nなら、死んだ方がマシですわ…！=Goodness, what a monster...\nNo one told me it was bigger than\nan Earth Hydra!\nBut... I'd rather die than turn tail and run!
+
+幻境竜后とやら、お覚悟なさいな\nあたくしと馬ボーンの前に立つなど\n100億万年お早いですわ！\n華麗にお成敗して差し上げますわ♪=Vision Empress, prepare yourself!\nStanding before me and Lowborn\nis a hundred billion years too soon!\nI'll punish you in the most elegant fashion♪
+
+来たね、お姉さんの出番ってやつ♪\nキミと一緒に戦えるなんて、あたし\nテンション最高潮だよ！　あははっ\nさ、思いっきり暴れちゃおっか！=Here we go! It's time for big sis to shine♪\nI can't believe I get to fight alongside you!\nI'm at peak excitement! Ahaha!\nNow, let's go wild!
+
+あれが…覇瞳皇帝のオリジナルだね\nま、関係ないや。本物でも偽物でも\n今度こそ決着つけてあげるから！\nお姉さんの拳…燃え盛ってるよー！=That's... Kaiser Insight's original, right?\nWell, whatever. Real or fake,\nI'll settle things with you this time!\nBig sis's fists are blazing!
+
+幻境竜后…とんでもない相手だね\nあたしの拳だって届かないかも…\nそれでも、燃え尽きるまで戦うよ\nキミが信じてくれてる限り、ね！=Vision Empress... What an opponent.\nEven my fists might not reach her...\nBut I'll fight until I burn out,\nas long as you believe in me!
+
+キミがいれば怖いものなし！\nお姉さん今、燃えに燃えてるよっ\n太陽より熱く燃える拳で…\n全部まとめてぶっ飛ばす！=With you here, there's nothing to fear!\nBig sis is burning hotter than ever!\nWith fists blazing hotter than the sun...\nI'll knock every last one of them flying!
+
+どれほどの逆風の中にいても、\n諦めてはならない…そうだろう？\nかつて私が、他でもないキミたちに\nそう教えてもらったんだ…=No matter how fierce the headwind,\nwe must never give up... Isn't that right?\nYou were the ones who taught me that,\nmore than anyone else...
+
+私はこの世界の人々と出会い、\n失ったはずの希望を見つけられた\n今度は私が、皆に希望を届ける番だ\nこの刃、存分に振るわせてくれ=I met the people of this world\nand found the hope I thought I'd lost.\nNow it's my turn to bring hope to everyone.\nLet me wield this blade to my heart's content.
+
+幻境竜后…私たちの世界を創造し、\nそして滅ぼそうとした張本人か…！\nその力がどんなに強大だとしても…\n私は…絶対に逃げたりなどしない！=The Vision Empress... So she's the one\nwho created our world and then tried\nto destroy it...!\nNo matter how immense her power is,\nI will never run away!
+
+私の刃に、もはや一片の曇りもない\n皆と生きる未来を守り抜くために\n戦いつづける…ただそれだけだ\n─道を阻む者は全て斬り伏せる！=There is no longer a trace of doubt in my blade.\nI'll keep fighting to protect the future\nwhere we can all live together...\nThat's all there is to it.\nI'll cut down anyone who stands in our way!
+
+リ、リ、リーザちゃ…！\nリーザちゃはあてのこと、ヘタレの\nホジナシって思ってっかもだけど…\n前より成長したとこ、見せっから！=L-L-Liza-chan...!\nLiza probably thinks I'm just\na useless coward... But I'll show her\nhow much I've grown since then!
+
+あ、あても、ちったぁでけぇけど…\n幻境竜后、で、でっかすぎ…！\nそ、それに竜まで…！　炎浴びたら\nあて、溶けちまうよぅ…！=M-mine's pretty big too, but... The Vision Empress is just... so huge! A-and a dragon, too...! If I get caught in that fire, I'll melt...!
+
+リザ公…手前ェどの面下げて\n俺の前に出てきやがった\nまァいいさ、何聞いても今更だ\nここで落とし前つけてもらうぜ=Liza... What nerve, showing your face in front of me. Whatever. It's too late for questions now. You'll pay for what you've done, right here.
+
+いつ死んでもいいなんて\nもう思っちゃいねぇさ\nこの悪玉どもより、図太くしぶとく\n生き抜いてやろうじゃねぇか=I don't think I'm ready to die anymore. Let's outlive these bastards—tougher and more stubborn than they are!
+
+あれが幻境竜后か…\nハンパじゃねェや\nしゃあねぇ、こうなりゃ一丁\n死に花咲かすとするか=So that's the Vision Empress... She's no joke. Well, can't be helped. If it comes to this, let's go out with a bang!
+
+世界だの未来だの現実だの…\n重いったらありゃしねぇぜ\n潰れるなよ、騎士公\n俺も一緒に担いでやっからさ=The world, the future, reality... You're making it all sound so heavy. Don't let it crush you, Little-Kishi. I'll help shoulder it with you.
+
+騎士さま、どうかご安心を…\nどれだけ厳しい運命が待って\nいたとしても…あなたのことは、\nわたしの糸が必ずお守りします=Please don't worry, Kishi-sama... No matter how harsh a fate may await you... My threads will always protect you.
+
+…？　あの金髪の女性、なんだか\n見覚えあるような気が…いえ\n騎士さまの敵は、わたしの敵です\nそれだけです…=...Hm? That blonde woman... I feel like I've seen her somewhere before... No. Whoever stands against Kishi-sama is my enemy. That's all.
+
+あれが幻境竜后さま…\nなんという恐るべき力\n…騎士さま、わたしの後ろに\n一度くらいは、庇えるはずです…=So that's the Vision Empress... What terrifying power. ...Kishi-sama, at least once, I should be able to protect you from behind...
+
+騎士さまという光が、わたしに力を\n与えてくれるのです。ともに未来を\n歩むためにも…この戦いに\n必ず勝ちましょう、騎士さま=The light that is Kishi-sama gives me strength. So that we may walk into the future together... Let us win this battle, Kishi-sama.
+
+強そうな敵さんがいっぱい～っ！？\nこーなったら、ウルトラとっておき\nドーナツ！　ちょっと湿気てるけど\n…はい騎士ちゃん、あーんっ♪=There are so many tough-looking enemies~?! In that case, I'll bring out my ultra-special doughnut! It's a little stale, but... Here, Kishi-chan, say ahh~♪
+
+ナーナだって頑張れるんだよっ！\n騎士ちゃんに、そう教わったもん！\nだから、すごく怖いけど…でもっ…\nナーナ、逃げたりしないよぉっ！=Even Naana can do her best! That's what Kishi-chan taught me! So I'm really scared, but... But...! Naana won't run away!
+
+うぅ…あ、足が震えてきちゃった…\nでも動かなきゃ、戦わなきゃっ…\nわかってるのに、でもでもぉ…\nうえぇぇん、やっぱり怖いぃぃ！=Uuugh... M-my legs are shaking... I know I have to move, I have to fight... I know, but... but... Waaah, I'm still so scared!
+
+今のナーナはよわよわウサギじゃ\nないんだよ。騎士ちゃんのためなら\nどんな敵さんだってやっつけちゃう\nつよつよウサギなんだから！=Naana isn't a weak little bunny anymore! For Kishi-chan, she'll take down any enemy! That's right—she's a super-strong bunny now!
+
+リーザ姉しゃまが裏切ったなんて\nあたち、信じたくないでしゅ…！\nだから直接聞きにいきましゅ\n吸盤ぜんぶで捕まえてでも…！=I can't believe Liza-Nee-sama betrayed us... I don't want to believe it...! I'll go ask her myself, even if I have to grab her with every last one of my suction cups...!
+
+姫姉しゃまも騎士しゃんも\nみなしゃん戦ってるんでしゅ\nあたちだって負けましぇん！\n一生懸命がんばりましゅ～！=Princess Nee-sama and Kishi-shan are all fighting. I won't lose either! I'll do my very best~!
+
+あ、あの方、こわいでしゅ…！\n丸呑みにされちゃいそうでしゅっ\nうじゅ…がんばりたいでしゅが…\n震えが止まらないでしゅ…！=Th-that person is scary...! It looks like she'll swallow me whole... Uju... I want to do my best, but... I can't stop shaking...!
+
+あたちは強くないでしゅけど\n騎士しゃんとの約束がありましゅ\nだから誰にも負けましぇん！\nいっちょに、守りましゅよ！=I'm not strong, but I made a promise to Kishi-shan. So I won't lose to anyone! Let's protect it together!
+
+これから挑む敵がどれだけ強いと\nしても、勇往邁進していきます\nですからこの戦いでも、兄様の\nおそばで戦わせてくださいませ=No matter how strong the enemies we face may be, I will press forward with courage. So please, allow me to fight by your side in this battle as well, Nii-sama.
+
+幻境竜后の手先、アルシャト…！\nリアさんやヴルム様を陥れた貴方を\n決して許す訳には参りません！\n不倶戴天─ここで成敗致します！=An underling of the Vision Empress, Alshat...! I can never forgive you for bringing down Lya and Wurm-sama! No quarter—I'll punish you here and now!
+
+幻境竜后の力…これほどまでに\n強力無比だとは…で、ですが…\n何があろうとわたくしは兄様を\nお守りします…命に代えても、必ず=The Vision Empress's power... I never imagined it would be this overwhelming... B-but... Whatever happens, I will protect Nii-sama... Even at the cost of my life, I swear.
+
+兄様への想いと、重ねてきた大切な\n時間が、たくさんの勇気と限界を\n超える奇跡をくれました。全ての人\nを救うため、参りましょう兄様…！=My feelings for Nii-sama, and all the precious time we've shared, have given me so much courage and miracles beyond my limits. Let us go forth to save everyone, Nii-sama...!
+
+お兄さん、もし怪我しちゃっても\nすぐに治癒しますからご安心を！\nわたし決めましたから…もう二度と\n自分自身から逃げないって…！=Onii-san, even if you get hurt, I'll heal you right away, so don't worry! I've made up my mind... I'll never run away from myself again...!
+
+…アルシャトさん…\n謝ったって許してあげませんよ？\nあなたの前では、わたしちょっと\nいい子じゃいられませんから…っ！=...Alshat-san... I won't forgive you just because you apologized, you know? When I'm around you, I just can't be a good girl...!
+
+うぅっ…これが本気の幻境竜后…！\n…こんなの勝てっこありませんよ…\n…せめてお兄さんだけでも…なんて\n最後まで…諦めませんからっ…！=Uuugh... So this is the Vision Empress at full power...! ...There's no way we can win against this... But I won't give up until the very end... Even if it's only to save Onii-san...!
+
+お兄さんの気持ちが胸に溢れて…\nあ、えへへ…なんだか視界が\n滲んできちゃいました…♪\nわたしはもう、負けませんよ…っ！=Onii-san's feelings are overflowing in my heart... Ah, eheh... My vision is getting all blurry...♪ I won't lose anymore...!
+
+てき、いっぱい、しかも、つよすぎ\nけど、まけないよ\nお兄のほっぺ、たべて\nふるぱわー=Lots of enemies. Too strong. But I won't lose. Eat Onii's cheek. Full power.
+
+ん\nまだまだ、いける\nお兄、パパ、なかま、いる\nむしゃぶるい=Mm. Still can fight. Onii, Papa, friends are here. Makes me tremble with excitement.
+
+しょうり、みえない\nせいぎ、まもれない\nそんなの、いや\nあきらめないよ、さいごまで=Can't see victory. Can't protect justice. I don't like that. I won't give up, not until the end.
+
+て、つなぐ\nせいめいりょく、たかまる\nぜったいしょうり！=Hold hands. Life force grows stronger. Absolute victory!
+
+七冠、幻境竜后──LoAの開発者\nあんたにコワいコト教えてあげるわ\n些細なバグと思って放置したら\nゲームを壊すこともあるってね…♪=Seven Crowns, Vision Empress—the developer of LoA. I'll tell you something scary: even a tiny bug can destroy a game if you leave it alone, thinking it's no big deal...♪
+
+// --- mre_setting ---
+ゾンビランドコネクト！\nRe:DIEve=Zombie Land Connect! Re:DIEve
+
+レイドバトル=Raid Battle
+
+// --- mre_story_data ---
+ゾンビランドコネクト！Re:DIEve オープニング=Zombie Land Connect! Re:DIEve: Opening
+王都ランドソルのSAGA=Saga of the Royal Capital, Landosol
+
+ゾンビランドコネクト！Re:DIEve 幕間=Zombie Land Connect! Re:DIEve: Interlude
+熱き鼓動のSAGA=Saga of Passionate Heartbeats
+
+ゾンビランドコネクト！Re:DIEve エンディング=Zombie Land Connect! Re:DIEve: Ending
+
+// --- mre_mission_data ---
+サガタウロス（NORMAL）を１回倒そう=Defeat Sagataurus (NORMAL) once.
+
+サガタウロス（HARD）を１回倒そう=Defeat Sagataurus (HARD) once.
+
+サガタウロス（VERY HARD）を１回倒そう=Defeat Sagataurus (VERY HARD) once.
+
+サガタウロスを５回倒そう (全難易度共通)=Defeat Sagataurus 5 times (all difficulties combined).
+
+サガタウロスを40回倒そう (全難易度共通)=Defeat Sagataurus 40 times (all difficulties combined).
+
+サガタウロスに累計1,000,000,000ダメージ与えよう=Deal a total of 1,000,000,000 damage to Sagataurus.
+
+サガタウロスに累計2,000,000,000ダメージ与えよう=Deal a total of 2,000,000,000 damage to Sagataurus.
+
+サガタウロスに１度のバトルで30,000,000ダメージ与えよう=Deal 30,000,000 damage to Sagataurus in a single battle.
+
+サガタウロスに１度のバトルで120,000,000ダメージ与えよう=Deal 120,000,000 damage to Sagataurus in a single battle.
+
+サガタウロスと１回バトルしよう (全難易度共通)=Battle Sagataurus once (all difficulties combined).
+
+大慾暴君・カジノ王と１回バトルしよう (全難易度共通)=Battle the Greedy Tyrant, Casino King, once (all difficulties combined).
+
+大慾暴君・カジノ王（NORMAL）を１回倒そう=Defeat the Greedy Tyrant, Casino King (NORMAL) once.
+
+大慾暴君・カジノ王（HARD）を１回倒そう=Defeat the Greedy Tyrant, Casino King (HARD) once.
+
+大慾暴君・カジノ王（VERY HARD）を１回倒そう=Defeat the Greedy Tyrant, Casino King (VERY HARD) once.
+
+大慾暴君・カジノ王を５回倒そう (全難易度共通)=Defeat the Greedy Tyrant, Casino King 5 times (all difficulties combined).
+
+大慾暴君・カジノ王を25回倒そう (全難易度共通)=Defeat the Greedy Tyrant, Casino King 25 times (all difficulties combined).
+
+大慾暴君・カジノ王に累計1,000,000,000ダメージ与えよう=Deal a total of 1,000,000,000 damage to the Greedy Tyrant, Casino King.
+
+大慾暴君・カジノ王に累計2,000,000,000ダメージ与えよう=Deal a total of 2,000,000,000 damage to the Greedy Tyrant, Casino King.
+
+大慾暴君・カジノ王に１度のバトルで60,000,000ダメージ与えよう=Deal 60,000,000 damage to the Greedy Tyrant, Casino King in a single battle.
+
+大慾暴君・カジノ王に１度のバトルで250,000,000ダメージ与えよう=Deal 250,000,000 damage to the Greedy Tyrant, Casino King in a single battle.
+
+// --- mre_tutorial_data ---
+イベントボスには非常に高い「Total HP」が設定されております。\n「Total HP」は、皆さまがバトル中に与えたダメージの分だけ減らせる\nのだとか。豪華報酬を目指し、力を合わせて討伐いたしましょう。=Event bosses have an extremely high Total HP value. Their Total HP decreases by the amount of damage everyone deals during battle. Let's join forces and defeat them for wonderful rewards!
+
+ボスバトルは、イベント期間中に配布される「討伐チケット」を消費して\n挑戦できます。また、難易度は「ボス詳細」から変更できますよ。\n討伐を達成した難易度はスキップも行えるので、活用してくださいまし。=You can challenge Boss Battles by using the "Boss Tickets" distributed during the event. You can also change the difficulty from "Boss Details." Once you've cleared a difficulty, you can skip it next time, so make good use of that feature.
+
+報酬交換では「討伐報酬券」と様々なアイテムを交換できます。\n目玉となるリセット対象報酬を引くことで、より多くのアイテムが\n獲得できる次のラインナップへと進めるそうです。=At the Reward Exchange, you can trade "Boss Reward Tickets" for various items. Claiming the featured reset reward lets you move on to the next lineup, which contains even more items.
+
+// --- mre_navi_comment ---
+こんにちは！ギルド管理協会です！\nとっておきの報酬も用意していますので頑張ってくださいね=Hello! We're the Guild Management Association! We've prepared some special rewards, so give it your all!
+
 // --- kaiser_quest_data ---
 // (global_master.db_20230330)
 カイザーサーバント（物理）=Kaiser Servant (Physical)
@@ -40,5 +1191,59 @@
 謎の円盤来襲！=Attack of the Flying Saucer
 
 // --- sekai_top_data ---
+バトル オブ ランドソル 巨影復活　～04/01 23：59=Battle of Landosol: The Giant Shadow Returns ~ Until 23:59 on 04/01
+
 // (global_master.db_20230330)
 王都滅亡までのカウントダウン　～04/01 23：59=Countdown to Landosol's End　～04/01 23：59
+
+// --- acn_quest_data ---
+宝石蜘蛛の群れ=Jewel Spider Swarm
+
+// --- acn_mission_data ---
+全プレイヤーでバンディ・シスターズを合計500,000回倒そう=All players combined: defeat the Bandy Sisters 500,000 times.
+
+全プレイヤーでバンディ・シスターズを合計750,000回倒そう=All players combined: defeat the Bandy Sisters 750,000 times.
+
+全プレイヤーでバンディ・シスターズを合計1,000,000回倒そう=All players combined: defeat the Bandy Sisters 1,000,000 times.
+
+全プレイヤーでフレイヤを合計500,000回倒そう=All players combined: defeat Freyja 500,000 times.
+
+全プレイヤーでフレイヤを合計750,000回倒そう=All players combined: defeat Freyja 750,000 times.
+
+全プレイヤーでフレイヤを合計1,000,000回倒そう=All players combined: defeat Freyja 1,000,000 times.
+
+全プレイヤーでアラクネを合計1,000,000回倒そう=All players combined: defeat Arachne 1,000,000 times.
+
+全プレイヤーでアラクネを合計1,500,000回倒そう=All players combined: defeat Arachne 1,500,000 times.
+
+全プレイヤーでアラクネを合計2,000,000回倒そう=All players combined: defeat Arachne 2,000,000 times.
+
+宝石蜘蛛の群れに1回挑戦しよう=Challenge the Jewel Spider Swarm once.
+
+バンディ・シスターズを1回倒そう=Defeat the Bandy Sisters once.
+
+フレイヤを1回倒そう=Defeat Freyja once.
+
+アラクネを1回倒そう=Defeat Arachne once.
+
+// --- empress_sfc_navi_comment ---
+あんたにとって\nプリンセスって誰なの？=To you,\nwho is your princess?
+
+ちょっ……なによ\nセクハラすんじゃないわよ\nほら、早く選びなさいよ=H-Hey...! W-What are you doing?\nDon't sexually harass me!\nHurry up and choose already!
+
+……～っ……\nや、やめなさいっての\nくすぐったいんだから……=...! Ngh...!\nS-Stop that already!\nI-It's ticklish...
+
+……あんた。\nあたしをからかってるの？\nそ、それとも……=Hey, you...\nAre you making fun of me?\nO-Or is it...?
+
+あたしを選ぼう、とか……\n言わないわよね……？=You wouldn't...\nchoose me, would you...?
+
+// --- sfc_schedule ---
+プリンセス紹介キャンペーン=Princess Introduction Campaign
+
+// --- sfc_group_name ---
+ヴァイスフリューゲル ランドソル支部=Weissflügel Landosol Branch
+
+選ばない=Don't choose
+
+// --- sfc_navi_comment ---
+どなたかお一人を選び投稿を\n行ってくださいまし。\n報酬が獲得できるのは、\n初回投稿時のみでございますよ。=Please select one person and make a post. Rewards can only be claimed for your first post.

@@ -1,6 +1,284 @@
-// [mimi:managed] category=Events tables=hatsune_boss,hatsune_daily_mission_data,hatsune_description,hatsune_diary_data,hatsune_diary_script,hatsune_emblem_mission,hatsune_map,hatsune_present,hatsune_quest,hatsune_quest_area,hatsune_quiz,hatsune_special_mission_data,hatsune_stationary_mission_data,hatsune_unlock_unit_condition,sd_navi_comment,seven_common_mission_data,shiori_description,shiori_stationary_mission_data
+// [mimi:managed] category=Events tables=dear_reward,dear_setting,event_navi_comment,hatsune_boss,hatsune_daily_mission_data,hatsune_description,hatsune_diary_data,hatsune_diary_script,hatsune_emblem_mission,hatsune_map,hatsune_present,hatsune_quest,hatsune_quest_area,hatsune_quiz,hatsune_relay_data,hatsune_special_mission_data,hatsune_stationary_mission_data,hatsune_unlock_unit_condition,sd_navi_comment,seven_boss_data,seven_common_mission_data,seven_contents_condition,seven_event_setting,seven_navi_comment,seven_quest_data,seven_tutorial_data,seven_unique_mission_data,shiori_description,shiori_stationary_mission_data
+
+// --- event_navi_comment ---
+ミッションをクリアすると、\n報酬がもらえますよ！\n頑張ってください=Clear missions to earn rewards!\nGive it your best!
+
+ミッションをクリアして、\n報酬をゲットしましょう！=Complete missions\nto claim your rewards!
+
+受け取ることができる\n報酬があるようです\n確認してみてください=It looks like there are\nrewards waiting for you.\nPlease check them.
+
+報酬がもらえますよ！\nチェックしてみてください=You have rewards waiting!\nTake a look.
+
+イベントお疲れ様です！\n皆さんのご活躍ぶりには\nいつも感謝しています=Great work on the event!\nWe're always grateful\nfor everything you do.
+
+ギルド管理協会です！\n討伐証をお持ちでしたら、\n報酬交換できますよ=We're the Guild Management Association!\nIf you have any Boss Tickets,\nyou can exchange them for rewards.
+
+お疲れ様です！\nここでは、討伐証と報酬を\n交換することができます！=Good work!\nYou can exchange your Boss Tickets\nfor rewards here!
+
+お疲れ様でした\n討伐証の交換、\nお忘れないように！=Thank you for your hard work.\nDon't forget to exchange\nyour Boss Tickets!
+
+終わっちゃいましたねー\n討伐証は努力の証！\n報酬と交換しましょう！=It's all over, huh?\nThose Boss Tickets are proof of your hard work!\nLet's exchange them for rewards!
+
+希留耶=Kiruya
+
+// --- seven_navi_comment ---
+ギルド管理協会です！\nイベント報酬券をお持ちでしたら、様々なアイテムと交換できますよ=This is the Guild Management Association!\nIf you have Event Reward Tickets, you can exchange them for various items.
+
+お疲れさまです！\nこちらでイベント報酬券とアイテムを交換することができますよ=Thanks for your hard work!\nYou can exchange your Event Reward Tickets for items here.
+
+いつもありがとうございます！\n報酬交換ですか？\nでは、イベント報酬券とお引き換えいたしますね=Thank you as always!\nHere to exchange rewards?\nThen I'll trade your Event Reward Tickets for items.
+
+今度の敵は、アタシにとっても\n放ってはおけない存在だ\n少年、アタシも全力で行くからさ\n一緒に守ろう、この世界を=This next enemy is someone I can't just ignore, either.\nBoy, I'll give it everything I've got, too.\nLet's protect this world together.
+
+退屈の吹き飛ぶような\n戦いの気配がするなぁ坊や\nさっさとワタシをそこへ連れてゆけ\n世界も守ってやるさ、ついでにな=Looks like there's a fight brewing that could blow away my boredom, boy.\nHurry up and take me there.\nI'll protect the world too, while I'm at it.
+
+おや、私の力が必要……と？\nグレゴールが手伝うそうですよ\n私は戦わないのか、という顔ですね\n……考えておきます=Oh? You need my power...?\nGregor says he'll help.\nYou look like you're wondering whether I'll fight...\nI'll think about it.
+
+わたしだけの歌…\n一緒に、探してくれる…？\nあなたがいれば…\nもっとがんばれるから…=My very own song...\nWill you search for it with me...?\nWith you by my side...\nI can try even harder...
+
+同じ唱喚士として、仲間として\n私にできることをします\n…これも、あなたが\n背中を押してくれたおかげですよ=As a fellow Conjurer and as your friend,\nI'll do what I can.\n...And that's thanks to you\nfor giving me the push I needed.
+
+世界の平和が私とクローチェさんに\nかかってるんですよね？\nぼっちには過大すぎる期待ですけど\nふ、二人でなら背負ってみせます！=The world's peace depends on me and Croce-san, right?\nThat's far too much pressure for a loner like me,\nbut t-together, we'll shoulder it!
+
+新しく手に入れたこの翼で…\nナイトさんがどこにいたって\nわたし、駆けつけちゃいますよっ！\nクローチェ・エアリアル発進ですっ=With these new wings...\nNo matter where Naito-san is,\nI'll come rushing to his side!\nCroce Aerial, takeoff!
+
+今日はダーリンとの初デート♪\n二人でショッピングして、その後は\n…って私、指名手配されてる！？\nちょ、た…助けてダーリン～！！=Today's my first date with Darling♪\nWe'll go shopping together, and afterward...\n...Wait, am I wanted by the police!?\nH-help me, Darling~!!
+
+ルイちゃんのおばあちゃん優しくて\nいつもにこにこで、イロハ大好き♪\nでも一番好きなのは、角がすっごく\n大きくてかっこいいとこなんだ～♪=Lou-chan's grandma is so kind,\nalways smiling, and she loves Iroha♪\nBut what I love most is how her horns\nare so huge and cool!
+
+ノゾミちゃんのおかげで売上が安定\nしてきたのに、臨時休業、痛すぎる\n…ま、ルイちゃんのために\n一肌脱ぐか。行くよイロハ～=Sales had finally stabilized thanks to Nozomi-chan,\nso this unexpected closure really hurts...\n...Well, I'll step up for Lou-chan.\nLet's go, Iroha!
+
+ヲ～ッホッホ♪\nあたくし様と同じお空気を吸える\nお幸運を噛みしめなさいですわ～♪\nヲ～ッホッホッホ～♪=Wooo-ho-ho!♪\nSavor the good fortune of breathing\nthe very same air as yours truly!\nWooo-ho-ho-ho!♪
+
+いきますよ騎士さん！\nカノンさんと力を合わせて…力を…\n…本当にあの人なんなんです？\nこれまでになく不安なんですけど！=Let's go, Kishi-san!\nWith Kanon-san, let's combine our strength... our strength...\n...Who on earth is that person, anyway?\nI've never felt this uneasy before!
+
+『願いが叶う海岸』か…怪しい\nだというのに、阿賀斗紫布菜たちは\n呑気に戯れている…見ていられない\n騎士クンは、わたしが守ってみせる=The "Wish-Granting Coast," huh... Sounds suspicious.\nAnd yet Agato Shifuna and the others are frolicking without a care...\nI can't just stand by and watch.\nI'll protect Kishi-kun, no matter what.
+
+せっかくの夏休みなんだし\nたまにはビーチでゆっくりしましょ\n…え、もしかしてこの夏もあんまり\n休めなかったりする感じなの？=It's summer vacation, so let's relax on the beach for once.\n...Wait, don't tell me you haven't gotten much time off\nthis summer either?
+
+いっぱい。たべて\nおおきく。なると\nせーぎ。まもれる。はず\nお兄。いっしょに。スイカ。たべよ=Eat lots. Get big.\nThen you can. Protect justice.\nOnii. Let's eat. Watermelon. Together.
+
+ひと夏の冒険のはじまりです！\nアネモネさんも楽しんでくれたら\n…できれば、もう少し\n仲良くなれたらうれしいな…=The start of a summer adventure! I hope you have fun too, Anemone-san... And, if possible, I'd be happy if we could get a little closer...
+
+─幻の花…\n本当にあるのか謎─ですけど\n探すくらいは、\n付き合ってもいいです=A phantom flower...\nIt's a mystery whether it really exists,\nbut I wouldn't mind\njoining you in looking for it.
+
+あははっ！　笑う門には福来る！\n笑ってればきっと、複製世界にも\n未来はやってくるって信じてる！\nそうだよね、シナツちゃん！=Ahaha! Good fortune comes to those who smile!\nI'm sure a future awaits even the simulated worlds\nas long as we keep smiling!\nRight, Shinatsu-chan?
+
+繰り返されるリセットの先の未来\n何度願っても手に入らなかった未来\n…でも、私は諦めない。絶対にだ\nキミも同じだろ…アイラ？=A future beyond these endless resets...\nA future I wished for countless times, but never obtained...\n...But I won't give up. Not ever.\nYou feel the same, don't you, Aira?
+
+アイラの世界のみんなも、\n一生懸命生きてるんだ…！\n…なのに、世界の危機だなんて！\nあたし、絶対、絶対力になるよ！=Everyone in Aira's world is doing their best to live, too...!\nAnd yet the world is in danger...!\nI'll absolutely, absolutely do everything I can to help!
+
+シナツ…もう一人の私\n彼女が大切にしている世界を\n絶対に終わらせはしない…！\n彼女と笑い合える未来のために！=Shinatsu... Another me.\nI won't let the world she holds dear\ncome to an end...!\nFor a future where we can laugh together!
+
+あ、ど、ども…\nあ、あんま見ねぇでくれっと\nその、恥ずかしくて…\n体が熱くなって、溶けちまう…=O-oh, h-hey...\nD-don't stare at me so much...\nIt's embarrassing, and...\nMy body gets so hot, I feel like I'm melting...
+
+なんで俺が幽霊に…意味不明だ\nこれじゃ死んでも死にきれねェ\n悪ィがこれも何かの縁だ、\nよろしく頼むぜ騎士公=Why'd I have to become a ghost...? This makes no sense.\nI can't even rest in peace like this.\nWell, we've crossed paths for a reason, so...\nCount on me, Little-Kishi.
+
+う、うじゅる…\nサツキ姉しゃまを助けるためにも\nまずは、腹ごしらえでしゅね…！\nタコ焼き、召し上がってくだしゃい=U-urgh...\nTo help Satsuki-onee-sama, first things first...\nWe need to fill our bellies...!\nPlease, have some takoyaki!
+
+ひさしぶりのジオ・ゲヘナ\n歓迎パーティーで起きた殺人事件！\nランドソルの名探偵の名にかけて\n解き明かしてみせようじゃないか！=A murder at the welcome party in Gio Gehenna!\nAfter all this time, too!\nIn the name of Landosol's great detective,\nI'll solve this mystery!
+
+…わたしはどこの誰なのでしょう\nどこから来てどこへ行くのでしょう\nこの事件の真相が分かれば、\n何かが掴めるような気がいたします=...Who am I, and where do I belong?\nWhere did I come from, and where am I going?\nI feel as though uncovering the truth behind this case\nwill help me grasp something important.
+
+ナーナ、すいりとかろんぱとか、\nむずかしくてわかんないけど…\nお友だちとドーナツのためならっ\nせーいっぱいがんばるよっ！=Naana, I don't really understand\ncomplicated things like deductions and rebuttals, but...\nI'll do my very best\nfor my friends and for donuts!
+
+騎士クンに想いを伝えたい…だから\nミソラちゃん、わたしがんばるね！\n…あれ？　わたし、なんでこんなに\n必死になってるんだろう…？=I want to tell Kishi-kun how I feel... So,\nI'll do my best, Misora-chan!\n...Huh? Why am I trying\nso very hard...?
+
+騎士さんとのデートはわたしに\nお任せです★　なのでユイさんは\n安心して計画に専念して…たくさん\nドキドキしちゃってくださいね=Leave the date with Kishi-san to me★ So, Yui-san,\njust relax and focus on planning...\nAnd get ready to feel your heart racing!
+
+新しい年がやってくるね！\nお正月の料理も飾りつけも、\nお姉ちゃんにお任せだよ♪\nみんなで楽しく新年を迎えよう！=A new year is on its way!\nOnee-chan will handle the New Year's food\nand decorations♪\nLet's all welcome the new year together!
+
+おうちの掃除もトラブルも、 \n世界を揺るがす大ピンチも！\n今年のことは今年のうちに \nサッサと片付けちゃいますっ！=Cleaning the house, dealing with trouble,\neven world-shaking emergencies!\nLet's get this year's problems\nwrapped up before the year is out!
+
+年の瀬はギルドマスターも\nつい駆け回っちゃう忙しい時期だ！\n一年いろいろあったけど\nお互いイイ年を迎えよう、少年！=Even the guild master is running around\nlike crazy at this busy time of year!\nIt's been quite a year, but let's both\nhave a wonderful new year, young man!
+
+漂う異国の料理の香り…それだけで\n世界中を旅した気分に浸れますね\nふふ、ほらクローチェ\nあまりはしゃぎすぎないように…♪=The aroma of cuisine from distant lands...\nJust breathing it in makes me feel as though I've traveled the world.\nHehe. Now, Croce,\ntry not to get too carried away...♪
+
+異界の姫君と煮炊きにて競い合う…\n感奮興起、いとをかし\n華やかなる祭典と相成るよう、一肌\n脱がせていただきとう存じまする=To compete in the culinary arts with a princess from another realm...\nHow thrilling, how delightful!\nI would be honored to lend a hand\nand help make this a splendid festival.
+
+『ビストロプリンセス』のために\n料理の特訓を重ねてまいりました\nこの料理で騎士様の…い、いえ\n皆様の心とお腹を満たしますわ！=I've been practicing my cooking\nfor the sake of "Bistro Princess."\nWith this dish, I'll fill Kishi-sama's... I-I mean,\neveryone's hearts and stomachs!
+
+多様な味わいが織りなすハーモニー\nそれこそが我が国の矜持です\nもしもそれを乱すようであれば\nわたしも優しくはありませんよ？=The harmony woven from many different flavors...\nThat is the pride of our nation.\nShould anyone disturb that harmony,\nI won't be so kind, you know?
+
+煉獄の穢土にてひと際輝く民草の心\n此れを守護りまするがわっちの責務\n如何な困難待ち受けようと\n不退転の矜持に揺らぎはありんせん=In the tainted land of purgatory, the people's hearts shine brighter than all else.\nProtecting them is my duty.\nNo matter what hardships lie ahead,\nmy unwavering resolve shall never falter.
+
+裏世界の皆様は危機を脱し、\n残るはランドソルの皆様のみ…\n彼らを救い出すために、どうか…\nお立ち下さいペコリーヌ姫…！=The people of the other world have escaped danger;\nonly the people of Landosol remain...\nPlease, in order to save them...\nRise, Princess Pecorine!
+
+みなさん、お待たせしちゃいました\nペコリーヌ、完全復活です☆\nみなさんの食卓を守るため\nもう二度と、わたしはめげません！=Sorry to keep you all waiting!\nPecorine is back in action!☆\nI'll protect everyone's dinner tables,\nand I'll never give up again!
+
+成行きで参加することになっちゃっ\nた尻相撲大会。ううっ、恥ずかしい\nけどやるしかないよね。…騎士さん\nいっぱい応援してくださいね？=I somehow ended up joining the butt-sumo tournament.\nUgh, it's embarrassing, but I have to do it, right?\n...Kishi-san,\nplease cheer me on lots, okay?
+
+「お姉ちゃんを守れる自分になる」\nあの日の約束、今こそ果たしてみせ\nます。例えお姉ちゃんに背くことに\nなっても。例えそれが尻相撲でも！="I'll become someone who can protect Onee-chan."\nNow's the time to fulfill the promise I made that day.\nEven if it means going against Onee-chan...\nEven if it means competing in butt sumo!
+
+私がへんたいふしんしゃさんって…\nただ生きているだけなのに、ひどい\n…まぁ死んでるんですけど…とか\n言ってる暇もない感じですか？=I've become a Hentai Fushinsha-san...?\nThat's awful, when all I've done is live my life.\n...Though I guess I'm dead, actually...\nBut I don't have time to dwell on that, do I?
+
+あの、助けてください！\n私がへんたいふしんしゃさんに\nなっちゃったみたいなんです…！\nどういう意味かは私もわかりません=Um, please help me!\nI think I've somehow become\na Hentai Fushinsha-san...!\nI don't even understand what that means!
+
+ましゃか、グレイス姉しゃまたちが\nへんたいふしんしゃさんだなんて…\n騎士しゃん。あたちたちも協力ちて\n二人の破滅エンドを回避ちましょう=N-no way! Grace-onee-shama and the others\nare Hentai Fushinsha-san...?\nKishi-shan. Let's help out, too,\nand keep those two from reaching a bad ending!
+
+ミホ=Miho
+違う世界に来ちゃうし、\n驚きの連続だけど…\nわたしも精いっぱい頑張ります！\nアストルムのみんなと一緒に！=I ended up in a different world,\nand everything's been one surprise after another...\nBut I'll do the very best I can,\nalongside everyone from Astrum!
+
+想定外の事象が発生したな…だが\nいかなる苦境も切り抜けてみせる\nいつもの自分とは違う姿になっても\nわたしはわたし、西住流だ=This situation was completely unexpected... But\nI'll find a way through any hardship.\nEven if I look different from usual,\nI'm still myself—a Nishizumi.
+
+エリカ=Erika
+何でこんなことになっているのか\n全然わからないけど、迷ってる暇は\nないわ。黒森峰の次期隊長として、\n前進あるのみ！　これも戦車道よ！=I have no idea how things ended up like this,\nbut there's no time to waste wondering.\nAs the next captain of Kuromorimine,\nI'll keep moving forward! That's tankery, too!
+
+わたくしたちの悲願は、ロストさせ\nてしまった方々をお助けすること…\nそのためなら、どのような辛苦にも\n耐え抜いてみせます…！=Our heartfelt wish is to save the people\nwe allowed to become Lost...\nFor that purpose, we will endure\nany hardship that may come our way...!
+
+癒しの力を使うこと…\nもう、ためらいません！\nモネちゃんやお兄さん…\nみんなに許してもらうためにも！=I won't hesitate to use my healing powers anymore!\nFor Mone-chan and Onii-san...\nAnd so that everyone can forgive me!
+
+ヴァルキュリア─皆様を助けたい\nという願いを、力にできるのなら…\nわたくしたちは、きっと誰にも\n負けません！　一意専心です…！=Valkyries—we can turn our wish to help everyone into strength...\nIf we do that, I'm sure no one will be able to defeat us!\nWe'll devote ourselves to this with all our hearts!
+
+このヴァルキュリアって職業、\nまるで天使みたいな格好ですよね\nうーん…『聖女』ちゃんって\n呼ばれるよりは、マシかな？=This Valkyrie class outfit\nmakes you look just like an angel, doesn't it?\nHmm... I guess it's still better\nthan being called a "Saint Girl," right?
+
+ばるきり。もーど。\nはね。まっしろ。\nはっぴーちゃんと。おなじ。\nいいかんじ。=Valkyrie mode.\nWings are pure white.\nJust like Happy-chan.\nFeels nice.
+
+ダーリンと一緒に南の島で\nリゾート開発なんて夢みたい♪\nああ…幸せ、最高の夏だわ…\n触れたら爆発さえしなければ～…っ=Developing a resort on a southern island with Darling...\nIt's like a dream come true!♪\nAh... I'm so happy. This is the best summer ever...\nIf only we didn't explode whenever we touched...!
+
+青い空、白い雲…無人島リゾートで\n大儲けですわ～♪　こらこらそこ、\nイチャついてるんじゃないですのよ\n触れたらドカンですわよ、ドカン！=Blue skies, white clouds... We'll make a fortune\nat this uninhabited-island resort!♪ Hey, you two,\nstop getting all lovey-dovey over there!\nYou'll go boom if you touch each other—boom!
+
+みんなはかわいいぼくを見られて、\nぼくはみんなからラヴをもらう♡\n最高のウィンウィンだよね、これ♡\nで、最後はお兄さんをドレーに…♡=Everyone gets to see how cute I am,\nand I get showered with love in return.♡\nThat's a perfect win-win, right?♡\nAnd in the end, I'll make Onii-san my slave...♡
+
+けんぞくとたくさん遊ぶためにも、\nみんなからラヴをもらわなくちゃ♪\nバズっちゃおー作戦、\n一緒に考えてね！　けんぞくぅ♪=To spend lots of time playing with my followers,\nI've gotta get love from everyone, too!♪\nLet's come up with a plan to go viral together!\nYou can help me, right, my followers?♪
+
+あっちもこっちも、\nエマージェンシーですっ！\nみんなのピンチを助けるために\n行きましょうっ、ナイトさんっ！=It's an emergency over here and over there, too!\nLet's go help everyone who's in trouble,\nNaito-san!
+
+みんながあたしを許してくれても…\nあたしは、あたしを許せない\nそれでも…この世界が危ないなら\n迷ってなんか、いられない=Even if everyone forgives me...\nI can't forgive myself.\nBut if this world is in danger...\nI can't afford to hesitate.
+
+クローチェ、サブマリンモードっ\n換装完了ですっ♪\nどんな荒波も、ナイトさんとなら\n越えちゃいますからっ！=Croce, submarine mode!\nConversion complete!♪\nWith Naito-san by my side,\nI can weather even the roughest waves!
+
+偽物でも、創り物でもいい\nあたしの中にある気持ちは、\nあたしの本物だから\n今度こそ、この力で守ってみせる=It doesn't matter if I'm a fake or something created.\nThe feelings inside me are real.\nThis time, I'll use this power\nto protect what matters.
+
+世界と向き合うなんてこと…\n私には、わからない\nそれでも、受けた借りは\nちゃんと返さないとね=Facing the world head-on...\nI don't know how to do that.\nStill, I have to repay\nthe debt I owe.
+
+ゲームの世界、ね\n分からないことばかりだけれど\nやることは変わらないわ\nどんな場所でもわたしは負けない！=The world of a game, huh?\nThere are so many things I don't understand,\nbut what I have to do won't change.\nI won't lose, no matter where I am!
+
+なんて美しい世界でしょう…！\n現実では見られない景色ばかり\nぜひ一度、この世界の大自然を\n隅から隅まで駆け抜けてみたいです=What a beautiful world...!\nThere are so many sights you can't see in the real world.\nI'd love to race through this world's great outdoors,\nfrom one end to the other, at least once.
+
+来ったぞ～来ったぞ～\nアストルム～っと！\nな～んか平和そうな世界だな\nちょっくら盛り上げてくっか！=Here I coooome, here I coooome...\nTo Astrum!\nThis world seems pretty peaceful.\nMaybe I'll give it a little excitement!
+
+（剣と魔法！　ええなぁ～！\nうちも魔法覚えられるやろか\nレースの後に花咲かせたり…\nくぅ～っ！　はよ試したいわ！）=(Swords and magic! I love it!\nI wonder if I could learn magic, too?\nImagine making flowers bloom after a race...\nGaaah! I can't wait to try it!)
+
+ミミが隊長？　できるかな…\nううん、必ず街の人たちを\n笑顔にするんだもん！\nみんなと力を合わせてがんばる！=Mimi's the captain? Can I really do this...?\nNo, I have to make everyone in town\nsmile! I'll work hard\nand give it my all with everyone!
+
+ひゃー、今年は冷えるなー！\nでも全っ然ヘーキだもんね！\nミミちゃんたちと力を合わせて\n街の溜息を吹っ飛ばすぞ～っ！=Whoa, it's cold this year!\nBut I'm totally fine!\nWith Mimi-chan and the others,\nI'll blow away all the sighs hanging over town!
+
+はわっ、街が溜息だらけ～っ！？\nでも、やるべきことは一つですよね\nみなさんの幸せのために\n一生懸命働きますですっ！=Eep! The whole town is full of sighs...?!\nBut there's only one thing we can do, right?\nI'll work as hard as I can\nfor everyone's happiness!
 
 // --- hatsune_quest_area ---
+聖テレサ女学院=St. Theresa's Girls' Academy
+
+エリザベスパーク=Elizabeth Park
+
+不思議の国=Wonderland
+
+ウィッシュビーチ周辺=Wish Beach Area
+
+星降る天の川=Starry Milky Way
+
+ビーチボールパーク=Beach Ball Park
+
+ハロウィンパーク=Halloween Park
+
+デビュタント・シャングリ・ラ会場=Debutante Shangri-La Venue
+
+港町・オーマ=Port Town Ooma
+
+エルフの里　清らかな森=Elf Village: Pure Forest
+
+辺境の地=Frontier
+
+聖テレサ女学院 聖学祭会場=St. Theresa's Girls' Academy School Festival Venue
+
+異時間軸のランドソル=Landosol in an Alternate Timeline
+
+タイムトンネル=Time Tunnel
+
+とある無人島=A Certain Deserted Island
+
+カルミナサマーライブ会場=Carmina Summer Live Venue
+
+スイーツコンテスト会場=Sweets Contest Venue
+
+イリス樹海=Iris Woodlands
+
+フローラ湖畔=Flora Lake
+
+世界と世界の狭間=Between Worlds
+
+サレンディア救護院内=Inside Sarendia Orphanage
+
+エリザベスパーク　牧場温泉=Elizabeth Park Ranch Hot Springs
+
+カジノホール=Casino Hall
+
+呪われた海賊島=Cursed Pirate Island
+
+キャンピングフィールド=Camping Field
+
+サマーゲームリゾート=Summer Game Resort
+
+ちいさな出会いの海岸=Beach of Little Encounters
+
+リトルリリカル秘密基地近辺=Little Lyrical Secret Base Area
+
+最果てを目指す旅路=Journey to the Ends of the Earth
+
+世界の果ての森=Forest at the Edge of the World
+
+ランフェス会場=Runfes Grounds
+
+和平活動の道のり=The Path to Peace
+
+王都ランドソル 女神の祭典=Royal Capital Landosol: Goddess Festival
+
+追想の楽園=Paradise of Memories
+
+レンジャー合宿所周辺=Ranger Campgrounds
+
+フリーマーケット会場=Flea Market Grounds
+
+叡智の森周辺=Forest of Wisdom
+
+魔族の街=City of the Demonfolk
+
+夏のオーマ=Summer Ooma
+
+ヴィ・ランドソル=Vi Landosol
+
+アンブローズ魔法学園=Ambrose Magic Academy
+
+砂漠の国　サラサリア周辺=Sarasaria Desert Region
+
+エルフの森周辺=Elven Forest Region
+
+大晦日の王都ランドソル=New Year's Eve in the Royal Capital of Landosol
+
+赤く染まりしランドソル=Crimson-Dyed Landosol
+
+テミス銀嶺=Themis Snowpeaks
+
+訓練キャンプ=Training Camp
+
+フラワーヴィレッジ周辺=Flower Village Outskirts
+
+グランドリームパーク=Grand Dream Park
+
+レッツゴー、イイコトクラブ！=Let's Go, Good Deeds Club!
+
+水都ランドソル=Water City Landosol
+
+一日店長の軌跡=A One-Day Store Manager's Journey
+
+炎国のデスロード=Death Road of the Fire Nation
+
+愛を失ったランドソル=Love-Lost Landosol
+
+迎春ジオ・ゲヘナ=New Year's Gio Gehenna
+
+迎春ランドソル=New Year's Landosol
+
 // (global_master.db_20230330)
 タルグム地方=Targum Region
 
@@ -59,6 +337,428 @@
 マナリア=Mysteria
 
 // --- hatsune_quest ---
+エリザベスパーク 1-1=Elizabeth Park 1-1
+
+エリザベスパーク 1-2=Elizabeth Park 1-2
+
+エリザベスパーク 1-3=Elizabeth Park 1-3
+
+エリザベスパーク 1-4=Elizabeth Park 1-4
+
+エリザベスパーク 1-5=Elizabeth Park 1-5
+
+エリザベスパーク 1-13=Elizabeth Park 1-13
+
+エリザベスパーク 1-14=Elizabeth Park 1-14
+
+エリザベスパーク 1-15=Elizabeth Park 1-15
+
+不思議の国 1-1=Wonderland 1-1
+
+不思議の国 1-2=Wonderland 1-2
+
+不思議の国 1-3=Wonderland 1-3
+
+不思議の国 1-4=Wonderland 1-4
+
+不思議の国 1-5=Wonderland 1-5
+
+不思議の国 1-6=Wonderland 1-6
+
+不思議の国 1-7=Wonderland 1-7
+
+不思議の国 1-8=Wonderland 1-8
+
+不思議の国 1-9=Wonderland 1-9
+
+不思議の国 1-10=Wonderland 1-10
+
+不思議の国 1-11=Wonderland 1-11
+
+不思議の国 1-12=Wonderland 1-12
+
+不思議の国 1-13=Wonderland 1-13
+
+不思議の国 1-14=Wonderland 1-14
+
+不思議の国 1-15=Wonderland 1-15
+
+ウィッシュビーチ周辺 1-1=Wish Beach Area 1-1
+
+ウィッシュビーチ周辺 1-2=Wish Beach Area 1-2
+
+ウィッシュビーチ周辺 1-3=Wish Beach Area 1-3
+
+ウィッシュビーチ周辺 1-4=Wish Beach Area 1-4
+
+ウィッシュビーチ周辺 1-5=Wish Beach Area 1-5
+
+ウィッシュビーチ周辺 1-6=Wish Beach Area 1-6
+
+ウィッシュビーチ周辺 1-7=Wish Beach Area 1-7
+
+ウィッシュビーチ周辺 1-8=Wish Beach Area 1-8
+
+ウィッシュビーチ周辺 1-9=Wish Beach Area 1-9
+
+ウィッシュビーチ周辺 1-10=Wish Beach Area 1-10
+
+星降る天の川 1-11=Starry Milky Way 1-11
+
+星降る天の川 1-12=Starry Milky Way 1-12
+
+星降る天の川 1-13=Starry Milky Way 1-13
+
+星降る天の川 1-14=Starry Milky Way 1-14
+
+星降る天の川 1-15=Starry Milky Way 1-15
+
+星降る天の川 1-1=Starry Milky Way 1-1
+
+星降る天の川 1-2=Starry Milky Way 1-2
+
+星降る天の川 1-3=Starry Milky Way 1-3
+
+星降る天の川 1-4=Starry Milky Way 1-4
+
+星降る天の川 1-5=Starry Milky Way 1-5
+
+ビーチボールパーク 1-1=Beach Ball Park 1-1
+
+ビーチボールパーク 1-2=Beach Ball Park 1-2
+
+ビーチボールパーク 1-3=Beach Ball Park 1-3
+
+ビーチボールパーク 1-4=Beach Ball Park 1-4
+
+ビーチボールパーク 1-5=Beach Ball Park 1-5
+
+ビーチボールパーク 1-6=Beach Ball Park 1-6
+
+ビーチボールパーク 1-7=Beach Ball Park 1-7
+
+ビーチボールパーク 1-8=Beach Ball Park 1-8
+
+ビーチボールパーク 1-9=Beach Ball Park 1-9
+
+ビーチボールパーク 1-10=Beach Ball Park 1-10
+
+ビーチボールパーク 1-11=Beach Ball Park 1-11
+
+ビーチボールパーク 1-12=Beach Ball Park 1-12
+
+ビーチボールパーク 1-13=Beach Ball Park 1-13
+
+ビーチボールパーク 1-14=Beach Ball Park 1-14
+
+ビーチボールパーク 1-15=Beach Ball Park 1-15
+
+ハロウィンパーク 1-1=Halloween Park 1-1
+
+ハロウィンパーク 1-2=Halloween Park 1-2
+
+ハロウィンパーク 1-3=Halloween Park 1-3
+
+ハロウィンパーク 1-4=Halloween Park 1-4
+
+ハロウィンパーク 1-5=Halloween Park 1-5
+
+ハロウィンパーク 1-6=Halloween Park 1-6
+
+ハロウィンパーク 1-7=Halloween Park 1-7
+
+ハロウィンパーク 1-8=Halloween Park 1-8
+
+ハロウィンパーク 1-9=Halloween Park 1-9
+
+ハロウィンパーク 1-10=Halloween Park 1-10
+
+ハロウィンパーク 1-11=Halloween Park 1-11
+
+ハロウィンパーク 1-12=Halloween Park 1-12
+
+ハロウィンパーク 1-13=Halloween Park 1-13
+
+ハロウィンパーク 1-14=Halloween Park 1-14
+
+ハロウィンパーク 1-15=Halloween Park 1-15
+
+デビュタント・シャングリ・ラ会場 1-1=Debutante Shangri-La Venue 1-1
+
+デビュタント・シャングリ・ラ会場 1-2=Debutante Shangri-La Venue 1-2
+
+デビュタント・シャングリ・ラ会場 1-3=Debutante Shangri-La Venue 1-3
+
+デビュタント・シャングリ・ラ会場 1-4=Debutante Shangri-La Venue 1-4
+
+デビュタント・シャングリ・ラ会場 1-5=Debutante Shangri-La Venue 1-5
+
+デビュタント・シャングリ・ラ会場 1-6=Debutante Shangri-La Venue 1-6
+
+デビュタント・シャングリ・ラ会場 1-7=Debutante Shangri-La Venue 1-7
+
+デビュタント・シャングリ・ラ会場 1-8=Debutante Shangri-La Venue 1-8
+
+デビュタント・シャングリ・ラ会場 1-9=Debutante Shangri-La Venue 1-9
+
+デビュタント・シャングリ・ラ会場 1-10=Debutante Shangri-La Venue 1-10
+
+デビュタント・シャングリ・ラ会場 1-11=Debutante Shangri-La Venue 1-11
+
+デビュタント・シャングリ・ラ会場 1-12=Debutante Shangri-La Venue 1-12
+
+デビュタント・シャングリ・ラ会場 1-13=Debutante Shangri-La Venue 1-13
+
+デビュタント・シャングリ・ラ会場 1-14=Debutante Shangri-La Venue 1-14
+
+デビュタント・シャングリ・ラ会場 1-15=Debutante Shangri-La Venue 1-15
+
+港町・オーマ 1-1=Port Town Ooma 1-1
+
+港町・オーマ 1-2=Port Town Ooma 1-2
+
+港町・オーマ 1-3=Port Town Ooma 1-3
+
+港町・オーマ 1-4=Port Town Ooma 1-4
+
+港町・オーマ 1-5=Port Town Ooma 1-5
+
+港町・オーマ 1-6=Port Town Ooma 1-6
+
+港町・オーマ 1-7=Port Town Ooma 1-7
+
+港町・オーマ 1-8=Port Town Ooma 1-8
+
+港町・オーマ 1-9=Port Town Ooma 1-9
+
+港町・オーマ 1-10=Port Town Ooma 1-10
+
+港町・オーマ 1-11=Port Town Ooma 1-11
+
+港町・オーマ 1-12=Port Town Ooma 1-12
+
+港町・オーマ 1-13=Port Town Ooma 1-13
+
+港町・オーマ 1-14=Port Town Ooma 1-14
+
+港町・オーマ 1-15=Port Town Ooma 1-15
+
+エルフの里　清らかな森 1-1=Elf Village: Pure Forest 1-1
+
+エルフの里　清らかな森 1-2=Elf Village: Pure Forest 1-2
+
+エルフの里　清らかな森 1-3=Elf Village: Pure Forest 1-3
+
+エルフの里　清らかな森 1-4=Elf Village: Pure Forest 1-4
+
+エルフの里　清らかな森 1-5=Elf Village: Pure Forest 1-5
+
+エルフの里　清らかな森 1-6=Elf Village: Pure Forest 1-6
+
+エルフの里　清らかな森 1-7=Elf Village: Pure Forest 1-7
+
+エルフの里　清らかな森 1-8=Elf Village: Pure Forest 1-8
+
+エルフの里　清らかな森 1-9=Elf Village: Pure Forest 1-9
+
+エルフの里　清らかな森 1-10=Elf Village: Pure Forest 1-10
+
+エルフの里　清らかな森 1-11=Elf Village: Pure Forest 1-11
+
+エルフの里　清らかな森 1-12=Elf Village: Pure Forest 1-12
+
+エルフの里　清らかな森 1-13=Elf Village: Pure Forest 1-13
+
+エルフの里　清らかな森 1-14=Elf Village: Pure Forest 1-14
+
+エルフの里　清らかな森 1-15=Elf Village: Pure Forest 1-15
+
+辺境の地 1-12=Frontier 1-12
+
+辺境の地 1-13=Frontier 1-13
+
+辺境の地 1-14=Frontier 1-14
+
+辺境の地 1-15=Frontier 1-15
+
+辺境の地 1-1=Frontier 1-1
+
+辺境の地 1-2=Frontier 1-2
+
+辺境の地 1-3=Frontier 1-3
+
+辺境の地 1-4=Frontier 1-4
+
+辺境の地 1-5=Frontier 1-5
+
+聖テレサ女学院 聖学祭会場 1-1=St. Theresa's Girls' Academy School Festival Venue 1-1
+
+聖テレサ女学院 聖学祭会場 1-2=St. Theresa's Girls' Academy School Festival Venue 1-2
+
+聖テレサ女学院 聖学祭会場 1-3=St. Theresa's Girls' Academy School Festival Venue 1-3
+
+聖テレサ女学院 聖学祭会場 1-4=St. Theresa's Girls' Academy School Festival Venue 1-4
+
+聖テレサ女学院 聖学祭会場 1-5=St. Theresa's Girls' Academy School Festival Venue 1-5
+
+聖テレサ女学院 聖学祭会場 1-6=St. Theresa's Girls' Academy School Festival Venue 1-6
+
+聖テレサ女学院 聖学祭会場 1-7=St. Theresa's Girls' Academy School Festival Venue 1-7
+
+聖テレサ女学院 聖学祭会場 1-8=St. Theresa's Girls' Academy School Festival Venue 1-8
+
+聖テレサ女学院 聖学祭会場 1-9=St. Theresa's Girls' Academy School Festival Venue 1-9
+
+聖テレサ女学院 聖学祭会場 1-10=St. Theresa's Girls' Academy School Festival Venue 1-10
+
+聖テレサ女学院 聖学祭会場 1-11=St. Theresa's Girls' Academy School Festival Venue 1-11
+
+聖テレサ女学院 聖学祭会場 1-12=St. Theresa's Girls' Academy School Festival Venue 1-12
+
+聖テレサ女学院 聖学祭会場 1-13=St. Theresa's Girls' Academy School Festival Venue 1-13
+
+聖テレサ女学院 聖学祭会場 1-14=St. Theresa's Girls' Academy School Festival Venue 1-14
+
+聖テレサ女学院 聖学祭会場 1-15=St. Theresa's Girls' Academy School Festival Venue 1-15
+
+異時間軸のランドソル 1-1=Landosol in an Alternate Timeline 1-1
+
+異時間軸のランドソル 1-2=Landosol in an Alternate Timeline 1-2
+
+異時間軸のランドソル 1-3=Landosol in an Alternate Timeline 1-3
+
+異時間軸のランドソル 1-4=Landosol in an Alternate Timeline 1-4
+
+異時間軸のランドソル 1-5=Landosol in an Alternate Timeline 1-5
+
+異時間軸のランドソル 1-6=Landosol in an Alternate Timeline 1-6
+
+異時間軸のランドソル 1-7=Landosol in an Alternate Timeline 1-7
+
+異時間軸のランドソル 1-8=Landosol in an Alternate Timeline 1-8
+
+異時間軸のランドソル 1-9=Landosol in an Alternate Timeline 1-9
+
+異時間軸のランドソル 1-10=Landosol in an Alternate Timeline 1-10
+
+タイムトンネル 1-11=Time Tunnel 1-11
+
+タイムトンネル 1-12=Time Tunnel 1-12
+
+タイムトンネル 1-13=Time Tunnel 1-13
+
+タイムトンネル 1-14=Time Tunnel 1-14
+
+タイムトンネル 1-15=Time Tunnel 1-15
+
+タイムトンネル 1-1=Time Tunnel 1-1
+
+タイムトンネル 1-2=Time Tunnel 1-2
+
+タイムトンネル 1-3=Time Tunnel 1-3
+
+タイムトンネル 1-4=Time Tunnel 1-4
+
+タイムトンネル 1-5=Time Tunnel 1-5
+
+おもちゃ工場 1-1=Toy Factory 1-1
+
+おもちゃ工場 1-2=Toy Factory 1-2
+
+おもちゃ工場 1-3=Toy Factory 1-3
+
+おもちゃ工場 1-4=Toy Factory 1-4
+
+おもちゃ工場 1-5=Toy Factory 1-5
+
+おもちゃ工場 1-6=Toy Factory 1-6
+
+おもちゃ工場 1-7=Toy Factory 1-7
+
+おもちゃ工場 1-8=Toy Factory 1-8
+
+おもちゃ工場 1-9=Toy Factory 1-9
+
+おもちゃ工場 1-10=Toy Factory 1-10
+
+おもちゃ工場 1-11=Toy Factory 1-11
+
+とある無人島 1-6=A Certain Deserted Island 1-6
+
+とある無人島 1-7=A Certain Deserted Island 1-7
+
+とある無人島 1-8=A Certain Deserted Island 1-8
+
+とある無人島 1-9=A Certain Deserted Island 1-9
+
+とある無人島 1-10=A Certain Deserted Island 1-10
+
+とある無人島 1-11=A Certain Deserted Island 1-11
+
+とある無人島 1-12=A Certain Deserted Island 1-12
+
+とある無人島 1-13=A Certain Deserted Island 1-13
+
+カルミナサマーライブ会場 1-1=Carmina Summer Live Venue 1-1
+
+カルミナサマーライブ会場 1-2=Carmina Summer Live Venue 1-2
+
+カルミナサマーライブ会場 1-3=Carmina Summer Live Venue 1-3
+
+カルミナサマーライブ会場 1-4=Carmina Summer Live Venue 1-4
+
+カルミナサマーライブ会場 1-5=Carmina Summer Live Venue 1-5
+
+カルミナサマーライブ会場 1-6=Carmina Summer Live Venue 1-6
+
+カルミナサマーライブ会場 1-7=Carmina Summer Live Venue 1-7
+
+カルミナサマーライブ会場 1-8=Carmina Summer Live Venue 1-8
+
+カルミナサマーライブ会場 1-9=Carmina Summer Live Venue 1-9
+
+カルミナサマーライブ会場 1-10=Carmina Summer Live Venue 1-10
+
+カルミナサマーライブ会場 1-11=Carmina Summer Live Venue 1-11
+
+カルミナサマーライブ会場 1-12=Carmina Summer Live Venue 1-12
+
+カルミナサマーライブ会場 1-13=Carmina Summer Live Venue 1-13
+
+カルミナサマーライブ会場 1-14=Carmina Summer Live Venue 1-14
+
+カルミナサマーライブ会場 1-15=Carmina Summer Live Venue 1-15
+
+スイーツコンテスト会場 1-1=Sweets Contest Venue 1-1
+
+スイーツコンテスト会場 1-2=Sweets Contest Venue 1-2
+
+スイーツコンテスト会場 1-3=Sweets Contest Venue 1-3
+
+スイーツコンテスト会場 1-4=Sweets Contest Venue 1-4
+
+スイーツコンテスト会場 1-5=Sweets Contest Venue 1-5
+
+スイーツコンテスト会場 1-6=Sweets Contest Venue 1-6
+
+スイーツコンテスト会場 1-7=Sweets Contest Venue 1-7
+
+スイーツコンテスト会場 1-8=Sweets Contest Venue 1-8
+
+スイーツコンテスト会場 1-9=Sweets Contest Venue 1-9
+
+スイーツコンテスト会場 1-10=Sweets Contest Venue 1-10
+
+スイーツコンテスト会場 1-11=Sweets Contest Venue 1-11
+
+スイーツコンテスト会場 1-12=Sweets Contest Venue 1-12
+
+スイーツコンテスト会場 1-13=Sweets Contest Venue 1-13
+
+スイーツコンテスト会場 1-14=Sweets Contest Venue 1-14
+
+スイーツコンテスト会場 1-15=Sweets Contest Venue 1-15
+
 ガストロス山 1-12=Mount Gastros 1-12
 
 ガストロス山 1-13=Mount Gastros 1-13
@@ -66,6 +766,408 @@
 ガストロス山 1-14=Mount Gastros 1-14
 
 ガストロス山 1-15=Mount Gastros 1-15
+
+イリス樹海 1-10=Iris Woodlands 1-10
+
+イリス樹海 1-11=Iris Woodlands 1-11
+
+イリス樹海 1-12=Iris Woodlands 1-12
+
+フローラ湖畔 1-13=Flora Lake 1-13
+
+フローラ湖畔 1-14=Flora Lake 1-14
+
+フローラ湖畔 1-15=Flora Lake 1-15
+
+フローラ湖畔 1-1=Flora Lake 1-1
+
+フローラ湖畔 1-2=Flora Lake 1-2
+
+フローラ湖畔 1-3=Flora Lake 1-3
+
+フローラ湖畔 1-4=Flora Lake 1-4
+
+フローラ湖畔 1-5=Flora Lake 1-5
+
+世界と世界の狭間 1-11=Between Worlds 1-11
+
+世界と世界の狭間 1-12=Between Worlds 1-12
+
+世界と世界の狭間 1-13=Between Worlds 1-13
+
+世界と世界の狭間 1-14=Between Worlds 1-14
+
+世界と世界の狭間 1-15=Between Worlds 1-15
+
+世界と世界の狭間 1-1=Between Worlds 1-1
+
+世界と世界の狭間 1-2=Between Worlds 1-2
+
+世界と世界の狭間 1-3=Between Worlds 1-3
+
+世界と世界の狭間 1-4=Between Worlds 1-4
+
+世界と世界の狭間 1-5=Between Worlds 1-5
+
+エリザベスパーク　牧場温泉 1-11=Elizabeth Park Ranch Hot Springs 1-11
+
+エリザベスパーク　牧場温泉 1-12=Elizabeth Park Ranch Hot Springs 1-12
+
+エリザベスパーク　牧場温泉 1-13=Elizabeth Park Ranch Hot Springs 1-13
+
+エリザベスパーク　牧場温泉 1-14=Elizabeth Park Ranch Hot Springs 1-14
+
+エリザベスパーク　牧場温泉 1-15=Elizabeth Park Ranch Hot Springs 1-15
+
+エリザベスパーク　牧場温泉 1-1=Elizabeth Park Ranch Hot Springs 1-1
+
+エリザベスパーク　牧場温泉 1-2=Elizabeth Park Ranch Hot Springs 1-2
+
+エリザベスパーク　牧場温泉 1-3=Elizabeth Park Ranch Hot Springs 1-3
+
+エリザベスパーク　牧場温泉 1-4=Elizabeth Park Ranch Hot Springs 1-4
+
+エリザベスパーク　牧場温泉 1-5=Elizabeth Park Ranch Hot Springs 1-5
+
+カジノホール 1-5=Casino Hall 1-5
+
+カジノホール 1-6=Casino Hall 1-6
+
+カジノホール 1-7=Casino Hall 1-7
+
+カジノホール 1-8=Casino Hall 1-8
+
+カジノホール 1-9=Casino Hall 1-9
+
+カジノホール 1-10=Casino Hall 1-10
+
+カジノホール 1-11=Casino Hall 1-11
+
+カジノホール 1-12=Casino Hall 1-12
+
+カジノホール 1-13=Casino Hall 1-13
+
+カジノホール 1-14=Casino Hall 1-14
+
+カジノホール 1-15=Casino Hall 1-15
+
+カジノホール 1-1=Casino Hall 1-1
+
+カジノホール 1-2=Casino Hall 1-2
+
+カジノホール 1-3=Casino Hall 1-3
+
+カジノホール 1-4=Casino Hall 1-4
+
+呪われた海賊島 1-1=Cursed Pirate Island 1-1
+
+呪われた海賊島 1-2=Cursed Pirate Island 1-2
+
+呪われた海賊島 1-3=Cursed Pirate Island 1-3
+
+呪われた海賊島 1-4=Cursed Pirate Island 1-4
+
+呪われた海賊島 1-5=Cursed Pirate Island 1-5
+
+呪われた海賊島 1-6=Cursed Pirate Island 1-6
+
+呪われた海賊島 1-7=Cursed Pirate Island 1-7
+
+呪われた海賊島 1-8=Cursed Pirate Island 1-8
+
+呪われた海賊島 1-9=Cursed Pirate Island 1-9
+
+呪われた海賊島 1-10=Cursed Pirate Island 1-10
+
+呪われた海賊島 1-11=Cursed Pirate Island 1-11
+
+呪われた海賊島 1-12=Cursed Pirate Island 1-12
+
+呪われた海賊島 1-13=Cursed Pirate Island 1-13
+
+呪われた海賊島 1-14=Cursed Pirate Island 1-14
+
+呪われた海賊島 1-15=Cursed Pirate Island 1-15
+
+キャンピングフィールド 1-1=Camping Field 1-1
+
+キャンピングフィールド 1-2=Camping Field 1-2
+
+キャンピングフィールド 1-3=Camping Field 1-3
+
+キャンピングフィールド 1-4=Camping Field 1-4
+
+キャンピングフィールド 1-5=Camping Field 1-5
+
+キャンピングフィールド 1-6=Camping Field 1-6
+
+キャンピングフィールド 1-7=Camping Field 1-7
+
+キャンピングフィールド 1-8=Camping Field 1-8
+
+キャンピングフィールド 1-9=Camping Field 1-9
+
+キャンピングフィールド 1-10=Camping Field 1-10
+
+キャンピングフィールド 1-11=Camping Field 1-11
+
+キャンピングフィールド 1-12=Camping Field 1-12
+
+キャンピングフィールド 1-13=Camping Field 1-13
+
+キャンピングフィールド 1-14=Camping Field 1-14
+
+キャンピングフィールド 1-15=Camping Field 1-15
+
+サマーゲームリゾート 1-6=Summer Game Resort 1-6
+
+サマーゲームリゾート 1-7=Summer Game Resort 1-7
+
+サマーゲームリゾート 1-8=Summer Game Resort 1-8
+
+サマーゲームリゾート 1-9=Summer Game Resort 1-9
+
+サマーゲームリゾート 1-10=Summer Game Resort 1-10
+
+サマーゲームリゾート 1-11=Summer Game Resort 1-11
+
+サマーゲームリゾート 1-12=Summer Game Resort 1-12
+
+サマーゲームリゾート 1-13=Summer Game Resort 1-13
+
+サマーゲームリゾート 1-14=Summer Game Resort 1-14
+
+サマーゲームリゾート 1-15=Summer Game Resort 1-15
+
+サマーゲームリゾート 1-1=Summer Game Resort 1-1
+
+サマーゲームリゾート 1-2=Summer Game Resort 1-2
+
+サマーゲームリゾート 1-3=Summer Game Resort 1-3
+
+サマーゲームリゾート 1-4=Summer Game Resort 1-4
+
+サマーゲームリゾート 1-5=Summer Game Resort 1-5
+
+ちいさな出会いの海岸 1-1=Beach of Little Encounters 1-1
+
+ちいさな出会いの海岸 1-2=Beach of Little Encounters 1-2
+
+ちいさな出会いの海岸 1-3=Beach of Little Encounters 1-3
+
+ちいさな出会いの海岸 1-4=Beach of Little Encounters 1-4
+
+リトルリリカル秘密基地近辺 1-5=Little Lyrical Secret Base Area 1-5
+
+リトルリリカル秘密基地近辺 1-6=Little Lyrical Secret Base Area 1-6
+
+リトルリリカル秘密基地近辺 1-7=Little Lyrical Secret Base Area 1-7
+
+リトルリリカル秘密基地近辺 1-8=Little Lyrical Secret Base Area 1-8
+
+リトルリリカル秘密基地近辺 1-9=Little Lyrical Secret Base Area 1-9
+
+リトルリリカル秘密基地近辺 1-10=Little Lyrical Secret Base Area 1-10
+
+リトルリリカル秘密基地近辺 1-11=Little Lyrical Secret Base Area 1-11
+
+ちいさな出会いの海岸 1-12=Beach of Little Encounters 1-12
+
+ちいさな出会いの海岸 1-13=Beach of Little Encounters 1-13
+
+ちいさな出会いの海岸 1-14=Beach of Little Encounters 1-14
+
+ちいさな出会いの海岸 1-15=Beach of Little Encounters 1-15
+
+ちいさな出会いの海岸 1-5=Beach of Little Encounters 1-5
+
+最果てを目指す旅路 1-1=Journey to the Ends of the Earth 1-1
+
+最果てを目指す旅路 1-2=Journey to the Ends of the Earth 1-2
+
+最果てを目指す旅路 1-3=Journey to the Ends of the Earth 1-3
+
+最果てを目指す旅路 1-4=Journey to the Ends of the Earth 1-4
+
+最果てを目指す旅路 1-5=Journey to the Ends of the Earth 1-5
+
+最果てを目指す旅路 1-6=Journey to the Ends of the Earth 1-6
+
+世界の果ての森 1-7=Forest at the Edge of the World 1-7
+
+世界の果ての森 1-8=Forest at the Edge of the World 1-8
+
+世界の果ての森 1-9=Forest at the Edge of the World 1-9
+
+世界の果ての森 1-10=Forest at the Edge of the World 1-10
+
+世界の果ての森 1-11=Forest at the Edge of the World 1-11
+
+世界の果ての森 1-12=Forest at the Edge of the World 1-12
+
+世界の果ての森 1-13=Forest at the Edge of the World 1-13
+
+世界の果ての森 1-14=Forest at the Edge of the World 1-14
+
+世界の果ての森 1-15=Forest at the Edge of the World 1-15
+
+世界の果ての森 1-1=Forest at the Edge of the World 1-1
+
+世界の果ての森 1-2=Forest at the Edge of the World 1-2
+
+世界の果ての森 1-3=Forest at the Edge of the World 1-3
+
+世界の果ての森 1-4=Forest at the World's End 1-4
+
+世界の果ての森 1-5=Forest at the World's End 1-5
+
+ランフェス会場 1-1=Runfes Grounds 1-1
+
+ランフェス会場 1-2=Runfes Grounds 1-2
+
+ランフェス会場 1-3=Runfes Grounds 1-3
+
+ランフェス会場 1-4=Runfes Grounds 1-4
+
+ランフェス会場 1-5=Runfes Grounds 1-5
+
+ランフェス会場 1-6=Runfes Grounds 1-6
+
+ランフェス会場 1-7=Runfes Grounds 1-7
+
+ランフェス会場 1-8=Runfes Grounds 1-8
+
+ランフェス会場 1-9=Runfes Grounds 1-9
+
+ランフェス会場 1-10=Runfes Grounds 1-10
+
+ランフェス会場 1-11=Runfes Grounds 1-11
+
+ランフェス会場 1-12=Runfes Grounds 1-12
+
+ランフェス会場 1-13=Runfes Grounds 1-13
+
+ランフェス会場 1-14=Runfes Grounds 1-14
+
+ランフェス会場 1-15=Runfes Grounds 1-15
+
+和平活動の道のり 1-7=The Path to Peace 1-7
+
+和平活動の道のり 1-8=The Path to Peace 1-8
+
+和平活動の道のり 1-9=The Path to Peace 1-9
+
+和平活動の道のり 1-10=The Path to Peace 1-10
+
+和平活動の道のり 1-11=The Path to Peace 1-11
+
+和平活動の道のり 1-12=The Path to Peace 1-12
+
+和平活動の道のり 1-13=The Path to Peace 1-13
+
+和平活動の道のり 1-14=The Path to Peace 1-14
+
+和平活動の道のり 1-15=The Path to Peace 1-15
+
+和平活動の道のり 1-1=The Path to Peace 1-1
+
+和平活動の道のり 1-2=The Path to Peace 1-2
+
+和平活動の道のり 1-3=The Path to Peace 1-3
+
+和平活動の道のり 1-4=The Path to Peace 1-4
+
+和平活動の道のり 1-5=The Path to Peace 1-5
+
+ランドソル　繁華街 1-1=Landosol Downtown 1-1
+
+ランドソル　繁華街 1-2=Landosol Downtown 1-2
+
+ランドソル　繁華街 1-3=Landosol Downtown 1-3
+
+ランドソル　繁華街 1-4=Landosol Downtown 1-4
+
+ランドソル　繁華街 1-5=Landosol Downtown 1-5
+
+ランドソル　繁華街 1-6=Landosol Downtown 1-6
+
+ランドソル　繁華街 1-7=Landosol Downtown 1-7
+
+ランドソル　繁華街 1-8=Landosol Downtown 1-8
+
+ランドソル　繁華街 1-9=Landosol Downtown 1-9
+
+ランドソル　繁華街 1-10=Landosol Downtown 1-10
+
+ランドソル　繁華街 1-11=Landosol Downtown 1-11
+
+ランドソル　繁華街 1-12=Landosol Downtown 1-12
+
+ランドソル　繁華街 1-13=Landosol Downtown 1-13
+
+ランドソル　繁華街 1-14=Landosol Downtown 1-14
+
+ランドソル　繁華街 1-15=Landosol Downtown 1-15
+
+王都ランドソル 女神の祭典 1-1=Royal Capital Landosol: Goddess Festival 1-1
+
+王都ランドソル 女神の祭典 1-2=Royal Capital Landosol: Goddess Festival 1-2
+
+王都ランドソル 女神の祭典 1-3=Royal Capital Landosol: Goddess Festival 1-3
+
+王都ランドソル 女神の祭典 1-4=Royal Capital Landosol: Goddess Festival 1-4
+
+王都ランドソル 女神の祭典 1-5=Royal Capital Landosol: Goddess Festival 1-5
+
+王都ランドソル 女神の祭典 1-6=Royal Capital Landosol: Goddess Festival 1-6
+
+王都ランドソル 女神の祭典 1-7=Royal Capital Landosol: Goddess Festival 1-7
+
+王都ランドソル 女神の祭典 1-8=Royal Capital Landosol: Goddess Festival 1-8
+
+王都ランドソル 女神の祭典 1-9=Royal Capital Landosol: Goddess Festival 1-9
+
+王都ランドソル 女神の祭典 1-10=Royal Capital Landosol: Goddess Festival 1-10
+
+王都ランドソル 女神の祭典 1-11=Royal Capital Landosol: Goddess Festival 1-11
+
+王都ランドソル 女神の祭典 1-12=Royal Capital Landosol: Goddess Festival 1-12
+
+王都ランドソル 女神の祭典 1-13=Royal Capital Landosol: Goddess Festival 1-13
+
+王都ランドソル 女神の祭典 1-14=Royal Capital Landosol: Goddess Festival 1-14
+
+王都ランドソル 女神の祭典 1-15=Royal Capital Landosol: Goddess Festival 1-15
+
+追想の楽園 1-5=Paradise of Memories 1-5
+
+追想の楽園 1-6=Paradise of Memories 1-6
+
+追想の楽園 1-7=Paradise of Memories 1-7
+
+追想の楽園 1-8=Paradise of Memories 1-8
+
+追想の楽園 1-9=Paradise of Memories 1-9
+
+追想の楽園 1-10=Paradise of Memories 1-10
+
+追想の楽園 1-11=Paradise of Memories 1-11
+
+追想の楽園 1-12=Paradise of Memories 1-12
+
+追想の楽園 1-13=Paradise of Memories 1-13
+
+追想の楽園 1-14=Paradise of Memories 1-14
+
+追想の楽園 1-15=Paradise of Memories 1-15
+
+追想の楽園 1-1=Paradise of Memories 1-1
+
+追想の楽園 1-2=Paradise of Memories 1-2
+
+追想の楽園 1-3=Paradise of Memories 1-3
+
+追想の楽園 1-4=Paradise of Memories 1-4
 
 ランドソル 市街地 1-1=Landosol - Residential District 1-1
 
@@ -97,6 +1199,226 @@
 
 ランドソル 市街地 1-15=Landosol - Residential District 1-15
 
+レンジャー合宿所周辺 1-1=Ranger Campgrounds 1-1
+
+レンジャー合宿所周辺 1-2=Ranger Campgrounds 1-2
+
+レンジャー合宿所周辺 1-3=Ranger Campgrounds 1-3
+
+レンジャー合宿所周辺 1-4=Ranger Campgrounds 1-4
+
+レンジャー合宿所周辺 1-5=Ranger Campgrounds 1-5
+
+レンジャー合宿所周辺 1-6=Ranger Campgrounds 1-6
+
+レンジャー合宿所周辺 1-7=Ranger Campgrounds 1-7
+
+レンジャー合宿所周辺 1-8=Ranger Campgrounds 1-8
+
+レンジャー合宿所周辺 1-9=Ranger Campgrounds 1-9
+
+レンジャー合宿所周辺 1-10=Ranger Campgrounds 1-10
+
+レンジャー合宿所周辺 1-11=Ranger Campgrounds 1-11
+
+レンジャー合宿所周辺 1-12=Ranger Campgrounds 1-12
+
+レンジャー合宿所周辺 1-13=Ranger Campgrounds 1-13
+
+レンジャー合宿所周辺 1-14=Ranger Campgrounds 1-14
+
+レンジャー合宿所周辺 1-15=Ranger Campgrounds 1-15
+
+フリーマーケット会場 1-1=Flea Market Grounds 1-1
+
+フリーマーケット会場 1-2=Flea Market Grounds 1-2
+
+フリーマーケット会場 1-3=Flea Market Grounds 1-3
+
+フリーマーケット会場 1-4=Flea Market Grounds 1-4
+
+フリーマーケット会場 1-5=Flea Market Grounds 1-5
+
+叡智の森周辺 1-6=Forest of Wisdom 1-6
+
+叡智の森周辺 1-7=Forest of Wisdom 1-7
+
+叡智の森周辺 1-8=Forest of Wisdom 1-8
+
+叡智の森周辺 1-9=Forest of Wisdom 1-9
+
+叡智の森周辺 1-10=Forest of Wisdom 1-10
+
+叡智の森周辺 1-11=Forest of Wisdom 1-11
+
+叡智の森周辺 1-12=Forest of Wisdom 1-12
+
+叡智の森周辺 1-13=Forest of Wisdom 1-13
+
+叡智の森周辺 1-14=Forest of Wisdom 1-14
+
+叡智の森周辺 1-15=Forest of Wisdom 1-15
+
+叡智の森周辺 1-1=Forest of Wisdom 1-1
+
+叡智の森周辺 1-2=Forest of Wisdom 1-2
+
+叡智の森周辺 1-3=Forest of Wisdom 1-3
+
+叡智の森周辺 1-4=Forest of Wisdom 1-4
+
+叡智の森周辺 1-5=Forest of Wisdom 1-5
+
+魔族の街 1-1=City of the Demonfolk 1-1
+
+魔族の街 1-2=City of the Demonfolk 1-2
+
+魔族の街 1-3=City of the Demonfolk 1-3
+
+魔族の街 1-4=City of the Demonfolk 1-4
+
+魔族の街 1-5=City of the Demonfolk 1-5
+
+魔族の街 1-6=City of the Demonfolk 1-6
+
+魔族の街 1-7=City of the Demonfolk 1-7
+
+魔族の街 1-8=City of the Demonfolk 1-8
+
+魔族の街 1-9=City of the Demonfolk 1-9
+
+魔族の街 1-10=City of the Demonfolk 1-10
+
+魔族の街 1-11=City of the Demonfolk 1-11
+
+魔族の街 1-12=City of the Demonfolk 1-12
+
+魔族の街 1-13=City of the Demonfolk 1-13
+
+魔族の街 1-14=City of the Demonfolk 1-14
+
+魔族の街 1-15=City of the Demonfolk 1-15
+
+夏のオーマ 1-6=Summer Ooma 1-6
+
+夏のオーマ 1-7=Summer Ooma 1-7
+
+夏のオーマ 1-8=Summer Ooma 1-8
+
+夏のオーマ 1-9=Summer Ooma 1-9
+
+夏のオーマ 1-10=Summer Ooma 1-10
+
+夏のオーマ 1-11=Summer Ooma 1-11
+
+夏のオーマ 1-12=Summer Ooma 1-12
+
+夏のオーマ 1-13=Summer Ooma 1-13
+
+夏のオーマ 1-14=Summer Ooma 1-14
+
+夏のオーマ 1-15=Summer Ooma 1-15
+
+夏のオーマ 1-1=Summer Ooma 1-1
+
+夏のオーマ 1-2=Summer Ooma 1-2
+
+夏のオーマ 1-3=Summer Ooma 1-3
+
+夏のオーマ 1-4=Summer Ooma 1-4
+
+夏のオーマ 1-5=Summer Ooma 1-5
+
+ヴィ・ランドソル 1-1=Vi Landosol 1-1
+
+ヴィ・ランドソル 1-2=Vi Landosol 1-2
+
+ヴィ・ランドソル 1-3=Vi Landosol 1-3
+
+ヴィ・ランドソル 1-4=Vi Landosol 1-4
+
+ヴィ・ランドソル 1-5=Vi Landosol 1-5
+
+ヴィ・ランドソル 1-6=Vi Landosol 1-6
+
+ヴィ・ランドソル 1-7=Vi Landosol 1-7
+
+ヴィ・ランドソル 1-8=Vi Landosol 1-8
+
+ヴィ・ランドソル 1-9=Vi Landosol 1-9
+
+ヴィ・ランドソル 1-10=Vi Landosol 1-10
+
+ヴィ・ランドソル 1-11=Vi Landosol 1-11
+
+ヴィ・ランドソル 1-12=Vi Landosol 1-12
+
+ヴィ・ランドソル 1-13=Vi Landosol 1-13
+
+ヴィ・ランドソル 1-14=Vi Landosol 1-14
+
+ヴィ・ランドソル 1-15=Vi Landosol 1-15
+
+アンブローズ魔法学園 1-1=Ambrose Magic Academy 1-1
+
+アンブローズ魔法学園 1-2=Ambrose Magic Academy 1-2
+
+アンブローズ魔法学園 1-3=Ambrose Magic Academy 1-3
+
+アンブローズ魔法学園 1-4=Ambrose Magic Academy 1-4
+
+アンブローズ魔法学園 1-5=Ambrose Magic Academy 1-5
+
+アンブローズ魔法学園 1-6=Ambrose Magic Academy 1-6
+
+アンブローズ魔法学園 1-7=Ambrose Magic Academy 1-7
+
+アンブローズ魔法学園 1-8=Ambrose Magic Academy 1-8
+
+アンブローズ魔法学園 1-9=Ambrose Magic Academy 1-9
+
+アンブローズ魔法学園 1-10=Ambrose Magic Academy 1-10
+
+アンブローズ魔法学園 1-11=Ambrose Magic Academy 1-11
+
+アンブローズ魔法学園 1-12=Ambrose Magic Academy 1-12
+
+アンブローズ魔法学園 1-13=Ambrose Magic Academy 1-13
+
+アンブローズ魔法学園 1-14=Ambrose Magic Academy 1-14
+
+アンブローズ魔法学園 1-15=Ambrose Magic Academy 1-15
+
+砂漠の国　サラサリア周辺 1-1=Sarasaria Desert Region 1-1
+
+砂漠の国　サラサリア周辺 1-2=Sarasaria Desert Region 1-2
+
+砂漠の国　サラサリア周辺 1-3=Sarasaria Desert Region 1-3
+
+砂漠の国　サラサリア周辺 1-4=Sarasaria Desert Region 1-4
+
+砂漠の国　サラサリア周辺 1-5=Sarasaria Desert Region 1-5
+
+砂漠の国　サラサリア周辺 1-6=Sarasaria Desert Region 1-6
+
+砂漠の国　サラサリア周辺 1-7=Sarasaria Desert Region 1-7
+
+砂漠の国　サラサリア周辺 1-8=Sarasaria Desert Region 1-8
+
+砂漠の国　サラサリア周辺 1-9=Sarasaria Desert Region 1-9
+
+砂漠の国　サラサリア周辺 1-10=Sarasaria Desert Region 1-10
+
+砂漠の国　サラサリア周辺 1-11=Sarasaria Desert Region 1-11
+
+砂漠の国　サラサリア周辺 1-12=Sarasaria Desert Region 1-12
+
+砂漠の国　サラサリア周辺 1-13=Sarasaria Desert Region 1-13
+
+砂漠の国　サラサリア周辺 1-14=Sarasaria Desert Region 1-14
+
+砂漠の国　サラサリア周辺 1-15=Sarasaria Desert Region 1-15
+
 ランドソル 繁華街 1-1=Landosol - Business District 1-1
 
 ランドソル 繁華街 1-2=Landosol - Business District 1-2
@@ -116,6 +1438,300 @@
 ランドソル 繁華街 1-9=Landosol - Business District 1-9
 
 ランドソル 繁華街 1-10=Landosol - Business District 1-10
+
+エルフの森周辺 1-1=Elven Forest Region 1-1
+
+エルフの森周辺 1-2=Elven Forest Region 1-2
+
+エルフの森周辺 1-3=Elven Forest Region 1-3
+
+エルフの森周辺 1-4=Elven Forest Region 1-4
+
+エルフの森周辺 1-5=Elven Forest Region 1-5
+
+エルフの森周辺 1-6=Elven Forest Region 1-6
+
+エルフの森周辺 1-7=Elven Forest Region 1-7
+
+大晦日の王都ランドソル 1-8=New Year's Eve in the Royal Capital of Landosol 1-8
+
+大晦日の王都ランドソル 1-9=New Year's Eve in the Royal Capital of Landosol 1-9
+
+大晦日の王都ランドソル 1-10=New Year's Eve in the Royal Capital of Landosol 1-10
+
+大晦日の王都ランドソル 1-1=New Year's Eve in the Royal Capital of Landosol 1-1
+
+大晦日の王都ランドソル 1-2=New Year's Eve in the Royal Capital of Landosol 1-2
+
+大晦日の王都ランドソル 1-3=New Year's Eve in the Royal Capital of Landosol 1-3
+
+大晦日の王都ランドソル 1-4=New Year's Eve in the Royal Capital of Landosol 1-4
+
+大晦日の王都ランドソル 1-5=New Year's Eve in the Royal Capital of Landosol 1-5
+
+赤く染まりしランドソル 1-1=Crimson-Dyed Landosol 1-1
+
+赤く染まりしランドソル 1-2=Crimson-Dyed Landosol 1-2
+
+赤く染まりしランドソル 1-3=Crimson-Dyed Landosol 1-3
+
+赤く染まりしランドソル 1-4=Crimson-Dyed Landosol 1-4
+
+赤く染まりしランドソル 1-5=Crimson-Dyed Landosol 1-5
+
+赤く染まりしランドソル 1-6=Crimson-Dyed Landosol 1-6
+
+赤く染まりしランドソル 1-7=Crimson-Dyed Landosol 1-7
+
+赤く染まりしランドソル 1-8=Crimson-Dyed Landosol 1-8
+
+赤く染まりしランドソル 1-9=Crimson-Dyed Landosol 1-9
+
+赤く染まりしランドソル 1-10=Crimson-Dyed Landosol 1-10
+
+黒き薔薇が咲く場所へ 1-1=Where the Black Rose Blooms 1-1
+
+黒き薔薇が咲く場所へ 1-2=Where the Black Rose Blooms 1-2
+
+黒き薔薇が咲く場所へ 1-3=Where the Black Rose Blooms 1-3
+
+黒き薔薇が咲く場所へ 1-4=Where the Black Rose Blooms 1-4
+
+黒き薔薇が咲く場所へ 1-5=Where the Black Rose Blooms 1-5
+
+黒き薔薇が咲く場所へ 1-6=Where the Black Rose Blooms 1-6
+
+黒き薔薇が咲く場所へ 1-7=Where the Black Rose Blooms 1-7
+
+黒き薔薇が咲く場所へ 1-8=Where the Black Rose Blooms 1-8
+
+黒き薔薇が咲く場所へ 1-9=Where the Black Rose Blooms 1-9
+
+黒き薔薇が咲く場所へ 1-10=Where the Black Rose Blooms 1-10
+
+テミス銀嶺 1-1=Themis Snowpeaks 1-1
+
+テミス銀嶺 1-2=Themis Snowpeaks 1-2
+
+テミス銀嶺 1-3=Themis Snowpeaks 1-3
+
+テミス銀嶺 1-4=Themis Snowpeaks 1-4
+
+テミス銀嶺 1-5=Themis Snowpeaks 1-5
+
+テミス銀嶺 1-6=Themis Snowpeaks 1-6
+
+テミス銀嶺 1-7=Themis Snowpeaks 1-7
+
+訓練キャンプ 1-1=Training Camp 1-1
+
+訓練キャンプ 1-2=Training Camp 1-2
+
+訓練キャンプ 1-3=Training Camp 1-3
+
+訓練キャンプ 1-4=Training Camp 1-4
+
+訓練キャンプ 1-5=Training Camp 1-5
+
+訓練キャンプ 1-6=Training Camp 1-6
+
+訓練キャンプ 1-7=Training Camp 1-7
+
+訓練キャンプ 1-8=Training Camp 1-8
+
+訓練キャンプ 1-9=Training Camp 1-9
+
+訓練キャンプ 1-10=Training Camp 1-10
+
+フラワーヴィレッジ周辺 1-1=Flower Village Outskirts 1-1
+
+フラワーヴィレッジ周辺 1-2=Flower Village Outskirts 1-2
+
+フラワーヴィレッジ周辺 1-3=Flower Village Outskirts 1-3
+
+フラワーヴィレッジ周辺 1-4=Flower Village Outskirts 1-4
+
+フラワーヴィレッジ周辺 1-5=Flower Village Outskirts 1-5
+
+フラワーヴィレッジ周辺 1-6=Flower Village Outskirts 1-6
+
+フラワーヴィレッジ周辺 1-7=Flower Village Outskirts 1-7
+
+フラワーヴィレッジ周辺 1-8=Flower Village Outskirts 1-8
+
+フラワーヴィレッジ周辺 1-9=Flower Village Outskirts 1-9
+
+フラワーヴィレッジ周辺 1-10=Flower Village Outskirts 1-10
+
+グランドリームパーク 1-1=Grand Dream Park 1-1
+
+グランドリームパーク 1-2=Grand Dream Park 1-2
+
+グランドリームパーク 1-3=Grand Dream Park 1-3
+
+グランドリームパーク 1-4=Grand Dream Park 1-4
+
+グランドリームパーク 1-5=Grand Dream Park 1-5
+
+グランドリームパーク 1-6=Grand Dream Park 1-6
+
+グランドリームパーク 1-7=Grand Dream Park 1-7
+
+グランドリームパーク 1-8=Grand Dream Park 1-8
+
+グランドリームパーク 1-9=Grand Dream Park 1-9
+
+グランドリームパーク 1-10=Grand Dream Park 1-10
+
+レッツゴー、イイコトクラブ！ 1-1=Let's Go, Good Deeds Club! 1-1
+
+レッツゴー、イイコトクラブ！ 1-2=Let's Go, Good Deeds Club! 1-2
+
+レッツゴー、イイコトクラブ！ 1-3=Let's Go, Good Deeds Club! 1-3
+
+レッツゴー、イイコトクラブ！ 1-4=Let's Go, Good Deeds Club! 1-4
+
+レッツゴー、イイコトクラブ！ 1-5=Let's Go, Good Deeds Club! 1-5
+
+レッツゴー、イイコトクラブ！ 1-6=Let's Go, Good Deeds Club! 1-6
+
+レッツゴー、イイコトクラブ！ 1-7=Let's Go, Good Deeds Club! 1-7
+
+レッツゴー、イイコトクラブ！ 1-8=Let's Go, Good Deeds Club! 1-8
+
+レッツゴー、イイコトクラブ！ 1-9=Let's Go, Good Deeds Club! 1-9
+
+レッツゴー、イイコトクラブ！ 1-10=Let's Go, Good Deeds Club! 1-10
+
+水都ランドソル 1-1=Water City Landosol 1-1
+
+水都ランドソル 1-2=Water City Landosol 1-2
+
+水都ランドソル 1-3=Water City Landosol 1-3
+
+水都ランドソル 1-4=Water City Landosol 1-4
+
+水都ランドソル 1-5=Water City Landosol 1-5
+
+水都ランドソル 1-6=Water City Landosol 1-6
+
+水都ランドソル 1-7=Water City Landosol 1-7
+
+水都ランドソル 1-8=Water City Landosol 1-8
+
+水都ランドソル 1-9=Water City Landosol 1-9
+
+水都ランドソル 1-10=Water City Landosol 1-10
+
+異世界さまぁばけぇしょん 1-1=Another World Summer Vacation 1-1
+
+異世界さまぁばけぇしょん 1-2=Another World Summer Vacation 1-2
+
+異世界さまぁばけぇしょん 1-3=Another World Summer Vacation 1-3
+
+異世界さまぁばけぇしょん 1-4=Another World Summer Vacation 1-4
+
+異世界さまぁばけぇしょん 1-5=Another World Summer Vacation 1-5
+
+異世界さまぁばけぇしょん 1-6=Another World Summer Vacation 1-6
+
+異世界さまぁばけぇしょん 1-7=Another World Summer Vacation 1-7
+
+異世界さまぁばけぇしょん 1-8=Another World Summer Vacation 1-8
+
+異世界さまぁばけぇしょん 1-9=Another World Summer Vacation 1-9
+
+異世界さまぁばけぇしょん 1-10=Another World Summer Vacation 1-10
+
+一日店長の軌跡 1-1=A One-Day Store Manager's Journey 1-1
+
+一日店長の軌跡 1-2=A One-Day Store Manager's Journey 1-2
+
+一日店長の軌跡 1-3=A One-Day Store Manager's Journey 1-3
+
+一日店長の軌跡 1-4=A One-Day Store Manager's Journey 1-4
+
+一日店長の軌跡 1-5=A One-Day Store Manager's Journey 1-5
+
+一日店長の軌跡 1-6=A One-Day Store Manager's Journey 1-6
+
+一日店長の軌跡 1-7=A One-Day Store Manager's Journey 1-7
+
+一日店長の軌跡 1-8=A One-Day Store Manager's Journey 1-8
+
+一日店長の軌跡 1-9=A One-Day Store Manager's Journey 1-9
+
+一日店長の軌跡 1-10=A One-Day Store Manager's Journey 1-10
+
+炎国のデスロード 1-1=Death Road of the Fire Nation 1-1
+
+炎国のデスロード 1-2=Death Road of the Fire Nation 1-2
+
+炎国のデスロード 1-3=Death Road of the Fire Nation 1-3
+
+炎国のデスロード 1-4=Death Road of the Fire Nation 1-4
+
+炎国のデスロード 1-5=Death Road of the Fire Nation 1-5
+
+炎国のデスロード 1-6=Death Road of the Fire Nation 1-6
+
+炎国のデスロード 1-7=Death Road of the Fire Nation 1-7
+
+炎国のデスロード 1-8=Death Road of the Fire Nation 1-8
+
+炎国のデスロード 1-9=Death Road of the Fire Nation 1-9
+
+炎国のデスロード 1-10=Death Road of the Fire Nation 1-10
+
+愛を失ったランドソル 1-1=Love-Lost Landosol 1-1
+
+愛を失ったランドソル 1-2=Love-Lost Landosol 1-2
+
+愛を失ったランドソル 1-3=Love-Lost Landosol 1-3
+
+愛を失ったランドソル 1-4=Love-Lost Landosol 1-4
+
+愛を失ったランドソル 1-5=Love-Lost Landosol 1-5
+
+愛を失ったランドソル 1-6=Love-Lost Landosol 1-6
+
+愛を失ったランドソル 1-7=Love-Lost Landosol 1-7
+
+愛を失ったランドソル 1-8=Love-Lost Landosol 1-8
+
+愛を失ったランドソル 1-9=Love-Lost Landosol 1-9
+
+愛を失ったランドソル 1-10=Love-Lost Landosol 1-10
+
+迎春ジオ・ゲヘナ 1-1=New Year's Gio Gehenna 1-1
+
+迎春ジオ・ゲヘナ 1-2=New Year's Gio Gehenna 1-2
+
+迎春ジオ・ゲヘナ 1-3=New Year's Gio Gehenna 1-3
+
+迎春ジオ・ゲヘナ 1-4=New Year's Gio Gehenna 1-4
+
+迎春ジオ・ゲヘナ 1-5=New Year's Gio Gehenna 1-5
+
+迎春ジオ・ゲヘナ 1-6=New Year's Gio Gehenna 1-6
+
+迎春ジオ・ゲヘナ 1-7=New Year's Gio Gehenna 1-7
+
+迎春ランドソル 1-8=New Year's Landosol 1-8
+
+迎春ランドソル 1-9=New Year's Landosol 1-9
+
+迎春ランドソル 1-10=New Year's Landosol 1-10
+
+迎春ランドソル 1-1=New Year's Landosol 1-1
+
+迎春ランドソル 1-2=New Year's Landosol 1-2
+
+迎春ランドソル 1-3=New Year's Landosol 1-3
+
+迎春ランドソル 1-4=New Year's Landosol 1-4
+
+迎春ランドソル 1-5=New Year's Landosol 1-5
 
 // (global_master.db_20230330)
 タルグム地方 1-1=Targum Region 1-1
@@ -837,6 +2453,32 @@
 ボスバトル（VERY HARD）=Boss Battle (VERY HARD)
 
 // --- hatsune_description ---
+イベントクエストを進めるとボスが登場します。\nボスには、ボスチケットを使うことで挑むことができます。\nボス撃破で討伐証を大量にゲットできるので思い切って挑戦しましょう。=A boss will appear as you progress through Event Quests.\nYou can challenge the boss by using Boss Tickets.\nDefeating the boss rewards you with a large number of Battle Emblems, so don't hesitate to take it on!
+
+VERY HARDとSPECIALでカズマサさまが援護してくれるようです。\n強力なスタン効果のユニオンバーストで、サポートしてくださいますよ。\nボスが身動きを取れなくなっている間に、一気に倒しましょう。=It seems Kazumasa-sama will assist you in VERY HARD and SPECIAL.\nThey'll support you with a powerful Union Burst that inflicts Stun.\nTake the boss down while it can't move!
+
+主さまが宿題に励んでおられるようです。\n宿題が終わるまでモンスターの攻撃を耐え抜けば勝利となりますよ。\n宿題がどこまで進んでいるかは画面のゲージを確認しましょう。=It seems Aruji-sama is hard at work on their homework.\nYou'll win if you withstand the monsters' attacks until the homework is done.\nCheck the gauge on the screen to see how far along the homework is.
+
+エキシビションモードは、SPECIALのバトルに何度も挑戦できます。\nまた、バトルのログを保存して振り返ることができるので、\n独自の攻略法を見つけたり、様々な編成を試してみましょう。=In Exhibition Mode, you can challenge the SPECIAL battle as many times as you like.\nYou can also save and review battle logs, so try different party setups\nand discover your own strategies.
+
+SPECIALはバトルモードが３段階変化するバトルです。\nより豪華な報酬やミッション報酬をゲットしましょう。期間中１体しか討伐できないので編成を工夫して挑戦しましょう。=SPECIAL features three successive battle modes.\nEarn even more lavish rewards and mission rewards!\nYou can defeat only one boss during the event, so plan your party carefully before taking it on.
+
+EXHIBITIONでは、SPECIALのボスと何度も戦えます。\nまた、バトルのログを保存して振り返ることができるので、\n独自の攻略法を見つけたり、様々な編成を試してみましょう。=In EXHIBITION, you can fight the SPECIAL boss as many times as you like.\nYou can also save and review battle logs, so try different party setups\nand discover your own strategies.
+
+EXHIBITION＋は、SPECIALがさらに強力になったボスバトルです。\nボスチケットは消費されませんが、討伐までの挑戦回数に制限がござい\nます。アドバンス効果で強化されたキャラと共に強敵に挑みましょう。=EXHIBITION+ is a Boss Battle featuring an even stronger version of the SPECIAL boss.\nBoss Tickets aren't consumed, but the number of attempts you can make before\nsubduing it is limited. Take on this formidable foe with characters enhanced by Advance effects.
+
+討伐証交換は、報酬ゲットのチャンスです。\nメモリーピースやプリンセスナイト強化素材もございますので、\n主さまもお仲間の皆さまも、さらなる成長を目指せますね。=The Battle Emblem Exchange is your chance to get rewards.\nYou'll find Memory Shards and Princess Knight enhancement materials,\nso Aruji-sama and all your companions can continue to grow.
+
+願いを奉じ、浄化する神殿。ここでは、\n成就しなかった「具現化した願い」が人を襲うので\nユイたちに警備の依頼がきていた。\n報酬からお年玉を渡すため警備に参加する。=The temple enshrines wishes and purifies them. Here, 'embodied wishes' that were never fulfilled attack people, so Yui and the others were asked to guard it. They take part in the security detail so they can give New Year's gifts using the reward.
+
+参拝客で慌ただしくなるも、困っているみんなで\n助け合ってもらいつつ、仕事をこなしていく一同。\nそこに、親を探す「具現化した願い」が現れるが、\n親として優しく接するヒヨリたちに浄化された。=Though the crowds of worshippers make things hectic, the group carries out their duties while helping one another. An 'embodied wish' searching for its parents appears, but Hiyori and the others gently treat it like their child, purifying it.
+
+【美食殿】のギルドハウスには多くの人々が押し\n寄せていた。交わしたお願いや約束を自分たちが\n果たそうと決意するシェフィたち。しかし想像を\n超える過密スケジュールに驚愕するのであった。=Many people have flocked to the Gourmet Guild's guildhouse. Sheffy and the others resolve to fulfill the requests and promises they have made, only to be stunned by a schedule far more packed than they imagined.
+
+ペコリーヌたちはランドソルへの帰還。\nキャルたちは大切な人の目覚め。\nそれぞれが、お互いに手の届かない世界で自分に\nできることを探し、答えを求め続けていた。=Pecorine and the others work toward returning to Landosol, while Kyaru and the others hope for a loved one's awakening. In worlds beyond each other's reach, they each search for what they can do and continue seeking answers.
+
+現在起きている事態を解決するため、ソルの塔を\nのぼるキャルたち。その歩みに迷いはなく、\n大切な人のために進み続ける。\nたとえその先に、なにが待ち受けていようとも。=To resolve the crisis unfolding now, Kyaru and the others climb the Tower of Sol. They do not hesitate, pressing on for the sake of someone dear to them, no matter what may await them ahead.
+
 // (global_master.db_20230330)
 イベントでは、特別なストーリーを楽しめます。\nイベントストーリーは、イベントクエストを進めると解放されていきます。=This event features a special story.\nNew episodes will be unlocked as you progress through the event quests.
 
@@ -883,10 +2525,168 @@
 苦戦するクリスティーナの元へ駆けつけた一行。\n有利かと思われた形勢は魔女教徒の出現で一転する。\nエミリアたちを加えた【美食殿】は魔法の氷塊で\nペテルギウスを孤立させ、最終決戦に挑む！=As Christina struggles in battle, our heroes arrive.\nIt seems they have the upper hand until Witch Cultists\nappear and stand in their way. Using ice to isolate the\nArchbishop, they prepare for the final showdown!
 
 // --- hatsune_unlock_unit_condition ---
+ボスNORMAL討伐で解放！=Unlocked by defeating the NORMAL boss!
+[3C404E]イベントを進めて、ボスに挑戦！\nボスNORMALを討伐すると、\n限定キャラ解放！！[-]=[3C404E]Progress through the event and challenge the boss!\nDefeat the NORMAL boss to unlock\nan exclusive character!![-]
+[3C404E]ボスNORMAL討伐で解放！=[3C404E]Unlocked by defeating the NORMAL boss!
+
 // (global_master.db_20230330)
 [3C404E]イベントを進めて、BOSSに挑戦、\nBOSS討伐を進めると限定キャラ解放！！[-]=[3C404E]Play the event and take on the boss!\nDefeat it enough times\nto unlock an exclusive character![-]
 
 // --- hatsune_daily_mission_data ---
+忍びの頭領ハンゾウに1回挑戦しよう（全難易度共通）=Challenge Ninja Chief Hanzou once (all difficulties).
+
+黒の王ジャバウォックに1回挑戦しよう（全難易度共通）=Challenge Black King Jabberwock once (all difficulties).
+
+覚醒・浮気星に1回挑戦しよう（全難易度共通）=Challenge Awakened Wandering Star once (all difficulties).
+
+渚の暴君・鮫吉に1回挑戦しよう（全難易度共通）=Challenge Shoreline Tyrant Samekichi once (all difficulties).
+
+暴走のイノセントボウに1回挑戦しよう（全難易度共通）=Challenge Rampaging Innocent Bow once (all difficulties).
+
+叫怖のゴーストファーザーに1回挑戦しよう（全難易度共通）=Challenge Screaming Ghostfather once (all difficulties).
+
+アンチビースト de Mに1回挑戦しよう（全難易度共通）=Challenge Anti-Beast de M once (all difficulties).
+
+ドミネイテッドスノーマンに1回挑戦しよう（全難易度共通）=Challenge Dominated Snowman once (all difficulties).
+
+グレートトゥンヌスに1回挑戦しよう（全難易度共通）=Challenge Great Tunnus once (all difficulties).
+
+魔物の姫に1回挑戦しよう（全難易度共通）=Challenge Princess of Monsters once (all difficulties).
+
+名もなき芸術に1回挑戦しよう（全難易度共通）=Challenge Nameless Art once (all difficulties).
+
+バースト・タイムラーベに1回挑戦しよう（全難易度共通）=Challenge Burst Time Rabe once (all difficulties).
+
+究極玩具王 メガトイキングに1回挑戦しよう（全難易度共通）=Challenge Ultimate Toy King Mega Toy King once (all difficulties).
+
+宿題に1回挑戦しよう（全難易度共通）=Challenge Homework once (all difficulties).
+
+クイーンウタクラゲに1回挑戦しよう（全難易度共通）=Challenge Queen Uta Jellyfish once (all difficulties).
+
+ドクターギグルに1回挑戦しよう（全難易度共通）=Challenge Dr. Giggle once (all difficulties).
+
+哀暴のわたあめちゃんに1回挑戦しよう（全難易度共通）=Challenge Rampaging Wataame-chan once (all difficulties).
+
+アンチビースト・トリニティに1回挑戦しよう（全難易度共通）=Challenge Anti-Beast Trinity once (all difficulties).
+
+ひとりぼっちの聖夜の妖精に1回挑戦しよう（全難易度共通）=Challenge Lonely Christmas Eve Fairy once (all difficulties).
+
+邪牛神モーモンに1回挑戦しよう（全難易度共通）=Challenge Evil Cow God Moomon once (all difficulties).
+
+【前編】ボスに1回挑戦しよう（前後編の全難易度共通）=Challenge the Part 1 boss once (all difficulties in both parts).
+
+【前編】イベントクエストを10回クリアしよう（前後編共通）=Clear 10 Part 1 event quests (shared by both parts).
+
+【後編】ボスに1回挑戦しよう（前後編の全難易度共通）=Challenge the Part 2 boss once (all difficulties in both parts).
+
+【後編】イベントクエストを10回クリアしよう（前後編共通）=Clear 10 Part 2 event quests (shared by both parts).
+
+讐鼠・怒髪天のチュウジに1回挑戦しよう（全難易度共通）=Challenge Enraged Vengeful Rat Chuuji once (all difficulties).
+
+大慾暴君・カジノ王に1回挑戦しよう（全難易度共通）=Challenge Greed Tyrant, Casino King once (all difficulties).
+
+解放されし財宝の守護者に1回挑戦しよう（全難易度共通）=Challenge Liberated Treasure Guardian once (all difficulties).
+
+アストライアタケモドキに1回挑戦しよう（全難易度共通）=Challenge Astraia Takemodoki once (all difficulties).
+
+海将タツノココマンダーに1回挑戦しよう（全難易度共通）=Challenge Sea Commander Tatsunoko once (all difficulties).
+
+ムーンレイゲートに1回挑戦しよう（全難易度共通）=Challenge Moonray Gate once (all difficulties).
+
+哀執のバロメッツに1回挑戦しよう（全難易度共通）=Challenge Grudge-Obsessed Barometz once (all difficulties).
+
+狂乱の配信者・カガミに1回挑戦しよう（全難易度共通）=Challenge Frenzied Streamer Kagami once (all difficulties).
+
+オブシダンゴーレムに1回挑戦しよう（全難易度共通）=Challenge Obsidian Golem once (all difficulties).
+
+アンハッピートレントに1回挑戦しよう（全難易度共通）=Challenge Unhappy Treant once (all difficulties).
+
+穢れし湯ノ神・陽卵に1回挑戦しよう（全難易度共通）=Challenge Defiled Hot Spring God, Yoran once (all difficulties).
+
+願福寄災の招き猫に1回挑戦しよう（全難易度共通）=Challenge Fortune-Bringing, Calamity-Calling Maneki-neko once (all difficulties).
+
+ダイオウショウジョウに1回挑戦しよう（全難易度共通）=Challenge Great Shojo once (all difficulties).
+
+叡智の錬金術師・モーヴに1回挑戦しよう（全難易度共通）=Challenge Wisdom Alchemist Mauve once (all difficulties).
+
+変貌せし従者・ブラドに1回挑戦しよう（全難易度共通）=Challenge Transfigured Servant Vlad once (all difficulties).
+
+復活の白き島クジラに1回挑戦しよう（全難易度共通）=Challenge Resurrected White Island Whale once (all difficulties).
+
+グラッジレイスに1回挑戦しよう（全難易度共通）=Challenge Grudge Wraith once (all difficulties).
+
+放たれし暴魔・アルゲースに1回挑戦しよう（全難易度共通）=Challenge Unleashed Demon Algeas once (all difficulties).
+
+カリドに1回挑戦しよう（全難易度共通）=Challenge Khalid once (all difficulties).
+
+ミソラに1回挑戦しよう（全難易度共通）=Challenge Misora once (all difficulties).
+
+バジリスク・アロスに1回挑戦しよう（EX・EX＋を除く）=Challenge Basilisk Aros once (excluding EX and EX+).
+
+メテオ・イン・ドリームに1回挑戦しよう（全難易度共通）=Challenge Meteor in Dream once (all difficulties).
+
+奈落の聖女トミヱに1回挑戦しよう（EX・EX＋を除く）=Challenge Abyssal Saint Tomie once (excluding EX and EX+).
+
+剛雷獣・ライガホーンに1回挑戦しよう（EX・EX＋を除く）=Challenge Thunder Beast Raigahorn once (excluding EX and EX+).
+
+魔物植物・モベルベに1回挑戦しよう（EX・EX＋を除く）=Challenge Monster Plant Mobelve once (excluding EX and EX+).
+
+捲土重来・ジーノに1回挑戦しよう（EX・EX＋を除く）=Challenge Comeback Jino once (excluding EX and EX+).
+
+真夏のバーサークスライムに1回挑戦しよう（EX・EX＋を除く）=Challenge Midsummer Berserk Slime once (excluding EX and EX+).
+
+カオス・ジェネレーターに1回挑戦しよう（EX・EX＋を除く）=Challenge Chaos Generator once (excluding EX and EX+).
+
+記憶喰い・シロクジラに1回挑戦しよう（EX・EX＋を除く）=Challenge Memory-Eating White Whale once (excluding EX and EX+).
+
+ペテルギウスに1回挑戦しよう（EXを除く）=Challenge Petelgeuse once (excluding EX).
+
+ヴェノム・ヒュドラに1回挑戦しよう（EX・EX＋を除く）=Challenge Venom Hydra once (excluding EX and EX+).
+
+放たれし暴魔・アルゲースに1回挑戦しよう（EXを除く）=Challenge Unleashed Demon Algeas once (excluding EX).
+
+ハイパー・ダッシュジョーに1回挑戦しよう（EX・EX＋を除く）=Challenge Hyper Dash Joe once (excluding EX and EX+).
+
+カリドに1回挑戦しよう（EXを除く）=Challenge Khalid once (excluding EX).
+
+ゴーストキッド・ベロリーに1回挑戦しよう（EX・EX＋を除く）=Challenge Ghost Kid Bellory once (excluding EX and EX+).
+
+ミソラに1回挑戦しよう（EXを除く）=Challenge Misora once (excluding EX).
+
+呪縛の大蛇・メドゥシアナに1回挑戦しよう（EX・EX＋を除く）=Challenge Cursebound Serpent Medusiana once (excluding EX and EX+).
+
+バジリスク・アロスに1回挑戦しよう（EXを除く）=Challenge Basilisk Aros once (excluding EX).
+
+メテオ・イン・ドリームに1回挑戦しよう（EXを除く）=Challenge Meteor in Dream once (excluding EX).
+
+【前編】ボスに1回挑戦しよう（前後編のEXを除く）=Challenge the Part 1 boss once (excluding EX in both parts).
+
+【後編】ボスに1回挑戦しよう（前後編のEXを除く）=Challenge the Part 2 boss once (excluding EX in both parts).
+
+奈落の聖女トミヱに1回挑戦しよう（EXを除く）=Challenge Abyssal Saint Tomie once (excluding EX).
+
+剛雷獣・ライガホーンに1回挑戦しよう（EXを除く）=Challenge Thunder Beast Raigahorn once (excluding EX).
+
+魔物植物・モベルベに1回挑戦しよう（EXを除く）=Challenge Monster Plant Mobelve once (excluding EX).
+
+捲土重来・ジーノに1回挑戦しよう（EXを除く）=Challenge Comeback Jino once (excluding EX).
+
+真夏のバーサークスライムに1回挑戦しよう（EXを除く）=Challenge Midsummer Berserk Slime once (excluding EX).
+
+カオス・ジェネレーターに1回挑戦しよう（EXを除く）=Challenge Chaos Generator once (excluding EX).
+
+記憶喰い・シロクジラに1回挑戦しよう（EXを除く）=Challenge Memory-Eating White Whale once (excluding EX).
+
+ヴェノム・ヒュドラに1回挑戦しよう（EXを除く）=Challenge Venom Hydra once (excluding EX).
+
+ボスに1回挑戦しよう（前後編のEXを除く）=Challenge the boss once (excluding EX in both parts).
+
+ハイパー・ダッシュジョーに1回挑戦しよう（EXを除く）=Challenge Hyper Dash Joe once (excluding EX).
+
+ゴーストキッド・ベロリーに1回挑戦しよう（EXを除く）=Challenge Ghost Kid Bellory once (excluding EX).
+
+呪縛の大蛇・メドゥシアナに1回挑戦しよう（EXを除く）=Challenge Cursebound Serpent Medusiana once (excluding EX).
+
 // (global_master.db_20230330)
 ジズに1回挑戦しよう（NORMAL、HARD共通）=Battle Ziz 1 time (NORMAL/HARD)
 
@@ -940,7 +2740,7 @@
 
 山神様に1回挑戦しよう（全難易度共通）=Battle the Mountain God 1 time (Any Difficulty)
 
-アンチビーストに1回挑戦しよう（全難易度共通）=Battle the Antibeast 1 time (Any Difficulty)
+アンチビーストに1回挑戦しよう（全難易度共通）=Battle the Anti-Beast 1 time (Any Difficulty)
 
 ボスに1回挑戦しよう（前後編の全難易度共通）=Battle a boss 1 time (Part 1 or 2 / Any Difficulty)
 
@@ -955,6 +2755,98 @@
 
 討伐証交換の報酬ラインナップを4回リセットしよう=Reset the Victory Medal reward lineup 4 times
 
+忍びの頭領ハンゾウを5体倒そう (全難易度共通)=Defeat Hanzou, Shinobi Clan Leader 5 times (any difficulty)
+
+忍びの頭領ハンゾウを10体倒そう (全難易度共通)=Defeat Hanzou, Shinobi Clan Leader 10 times (any difficulty)
+
+忍びの頭領ハンゾウを15体倒そう (全難易度共通)=Defeat Hanzou, Shinobi Clan Leader 15 times (any difficulty)
+
+忍びの頭領ハンゾウを20体倒そう (全難易度共通)=Defeat Hanzou, Shinobi Clan Leader 20 times (any difficulty)
+
+忍びの頭領ハンゾウを25体倒そう (全難易度共通)=Defeat Hanzou, Shinobi Clan Leader 25 times (any difficulty)
+
+忍びの頭領ハンゾウを30体倒そう (全難易度共通)=Defeat Hanzou, Shinobi Clan Leader 30 times (any difficulty)
+
+忍びの頭領ハンゾウを1体倒そう (VERY HARD限定)=Defeat one Ninja Chief Hanzou (VERY HARD only).
+
+黒の王ジャバウォックを5体倒そう（全難易度共通）=Defeat Jabberwock, the Black King 5 times (any difficulty)
+
+黒の王ジャバウォックを10体倒そう（全難易度共通）=Defeat Jabberwock, the Black King 10 times (any difficulty)
+
+黒の王ジャバウォックを15体倒そう（全難易度共通）=Defeat Jabberwock, the Black King 15 times (any difficulty)
+
+黒の王ジャバウォックを20体倒そう（全難易度共通）=Defeat Jabberwock, the Black King 20 times (any difficulty)
+
+黒の王ジャバウォックを25体倒そう（全難易度共通）=Defeat Jabberwock, the Black King 25 times (any difficulty)
+
+黒の王ジャバウォックを30体倒そう（全難易度共通）=Defeat Jabberwock, the Black King 30 times (any difficulty)
+
+黒の王ジャバウォックを1体倒そう（NORMAL限定）=Defeat the Dark King Jabberwock once (NORMAL only).
+
+黒の王ジャバウォックを1体倒そう（VERY HARD限定）=Defeat the Dark King Jabberwock once (VERY HARD only).
+
+覚醒・浮気星を5体倒そう（全難易度共通）=Defeat Awakened Wandering Star 5 times (any difficulty)
+
+覚醒・浮気星を10体倒そう（全難易度共通）=Defeat Awakened Wandering Star 10 times (any difficulty)
+
+覚醒・浮気星を15体倒そう（全難易度共通）=Defeat Awakened Wandering Star 15 times (any difficulty)
+
+覚醒・浮気星を20体倒そう（全難易度共通）=Defeat Awakened Wandering Star 20 times (any difficulty)
+
+覚醒・浮気星を25体倒そう（全難易度共通）=Defeat Awakened Wandering Star 25 times (any difficulty)
+
+覚醒・浮気星を30体倒そう（全難易度共通）=Defeat Awakened Wandering Star 30 times (any difficulty)
+
+覚醒・浮気星を1体倒そう(NORMAL限定)=Defeat Awakened Wandering Star 1 time (NORMAL only)
+
+覚醒・浮気星を1体倒そう(VERY HARD限定)=Defeat Awakened Wandering Star 1 time (VERY HARD only)
+
+渚の暴君・鮫吉を5体倒そう (全難易度共通)=Defeat Shoreline Tyrant Samekichi 5 times (any difficulty)
+
+渚の暴君・鮫吉を10体倒そう (全難易度共通)=Defeat Shoreline Tyrant Samekichi 10 times (any difficulty)
+
+渚の暴君・鮫吉を15体倒そう (全難易度共通)=Defeat Shoreline Tyrant Samekichi 15 times (any difficulty)
+
+渚の暴君・鮫吉を20体倒そう (全難易度共通)=Defeat Shoreline Tyrant Samekichi 20 times (any difficulty)
+
+渚の暴君・鮫吉を25体倒そう (全難易度共通)=Defeat Shoreline Tyrant Samekichi 25 times (any difficulty)
+
+渚の暴君・鮫吉を30体倒そう (全難易度共通)=Defeat Shoreline Tyrant Samekichi 30 times (any difficulty)
+
+渚の暴君・鮫吉を1体倒そう (NORMAL限定)=Defeat Shoreline Tyrant Samekichi 1 time (NORMAL only)
+
+渚の暴君・鮫吉を1体倒そう (VERY HARD限定)=Defeat Shoreline Tyrant Samekichi 1 time (VERY HARD only)
+
+暴走のイノセントボウを5体倒そう (全難易度共通)=Defeat Rampaging Innocent Bow 5 times (any difficulty)
+
+暴走のイノセントボウを10体倒そう (全難易度共通)=Defeat Rampaging Innocent Bow 10 times (any difficulty)
+
+暴走のイノセントボウを15体倒そう (全難易度共通)=Defeat Rampaging Innocent Bow 15 times (any difficulty)
+
+暴走のイノセントボウを20体倒そう (全難易度共通)=Defeat Rampaging Innocent Bow 20 times (any difficulty)
+
+暴走のイノセントボウを25体倒そう (全難易度共通)=Defeat Rampaging Innocent Bow 25 times (any difficulty)
+
+暴走のイノセントボウを30体倒そう (全難易度共通)=Defeat Rampaging Innocent Bow 30 times (any difficulty)
+
+暴走のイノセントボウを1体倒そう (VERY HARD限定)=Defeat 1 Rampaging Innocent Bow (VERY HARD only).
+
+叫怖のゴーストファーザーを5体倒そう (全難易度共通)=Defeat Screaming Ghostfather 5 times (any difficulty)
+
+叫怖のゴーストファーザーを10体倒そう (全難易度共通)=Defeat Screaming Ghostfather 10 times (any difficulty)
+
+叫怖のゴーストファーザーを15体倒そう (全難易度共通)=Defeat Screaming Ghostfather 15 times (any difficulty)
+
+叫怖のゴーストファーザーを20体倒そう (全難易度共通)=Defeat Screaming Ghostfather 20 times (any difficulty)
+
+叫怖のゴーストファーザーを25体倒そう (全難易度共通)=Defeat Screaming Ghostfather 25 times (any difficulty)
+
+叫怖のゴーストファーザーを30体倒そう (全難易度共通)=Defeat Screaming Ghostfather 30 times (any difficulty)
+
+叫怖のゴーストファーザーを1体倒そう (NORMAL限定)=Defeat 1 Terrifying Ghost Father (NORMAL only).
+
+叫怖のゴーストファーザーを1体倒そう (VERY HARD限定)=Defeat 1 Terrifying Ghost Father (VERY HARD only).
+
 ドラゴンもどきを5体倒そう (全難易度共通)=Defeat Pseudo-Dragon 5 times (any difficulty)
 
 ドラゴンもどきを10体倒そう (全難易度共通)=Defeat Pseudo-Dragon 10 times (any difficulty)
@@ -968,6 +2860,22 @@
 ドラゴンもどきを30体倒そう (全難易度共通)=Defeat Pseudo-Dragon 30 times (any difficulty)
 
 ドラゴンもどきを1体倒そう (VERY HARD限定)=Defeat Pseudo-Dragon 1 time (VERY HARD only)
+
+アンチビースト de Mを5体倒そう (全難易度共通)=Defeat Anti-Beast de M 5 times (any difficulty)
+
+アンチビースト de Mを10体倒そう (全難易度共通)=Defeat Anti-Beast de M 10 times (any difficulty)
+
+アンチビースト de Mを15体倒そう (全難易度共通)=Defeat Anti-Beast de M 15 times (any difficulty)
+
+アンチビースト de Mを20体倒そう (全難易度共通)=Defeat Anti-Beast de M 20 times (any difficulty)
+
+アンチビースト de Mを25体倒そう (全難易度共通)=Defeat Anti-Beast de M 25 times (any difficulty)
+
+アンチビースト de Mを30体倒そう (全難易度共通)=Defeat Anti-Beast de M 30 times (any difficulty)
+
+アンチビースト de Mを1体倒そう (VERY HARD限定)=Defeat 1 Anti-Beast de M (VERY HARD only).
+
+アンチビースト de Mを1体倒そう (NORMAL限定)=Defeat Anti-Beast de M 1 time (NORMAL only)
 
 ペテルギウスを5体倒そう (全難易度共通)=Defeat Petelgeuse 5 times (any difficulty)
 
@@ -986,6 +2894,70 @@
 ペテルギウスを1体倒そう (VERY HARD限定)=Defeat Petelgeuse 1 time (VERY HARD only)
 
 討伐証交換の報酬ラインナップを5回リセットしよう=Reset the Victory Medal reward lineup 5 times
+
+ドミネイテッドスノーマンを5体倒そう (全難易度共通)=Defeat Dominated Snowman 5 times (any difficulty)
+
+ドミネイテッドスノーマンを10体倒そう (全難易度共通)=Defeat Dominated Snowman 10 times (any difficulty)
+
+ドミネイテッドスノーマンを15体倒そう (全難易度共通)=Defeat Dominated Snowman 15 times (any difficulty)
+
+ドミネイテッドスノーマンを20体倒そう (全難易度共通)=Defeat Dominated Snowman 20 times (any difficulty)
+
+ドミネイテッドスノーマンを25体倒そう (全難易度共通)=Defeat Dominated Snowman 25 times (any difficulty)
+
+ドミネイテッドスノーマンを30体倒そう (全難易度共通)=Defeat Dominated Snowman 30 times (any difficulty)
+
+ドミネイテッドスノーマンを1体倒そう (VERY HARD限定)=Defeat 1 Dominated Snowman (VERY HARD only).
+
+ドミネイテッドスノーマンを1体倒そう (NORMAL限定)=Defeat 1 Dominated Snowman (NORMAL only).
+
+グレートトゥンヌスを5体倒そう (全難易度共通)=Defeat Great Tunnus 5 times (any difficulty)
+
+グレートトゥンヌスを10体倒そう (全難易度共通)=Defeat Great Tunnus 10 times (any difficulty)
+
+グレートトゥンヌスを15体倒そう (全難易度共通)=Defeat Great Tunnus 15 times (any difficulty)
+
+グレートトゥンヌスを20体倒そう (全難易度共通)=Defeat Great Tunnus 20 times (any difficulty)
+
+グレートトゥンヌスを25体倒そう (全難易度共通)=Defeat Great Tunnus 25 times (any difficulty)
+
+グレートトゥンヌスを30体倒そう (全難易度共通)=Defeat Great Tunnus 30 times (any difficulty)
+
+グレートトゥンヌスを1体倒そう (NORMAL限定)=Defeat 1 Great Tunnus (NORMAL only).
+
+グレートトゥンヌスを1体倒そう (VERY HARD限定)=Defeat 1 Great Tunnus (VERY HARD only).
+
+ジェネラルホーンを5体倒そう（全難易度共通）=Defeat General Horn 5 times (any difficulty)
+
+ジェネラルホーンを10体倒そう（全難易度共通）=Defeat General Horn 10 times (any difficulty)
+
+ジェネラルホーンを15体倒そう（全難易度共通）=Defeat General Horn 15 times (any difficulty)
+
+ジェネラルホーンを20体倒そう（全難易度共通）=Defeat General Horn 20 times (any difficulty)
+
+ジェネラルホーンを25体倒そう（全難易度共通）=Defeat General Horn 25 times (any difficulty)
+
+ジェネラルホーンを30体倒そう（全難易度共通）=Defeat General Horn 30 times (any difficulty)
+
+ジェネラルホーンを1体倒そう(NORMAL限定)=Defeat General Horn 1 time (NORMAL only)
+
+ジェネラルホーンを1体倒そう(VERY HARD限定)=Defeat General Horn 1 time (VERY HARD only)
+
+黒風の精霊を5体倒そう（全難易度共通）=Defeat Black Wind Spirit 5 times (any difficulty)
+
+黒風の精霊を10体倒そう（全難易度共通）=Defeat Black Wind Spirit 10 times (any difficulty)
+
+黒風の精霊を15体倒そう（全難易度共通）=Defeat Black Wind Spirit 15 times (any difficulty)
+
+黒風の精霊を20体倒そう（全難易度共通）=Defeat Black Wind Spirit 20 times (any difficulty)
+
+黒風の精霊を25体倒そう（全難易度共通）=Defeat Black Wind Spirit 25 times (any difficulty)
+
+黒風の精霊を30体倒そう（全難易度共通）=Defeat Black Wind Spirit 30 times (any difficulty)
+
+黒風の精霊を1体倒そう(NORMAL限定)=Defeat 1 Black Wind Spirit (NORMAL only).
+
+黒風の精霊を1体倒そう(VERY HARD限定)=Defeat Black Wind Spirit 1 time (VERY HARD only)
 
 イベントクエスト1-1 （NORMAL）をクリアしよう=Clear Event Quest 1-1 (NORMAL)
 
@@ -1027,6 +2999,184 @@
 
 イベントクエスト1-5 （HARD）をクリアしよう=Clear Event Quest 1-5 (HARD)
 
+魔物の姫を5体倒そう（全難易度共通）=Defeat Demon Princess 5 times (any difficulty)
+
+魔物の姫を10体倒そう（全難易度共通）=Defeat Demon Princess 10 times (any difficulty)
+
+魔物の姫を15体倒そう（全難易度共通）=Defeat Demon Princess 15 times (any difficulty)
+
+魔物の姫を20体倒そう（全難易度共通）=Defeat Demon Princess 20 times (any difficulty)
+
+魔物の姫を25体倒そう（全難易度共通）=Defeat Demon Princess 25 times (any difficulty)
+
+魔物の姫を30体倒そう（全難易度共通）=Defeat Demon Princess 30 times (any difficulty)
+
+魔物の姫を1体倒そう（NORMAL限定）=Defeat Demon Princess 1 time (NORMAL only)
+
+魔物の姫を1体倒そう（VERY HARD限定）=Defeat Demon Princess 1 time (VERY HARD only)
+
+名もなき芸術を5体倒そう（全難易度共通）=Defeat Nameless Art 5 times (any difficulty)
+
+名もなき芸術を10体倒そう（全難易度共通）=Defeat Nameless Art 10 times (any difficulty)
+
+名もなき芸術を15体倒そう（全難易度共通）=Defeat Nameless Art 15 times (any difficulty)
+
+名もなき芸術を20体倒そう（全難易度共通）=Defeat Nameless Art 20 times (any difficulty)
+
+名もなき芸術を25体倒そう（全難易度共通）=Defeat Nameless Art 25 times (any difficulty)
+
+名もなき芸術を30体倒そう（全難易度共通）=Defeat Nameless Art 30 times (any difficulty)
+
+名もなき芸術を1体倒そう(VERY HARD限定)=Defeat Nameless Art 1 time (VERY HARD only)
+
+バースト・タイムラーベを5体倒そう (全難易度共通)=Defeat Burst Time Larbe 5 times (any difficulty)
+
+バースト・タイムラーベを10体倒そう (全難易度共通)=Defeat Burst Time Larbe 10 times (any difficulty)
+
+バースト・タイムラーベを15体倒そう (全難易度共通)=Defeat Burst Time Larbe 15 times (any difficulty)
+
+バースト・タイムラーベを20体倒そう (全難易度共通)=Defeat Burst Time Larbe 20 times (any difficulty)
+
+バースト・タイムラーベを25体倒そう (全難易度共通)=Defeat Burst Time Larbe 25 times (any difficulty)
+
+バースト・タイムラーベを30体倒そう (全難易度共通)=Defeat Burst Time Larbe 30 times (any difficulty)
+
+バースト・タイムラーベを1体倒そう (VERY HARD限定)=Defeat 1 Burst Time Rabe (VERY HARD only).
+
+究極玩具王 メガトイキングを5体倒そう（全難易度共通）=Defeat Ultimate Toy King Mega Toyking 5 times (any difficulty)
+
+究極玩具王 メガトイキングを10体倒そう（全難易度共通）=Defeat Ultimate Toy King Mega Toyking 10 times (any difficulty)
+
+究極玩具王 メガトイキングを15体倒そう（全難易度共通）=Defeat Ultimate Toy King Mega Toyking 15 times (any difficulty)
+
+究極玩具王 メガトイキングを20体倒そう（全難易度共通）=Defeat Ultimate Toy King Mega Toyking 20 times (any difficulty)
+
+究極玩具王 メガトイキングを25体倒そう（全難易度共通）=Defeat Ultimate Toy King Mega Toyking 25 times (any difficulty)
+
+究極玩具王 メガトイキングを30体倒そう（全難易度共通）=Defeat Ultimate Toy King Mega Toyking 30 times (any difficulty)
+
+究極玩具王 メガトイキングを1体倒そう（NORMAL限定）=Defeat 1 Ultimate Toy King Mega Toy King (NORMAL only).
+
+究極玩具王 メガトイキングを1体倒そう（VERY HARD限定）=Defeat 1 Ultimate Toy King Mega Toy King (VERY HARD only).
+
+宿題を5回終わらせよう（全難易度共通）=Complete the homework 5 times (all difficulties).
+
+宿題を10回終わらせよう（全難易度共通）=Complete the homework 10 times (all difficulties).
+
+宿題を15回終わらせよう（全難易度共通）=Complete the homework 15 times (all difficulties).
+
+宿題を20回終わらせよう（全難易度共通）=Complete the homework 20 times (all difficulties).
+
+宿題を25回終わらせよう（全難易度共通）=Complete the homework 25 times (all difficulties).
+
+宿題を30回終わらせよう（全難易度共通）=Complete the homework 30 times (all difficulties).
+
+すごく苦手な宿題を1回終わらせよう=Finish one homework assignment you find very difficult.
+
+クイーンウタクラゲを5体倒そう（全難易度共通）=Defeat Queen Utakurage 5 times (any difficulty)
+
+クイーンウタクラゲを10体倒そう（全難易度共通）=Defeat Queen Utakurage 10 times (any difficulty)
+
+クイーンウタクラゲを15体倒そう（全難易度共通）=Defeat Queen Utakurage 15 times (any difficulty)
+
+クイーンウタクラゲを20体倒そう（全難易度共通）=Defeat Queen Utakurage 20 times (any difficulty)
+
+クイーンウタクラゲを25体倒そう（全難易度共通）=Defeat Queen Utakurage 25 times (any difficulty)
+
+クイーンウタクラゲを30体倒そう（全難易度共通）=Defeat Queen Utakurage 30 times (any difficulty)
+
+クイーンウタクラゲを1体倒そう（NORMAL限定）=Defeat 1 Queen Utakurage (NORMAL only).
+
+クイーンウタクラゲを1体倒そう（VERY HARD限定）=Defeat 1 Queen Utakurage (VERY HARD only).
+
+ドクターギグルを5体倒そう (全難易度共通)=Defeat Doctor Giggle 5 times (any difficulty)
+
+ドクターギグルを10体倒そう (全難易度共通)=Defeat Doctor Giggle 10 times (any difficulty)
+
+ドクターギグルを15体倒そう (全難易度共通)=Defeat Doctor Giggle 15 times (any difficulty)
+
+ドクターギグルを20体倒そう (全難易度共通)=Defeat Doctor Giggle 20 times (any difficulty)
+
+ドクターギグルを25体倒そう (全難易度共通)=Defeat Doctor Giggle 25 times (any difficulty)
+
+ドクターギグルを30体倒そう (全難易度共通)=Defeat Doctor Giggle 30 times (any difficulty)
+
+ドクターギグルを1体倒そう (VERY HARD限定)=Defeat 1 Doctor Giggle (VERY HARD only).
+
+哀暴のわたあめちゃんを5体倒そう（全難易度共通）=Defeat Sorrowful Cotton Candy-chan 5 times (any difficulty)
+
+哀暴のわたあめちゃんを10体倒そう（全難易度共通）=Defeat Sorrowful Cotton Candy-chan 10 times (any difficulty)
+
+哀暴のわたあめちゃんを15体倒そう（全難易度共通）=Defeat Sorrowful Cotton Candy-chan 15 times (any difficulty)
+
+哀暴のわたあめちゃんを20体倒そう（全難易度共通）=Defeat Sorrowful Cotton Candy-chan 20 times (any difficulty)
+
+哀暴のわたあめちゃんを25体倒そう（全難易度共通）=Defeat Sorrowful Cotton Candy-chan 25 times (any difficulty)
+
+哀暴のわたあめちゃんを30体倒そう（全難易度共通）=Defeat Sorrowful Cotton Candy-chan 30 times (any difficulty)
+
+哀暴のわたあめちゃんを1体倒そう（NORMAL限定）=Defeat 1 Raging Cotton Candy-chan (NORMAL only).
+
+哀暴のわたあめちゃんを1体倒そう（VERY HARD限定）=Defeat 1 Raging Cotton Candy-chan (VERY HARD only).
+
+アンチビースト・トリニティを5体倒そう (全難易度共通)=Defeat Anti-Beast Trinity 5 times (any difficulty)
+
+アンチビースト・トリニティを10体倒そう (全難易度共通)=Defeat Anti-Beast Trinity 10 times (any difficulty)
+
+アンチビースト・トリニティを15体倒そう (全難易度共通)=Defeat Anti-Beast Trinity 15 times (any difficulty)
+
+アンチビースト・トリニティを20体倒そう (全難易度共通)=Defeat Anti-Beast Trinity 20 times (any difficulty)
+
+アンチビースト・トリニティを25体倒そう (全難易度共通)=Defeat Anti-Beast Trinity 25 times (any difficulty)
+
+アンチビースト・トリニティを30体倒そう (全難易度共通)=Defeat Anti-Beast Trinity 30 times (any difficulty)
+
+アンチビースト・トリニティを1体倒そう (VERY HARD限定)=Defeat 1 Anti-Beast Trinity (VERY HARD only).
+
+アンチビースト de M を5体倒そう (全難易度共通)=Defeat 5 Anti-Beast de M (all difficulties).
+
+ひとりぼっちの聖夜の妖精を5体倒そう（全難易度共通）=Defeat Lonely Christmas Eve Fairy 5 times (any difficulty)
+
+ひとりぼっちの聖夜の妖精を10体倒そう（全難易度共通）=Defeat Lonely Christmas Eve Fairy 10 times (any difficulty)
+
+ひとりぼっちの聖夜の妖精を15体倒そう（全難易度共通）=Defeat Lonely Christmas Eve Fairy 15 times (any difficulty)
+
+ひとりぼっちの聖夜の妖精を20体倒そう（全難易度共通）=Defeat Lonely Christmas Eve Fairy 20 times (any difficulty)
+
+ひとりぼっちの聖夜の妖精を25体倒そう（全難易度共通）=Defeat Lonely Christmas Eve Fairy 25 times (any difficulty)
+
+ひとりぼっちの聖夜の妖精を30体倒そう（全難易度共通）=Defeat Lonely Christmas Eve Fairy 30 times (any difficulty)
+
+ひとりぼっちの聖夜の妖精を1体倒そう（NORMAL限定）=Defeat 1 Lonely Christmas Eve Fairy (NORMAL only).
+
+ひとりぼっちの聖夜の妖精を1体倒そう（VERY HARD限定）=Defeat 1 Lonely Christmas Eve Fairy (VERY HARD only).
+
+邪牛神モーモンを5体倒そう (全難易度共通)=Defeat Evil Bull God Moomon 5 times (any difficulty)
+
+邪牛神モーモンを10体倒そう (全難易度共通)=Defeat Evil Bull God Moomon 10 times (any difficulty)
+
+邪牛神モーモンを15体倒そう (全難易度共通)=Defeat Evil Bull God Moomon 15 times (any difficulty)
+
+邪牛神モーモンを20体倒そう (全難易度共通)=Defeat Evil Bull God Moomon 20 times (any difficulty)
+
+邪牛神モーモンを25体倒そう (全難易度共通)=Defeat Evil Bull God Moomon 25 times (any difficulty)
+
+邪牛神モーモンを30体倒そう (全難易度共通)=Defeat Evil Bull God Moomon 30 times (any difficulty)
+
+邪牛神モーモンを1体倒そう (NORMAL限定)=Defeat 1 Evil Bull God Moomon (NORMAL only).
+
+邪牛神モーモンを1体倒そう (VERY HARD限定)=Defeat 1 Evil Bull God Moomon (VERY HARD only).
+
+討伐証交換前半の報酬ラインナップを1回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup once.
+
+討伐証交換前半の報酬ラインナップを2回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup twice.
+
+討伐証交換前半の報酬ラインナップを3回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup 3 times.
+
+討伐証交換前半の報酬ラインナップを4回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup 4 times.
+
+討伐証交換前半の報酬ラインナップを5回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup 5 times.
+
 グレーターゴーレムを5体倒そう（全難易度共通）=Defeat Greater Golem 5 times (any difficulty)
 
 グレーターゴーレムを10体倒そう（全難易度共通）=Defeat Greater Golem 10 times (any difficulty)
@@ -1040,6 +3190,422 @@
 グレーターゴーレムを30体倒そう（全難易度共通）=Defeat Greater Golem 30 times (any difficulty)
 
 グレーターゴーレムを1体倒そう(VERY HARD限定)=Defeat Greater Golem 1 time (VERY HARD only)
+
+討伐証交換後半の報酬ラインナップを1回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup once.
+
+討伐証交換後半の報酬ラインナップを2回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup twice.
+
+討伐証交換後半の報酬ラインナップを3回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup 3 times.
+
+討伐証交換後半の報酬ラインナップを4回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup 4 times.
+
+討伐証交換後半の報酬ラインナップを5回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup 5 times.
+
+オーバーロードフォースを5体倒そう（全難易度共通）=Defeat Overlord Force 5 times (any difficulty)
+
+オーバーロードフォースを10体倒そう（全難易度共通）=Defeat Overlord Force 10 times (any difficulty)
+
+オーバーロードフォースを15体倒そう（全難易度共通）=Defeat Overlord Force 15 times (any difficulty)
+
+オーバーロードフォースを20体倒そう（全難易度共通）=Defeat Overlord Force 20 times (any difficulty)
+
+オーバーロードフォースを25体倒そう（全難易度共通）=Defeat Overlord Force 25 times (any difficulty)
+
+オーバーロードフォースを30体倒そう（全難易度共通）=Defeat Overlord Force 30 times (any difficulty)
+
+オーバーロードフォースを1体倒そう(NORMAL限定)=Defeat Overlord Force 1 time (NORMAL only)
+
+オーバーロードフォースを1体倒そう(VERY HARD限定)=Defeat Overlord Force 1 time (VERY HARD only)
+
+讐鼠・怒髪天のチュウジを5体倒そう (全難易度共通)=Defeat Vengeful Rat, Furious Chuuji 5 times (any difficulty)
+
+讐鼠・怒髪天のチュウジを10体倒そう (全難易度共通)=Defeat Vengeful Rat, Furious Chuuji 10 times (any difficulty)
+
+讐鼠・怒髪天のチュウジを15体倒そう (全難易度共通)=Defeat Vengeful Rat, Furious Chuuji 15 times (any difficulty)
+
+讐鼠・怒髪天のチュウジを20体倒そう (全難易度共通)=Defeat Vengeful Rat, Furious Chuuji 20 times (any difficulty)
+
+讐鼠・怒髪天のチュウジを25体倒そう (全難易度共通)=Defeat Vengeful Rat, Furious Chuuji 25 times (any difficulty)
+
+讐鼠・怒髪天のチュウジを30体倒そう (全難易度共通)=Defeat Vengeful Rat, Furious Chuuji 30 times (any difficulty)
+
+讐鼠・怒髪天のチュウジを1体倒そう (VERY HARD限定)=Defeat 1 Chuuji the Furious (VERY HARD only).
+
+讐鼠・怒髪天のチュウジを1体倒そう (NORMAL限定)=Defeat 1 Chuuji the Furious (NORMAL only).
+
+大慾暴君・カジノ王を5体倒そう (全難易度共通)=Defeat Greedy Tyrant, Casino King 5 times (any difficulty)
+
+大慾暴君・カジノ王を10体倒そう (全難易度共通)=Defeat Greedy Tyrant, Casino King 10 times (any difficulty)
+
+大慾暴君・カジノ王を15体倒そう (全難易度共通)=Defeat Greedy Tyrant, Casino King 15 times (any difficulty)
+
+大慾暴君・カジノ王を20体倒そう (全難易度共通)=Defeat Greedy Tyrant, Casino King 20 times (any difficulty)
+
+大慾暴君・カジノ王を25体倒そう (全難易度共通)=Defeat Greedy Tyrant, Casino King 25 times (any difficulty)
+
+大慾暴君・カジノ王を30体倒そう (全難易度共通)=Defeat Greedy Tyrant, Casino King 30 times (any difficulty)
+
+大慾暴君・カジノ王を1体倒そう (VERY HARD限定)=Defeat 1 Casino King, the Great Greed Tyrant (VERY HARD only).
+
+解放されし財宝の守護者を5体倒そう (全難易度共通)=Defeat Guardian of the Liberated Treasure 5 times (any difficulty)
+
+解放されし財宝の守護者を10体倒そう (全難易度共通)=Defeat Guardian of the Liberated Treasure 10 times (any difficulty)
+
+解放されし財宝の守護者を15体倒そう (全難易度共通)=Defeat Guardian of the Liberated Treasure 15 times (any difficulty)
+
+解放されし財宝の守護者を20体倒そう (全難易度共通)=Defeat Guardian of the Liberated Treasure 20 times (any difficulty)
+
+解放されし財宝の守護者を25体倒そう (全難易度共通)=Defeat Guardian of the Liberated Treasure 25 times (any difficulty)
+
+解放されし財宝の守護者を30体倒そう (全難易度共通)=Defeat Guardian of the Liberated Treasure 30 times (any difficulty)
+
+解放されし財宝の守護者を1体倒そう (VERY HARD限定)=Defeat 1 Released Treasure Guardian (VERY HARD only).
+
+アストライアタケモドキを5体倒そう（全難易度共通）=Defeat Astraea Impostor 5 times (any difficulty)
+
+アストライアタケモドキを10体倒そう（全難易度共通）=Defeat Astraea Impostor 10 times (any difficulty)
+
+アストライアタケモドキを15体倒そう（全難易度共通）=Defeat Astraea Impostor 15 times (any difficulty)
+
+アストライアタケモドキを20体倒そう（全難易度共通）=Defeat Astraea Impostor 20 times (any difficulty)
+
+アストライアタケモドキを25体倒そう（全難易度共通）=Defeat Astraea Impostor 25 times (any difficulty)
+
+アストライアタケモドキを30体倒そう（全難易度共通）=Defeat Astraea Impostor 30 times (any difficulty)
+
+アストライアタケモドキを1体倒そう（NORMAL限定）=Defeat 1 Astraia Mimic Mushroom (NORMAL only).
+
+アストライアタケモドキを1体倒そう（HARD限定）=Defeat 1 Astraia Mimic Mushroom (HARD only).
+
+アストライアタケモドキを1体倒そう（VERY HARD限定）=Defeat 1 Astraia Mimic Mushroom (VERY HARD only).
+
+海将タツノココマンダーを5体倒そう（全難易度共通）=Defeat Sea General Tatsunoko Commander 5 times (any difficulty)
+
+海将タツノココマンダーを10体倒そう（全難易度共通）=Defeat Sea General Tatsunoko Commander 10 times (any difficulty)
+
+海将タツノココマンダーを15体倒そう（全難易度共通）=Defeat Sea General Tatsunoko Commander 15 times (any difficulty)
+
+海将タツノココマンダーを20体倒そう（全難易度共通）=Defeat Sea General Tatsunoko Commander 20 times (any difficulty)
+
+海将タツノココマンダーを25体倒そう（全難易度共通）=Defeat Sea General Tatsunoko Commander 25 times (any difficulty)
+
+海将タツノココマンダーを30体倒そう（全難易度共通）=Defeat Sea General Tatsunoko Commander 30 times (any difficulty)
+
+海将タツノココマンダーを1体倒そう（NORMAL限定）=Defeat 1 Sea Commander Tatsunoko Commander (NORMAL only).
+
+海将タツノココマンダーを1体倒そう（HARD限定）=Defeat 1 Sea Commander Tatsunoko Commander (HARD only).
+
+海将タツノココマンダーを1体倒そう（VERY HARD限定）=Defeat 1 Sea Commander Tatsunoko Commander (VERY HARD only).
+
+ムーンレイゲートを5体倒そう（全難易度共通）=Defeat Moonray Gate 5 times (any difficulty)
+
+ムーンレイゲートを10体倒そう（全難易度共通）=Defeat Moonray Gate 10 times (any difficulty)
+
+ムーンレイゲートを15体倒そう（全難易度共通）=Defeat Moonray Gate 15 times (any difficulty)
+
+ムーンレイゲートを20体倒そう（全難易度共通）=Defeat Moonray Gate 20 times (any difficulty)
+
+ムーンレイゲートを25体倒そう（全難易度共通）=Defeat Moonray Gate 25 times (any difficulty)
+
+ムーンレイゲートを30体倒そう（全難易度共通）=Defeat Moonray Gate 30 times (any difficulty)
+
+ムーンレイゲートを1体倒そう（NORMAL限定）=Defeat 1 Moon Ray Gate (NORMAL only).
+
+ムーンレイゲートを1体倒そう（HARD限定）=Defeat 1 Moon Ray Gate (HARD only).
+
+ムーンレイゲートを1体倒そう（VERY HARD限定）=Defeat 1 Moon Ray Gate (VERY HARD only).
+
+哀執のバロメッツを5体倒そう (全難易度共通)=Defeat Sorrowful Barometsu 5 times (any difficulty)
+
+哀執のバロメッツを10体倒そう (全難易度共通)=Defeat Sorrowful Barometsu 10 times (any difficulty)
+
+哀執のバロメッツを15体倒そう (全難易度共通)=Defeat Sorrowful Barometsu 15 times (any difficulty)
+
+哀執のバロメッツを20体倒そう (全難易度共通)=Defeat Sorrowful Barometsu 20 times (any difficulty)
+
+哀執のバロメッツを25体倒そう (全難易度共通)=Defeat Sorrowful Barometsu 25 times (any difficulty)
+
+哀執のバロメッツを30体倒そう (全難易度共通)=Defeat Sorrowful Barometsu 30 times (any difficulty)
+
+哀執のバロメッツを1体倒そう（HARD限定）=Defeat 1 Grieving Barometz (HARD only).
+
+哀執のバロメッツを1体倒そう (VERY HARD限定)=Defeat 1 Sorrowful Barometz (VERY HARD only).
+
+狂乱の配信者・カガミを5体倒そう（全難易度共通）=Defeat Frenzied Streamer Kagami 5 times (any difficulty)
+
+狂乱の配信者・カガミを10体倒そう（全難易度共通）=Defeat Frenzied Streamer Kagami 10 times (any difficulty)
+
+狂乱の配信者・カガミを15体倒そう（全難易度共通）=Defeat Frenzied Streamer Kagami 15 times (any difficulty)
+
+狂乱の配信者・カガミを20体倒そう（全難易度共通）=Defeat Frenzied Streamer Kagami 20 times (any difficulty)
+
+狂乱の配信者・カガミを25体倒そう（全難易度共通）=Defeat Frenzied Streamer Kagami 25 times (any difficulty)
+
+狂乱の配信者・カガミを30体倒そう（全難易度共通）=Defeat Frenzied Streamer Kagami 30 times (any difficulty)
+
+狂乱の配信者・カガミを1体倒そう（NORMAL限定）=Defeat 1 Kagami, the Frenzied Streamer (NORMAL only).
+
+狂乱の配信者・カガミを1体倒そう（VERY HARD限定）=Defeat 1 Kagami, the Frenzied Streamer (VERY HARD only).
+
+オブシダンゴーレムを5体倒そう (全難易度共通)=Defeat Obsidian Golem 5 times (any difficulty)
+
+オブシダンゴーレムを10体倒そう (全難易度共通)=Defeat Obsidian Golem 10 times (any difficulty)
+
+オブシダンゴーレムを15体倒そう (全難易度共通)=Defeat Obsidian Golem 15 times (any difficulty)
+
+オブシダンゴーレムを20体倒そう (全難易度共通)=Defeat Obsidian Golem 20 times (any difficulty)
+
+オブシダンゴーレムを25体倒そう (全難易度共通)=Defeat Obsidian Golem 25 times (any difficulty)
+
+オブシダンゴーレムを30体倒そう (全難易度共通)=Defeat Obsidian Golem 30 times (any difficulty)
+
+オブシダンゴーレムを1体倒そう (VERY HARD限定)=Defeat 1 Obsidian Golem (VERY HARD only).
+
+アンハッピートレントを5体倒そう (全難易度共通)=Defeat Unhappy Treant 5 times (any difficulty)
+
+アンハッピートレントを10体倒そう (全難易度共通)=Defeat Unhappy Treant 10 times (any difficulty)
+
+アンハッピートレントを15体倒そう (全難易度共通)=Defeat Unhappy Treant 15 times (any difficulty)
+
+アンハッピートレントを20体倒そう (全難易度共通)=Defeat Unhappy Treant 20 times (any difficulty)
+
+アンハッピートレントを25体倒そう (全難易度共通)=Defeat Unhappy Treant 25 times (any difficulty)
+
+アンハッピートレントを30体倒そう (全難易度共通)=Defeat Unhappy Treant 30 times (any difficulty)
+
+アンハッピートレントを1体倒そう（NORMAL限定）=Defeat 1 Unhappy Treant (NORMAL only).
+
+アンハッピートレントを1体倒そう (VERY HARD限定)=Defeat 1 Unhappy Treant (VERY HARD only).
+
+穢れし湯ノ神・陽卵を5体倒そう（全難易度共通）=Defeat Defiled Hot Spring Deity Yoran 5 times (any difficulty)
+
+穢れし湯ノ神・陽卵を10体倒そう（全難易度共通）=Defeat Defiled Hot Spring Deity Yoran 10 times (any difficulty)
+
+穢れし湯ノ神・陽卵を15体倒そう（全難易度共通）=Defeat Defiled Hot Spring Deity Yoran 15 times (any difficulty)
+
+穢れし湯ノ神・陽卵を20体倒そう（全難易度共通）=Defeat Defiled Hot Spring Deity Yoran 20 times (any difficulty)
+
+穢れし湯ノ神・陽卵を25体倒そう（全難易度共通）=Defeat Defiled Hot Spring Deity Yoran 25 times (any difficulty)
+
+穢れし湯ノ神・陽卵を30体倒そう（全難易度共通）=Defeat Defiled Hot Spring Deity Yoran 30 times (any difficulty)
+
+穢れし湯ノ神・陽卵を1体倒そう（NORMAL限定）=Defeat 1 Defiled Hot Spring Deity Yoran (NORMAL only).
+
+穢れし湯ノ神・陽卵を1体倒そう（VERY HARD限定）=Defeat 1 Defiled Hot Spring Deity Yoran (VERY HARD only).
+
+邪牛神モーモンを1体倒そう （NORMAL限定)=Defeat 1 Evil Bull God Moomon (NORMAL only).
+
+討伐証交換前編の報酬ラインナップを1回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup once.
+
+討伐証交換前編の報酬ラインナップを2回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup twice.
+
+討伐証交換前編の報酬ラインナップを3回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup 3 times.
+
+討伐証交換前編の報酬ラインナップを4回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup 4 times.
+
+討伐証交換前編の報酬ラインナップを5回リセットしよう=Reset the first-half Boss Ticket Exchange reward lineup 5 times.
+
+楽園の守護者を5体倒そう（全難易度共通）=Defeat Paradise Guardian 5 times (any difficulty)
+
+楽園の守護者を10体倒そう（全難易度共通）=Defeat Paradise Guardian 10 times (any difficulty)
+
+楽園の守護者を15体倒そう（全難易度共通）=Defeat Paradise Guardian 15 times (any difficulty)
+
+楽園の守護者を20体倒そう（全難易度共通）=Defeat Paradise Guardian 20 times (any difficulty)
+
+楽園の守護者を25体倒そう（全難易度共通）=Defeat Paradise Guardian 25 times (any difficulty)
+
+楽園の守護者を30体倒そう（全難易度共通）=Defeat Paradise Guardian 30 times (any difficulty)
+
+楽園の守護者を1体倒そう（NORMAL限定）=Defeat 1 Guardian of Paradise (NORMAL only).
+
+楽園の守護者を1体倒そう（VERY HARD限定）=Defeat 1 Guardian of Paradise (VERY HARD only).
+
+討伐証交換後編の報酬ラインナップを1回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup once.
+
+討伐証交換後編の報酬ラインナップを2回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup twice.
+
+討伐証交換後編の報酬ラインナップを3回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup 3 times.
+
+討伐証交換後編の報酬ラインナップを4回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup 4 times.
+
+討伐証交換後編の報酬ラインナップを5回リセットしよう=Reset the second-half Boss Ticket Exchange reward lineup 5 times.
+
+久遠の園を象る者を5体倒そう（全難易度共通）=Defeat One Who Embodies the Eternal Garden 5 times (any difficulty)
+
+久遠の園を象る者を10体倒そう（全難易度共通）=Defeat One Who Embodies the Eternal Garden 10 times (any difficulty)
+
+久遠の園を象る者を15体倒そう（全難易度共通）=Defeat One Who Embodies the Eternal Garden 15 times (any difficulty)
+
+久遠の園を象る者を20体倒そう（全難易度共通）=Defeat One Who Embodies the Eternal Garden 20 times (any difficulty)
+
+久遠の園を象る者を25体倒そう（全難易度共通）=Defeat One Who Embodies the Eternal Garden 25 times (any difficulty)
+
+久遠の園を象る者を30体倒そう（全難易度共通）=Defeat One Who Embodies the Eternal Garden 30 times (any difficulty)
+
+久遠の園を象る者を1体倒そう（VERY HARD限定）=Defeat 1 One Who Shapes the Eternal Garden (VERY HARD only).
+
+願福寄災の招き猫を5体倒そう（全難易度共通）=Defeat Calamity-Bringing Lucky Cat 5 times (any difficulty)
+
+願福寄災の招き猫を10体倒そう（全難易度共通）=Defeat Calamity-Bringing Lucky Cat 10 times (any difficulty)
+
+願福寄災の招き猫を15体倒そう（全難易度共通）=Defeat Calamity-Bringing Lucky Cat 15 times (any difficulty)
+
+願福寄災の招き猫を20体倒そう（全難易度共通）=Defeat Calamity-Bringing Lucky Cat 20 times (any difficulty)
+
+願福寄災の招き猫を25体倒そう（全難易度共通）=Defeat Calamity-Bringing Lucky Cat 25 times (any difficulty)
+
+願福寄災の招き猫を30体倒そう（全難易度共通）=Defeat Calamity-Bringing Lucky Cat 30 times (any difficulty)
+
+願福寄災の招き猫を1体倒そう（VERY HARD限定）=Defeat 1 Lucky Cat of Fortune and Calamity (VERY HARD only).
+
+ダイオウショウジョウを5体倒そう（全難易度共通）=Defeat Great King Shojo 5 times (any difficulty)
+
+ダイオウショウジョウを10体倒そう（全難易度共通）=Defeat Great King Shojo 10 times (any difficulty)
+
+ダイオウショウジョウを15体倒そう（全難易度共通）=Defeat Great King Shojo 15 times (any difficulty)
+
+ダイオウショウジョウを20体倒そう（全難易度共通）=Defeat Great King Shojo 20 times (any difficulty)
+
+ダイオウショウジョウを25体倒そう（全難易度共通）=Defeat Great King Shojo 25 times (any difficulty)
+
+ダイオウショウジョウを30体倒そう（全難易度共通）=Defeat Great King Shojo 30 times (any difficulty)
+
+ダイオウショウジョウを1体倒そう（VERY HARD限定）=Defeat 1 Daiōshōjō (VERY HARD only).
+
+叡智の錬金術師・モーヴを5体倒そう（全難易度共通）=Defeat Sage Alchemist Mauve 5 times (any difficulty)
+
+叡智の錬金術師・モーヴを10体倒そう（全難易度共通）=Defeat Sage Alchemist Mauve 10 times (any difficulty)
+
+叡智の錬金術師・モーヴを15体倒そう（全難易度共通）=Defeat Sage Alchemist Mauve 15 times (any difficulty)
+
+叡智の錬金術師・モーヴを20体倒そう（全難易度共通）=Defeat Sage Alchemist Mauve 20 times (any difficulty)
+
+叡智の錬金術師・モーヴを25体倒そう（全難易度共通）=Defeat Sage Alchemist Mauve 25 times (any difficulty)
+
+叡智の錬金術師・モーヴを30体倒そう（全難易度共通）=Defeat Sage Alchemist Mauve 30 times (any difficulty)
+
+叡智の錬金術師・モーヴを1体倒そう（NORMAL限定）=Defeat 1 Wise Alchemist Mauve (NORMAL only).
+
+叡智の錬金術師・モーヴを1体倒そう（VERY HARD限定）=Defeat 1 Wise Alchemist Mauve (VERY HARD only).
+
+変貌せし従者・ブラドを5体倒そう（全難易度共通）=Defeat Transformed Servant Vlado 5 times (any difficulty)
+
+変貌せし従者・ブラドを10体倒そう（全難易度共通）=Defeat Transformed Servant Vlado 10 times (any difficulty)
+
+変貌せし従者・ブラドを15体倒そう（全難易度共通）=Defeat Transformed Servant Vlado 15 times (any difficulty)
+
+変貌せし従者・ブラドを20体倒そう（全難易度共通）=Defeat Transformed Servant Vlado 20 times (any difficulty)
+
+変貌せし従者・ブラドを25体倒そう（全難易度共通）=Defeat Transformed Servant Vlado 25 times (any difficulty)
+
+変貌せし従者・ブラドを30体倒そう（全難易度共通）=Defeat Transformed Servant Vlado 30 times (any difficulty)
+
+変貌せし従者・ブラドを1体倒そう（VERY HARD限定）=Defeat 1 Transformed Attendant Blado (VERY HARD only).
+
+復活の白き島クジラを5体倒そう（全難易度共通）=Defeat Revived White Island Whale 5 times (any difficulty)
+
+復活の白き島クジラを10体倒そう（全難易度共通）=Defeat Revived White Island Whale 10 times (any difficulty)
+
+復活の白き島クジラを15体倒そう（全難易度共通）=Defeat Revived White Island Whale 15 times (any difficulty)
+
+復活の白き島クジラを20体倒そう（全難易度共通）=Defeat Revived White Island Whale 20 times (any difficulty)
+
+復活の白き島クジラを25体倒そう（全難易度共通）=Defeat Revived White Island Whale 25 times (any difficulty)
+
+復活の白き島クジラを30体倒そう（全難易度共通）=Defeat Revived White Island Whale 30 times (any difficulty)
+
+復活の白き島クジラを1体倒そう（NORMAL限定）=Defeat 1 Revived White Island Whale (NORMAL only).
+
+復活の白き島クジラを1体倒そう（VERY HARD限定）=Defeat 1 Revived White Island Whale (VERY HARD only).
+
+グラッジレイスを5体倒そう（全難易度共通）=Defeat Grudge Wraith 5 times (any difficulty)
+
+グラッジレイスを10体倒そう（全難易度共通）=Defeat Grudge Wraith 10 times (any difficulty)
+
+グラッジレイスを15体倒そう（全難易度共通）=Defeat Grudge Wraith 15 times (any difficulty)
+
+グラッジレイスを20体倒そう（全難易度共通）=Defeat Grudge Wraith 20 times (any difficulty)
+
+グラッジレイスを25体倒そう（全難易度共通）=Defeat Grudge Wraith 25 times (any difficulty)
+
+グラッジレイスを30体倒そう（全難易度共通）=Defeat Grudge Wraith 30 times (any difficulty)
+
+グラッジレイスを1体倒そう（NORMAL限定）=Defeat 1 Grudge Wraith (NORMAL only).
+
+グラッジレイスを1体倒そう（VERY HARD限定）=Defeat 1 Grudge Wraith (VERY HARD only).
+
+放たれし暴魔・アルゲースを5体倒そう（全難易度共通）=Defeat Unleashed Rampaging Demon Algeus 5 times (any difficulty)
+
+放たれし暴魔・アルゲースを10体倒そう（全難易度共通）=Defeat Unleashed Rampaging Demon Algeus 10 times (any difficulty)
+
+放たれし暴魔・アルゲースを15体倒そう（全難易度共通）=Defeat Unleashed Rampaging Demon Algeus 15 times (any difficulty)
+
+放たれし暴魔・アルゲースを20体倒そう（全難易度共通）=Defeat Unleashed Rampaging Demon Algeus 20 times (any difficulty)
+
+放たれし暴魔・アルゲースを25体倒そう（全難易度共通）=Defeat Unleashed Rampaging Demon Algeus 25 times (any difficulty)
+
+放たれし暴魔・アルゲースを30体倒そう（全難易度共通）=Defeat Unleashed Rampaging Demon Algeus 30 times (any difficulty)
+
+放たれし暴魔・アルゲースを1体倒そう（VERY HARD限定）=Defeat 1 Released Rampaging Demon Algees (VERY HARD only).
+
+カリドを5体倒そう（全難易度共通）=Defeat Karid 5 times (any difficulty)
+
+カリドを10体倒そう（全難易度共通）=Defeat Karid 10 times (any difficulty)
+
+カリドを15体倒そう（全難易度共通）=Defeat Karid 15 times (any difficulty)
+
+カリドを20体倒そう（全難易度共通）=Defeat Karid 20 times (any difficulty)
+
+カリドを25体倒そう（全難易度共通）=Defeat Karid 25 times (any difficulty)
+
+カリドを30体倒そう（全難易度共通）=Defeat Karid 30 times (any difficulty)
+
+カリドを1体倒そう（VERY HARD限定）=Defeat 1 Karido (VERY HARD only).
+
+ミソラを5体倒そう（全難易度共通）=Defeat 5 Misora (all difficulties).
+
+ミソラを10体倒そう（全難易度共通）=Defeat 10 Misora (all difficulties).
+
+ミソラを15体倒そう（全難易度共通）=Defeat 15 Misora (all difficulties).
+
+ミソラを20体倒そう（全難易度共通）=Defeat 20 Misora (all difficulties).
+
+ミソラを25体倒そう（全難易度共通）=Defeat 25 Misora (all difficulties).
+
+ミソラを30体倒そう（全難易度共通）=Defeat 30 Misora (all difficulties).
+
+ミソラを1体倒そう（VERY HARD限定）=Defeat 1 Misora (VERY HARD only).
+
+バジリスク・アロスを5体倒そう（EX・EX＋を除く）=Defeat Basilisk Aros 5 times (excluding EX and EX+)
+
+バジリスク・アロスを10体倒そう（EX・EX＋を除く）=Defeat Basilisk Aros 10 times (excluding EX and EX+)
+
+バジリスク・アロスを15体倒そう（EX・EX＋を除く）=Defeat Basilisk Aros 15 times (excluding EX and EX+)
+
+バジリスク・アロスを20体倒そう（EX・EX＋を除く）=Defeat Basilisk Aros 20 times (excluding EX and EX+)
+
+バジリスク・アロスを25体倒そう（EX・EX＋を除く）=Defeat Basilisk Aros 25 times (excluding EX and EX+)
+
+バジリスク・アロスを30体倒そう（EX・EX＋を除く）=Defeat Basilisk Aros 30 times (excluding EX and EX+)
+
+バジリスク・アロスを1体倒そう（VERY HARD限定）=Defeat 1 Basilisk Aros (VERY HARD only).
+
+メテオ・イン・ドリームを5体倒そう（全難易度共通）=Defeat Meteor in a Dream 5 times (any difficulty)
+
+メテオ・イン・ドリームを10体倒そう（全難易度共通）=Defeat Meteor in a Dream 10 times (any difficulty)
+
+メテオ・イン・ドリームを15体倒そう（全難易度共通）=Defeat Meteor in a Dream 15 times (any difficulty)
+
+メテオ・イン・ドリームを20体倒そう（全難易度共通）=Defeat Meteor in a Dream 20 times (any difficulty)
+
+メテオ・イン・ドリームを25体倒そう（全難易度共通）=Defeat Meteor in a Dream 25 times (any difficulty)
+
+メテオ・イン・ドリームを30体倒そう（全難易度共通）=Defeat Meteor in a Dream 30 times (any difficulty)
+
+メテオ・イン・ドリームを1体倒そう（NORMAL限定）=Defeat 1 Meteor in Dream (NORMAL only).
+
+メテオ・イン・ドリームを1体倒そう（VERY HARD限定）=Defeat 1 Meteor in Dream (VERY HARD only).
 
 イベントクエスト1-1 （NORMAL）前編をクリアしよう=Clear Event Quest 1-1 (NORMAL) Part 1
 
@@ -1061,6 +3627,32 @@
 
 イベントクエスト1-10 （NORMAL）前編をクリアしよう=Clear Event Quest 1-10 (NORMAL) Part 1
 
+イベントクエスト1-1 （HARD）前編をクリアしよう=Clear Event Quest 1-1 (HARD), first half.
+
+イベントクエスト1-2 （HARD）前編をクリアしよう=Clear Event Quest 1-2 (HARD), first half.
+
+イベントクエスト1-3 （HARD）前編をクリアしよう=Clear Event Quest 1-3 (HARD), first half.
+
+イベントクエスト1-4 （HARD）前編をクリアしよう=Clear Event Quest 1-4 (HARD), first half.
+
+イベントクエスト1-5 （HARD）前編をクリアしよう=Clear Event Quest 1-5 (HARD), first half.
+
+赤い霧の精霊を5体倒そう（全難易度共通）=Defeat Red Mist Spirit 5 times (any difficulty)
+
+赤い霧の精霊を10体倒そう（全難易度共通）=Defeat Red Mist Spirit 10 times (any difficulty)
+
+赤い霧の精霊を15体倒そう（全難易度共通）=Defeat Red Mist Spirit 15 times (any difficulty)
+
+赤い霧の精霊を20体倒そう（全難易度共通）=Defeat Red Mist Spirit 20 times (any difficulty)
+
+赤い霧の精霊を25体倒そう（全難易度共通）=Defeat Red Mist Spirit 25 times (any difficulty)
+
+赤い霧の精霊を30体倒そう（全難易度共通）=Defeat Red Mist Spirit 30 times (any difficulty)
+
+赤い霧の精霊を1体倒そう（NORMAL限定）=Defeat 1 Red Mist Spirit (NORMAL only).
+
+赤い霧の精霊を1体倒そう（VERY HARD限定）=Defeat 1 Red Mist Spirit (VERY HARD only).
+
 イベントクエスト1-1 （NORMAL）後編をクリアしよう=Clear Event Quest 1-1 (NORMAL) Part 2
 
 イベントクエスト1-2 （NORMAL）後編をクリアしよう=Clear Event Quest 1-2 (NORMAL) Part 2
@@ -1080,6 +3672,362 @@
 イベントクエスト1-9 （NORMAL）後編をクリアしよう=Clear Event Quest 1-9 (NORMAL) Part 2
 
 イベントクエスト1-10 （NORMAL）後編をクリアしよう=Clear Event Quest 1-10 (NORMAL) Part 2
+
+イベントクエスト1-1 （HARD）後編をクリアしよう=Clear Event Quest 1-1 (HARD), second half.
+
+イベントクエスト1-2 （HARD）後編をクリアしよう=Clear Event Quest 1-2 (HARD), second half.
+
+イベントクエスト1-3 （HARD）後編をクリアしよう=Clear Event Quest 1-3 (HARD), second half.
+
+イベントクエスト1-4 （HARD）後編をクリアしよう=Clear Event Quest 1-4 (HARD), second half.
+
+イベントクエスト1-5 （HARD）後編をクリアしよう=Clear Event Quest 1-5 (HARD), second half.
+
+顕れる苦衷 アイラ＆シナツを5体倒そう（全難易度共通）=Defeat Emergent Distress Aira & Shinatsu 5 times (any difficulty)
+
+顕れる苦衷 アイラ＆シナツを10体倒そう（全難易度共通）=Defeat Emergent Distress Aira & Shinatsu 10 times (any difficulty)
+
+顕れる苦衷 アイラ＆シナツを15体倒そう（全難易度共通）=Defeat Emergent Distress Aira & Shinatsu 15 times (any difficulty)
+
+顕れる苦衷 アイラ＆シナツを20体倒そう（全難易度共通）=Defeat Emergent Distress Aira & Shinatsu 20 times (any difficulty)
+
+顕れる苦衷 アイラ＆シナツを25体倒そう（全難易度共通）=Defeat Emergent Distress Aira & Shinatsu 25 times (any difficulty)
+
+顕れる苦衷 アイラ＆シナツを30体倒そう（全難易度共通）=Defeat Emergent Distress Aira & Shinatsu 30 times (any difficulty)
+
+顕れる苦衷 アイラ＆シナツを1体倒そう（VERY HARD限定）=Defeat 1 Manifested Anguish Aira & Shinatsu (VERY HARD only).
+
+奈落の聖女トミヱを5体倒そう（EX・EX＋を除く）=Defeat Abyssal Saint Tomie 5 times (excluding EX and EX+)
+
+奈落の聖女トミヱを10体倒そう（EX・EX＋を除く）=Defeat Abyssal Saint Tomie 10 times (excluding EX and EX+)
+
+奈落の聖女トミヱを15体倒そう（EX・EX＋を除く）=Defeat Abyssal Saint Tomie 15 times (excluding EX and EX+)
+
+奈落の聖女トミヱを20体倒そう（EX・EX＋を除く）=Defeat Abyssal Saint Tomie 20 times (excluding EX and EX+)
+
+奈落の聖女トミヱを25体倒そう（EX・EX＋を除く）=Defeat Abyssal Saint Tomie 25 times (excluding EX and EX+)
+
+奈落の聖女トミヱを30体倒そう（EX・EX＋を除く）=Defeat Abyssal Saint Tomie 30 times (excluding EX and EX+)
+
+奈落の聖女トミヱを1体倒そう（VERY HARD限定）=Defeat 1 Abyssal Saint Tomie (VERY HARD only).
+
+剛雷獣・ライガホーンを5体倒そう（EX・EX＋を除く）=Defeat Mighty Thunder Beast Raigahorn 5 times (excluding EX and EX+)
+
+剛雷獣・ライガホーンを10体倒そう（EX・EX＋を除く）=Defeat Mighty Thunder Beast Raigahorn 10 times (excluding EX and EX+)
+
+剛雷獣・ライガホーンを15体倒そう（EX・EX＋を除く）=Defeat Mighty Thunder Beast Raigahorn 15 times (excluding EX and EX+)
+
+剛雷獣・ライガホーンを20体倒そう（EX・EX＋を除く）=Defeat Mighty Thunder Beast Raigahorn 20 times (excluding EX and EX+)
+
+剛雷獣・ライガホーンを25体倒そう（EX・EX＋を除く）=Defeat Mighty Thunder Beast Raigahorn 25 times (excluding EX and EX+)
+
+剛雷獣・ライガホーンを30体倒そう（EX・EX＋を除く）=Defeat Mighty Thunder Beast Raigahorn 30 times (excluding EX and EX+)
+
+剛雷獣・ライガホーンを1体倒そう（VERY HARD限定）=Defeat 1 Fierce Thunder Beast Raigahorn (VERY HARD only).
+
+魔物植物・モベルベを5体倒そう（EX・EX＋を除く）=Defeat Plant Monster Moberube 5 times (excluding EX and EX+)
+
+魔物植物・モベルベを10体倒そう（EX・EX＋を除く）=Defeat Plant Monster Moberube 10 times (excluding EX and EX+)
+
+魔物植物・モベルベを15体倒そう（EX・EX＋を除く）=Defeat Plant Monster Moberube 15 times (excluding EX and EX+)
+
+魔物植物・モベルベを20体倒そう（EX・EX＋を除く）=Defeat Plant Monster Moberube 20 times (excluding EX and EX+)
+
+魔物植物・モベルベを25体倒そう（EX・EX＋を除く）=Defeat Plant Monster Moberube 25 times (excluding EX and EX+)
+
+魔物植物・モベルベを30体倒そう（EX・EX＋を除く）=Defeat Plant Monster Moberube 30 times (excluding EX and EX+)
+
+魔物植物・モベルベを1体倒そう（VERY HARD限定）=Defeat 1 Monster Plant Mobelve (VERY HARD only).
+
+捲土重来・ジーノを5体倒そう（EX・EX＋を除く）=Defeat Resurgent Jino 5 times (excluding EX and EX+)
+
+捲土重来・ジーノを10体倒そう（EX・EX＋を除く）=Defeat Resurgent Jino 10 times (excluding EX and EX+)
+
+捲土重来・ジーノを15体倒そう（EX・EX＋を除く）=Defeat Resurgent Jino 15 times (excluding EX and EX+)
+
+捲土重来・ジーノを20体倒そう（EX・EX＋を除く）=Defeat Resurgent Jino 20 times (excluding EX and EX+)
+
+捲土重来・ジーノを25体倒そう（EX・EX＋を除く）=Defeat Resurgent Jino 25 times (excluding EX and EX+)
+
+捲土重来・ジーノを30体倒そう（EX・EX＋を除く）=Defeat Resurgent Jino 30 times (excluding EX and EX+)
+
+捲土重来・ジーノを1体倒そう（VERY HARD限定）=Defeat 1 Comeback Jino (VERY HARD only).
+
+真夏のバーサークスライムを5体倒そう（EX・EX＋を除く）=Defeat Midsummer Berserk Slime 5 times (excluding EX and EX+)
+
+真夏のバーサークスライムを10体倒そう（EX・EX＋を除く）=Defeat Midsummer Berserk Slime 10 times (excluding EX and EX+)
+
+真夏のバーサークスライムを15体倒そう（EX・EX＋を除く）=Defeat Midsummer Berserk Slime 15 times (excluding EX and EX+)
+
+真夏のバーサークスライムを20体倒そう（EX・EX＋を除く）=Defeat Midsummer Berserk Slime 20 times (excluding EX and EX+)
+
+真夏のバーサークスライムを25体倒そう（EX・EX＋を除く）=Defeat Midsummer Berserk Slime 25 times (excluding EX and EX+)
+
+真夏のバーサークスライムを30体倒そう（EX・EX＋を除く）=Defeat Midsummer Berserk Slime 30 times (excluding EX and EX+)
+
+真夏のバーサークスライムを1体倒そう（VERY HARD限定）=Defeat 1 Midsummer Berserk Slime (VERY HARD only).
+
+カオス・ジェネレーターを5体倒そう（EX・EX＋を除く）=Defeat Chaos Generator 5 times (excluding EX and EX+)
+
+カオス・ジェネレーターを10体倒そう（EX・EX＋を除く）=Defeat Chaos Generator 10 times (excluding EX and EX+)
+
+カオス・ジェネレーターを15体倒そう（EX・EX＋を除く）=Defeat Chaos Generator 15 times (excluding EX and EX+)
+
+カオス・ジェネレーターを20体倒そう（EX・EX＋を除く）=Defeat Chaos Generator 20 times (excluding EX and EX+)
+
+カオス・ジェネレーターを25体倒そう（EX・EX＋を除く）=Defeat Chaos Generator 25 times (excluding EX and EX+)
+
+カオス・ジェネレーターを30体倒そう（EX・EX＋を除く）=Defeat Chaos Generator 30 times (excluding EX and EX+)
+
+カオス・ジェネレーターを1体倒そう（VERY HARD限定）=Defeat 1 Chaos Generator (VERY HARD only).
+
+記憶喰い・シロクジラを5体倒そう（EX・EX＋を除く）=Defeat Memory-Eater White Whale 5 times (excluding EX and EX+)
+
+記憶喰い・シロクジラを10体倒そう（EX・EX＋を除く）=Defeat Memory-Eater White Whale 10 times (excluding EX and EX+)
+
+記憶喰い・シロクジラを15体倒そう（EX・EX＋を除く）=Defeat Memory-Eater White Whale 15 times (excluding EX and EX+)
+
+記憶喰い・シロクジラを20体倒そう（EX・EX＋を除く）=Defeat Memory-Eater White Whale 20 times (excluding EX and EX+)
+
+記憶喰い・シロクジラを25体倒そう（EX・EX＋を除く）=Defeat Memory-Eater White Whale 25 times (excluding EX and EX+)
+
+記憶喰い・シロクジラを30体倒そう（EX・EX＋を除く）=Defeat Memory-Eater White Whale 30 times (excluding EX and EX+)
+
+記憶喰い・シロクジラを1体倒そう（NORMAL限定）=Defeat 1 Memory-Eating White Whale (NORMAL only).
+
+記憶喰い・シロクジラを1体倒そう（VERY HARD限定）=Defeat 1 Memory-Eating White Whale (VERY HARD only).
+
+ペテルギウスを5体倒そう （EXを除く）=Defeat 5 Petelgeuse (excluding EX).
+
+ペテルギウスを10体倒そう （EXを除く）=Defeat 10 Petelgeuse (excluding EX).
+
+ペテルギウスを15体倒そう （EXを除く）=Defeat 15 Petelgeuse (excluding EX).
+
+ペテルギウスを20体倒そう （EXを除く）=Defeat 20 Petelgeuse (excluding EX).
+
+ペテルギウスを25体倒そう （EXを除く）=Defeat 25 Petelgeuse (excluding EX).
+
+ペテルギウスを30体倒そう （EXを除く）=Defeat 30 Petelgeuse (excluding EX).
+
+ヴェノム・ヒュドラを5体倒そう（EX・EX＋を除く）=Defeat Venom Hydra 5 times (excluding EX and EX+)
+
+ヴェノム・ヒュドラを10体倒そう（EX・EX＋を除く）=Defeat Venom Hydra 10 times (excluding EX and EX+)
+
+ヴェノム・ヒュドラを15体倒そう（EX・EX＋を除く）=Defeat Venom Hydra 15 times (excluding EX and EX+)
+
+ヴェノム・ヒュドラを20体倒そう（EX・EX＋を除く）=Defeat Venom Hydra 20 times (excluding EX and EX+)
+
+ヴェノム・ヒュドラを25体倒そう（EX・EX＋を除く）=Defeat Venom Hydra 25 times (excluding EX and EX+)
+
+ヴェノム・ヒュドラを30体倒そう（EX・EX＋を除く）=Defeat Venom Hydra 30 times (excluding EX and EX+)
+
+ヴェノム・ヒュドラを1体倒そう（VERY HARD限定）=Defeat 1 Venom Hydra (VERY HARD only).
+
+ハイパー・ダッシュジョーを5体倒そう（EX・EX＋を除く）=Defeat Hyper Dash Jaw 5 times (excluding EX and EX+)
+
+ハイパー・ダッシュジョーを10体倒そう（EX・EX＋を除く）=Defeat Hyper Dash Jaw 10 times (excluding EX and EX+)
+
+ハイパー・ダッシュジョーを15体倒そう（EX・EX＋を除く）=Defeat Hyper Dash Jaw 15 times (excluding EX and EX+)
+
+ハイパー・ダッシュジョーを20体倒そう（EX・EX＋を除く）=Defeat Hyper Dash Jaw 20 times (excluding EX and EX+)
+
+ハイパー・ダッシュジョーを25体倒そう（EX・EX＋を除く）=Defeat Hyper Dash Jaw 25 times (excluding EX and EX+)
+
+ハイパー・ダッシュジョーを30体倒そう（EX・EX＋を除く）=Defeat Hyper Dash Jaw 30 times (excluding EX and EX+)
+
+ハイパー・ダッシュジョーを1体倒そう（VERY HARD限定）=Defeat 1 Hyper Dash Joe (VERY HARD only).
+
+ゴーストキッド・ベロリーを5体倒そう(EX・EX＋を除く)=Defeat Ghost Kid Velory 5 times (excluding EX and EX+)
+
+ゴーストキッド・ベロリーを10体倒そう(EX・EX＋を除く)=Defeat Ghost Kid Velory 10 times (excluding EX and EX+)
+
+ゴーストキッド・ベロリーを15体倒そう(EX・EX＋を除く)=Defeat Ghost Kid Velory 15 times (excluding EX and EX+)
+
+ゴーストキッド・ベロリーを20体倒そう(EX・EX＋を除く)=Defeat Ghost Kid Velory 20 times (excluding EX and EX+)
+
+ゴーストキッド・ベロリーを25体倒そう(EX・EX＋を除く)=Defeat Ghost Kid Velory 25 times (excluding EX and EX+)
+
+ゴーストキッド・ベロリーを30体倒そう(EX・EX＋を除く)=Defeat Ghost Kid Velory 30 times (excluding EX and EX+)
+
+ゴーストキッド・ベロリーを1体倒そう(VERY HARD限定)=Defeat Ghost Kid Velory 1 time (VERY HARD only)
+
+ミソラを5体倒そう (EXを除く)=Defeat 5 Misora (excluding EX).
+
+ミソラを10体倒そう (EXを除く)=Defeat 10 Misora (excluding EX).
+
+ミソラを15体倒そう (EXを除く)=Defeat 15 Misora (excluding EX).
+
+ミソラを20体倒そう (EXを除く)=Defeat 20 Misora (excluding EX).
+
+ミソラを25体倒そう (EXを除く)=Defeat 25 Misora (excluding EX).
+
+ミソラを30体倒そう (EXを除く)=Defeat 30 Misora (excluding EX).
+
+ミソラを1体倒そう (VERY HARD限定)=Defeat 1 Misora (VERY HARD only).
+
+呪縛の大蛇・メドゥシアナを5体倒そう（EX・EX＋を除く）=Defeat Cursebound Serpent Medusiana 5 times (excluding EX and EX+)
+
+呪縛の大蛇・メドゥシアナを10体倒そう（EX・EX＋を除く）=Defeat Cursebound Serpent Medusiana 10 times (excluding EX and EX+)
+
+呪縛の大蛇・メドゥシアナを15体倒そう（EX・EX＋を除く）=Defeat Cursebound Serpent Medusiana 15 times (excluding EX and EX+)
+
+呪縛の大蛇・メドゥシアナを20体倒そう（EX・EX＋を除く）=Defeat Cursebound Serpent Medusiana 20 times (excluding EX and EX+)
+
+呪縛の大蛇・メドゥシアナを25体倒そう（EX・EX＋を除く）=Defeat Cursebound Serpent Medusiana 25 times (excluding EX and EX+)
+
+呪縛の大蛇・メドゥシアナを30体倒そう（EX・EX＋を除く）=Defeat Cursebound Serpent Medusiana 30 times (excluding EX and EX+)
+
+呪縛の大蛇・メドゥシアナを1体倒そう（NORMAL限定）=Defeat 1 Cursed Great Serpent Medusiana (NORMAL only).
+
+呪縛の大蛇・メドゥシアナを1体倒そう（VERY HARD限定）=Defeat 1 Cursed Great Serpent Medusiana (VERY HARD only).
+
+バジリスク・アロスを5体倒そう(EXを除く)=Defeat Basilisk Aros 5 times (excluding EX)
+
+バジリスク・アロスを10体倒そう(EXを除く)=Defeat Basilisk Aros 10 times (excluding EX)
+
+バジリスク・アロスを15体倒そう(EXを除く)=Defeat Basilisk Aros 15 times (excluding EX)
+
+バジリスク・アロスを20体倒そう(EXを除く)=Defeat Basilisk Aros 20 times (excluding EX)
+
+バジリスク・アロスを25体倒そう(EXを除く)=Defeat Basilisk Aros 25 times (excluding EX)
+
+バジリスク・アロスを30体倒そう(EXを除く)=Defeat Basilisk Aros 30 times (excluding EX)
+
+バジリスク・アロスを1体倒そう(VERY HARD限定)=Defeat Basilisk Aros 1 time (VERY HARD only)
+
+メテオ・イン・ドリームを5体倒そう(EXを除く)=Defeat Meteor in a Dream 5 times (excluding EX)
+
+メテオ・イン・ドリームを10体倒そう(EXを除く)=Defeat Meteor in a Dream 10 times (excluding EX)
+
+メテオ・イン・ドリームを15体倒そう(EXを除く)=Defeat Meteor in a Dream 15 times (excluding EX)
+
+メテオ・イン・ドリームを20体倒そう(EXを除く)=Defeat Meteor in a Dream 20 times (excluding EX)
+
+メテオ・イン・ドリームを25体倒そう(EXを除く)=Defeat Meteor in a Dream 25 times (excluding EX)
+
+メテオ・イン・ドリームを30体倒そう(EXを除く)=Defeat Meteor in a Dream 30 times (excluding EX)
+
+赤い霧の精霊を5体倒そう(EXを除く)=Defeat Red Mist Spirit 5 times (excluding EX)
+
+赤い霧の精霊を10体倒そう(EXを除く)=Defeat Red Mist Spirit 10 times (excluding EX)
+
+赤い霧の精霊を15体倒そう(EXを除く)=Defeat Red Mist Spirit 15 times (excluding EX)
+
+赤い霧の精霊を20体倒そう(EXを除く)=Defeat Red Mist Spirit 20 times (excluding EX)
+
+赤い霧の精霊を25体倒そう(EXを除く)=Defeat Red Mist Spirit 25 times (excluding EX)
+
+赤い霧の精霊を30体倒そう(EXを除く)=Defeat Red Mist Spirit 30 times (excluding EX)
+
+顕れる苦衷 アイラ＆シナツを5体倒そう(EXを除く)=Defeat Emergent Distress Aira & Shinatsu 5 times (excluding EX)
+
+顕れる苦衷 アイラ＆シナツを10体倒そう(EXを除く)=Defeat Emergent Distress Aira & Shinatsu 10 times (excluding EX)
+
+顕れる苦衷 アイラ＆シナツを15体倒そう(EXを除く)=Defeat Emergent Distress Aira & Shinatsu 15 times (excluding EX)
+
+顕れる苦衷 アイラ＆シナツを20体倒そう(EXを除く)=Defeat Emergent Distress Aira & Shinatsu 20 times (excluding EX)
+
+顕れる苦衷 アイラ＆シナツを25体倒そう(EXを除く)=Defeat Emergent Distress Aira & Shinatsu 25 times (excluding EX)
+
+顕れる苦衷 アイラ＆シナツを30体倒そう(EXを除く)=Defeat Emergent Distress Aira & Shinatsu 30 times (excluding EX)
+
+奈落の聖女トミヱを5体倒そう（EXを除く）=Defeat Abyssal Saint Tomie 5 times (excluding EX)
+
+奈落の聖女トミヱを10体倒そう（EXを除く）=Defeat Abyssal Saint Tomie 10 times (excluding EX)
+
+奈落の聖女トミヱを15体倒そう（EXを除く）=Defeat Abyssal Saint Tomie 15 times (excluding EX)
+
+奈落の聖女トミヱを20体倒そう（EXを除く）=Defeat Abyssal Saint Tomie 20 times (excluding EX)
+
+奈落の聖女トミヱを25体倒そう（EXを除く）=Defeat Abyssal Saint Tomie 25 times (excluding EX)
+
+奈落の聖女トミヱを30体倒そう（EXを除く）=Defeat Abyssal Saint Tomie 30 times (excluding EX)
+
+剛雷獣・ライガホーンを5体倒そう（EXを除く）=Defeat Mighty Thunder Beast Raigahorn 5 times (excluding EX)
+
+剛雷獣・ライガホーンを10体倒そう（EXを除く）=Defeat Mighty Thunder Beast Raigahorn 10 times (excluding EX)
+
+剛雷獣・ライガホーンを15体倒そう（EXを除く）=Defeat Mighty Thunder Beast Raigahorn 15 times (excluding EX)
+
+剛雷獣・ライガホーンを20体倒そう（EXを除く）=Defeat Mighty Thunder Beast Raigahorn 20 times (excluding EX)
+
+剛雷獣・ライガホーンを25体倒そう（EXを除く）=Defeat Mighty Thunder Beast Raigahorn 25 times (excluding EX)
+
+剛雷獣・ライガホーンを30体倒そう（EXを除く）=Defeat Mighty Thunder Beast Raigahorn 30 times (excluding EX)
+
+魔物植物・モベルベを5体倒そう（EXを除く）=Defeat Plant Monster Moberube 5 times (excluding EX)
+
+魔物植物・モベルベを10体倒そう（EXを除く）=Defeat Plant Monster Moberube 10 times (excluding EX)
+
+魔物植物・モベルベを15体倒そう（EXを除く）=Defeat Plant Monster Moberube 15 times (excluding EX)
+
+魔物植物・モベルベを20体倒そう（EXを除く）=Defeat Plant Monster Moberube 20 times (excluding EX)
+
+魔物植物・モベルベを25体倒そう（EXを除く）=Defeat Plant Monster Moberube 25 times (excluding EX)
+
+魔物植物・モベルベを30体倒そう（EXを除く）=Defeat Plant Monster Moberube 30 times (excluding EX)
+
+捲土重来・ジーノを5体倒そう（EXを除く）=Defeat Resurgent Jino 5 times (excluding EX)
+
+捲土重来・ジーノを10体倒そう（EXを除く）=Defeat Resurgent Jino 10 times (excluding EX)
+
+捲土重来・ジーノを15体倒そう（EXを除く）=Defeat Resurgent Jino 15 times (excluding EX)
+
+捲土重来・ジーノを20体倒そう（EXを除く）=Defeat Resurgent Jino 20 times (excluding EX)
+
+捲土重来・ジーノを25体倒そう（EXを除く）=Defeat Resurgent Jino 25 times (excluding EX)
+
+捲土重来・ジーノを30体倒そう（EXを除く）=Defeat Resurgent Jino 30 times (excluding EX)
+
+真夏のバーサークスライムを5体倒そう（EXを除く）=Defeat Midsummer Berserk Slime 5 times (excluding EX)
+
+真夏のバーサークスライムを10体倒そう（EXを除く）=Defeat Midsummer Berserk Slime 10 times (excluding EX)
+
+真夏のバーサークスライムを15体倒そう（EXを除く）=Defeat Midsummer Berserk Slime 15 times (excluding EX)
+
+真夏のバーサークスライムを20体倒そう（EXを除く）=Defeat Midsummer Berserk Slime 20 times (excluding EX)
+
+真夏のバーサークスライムを25体倒そう（EXを除く）=Defeat Midsummer Berserk Slime 25 times (excluding EX)
+
+真夏のバーサークスライムを30体倒そう（EXを除く）=Defeat Midsummer Berserk Slime 30 times (excluding EX)
+
+真夏のバーサークスライムを1体倒そう（NORMAL限定）=Defeat 1 Midsummer Berserk Slime (NORMAL only).
+
+カオス・ジェネレーターを5体倒そう（EXを除く）=Defeat Chaos Generator 5 times (excluding EX)
+
+カオス・ジェネレーターを10体倒そう（EXを除く）=Defeat Chaos Generator 10 times (excluding EX)
+
+カオス・ジェネレーターを15体倒そう（EXを除く）=Defeat Chaos Generator 15 times (excluding EX)
+
+カオス・ジェネレーターを20体倒そう（EXを除く）=Defeat Chaos Generator 20 times (excluding EX)
+
+カオス・ジェネレーターを25体倒そう（EXを除く）=Defeat Chaos Generator 25 times (excluding EX)
+
+カオス・ジェネレーターを30体倒そう（EXを除く）=Defeat Chaos Generator 30 times (excluding EX)
+
+記憶喰い・シロクジラを5体倒そう（EXを除く）=Defeat Memory-Eater White Whale 5 times (excluding EX)
+
+記憶喰い・シロクジラを10体倒そう（EXを除く）=Defeat Memory-Eater White Whale 10 times (excluding EX)
+
+記憶喰い・シロクジラを15体倒そう（EXを除く）=Defeat Memory-Eater White Whale 15 times (excluding EX)
+
+記憶喰い・シロクジラを20体倒そう（EXを除く）=Defeat Memory-Eater White Whale 20 times (excluding EX)
+
+記憶喰い・シロクジラを25体倒そう（EXを除く）=Defeat Memory-Eater White Whale 25 times (excluding EX)
+
+記憶喰い・シロクジラを30体倒そう（EXを除く）=Defeat Memory-Eater White Whale 30 times (excluding EX)
+
+ヴェノム・ヒュドラを5体倒そう（EXを除く）=Defeat Venom Hydra 5 times (excluding EX)
+
+ヴェノム・ヒュドラを10体倒そう（EXを除く）=Defeat Venom Hydra 10 times (excluding EX)
+
+ヴェノム・ヒュドラを15体倒そう（EXを除く）=Defeat Venom Hydra 15 times (excluding EX)
+
+ヴェノム・ヒュドラを20体倒そう（EXを除く）=Defeat Venom Hydra 20 times (excluding EX)
+
+ヴェノム・ヒュドラを25体倒そう（EXを除く）=Defeat Venom Hydra 25 times (excluding EX)
+
+ヴェノム・ヒュドラを30体倒そう（EXを除く）=Defeat Venom Hydra 30 times (excluding EX)
 
 ラウドラパーンを5体倒そう（EXを除く）=Defeat Loud Lapahn 5 times (excluding EX)
 
@@ -1104,6 +4052,42 @@
 葛藤のうえきちゃんを25体倒そう（EXを除く）=Defeat Agitated Ueki-chan 25 times (excluding EX)
 
 葛藤のうえきちゃんを30体倒そう（EXを除く）=Defeat Agitated Ueki-chan 30 times (excluding EX)
+
+ハイパー・ダッシュジョーを5体倒そう（EXを除く）=Defeat Hyper Dash Jaw 5 times (excluding EX)
+
+ハイパー・ダッシュジョーを10体倒そう（EXを除く）=Defeat Hyper Dash Jaw 10 times (excluding EX)
+
+ハイパー・ダッシュジョーを15体倒そう（EXを除く）=Defeat Hyper Dash Jaw 15 times (excluding EX)
+
+ハイパー・ダッシュジョーを20体倒そう（EXを除く）=Defeat Hyper Dash Jaw 20 times (excluding EX)
+
+ハイパー・ダッシュジョーを25体倒そう（EXを除く）=Defeat Hyper Dash Jaw 25 times (excluding EX)
+
+ハイパー・ダッシュジョーを30体倒そう（EXを除く）=Defeat Hyper Dash Jaw 30 times (excluding EX)
+
+ゴーストキッド・ベロリーを5体倒そう(EXを除く)=Defeat Ghost Kid Velory 5 times (excluding EX)
+
+ゴーストキッド・ベロリーを10体倒そう(EXを除く)=Defeat Ghost Kid Velory 10 times (excluding EX)
+
+ゴーストキッド・ベロリーを15体倒そう(EXを除く)=Defeat Ghost Kid Velory 15 times (excluding EX)
+
+ゴーストキッド・ベロリーを20体倒そう(EXを除く)=Defeat Ghost Kid Velory 20 times (excluding EX)
+
+ゴーストキッド・ベロリーを25体倒そう(EXを除く)=Defeat Ghost Kid Velory 25 times (excluding EX)
+
+ゴーストキッド・ベロリーを30体倒そう(EXを除く)=Defeat Ghost Kid Velory 30 times (excluding EX)
+
+呪縛の大蛇・メドゥシアナを5体倒そう（EXを除く）=Defeat Cursebound Serpent Medusiana 5 times (excluding EX)
+
+呪縛の大蛇・メドゥシアナを10体倒そう（EXを除く）=Defeat Cursebound Serpent Medusiana 10 times (excluding EX)
+
+呪縛の大蛇・メドゥシアナを15体倒そう（EXを除く）=Defeat Cursebound Serpent Medusiana 15 times (excluding EX)
+
+呪縛の大蛇・メドゥシアナを20体倒そう（EXを除く）=Defeat Cursebound Serpent Medusiana 20 times (excluding EX)
+
+呪縛の大蛇・メドゥシアナを25体倒そう（EXを除く）=Defeat Cursebound Serpent Medusiana 25 times (excluding EX)
+
+呪縛の大蛇・メドゥシアナを30体倒そう（EXを除く）=Defeat Cursebound Serpent Medusiana 30 times (excluding EX)
 
 // (global_master.db_20230330)
 イベントクエスト1-1 (NORMAL)をクリアしよう=Clear Event Quest 1-1 (NORMAL)
@@ -1520,21 +4504,21 @@
 
 山神様を1体倒そう(VERY HARD限定)=Defeat the Mountain God 1 time (VERY HARD)
 
-アンチビーストを5体倒そう (全難易度共通)=Defeat the Antibeast 5 times (Any Difficulty)
+アンチビーストを5体倒そう (全難易度共通)=Defeat the Anti-Beast 5 times (Any Difficulty)
 
-アンチビーストを10体倒そう (全難易度共通)=Defeat the Antibeast 10 times (Any Difficulty)
+アンチビーストを10体倒そう (全難易度共通)=Defeat the Anti-Beast 10 times (Any Difficulty)
 
-アンチビーストを15体倒そう (全難易度共通)=Defeat the Antibeast 15 times (Any Difficulty)
+アンチビーストを15体倒そう (全難易度共通)=Defeat the Anti-Beast 15 times (Any Difficulty)
 
-アンチビーストを20体倒そう (全難易度共通)=Defeat the Antibeast 20 times (Any Difficulty)
+アンチビーストを20体倒そう (全難易度共通)=Defeat the Anti-Beast 20 times (Any Difficulty)
 
-アンチビーストを25体倒そう (全難易度共通)=Defeat the Antibeast 25 times (Any Difficulty)
+アンチビーストを25体倒そう (全難易度共通)=Defeat the Anti-Beast 25 times (Any Difficulty)
 
-アンチビーストを30体倒そう (全難易度共通)=Defeat the Antibeast 30 times (Any Difficulty)
+アンチビーストを30体倒そう (全難易度共通)=Defeat the Anti-Beast 30 times (Any Difficulty)
 
-アンチビーストを1体倒そう (NORMAL限定)=Defeat the Antibeast 1 time (NORMAL)
+アンチビーストを1体倒そう (NORMAL限定)=Defeat the Anti-Beast 1 time (NORMAL)
 
-アンチビーストを1体倒そう (VERY HARD限定)=Defeat the Antibeast 1 time (VERY HARD)
+アンチビーストを1体倒そう (VERY HARD限定)=Defeat the Anti-Beast 1 time (VERY HARD)
 
 イベントクエスト1-1 (NORMAL)前編をクリアしよう=Clear Part 1 Event Quest 1-1 (NORMAL)
 
@@ -1705,6 +4689,8 @@
 
 スペシャルバトルのボスのHPを6820000まで減らそう=Reduce the Special Battle boss's HP to 6820000
 
+リノ、アユミ、ヒヨリのシャドウを倒そう=Defeat the Shadows of Rino, Ayumi, and Hiyori.
+
 スペシャルバトルのボスのHPを3720000まで減らそう=Reduce the Special Battle boss's HP to 3720000
 
 スペシャルバトルのボスのHPを1860000まで減らそう=Reduce the Special Battle boss's HP to 1860000
@@ -1751,6 +4737,8 @@
 
 スペシャルバトルのボスのHPを8400000まで減らそう=Reduce the Special Battle boss's HP to 8400000
 
+ヨリ、アカリのシャドウを倒そう=Defeat the Shadows of Yori and Akari.
+
 スペシャルバトルのボスのHPを3460000まで減らそう=Reduce the Special Battle boss's HP to 3460000
 
 スペシャルバトルのボスのHPを1740000まで減らそう=Reduce the Special Battle boss's HP to 1740000
@@ -1762,6 +4750,8 @@
 スペシャルバトルのボスのHPを1344000まで減らそう=Reduce the Special Battle boss's HP to 1344000
 
 スペシャルバトルのボスのHPを672000まで減らそう=Reduce the Special Battle boss's HP to 672000
+
+ゴーストミニオンズを35体倒そう=Defeat 35 Ghost Minions.
 
 スペシャルバトルのボスのHPを22000000まで減らそう=Reduce the Special Battle boss's HP to 22000000
 
@@ -1799,6 +4789,8 @@
 
 スペシャルバトルのボスのHPを23400000まで減らそう=Reduce the Special Battle boss's HP to 23400000
 
+アキノ、ユカリ、サレンのシャドウを倒そう=Defeat the Shadows of Akino, Yukari, and Saren.
+
 スペシャルバトルのボスのHPを4200000まで減らそう=Reduce the Special Battle boss's HP to 4200000
 
 スペシャルバトルのボスのHPを5460000まで減らそう=Reduce the Special Battle boss's HP to 5460000
@@ -1823,6 +4815,36 @@
 
 スペシャルバトルのボスのHPを960000まで減らそう=Reduce the Special Battle boss's HP to 960000
 
+ワイルドホーンを35体倒そう=Defeat 35 Wild Horns.
+
+ジェネラルホーンのHPを13400000まで減らそう=Reduce General Horn's HP to 13400000
+
+ジェネラルホーンのHPを11800000まで減らそう=Reduce General Horn's HP to 11800000
+
+ジェネラルホーンのHPを6800000まで減らそう=Reduce General Horn's HP to 6800000
+
+ジェネラルホーンのHPを3400000まで減らそう=Reduce General Horn's HP to 3400000
+
+ジェネラルホーンを討伐しよう=Defeat General Horn.
+
+スペシャルかエキシビションのバトルでジェネラルホーンを5回以内に討伐しよう=Defeat General Horn in a SPECIAL or EXHIBITION battle within 5 attempts.
+
+黒風の精霊のHPを25700000まで減らそう=Reduce Black Wind Spirit's HP to 25700000
+
+黒風の精霊のHPを23400000まで減らそう=Reduce Black Wind Spirit's HP to 23400000
+
+黒風の精霊のMODE1をクリアしよう=Clear MODE 1 of the Black Wind Spirit.
+
+コッコロとユイのシャドウとお供モンスターを倒そう=Defeat the Shadows of Kokkoro and Yui, along with their accompanying monsters.
+
+黒風の精霊のHPを14000000まで減らそう=Reduce Black Wind Spirit's HP to 14000000
+
+黒風の精霊のHPを7000000まで減らそう=Reduce Black Wind Spirit's HP to 7000000
+
+黒風の精霊を討伐しよう=Defeat the Black Wind Spirit.
+
+スペシャルかエキシビションのバトルで黒風の精霊を5回以内に討伐しよう=Defeat the Black Wind Spirit in a SPECIAL or EXHIBITION battle within 5 attempts.
+
 スペシャルバトルのボスのHPを4860000まで減らそう=Reduce the Special Battle boss's HP to 4860000
 
 スペシャルバトルのボスのHPを4030000まで減らそう=Reduce the Special Battle boss's HP to 4030000
@@ -1830,6 +4852,8 @@
 スペシャルバトルのボスのHPを2130000まで減らそう=Reduce the Special Battle boss's HP to 2130000
 
 スペシャルバトルのボスのHPを1060000まで減らそう=Reduce the Special Battle boss's HP to 1060000
+
+MODE1のお供のモンスターを全て倒そう=Defeat all monsters accompanying the boss in MODE 1.
 
 スペシャルバトルのボスのHPを37330000まで減らそう=Reduce the Special Battle boss's HP to 37330000
 
@@ -1877,6 +4901,8 @@
 
 スペシャルバトルのボスのHPを51588000まで減らそう=Reduce the Special Battle boss's HP to 51588000
 
+ゲートキーパーとイノリとカヤのシャドウを倒そう=Defeat the Gatekeeper and the Shadows of Inori and Kaya.
+
 スペシャルバトルのボスのHPを34628000まで減らそう=Reduce the Special Battle boss's HP to 34628000
 
 スペシャルバトルのボスのHPを16256000まで減らそう=Reduce the Special Battle boss's HP to 16256000
@@ -1893,6 +4919,8 @@
 
 スペシャルバトルのボスのHPを35300000まで減らそう=Reduce the Special Battle boss's HP to 35300000
 
+アオイ、ミフユ、タマキのシャドウを倒そう=Defeat the Shadows of Aoi, Mifuyu, and Tamaki.
+
 スペシャルバトルのボスのHPを18560000まで減らそう=Reduce the Special Battle boss's HP to 18560000
 
 スペシャルバトルのボスのHPを9300000まで減らそう=Reduce the Special Battle boss's HP to 9300000
@@ -1905,6 +4933,14 @@
 
 スペシャルバトルのボスのHPを2052000まで減らそう=Reduce the Special Battle boss's HP to 2052000
 
+夏休み最後まで残りし宿題を40%進めよう=Make 40% progress on the summer vacation homework that remains.
+
+夏休み最後まで残りし宿題を70%進めよう=Make 70% progress on the summer vacation homework that remains.
+
+夏休み最後まで残りし宿題を終わらせよう=Finish the remaining summer vacation homework.
+
+スペシャルかエキシビションのバトルで5回以内にクリアしよう=Clear a SPECIAL or EXHIBITION battle within 5 attempts.
+
 スペシャルバトルのボスのHPを11300000まで減らそう=Reduce the Special Battle boss's HP to 11300000
 
 スペシャルバトルのボスのHPを10100000まで減らそう=Reduce the Special Battle boss's HP to 10100000
@@ -1914,6 +4950,10 @@
 スペシャルバトルのボスのHPを6600000まで減らそう=Reduce the Special Battle boss's HP to 6600000
 
 スペシャルバトルのボスのHPを1800000まで減らそう=Reduce the Special Battle boss's HP to 1800000
+
+ウタクラゲを30体倒そう=Defeat 30 Uta Jellyfish.
+
+カルミナのシャドウを倒そう=Defeat the Shadows of Carmina.
 
 スペシャルバトルのボスのHPを32000000まで減らそう=Reduce the Special Battle boss's HP to 32000000
 
@@ -1927,6 +4967,10 @@
 
 スペシャルバトルのボスのHPを1760000まで減らそう=Reduce the Special Battle boss's HP to 1760000
 
+ミツキとユキのシャドウとお供のモンスターを倒そう=Defeat the Shadows of Mitsuki and Yuki, along with their accompanying monsters.
+
+ターゲットを40体倒そう=Defeat 40 targets.
+
 スペシャルバトルのボスのHPを29000000まで減らそう=Reduce the Special Battle boss's HP to 29000000
 
 スペシャルバトルのボスのHPを14500000まで減らそう=Reduce the Special Battle boss's HP to 14500000
@@ -1938,6 +4982,8 @@
 スペシャルバトルのボスのHPを5960000まで減らそう=Reduce the Special Battle boss's HP to 5960000
 
 スペシャルバトルのボスのHPを2980000まで減らそう=Reduce the Special Battle boss's HP to 2980000
+
+カオリ、ニノン、スズナのシャドウを倒そう=Defeat the Shadows of Kaori, Ninon, and Suzuna.
 
 スペシャルバトルのボスのHPを31700000まで減らそう=Reduce the Special Battle boss's HP to 31700000
 
@@ -1957,6 +5003,8 @@
 
 スペシャルバトルのボスのHPを81700000まで減らそう=Reduce the Special Battle boss's HP to 81700000
 
+アンチビースト・トリニティのバリアを破ろう=Break Anti-Beast Trinity's barrier.
+
 スペシャルバトルのボスのHPを50000000まで減らそう=Reduce the Special Battle boss's HP to 50000000
 
 スペシャルバトルのボスのHPを25000000まで減らそう=Reduce the Special Battle boss's HP to 25000000
@@ -1973,6 +5021,8 @@
 
 スペシャルバトルのボスのHPを3160000まで減らそう=Reduce the Special Battle boss's HP to 3160000
 
+ミヤコ、マヒル、リノのシャドウを倒そう=Defeat the Shadows of Miyako, Mahiru, and Rino.
+
 スペシャルバトルのボスのHPを71200000まで減らそう=Reduce the Special Battle boss's HP to 71200000
 
 スペシャルバトルのボスのHPを62400000まで減らそう=Reduce the Special Battle boss's HP to 62400000
@@ -1986,6 +5036,8 @@
 スペシャルバトルのボスのHPを13700000まで減らそう=Reduce the Special Battle boss's HP to 13700000
 
 スペシャルバトルのボスのHPを6720000まで減らそう=Reduce the Special Battle boss's HP to 6720000
+
+ハイオークを20体倒そう=Defeat 20 High Orcs.
 
 スペシャルバトルのボスのHPを27400000まで減らそう=Reduce the Special Battle boss's HP to 27400000
 
@@ -2007,9 +5059,51 @@
 
 スペシャルバトルのボスのHPを2810000まで減らそう=Reduce the Special Battle boss's HP to 2810000
 
+ゴーレムとブルーゴーレムを倒そう=Defeat the Golems and Blue Golems.
+
+シャドウを10体倒そう=Defeat 10 Shadows.
+
 グレーターゴーレムのHPを4650000まで減らそう=Reduce Greater Golem's HP to 4650000
 
 グレーターゴーレムのHPを2350000まで減らそう=Reduce Greater Golem's HP to 2350000
+
+グレーターゴーレムを討伐しよう=Defeat the Greater Golem.
+
+ペコリーヌ、キャル、コッコロ、シェフィのシャドウを倒そう=Defeat the Shadows of Pecorine, Kyaru, Kokkoro, and Sheffy.
+
+オーバーロードフォースのHPを49500000まで減らそう=Reduce Overlord Force's HP to 49500000
+
+オーバーロードフォースのHPを45000000まで減らそう=Reduce Overlord Force's HP to 45000000
+
+オーバーロードフォースのMODE2をクリアしよう=Clear MODE 2 of Overload Force.
+
+オーバーロードフォースのHPを27000000まで減らそう=Reduce Overlord Force's HP to 27000000
+
+オーバーロードフォースのHPを13500000まで減らそう=Reduce Overlord Force's HP to 13500000
+
+オーバーロードフォースを討伐しよう=Defeat Overload Force.
+
+スペシャルかエキシビションのバトルでオーバーロードフォースを5回以内に討伐しよう=Defeat Overload Force in a SPECIAL or EXHIBITION battle within 5 attempts.
+
+ワイルドホーンを20体倒そう=Defeat 20 Wild Horns.
+
+ジェネラルホーンのHPを8460000まで減らそう=Reduce General Horn's HP to 8460000
+
+ジェネラルホーンのHPを7520000まで減らそう=Reduce General Horn's HP to 7520000
+
+ジェネラルホーンのHPを4390000まで減らそう=Reduce General Horn's HP to 4390000
+
+ジェネラルホーンのHPを2190000まで減らそう=Reduce General Horn's HP to 2190000
+
+黒風の精霊のHPを10100000まで減らそう=Reduce Black Wind Spirit's HP to 10100000
+
+黒風の精霊のHPを9030000まで減らそう=Reduce Black Wind Spirit's HP to 9030000
+
+黒風の精霊のHPを5300000まで減らそう=Reduce Black Wind Spirit's HP to 5300000
+
+黒風の精霊のHPを2650000まで減らそう=Reduce Black Wind Spirit's HP to 2650000
+
+舎弟ネズミを15体倒そう=Defeat 15 Hench Rats.
 
 スペシャルバトルのボスのHPを14650000まで減らそう=Reduce the Special Battle boss's HP to 14650000
 
@@ -2018,6 +5112,8 @@
 スペシャルバトルのボスのHPを29200000まで減らそう=Reduce the Special Battle boss's HP to 29200000
 
 スペシャルバトルのボスのHPを26900000まで減らそう=Reduce the Special Battle boss's HP to 26900000
+
+大慾暴君・カジノ王のバリアを破ろう=Break the Casino King's barrier.
 
 スペシャルバトルのボスのHPを16400000まで減らそう=Reduce the Special Battle boss's HP to 16400000
 
@@ -2045,6 +5141,8 @@
 
 スペシャルバトルのボスのHPを2800000まで減らそう=Reduce the Special Battle boss's HP to 2800000
 
+子分を10体倒そう=Defeat 10 underlings.
+
 スペシャルバトルのボスのHPを64400000まで減らそう=Reduce the Special Battle boss's HP to 64400000
 
 スペシャルバトルのボスのHPを60800000まで減らそう=Reduce the Special Battle boss's HP to 60800000
@@ -2063,11 +5161,17 @@
 
 スペシャルバトルのボスのHPを38400000まで減らそう=Reduce the Special Battle boss's HP to 38400000
 
+トゥインクルウィッシュのシャドウを倒そう=Defeat the Shadows of Twinkle Wish.
+
 スペシャルバトルのボスのHPを23000000まで減らそう=Reduce the Special Battle boss's HP to 23000000
+
+リトルリリカルのシャドウを倒そう=Defeat the Shadows of Little Lyrical.
 
 スペシャルバトルのボスのHPを25300000まで減らそう=Reduce the Special Battle boss's HP to 25300000
 
 スペシャルバトルのボスのHPを12600000まで減らそう=Reduce the Special Battle boss's HP to 12600000
+
+ウタクラゲを25体倒そう=Defeat 25 Uta Jellyfish.
 
 スペシャルバトルのボスのHPを4500000まで減らそう=Reduce the Special Battle boss's HP to 4500000
 
@@ -2078,6 +5182,10 @@
 スペシャルバトルのボスのHPを68600000まで減らそう=Reduce the Special Battle boss's HP to 68600000
 
 スペシャルバトルのボスのHPを40000000まで減らそう=Reduce the Special Battle boss's HP to 40000000
+
+ミツキとユキのシャドウとお供モンスターを倒そう=Defeat the Shadows of Mitsuki and Yuki, along with their accompanying monsters.
+
+ターゲットを25体倒そう=Defeat 25 targets.
 
 スペシャルバトルのボスのHPを7300000まで減らそう=Reduce the Special Battle boss's HP to 7300000
 
@@ -2095,6 +5203,8 @@
 
 スペシャルバトルのボスのHPを2680000まで減らそう=Reduce the Special Battle boss's HP to 2680000
 
+クリスティーナとマツリのシャドウとお供モンスターを倒そう=Defeat the Shadows of Christina and Matsuri, along with their accompanying monsters.
+
 スペシャルバトルのボスのHPを110800000まで減らそう=Reduce the Special Battle boss's HP to 110800000
 
 スペシャルバトルのボスのHPを83100000まで減らそう=Reduce the Special Battle boss's HP to 83100000
@@ -2110,6 +5220,8 @@
 スペシャルバトルのボスのHPを3860000まで減らそう=Reduce the Special Battle boss's HP to 3860000
 
 スペシャルバトルのボスのHPを1960000まで減らそう=Reduce the Special Battle boss's HP to 1960000
+
+ターゲットを12体倒そう=Defeat 12 targets.
 
 スペシャルバトルのボスのHPを86700000まで減らそう=Reduce the Special Battle boss's HP to 86700000
 
@@ -2135,7 +5247,49 @@
 
 スペシャルバトルのボスのHPを2160000まで減らそう=Reduce the Special Battle boss's HP to 2160000
 
+スペシャルバトルの楽園の守護者のHPを123000000まで減らそう=Reduce the Guardian of Paradise's HP to 123,000,000 in the SPECIAL battle.
+
+スペシャルバトルの楽園の守護者のHPを101000000まで減らそう=Reduce the Guardian of Paradise's HP to 101,000,000 in the SPECIAL battle.
+
+楽園の守護者のMODE1をクリアしよう=Clear MODE 1 of the Guardian of Paradise.
+
+チカとツムギのシャドウとお供モンスターを倒そう=Defeat the Shadows of Chika and Tsumugi, along with their accompanying monsters.
+
+スペシャルバトルの楽園の守護者のHPを53200000まで減らそう=Reduce the Guardian of Paradise's HP to 53,200,000 in the SPECIAL battle.
+
+スペシャルバトルの楽園の守護者のHPを26600000まで減らそう=Reduce the Guardian of Paradise's HP to 26,600,000 in the SPECIAL battle.
+
+スペシャルバトルの楽園の守護者を討伐しよう=Defeat the Guardian of Paradise in the SPECIAL battle.
+
+スペシャルかエキシビションのバトルで楽園の守護者を5回以内に討伐しよう=Defeat the Guardian of Paradise in a SPECIAL or EXHIBITION battle within 5 attempts.
+
+スペシャルバトルの久遠の園を象る者のHPを65900000まで減らそう=Reduce the HP of the One Who Embodies the Eternal Garden to 65,900,000 in the SPECIAL battle.
+
+スペシャルバトルの久遠の園を象る者のHPを55800000まで減らそう=Reduce the HP of the One Who Embodies the Eternal Garden to 55,800,000 in the SPECIAL battle.
+
+久遠の園を象る者のMODE1をクリアしよう=Clear MODE 1 of the One Who Embodies the Eternal Garden.
+
+ノゾミ、ムイミ、カヤのシャドウを倒そう=Defeat the Shadows of Nozomi, Muimi, and Kaya.
+
+スペシャルバトルの久遠の園を象る者のHPを30400000まで減らそう=Reduce the HP of the One Who Embodies the Eternal Garden to 30,400,000 in the SPECIAL battle.
+
+スペシャルバトルの久遠の園を象る者のHPを15200000まで減らそう=Reduce the HP of the One Who Embodies the Eternal Garden to 15,200,000 in the SPECIAL battle.
+
+スペシャルバトルの久遠の園を象る者を討伐しよう=Defeat the One Who Embodies the Eternal Garden in the SPECIAL battle.
+
+スペシャルかエキシビションのバトルで久遠の園を象る者を5回以内に討伐しよう=Defeat the One Who Embodies the Eternal Garden in a SPECIAL or EXHIBITION battle within 5 attempts.
+
 グレーターゴーレムのHPを1200000まで減らそう=Reduce Greater Golem's HP to 1200000
+
+オーバーロードフォースのHPを8900000まで減らそう=Reduce Overlord Force's HP to 8900000
+
+オーバーロードフォースのHPを7900000まで減らそう=Reduce Overlord Force's HP to 7900000
+
+オーバーロードフォースのHPを4510000まで減らそう=Reduce Overlord Force's HP to 4510000
+
+オーバーロードフォースのHPを2290000まで減らそう=Reduce Overlord Force's HP to 2290000
+
+ターゲットを16体倒そう=Defeat 16 targets.
 
 スペシャルバトルのボスのHPを68400000まで減らそう=Reduce the Special Battle boss's HP to 68400000
 
@@ -2191,6 +5345,8 @@
 
 スペシャルバトルのボスのHPを99000000まで減らそう=Reduce the Special Battle boss's HP to 99000000
 
+ネネカ、アキノ、ユカリのシャドウを倒そう=Defeat the Shadows of Neneka, Akino, and Yukari.
+
 スペシャルバトルのボスのHPを57000000まで減らそう=Reduce the Special Battle boss's HP to 57000000
 
 スペシャルバトルのボスのHPを12100000まで減らそう=Reduce the Special Battle boss's HP to 12100000
@@ -2203,6 +5359,8 @@
 
 スペシャルバトルのボスのHPを76100000まで減らそう=Reduce the Special Battle boss's HP to 76100000
 
+エリコ、ニノン、スズナ、リノのシャドウを倒そう=Defeat the Shadows of Eriko, Ninon, Suzuna, and Rino.
+
 スペシャルバトルのボスのHPを47500000まで減らそう=Reduce the Special Battle boss's HP to 47500000
 
 スペシャルバトルのボスのHPを23700000まで減らそう=Reduce the Special Battle boss's HP to 23700000
@@ -2210,6 +5368,8 @@
 スペシャルバトルのボスのHPを14700000まで減らそう=Reduce the Special Battle boss's HP to 14700000
 
 スペシャルバトルのボスのHPを12700000まで減らそう=Reduce the Special Battle boss's HP to 12700000
+
+古代小兵を15体倒そう=Defeat 15 Ancient Foot Soldiers.
 
 スペシャルバトルのボスのHPを116200000まで減らそう=Reduce the Special Battle boss's HP to 116200000
 
@@ -2225,19 +5385,35 @@
 
 スペシャルバトルのボスのHPを105000000まで減らそう=Reduce the Special Battle boss's HP to 105000000
 
+アルターメイデンのシャドウを倒そう=Defeat the Shadows of Alter Maiden.
+
 スペシャルバトルのボスのHPを64000000まで減らそう=Reduce the Special Battle boss's HP to 64000000
 
 スペシャルバトルのボスのHPを36000000まで減らそう=Reduce the Special Battle boss's HP to 36000000
 
 スペシャルバトルのボスのHPを27000000まで減らそう=Reduce the Special Battle boss's HP to 27000000
 
+ターゲットを15体倒そう=Defeat 15 targets.
+
 SPECIALのボスのHPを108000000まで減らそう=Reduce the SPECIAL boss's HP to 108000000
 
 SPECIALのボスのHPを96000000まで減らそう=Reduce the SPECIAL boss's HP to 96000000
 
+SPECIALのMODE2をクリアしよう=Clear MODE 2 of the SPECIAL boss.
+
 SPECIALのボスのHPを56000000まで減らそう=Reduce the SPECIAL boss's HP to 56000000
 
 SPECIALのボスのHPを28000000まで減らそう=Reduce the SPECIAL boss's HP to 28000000
+
+SPECIALのボスを討伐しよう=Defeat the SPECIAL boss.
+
+SPECIALかEXHIBITIONでボスを5回以内に討伐しよう=Defeat the boss in a SPECIAL or EXHIBITION battle within 5 attempts.
+
+EXHIBITION＋のMODE1をクリアしよう=Clear MODE 1 of EXHIBITION+.
+
+EXHIBITION＋のMODE2をクリアしよう=Clear MODE 2 of EXHIBITION+.
+
+EXHIBITION＋でボスを5回以内に討伐しよう=Defeat the boss in EXHIBITION+ within 5 attempts.
 
 SPECIALのボスのHPを26000000まで減らそう=Reduce the SPECIAL boss's HP to 26000000
 
@@ -2250,6 +5426,10 @@ SPECIALのボスのHPを6000000まで減らそう=Reduce the SPECIAL boss's HP t
 SPECIALのボスのHPを98000000まで減らそう=Reduce the SPECIAL boss's HP to 98000000
 
 SPECIALのボスのHPを76000000まで減らそう=Reduce the SPECIAL boss's HP to 76000000
+
+SPECIALのMODE1をクリアしよう=Clear MODE 1 of the SPECIAL boss.
+
+プチメテオを30個壊そう=Destroy 30 Petit Meteors.
 
 SPECIALのボスのHPを36000000まで減らそう=Reduce the SPECIAL boss's HP to 36000000
 
@@ -2264,6 +5444,76 @@ SPECIALのボスのHPを30000000まで減らそう=Reduce the SPECIAL boss's HP 
 SPECIALのボスのHPを18700000まで減らそう=Reduce the SPECIAL boss's HP to 18700000
 
 SPECIALのボスのHPを9400000まで減らそう=Reduce the SPECIAL boss's HP to 9400000
+
+SPECIALの赤い霧の精霊のHPを112000000まで減らそう=Reduce the Red Mist Spirit's HP to 112,000,000 in the SPECIAL battle.
+
+SPECIALの赤い霧の精霊のHPを104000000まで減らそう=Reduce the Red Mist Spirit's HP to 104,000,000 in the SPECIAL battle.
+
+赤い霧の精霊のMODE2をクリアしよう=Clear MODE 2 of the Red Mist Spirit.
+
+SPECIALの赤い霧の精霊のHPを64000000まで減らそう=Reduce the Red Mist Spirit's HP to 64,000,000 in the SPECIAL battle.
+
+SPECIALの赤い霧の精霊のHPを32000000まで減らそう=Reduce the Red Mist Spirit's HP to 32,000,000 in the SPECIAL battle.
+
+SPECIALの赤い霧の精霊を討伐しよう=Defeat the Red Mist Spirit in the SPECIAL battle.
+
+SPECIALかEXHIBITIONで赤い霧の精霊を5回以内に討伐しよう=Defeat the Red Mist Spirit in a SPECIAL or EXHIBITION battle within 5 attempts.
+
+EXHIBITION＋で赤い霧の精霊のMODE1をクリアしよう=Clear MODE 1 of the Red Mist Spirit in EXHIBITION+.
+
+EXHIBITION＋で赤い霧の精霊のMODE2をクリアしよう=Clear MODE 2 of the Red Mist Spirit in EXHIBITION+.
+
+EXHIBITION＋で赤い霧の精霊を5回以内に討伐しよう=Defeat the Red Mist Spirit in EXHIBITION+ within 5 attempts.
+
+SPECIALの顕れる苦衷 アイラ＆シナツのHPを112000000まで減らそう=Reduce the HP of Manifested Agony Aira & Shinatsu to 112,000,000 in the SPECIAL battle.
+
+SPECIALの顕れる苦衷 アイラ＆シナツのHPを104000000まで減らそう=Reduce the HP of Manifested Agony Aira & Shinatsu to 104,000,000 in the SPECIAL battle.
+
+顕れる苦衷 アイラ＆シナツのMODE1をクリアしよう=Clear MODE 1 of Manifested Agony Aira & Shinatsu.
+
+SPECIALの顕れる苦衷 アイラ＆シナツのHPを88000000まで減らそう=Reduce the HP of Manifested Agony Aira & Shinatsu to 88,000,000 in the SPECIAL battle.
+
+SPECIALの顕れる苦衷 アイラ＆シナツのHPを80000000まで減らそう=Reduce the HP of Manifested Agony Aira & Shinatsu to 80,000,000 in the SPECIAL battle.
+
+顕れる苦衷 アイラ＆シナツのMODE2をクリアしよう=Clear MODE 2 of Manifested Agony Aira & Shinatsu.
+
+SPECIALの顕れる苦衷 アイラ＆シナツのHPを48000000まで減らそう=Reduce the HP of Manifested Agony Aira & Shinatsu to 48,000,000 in the SPECIAL battle.
+
+SPECIALの顕れる苦衷 アイラ＆シナツのHPを24000000まで減らそう=Reduce the HP of Manifested Agony Aira & Shinatsu to 24,000,000 in the SPECIAL battle.
+
+SPECIALの顕れる苦衷 アイラ＆シナツを討伐しよう=Defeat Manifested Agony Aira & Shinatsu in the SPECIAL battle.
+
+SPECIALかEXHIBITIONで顕れる苦衷 アイラ＆シナツを5回以内に討伐しよう=Defeat Manifested Agony Aira & Shinatsu in a SPECIAL or EXHIBITION battle within 5 attempts.
+
+EXHIBITION＋で顕れる苦衷 アイラ＆シナツのMODE1をクリアしよう=Clear MODE 1 of Manifested Agony Aira & Shinatsu in EXHIBITION+.
+
+EXHIBITION＋で顕れる苦衷 アイラ＆シナツのMODE2をクリアしよう=Clear MODE 2 of Manifested Agony Aira & Shinatsu in EXHIBITION+.
+
+EXHIBITION＋で顕れる苦衷 アイラ＆シナツを5回以内に討伐しよう=Defeat Manifested Agony Aira & Shinatsu in EXHIBITION+ within 5 attempts.
+
+SPECIALの楽園の守護者のHPを26000000まで減らそう=Reduce the Guardian of Paradise's HP to 26,000,000 in the SPECIAL battle.
+
+SPECIALの楽園の守護者のHPを23000000まで減らそう=Reduce the Guardian of Paradise's HP to 23,000,000 in the SPECIAL battle.
+
+SPECIALの楽園の守護者のHPを13340000まで減らそう=Reduce the Guardian of Paradise's HP to 13,340,000 in the SPECIAL battle.
+
+SPECIALの楽園の守護者のHPを6670000まで減らそう=Reduce the Guardian of Paradise's HP to 6,670,000 in the SPECIAL battle.
+
+SPECIALの楽園の守護者を討伐しよう=Defeat the Guardian of Paradise in the SPECIAL battle.
+
+SPECIALかEXHIBITIONで楽園の守護者を5回以内に討伐しよう=Defeat the Guardian of Paradise in a SPECIAL or EXHIBITION battle within 5 attempts.
+
+SPECIALの久遠の園を象る者のHPを13970000まで減らそう=Reduce the HP of the One Who Embodies the Eternal Garden to 13,970,000 in the SPECIAL battle.
+
+SPECIALの久遠の園を象る者のHPを11940000まで減らそう=Reduce the HP of the One Who Embodies the Eternal Garden to 11,940,000 in the SPECIAL battle.
+
+SPECIALの久遠の園を象る者のHPを6610000まで減らそう=Reduce the HP of the One Who Embodies the Eternal Garden to 6,610,000 in the SPECIAL battle.
+
+SPECIALの久遠の園を象る者のHPを3300000まで減らそう=Reduce the HP of the One Who Embodies the Eternal Garden to 3,300,000 in the SPECIAL battle.
+
+SPECIALの久遠の園を象る者を討伐しよう=Defeat the One Who Embodies the Eternal Garden in the SPECIAL battle.
+
+SPECIALかEXHIBITIONで久遠の園を象る者を5回以内に討伐しよう=Defeat the One Who Embodies the Eternal Garden in a SPECIAL or EXHIBITION battle within 5 attempts.
 
 SPECIALのボスのHPを114400000まで減らそう=Reduce the SPECIAL boss's HP to 114400000
 
@@ -2283,6 +5533,32 @@ SPECIALのボスのHPを7340000まで減らそう=Reduce the SPECIAL boss's HP t
 
 SPECIALのボスのHPを3660000まで減らそう=Reduce the SPECIAL boss's HP to 3660000
 
+SPECIALかEXHIBITIONのバトルでボスを5回以内に討伐しよう=Defeat the boss in a SPECIAL or EXHIBITION battle within 5 attempts.
+
+SPECIALの赤い霧の精霊のMODE1をクリアしよう=Clear MODE 1 of the Red Mist Spirit in the SPECIAL battle.
+
+SPECIALの赤い霧の精霊のMODE2をクリアしよう=Clear MODE 2 of the Red Mist Spirit in the SPECIAL battle.
+
+SPECIALの顕れる苦衷 アイラ＆シナツのMODE1をクリアしよう=Clear MODE 1 of Manifested Agony Aira & Shinatsu in the SPECIAL battle.
+
+SPECIALの顕れる苦衷 アイラ＆シナツのMODE2をクリアしよう=Clear MODE 2 of Manifested Agony Aira & Shinatsu in the SPECIAL battle.
+
+SPECIALのラウドラパーンのMODE1をクリアしよう=Clear MODE 1 of Raudrapan in the SPECIAL battle.
+
+SPECIALのラウドラパーンのMODE2をクリアしよう=Clear MODE 2 of Raudrapan in the SPECIAL battle.
+
+SPECIALのラウドラパーンを討伐しよう=Defeat Raudrapan in the SPECIAL battle.
+
+SPECIALかEXHIBITIONでラウドラパーンを5回以内に討伐しよう=Defeat Raudrapan in a SPECIAL or EXHIBITION battle within 5 attempts.
+
+SPECIALの葛藤のうえきちゃんのMODE1をクリアしよう=Clear MODE 1 of Uekichan of Conflict in the SPECIAL battle.
+
+SPECIALの葛藤のうえきちゃんのMODE2をクリアしよう=Clear MODE 2 of Uekichan of Conflict in the SPECIAL battle.
+
+SPECIALの葛藤のうえきちゃんを討伐しよう=Defeat Uekichan of Conflict in the SPECIAL battle.
+
+SPECIALかEXHIBITIONで葛藤のうえきちゃんを5回以内に討伐しよう=Defeat Uekichan of Conflict in a SPECIAL or EXHIBITION battle within 5 attempts.
+
 スペシャルバトルのボスのHPを86500000まで減らそう=Reduce the Special Battle boss's HP to 86500000
 
 スペシャルバトルのボスのHPを76500000まで減らそう=Reduce the Special Battle boss's HP to 76500000
@@ -2290,6 +5566,8 @@ SPECIALのボスのHPを3660000まで減らそう=Reduce the SPECIAL boss's HP t
 スペシャルバトルのボスのHPを57900000まで減らそう=Reduce the Special Battle boss's HP to 57900000
 
 スペシャルバトルのボスのHPを49200000まで減らそう=Reduce the Special Battle boss's HP to 49200000
+
+クウカ、シノブ、ランファのシャドウを倒そう=Defeat the Shadows of Kuuka, Shinobu, and Ranpha.
 
 スペシャルバトルのボスのHPを99300000まで減らそう=Reduce the Special Battle boss's HP to 99300000
 
@@ -2439,6 +5717,452 @@ MODE2のお供のモンスターを全て倒そう=Defeat all accompanying monst
 スペシャルバトルのボスのHPを2500000まで減らそう=Reduce the Special Battle boss's HP to 2,500,000
 
 // --- hatsune_emblem_mission ---
+しりとりドラゴンズのワード図鑑で253ワード集める=Collect 253 words in the Shiritori Dragons Word Encyclopedia.
+
+しりとりドラゴンズのワード図鑑で505ワード集める=Collect 505 words in the Shiritori Dragons Word Encyclopedia.
+
+忍びの頭領ハンゾウを1体倒そう（NORMAL限定）=Defeat the Ninja Chief Hanzou once (NORMAL only).
+
+忍びの頭領ハンゾウを1体倒そう（HARD限定）=Defeat the Ninja Chief Hanzou once (HARD only).
+
+忍びの頭領ハンゾウを1体倒そう（VERY HARD限定）=Defeat the Ninja Chief Hanzou once (VERY HARD only).
+
+忍びの頭領ハンゾウを1体倒そう（SPECIAL限定）=Defeat the Ninja Chief Hanzou once (SPECIAL only).
+
+チュウチュウパニック！　チーズお守り大作戦！で累計スコアを192000以上獲得=Earn a cumulative score of at least 192,000 in Chu-Chu Panic! Cheese Charm Operation!
+
+チュウチュウパニック！　チーズお守り大作戦！で累計スコアを480000以上獲得=Earn a cumulative score of at least 480,000 in Chu-Chu Panic! Cheese Charm Operation!
+
+チュウチュウパニック！　チーズお守り大作戦！で累計コインを5000以上獲得=Earn at least 5,000 cumulative coins in Chu-Chu Panic! Cheese Charm Operation!
+
+黒の王ジャバウォックを1体倒そう（HARD限定）=Defeat the Dark King Jabberwock once (HARD only).
+
+黒の王ジャバウォックを1体倒そう（SPECIAL限定）=Defeat the Dark King Jabberwock once (SPECIAL only).
+
+覚醒・浮気星を1体倒そう（NORMAL限定）=Defeat the Awakened Fickle Star once (NORMAL only).
+
+覚醒・浮気星を1体倒そう（HARD限定）=Defeat the Awakened Fickle Star once (HARD only).
+
+覚醒・浮気星を1体倒そう（VERY HARD限定）=Defeat the Awakened Fickle Star once (VERY HARD only).
+
+覚醒・浮気星を1体倒そう（SPECIAL限定）=Defeat the Awakened Fickle Star once (SPECIAL only).
+
+渚の暴君・鮫吉を1体倒そう（NORMAL限定）=Defeat the Shoreline Tyrant Samekichi once (NORMAL only).
+
+渚の暴君・鮫吉を1体倒そう（HARD限定）=Defeat the Shoreline Tyrant Samekichi once (HARD only).
+
+渚の暴君・鮫吉を1体倒そう（VERY HARD限定）=Defeat the Shoreline Tyrant Samekichi once (VERY HARD only).
+
+渚の暴君・鮫吉を1体倒そう（SPECIAL限定）=Defeat the Shoreline Tyrant Samekichi once (SPECIAL only).
+
+猛訓打撃道！ ミサトのホームランドリルで累計スコアを50000以上獲得=Earn a cumulative score of at least 50,000 in Intensive Batting Training! Misato's Home Run Drill.
+
+猛訓打撃道！ ミサトのホームランドリルのNORMALで条件を満たす=Meet the requirements in NORMAL mode of Intensive Batting Training! Misato's Home Run Drill.
+
+猛訓打撃道！ ミサトのホームランドリルのHARDで条件を満たす=Meet the requirements in HARD mode of Intensive Batting Training! Misato's Home Run Drill.
+
+猛訓打撃道！ ミサトのホームランドリルのVERY HARDで条件を満たす=Meet the requirements in VERY HARD mode of Intensive Batting Training! Misato's Home Run Drill.
+
+猛訓打撃道！ ミサトのホームランドリルのEXTRAで条件を満たす=Meet the requirements in EXTRA mode of Intensive Batting Training! Misato's Home Run Drill.
+
+暴走のイノセントボウを1体倒そう （NORMAL限定）=Defeat the Rampaging Innocent Bow once (NORMAL only).
+
+暴走のイノセントボウを1体倒そう （HARD限定）=Defeat the Rampaging Innocent Bow once (HARD only).
+
+暴走のイノセントボウを1体倒そう （VERY HARD限定）=Defeat the Rampaging Innocent Bow once (VERY HARD only).
+
+暴走のイノセントボウを1体倒そう （SPECIAL限定）=Defeat the Rampaging Innocent Bow once (SPECIAL only).
+
+叫怖のゴーストファーザーを1体倒そう（NORMAL限定）=Defeat the Terrifying Ghost Father once (NORMAL only).
+
+叫怖のゴーストファーザーを1体倒そう（HARD限定）=Defeat the Terrifying Ghost Father once (HARD only).
+
+叫怖のゴーストファーザーを1体倒そう（VERY HARD限定）=Defeat the Terrifying Ghost Father once (VERY HARD only).
+
+叫怖のゴーストファーザーを1体倒そう（SPECIAL限定）=Defeat the Terrifying Ghost Father once (SPECIAL only).
+
+アンチビースト de Mを1体倒そう （NORMAL限定）=Defeat Anti-Beast de M once (NORMAL only).
+
+アンチビースト de Mを1体倒そう （HARD限定）=Defeat Anti-Beast de M once (HARD only).
+
+アンチビースト de Mを1体倒そう （VERY HARD限定）=Defeat Anti-Beast de M once (VERY HARD only).
+
+アンチビースト de Mを1体倒そう （SPECIAL限定）=Defeat Anti-Beast de M once (SPECIAL only).
+
+ドミネイテッドスノーマンを1体倒そう（NORMAL限定）=Defeat the Dominated Snowman once (NORMAL only).
+
+ドミネイテッドスノーマンを1体倒そう（HARD限定）=Defeat the Dominated Snowman once (HARD only).
+
+ドミネイテッドスノーマンを1体倒そう（VERY HARD限定）=Defeat the Dominated Snowman once (VERY HARD only).
+
+ドミネイテッドスノーマンを1体倒そう（SPECIAL限定）=Defeat the Dominated Snowman once (SPECIAL only).
+
+グレートトゥンヌスを1体倒そう　（NORMAL限定）=Defeat 1 Great Tunnus (NORMAL only).
+
+グレートトゥンヌスを1体倒そう　（HARD限定）=Defeat 1 Great Tunnus (HARD only).
+
+グレートトゥンヌスを1体倒そう　（VERY HARD限定）=Defeat 1 Great Tunnus (VERY HARD only).
+
+グレートトゥンヌスを1体倒そう　（SPECIAL限定）=Defeat 1 Great Tunnus (SPECIAL only).
+
+ジェネラルホーンを1体倒そう（NORMAL限定）=Defeat 1 General Horn (NORMAL only).
+
+ジェネラルホーンを1体倒そう（HARD限定）=Defeat 1 General Horn (HARD only).
+
+ジェネラルホーンを1体倒そう（VERY HARD限定）=Defeat 1 General Horn (VERY HARD only).
+
+ジェネラルホーンを1体倒そう（SPECIAL限定）=Defeat 1 General Horn (SPECIAL only).
+
+黒風の精霊を1体倒そう（NORMAL限定）=Defeat 1 Black Wind Spirit (NORMAL only).
+
+黒風の精霊を1体倒そう（HARD限定）=Defeat 1 Black Wind Spirit (HARD only).
+
+黒風の精霊を1体倒そう（VERY HARD限定）=Defeat 1 Black Wind Spirit (VERY HARD only).
+
+黒風の精霊を1体倒そう（SPECIAL限定）=Defeat 1 Black Wind Spirit (SPECIAL only).
+
+魔物の姫を1体倒そう （NORMAL限定）=Defeat 1 Monster Princess (NORMAL only).
+
+魔物の姫を1体倒そう （HARD限定）=Defeat 1 Monster Princess (HARD only).
+
+魔物の姫を1体倒そう （VERY HARD限定）=Defeat 1 Monster Princess (VERY HARD only).
+
+魔物の姫を1体倒そう （SPECIAL限定）=Defeat 1 Monster Princess (SPECIAL only).
+
+名もなき芸術を1体倒そう（NORMAL限定）=Defeat 1 Nameless Art (NORMAL only).
+
+名もなき芸術を1体倒そう（HARD限定）=Defeat 1 Nameless Art (HARD only).
+
+名もなき芸術を1体倒そう（VERY HARD限定）=Defeat 1 Nameless Art (VERY HARD only).
+
+名もなき芸術を1体倒そう（SPECIAL限定）=Defeat 1 Nameless Art (SPECIAL only).
+
+バースト・タイムラーベを1体倒そう（NORMAL限定）=Defeat 1 Burst Time Rabe (NORMAL only).
+
+バースト・タイムラーベを1体倒そう（HARD限定）=Defeat 1 Burst Time Rabe (HARD only).
+
+バースト・タイムラーベを1体倒そう（VERY HARD限定）=Defeat 1 Burst Time Rabe (VERY HARD only).
+
+バースト・タイムラーベを1体倒そう（SPECIAL限定）=Defeat 1 Burst Time Rabe (SPECIAL only).
+
+しりとりドラゴンズのワード図鑑で753ワード集める=Collect 753 words in the Shiritori Dragons Word Book.
+
+究極玩具王 メガトイキングを1体倒そう（HARD限定）=Defeat 1 Ultimate Toy King Mega Toy King (HARD only).
+
+究極玩具王 メガトイキングを1体倒そう（SPECIAL限定）=Defeat 1 Ultimate Toy King Mega Toy King (SPECIAL only).
+
+得意な宿題を1回終わらせよう=Finish one homework assignment you are good at.
+
+ちょっと苦手な宿題を1回終わらせよう=Finish one homework assignment you find a little difficult.
+
+夏休み最後まで残りし宿題を1回終わらせよう=Finish one piece of homework left until the end of summer vacation.
+
+夏休みの絵日記を全て閲覧する=View all of the Summer Vacation Picture Diaries.
+
+クイーンウタクラゲを1体倒そう（HARD限定）=Defeat 1 Queen Utakurage (HARD only).
+
+クイーンウタクラゲを1体倒そう（SPECIAL限定）=Defeat 1 Queen Utakurage (SPECIAL only).
+
+グッズエリアでグッズ全体の50%獲得しよう=Obtain 50% of all merchandise in the Goods Area.
+
+グッズエリアで全種類のグッズを獲得しよう=Obtain every type of merchandise in the Goods Area.
+
+ドクターギグルを1体倒そう（NORMAL限定）=Defeat 1 Doctor Giggle (NORMAL only).
+
+ドクターギグルを1体倒そう（HARD限定）=Defeat 1 Doctor Giggle (HARD only).
+
+ドクターギグルを1体倒そう（VERY HARD限定）=Defeat 1 Doctor Giggle (VERY HARD only).
+
+ドクターギグルを1体倒そう（SPECIAL限定）=Defeat 1 Doctor Giggle (SPECIAL only).
+
+哀暴のわたあめちゃんを1体倒そう（HARD限定）=Defeat 1 Raging Cotton Candy-chan (HARD only).
+
+哀暴のわたあめちゃんを1体倒そう（SPECIAL限定）=Defeat 1 Raging Cotton Candy-chan (SPECIAL only).
+
+アンチビースト・トリニティを1体倒そう（NORMAL限定）=Defeat 1 Anti-Beast Trinity (NORMAL only).
+
+アンチビースト・トリニティを1体倒そう（HARD限定）=Defeat 1 Anti-Beast Trinity (HARD only).
+
+アンチビースト・トリニティを1体倒そう（VERY HARD限定）=Defeat 1 Anti-Beast Trinity (VERY HARD only).
+
+アンチビースト・トリニティを1体倒そう（SPECIAL限定）=Defeat 1 Anti-Beast Trinity (SPECIAL only).
+
+ひとりぼっちの聖夜の妖精を1体倒そう（HARD限定）=Defeat 1 Lonely Christmas Eve Fairy (HARD only).
+
+ひとりぼっちの聖夜の妖精を1体倒そう（SPECIAL限定）=Defeat 1 Lonely Christmas Eve Fairy (SPECIAL only).
+
+プリンを全66種類食べよう=Eat all 66 types of pudding.
+
+プリンノートを100％コンプリートしよう=Complete the Pudding Notebook 100%.
+
+邪牛神モーモンを1体倒そう（NORMAL限定）=Defeat 1 Evil Ox God Moomon (NORMAL only).
+
+邪牛神モーモンを1体倒そう（HARD限定）=Defeat 1 Evil Ox God Moomon (HARD only).
+
+邪牛神モーモンを1体倒そう（VERY HARD限定）=Defeat 1 Evil Ox God Moomon (VERY HARD only).
+
+邪牛神モーモンを1体倒そう（SPECIAL限定）=Defeat 1 Evil Ox God Moomon (SPECIAL only).
+
+グレーターゴーレムを1体倒そう（NORMAL限定）=Defeat 1 Greater Golem (NORMAL only).
+
+グレーターゴーレムを1体倒そう（HARD限定）=Defeat 1 Greater Golem (HARD only).
+
+グレーターゴーレムを1体倒そう（VERY HARD限定）=Defeat 1 Greater Golem (VERY HARD only).
+
+グレーターゴーレムを1体倒そう（SPECIAL限定）=Defeat 1 Greater Golem (SPECIAL only).
+
+オーバーロードフォースを1体倒そう（NORMAL限定）=Defeat 1 Overlord Force (NORMAL only).
+
+オーバーロードフォースを1体倒そう（HARD限定）=Defeat 1 Overlord Force (HARD only).
+
+オーバーロードフォースを1体倒そう（VERY HARD限定）=Defeat 1 Overlord Force (VERY HARD only).
+
+オーバーロードフォースを1体倒そう（SPECIAL限定）=Defeat 1 Overlord Force (SPECIAL only).
+
+讐鼠・怒髪天のチュウジを1体倒そう（NORMAL限定）=Defeat 1 Chuuji the Vengeful Rat (NORMAL only).
+
+讐鼠・怒髪天のチュウジを1体倒そう（HARD限定）=Defeat 1 Chuuji the Vengeful Rat (HARD only).
+
+讐鼠・怒髪天のチュウジを1体倒そう（VERY HARD限定）=Defeat 1 Chuuji the Vengeful Rat (VERY HARD only).
+
+讐鼠・怒髪天のチュウジを1体倒そう（SPECIAL限定）=Defeat 1 Chuuji the Vengeful Rat (SPECIAL only).
+
+大慾暴君・カジノ王を1体倒そう（NORMAL限定）=Defeat 1 Casino King, the Greedy Tyrant (NORMAL only).
+
+大慾暴君・カジノ王を1体倒そう（HARD限定）=Defeat 1 Casino King, the Greedy Tyrant (HARD only).
+
+大慾暴君・カジノ王を1体倒そう（VERY HARD限定）=Defeat 1 Casino King, the Greedy Tyrant (VERY HARD only).
+
+大慾暴君・カジノ王を1体倒そう（SPECIAL限定）=Defeat 1 Casino King, the Greedy Tyrant (SPECIAL only).
+
+解放されし財宝の守護者を1体倒そう（NORMAL限定）=Defeat 1 Freed Treasure Guardian (NORMAL only).
+
+解放されし財宝の守護者を1体倒そう（HARD限定）=Defeat 1 Freed Treasure Guardian (HARD only).
+
+解放されし財宝の守護者を1体倒そう（VERY HARD限定）=Defeat 1 Freed Treasure Guardian (VERY HARD only).
+
+解放されし財宝の守護者を1体倒そう（SPECIAL限定）=Defeat 1 Freed Treasure Guardian (SPECIAL only).
+
+アストライアタケモドキを1体倒そう（SPECIAL限定）=Defeat 1 Astraia Mimic Mushroom (SPECIAL only).
+
+海将タツノココマンダーを1体倒そう（SPECIAL限定）=Defeat 1 Sea Commander Tatsunoko Commander (SPECIAL only).
+
+難易度EXTRAで1度にスコアを115000以上獲得しよう=Earn a score of at least 115,000 in a single run on EXTRA difficulty.
+
+難易度EXTRAで1度にスコアを135000以上獲得しつつ、全ラウンド1着でゴールしよう=Earn a score of at least 135,000 in a single run on EXTRA difficulty and finish every round in 1st place.
+
+ムーンレイゲートを1体倒そう（SPECIAL限定）=Defeat 1 Moon Ray Gate (SPECIAL only).
+
+みゅ～ちゃん すくすく日記を全て閲覧する=View all of Myu-chan's Growing Diary.
+
+哀執のバロメッツを1体倒そう（NORMAL限定）=Defeat 1 Grieving Barometz (NORMAL only).
+
+哀執のバロメッツを1体倒そう（VERY HARD限定）=Defeat 1 Grieving Barometz (VERY HARD only).
+
+哀執のバロメッツを1体倒そう（SPECIAL限定）=Defeat 1 Grieving Barometz (SPECIAL only).
+
+狂乱の配信者・カガミを1体倒そう（HARD限定）=Defeat 1 Kagami, the Frenzied Streamer (HARD only).
+
+狂乱の配信者・カガミを1体倒そう（SPECIAL限定）=Defeat 1 Kagami, the Frenzied Streamer (SPECIAL only).
+
+オブシダンゴーレムを1体倒そう（NORMAL限定）=Defeat 1 Obsidian Golem (NORMAL only).
+
+オブシダンゴーレムを1体倒そう（HARD限定）=Defeat 1 Obsidian Golem (HARD only).
+
+オブシダンゴーレムを1体倒そう（VERY HARD限定）=Defeat 1 Obsidian Golem (VERY HARD only).
+
+オブシダンゴーレムを1体倒そう（SPECIAL限定）=Defeat 1 Obsidian Golem (SPECIAL only).
+
+アンハッピートレントを1体倒そう（HARD限定）=Defeat 1 Unhappy Treant (HARD only).
+
+アンハッピートレントを1体倒そう（VERY HARD限定）=Defeat 1 Unhappy Treant (VERY HARD only).
+
+アンハッピートレントを1体倒そう（SPECIAL限定）=Defeat 1 Unhappy Treant (SPECIAL only).
+
+穢れし湯ノ神・陽卵を1体倒そう（HARD限定）=Defeat 1 Defiled Hot Spring Deity Yoran (HARD only).
+
+穢れし湯ノ神・陽卵を1体倒そう（SPECIAL限定）=Defeat 1 Defiled Hot Spring Deity Yoran (SPECIAL only).
+
+楽園の守護者を1体倒そう（HARD限定）=Defeat 1 Guardian of Paradise (HARD only).
+
+楽園の守護者を1体倒そう（SPECIAL限定）=Defeat 1 Guardian of Paradise (SPECIAL only).
+
+久遠の園を象る者を1体倒そう（NORMAL限定）=Defeat 1 One Who Shapes the Eternal Garden (NORMAL only).
+
+久遠の園を象る者を1体倒そう（HARD限定）=Defeat 1 One Who Shapes the Eternal Garden (HARD only).
+
+久遠の園を象る者を1体倒そう（SPECIAL限定）=Defeat 1 One Who Shapes the Eternal Garden (SPECIAL only).
+
+願福寄災の招き猫を1体倒そう（NORMAL限定）=Defeat 1 Lucky Cat of Fortune and Calamity (NORMAL only).
+
+願福寄災の招き猫を1体倒そう（HARD限定）=Defeat 1 Lucky Cat of Fortune and Calamity (HARD only).
+
+願福寄災の招き猫を1体倒そう（SPECIAL限定）=Defeat 1 Lucky Cat of Fortune and Calamity (SPECIAL only).
+
+ダイオウショウジョウを1体倒そう（NORMAL限定）=Defeat 1 Daiōshōjō (NORMAL only).
+
+ダイオウショウジョウを1体倒そう（HARD限定）=Defeat 1 Daiōshōjō (HARD only).
+
+ダイオウショウジョウを1体倒そう（SPECIAL限定）=Defeat 1 Daiōshōjō (SPECIAL only).
+
+叡智の錬金術師・モーヴを1体倒そう（HARD限定）=Defeat 1 Wise Alchemist Mauve (HARD only).
+
+叡智の錬金術師・モーヴを1体倒そう（SPECIAL限定）=Defeat 1 Wise Alchemist Mauve (SPECIAL only).
+
+変貌せし従者・ブラドを1体倒そう（NORMAL限定）=Defeat 1 Transformed Attendant Blado (NORMAL only).
+
+変貌せし従者・ブラドを1体倒そう（HARD限定）=Defeat 1 Transformed Attendant Blado (HARD only).
+
+変貌せし従者・ブラドを1体倒そう（SPECIAL限定）=Defeat 1 Transformed Attendant Blado (SPECIAL only).
+
+ユキの審美会のストーリーを全て閲覧する=View all stories from Yuki's Aesthetic Gathering.
+
+復活の白き島クジラを1体倒そう（HARD限定）=Defeat 1 Revived White Island Whale (HARD only).
+
+復活の白き島クジラを1体倒そう（SPECIAL限定）=Defeat 1 Revived White Island Whale (SPECIAL only).
+
+グラッジレイスを1体倒そう（HARD限定）=Defeat 1 Grudge Wraith (HARD only).
+
+グラッジレイスを1体倒そう（SPECIAL限定）=Defeat 1 Grudge Wraith (SPECIAL only).
+
+放たれし暴魔・アルゲースを1体倒そう（NORMAL限定）=Defeat 1 Released Rampaging Demon Algees (NORMAL only).
+
+放たれし暴魔・アルゲースを1体倒そう（HARD限定）=Defeat 1 Released Rampaging Demon Algees (HARD only).
+
+放たれし暴魔・アルゲースを1体倒そう（SPECIAL限定）=Defeat 1 Released Rampaging Demon Algees (SPECIAL only).
+
+「放課後クイズエデュケーション」にてキャルとの思い出ゲージをmaxにしよう=In 'After-School Quiz Education,' max out the Memory Gauge with Kyaru.
+
+「放課後クイズエデュケーション」にてスズナとの思い出ゲージをmaxにしよう=In 'After-School Quiz Education,' max out the Memory Gauge with Suzuna.
+
+「放課後クイズエデュケーション」でアーカイブを30%解放しよう=Unlock 30% of the Archive in 'After-School Quiz Education'.
+
+「放課後クイズエデュケーション」でアーカイブを60%解放しよう=Unlock 60% of the Archive in 'After-School Quiz Education'.
+
+「放課後クイズエデュケーション」でアーカイブを100%解放しよう=Unlock 100% of the Archive in 'After-School Quiz Education'.
+
+カリドを1体倒そう（NORMAL限定）=Defeat 1 Karido (NORMAL only).
+
+カリドを1体倒そう（HARD限定）=Defeat 1 Karido (HARD only).
+
+カリドを1体倒そう（SPECIAL限定）=Defeat 1 Karido (SPECIAL only).
+
+夢幻のマリッジ・シムのストーリーを全て閲覧=View all stories in 'Dreamy Marriage Sim'.
+
+ミソラを1体倒そう（NORMAL限定）=Defeat 1 Misora (NORMAL only).
+
+ミソラを1体倒そう（HARD限定）=Defeat 1 Misora (HARD only).
+
+ミソラを1体倒そう（SPECIAL限定）=Defeat 1 Misora (SPECIAL only).
+
+旅と成長（と反省）の記録の内容を全て閲覧する=View all of 'Records of Travel and Growth (and Reflection)'.
+
+バジリスク・アロスを1体倒そう（NORMAL限定）=Defeat 1 Basilisk Aros (NORMAL only).
+
+バジリスク・アロスを1体倒そう（HARD限定）=Defeat 1 Basilisk Aros (HARD only).
+
+バジリスク・アロスを1体倒そう（SPECIAL限定）=Defeat 1 Basilisk Aros (SPECIAL only).
+
+メテオ・イン・ドリームを1体倒そう（HARD限定）=Defeat 1 Meteor in Dream (HARD only).
+
+メテオ・イン・ドリームを1体倒そう（SPECIAL限定）=Defeat 1 Meteor in Dream (SPECIAL only).
+
+初夢チャレンジのストーリーを全て閲覧する=View all stories in 'First Dream Challenge'.
+
+赤い霧の精霊を1体倒そう（HARD限定）=Defeat 1 Red Mist Spirit (HARD only).
+
+赤い霧の精霊を1体倒そう（SPECIAL限定）=Defeat 1 Red Mist Spirit (SPECIAL only).
+
+顕れる苦衷 アイラ＆シナツを1体倒そう（NORMAL限定）=Defeat 1 Manifested Anguish Aira & Shinatsu (NORMAL only).
+
+顕れる苦衷 アイラ＆シナツを1体倒そう（HARD限定）=Defeat 1 Manifested Anguish Aira & Shinatsu (HARD only).
+
+顕れる苦衷 アイラ＆シナツを1体倒そう（SPECIAL限定）=Defeat 1 Manifested Anguish Aira & Shinatsu (SPECIAL only).
+
+奈落の聖女トミヱを1体倒そう（NORMAL限定）=Defeat 1 Abyssal Saint Tomie (NORMAL only).
+
+奈落の聖女トミヱを1体倒そう（HARD限定）=Defeat 1 Abyssal Saint Tomie (HARD only).
+
+奈落の聖女トミヱを1体倒そう（SPECIAL限定）=Defeat 1 Abyssal Saint Tomie (SPECIAL only).
+
+剛雷獣・ライガホーンを1体倒そう（NORMAL限定）=Defeat 1 Fierce Thunder Beast Raigahorn (NORMAL only).
+
+剛雷獣・ライガホーンを1体倒そう（HARD限定）=Defeat 1 Fierce Thunder Beast Raigahorn (HARD only).
+
+剛雷獣・ライガホーンを1体倒そう（SPECIAL限定）=Defeat 1 Fierce Thunder Beast Raigahorn (SPECIAL only).
+
+「行軍（マーチ）A-Go-Go！」にてエリコでスコアを累計50000獲得しよう=In 'March A-Go-Go!', earn a cumulative score of 50,000 with Eriko.
+
+「行軍（マーチ）A-Go-Go！」にてマコトでスコアを累計50000獲得しよう=In 'March A-Go-Go!', earn a cumulative score of 50,000 with Makoto.
+
+「行軍（マーチ）A-Go-Go！」CHALLENGEモードにて1度にスコアを50000以上獲得しよう=In CHALLENGE mode of 'March A-Go-Go!', earn a score of at least 50,000 in a single run.
+
+魔物植物・モベルベを1体倒そう（NORMAL限定）=Defeat 1 Monster Plant Mobelve (NORMAL only).
+
+魔物植物・モベルベを1体倒そう（HARD限定）=Defeat 1 Monster Plant Mobelve (HARD only).
+
+魔物植物・モベルベを1体倒そう（SPECIAL限定）=Defeat 1 Monster Plant Mobelve (SPECIAL only).
+
+捲土重来・ジーノを1体倒そう（NORMAL限定）=Defeat 1 Comeback Jino (NORMAL only).
+
+捲土重来・ジーノを1体倒そう（HARD限定）=Defeat 1 Comeback Jino (HARD only).
+
+捲土重来・ジーノを1体倒そう（SPECIAL限定）=Defeat 1 Comeback Jino (SPECIAL only).
+
+グランドリームパークガイドを全て閲覧する=View all of the Grand Dream Park Guide.
+
+真夏のバーサークスライムを1体倒そう（HARD限定）=Defeat 1 Midsummer Berserk Slime (HARD only).
+
+真夏のバーサークスライムを1体倒そう（SPECIAL限定）=Defeat 1 Midsummer Berserk Slime (SPECIAL only).
+
+サマーフォトフィックスで全ての写真を復元する=Restore all photos in Summer Photo Fix.
+
+カオス・ジェネレーターを1体倒そう（NORMAL限定）=Defeat 1 Chaos Generator (NORMAL only).
+
+カオス・ジェネレーターを1体倒そう（HARD限定）=Defeat 1 Chaos Generator (HARD only).
+
+カオス・ジェネレーターを1体倒そう（SPECIAL限定）=Defeat 1 Chaos Generator (SPECIAL only).
+
+水都のメモリエのストーリーを全て閲覧する=View all stories in 'Memories of the Water City'.
+
+記憶喰い・シロクジラを1体倒そう（HARD限定）=Defeat 1 Memory-Eating White Whale (HARD only).
+
+記憶喰い・シロクジラを1体倒そう（SPECIAL限定）=Defeat 1 Memory-Eating White Whale (SPECIAL only).
+
+みんなのラジーオタイソーを全て閲覧する=View all of 'Everyone's Radio Calisthenics'.
+
+ヴェノム・ヒュドラを1体倒そう（NORMAL限定）=Defeat 1 Venom Hydra (NORMAL only).
+
+ヴェノム・ヒュドラを1体倒そう（HARD限定）=Defeat 1 Venom Hydra (HARD only).
+
+ヴェノム・ヒュドラを1体倒そう（SPECIAL限定）=Defeat 1 Venom Hydra (SPECIAL only).
+
+ハイパー・ダッシュジョーを1体倒そう（NORMAL限定）=Defeat 1 Hyper Dash Joe (NORMAL only).
+
+ハイパー・ダッシュジョーを1体倒そう（HARD限定）=Defeat 1 Hyper Dash Joe (HARD only).
+
+ハイパー・ダッシュジョーを1体倒そう（SPECIAL限定）=Defeat 1 Hyper Dash Joe (SPECIAL only).
+
+「激突！破壊！イリーガルタンクウォー」にてマシンの総戦力を10000以上にしよう=In 'Clash! Destruction! Illegal Tank War', raise the machine's total power to at least 10,000.
+
+「激突！破壊！イリーガルタンクウォー」にてフブキから50個パーツを獲得しよう=In 'Clash! Destruction! Illegal Tank War', obtain 50 parts from Fubuki.
+
+「激突！破壊！イリーガルタンクウォー」にてクエストモードのステージ50をクリアしよう=In 'Clash! Destruction! Illegal Tank War', clear Stage 50 in Quest Mode.
+
+ゴーストキッド・ベロリーを1体倒そう（NORMAL限定）=Defeat 1 Ghost Kid Bellory (NORMAL only).
+
+ゴーストキッド・ベロリーを1体倒そう（HARD限定）=Defeat 1 Ghost Kid Bellory (HARD only).
+
+ゴーストキッド・ベロリーを1体倒そう（VERY HARD限定）=Defeat 1 Ghost Kid Bellory (VERY HARD only).
+
+ゴーストキッド・ベロリーを1体倒そう（SPECIAL限定）=Defeat 1 Ghost Kid Bellory (SPECIAL only).
+
+呪縛の大蛇・メドゥシアナを1体倒そう（HARD限定）=Defeat 1 Cursed Great Serpent Medusiana (HARD only).
+
+呪縛の大蛇・メドゥシアナを1体倒そう（SPECIAL限定）=Defeat 1 Cursed Great Serpent Medusiana (SPECIAL only).
+
+ふるさと納税で佐賀市を応援しよう=Support Saga City through the hometown tax donation program.
+
 // (global_master.db_20230330)
 アクダイカンを1体倒そう（NORMAL限定）=Defeat the Evil Magistrate 1 times (NORMAL)
 
@@ -2510,13 +6234,13 @@ MODE2のお供のモンスターを全て倒そう=Defeat all accompanying monst
 
 山神様を1体倒そう（SPECIAL限定）=Defeat the Mountain God 1 time (SPECIAL)
 
-アンチビーストを1体倒そう（NORMAL限定）=Defeat the Antibeast 1 time (NORMAL)
+アンチビーストを1体倒そう（NORMAL限定）=Defeat the Anti-Beast 1 time (NORMAL)
 
-アンチビーストを1体倒そう（HARD限定）=Defeat the Antibeast 1 time (HARD)
+アンチビーストを1体倒そう（HARD限定）=Defeat the Anti-Beast 1 time (HARD)
 
-アンチビーストを1体倒そう（VERY HARD限定）=Defeat the Antibeast 1 time (VERY HARD)
+アンチビーストを1体倒そう（VERY HARD限定）=Defeat the Anti-Beast 1 time (VERY HARD)
 
-アンチビーストを1体倒そう（SPECIAL限定）=Defeat the Antibeast 1 time (SPECIAL)
+アンチビーストを1体倒そう（SPECIAL限定）=Defeat the Anti-Beast 1 time (SPECIAL)
 
 ラウドラパーンを1体倒そう（NORMAL限定）=Defeat Loud Lapahn 1 time (NORMAL)
 
@@ -2581,6 +6305,8 @@ MODE2のお供のモンスターを全て倒そう=Defeat all accompanying monst
 最終日=My final day...
 
 // --- hatsune_diary_script ---
+ちぇるーんちぇるーんちぇるーんちぇるーんちぇるーん=Chierun~ Chierun~ Chierun~ Chierun~ Chierun~
+
 // (global_master.db_20230330)
 明日から=Apparently,
 
@@ -2926,6 +6652,101 @@ BB団の絆は=The bonds we share
 
 ありがとうございました！=from the bottom of my heart!
 
+// --- hatsune_relay_data ---
+リマのインタビュー=Interview with Lima
+
+キャルのインタビュー=Interview with Kyaru
+
+タマキのインタビュー=Interview with Tamaki
+
+トモのインタビュー=Interview with Tomo
+
+クリスティーナ・アキノのインタビュー=Interview with Christina & Akino
+
+シオリ・キョウカのインタビュー=Interview with Shiori & Kyouka
+
+ぺコリーヌのインタビュー=Interview with Pecorine
+
+モニカのインタビュー=Interview with Monika
+
+アユミのインタビュー=Interview with Ayumi
+
+ミソギのインタビュー=Interview with Misogi
+
+ジュンのインタビュー=Interview with Jun
+
+ミミのインタビュー=Interview with Mimi
+
+スズメのインタビュー=Interview with Suzume
+
+ユカリのインタビュー=Interview with Yukari
+
+マツリのインタビュー=Interview with Matsuri
+
+1区レース開始前=Before Race 1
+
+1区レース終了後=After Race 1
+
+2区レース開始前=Before Race 2
+
+2区レース終了後=After Race 2
+
+3区レース開始前=Before Race 3
+
+3区レース終了後=After Race 3
+
+4区レース開始前=Before Race 4
+
+4区レース終了後=After Race 4
+
+美食殿ギルド紹介=Gourmet Guild Introduction
+
+王宮騎士団ギルド紹介=Royal Knights Guild Introduction
+
+リトルリリカルギルド紹介=Little Lyrical Guild Introduction
+
+ヴァイスフリューゲルギルド紹介=Weiss Flugel Guild Introduction
+
+メルクリウス財団ギルド紹介=Mercurius Foundation Guild Introduction
+
+エリザベスパークギルド紹介=Elizabeth Park Guild Introduction
+
+美食殿レース感想=Gourmet Guild Race Comments
+
+王宮騎士団レース感想=Royal Knights Race Comments
+
+リトルリリカルレース感想=Little Lyrical Race Comments
+
+ヴァイスフリューゲルレース感想=Weiss Flugel Race Comments
+
+メルクリウス財団レース感想=Mercurius Foundation Race Comments
+
+エリザベスパークレース感想=Elizabeth Park Race Comments
+
+1区ハイライト　１=Race 1 Highlights 1
+
+1区ハイライト　２=Race 1 Highlights 2
+
+1区ハイライト　３=Race 1 Highlights 3
+
+2区ハイライト　１=Race 2 Highlights 1
+
+2区ハイライト　２=Race 2 Highlights 2
+
+2区ハイライト　３=Race 2 Highlights 3
+
+3区ハイライト　１=Race 3 Highlights 1
+
+3区ハイライト　２=Race 3 Highlights 2
+
+4区ハイライト　１=Race 4 Highlights 1
+
+4区ハイライト　２=Race 4 Highlights 2
+
+4区ハイライト　３=Race 4 Highlights 3
+
+4区ハイライト　４=Race 4 Highlights 4
+
 // --- hatsune_quiz ---
 // (global_master.db_20230330)
 謎解き1=Riddle 1
@@ -2961,6 +6782,10 @@ BB団の絆は=The bonds we share
 バラバラになったものは整理してみよう。=Rearrange the pieces to reach the truth behind each point.
 
 // --- shiori_description ---
+ボスに挑戦すると、信頼度エピソードが発生する\nことがございます。会話の結果によって信頼度がアップし、\n特定の信頼度に到達するとプレゼントがもらえます。=When you challenge the boss, a Trust Episode may occur.\nDepending on the outcome of the conversation, your Trust will increase,\nand reaching certain Trust levels will earn you a present.
+
+VERY HARDでカズマサさまが援護してくれるようです。\n強力なスタン効果のユニオンバーストで、サポートしてくださいますよ。\nボスが身動きを取れなくなっている間に、一気に倒しましょう。=It looks like Kazumasa-sama will assist you on VERY HARD.\nHe'll support you with a powerful Union Burst that inflicts Stun.\nWhile the boss is unable to move, let's take it down all at once.
+
 // (global_master.db_20230330)
 サイドストーリーでは、特別なストーリーを楽しめます。\nイベントストーリーはイベントクエストを進めると解放されていきます。=In Side Stories, you can unlock special stories to enjoy.\nEach story will become available as you clear the corresponding quests.
 
@@ -3021,17 +6846,307 @@ BB団の絆は=The bonds we share
 
 山神様を1体倒そう(HARD限定)=Defeat Mountain God 1 time (HARD only)
 
-アンチビーストを1体倒そう (HARD限定)=Defeat Antibeast 1 time (HARD only)
+アンチビーストを1体倒そう (HARD限定)=Defeat Anti-Beast 1 time (HARD only)
 
 なかよしＸを1体倒そう (NORMAL限定)=Defeat Friendbot X 1 time (NORMAL only)
 
 なかよしＸを1体倒そう (HARD限定)=Defeat Friendbot X 1 time (HARD only)
+
+忍びの頭領ハンゾウを1体倒そう (NORMAL限定)=Defeat Hanzou, Shinobi Clan Leader 1 time (NORMAL only)
+
+忍びの頭領ハンゾウを1体倒そう (HARD限定)=Defeat Hanzou, Shinobi Clan Leader 1 time (HARD only)
+
+黒の王ジャバウォックを1体倒そう(HARD限定)=Defeat Jabberwock, the Black King 1 time (HARD only)
+
+覚醒・浮気星を1体倒そう(HARD限定)=Defeat Awakened Wandering Star 1 time (HARD only)
+
+渚の暴君・鮫吉を1体倒そう(HARD限定)=Defeat Shoreline Tyrant Samekichi 1 time (HARD only)
+
+暴走のイノセントボウを1体倒そう (NORMAL限定)=Defeat Rampaging Innocent Bow 1 time (NORMAL only)
+
+暴走のイノセントボウを1体倒そう (HARD限定)=Defeat Rampaging Innocent Bow 1 time (HARD only)
+
+叫怖のゴーストファーザーを1体倒そう (HARD限定)=Defeat Screaming Ghostfather 1 time (HARD only)
+
+アンチビースト de Mを1体倒そう(NORMAL限定)=Defeat Anti-Beast de M 1 time (NORMAL only)
+
+アンチビースト de Mを1体倒そう(HARD限定)=Defeat Anti-Beast de M 1 time (HARD only)
+
+ドミネイテッドスノーマンを1体倒そう (HARD限定)=Defeat Dominated Snowman 1 time (HARD only)
+
+グレートトゥンヌスを1体倒そう (HARD限定)=Defeat Great Tunnus 1 time (HARD only)
+
+ジェネラルホーンを1体倒そう (NORMAL限定)=Defeat General Horn 1 time (NORMAL only)
+
+ジェネラルホーンを1体倒そう (HARD限定)=Defeat General Horn 1 time (HARD only)
+
+ジェネラルホーンを1体倒そう (VERY HARD限定)=Defeat General Horn 1 time (VERY HARD only)
+
+黒風の精霊を1体倒そう(HARD限定)=Defeat Black Wind Spirit 1 time (HARD only)
+
+黒風の精霊を1体倒そう (VERY HARD限定)=Defeat Black Wind Spirit 1 time (VERY HARD only)
+
+魔物の姫を1体倒そう (NORMAL限定)=Defeat Demon Princess 1 time (NORMAL only)
+
+魔物の姫を1体倒そう (HARD限定)=Defeat Demon Princess 1 time (HARD only)
+
+魔物の姫を1体倒そう (VERY HARD限定)=Defeat Demon Princess 1 time (VERY HARD only)
+
+名もなき芸術を1体倒そう(NORMAL限定)=Defeat Nameless Art 1 time (NORMAL only)
+
+名もなき芸術を1体倒そう(HARD限定)=Defeat Nameless Art 1 time (HARD only)
+
+名もなき芸術を1体倒そう (VERY HARD限定)=Defeat Nameless Art 1 time (VERY HARD only)
+
+バースト・タイムラーベを1体倒そう(NORMAL限定)=Defeat Burst Time Larbe 1 time (NORMAL only)
+
+バースト・タイムラーベを1体倒そう(HARD限定)=Defeat Burst Time Larbe 1 time (HARD only)
+
+究極玩具王 メガトイキングを1体倒そう (NORMAL限定)=Defeat Ultimate Toy King Mega Toyking 1 time (NORMAL only)
+
+究極玩具王 メガトイキングを1体倒そう (HARD限定)=Defeat Ultimate Toy King Mega Toyking 1 time (HARD only)
+
+究極玩具王 メガトイキングを1体倒そう (VERY HARD限定)=Defeat Ultimate Toy King Mega Toyking 1 time (VERY HARD only)
+
+クイーンウタクラゲを1体倒そう (NORMAL限定)=Defeat Queen Utakurage 1 time (NORMAL only)
+
+クイーンウタクラゲを1体倒そう (HARD限定)=Defeat Queen Utakurage 1 time (HARD only)
+
+クイーンウタクラゲを1体倒そう (VERY HARD限定)=Defeat Queen Utakurage 1 time (VERY HARD only)
+
+ドクターギグルを1体倒そう (NORMAL限定)=Defeat Doctor Giggle 1 time (NORMAL only)
+
+ドクターギグルを1体倒そう (HARD限定)=Defeat Doctor Giggle 1 time (HARD only)
+
+哀暴のわたあめちゃんを1体倒そう (NORMAL限定)=Defeat Sorrowful Cotton Candy-chan 1 time (NORMAL only)
+
+哀暴のわたあめちゃんを1体倒そう (HARD限定)=Defeat Sorrowful Cotton Candy-chan 1 time (HARD only)
+
+哀暴のわたあめちゃんを1体倒そう (VERY HARD限定)=Defeat Sorrowful Cotton Candy-chan 1 time (VERY HARD only)
+
+アンチビースト・トリニティを1体倒そう (NORMAL限定)=Defeat Anti-Beast Trinity 1 time (NORMAL only)
+
+アンチビースト・トリニティを1体倒そう (HARD限定)=Defeat Anti-Beast Trinity 1 time (HARD only)
+
+ひとりぼっちの聖夜の妖精を1体倒そう (NORMAL限定)=Defeat Lonely Christmas Eve Fairy 1 time (NORMAL only)
+
+ひとりぼっちの聖夜の妖精を1体倒そう (HARD限定)=Defeat Lonely Christmas Eve Fairy 1 time (HARD only)
+
+ひとりぼっちの聖夜の妖精を1体倒そう (VERY HARD限定)=Defeat Lonely Christmas Eve Fairy 1 time (VERY HARD only)
+
+邪牛神モーモンを1体倒そう (HARD限定)=Defeat Evil Bull God Moomon 1 time (HARD only)
 
 グレーターゴーレムを1体倒そう (NORMAL限定)=Defeat Greater Golem 1 time (NORMAL only)
 
 グレーターゴーレムを1体倒そう (HARD限定)=Defeat Greater Golem 1 time (HARD only)
 
 グレーターゴーレムを1体倒そう (VERY HARD限定)=Defeat Greater Golem 1 time (VERY HARD only)
+
+オーバーロードフォースを1体倒そう (NORMAL限定)=Defeat Overlord Force 1 time (NORMAL only)
+
+オーバーロードフォースを1体倒そう (HARD限定)=Defeat Overlord Force 1 time (HARD only)
+
+オーバーロードフォースを1体倒そう (VERY HARD限定)=Defeat Overlord Force 1 time (VERY HARD only)
+
+讐鼠・怒髪天のチュウジを1体倒そう (HARD限定)=Defeat Vengeful Rat, Furious Chuuji 1 time (HARD only)
+
+大慾暴君・カジノ王を1体倒そう (NORMAL限定)=Defeat Greedy Tyrant, Casino King 1 time (NORMAL only)
+
+大慾暴君・カジノ王を1体倒そう (HARD限定)=Defeat Greedy Tyrant, Casino King 1 time (HARD only)
+
+解放されし財宝の守護者を1体倒そう (NORMAL限定)=Defeat Guardian of the Liberated Treasure 1 time (NORMAL only)
+
+解放されし財宝の守護者を1体倒そう (HARD限定)=Defeat Guardian of the Liberated Treasure 1 time (HARD only)
+
+アストライアタケモドキを1体倒そう (NORMAL限定)=Defeat Astraea Impostor 1 time (NORMAL only)
+
+アストライアタケモドキを1体倒そう (HARD限定)=Defeat Astraea Impostor 1 time (HARD only)
+
+アストライアタケモドキを1体倒そう (VERY HARD限定)=Defeat Astraea Impostor 1 time (VERY HARD only)
+
+海将タツノココマンダーを1体倒そう (NORMAL限定)=Defeat Sea General Tatsunoko Commander 1 time (NORMAL only)
+
+海将タツノココマンダーを1体倒そう (HARD限定)=Defeat Sea General Tatsunoko Commander 1 time (HARD only)
+
+海将タツノココマンダーを1体倒そう (VERY HARD限定)=Defeat Sea General Tatsunoko Commander 1 time (VERY HARD only)
+
+ムーンレイゲートを1体倒そう (NORMAL限定)=Defeat Moonray Gate 1 time (NORMAL only)
+
+ムーンレイゲートを1体倒そう (HARD限定)=Defeat Moonray Gate 1 time (HARD only)
+
+ムーンレイゲートを1体倒そう (VERY HARD限定)=Defeat Moonray Gate 1 time (VERY HARD only)
+
+哀執のバロメッツを1体倒そう (NORMAL限定)=Defeat Sorrowful Barometsu 1 time (NORMAL only)
+
+哀執のバロメッツを1体倒そう (HARD限定)=Defeat Sorrowful Barometsu 1 time (HARD only)
+
+狂乱の配信者・カガミを1体倒そう (NORMAL限定)=Defeat Frenzied Streamer Kagami 1 time (NORMAL only)
+
+狂乱の配信者・カガミを1体倒そう (HARD限定)=Defeat Frenzied Streamer Kagami 1 time (HARD only)
+
+狂乱の配信者・カガミを1体倒そう (VERY HARD限定)=Defeat Frenzied Streamer Kagami 1 time (VERY HARD only)
+
+オブシダンゴーレムを1体倒そう (NORMAL限定)=Defeat Obsidian Golem 1 time (NORMAL only)
+
+オブシダンゴーレムを1体倒そう (HARD限定)=Defeat Obsidian Golem 1 time (HARD only)
+
+アンハッピートレントを1体倒そう (NORMAL限定)=Defeat Unhappy Treant 1 time (NORMAL only)
+
+アンハッピートレントを1体倒そう (HARD限定)=Defeat Unhappy Treant 1 time (HARD only)
+
+穢れし湯ノ神・陽卵を1体倒そう (NORMAL限定)=Defeat Defiled Hot Spring Deity Yoran 1 time (NORMAL only)
+
+穢れし湯ノ神・陽卵を1体倒そう (HARD限定)=Defeat Defiled Hot Spring Deity Yoran 1 time (HARD only)
+
+穢れし湯ノ神・陽卵を1体倒そう (VERY HARD限定)=Defeat Defiled Hot Spring Deity Yoran 1 time (VERY HARD only)
+
+楽園の守護者を1体倒そう (NORMAL限定)=Defeat Paradise Guardian 1 time (NORMAL only)
+
+楽園の守護者を1体倒そう (HARD限定)=Defeat Paradise Guardian 1 time (HARD only)
+
+楽園の守護者を1体倒そう (VERY HARD限定)=Defeat Paradise Guardian 1 time (VERY HARD only)
+
+久遠の園を象る者を1体倒そう (NORMAL限定)=Defeat One Who Embodies the Eternal Garden 1 time (NORMAL only)
+
+久遠の園を象る者を1体倒そう (HARD限定)=Defeat One Who Embodies the Eternal Garden 1 time (HARD only)
+
+久遠の園を象る者を1体倒そう (VERY HARD限定)=Defeat One Who Embodies the Eternal Garden 1 time (VERY HARD only)
+
+願福寄災の招き猫を1体倒そう (NORMAL限定)=Defeat Calamity-Bringing Lucky Cat 1 time (NORMAL only)
+
+願福寄災の招き猫を1体倒そう (HARD限定)=Defeat Calamity-Bringing Lucky Cat 1 time (HARD only)
+
+願福寄災の招き猫を1体倒そう (VERY HARD限定)=Defeat Calamity-Bringing Lucky Cat 1 time (VERY HARD only)
+
+ダイオウショウジョウを1体倒そう (NORMAL限定)=Defeat Great King Shojo 1 time (NORMAL only)
+
+ダイオウショウジョウを1体倒そう (HARD限定)=Defeat Great King Shojo 1 time (HARD only)
+
+ダイオウショウジョウを1体倒そう (VERY HARD限定)=Defeat Great King Shojo 1 time (VERY HARD only)
+
+叡智の錬金術師・モーヴを1体倒そう (NORMAL限定)=Defeat Sage Alchemist Mauve 1 time (NORMAL only)
+
+叡智の錬金術師・モーヴを1体倒そう (HARD限定)=Defeat Sage Alchemist Mauve 1 time (HARD only)
+
+叡智の錬金術師・モーヴを1体倒そう (VERY HARD限定)=Defeat Sage Alchemist Mauve 1 time (VERY HARD only)
+
+変貌せし従者・ブラドを1体倒そう (NORMAL限定)=Defeat Transformed Servant Vlado 1 time (NORMAL only)
+
+変貌せし従者・ブラドを1体倒そう (HARD限定)=Defeat Transformed Servant Vlado 1 time (HARD only)
+
+変貌せし従者・ブラドを1体倒そう (VERY HARD限定)=Defeat Transformed Servant Vlado 1 time (VERY HARD only)
+
+復活の白き島クジラを1体倒そう (NORMAL限定)=Defeat Revived White Island Whale 1 time (NORMAL only)
+
+復活の白き島クジラを1体倒そう (HARD限定)=Defeat Revived White Island Whale 1 time (HARD only)
+
+復活の白き島クジラを1体倒そう (VERY HARD限定)=Defeat Revived White Island Whale 1 time (VERY HARD only)
+
+グラッジレイスを1体倒そう (NORMAL限定)=Defeat Grudge Wraith 1 time (NORMAL only)
+
+グラッジレイスを1体倒そう (HARD限定)=Defeat Grudge Wraith 1 time (HARD only)
+
+グラッジレイスを1体倒そう (VERY HARD限定)=Defeat Grudge Wraith 1 time (VERY HARD only)
+
+赤い霧の精霊を1体倒そう (NORMAL限定)=Defeat Red Mist Spirit 1 time (NORMAL only)
+
+赤い霧の精霊を1体倒そう (HARD限定)=Defeat Red Mist Spirit 1 time (HARD only)
+
+赤い霧の精霊を1体倒そう (VERY HARD限定)=Defeat Red Mist Spirit 1 time (VERY HARD only)
+
+顕れる苦衷 アイラ＆シナツを1体倒そう (NORMAL限定)=Defeat Emergent Distress Aira & Shinatsu 1 time (NORMAL only)
+
+顕れる苦衷 アイラ＆シナツを1体倒そう (HARD限定)=Defeat Emergent Distress Aira & Shinatsu 1 time (HARD only)
+
+顕れる苦衷 アイラ＆シナツを1体倒そう (VERY HARD限定)=Defeat Emergent Distress Aira & Shinatsu 1 time (VERY HARD only)
+
+放たれし暴魔・アルゲースを1体倒そう (NORMAL限定)=Defeat Unleashed Rampaging Demon Algeus 1 time (NORMAL only)
+
+放たれし暴魔・アルゲースを1体倒そう (HARD限定)=Defeat Unleashed Rampaging Demon Algeus 1 time (HARD only)
+
+放たれし暴魔・アルゲースを1体倒そう (VERY HARD限定)=Defeat Unleashed Rampaging Demon Algeus 1 time (VERY HARD only)
+
+カリドを1体倒そう (NORMAL限定)=Defeat Karid 1 time (NORMAL only)
+
+カリドを1体倒そう (HARD限定)=Defeat Karid 1 time (HARD only)
+
+カリドを1体倒そう (VERY HARD限定)=Defeat Karid 1 time (VERY HARD only)
+
+ミソラを1体倒そう (NORMAL限定)=Defeat 1 Misora (NORMAL only).
+
+ミソラを1体倒そう (HARD限定)=Defeat 1 Misora (HARD only).
+
+バジリスク・アロスを1体倒そう (NORMAL限定)=Defeat Basilisk Aros 1 time (NORMAL only)
+
+バジリスク・アロスを1体倒そう (HARD限定)=Defeat Basilisk Aros 1 time (HARD only)
+
+バジリスク・アロスを1体倒そう (VERY HARD限定)=Defeat Basilisk Aros 1 time (VERY HARD only)
+
+メテオ・イン・ドリームを1体倒そう (NORMAL限定)=Defeat Meteor in a Dream 1 time (NORMAL only)
+
+メテオ・イン・ドリームを1体倒そう (HARD限定)=Defeat Meteor in a Dream 1 time (HARD only)
+
+メテオ・イン・ドリームを1体倒そう (VERY HARD限定)=Defeat Meteor in a Dream 1 time (VERY HARD only)
+
+奈落の聖女トミヱを1体倒そう (NORMAL限定)=Defeat Abyssal Saint Tomie 1 time (NORMAL only)
+
+奈落の聖女トミヱを1体倒そう (HARD限定)=Defeat Abyssal Saint Tomie 1 time (HARD only)
+
+奈落の聖女トミヱを1体倒そう (VERY HARD限定)=Defeat Abyssal Saint Tomie 1 time (VERY HARD only)
+
+剛雷獣・ライガホーンを1体倒そう (NORMAL限定)=Defeat Mighty Thunder Beast Raigahorn 1 time (NORMAL only)
+
+剛雷獣・ライガホーンを1体倒そう (HARD限定)=Defeat Mighty Thunder Beast Raigahorn 1 time (HARD only)
+
+剛雷獣・ライガホーンを1体倒そう (VERY HARD限定)=Defeat Mighty Thunder Beast Raigahorn 1 time (VERY HARD only)
+
+魔物植物・モベルベを1体倒そう (NORMAL限定)=Defeat Plant Monster Moberube 1 time (NORMAL only)
+
+魔物植物・モベルベを1体倒そう (HARD限定)=Defeat Plant Monster Moberube 1 time (HARD only)
+
+魔物植物・モベルベを1体倒そう (VERY HARD限定)=Defeat Plant Monster Moberube 1 time (VERY HARD only)
+
+捲土重来・ジーノを1体倒そう (NORMAL限定)=Defeat Resurgent Jino 1 time (NORMAL only)
+
+捲土重来・ジーノを1体倒そう (HARD限定)=Defeat Resurgent Jino 1 time (HARD only)
+
+捲土重来・ジーノを1体倒そう (VERY HARD限定)=Defeat Resurgent Jino 1 time (VERY HARD only)
+
+真夏のバーサークスライムを1体倒そう (NORMAL限定)=Defeat Midsummer Berserk Slime 1 time (NORMAL only)
+
+真夏のバーサークスライムを1体倒そう (HARD限定)=Defeat Midsummer Berserk Slime 1 time (HARD only)
+
+真夏のバーサークスライムを1体倒そう (VERY HARD限定)=Defeat Midsummer Berserk Slime 1 time (VERY HARD only)
+
+カオス・ジェネレーターを1体倒そう (NORMAL限定)=Defeat Chaos Generator 1 time (NORMAL only)
+
+カオス・ジェネレーターを1体倒そう (HARD限定)=Defeat Chaos Generator 1 time (HARD only)
+
+カオス・ジェネレーターを1体倒そう (VERY HARD限定)=Defeat Chaos Generator 1 time (VERY HARD only)
+
+ヴェノム・ヒュドラを1体倒そう (NORMAL限定)=Defeat Venom Hydra 1 time (NORMAL only)
+
+ヴェノム・ヒュドラを1体倒そう (HARD限定)=Defeat Venom Hydra 1 time (HARD only)
+
+ヴェノム・ヒュドラを1体倒そう (VERY HARD限定)=Defeat Venom Hydra 1 time (VERY HARD only)
+
+ハイパー・ダッシュジョーを1体倒そう (NORMAL限定)=Defeat Hyper Dash Jaw 1 time (NORMAL only)
+
+ハイパー・ダッシュジョーを1体倒そう (HARD限定)=Defeat Hyper Dash Jaw 1 time (HARD only)
+
+ハイパー・ダッシュジョーを1体倒そう (VERY HARD限定)=Defeat Hyper Dash Jaw 1 time (VERY HARD only)
+
+ゴーストキッド・ベロリーを1体倒そう (NORMAL限定)=Defeat Ghost Kid Velory 1 time (NORMAL only)
+
+ゴーストキッド・ベロリーを1体倒そう (HARD限定)=Defeat Ghost Kid Velory 1 time (HARD only)
+
+ゴーストキッド・ベロリーを1体倒そう (VERY HARD限定)=Defeat Ghost Kid Velory 1 time (VERY HARD only)
+
+呪縛の大蛇・メドゥシアナを1体倒そう (NORMAL限定)=Defeat Cursebound Serpent Medusiana 1 time (NORMAL only)
+
+呪縛の大蛇・メドゥシアナを1体倒そう (HARD限定)=Defeat Cursebound Serpent Medusiana 1 time (HARD only)
+
+呪縛の大蛇・メドゥシアナを1体倒そう (VERY HARD限定)=Defeat Cursebound Serpent Medusiana 1 time (VERY HARD only)
 
 // (global_master.db_20230330)
 ジズを1体倒そう(NORMAL限定)=Defeat Ziz 1 time (NORMAL)
@@ -3042,7 +7157,202 @@ BB団の絆は=The bonds we share
 
 アルマを1体倒そう(HARD限定)=Defeat Alma 1 time (HARD)
 
+// --- seven_event_setting ---
+ダイブ・アストルム　\n七つの願いと創世の残響=Dive Astrum\nThe Seven Wishes and Echoes of Creation
+
+アンダンテ・ウィズ・ユー　\n祈りの双唱が響く時=Andante with You\nWhen the Duet of Prayers Rings Out
+
+超鋼乙女ギガンティックローチェ　\n～大出撃！ランドソル爆発４.１秒前～=Super Steel Maiden Gigantic Roche\n~Sortie in Force! 4.1 Seconds Before Landosol Explodes~
+
+結集！　アルケス＆トワイライト　\n闇医者と二人の錬金術師=Assemble! Alkes & Twilight\nThe Dark Doctor and the Two Alchemists
+
+ド令嬢カノンの華麗なるおリベンジ ～ツンデレおピンクを添えて～=The Grand Revenge of Lady Kanon ~With a Side of Tsundere Pink~
+
+サマードリーム・リフレイン　\n水平線の彼方の旅路=Summer Dream Refrain\nA Journey Beyond the Horizon
+
+, And I Will　\n掴み取るこの手で=, And I Will\nSeize It with These Hands
+
+Demon/Snow　\n起死回生ノ冥府旅情=Demon/Snow\nA Journey Through the Netherworld to Turn the Tide
+
+煉獄の名探偵　\nすべてがＷ（ウェブ）になる=The Infernal Detective\nEverything Becomes W (Web)
+
+サイレント（ラスト）ナイト　\nユイvsミソラのクリスマス大決戦=Silent (Last) Night\nYui vs. Misora: The Great Christmas Showdown
+
+Labyrinth -reboot　\n重なる黎明の標=Labyrinth -reboot\nThe Signposts of Overlapping Dawns
+
+Grand Cru Royal　\n召しませ！ハートフルコース=Grand Cru Royal\nBon Appétit! A Heartwarming Course
+
+VILLAINESS　\n回避せよ！キョウカのへんふし破滅エンド=VILLAINESS\nEvade Kyouka's Bizarre Doom Ending!
+
+プリンセス＆パンツァー！　\nキミとつながる作戦です！=Princess & Panzer!\nThis Is the Plan That Connects Us!
+
+Re:birth maiden　\n‐再誕の乙女たち‐=Re:birth maiden\n-The Reborn Maidens-
+
+アンタッチャブル♡アイランド　\n夏の乙女は恋の爆弾=Untouchable♡Island\nSummer Maidens Are Love Bombs
+
+ラヴって♡バズさまー！　\n#フブキ #ヴァンピィ #カワいさ拡散中！=Love♡Buzz-summer!\n#Fubuki #Vampy #CutenessGoingViral!
+
+To be connected　\n箱庭のプロフェクティオ=To be connected\nThe Perfectio of the Miniature Garden
+
+大爆走！プリンセスダービー　\n魔法と炎と海と空！？=Big Runaway! Princess Derby\nMagic, Fire, Sea, and Sky!?
+
+ハッピーチームM.I.C！　\n《特命》大人、“がんばる”の禁止！？=Happy Team M.I.C!\n"Special Mission": Are Adults Forbidden to "Do Their Best"!?
+
+// --- seven_quest_data ---
+イベント前編クエスト N-1=Event Quest (Part 1) N-1
+
+イベント前編クエスト N-2=Event Quest (Part 1) N-2
+
+イベント前編クエスト N-3=Event Quest (Part 1) N-3
+
+イベント前編クエスト N-4=Event Quest (Part 1) N-4
+
+イベント前編クエスト N-5=Event Quest (Part 1) N-5
+
+イベント前編クエスト N-6=Event Quest (Part 1) N-6
+
+イベント前編クエスト N-7=Event Quest (Part 1) N-7
+
+イベント前編クエスト N-8=Event Quest (Part 1) N-8
+
+イベント前編クエスト N-9=Event Quest (Part 1) N-9
+
+イベント前編クエスト N-10=Event Quest (Part 1) N-10
+
+イベント前編クエスト H-1=Event Quest (Part 1) H-1
+
+イベント前編クエスト H-2=Event Quest (Part 1) H-2
+
+イベント前編クエスト H-3=Event Quest (Part 1) H-3
+
+イベント後編クエスト N-1=Event Quest (Part 2) N-1
+
+イベント後編クエスト N-2=Event Quest (Part 2) N-2
+
+イベント後編クエスト N-3=Event Quest (Part 2) N-3
+
+イベント後編クエスト N-4=Event Quest (Part 2) N-4
+
+イベント後編クエスト N-5=Event Quest (Part 2) N-5
+
+イベント後編クエスト N-6=Event Quest (Part 2) N-6
+
+イベント後編クエスト N-7=Event Quest (Part 2) N-7
+
+イベント後編クエスト N-8=Event Quest (Part 2) N-8
+
+イベント後編クエスト N-9=Event Quest (Part 2) N-9
+
+イベント後編クエスト N-10=Event Quest (Part 2) N-10
+
+イベント後編クエスト H-1=Event Quest (Part 2) H-1
+
+イベント後編クエスト H-2=Event Quest (Part 2) H-2
+
+イベント後編クエスト H-3=Event Quest (Part 2) H-3
+
+イベントクエスト N-1=Event Quest N-1
+
+イベントクエスト N-2=Event Quest N-2
+
+イベントクエスト N-3=Event Quest N-3
+
+イベントクエスト N-4=Event Quest N-4
+
+イベントクエスト N-5=Event Quest N-5
+
+イベントクエスト N-6=Event Quest N-6
+
+イベントクエスト N-7=Event Quest N-7
+
+イベントクエスト N-8=Event Quest N-8
+
+イベントクエスト N-9=Event Quest N-9
+
+イベントクエスト N-10=Event Quest N-10
+
+イベントクエスト H-1=Event Quest H-1
+
+イベントクエスト H-2=Event Quest H-2
+
+イベントクエスト H-3=Event Quest H-3
+
+イベント中編クエスト N-1=Event Quest (Middle Part) N-1
+
+イベント中編クエスト N-2=Event Quest (Middle Part) N-2
+
+イベント中編クエスト N-3=Event Quest (Middle Part) N-3
+
+イベント中編クエスト N-4=Event Quest (Middle Part) N-4
+
+イベント中編クエスト N-5=Event Quest (Middle Part) N-5
+
+イベント中編クエスト N-6=Event Quest (Middle Part) N-6
+
+イベント中編クエスト H-1=Event Quest (Middle Part) H-1
+
+イベント中編クエスト H-2=Event Quest (Middle Part) H-2
+
+// --- seven_boss_data ---
+前編ボスバトル（SCENARIO）=Part 1 Boss Battle (SCENARIO)
+
+後編ボスバトル（SCENARIO）=Part 2 Boss Battle (SCENARIO)
+
+前編ボスバトル（SPECIAL）=Part 1 Boss Battle (SPECIAL)
+
+後編ボスバトル（SPECIAL）=Part 2 Boss Battle (SPECIAL)
+
+前編ボスバトル（SPECIAL＋）=Part 1 Boss Battle (SPECIAL+)
+
+後編ボスバトル（SPECIAL＋）=Part 2 Boss Battle (SPECIAL+)
+
+ボスバトル（SCENARIO）=Boss Battle (SCENARIO)
+
+ボスバトル（SPECIAL）=Boss Battle (SPECIAL)
+
+ボスバトル（SPECIAL＋）=Boss Battle (SPECIAL+)
+
+// --- seven_contents_condition ---
+複製世界メモリーズ=Duplicate World Memories
+
+四世界合同プリンセス杯=Four-World Joint Princess Cup
+
+// --- seven_tutorial_data ---
+イベントでは、特別なストーリーをお楽しみいただけます。\n閲覧可能なストーリーを読むと、次のお話が解放されていきますよ。\nストーリーの閲覧によって達成されるミッションもあるのだとか。=You can enjoy special stories during events.\nRead the stories that are available to unlock the next ones.\nApparently, there are even missions that can be completed by viewing stories.
+
+イベントクエストやボスバトルに挑戦してみましょう。ボスバトルは\n特定のイベントストーリーを閲覧するか、イベントクエスト・ボス画面で\n「解放する」を選択すると挑戦可能になりますよ。=Try taking on Event Quests and Boss Battles. You can challenge Boss Battles\nby viewing certain Event Stories or selecting "Unlock" on the Event Quest/Boss screen.
+
+報酬交換では「イベント報酬券」と様々なアイテムを交換できます。\n目玉となるリセット対象報酬を引くことで、より多くのアイテムが\n獲得できる次のラインナップへと進めるそうです。=At the Reward Exchange, you can trade Event Reward Tickets for various items.\nGet one of the featured reset rewards to advance to the next lineup,\nwhich contains even more items.
+
+ボスバトルには３種の難易度がございます。\n各難易度ごとにボスの強さやバトルの特徴が異なりますので、\n準備をしっかりして、気を引き締めて挑みましょう。=Boss Battles have three difficulty levels.\nEach difficulty has a different boss strength and battle characteristics,\nso prepare well and stay focused as you take on the challenge.
+
+イベントでは、特別なストーリーをお楽しみいただけます。\n閲覧可能なストーリーを読むと、次のお話が解放されていきますよ。=You can enjoy special stories during events.\nRead the stories that are available to unlock the next ones.
+
+ボスバトルには２種の難易度がございます。\n各難易度ごとにボスの強さやバトルの特徴が異なりますので、\n準備をしっかりして、気を引き締めて挑みましょう。=Boss Battles have two difficulty levels.\nEach difficulty has a different boss strength and battle characteristics,\nso prepare well and stay focused as you take on the challenge.
+
+ストーリーに登場したボスとのバトルに挑みましょう。勝利するまで何度\nでも挑めます。固定サポートキャラは編成制限やマナ消費なしで編成\nできますよ。苦戦した時はこちらをお試しいただくのも手でございます。=Challenge the boss who appeared in the story. You can try again as many times\nas you like until you win. Fixed support characters can be added to your party\nwithout formation restrictions or Mana costs. Consider using them if you're struggling.
+
 // --- seven_common_mission_data ---
+イベントクエストを1回クリアしよう=Clear an Event Quest once
+
+イベントストーリー 第1話（迷宮女王）を閲覧しよう=View Event Story Episode 1 (Queen Labyrinth)
+
+イベントストーリー 第1話（誓約女君）を閲覧しよう=View Event Story Episode 1 (Regina Geas)
+
+イベントストーリー 第1話（跳躍王）を閲覧しよう=View Event Story Episode 1 (King of Leaps)
+
+イベントストーリー 第2話を閲覧しよう=View Event Story Episode 2
+
+イベントストーリー 第4話（覇瞳皇帝）を閲覧しよう=View Event Story Episode 4 (Kaiser Insight)
+
+イベントストーリー 第4話（変貌大妃）を閲覧しよう=View Event Story Episode 4 (Empress of Metamorphosis)
+
+イベントストーリー 第4話（嚮導老君）を閲覧しよう=View Event Story Episode 4 (Great Guidance)
+
+イベントストーリー 第5話を閲覧しよう=View Event Story Episode 5
+
+イベントストーリー エピローグを閲覧しよう=View the Event Story Epilogue
+
 イベント前編クエスト N-1をクリアしよう=Clear Event Part 1 Quest N-1
 
 イベント前編クエスト N-2をクリアしよう=Clear Event Part 1 Quest N-2
@@ -3062,6 +7372,12 @@ BB団の絆は=The bonds we share
 イベント前編クエスト N-9をクリアしよう=Clear Event Part 1 Quest N-9
 
 イベント前編クエスト N-10をクリアしよう=Clear Event Part 1 Quest N-10
+
+イベント前編クエスト H-1をクリアしよう=Clear First-Half Event Quest H-1
+
+イベント前編クエスト H-2をクリアしよう=Clear First-Half Event Quest H-2
+
+イベント前編クエスト H-3をクリアしよう=Clear First-Half Event Quest H-3
 
 イベント後編クエスト N-1をクリアしよう=Clear Event Part 2 Quest N-1
 
@@ -3083,6 +7399,50 @@ BB団の絆は=The bonds we share
 
 イベント後編クエスト N-10をクリアしよう=Clear Event Part 2 Quest N-10
 
+イベント後編クエスト H-1をクリアしよう=Clear Second-Half Event Quest H-1
+
+イベント後編クエスト H-2をクリアしよう=Clear Second-Half Event Quest H-2
+
+イベント後編クエスト H-3をクリアしよう=Clear Second-Half Event Quest H-3
+
+前編ボスバトル（SCENARIO）をクリアしよう=Clear the First-Half Boss Battle (SCENARIO)
+
+後編ボスバトル（SCENARIO）をクリアしよう=Clear the Second-Half Boss Battle (SCENARIO)
+
+前編ボスバトル（SPECIAL）のMODE1をクリアしよう=Clear Mode 1 of the First-Half Boss Battle (SPECIAL)
+
+前編ボスバトル（SPECIAL）のMODE2をクリアしよう=Clear Mode 2 of the First-Half Boss Battle (SPECIAL)
+
+前編ボスバトル（SPECIAL）をクリアしよう=Clear the First-Half Boss Battle (SPECIAL)
+
+前編ボスバトル（SPECIAL）を挑戦回数5回以内でクリアしよう=Clear the First-Half Boss Battle (SPECIAL) within 5 attempts
+
+前編ボスバトル（SPECIAL＋）のMODE1をクリアしよう=Clear Mode 1 of the First-Half Boss Battle (SPECIAL+)
+
+前編ボスバトル（SPECIAL＋）のMODE2をクリアしよう=Clear Mode 2 of the First-Half Boss Battle (SPECIAL+)
+
+前編ボスバトル（SPECIAL＋）を挑戦回数5回以内でクリアしよう=Clear the First-Half Boss Battle (SPECIAL+) within 5 attempts
+
+後編ボスバトル（SPECIAL）のMODE1をクリアしよう=Clear Mode 1 of the Second-Half Boss Battle (SPECIAL)
+
+後編ボスバトル（SPECIAL）のMODE2をクリアしよう=Clear Mode 2 of the Second-Half Boss Battle (SPECIAL)
+
+後編ボスバトル（SPECIAL）をクリアしよう=Clear the Second-Half Boss Battle (SPECIAL)
+
+後編ボスバトル（SPECIAL）を挑戦回数5回以内でクリアしよう=Clear the Second-Half Boss Battle (SPECIAL) within 5 attempts
+
+後編ボスバトル（SPECIAL＋）のMODE1をクリアしよう=Clear Mode 1 of the Second-Half Boss Battle (SPECIAL+)
+
+後編ボスバトル（SPECIAL＋）のMODE2をクリアしよう=Clear Mode 2 of the Second-Half Boss Battle (SPECIAL+)
+
+後編ボスバトル（SPECIAL＋）を挑戦回数5回以内でクリアしよう=Clear the Second-Half Boss Battle (SPECIAL+) within 5 attempts
+
+イベントストーリー 第1話を閲覧しよう=View Event Story Episode 1
+
+イベントストーリー 第4話を閲覧しよう=View Event Story Episode 4
+
+イベントストーリー 第6話を閲覧しよう=View Event Story Episode 6
+
 イベントクエスト N-1をクリアしよう=Clear Event Quest N-1
 
 イベントクエスト N-2をクリアしよう=Clear Event Quest N-2
@@ -3103,7 +7463,148 @@ BB団の絆は=The bonds we share
 
 イベントクエスト N-10をクリアしよう=Clear Event Quest N-10
 
+イベントクエスト H-1をクリアしよう=Clear Event Quest H-1
+
+イベントクエスト H-2をクリアしよう=Clear Event Quest H-2
+
+イベントクエスト H-3をクリアしよう=Clear Event Quest H-3
+
+ボスバトル（SCENARIO）をクリアしよう=Clear the Boss Battle (SCENARIO)
+
+ボスバトル（SPECIAL）のMODE1をクリアしよう=Clear Mode 1 of the Boss Battle (SPECIAL)
+
+ボスバトル（SPECIAL）のMODE2をクリアしよう=Clear Mode 2 of the Boss Battle (SPECIAL)
+
+ボスバトル（SPECIAL）をクリアしよう=Clear the Boss Battle (SPECIAL)
+
+ボスバトル（SPECIAL）を挑戦回数5回以内でクリアしよう=Clear the Boss Battle (SPECIAL) within 5 attempts
+
+ボスバトル（SPECIAL＋）のMODE1をクリアしよう=Clear Mode 1 of the Boss Battle (SPECIAL+)
+
+ボスバトル（SPECIAL＋）のMODE2をクリアしよう=Clear Mode 2 of the Boss Battle (SPECIAL+)
+
+ボスバトル（SPECIAL＋）を挑戦回数5回以内でクリアしよう=Clear the Boss Battle (SPECIAL+) within 5 attempts
+
+イベントストーリー 第6話で真犯人を当てよう=Identify the culprit in Event Story Episode 6
+
+イベントストーリー 第7話を閲覧しよう=View Event Story Episode 7
+
+イベントストーリー 第8話を閲覧しよう=View Event Story Episode 8
+
+イベントストーリー 第9話を閲覧しよう=View Event Story Episode 9
+
+イベントストーリー 第10話を閲覧しよう=View Event Story Episode 10
+
+イベントストーリー 第11話を閲覧しよう=View Event Story Episode 11
+
+イベントストーリー 第12話を閲覧しよう=View Event Story Episode 12
+
+イベント中編クエスト N-1をクリアしよう=Clear Mid-Event Quest N-1
+
+イベント中編クエスト N-2をクリアしよう=Clear Mid-Event Quest N-2
+
+イベント中編クエスト N-3をクリアしよう=Clear Mid-Event Quest N-3
+
+イベント中編クエスト N-4をクリアしよう=Clear Mid-Event Quest N-4
+
+イベント中編クエスト N-5をクリアしよう=Clear Mid-Event Quest N-5
+
+イベント中編クエスト N-6をクリアしよう=Clear Mid-Event Quest N-6
+
+イベント中編クエスト H-1をクリアしよう=Clear Mid-Event Quest H-1
+
+イベント中編クエスト H-2をクリアしよう=Clear Mid-Event Quest H-2
+
+イベントストーリー 第1話Rを閲覧しよう=View Event Story Episode 1R
+
+// --- seven_unique_mission_data ---
+妖狐カムラヲ・始原を1体倒そう（SCENARIO限定）=Defeat one Primordial Fox Spirit Kamurao (SCENARIO only)
+
+アルファ・レガリアスを1体倒そう（SCENARIO限定）=Defeat one Alpha Regalias (SCENARIO only)
+
+歪音の精霊を1体倒そう（SCENARIO限定）=Defeat one Distorted-Sound Spirit (SCENARIO only)
+
+巨鋼機獣・改造ゲドンを1体倒そう（SCENARIO限定）=Defeat one Modified Geddon, the Giant Steel Beast (SCENARIO only)
+
+恋する錬僕・ホムンホムンを1体倒そう（SCENARIO限定）=Defeat one Love-Struck Alchemical Homunculus Homun Homun (SCENARIO only)
+
+灼麗の剣奴 ゴブリンレディを1体倒そう（SCENARIO限定）=Defeat one Blazing Sword Slave Goblin Lady (SCENARIO only)
+
+エリスのシャドウを1体倒そう（SCENARIO限定）=Defeat one Shadow of Eris (SCENARIO only)
+
+ペンギャッチョを1体倒そう（SCENARIO限定）=Defeat one Pengyaccho (SCENARIO only)
+
+覇瞳皇帝'を1体倒そう（SCENARIO限定）=Defeat one Kaiser Insight (SCENARIO only)
+
+氷獄入道を1体倒そう（SCENARIO限定）=Defeat one Ice Prison Nyudo (SCENARIO only)
+
+宿業のサイバンチュラを1体倒そう（SCENARIO限定）=Defeat one Karma Cybertarantula (SCENARIO only)
+
+アルトリクスを1体倒そう（SCENARIO限定）=Defeat one Altrix (SCENARIO only)
+
+デアムを1体倒そう（SCENARIO限定）=Defeat one Deam (SCENARIO only)
+
+ラストドラゴン・スレイヴを1体倒そう（SCENARIO限定）=Defeat one Last Dragon Slave (SCENARIO only)
+
+六凶・獄蜂メリッサを1体倒そう（SCENARIO限定）=Defeat one Six Calamities: Prison Bee Melissa (SCENARIO only)
+
+立ちはだかる長女・ヤマトを1体倒そう（SCENARIO限定）=Defeat one Formidable Eldest Sister, Yamato (SCENARIO only)
+
+幻夢郷の狂信者を1体倒そう（SCENARIO限定）=Defeat one Dreamlands Cultist (SCENARIO only)
+
+クーゲルゴーレムを1体倒そう（SCENARIO限定）=Defeat one Kugel Golem (SCENARIO only)
+
+ウォーロック局長 ヤトガミを1体倒そう（SCENARIO限定）=Defeat one Warlock Director Yatogami (SCENARIO only)
+
+鮫肌牙之丞を1体倒そう（SCENARIO限定）=Defeat one Sharkskin Fangmurai (SCENARIO only)
+
+リゾートウタクラゲを1体倒そう（SCENARIO限定）=Defeat one Resort Uta Jellyfish (SCENARIO only)
+
+凶星・アルゲティを1体倒そう（SCENARIO限定）=Defeat one Ominous Star Algeti (SCENARIO only)
+
+ラースゴルシを1体倒そう（SCENARIO限定）=Defeat one Wrathgolshi (SCENARIO only)
+
+聖夜のお騒がせ娘を1体倒そう（SCENARIO限定）=Defeat one Christmas Eve Troublemaker (SCENARIO only)
+
+// --- dear_setting ---
+信頼度=Trust
+
+// --- dear_reward ---
+信頼度を100まで到達させよう=Raise Trust to 100
+
+信頼度を200まで到達させよう=Raise Trust to 200
+
+信頼度を500まで到達させよう=Raise Trust to 500
+
+信頼度を800まで到達させよう=Raise Trust to 800
+
+信頼度をMAXにしよう=Max Out Trust
+
 // --- sd_navi_comment ---
+動くハートに合わせてタップ！\nシズルさんとエリコさんの\nチョコレートケーキ作りを\nお手伝いしましょう！=Tap along with the moving heart!\nHelp Shizuru-san and Eriko-san\nmake a chocolate cake!
+
+クウカさんを引っ張ってより遠く\nへ飛ばしてあげましょう！\n色々なハプニングでクウカさんに\nエクスタシーを届けましょう！=Pull Kuuka-san back to launch her farther!\nGive Kuuka-san a thrill with all sorts of mishaps!
+
+左右をタップしてマジムンを倒し\nましょう！\n放て！\n琉球犬アラウンドシュート！=Tap left and right to defeat the Majimun!\nFire!\nRyukyu Dog Around Shoot!
+
+パネルをタップしてドラゴンズ\nネストのみなさんと一緒に\nしりとり対決をしませんか？\nおしりに「ん」はご法度です。=Tap the panels and join the Dragon's Nest crew\nfor a shiritori showdown!\nJust remember: no word may end in "n."
+
+ミサトさんや部員のみなさんと\nバッティングの特訓ですよ！\nホームランを目指して、ボールを\nタイミングよく打ち返しましょう=It's time for batting practice with Misato-san and the club members!\nAim for a home run and hit the ball back at just the right moment!
+
+カルミナメダルを使って、\n応援グッズをゲットしましょう！\nメダルはルピを使って\n交換できますよ。=Use Carmina Medals\nto get some cheering goods!\nYou can exchange Rupies\nfor medals.
+
+食べたプリンはプリンノート\nで確認してみましょう！\nプリンの材料はルピを使って\n購入できますよ。=Check your Pudding Notes\nto see which puddings you've eaten!\nYou can buy pudding ingredients\nwith Rupies.
+
+チームでクイズに挑みましょう！\nソロで自分の実力を試すか、マル\nチで仲間と一緒に遊ぶか、好きな\nモードを選んでくださいね♪=Take on the quiz as a team!\nChoose your favorite mode: test your skills solo,\nor play together with friends in multiplayer.
+
+３つのラウンドを駆け抜け、\n総合１位を目指しましょう！\n参加者の皆さんの特徴や、\nＧＰの特徴にも注目です♪=Race through all three rounds\nand aim for first place overall!\nPay attention to each participant's traits\nand the characteristics of the G.P. too!
+
+キャルさん、スズナさんと一緒に\nクイズでお勉強しましょう！\n放課後の教室で二人きりって…\nなんだかドキドキしますね♪=Let's study with a quiz alongside Kyaru-san and Suzuna-san!\nAlone together in the classroom after school...\nDoesn't that make your heart race?
+
+魔物の討伐任務にいざ行軍！\nエリコさん、マコトさんの\n頼もしい背中は、\n新兵さんたちの憧れですね♪=Off we go on a monster-subjugation mission!\nThe dependable backs of Eriko-san and Makoto-san\nare an inspiration to all the new recruits!
+
+バンディ・シスターズのみなさん\nと戦車バトルに挑戦です！\nパーツやメンバーの組み合わせで\nマシンの特徴が変化しますよ♪=Take on a tank battle with the Bandy Sisters!\nThe machine's characteristics change depending on\nthe combination of parts and crew members.
+
 // (global_master.db_20230330)
 様々なミニゲームをご用意してい\nますよ！\nどのミニゲームで遊びますか？=We've prepared a variety of minigames for you to play!\nWhich will you try first?
 

@@ -1,4 +1,15 @@
-// [mimi:managed] category=Talent tables=knight_mission_data,talent_quest_battle_effect,talent_quest_data,unit_role_mastery_slot_data
+// [mimi:managed] category=Talent tables=knight_mission_data,talent,talent_quest_battle_effect,talent_quest_data,unit_role_mastery_slot_data
+
+// --- talent ---
+火=Fire
+
+水=Water
+
+風=Wind
+
+光=Light
+
+闇=Dark
 
 // --- unit_role_mastery_slot_data ---
 【アタッカー】攻撃力アップLv1=[Attacker] ATK Up Lv. 1
@@ -1355,7 +1366,81 @@
 紫冥の深域10-10=Violet Abyss Depths 10-10
 
 // --- talent_quest_battle_effect ---
+深域モンスター=Deep Zone Monster
+
+火傷付与=Inflict Burn
+バトル開始時、すべてのキャラに火傷状態を付与する。=At the start of battle, inflicts Burn on all characters.
+
+物理防御力ダウン=Physical Defense Down
+バトル開始時、すべてのキャラの物理防御力を大ダウンさせる。=At the start of battle, greatly reduces the Physical Defense of all characters.
+
+バトル開始時、すべてのキャラのＨＰ回復量を特大ダウンさせる。=At the start of battle, massively reduces the HP Recovery of all characters.
+
 危険領域=Danger Zone
+バトル中、「反撃バリア」効果が発動する。=During battle, the "Counter Barrier" effect activates.
+
+反撃バリア=Counter Barrier
+バトル開始時、すべてのモンスターに攻撃してきたキャラに10000ダメージを与える反撃バリアを５つ付与する。=At the start of battle, grants all monsters 5 Counter Barriers that deal 10,000 damage to attacking characters.
+
+行動速度アップ=Action Speed Up
+バトル開始時、すべてのモンスターの行動速度を大アップさせる。=At the start of battle, greatly increases the Action Speed of all monsters.
+
+バトル中、「全状態異常無効・ステータスアップ効果解除無効・行動速度ダウン無効」、「魔法攻撃力ダウン」効果が発動する。=During battle, the "Immunity to All Status Ailments, Buff Removal, and Action Speed Down" and "Magic Attack Down" effects activate.
+
+状態異常・アップ効果解除・速度ダウン無効=Immunity to Status Ailments, Buff Removal, and Speed Down
+すべてのモンスターが全状態異常無効・ステータスアップ効果解除無効・行動速度ダウン無効になる。=All monsters become immune to all status ailments, stat buff removal, and Action Speed Down.
+
+魔法攻撃力ダウン=Magic Attack Down
+バトル開始時、すべてのキャラの魔法攻撃力を絶大ダウンさせる。=At the start of battle, extremely reduces the Magic Attack of all characters.
+
+最大ＨＰダウン=Max HP Down
+バトル開始時、すべてのキャラの最大ＨＰを30％ダウンさせる。=At the start of battle, reduces the Max HP of all characters by 30%.
+
+バトル中、「ダメージカット」、「火傷継続ダメージアップ」効果が発動する。=During battle, the "Damage Cut" and "Burn DoT Up" effects activate.
+
+バトル開始時、すべてのモンスターがダメージ\n50％カット状態になる。=At the start of battle, all monsters gain\n50% Damage Cut.
+
+火傷継続ダメージアップ=Burn DoT Up
+バトル開始時、すべてのモンスターが受ける火傷状態の継続ダメージをアップさせる。=At the start of battle, increases the Burn damage over time taken by all monsters.
+
+バトル開始時、すべてのモンスターに継続ＴＰ小回復状態を付与する。=At the start of battle, grants all monsters slight TP Regen.
+
+バトル中、「物理ダメージカット」効果が発動する。=During battle, the "Physical Damage Cut" effect activates.
+
+バトル開始時、すべてのキャラのＨＰ回復量を大ダウンさせる。=At the start of battle, greatly reduces the HP Recovery of all characters.
+
+物理魔法クリティカルダウン=Physical & Magic Critical Down
+バトル開始時、すべてのキャラの物理と魔法クリティカルを大ダウンさせる。=At the start of battle, greatly reduces the Physical and Magic Critical of all characters.
+
+バトル中、「魔法防御力ダウン」効果が発動する。=During battle, the "Magic Defense Down" effect activates.
+
+魔法防御力ダウン=Magic Defense Down
+バトル開始時、すべてのキャラの魔法防御力を特大ダウンさせる。=At the start of battle, massively reduces the Magic Defense of all characters.
+
+バトル中、「物理防御力（ダウン不可）特大アップ」、「魔法防御力（ダウン不可）特大アップ」効果が発動する。=During battle, the "Physical Defense (Unreducible) Massive Up" and "Magic Defense (Unreducible) Massive Up" effects activate.
+
+物理防御力（ダウン不可）特大アップ=Physical Defense (Unreducible) Massive Up
+
+魔法防御力（ダウン不可）特大アップ=Magic Defense (Unreducible) Massive Up
+
+バトル中、「継続ＴＰ回復」効果が発動する。=During battle, the "TP Regen" effect activates.
+
+バトル開始時、すべてのキャラのＨＰ回復量を中ダウンさせる。=At the start of battle, moderately reduces the HP Recovery of all characters.
+
+バトル開始時、すべてのキャラのＴＰ上昇を特大ダウンさせる。=At the start of battle, massively reduces the TP Boost of all characters.
+
+行動速度ダウン=Action Speed Down
+バトル開始時、すべてのキャラの行動速度を大ダウンさせる。=At the start of battle, greatly reduces the Action Speed of all characters.
+
+物理攻撃力ダウン=Physical Attack Down
+バトル開始時、すべてのキャラの物理攻撃力を大ダウンさせる。=At the start of battle, greatly reduces the Physical Attack of all characters.
+
+バトル開始時、すべてのキャラの魔法攻撃力を大ダウンさせる。=At the start of battle, greatly reduces the Magic Attack of all characters.
+
+バトル中、「物理クリティカルダメージダウン」、「魔法クリティカルダメージダウン」、「魔法クリティカルダメージアップ」効果が発動する。=During battle, the "Physical Critical Damage Down", "Magic Critical Damage Down", and "Magic Critical Damage Up" effects activate.
+
+物理クリティカルダメージダウン=Physical Critical Damage Down
+バトル開始時、すべてのキャラの物理クリティカルダメージを絶大ダウンさせる。=At the start of battle, extremely reduces the Physical Critical Damage of all characters.
 
 魔法クリティカルダメージダウン=Magic Critical Damage Down
 バトル開始時、すべてのキャラの魔法クリティカルダメージを絶大ダウンさせる。=At the start of battle, extremely reduces the Magic Critical Damage of all characters.

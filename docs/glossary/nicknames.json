@@ -1665,7 +1665,9 @@
   },
   {
     "id": 2100,
-    "contexts": ["dialogue"],
+    "contexts": [
+      "dialogue"
+    ],
     "category": "nickname",
     "subtype": "nickname",
     "jp": "リン",
@@ -1676,5 +1678,185 @@
     "entity_id": 1191,
     "surface_role": "nickname",
     "notes": "Uzuki addressing Rin Shibuya in BondStory_1124. Keep the unit disambiguator out of dialogue."
+  },
+  {
+    "id": 2101,
+    "category": "nickname",
+    "subtype": "persona",
+    "jp": "ラブリー★モニカ",
+    "en": "Lovely★Monika",
+    "entity_id": 1031,
+    "surface_role": "alias",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "provenance": "Ballot-J",
+    "notes": "Appears in: Event \"Magical Admiral Lovely★Monika Let's Go! Magical Quartet!\" (Opening–Ending); Bond Story: Monika (Magical) (Ep. 1–Ep. 4); +4 more. Magical Girl persona of Monika.",
+    "avoid": [
+      "Lovely ★ Monika"
+    ]
+  },
+  {
+    "id": 2102,
+    "category": "nickname",
+    "subtype": "persona",
+    "jp": "ミスティ★カスミ",
+    "en": "Misty★Kasumi",
+    "entity_id": 1066,
+    "surface_role": "alias",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "provenance": "Ballot-J",
+    "notes": "Appears in: Event \"Magical Girls: The Two of Them, Misty & Purely\" (Opening–Ending); Event \"Magical Admiral Lovely★Monika Let's Go! Magical Quartet!\" (Ep. 1–Ending); +6 more. Magical Girl persona of Kasumi.",
+    "avoid": [
+      "Misty ★ Kasumi"
+    ]
+  },
+  {
+    "id": 2103,
+    "category": "nickname",
+    "subtype": "persona",
+    "jp": "ピュアリー★シオリ",
+    "en": "Purely★Shiori",
+    "entity_id": 1079,
+    "surface_role": "alias",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "provenance": "Ballot-J",
+    "notes": "Appears in: Event \"Magical Girls: The Two of Them, Misty & Purely\" (Opening–Ending); Event \"Magical Admiral Lovely★Monika Let's Go! Magical Quartet!\" (Ep. 1–Ending); +4 more. Magical Girl persona of Shiori (fix typo 'Purey').",
+    "avoid": [
+      "Purey ★ Shiori",
+      "Purey★Shiori",
+      "Purely ★ Shiori"
+    ]
+  },
+  {
+    "id": 2104,
+    "category": "nickname",
+    "subtype": "persona",
+    "jp": "シャイニー★トモ",
+    "en": "Shiny★Tomo",
+    "entity_id": 1093,
+    "surface_role": "alias",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "provenance": "Ballot-J",
+    "notes": "Appears in: Bond Story: Tomo (Magical) (Ep. 1–Ep. 4); Event \"Magical Admiral Lovely★Monika Let's Go! Magical Quartet!\" (Ep. 2–Ending); +4 more. Magical Girl persona of Tomo.",
+    "avoid": [
+      "Shiny ★ Tomo"
+    ]
+  },
+  {
+    "id": 2105,
+    "category": "nickname",
+    "subtype": "persona",
+    "jp": "イオ・ノワール",
+    "en": "Io Noir",
+    "entity_id": 1057,
+    "surface_role": "alias",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "provenance": "Ballot-J",
+    "notes": "Magical Noir persona of Io."
+  },
+  {
+    "id": 2106,
+    "category": "nickname",
+    "subtype": "persona",
+    "jp": "クウカ・ノワール",
+    "en": "Kuuka Noir",
+    "entity_id": 1002,
+    "surface_role": "alias",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "provenance": "Ballot-J",
+    "notes": "Magical Noir persona of Kuuka."
+  },
+  {
+    "id": 2107,
+    "category": "nickname",
+    "subtype": "persona",
+    "jp": "シズル・ノワール",
+    "en": "Shizuru Noir",
+    "entity_id": 1080,
+    "surface_role": "alias",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "provenance": "Ballot-J",
+    "notes": "Magical Noir persona of Shizuru."
+  },
+  {
+    "id": 2108,
+    "category": "nickname",
+    "subtype": "title",
+    "jp": "変貌大妃",
+    "en": "Metamorph Regnant",
+    "entity_id": 1097,
+    "surface_role": "nickname",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "error",
+    "provenance": "Ballot-J",
+    "notes": "Appears in: Event \"Liberate the Eden In the Future Where We Meet Again\"; Event \"I Wish These Hands I Clasp\"; Event \"Dive Astrum The Seven Wishes and Echoes of Creation\" (Opening). Neneka's Seven Crowns title.",
+    "avoid": [
+      "Metamorph Monarch"
+    ]
+  },
+  {
+    "id": 2109,
+    "category": "nickname",
+    "subtype": "title",
+    "jp": "壊し屋",
+    "en": "Destroyer",
+    "entity_id": 1063,
+    "surface_role": "nickname",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "advisory",
+    "provenance": "Ballot-J",
+    "notes": "Eriko's bodyguard epithet from official glossary_detail.",
+    "aliases_jp": [
+      "壊し屋（デストロイヤー）"
+    ]
+  },
+  {
+    "id": 2110,
+    "category": "nickname",
+    "subtype": "persona",
+    "jp": "アンネローゼ・フォン・シュテッヒパルム",
+    "en": "Annerose von Stechpalm",
+    "entity_id": 1055,
+    "surface_role": "alias",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "warning",
+    "provenance": "Ballot-J",
+    "notes": "Anna's chuunibyou full name from official glossary_detail.",
+    "aliases_jp": [
+      "シュテッヒバルム"
+    ],
+    "avoid": [
+      "Stechevalm"
+    ]
+  },
+  {
+    "id": 2111,
+    "category": "nickname",
+    "subtype": "title",
+    "jp": "伝説の吸血鬼",
+    "en": "Legendary Vampire",
+    "entity_id": 1012,
+    "surface_role": "nickname",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "advisory",
+    "provenance": "Ballot-J",
+    "notes": "Illya's ancient vampire queen epithet from official glossary_detail."
   }
 ]

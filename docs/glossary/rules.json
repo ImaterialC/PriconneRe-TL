@@ -1,7 +1,7 @@
 {
   "meta": {
     "role": "Authoritative localization, correction, and terminology source of truth for ImaterialC/PriconneRe-TL, with master_cdb_derived.db as structural source of truth and fallback.",
-    "updated_at": "2026-12-27",
+    "updated_at": "2026-12-29",
     "policy": {
       "default_avatar_spelling": "Official Global spelling is the default for characters without an explicit entry in characters.json; collab characters follow their source franchise unless overridden.",
       "long_vowels": "Explicit entries here (Kuuka, Kyouka, Yuuki, Ryuuji, Puukichi, Ouji-han, Otouto-kun) override macron and short-vowel conventions.",
@@ -63,7 +63,10 @@
       "Protect skill/equipment Tear references in ドラゴンズティアー and フリージングティア from character-name matching.",
       "Preserve intentional Ho-oh chants/jokes in N81-9.txt:10 and Ho-ouStories.txt:154.",
       "Distinguish マナ as the game resource Mana from 千里真那 (Mana Senri), a real-world person.",
-      "Preserve the active search-alias contract in Other/unit_names.txt: legacy tokens Karyl, Kyoka, Kuka, Navi, Wyrm, and Rurui are required by IL-verified PriconneTLFixup.dll."
+      "Preserve the active search-alias contract in Other/unit_names.txt: legacy tokens Karyl, Kyoka, Kuka, Navi, Wyrm, and Rurui are required by IL-verified PriconneTLFixup.dll.",
+      "Protect short single-kanji/hiragana real-world names (望, 純, より, 怜, 智, 碧, 栞, 宙, 善, 鈴, 倭) and common lore words (アストルム inside レジェンドオブアストルム, ロスト inside ロストしたプレイヤー) from blind masking outside verified character/lore context.",
+      "Do not merge distinct homonym NPCs across unrelated stories (e.g. マリア, アリス, ジャック, ハナ); verify per-story identity before attributing voice or entity.",
+      "Dual-role guild/location entities (サレンディア救護院, ルーセント学院, 牧場（エリザベスパーク）, 聖テレサ女学院（なかよし部）, ジオ・テオゴニア) live canonically in guilds.json; do not duplicate their exact JP keys in locations.json."
     ]
   }
 }
