@@ -22,7 +22,7 @@ from validate_glossary import (
     main,
 )
 
-DB_PATH = Path(r"D:\Kyouka-Asset-Explorer-Beta\master_cdb_derived.db")
+DB_PATH = Path(r"D:\Kyouka-Asset-Explorer\master_cdb_derived.db")
 
 
 class ValidateGlossaryTests(unittest.TestCase):

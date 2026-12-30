@@ -135,7 +135,9 @@
     "allow_honorific_slot": false,
     "enforce": "error",
     "avoid": [
-      "Hidesai"
+      "Hidesai",
+      "whiz-boy",
+      "Whiz-boy"
     ],
     "speaker_hint": "Suzuna",
     "provenance": "Vol.II-A",
@@ -720,7 +722,8 @@
     "speaker_hint": "Nephi Nela and others",
     "provenance": "Vol.II-D",
     "entity_id": 1026,
-    "surface_role": "nickname"
+    "surface_role": "nickname",
+    "notes": "Also covers Nephi Nela's archaic vocative 騎士殿や (Kishi-dono)."
   },
   {
     "id": 2043,
@@ -1858,5 +1861,69 @@
     "enforce": "advisory",
     "provenance": "Ballot-J",
     "notes": "Illya's ancient vampire queen epithet from official glossary_detail."
+  },
+  {
+    "id": 2112,
+    "category": "nickname",
+    "subtype": "persona",
+    "jp": "闇のお姉ちゃん",
+    "en": "Dark Onee-chan",
+    "entity_id": 1080,
+    "surface_role": "alias",
+    "mode": "prompt_only",
+    "allow_honorific_slot": false,
+    "enforce": "advisory",
+    "provenance": "Ballot-K",
+    "notes": "Shizuru (Noir)'s split-off persona title (BondStory_1200 and SystemUI)."
+  },
+  {
+    "id": 2113,
+    "category": "nickname",
+    "subtype": "catchphrase",
+    "jp": "ちょす",
+    "aliases_jp": [
+      "ちょっす",
+      "ちょす～",
+      "ちょす〜"
+    ],
+    "en": "Chosu~",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "speaker_hint": "Suzuna",
+    "provenance": "Ballot-K",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "notes": "Suzuna's signature upbeat gyaru greeting (36+ corpus hits); keep playful gyaru flair rather than plain 'Hello'."
+  },
+  {
+    "id": 2114,
+    "category": "nickname",
+    "subtype": "catchphrase",
+    "jp": "もにカワ",
+    "en": "Moni-kawa",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "speaker_hint": "Suzuna",
+    "provenance": "Ballot-K",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "notes": "Suzuna's signature gyaru slang for 'super/uber-cute' (also glossable naturally as 'totes adorbs' / 'Moni-kawa' depending on context)."
+  },
+  {
+    "id": 2115,
+    "category": "nickname",
+    "subtype": "catchphrase",
+    "jp": "お前さま",
+    "en": "Thou",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "speaker_hint": "Nephi Nela",
+    "provenance": "Ballot-K",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "notes": "Nephi Nela's archaic kuruwa-kotoba second-person pronoun used for Yuuki and others alike (160 corpus hits); render as 'thou'/'thee' or lofty archaic 'you', never modern slang."
   }
 ]

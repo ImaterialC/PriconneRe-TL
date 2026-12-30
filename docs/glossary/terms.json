@@ -475,7 +475,10 @@
     "enforce": "advisory",
     "provenance": "Ballot-I",
     "notes": "Mitsuki's epithet / title.",
-    "id": 4055
+    "id": 4055,
+    "aliases_jp": [
+      "隻眼の悪魔（ワンアイドデビル）"
+    ]
   },
   {
     "category": "term",
@@ -1605,5 +1608,101 @@
     "aliases_jp": [
       "ＥＸ装備"
     ]
+  },
+  {
+    "id": 4251,
+    "category": "term",
+    "subtype": "faction",
+    "jp": "アマルガム貿易",
+    "en": "Amalgam Trading",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "avoid": [
+      "Amalgam Trade"
+    ],
+    "provenance": "Ballot-K",
+    "notes": "Antagonistic rival merchant guild / front company in Arc 2 Main Story (39 corpus mentions)."
+  },
+  {
+    "id": 4252,
+    "category": "term",
+    "subtype": "faction",
+    "jp": "エターナル・ソサエティ",
+    "en": "Eternal Society",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "provenance": "Ballot-K",
+    "notes": "Notorious player-killer faction from the original Legend of Astrum (Muimi 6-star story / story titles)."
+  },
+  {
+    "id": 4253,
+    "category": "term",
+    "subtype": "world",
+    "jp": "記憶の大精霊フォギー",
+    "aliases_jp": [
+      "フォギー"
+    ],
+    "en": "Foggy, the Great Evoker Spirit",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-K",
+    "notes": "Memory-stealing Great Spirit from Christmas events; short form フォギー renders as Foggy (do not expand short mentions)."
+  },
+  {
+    "id": 4254,
+    "category": "term",
+    "subtype": "world",
+    "jp": "黒い風の精",
+    "aliases_jp": [
+      "黒い風の精霊"
+    ],
+    "en": "Black Wind Spirit",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-K",
+    "notes": "Corrupted giant wind spirit tied to Kokkoro's 3rd Anniversary story and Arc 2 Main Story (66 corpus mentions)."
+  },
+  {
+    "id": 4255,
+    "category": "term",
+    "subtype": "world",
+    "jp": "うえきちゃん",
+    "en": "Ueki-chan",
+    "gender": "N",
+    "pronoun": "it",
+    "gender_status": "verified",
+    "mode": "prompt_only",
+    "enforce": "warning",
+    "avoid": [
+      "Uekichan"
+    ],
+    "provenance": "Ballot-K",
+    "notes": "Enigmatic potted-plant creature/boss (84 corpus mentions; e.g., Agitated Ueki-chan)."
+  },
+  {
+    "id": 4256,
+    "category": "term",
+    "subtype": "world",
+    "jp": "トイキングJr.",
+    "en": "Toy King Jr.",
+    "gender": "M",
+    "pronoun": "he",
+    "gender_status": "verified",
+    "mode": "prompt_only",
+    "enforce": "advisory",
+    "provenance": "Ballot-K",
+    "notes": "Miniature sentient toy companion of Toy King [1262] in EventStory_5068 (41 corpus mentions)."
   }
 ]

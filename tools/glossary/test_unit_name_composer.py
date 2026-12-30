@@ -9,7 +9,7 @@ from pathlib import Path
 
 from unit_name_composer import UnitNameComposer
 
-DB_PATH = Path(r"D:\Kyouka-Asset-Explorer-Beta\master_cdb_derived.db")
+DB_PATH = Path(r"D:\Kyouka-Asset-Explorer\master_cdb_derived.db")
 
 
 class UnitNameComposerTests(unittest.TestCase):
