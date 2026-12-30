@@ -1,12 +1,14 @@
-// [mimi:managed] category=Units unit_id=180401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data
+// [mimi:managed] category=Units unit_id=180401 tables=room_unit_comments,skill_data,unique_equipment_data,unit_comments,unit_data,unit_profile
 
 // --- unit_data.unit_name ---
-// (global_master.db_20230330)
 ペコリーヌ（プリンセス）=Pecorine (Princess)
 
 // --- unit_data.comment ---
 // (global_master.db_20230330)
 【物理】前衛で、攻防共に絶大な力を誇る腹ペコ王女。ＨＰが多い時は爆発的な攻撃力で、いかなる敵をも屠り、ＨＰが減ると自己回復能力を得て、鉄壁の護りを見せる。=[Physical] A perpetually peckish princess who excels in both offense and defense on the front lines. At high HP, she goes on the attack, crushing all that opposes her, and if her HP gets low, she shows incredible tenacity with plenty of self-healing.
+
+// --- unit_profile.unit_name ---
+ぺコリーヌ（プリンセス）=Pecorine (Princess)
 
 // --- unique_equipment_data.equipment_name ---
 ロイヤルプリンセスドレス=Royal Princess Dress
@@ -61,6 +63,7 @@
 ロイヤルスピリット+=Royal Spirit+
 
 // --- skill_data.description ---
+目の前の敵１キャラに物理特大ダメージを与える。自分のＨＰが高いほど、ダメージが増加する。ＨＰが50%未満の場合、さらに自分に【騎士の加護】を付与する。【騎士の加護】付与中にＨＰが０になると、倒れずに【騎士の加護】を消費してＨＰを中回復する。=Deals massive physical damage to 1 enemy directly in front. Damage increases the higher own HP is. If HP is below 50%, also grants self [Knight's Blessing]. If HP hits 0 while [Knight's Blessing] is active, self does not fall; consumes [Knight's Blessing] to grant a medium HP restore.
 自分の物理攻撃力を大アップする。自分のＨＰが高いほど攻撃力のアップ量が増加する。ＨＰが50%未満の場合、さらに自分に物理/魔法吸収バリアを展開する。=Grants a large boost to own physical attack. Boost increases the higher own HP is. If HP is below 50%, also deploys physical-absorbing and magic-absorbing barriers on self.
 前方範囲内の敵に物理中ダメージを与える。自分のＨＰが高いほど、ダメージが増加する。ＨＰが50%以上の場合、与えたダメージに応じて自分の物理攻撃力が増加し、そうでない場合、与えたダメージに応じて自分のＨＰを回復する。=Deals medium physical damage to enemies in front range. Damage increases the higher own HP is. If HP is 50% or higher, increases own physical attack based on damage dealt; otherwise, restores own HP based on damage dealt.
 自分の物理攻撃力を特大アップし、継続ＨＰ回復状態を付与する。自分のＨＰが高いほど、攻撃力のアップ量が増加する。ＨＰが50%未満の場合、さらに自分に物理/魔法吸収バリアを展開する。=Grants a massive boost to own physical attack and grants continuous HP recovery. Boost increases the higher own HP is. If HP is below 50%, also deploys physical-absorbing and magic-absorbing barriers on self.

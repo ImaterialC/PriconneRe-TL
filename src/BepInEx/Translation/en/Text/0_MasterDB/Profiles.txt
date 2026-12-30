@@ -1,4 +1,4 @@
-// [mimi:managed] category=Profiles tables=actual_unit_background,album_production_list,album_voice_list,character_love_rankup_text,clanprofile_content,custom_mypage,custom_mypage_group,guild,mypage_frame,myprofile_content,profile_frame,unit_profile,unit_profile_display_override,unlock_unit_condition
+// [mimi:managed] category=Profiles tables=actual_unit_background,album_production_list,album_voice_list,character_love_rankup_text,clanprofile_content,custom_mypage,custom_mypage_group,guild,mypage_frame,myprofile_content,profile_frame,unit_background,unit_profile,unit_profile_display_override,unlock_unit_condition
 
 // --- unit_profile.catch_copy ---
 記憶喪失のドラゴン娘=An amnesiac dragon girl
@@ -11,6 +11,7 @@
 【ギルド管理協会】職員の親切なお姉さん=A kind clerk at the [Guild Management Association]
 幻霧に戯れる悪戯好きなガイド妖精=A mischievous guide fairy dancing in illusory mist
 けんぞくのご主人様=Bloodkin's Master
+新たな姿で騎士の冒険を支え続ける妖精=A fairy who continues supporting the knight's adventure in a new form
 ショタ大好き♪　ギャル系スライム娘=Shota-loving♪ gyaru slime girl
 陰陽合わせ持つ鼠神宮の巫女=Shrine maiden of the Rat Shrine holding both Yin and Yang
 贖罪を胸に強さを求める妹系大和撫子=A demure, little-sisterly maiden seeking strength with atonement in her heart
@@ -166,7 +167,7 @@
 イタズラなら任せて！\nにいちゃん、引っかからないように気を付けなよー♪=If it's pranks you're after, I can deliver!\nC'mon, mister, try not to fall for this next one! ♪
 難しいことはわからないの～\nただ毎日プリンを食べられるなら、\n幽霊のままでいいの～=Miyako doesn't know complicated stuff!\nBut being a ghost is fine if Miyako gets to eat pudding!
 マホマホ王国のお姫はんの、マホ姫どす！\nけったいな顔してどないしはったん？\nマホマホ王国はずーっと遠くの国なんどす？=I'm Princess Maho of the Maho-Maho Kingdom!\n...Now, why're you lookin' so skeptical there?\nThe Maho-Maho Kingdom's a real faraway land, OK?
-ヒデサイ、ちょっす～！　うち、漢字と計算は\nちょっち…てか、おに苦手なんだ～\nでもでも、ファッションだったら任せて～！=Whattup, whiz-boy?! Listen, I'm not great at spelling or math... Actually, I'm totally un-great at those. But if you need fashion advice, I got you covered!
+ヒデサイ、ちょっす～！　うち、漢字と計算は\nちょっち…てか、おに苦手なんだ～\nでもでも、ファッションだったら任せて～！=Whattup, Hide-sai?! Listen, I'm not great at spelling or math... Actually, I'm totally un-great at those. But if you need fashion advice, I got you covered!
 ハイターイ！　歌って踊って、\n最高に盛り上がるさ～！\nやさやさ、キミも一緒に踊るさ～！=Haitai! Let's sing and dance and have some fun!\nC'mon, you'll dance with me, won't you?
 いつも助けてくれてありがとう\n私のほうが年上なのに\n頼ってばかりでごめんなさい～=Thank you for always helping me out.\nI'm the older one here, yet somehow I find myself relying on you...
 ぴょんぴょん、うさぎさんになりたいな～♪　\nミミ、うさぎさんになれたら、\n最初におにいちゃんに見せてあげるね！=I'd love to be a fluffy bunny too! ♪\nHey, mister, if I ever turn into a bunny,\nI'll show you first of all!
@@ -324,6 +325,8 @@
 
 // --- unit_profile.guild ---
 王宮騎士団（NIGHTMARE）=Nightmare
+ヴァイスフリューゲル　ランドソル支部=Weissflügel Landosol Branch
+ドラゴンズネスト=Dragon's Nest
 聖テレサ女学院（なかよし部）=Friendship Club
 リッチモンド商工会=Richmond Commerce Association
 レイジ・レギオン=Rage Legion
@@ -338,7 +341,6 @@
 トゥインクルウィッシュ=Twinkle Wish
 リトルリリカル=Little Lyrical
 悪魔偽王国軍（ディアボロス）=Diabolos
-ヴァイスフリューゲル　ランドソル支部=Weissflügel (Landosol Branch)
 トワイライトキャラバン=Twilight Caravan
 自警団（カォン）=Caon
 ラビリンス=Labyrinth
@@ -349,34 +351,32 @@
 カルミナ=Carmina
 メルクリウス財団=Mercurius Foundation
 美食殿=Gourmet Guild
-ドラゴンズネスト=Dragons' Nest
 ニュージェネレーションズ=New Generations
 
 // --- unit_profile.race ---
+獣人族=Beastfolk
+ヒューマン=Humanfolk
 魔族=Demon
+エルフ=Elvenfolk
+ドラゴン族=Dragonfolk
+半人半竜=Half-Dragon
+鬼族=Oni
+ハーフエルフ=Half-Elf
 魔族？=Fiend?
 機械人族=Mechanoid
 天使族=Angelkin
 妖魔人=Monstress
-宝石兎族=Jewelrabbitfolk
+宝石兎族=Jewel Rabbitfolk
 雪女=Yuki-onna
 ゾンビ=Zombie
 ダークエルフ=Dark Elf
+精霊=Spirit
 ウマ娘=Umamusume
 エルフ、獣人族=Elf, Beastfolk
 ヒューマン、獣人族、エルフ=Human, Beastfolk, Elf
 ヒューマン、エルフ=Human, Elf
 ヒューマン、半人半竜=Human, Half-Dragon
 ヒューマン、ヒューマン=Human, Human
-
-// (global_master.db_20230330)
-獣人族=beastfolk
-ヒューマン=humanfolk
-エルフ=elvenfolk
-ドラゴン族=dragonfolk
-半人半竜=half-dragon
-鬼族=Oni
-ハーフエルフ=half elf
 
 // --- unit_profile.age ---
 享年17=17 at death
@@ -389,6 +389,51 @@
 
 // --- unit_profile.blood_type ---
 青=Blue
+
+// --- unit_background.unit_name ---
+春咲 ひより=Hiyori Harusaki
+草野 優衣=Yui Kusano
+士条 怜=Rei Shijou
+穂高 みそぎ=Misogi Hodaka
+織原 茉莉=Matsuri Orihara
+風宮 あかり=Akari Kazemiya
+出雲 宮子=Miyako Izumo
+虹村 雪=Yuki Nijimura
+姫宮 真歩=Maho Himemiya
+衣之咲 璃乃=Rino Inosaki
+柏崎 初音=Hatsune Kashiwazaki
+丹野 七々香=Nanaka Tanno
+霧原 かすみ=Kasumi Kirihara
+愛川 美里=Misato Aikawa
+美波 鈴奈=Suzuna Minami
+喜屋武 香織=Kaori Kyan
+支倉 伊緒=Io Hasekura
+茜 ミミ=Mimi Akane
+栗林 くるみ=Kurumi Kuribayashi
+風宮 より=Yori Kazemiya
+北条 綾音=Ayane Houjou
+天野 すずめ=Suzume Amano
+森近 鈴=Rin Morichika
+倉石 恵理子=Eriko Kuraishi
+佐々木 咲恋=Saren Sasaki
+桜井 望=Nozomi Sakurai
+ニノン・ジュベール=Ninon Joubert
+上喜 しのぶ=Shinobu Kamiki
+藤堂 秋乃=Akino Toudou
+綾瀬 ゆかり=Yukari Ayase
+氷川 鏡華=Kyouka Hikawa
+御久間 智=Tomo Mikuma
+柏崎 栞=Shiori Kashiwazaki
+双葉 碧=Aoi Futaba
+三角 千歌=Chika Misumi
+安芸 真琴=Makoto Aki
+イリヤ・オーンスタイン=Illya Ornstein
+遠見 空花=Kuuka Toomi
+白銀 純=Jun Shirogane
+大神 美冬=Mifuyu Oogami
+宵ヶ浜 深月=Mitsuki Yoigahama
+モニカ・ヴァイスヴィント=Monika Weisswind
+クリスティーナ・モーガン=Christina Morgan
 
 // --- guild.description ---
 禁断の秘薬を完成させるため奮闘する錬金術ギルド。妄想爆発な天才錬金術師ルイズマリー。クワガタ推しの美女剣士イロハ。怠惰な子ども店長ソノの３人組。=An alchemy guild working tirelessly to complete the forbidden elixir. Its trio consists of the genius alchemist Louise Marie, whose imagination runs wild; the beautiful swordswoman Iroha, who's obsessed with stag beetles; and Sono, the lazy child shopkeeper.
@@ -413,11 +458,115 @@
 希少な種族、ドラゴン族の発見と保護を目的に結成。各地の探索などを行なっているが、裏ではギャングとつながっているという黒い噂も絶えないギルド。=A guild formed to locate and protect members of the rare dragonfolk race. Their official activities include exploring, but dark rumors abound of hidden connections to gangster activity.
 
 // --- actual_unit_background.unit_name_jp ---
+柊 杏奈=Anna Hiiragi
+野戸 まひる=Mahiru Noto
+宮坂 たまき=Tamaki Miyasaka
+星野 静流=Shizuru Hoshino
+玉泉 美咲=Misaki Tamaizumi
+繭宮 つむぎ=Tsumugi Mayumiya
+石橋 あゆみ=Ayumi Ishibashi
+太刀洗 流夏=Ruka Tachiara
+ユースティアナ・フォン・アストライア=Yustiana von Astraea
+棗 こころ=Kokoro Natsume
+百地 希留耶=Momochi Kiruya
+園上 矛依未=Muimi Sonoue
+阿賀斗 紫布菜=Shifuna Agato
+鬼道 嘉夜=Kaya Kido
+一ノ瀬 祈梨=Inori Ichinose
+遠野 帆稀=Honoki Tono
+模索路 晶=Akira Mosakuji
+千里 真那=Mana Senri
+現士実 似々花=Ninika Genjimi
+黒江 花子=Hanako Kuroe
+風間 ちえる=Chieru Kazama
+真行寺 由仁=Yuni Shingyoji
+島村 卯月=Uzuki Shimamura
+渋谷 凛=Rin Shibuya
+本田 未央=Mio Honda
+クレア・ボヤンシア=Claire Voyance
+卯ノ花 蘭=Ran Unohana
+流 魅空=Miku Nagare
+観崎 佳凛=Karin Kanzaki
+志木場 寝亜=Nea Shikiba
+徳川 莉々=Tokugawa Lily
+久央 りあ=Ria Kuo
+プレシア・ワイズマン=Precia Wiseman
+九朗 千恵=Chie Kuro
+祓樹 える=Eru Haraki
+燐人=Rinto
+撫瑠無=Narumu
+紫苑 エリ=Eri Shion
+一華 ぼたん=Botan Ichika
+志木場 禰羅=Nera Shikiba
+蛮出井 倭=Yamato Bandei
+蛮出井 若菜=Wakana Bandei
+蛮出井 布武機=Fubuki Bandei
+卯中 枢=Kaname Unaka
+天坂・ルイズ・真璃=Mari Louise Amasaka
+石動 いろは=Iroha Isurugi
+石動 苑=Sono Isurugi
+幽野 かすり=Kasuri Yuno
+菫=Sumire
+華宮 鳳子=Houko Hanamiya
+鵺之宮 伽音=Kanon Nueno-miya
+花守 愛來=Aira Hanamori
+剣持 志名都=Shinato Kenmochi
+雪白 幸乃=Yukino Shiroyuki
+大鳶 刹鬼=Satsuki Otobi
+黒土 夜雲=Yagumo Kurotsuchi
+源 さくら=Sakura Minamoto
+角野 斜=Naname Sumino
+深見るる=Ruru Fukami
+西住 みほ=Miho Nishizumi
+西住 まほ=Maho Nishizumi
+逸見 エリカ=Itsumi Erika
 リーザ・ヴェーダ=Liza Veda
+柏崎 初音＆柏崎 栞=Hatsune Kashiwazaki & Shiori Kashiwazaki
+穂高 みそぎ＆茜 ミミ＆氷川 鏡華=Misogi Hodaka & Akane Mimi & Kyouka Hikawa
+藤堂 秋乃＆佐々木 咲恋=Akino Todo & Saren Sasaki
+星野 静流＆衣之咲 璃乃=Shizuru Hoshino & Rino Kinosaki
 
 // --- unlock_unit_condition.unit_name ---
+春咲ひより=Hiyori Harusaki
+草野優衣=Yui Kusano
+士条怜=Rei Shijo
+穂高みそぎ=Misogi Hodaka
+織原茉莉=Matsuri Orihara
+風宮あかり=Akari Kazami
+出雲宮子=Miyako Izumo
 虹村雪=Yuki Nijimura
+姫宮真歩=Maho Himemiya
+衣之咲璃乃=Rino Kinosaki
+柏崎初音=Hatsune Kashiwazaki
+丹野七々香=Nanaka Tanno
+霧原かすみ=Kasumi Kirihara
+愛川美里=Misato Aikawa
+美波鈴奈=Suzuna Minami
+喜屋武香織=Kaori Kyan
+支倉伊緒=Io Hasekura
+茜ミミ=Akane Mimi
+栗林くるみ=Kurumi Kuribayashi
+風宮より=Yori Kazami
+北条綾音=Ayane Hojo
+天野すずめ=Suzume Amano
+森近鈴=Rin Morichika
+倉石恵理子=Eriko Kuraishi
+佐々木咲恋=Saren Sasaki
+桜井望=Nozomi Sakurai
+上喜しのぶ=Shinobu Kamiki
+藤堂秋乃=Akino Todo
+綾瀬ゆかり=Yukari Ayase
+氷川鏡華=Kyouka Hikawa
+御久間智=Satori Okuma
+柏崎栞=Shiori Kashiwazaki
+双葉碧=Aoi Futaba
+三角千歌=Chika Misumi
+安芸真琴=Makoto Aki
 遠見空花=Kuuka Tomi
+白銀純=Jun Shirogane
+大神美冬=Mifuyu Ogami
+宵ヶ浜深月=Mizuki Yoigahama
+スズメ(サマー)=Suzume (Summer)
 
 // --- unit_profile_display_override.unknown_3 ---
 身長=Height
@@ -536,7 +685,7 @@
 ほんまおおきにやわ～♪=Much obliged! ♪
 ここで会ったが\n100年目～！=So, we meet at last!
 …って、お願い！\n誰にも言わないでおいて～！=Wait, please!\nDon't tell anyone!
-ヒデサイまぢ\nGF（グッドフィーリング）～♪=Hey, whiz-boy!\nSeriously, great vibes! ♪
+ヒデサイまぢ\nGF（グッドフィーリング）～♪=Hey, Hide-sai!\nSeriously, great vibes! ♪
 でも、沖縄もとってもいいとこさー=Okinawa is a real beauty as well!
 イオちゃんって呼んでね。=Call me Io, okay?
 ミミをおいてかないでぇ～=Don't leave me all by myself!
@@ -694,6 +843,7 @@ Shadowverse EVOLVE 特典カスタムマイページB=Shadowverse EVOLVE Bonus C
 Shadowverse EVOLVE 特典カスタムマイページC=Shadowverse EVOLVE Bonus Custom My Page C
 福弾ける出張ビストロ　サレン=A Burst of Good Fortune: Traveling Bistro Saren
 福弾ける出張ビストロ　アオイ=A Burst of Good Fortune: Traveling Bistro Aoi
+福弾ける出張ビストロ　マホ=A Burst of Good Fortune: Traveling Bistro Maho
 福弾ける出張ビストロ　ユカリ=A Burst of Good Fortune: Traveling Bistro Yukari
 福弾ける出張ビストロ　トモ=A Burst of Good Fortune: Traveling Bistro Tomo
 福弾ける出張ビストロ　シズル=A Burst of Good Fortune: Traveling Bistro Shizuru
