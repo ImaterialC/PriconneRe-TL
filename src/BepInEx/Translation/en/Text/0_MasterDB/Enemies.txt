@@ -110,19 +110,13 @@
 
 爆弾=Bomb
 
-シールド・レリック=Shield Relic
-
 ブレイク・レリック=Break Relic
 【物理】防御力ダウン\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。=[Physical] Defense Down A guardian of memory protecting the sanctuary alongside Shadows.\nIt grants a fitting trial to those who seek true power.
-
-アタック・レリック=Attack Relic
 
 カーズ・レリック=Curse Relic
 【魔法】攻撃力ダウン\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。=[Magic] Attack Down A guardian of memory protecting the sanctuary alongside Shadows.\nIt grants a fitting trial to those who seek true power.
 
 【魔法】範囲攻撃\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。\n\n【スキル１】\n・敵全体に毒\n・敵全体にＨＰ吸収ダウン\n・敵全体にＨＰ回復量ダウン=[Magic] AoE Attack A guardian of memory protecting the sanctuary alongside Shadows.\nIt grants a fitting trial to those who seek true power.\n\n[Skill 1]\n► Inflicts Poison on all enemies\n► Lowers HP Absorb of all enemies\n► Lowers HP recovery received by all enemies
-
-ヒール・レリック=Heal Relic
 
 トリート・レリック=Treat Relic
 【物理】全体継続回復\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。=[Physical] Party Regen A guardian of memory protecting the sanctuary alongside Shadows.\nIt grants a fitting trial to those who seek true power.
@@ -685,6 +679,9 @@ EX7環境効果_冬=EX7 Environment Effect - Winter
 
 【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・ＴＰ増加不可無視\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・対象が行動不能状態：魔法追加ダメージ\n・対象が行動不能状態：ＴＰダウン\n【スキル１】\n・前方範囲に魔法割合ダメージ\n【スキル２】\n・残りＨＰ割合が最も低い敵１体に束縛\n　（挑発／召喚体無視）\n・対象のＨＰ70％未満：対象周囲に束縛\n【スキル３】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・敵全体に束縛\n・対象のＨＰ70％未満：束縛時間アップ\n【スキル４】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ \n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＨＰ吸収ダウン（必中）\n・敵全体に物理／魔法クリダメダウン（必中）=[Magic] The Star Beast of Aries, having obtained even greater power. In its gloomy prison of slumber, it devours the souls of adventurers.\n\n[Special Effect]\n► Ignores Flying effect\n► Boosts own Physical/Magic Defense (cannot be lowered)\n► Immune to TP Down\n► Lowers TP Boost of all enemies\n► Lowers HP Absorb of all enemies\n► Ignores TP gain prevention\n\n[Union Burst]\n► Removes barriers from all enemies\n► Deals proportional Magic damage to all enemies\n► Target is disabled: deals additional Magic damage\n► Target is disabled: lowers TP\n\n[Skill 1]\n► Deals proportional Magic damage to enemies in front\n\n[Skill 2]\n► Inflicts Bind on the 1 enemy with the lowest remaining HP ratio (ignores taunt/summons)\n► Target HP below 70%: inflicts Bind on nearby enemies\n\n[Skill 3]\n► Removes barriers from all enemies\n► Deals proportional Magic damage to all enemies\n► Inflicts Bind on all enemies\n► Target HP below 70%: extends Bind duration\n\n[Skill 4]\n► Removes barriers from all enemies\n► Deals proportional Magic damage to all enemies\n► Lowers HP recovery received by all enemies (guaranteed)\n► Lowers HP Absorb of all enemies (guaranteed)\n► Lowers Physical/Magic critical damage of all enemies (guaranteed)
 
+凶星・メサルティム=Ominous Star Mesarthim
+【魔法】『絶対催眠』に魅入られ魔力を暴走させ\nた牡羊座の魔星獣。膨れ上がった巨体は主たる少\n女の力をも貪り喰らい、全てを飲み込まんとす。\n\n【特殊効果】\n・飛行効果無視\n・ＴＰ増加不可無効\n・全スキルダメージＴＰ回復不可=[Magic] An Aries Star Beast whose magical power has run wild after being entranced by "Absolute Hypnosis." Its swollen colossal body devours even the power of its young mistress, seeking to swallow everything.\n\n[Special Effects]\n► Ignores Flying effects\n► Nullifies TP Gain Block\n► TP cannot be restored by skill damage
+
 【魔法】邪教の秘術を極めし、山羊座の魔星獣。\n膨大な魔力を自在に操り、全ての自由を剥奪する。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・物理攻撃をする敵全体に物理攻撃力ダウン\n・魔法攻撃をする敵全体に魔法攻撃力ダウン\n・敵全体に魔法防御力ダウン解除\n・敵全体に魔法防御力ダウン\n【スキル１】\n・前から敵１体に魔法割合ダメージ\n・前から敵１体にＵＢ封印（必中）\n・敵全体に魔法割合ダメージ\n【スキル２】\n・前から敵１体に魔法ダメージ\n・前から敵１体にＴＰダウン（必中）\n・自身にＴＰ回復=[Magic] The Star Beast of Capricorn that mastered forbidden heretical arts. Manipulating vast magic at will, it strips away all freedom.\n\n[Special Effect]\n► Ignores Flying effect\n► Boosts own Physical/Magic Defense (cannot be lowered)\n\n[Union Burst]\n► Lowers Physical Attack of all enemies that deal Physical attacks\n► Lowers Magic Attack of all enemies that deal Magic attacks\n► Removes Magic Defense Down from all enemies\n► Lowers Magic Defense of all enemies\n\n[Skill 1]\n► Deals proportional Magic damage to the frontmost enemy\n► Inflicts UB Seal on the frontmost enemy (guaranteed)\n► Deals proportional Magic damage to all enemies\n\n[Skill 2]\n► Deals Magic damage to the frontmost enemy\n► Lowers TP of the frontmost enemy (guaranteed)\n► Restores own TP
 
 【魔法】邪教の秘術を極めし、山羊座の魔星獣。\n膨大な魔力を自在に操り、全ての自由を剥奪する。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・物理攻撃をする敵全体に物理攻撃力ダウン\n・魔法攻撃をする敵全体に魔法攻撃力ダウン\n・敵全体に魔法防御力ダウン解除\n・敵全体に魔法防御力ダウン\n【スキル１】\n・前から敵１体に魔法割合ダメージ\n・前から敵１体にＵＢ封印（必中）\n・敵全体に魔法割合ダメージ\n【スキル２】\n・前から敵１体に魔法ダメージ\n・前から敵１体にＴＰダウン（必中）\n・自身にＴＰ回復\n【スキル３】\n・敵全体に魔法ダメージ\n・敵全体に沈黙=[Magic] The Star Beast of Capricorn that mastered forbidden heretical arts. Manipulating vast magic at will, it strips away all freedom.\n\n[Special Effect]\n► Ignores Flying effect\n► Boosts own Physical/Magic Defense (cannot be lowered)\n\n[Union Burst]\n► Lowers Physical Attack of all enemies that deal Physical attacks\n► Lowers Magic Attack of all enemies that deal Magic attacks\n► Removes Magic Defense Down from all enemies\n► Lowers Magic Defense of all enemies\n\n[Skill 1]\n► Deals proportional Magic damage to the frontmost enemy\n► Inflicts UB Seal on the frontmost enemy (guaranteed)\n► Deals proportional Magic damage to all enemies\n\n[Skill 2]\n► Deals Magic damage to the frontmost enemy\n► Lowers TP of the frontmost enemy (guaranteed)\n► Restores own TP\n\n[Skill 3]\n► Deals Magic damage to all enemies\n► Inflicts Silence on all enemies
@@ -788,8 +785,6 @@ EX7環境効果_冬=EX7 Environment Effect - Winter
 【物理】星穹の神殿を守護する射手座の魔星獣。\n万象を射抜く一閃は、紫電煌めく神域の絶技。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・ＴＰ増加不可無効\n・全スキルダメージクリティカル確定=[Physical] The Star Beast of Sagittarius guarding the Temple of the Starry Vault. Its flash that pierces all creation is a divine technique crackling with purple lightning.\n\n[Special Effect]\n► Boosts own Physical/Magic Defense (cannot be lowered)\n► Immune to TP gain prevention\n► All skill damage is guaranteed to crit
 
 【物理】星穹の神殿を守護する射手座の魔星獣。\n万象を射抜く一閃は、紫電煌めく神域の絶技。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・ＴＰ増加不可無効\n・全スキルダメージクリティカル確定=[Physical] The Star Beast of Sagittarius guarding the Temple of the Starry Vault. Its flash that pierces all creation is a divine technique crackling with purple lightning.\n\n[Special Effect]\n► Boosts own Physical/Magic Defense (cannot be lowered)\n► Immune to TP Down\n► Lowers TP Boost of all enemies\n► Lowers HP Absorb of all enemies\n► Immune to TP gain prevention\n► All skill damage is guaranteed to crit
-
-【物理】星穹の神殿を守護する射手座の魔星獣。\n万象を射抜く一閃は、紫電煌めく神域の絶技。\n\n【特殊効果】\n・全スキルダメージクリティカル確定\n・全スキルダメージＴＰ回復不可=[Physical] The Star Beast of Sagittarius guarding the Temple of the Starry Vault. Its flash that pierces all creation is a divine technique crackling with purple lightning.\n\n[Special Effect]\n► All skill damage is guaranteed to crit\n► Damage from all skills does not restore TP
 
 ウェアオルカ=Wereorca
 
@@ -3082,6 +3077,9 @@ EX7環境効果_冬=EX7 Environment Effect - Winter
 ムイミ（ニューイヤー）のシャドウ=Muimi (New Year)'s Shadow
 ムイミ（ニューイヤー）の姿をした特殊な魔物=A peculiar monster bearing a striking resemblance to Muimi (New Year).
 
+ラビリスタ（ニューイヤー）のシャドウ=Labyrista (New Year)'s Shadow
+ラビリスタ（ニューイヤー）の姿をした特殊な魔物=A peculiar monster bearing a striking resemblance to Labyrista (New Year).
+
 ネネカ（ニューイヤー）のシャドウ=Neneka (New Year)'s Shadow
 ネネカ（ニューイヤー）の姿をした特殊な魔物=A peculiar monster bearing a striking resemblance to Neneka (New Year).
 
@@ -3705,6 +3703,9 @@ EX7環境効果_冬=EX7 Environment Effect - Winter
 ミミ（クリスマス）のシャドウ=Mimi (Christmas)'s Shadow
 ミミ（クリスマス）の姿をした特殊な魔物=A peculiar monster bearing a striking resemblance to Mimi (Christmas).
 
+エウロスのシャドウ=Euros's Shadow
+エウロスの姿をした特殊な魔物=A peculiar monster bearing a striking resemblance to Euros.
+
 ヒヨリ（プリンセス）のシャドウ=Hiyori (Princess)'s Shadow
 ヒヨリ（プリンセス）の姿をした特殊な魔物=A peculiar monster bearing a striking resemblance to Hiyori (Princess).
 
@@ -4023,10 +4024,13 @@ EX7環境効果_冬=EX7 Environment Effect - Winter
 
 小マジムン=Mini Majimun
 
+シールド・レリック=Shield Relic
 【物理】近接攻撃\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。=[Physical] Short-ranged attack.\nA guardian of memories that protects the sacred grounds together with dark Shadows. Provides a stern trial to those who seek true power.
 
+アタック・レリック=Attack Relic
 【魔法】近接攻撃\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。=[Magic] Short-ranged attack.\nA guardian of memories that protects the sacred grounds together with dark Shadows. Provides a stern trial to those who seek true power.
 
+ヒール・レリック=Heal Relic
 【回復】ＨＰ・ＴＰ回復\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。=[Healing] HP/TP recovery.\nA guardian of memories that protects the sacred grounds together with dark Shadows. Provides a stern trial to those who seek true power.
 
 ツキツキ=Peckpecker
@@ -4767,6 +4771,24 @@ EX7環境効果_冬=EX7 Environment Effect - Winter
 
 【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に継続ダメージ量アップ（必中）\n・行動パターン変化\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に毒（必中）\n【スキル２】\n・自身に物理／魔法無効バリア\n・レサトガードの数が多いほど：効果量アップ\n【スキル３】\n・前から敵１体に物理ダメージ\n【スキル４】\n・レサトガードを１体召喚\n・自身に挑発\n【召喚体特殊効果】\n・全スキルダメージＴＰ回復不可\n・死亡時：レサトパルトに魔法割合ダメージ\n・死亡時：レサトパルトに物理攻撃力ダウン\n・行動不能状態：自身の行動不能状態を解除し、\n　自身に魔法割合ダメージ\n【召喚体スキル１】\n・敵全体に魔法割合ダメージ\n・敵全体に継続ＴＰダウン（必中）\n・敵全体に重複可能の行動速度ダウン（必中）\n【召喚体スキル２】\n・レサトパルトに物理／魔法防御力アップ\n【レサトガードが３体揃った時発動】\n・敵全体にバリア解除（必中・飛行効果無視）\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・敵全体にスタン（必中・飛行効果無視）=[Physical] The Star Beast of Scorpio, remaining in a temple that has lost its faith.\nIt has forgotten the devout prayers once offered to it and now brings ruin.\n\n[Special Effects]\n► TP cannot be recovered from damage dealt by any skill\n\n[Union Burst]\n► Deals physical damage to all enemies\n► Increases the damage all enemies take over time (guaranteed hit)\n► Changes its action pattern\n\n[Skill 1]\n► Deals physical damage to the frontmost enemy and nearby enemies\n► Inflicts Poison on the frontmost enemy and nearby enemies (guaranteed hit)\n\n[Skill 2]\n► Grants itself a Physical/Magic Barrier\n► The more Lesath Guards there are, the stronger the barrier\n\n[Skill 3]\n► Deals physical damage to the frontmost enemy\n\n[Skill 4]\n► Summons one Lesath Guard\n► Taunts all enemies\n\n[Summoned Unit Special Effects]\n► TP cannot be recovered from damage dealt by any skill\n► When defeated: deals magic % damage to Lesath Part\n► When defeated: reduces Lesath Part's Physical ATK\n► When unable to act: removes its own incapacitation and deals magic % damage to itself\n\n[Summoned Unit Skill 1]\n► Deals magic % damage to all enemies\n► Continuously reduces all enemies' TP (guaranteed hit)\n► Inflicts a stackable Action Speed Down on all enemies (guaranteed hit)\n\n[Summoned Unit Skill 2]\n► Increases Lesath Part's Physical/Magic DEF\n\n[Activates when three Lesath Guards are present]\n► Removes all enemies' barriers (guaranteed hit; ignores flying effects)\n► Deals magic % damage to all enemies (ignores flying effects)\n► Stuns all enemies (guaranteed hit; ignores flying effects)
 
+【魔法】石化の呪剣を携えた怪鳥。尾蛇の毒牙で\n獲物を蝕み、呪剣の石化で冒険者の歩みを止める。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可=[Magic] A monstrous bird wielding a cursed sword of petrification. Its serpent tail's venomous fangs torment its prey, while the sword's petrifying curse halts adventurers in their tracks.\n\n[Special Effects]\n► TP cannot be restored by skill damage
+
+【物理】魔力を宿せし黒曜の結晶竜。美しい体躯\nの輝きは冥府を彷徨いし魂の嘆きといわれている。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可=[Physical] A black obsidian crystal dragon imbued with magic. The gleam of its beautiful body is said to be the lament of souls wandering the underworld.\n\n[Special Effects]\n► TP cannot be restored by skill damage
+
+【物理】特異な力で変質したサベージベア。\n怒りを込めた剛腕は、敵ごと地面を引き裂く。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可=[Physical] A Savage Bear mutated by a mysterious power. Its mighty arms, filled with rage, tear up the ground along with its foes.\n\n[Special Effects]\n► Ignores Flying effects\n► TP cannot be restored by skill damage
+
+【物理】強力な氷のブレスで前衛を一瞬で\n氷漬けにし、咬みついて身体を砕く獰猛な深海竜。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可=[Physical] A ferocious deep-sea dragon that freezes the front line in an instant with its powerful icy breath, then shatters bodies with its bite.\n\n[Special Effects]\n► TP cannot be restored by skill damage
+
+【物理】冷気を撒き尊大に振る舞う魔物。癇に障\nりし他種族へ怜悧狡猾な立ち回りで襲いかかる。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可=[Physical] A monster that scatters cold and carries itself arrogantly. It attacks other races that displease it with cunning, calculating tactics.\n\n[Special Effects]\n► Ignores Flying effects\n► TP cannot be restored by skill damage
+
+【物理】人竜一体となって戦うゴブリン騎手。敏\n速に空を駆け巡り、地上の敵に襲いかかる。\n\n【特殊効果】\n・全スキルダメージクリティカル確定\n・全スキルダメージＴＰ回復不可=[Physical] A goblin rider who fights as one with their dragon. They dart swiftly through the sky and swoop down to attack enemies on the ground.\n\n[Special Effects]\n► All skill damage is guaranteed to be a critical hit\n► TP cannot be restored by skill damage
+
+【物理】巨体を駆使して暴れ回る大ウサギの魔物。\n繰り出す一撃は消耗が大きく、持てあまし気味。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可=[Physical] A giant rabbit monster that rampages with its massive body. Its attacks are so exhausting that it struggles to control its own strength.\n\n[Special Effects]\n► TP cannot be restored by skill damage
+
+【物理】勇猛果敢にして歴戦を誇るゴブリン族の\n槍騎兵。灼熱の竜を駆りて自慢の鋭槍を揮わせる。\n \n【特殊効果】\n・全スキルダメージＴＰ回復不可=[Physical] A brave and seasoned goblin lancer. Riding a blazing dragon, it wields its renowned sharp spear.\n\n[Special Effects]\n► TP cannot be restored by skill damage
+
+【物理】孤塔の頂に座する、暴虐なる混成魔獣。\n千変万化の猛攻は、挑む者数多を屠ってきた。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可=[Physical] A savage chimera that sits atop the solitary tower. Its ever-changing onslaught has slain countless challengers.\n\n[Special Effects]\n► TP cannot be restored by skill damage
+
 【物理】ルナの魔力で目覚めた、巨腕の改造人間。\n小型リアクターの最大出力は自身が感電するほど。\n\n【ユニオンバースト】\n・前から敵３体に物理ダメージ\n・前から敵２体に麻痺（必中）\n・自身にステータスアップ解除\n・自身に物理／魔法防御力ダウン\n【スキル１】\n・敵全体に魔法ダメージ\n・自身に物理攻撃力アップ\n【スキル２】\n・味方全体に行動速度アップ\n【スキル３】\n・前から敵２体に物理ダメージ\n【ＨＰ40％未満時発動】\n・自身に行動速度アップ\n・自身に物理攻撃力アップ=[Physical] A cyborg with massive arms, awakened by Luna's magic.\nIts small reactor's maximum output is enough to electrocute it.\n\n[Union Burst]\n► Deals physical damage to the 3 enemies in front.\n► Inflicts guaranteed-hit Paralysis on the 2 enemies in front.\n► Removes its own stat buffs.\n► Reduces its own P.DEF and M.DEF.\n\n[Skill 1]\n► Deals magic damage to all enemies.\n► Boosts its own P.ATK.\n\n[Skill 2]\n► Boosts all allies' action speed.\n\n[Skill 3]\n► Deals physical damage to the 2 enemies in front.\n\n[Activates below 40% HP]\n► Boosts its own action speed.\n► Boosts its own P.ATK.
 
 【物理】ルナの塔の魔力で暴走する、古代兵器。\n古き守護の力は、呪いを振りまく大禍と化した。\n\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身に物理／魔法防御力ダウン\n【スキル１】\n・前から敵１体と周囲に物理ダメージ\n・前から敵１体と周囲に物理防御力ダウン\n・前から敵１体と周囲にスタン\n【スキル２】\n・敵全体に物理ダメージ\n・敵全体に呪い\n・対象のＨＰが40％未満：呪いのダメージ上昇\n【ＨＰ60％未満時発動】\n・自身に行動速度アップ\n・自身に物理攻撃力アップ\n・行動パターン変化=[Physical] An ancient weapon driven berserk by the magic of Luna's tower.\nThe power that once protected the old world has become a great calamity that spreads curses.\n\n[Union Burst]\n► Deals physical damage to all enemies.\n► Reduces its own P.DEF and M.DEF.\n\n[Skill 1]\n► Deals physical damage to the enemy in front and nearby enemies.\n► Reduces the P.DEF of the enemy in front and nearby enemies.\n► Inflicts Stun on the enemy in front and nearby enemies.\n\n[Skill 2]\n► Deals physical damage to all enemies.\n► Inflicts Curse on all enemies.\n► If a target is below 40% HP: Increases Curse damage.\n\n[Activates below 60% HP]\n► Boosts its own action speed.\n► Boosts its own P.ATK.\n► Changes its attack pattern.
@@ -4953,8 +4975,6 @@ EX7環境効果_冬=EX7 Environment Effect - Winter
 フロストハウンドB=Frost Hound B
 
 フロストハウンドC=Frost Hound C
-
-サジタリウス本体=Sagittarius Body
 
 オブシダンワイバーンA=Obsidian Wyvern A
 
@@ -5564,6 +5584,8 @@ MODE3 部位C=MODE 3 Part C
 
 アーク・デアム_チャレンジクエスト=Ark Deam - Challenge Quest
 
+サジタリウス_チャレンジクエスト=Sagittarius - Challenge Quest
+
 ソードコブラ 09階=Sword Cobra - Floor 9
 
 ソードコブラ 19階=Sword Cobra - Floor 19
@@ -6135,13 +6157,23 @@ TPダウン=TP Down
 
 継続ダメージ上限ダウン=Damage-over-Time Cap Down
 
+【ユニオンバースト】\n・敵全体にバリア解除（必中）\n・敵全体にステータスアップ解除（必中）\n・敵全体に魔法割合ダメージ\n・対象が行動不能状態：魔法追加ダメージ\n・対象が行動不能状態：ＴＰダウン=[Union Burst]\n► Removes barriers from all enemies (sure hit)\n► Removes stat buffs from all enemies (sure hit)\n► Deals percentage-based magic damage to all enemies\n► If a target is incapacitated: Deals additional magic damage\n► If a target is incapacitated: Reduces TP
+
+【スキル１】\n・周囲の敵全体に魔法割合ダメージ=[Skill 1]\n► Deals percentage-based magic damage to all nearby enemies
+
+【スキル２】\n・残りＨＰ割合が最も低い敵１体を中心に束縛フィールド（挑発／召喚体無視）\n・対象のＨＰ70％未満：フィールド範囲アップ=[Skill 2]\n► Deploys a Bind field centered on the 1 enemy with the lowest remaining HP percentage (ignores Taunt and summoned units)\n► If the target's HP is below 70%: Increases the field's range
+
+【スキル３】\n・敵全体にバリア解除（必中）\n・敵全体に魔法割合ダメージ\n・敵全体に束縛\n・対象のＨＰ70％未満：束縛時間アップ=[Skill 3]\n► Removes barriers from all enemies (sure hit)\n► Deals percentage-based magic damage to all enemies\n► Binds all enemies\n► If a target's HP is below 70%: Increases Bind duration
+
+【スキル４】\n・敵全体にバリア解除（必中）\n・敵全体に魔法割合ダメージ \n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＨＰ吸収ダウン（必中）\n・敵全体に物理／魔法クリダメダウン（必中）=[Skill 4]\n► Removes barriers from all enemies (sure hit)\n► Deals percentage-based magic damage to all enemies\n► Reduces HP recovery received by all enemies (sure hit)\n► Reduces HP Drain of all enemies (sure hit)\n► Reduces physical/magic critical damage dealt by all enemies (sure hit)
+
+【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身に魔法攻撃力アップ\n・このスキルで与えたダメージが高いほど：アップ量上昇=[Union Burst]\n► Deals physical damage to all enemies\n► Increases own Magic Attack\n► The more damage this skill deals, the greater the increase
+
+【スキル１】\n・前から敵３体に魔法ダメージ（召喚体無視）\n・前から敵３体に凍結（召喚体無視・必中）\n・自身の魔法攻撃力が高いほど：凍結時間アップ=[Skill 1]\n► Deals magic damage to the 3 frontmost enemies (ignores summoned units)\n► Freezes the 3 frontmost enemies (ignores summoned units; sure hit)\n► Freeze duration increases based on own Magic Attack
+
 【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲にスタン（必中）=[Union Burst]\n► Deals physical damage to the frontmost enemy and nearby enemies.\n► Inflicts Stun (Sure Hit) on the frontmost enemy and nearby enemies.
 
 【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に物理被ダメアップ（必中）=[Skill 1]\n► Deals physical damage to the frontmost enemy and nearby enemies.\n► Increases physical damage taken by the frontmost enemy and nearby enemies (Sure Hit).
-
-【スキル１】\n・前から敵１体に物理ダメージ=[Skill 1]\n► Deals physical damage to the frontmost enemy.
-【スキル２】\n・前から敵１体に物理ダメージ=[Skill 2]\n► Deals physical damage to the frontmost enemy.
-【スキル３】\n・前から敵１体に物理ダメージ=[Skill 3]\n► Deals physical damage to the frontmost enemy.
 
 【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲にスタン（必中）\n・自身に全ダメージカット\n・前から１番目の敵のＨＰが低いほど：カット量アップ=[Union Burst]\n► Deals physical damage to the frontmost enemy and nearby enemies.\n► Inflicts Stun (Sure Hit) on the frontmost enemy and nearby enemies.\n► Grants self damage reduction against all damage.\n► The lower the frontmost enemy's HP, the greater the damage reduction.
 
@@ -6163,13 +6195,21 @@ TPダウン=TP Down
 
 【スキル３】\n・前から敵５体に魔法ダメージ\n・前から敵５体に魔法防御力ダウン（必中）\n・前から敵５体に物理／魔法クリティカルダメー\n　ジダウン（必中）=[Skill 3]\n► Deals magic damage to the front 5 enemies.\n► Reduces the Magic DEF of the front 5 enemies (Sure Hit).\n► Reduces physical/magic critical damage of the front 5 enemies (Sure Hit).
 
+{disp_order%3D1}【ユニオンバースト】\n・周囲の敵全体に物理ダメージ\n・敵全体をノックバック（必中）\n・敵全体に物理ダメージ\n・敵全体を打ち上げる（必中）={disp_order%3D1}[Union Burst]\n► Deals physical damage to all nearby enemies\n► Knocks back all enemies (sure hit)\n► Deals physical damage to all enemies\n► Launches all enemies into the air (sure hit)
+
+【ＨＰ40％以下時発動】\n・自身に行動速度、物理攻撃力アップ\n・行動パターン変化=[Activates when HP is 40% or lower]\n► Increases own action speed and Physical Attack\n► Changes own action pattern
+
+【ユニオンバースト】\n・敵全体に物理ダメージ（飛行効果無視）\n・敵全体をノックバック（飛行効果無視・必中）\n・対象のＨＰが95％未満：スタン（飛行効果無視・必中）=[Union Burst]\n► Deals physical damage to all enemies (ignores Flight effects)\n► Knocks back all enemies (ignores Flight effects; sure hit)\n► If a target's HP is below 95%: Stuns the target (ignores Flight effects; sure hit)
+
+【スキル１】\n・敵全体に物理ダメージ\n・敵全体を打ち上げる\n・自身にＴＰ回復=[Skill 1]\n► Deals physical damage to all enemies\n► Launches all enemies into the air\n► Restores own TP
+
+【スキル２】\n・前から敵１体に物理ダメージ（召喚体無視）\n・前から敵１体をノックバック（召喚体無視・必中）=[Skill 2]\n► Deals physical damage to the frontmost enemy (ignores summoned units)\n► Knocks back the frontmost enemy (ignores summoned units; sure hit)
+
 【ユニオンバースト】\n・行動不能状態でない敵全体に魔法ダメージ\n・行動不能状態でない敵全体に石化（必中）\n・行動不能状態の敵全体に魔法割合ダメージ=[Union Burst]\n► Deals magic damage to all enemies that are not incapacitated.\n► Inflicts Petrify on all enemies that are not incapacitated (Sure Hit).\n► Deals magic percentage-based damage to all incapacitated enemies.
 
 【スキル１】\n・敵全体に物理ダメージ\n・敵全体に石化\n・周囲の敵全体に石化（必中）=[Skill 1]\n► Deals physical damage to all enemies.\n► Inflicts Petrify on all enemies.\n► Inflicts Petrify on all nearby enemies (Sure Hit).
 
 【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に毒=[Skill 2]\n► Deals magic damage to all enemies.\n► Inflicts Poison on all enemies.
-
-【スキル３】\n・前から敵１体に魔法ダメージ=[Skill 3]\n► Deals magic damage to 1 enemy in front.
 
 【ユニオンバースト】\n・行動不能状態でない敵全体に魔法ダメージ（飛行効果無視）\n・行動不能状態でない敵全体に石化（飛行効果無視・必中）\n・行動不能状態の敵全体に魔法割合ダメージ（飛行効果無視）\n・敵全体に物理／魔法クリダメダウン（飛行効果無視・必中）=[Union Burst]\n► Deals magic damage to all enemies that are not incapacitated (ignores flight effects).\n► Inflicts Petrify on all enemies that are not incapacitated (ignores flight effects, Sure Hit).\n► Deals magic percentage-based damage to all incapacitated enemies (ignores flight effects).\n► Reduces physical/magic critical damage of all enemies (ignores flight effects, Sure Hit).
 
@@ -6178,6 +6218,12 @@ TPダウン=TP Down
 【ユニオンバースト】\n・行動不能状態でない敵全体に魔法ダメージ\n・行動不能状態でない敵全体に石化（必中）\n・行動不能状態の敵全体に魔法割合ダメージ\n・敵全体に物理／魔法クリダメダウン（必中）=[Union Burst]\n► Deals magic damage to all enemies that are not incapacitated.\n► Inflicts Petrify on all enemies that are not incapacitated (Sure Hit).\n► Deals magic percentage-based damage to all incapacitated enemies.\n► Reduces physical/magic critical damage of all enemies (Sure Hit).
 
 【スキル１】\n・周囲に魔法ダメージ\n・周囲に石化（必中）=[Skill 1]\n► Deals magic damage to all nearby enemies.\n► Inflicts Petrify on all nearby enemies (Sure Hit).
+
+【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体にＴＰダウン（必中）=[Union Burst]\n► Deals percentage-based magic damage to all enemies\n► Reduces TP of all enemies (sure hit)
+
+【スキル１】\n・敵全体に物理防御力ダウン（必中）\n・敵全体にＨＰ吸収ダウン（必中）=[Skill 1]\n► Reduces physical defense of all enemies (sure hit)\n► Reduces HP Drain of all enemies (sure hit)
+
+【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に物理\n　ダメージ\n・このスキルの対象と周囲に物理ダメージ\n・このスキルの対象と周囲にＴＰダウン（必中）=[Skill 2]\n► Targets the enemy with the highest Physical or Magic Attack: Deals physical damage\n► Deals physical damage to the target and nearby enemies\n► Reduces TP of the target and nearby enemies (sure hit)
 
 【ユニオンバースト】\n・後ろから敵３体に物理ダメージ\n・後ろから敵３体にスタン（必中）=[Union Burst]\n► Deals physical damage to the back 3 enemies.\n► Inflicts Stun on the back 3 enemies (Sure Hit).
 
@@ -6188,6 +6234,10 @@ TPダウン=TP Down
 【ユニオンバースト】\n・後ろから敵３体に物理ダメージ\n・後ろから敵３体にスタン（必中）\n・後ろから敵３体に物理／魔法攻撃力ダウン（必中）=[Union Burst]\n► Deals physical damage to the back 3 enemies.\n► Inflicts Stun on the back 3 enemies (Sure Hit).\n► Reduces physical/magic attack of the back 3 enemies (Sure Hit).
 
 【スキル１】\n・後ろから敵２体に物理ダメージ\n・後ろから敵２体に物理防御力ダウン（必中）\n・後ろから敵２体にＴＰダウン（必中）\n・後ろから敵２体にＴＰ上昇ダウン（必中）=[Skill 1]\n► Deals physical damage to the back 2 enemies.\n► Reduces the Physical DEF of the back 2 enemies (Sure Hit).\n► Reduces TP of the back 2 enemies (Sure Hit).\n► Reduces TP Gain of the back 2 enemies (Sure Hit).
+
+{disp_order%3D1}【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・敵全体に火傷（必中）\n・前から１番目の敵を中心に物理／魔法攻撃力ダウンフィールド={disp_order%3D1}[Union Burst]\n► Deals physical/magic damage to all enemies\n► Inflicts Burn on all enemies (sure hit)\n► Deploys a field centered on the frontmost enemy that reduces Physical and Magic Attack
+
+【バトル開始時発動】\n・自身に行動速度、魔法攻撃力アップ=[Activates at battle start]\n► Increases own action speed and Magic Attack
 
 【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法与ダメダウン（必中）=[Union Burst]\n► Deals magic damage to all enemies.\n► Reduces physical/magic damage dealt by all enemies (Sure Hit).
 

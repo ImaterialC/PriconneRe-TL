@@ -39,7 +39,6 @@
 物理クリティカルデバフ=Physical Critical Debuff
 魔法クリティカルデバフ=Magic Critical Debuff
 バトル中攻撃力小アップ=In-Battle Physical ATK Slightly Up
-開始時攻撃力中アップ=Initial Physical ATK Moderately Up
 開始時防御力中アップ=Initial Physical DEF Moderately Up
 開始時クリダメ中アップ=Initial Critical Damage Moderately Up
 バトル中盤クリティカル中アップ=Mid-Battle Critical Moderately Up
@@ -60,11 +59,8 @@
 開始時ダメージ強化=Start-of-Battle Damage Boost
 バトル中敵物理攻撃力中ダウン=Battle Enemy Physical ATK Reduction (Moderate)
 バトル中クリティカル強化=Battle Critical Boost
-バトル中魔法防御力小アップ=Battle Magic DEF Boost (Minor)
 開始時魔法ダメカット付与=Start-of-Battle Magic Damage Reduction
-バトル中防御力小アップ=Battle Defense Boost (Minor)
 バトル中物理耐性強化=Battle Physical Resistance Boost
-バトル中魔法攻防強化=Battle Magic Offense and Defense Boost
 バトル中敵魔法防御力中ダウン=Battle Enemy Magic DEF Reduction (Moderate)
 スケルトンブレス=Skeleton Breath
 クリスタルピラー=Crystal Pillar
@@ -92,7 +88,6 @@
 光属性防御力アップ=Light-Element DEF Boost
 闇属性防御力アップ=Dark-Element DEF Boost
 バトル中物理攻撃強化=Battle Physical ATK Boost
-バトル中物魔耐久強化=Battle Physical and Magic Durability Boost
 バトル中魔法攻撃強化=Battle Magic ATK Boost
 ボッコボコにしてやるぜ！=I'll Beat You to a Pulp!
 それがボコだから！=That's Because I'm Boco!
@@ -101,11 +96,6 @@
 バトル中物理与ダメアップⅢ=Battle Physical Damage Dealt Boost III
 バトル中物理与ダメアップⅣ=Battle Physical Damage Dealt Boost IV
 バトル中物理与ダメアップⅤ=Battle Physical Damage Dealt Boost V
-バトル中クリダメアップⅠ=Battle Critical Damage Boost I
-バトル中クリダメアップⅡ=Battle Critical Damage Boost II
-バトル中クリダメアップⅢ=Battle Critical Damage Boost III
-バトル中クリダメアップⅣ=Battle Critical Damage Boost IV
-バトル中クリダメアップⅤ=Battle Critical Damage Boost V
 火属性ＵＢダメアップⅠ=Fire-Element Union Burst Damage Boost I
 火属性ＵＢダメアップⅡ=Fire-Element Union Burst Damage Boost II
 火属性ＵＢダメアップⅢ=Fire-Element Union Burst Damage Boost III
@@ -156,11 +146,6 @@
 闇属性スキルダメアップⅢ=Dark-Element Skill Damage Boost III
 闇属性スキルダメアップⅣ=Dark-Element Skill Damage Boost IV
 闇属性スキルダメアップⅤ=Dark-Element Skill Damage Boost V
-バトル中ＵＢダメアップⅠ=Battle Union Burst Damage Boost I
-バトル中ＵＢダメアップⅡ=Battle Union Burst Damage Boost II
-バトル中ＵＢダメアップⅢ=Battle Union Burst Damage Boost III
-バトル中ＵＢダメアップⅣ=Battle Union Burst Damage Boost IV
-バトル中ＵＢダメアップⅤ=Battle Union Burst Damage Boost V
 火属性クリダメアップⅠ=Fire-Element Critical Damage Boost I
 火属性クリダメアップⅡ=Fire-Element Critical Damage Boost II
 火属性クリダメアップⅢ=Fire-Element Critical Damage Boost III
@@ -186,6 +171,11 @@
 闇属性クリダメアップⅢ=Dark Critical Damage Up III
 闇属性クリダメアップⅣ=Dark Critical Damage Up IV
 闇属性クリダメアップⅤ=Dark Critical Damage Up V
+バトル中魔法ダメージアップⅠ=Magic Damage Boost I
+バトル中魔法ダメージアップⅡ=Magic Damage Boost II
+バトル中魔法ダメージアップⅢ=Magic Damage Boost III
+バトル中魔法ダメージアップⅣ=Magic Damage Boost IV
+バトル中魔法ダメージアップⅤ=Magic Damage Boost V
 
 // (global_master.db_20230330)
 ソードオブフェニックス=Phoenix Sword
@@ -207,7 +197,6 @@
 バトル開始時に自分の物理攻撃力を中アップする。=Boosts own Physical Attack by a medium amount at the start of battle.
 バトル開始時に自分の物理攻撃力を大アップする。=Boosts own Physical Attack by a large amount at the start of battle.
 目の前の敵１キャラに魔法中ダメージを与える。=Deals medium magic damage to 1 enemy directly ahead.
-バトル開始時に自分の魔法攻撃力を中アップする。=Boosts own Magic Attack by a medium amount at the start of battle.
 バトル開始時に自分の魔法攻撃力を中アップ、魔法防御力を小アップする。=Boosts own Magic Attack by a medium amount and Magic Defense by a small amount at the start of battle.
 目の前の敵１キャラに物理特大ダメージを与える。=Deals massive physical damage to 1 enemy directly ahead.
 目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。=Deals medium physical damage to 1 enemy directly ahead and lowers its Physical Defense by a small amount.
@@ -215,7 +204,6 @@
 バトル開始時に自分の物理防御力を中アップ、物理攻撃力を小アップする。=Boosts own Physical Defense by a medium amount and Physical Attack by a small amount at the start of battle.
 バトル開始時に自分の物理攻撃力を中アップ、物理防御力を小アップする。=Boosts own Physical Attack by a medium amount and Physical Defense by a small amount at the start of battle.
 目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウンさせる。=Deals large magic damage to 1 enemy directly ahead and lowers its Magic Defense by a small amount.
-バトル開始時に自分の魔法攻撃力を大アップする。=Boosts own Magic Attack by a large amount at the start of battle.
 自分のＨＰを中回復する。=Restores a medium amount of own HP.
 バトル開始時に自分の物理防御力を大アップする。=Boosts own Physical Defense by a large amount at the start of battle.
 目の前の敵１キャラに魔法中ダメージを与え、魔法防御力を小ダウンさせる。=Deals medium magic damage to 1 enemy directly ahead and lowers its Magic Defense by a small amount.
@@ -315,11 +303,10 @@
 バトル開始後90秒間自分の物理防御力３％アップさせ、３％の物理ダメージカット効果を付与する。=For 90 seconds after battle begins, increases own Physical DEF by 3% and grants 3% Physical damage reduction.
 バトル開始後90秒間味方全体の物理防御力と魔法防御力を10％アップさせる。=For 90 seconds after battle begins, increases all allies' Physical DEF and Magic DEF by 10%.
 バトル開始後90秒間自分の魔法攻撃力を３％アップさせる。=For 90 seconds after battle begins, increases own Magic ATK by 3%.
-バトル開始後24秒間自分の魔法攻撃力を５％アップさせる。=For 24 seconds after battle begins, increases own Magic ATK by 5%.
 バトル開始後90秒間自分の魔法クリティカルと魔法攻撃クリティカル時のダメージを３％アップさせる。=For 90 seconds after battle begins, increases own Magic Crit rate and damage dealt by Magic Critical hits by 3%.
+バトル開始後24秒間自分の魔法攻撃力と魔法攻撃クリティカル時のダメージを５％アップさせる。=Increases own Magic Attack and magic critical damage by 5% for 24 seconds after battle begins.
 バトル開始後90秒間味方全体の魔法攻撃力を10％アップさせる。=For 90 seconds after battle begins, increases all allies' Magic ATK by 10%.
 バトルの残り時間が45秒を切ると自分の魔法攻撃力を20％アップさせる。=When less than 45 seconds remain in battle, increases own Magic ATK by 20%.
-バトル開始後90秒間自分の魔法攻撃力と魔法防御力を３％アップさせる。=For 90 seconds after battle begins, increases own Magic ATK and Magic DEF by 3%.
 バトル開始後90秒間敵全体の魔法防御力を５％ダウンさせる。=For 90 seconds after battle begins, reduces all enemies' Magic DEF by 5%.
 目の前の敵1キャラに魔法中ダメージを与える。=Deals moderate Magic damage to one enemy directly ahead.
 目の前の敵１キャラに魔法中ダメージを与え、さらにそのキャラを中心とした範囲内の敵すべてに魔法小ダメージを与える。=Deals moderate Magic damage to one enemy directly ahead, then deals minor Magic damage to all enemies in an area centered on that enemy.
@@ -331,6 +318,7 @@
 装備者が光属性の場合、バトル開始後90秒間自分の物理クリティカルと物理攻撃クリティカル時のダメージを10％アップさせる。=If the wielder is Light-element, increases own Physical Crit rate and damage dealt by Physical Critical hits by 10% for 90 seconds after battle begins.
 装備者が闇属性の場合、バトル開始後90秒間自分の物理クリティカルと物理攻撃クリティカル時のダメージを10％アップさせる。=If the wielder is Dark-element, increases own Physical Crit rate and damage dealt by Physical Critical hits by 10% for 90 seconds after battle begins.
 バトル開始後90秒間自分の物理防御力を３％アップさせ、自分に３％の物理ダメージカット効果を付与する。=For 90 seconds after battle begins, increases own Physical DEF by 3% and grants 3% Physical damage reduction.
+バトル開始後90秒間自分の魔法防御力を３％アップさせる。=Increases own Magic Defense by 3% for 90 seconds after battle begins.
 装備者が火属性の場合、バトル開始後90秒間自分の魔法クリティカルと魔法攻撃クリティカル時のダメージを10％アップさせる。=If the wielder is Fire-element, increases own Magic Crit rate and damage dealt by Magic Critical hits by 10% for 90 seconds after battle begins.
 装備者が水属性の場合、バトル開始後90秒間自分の魔法クリティカルと魔法攻撃クリティカル時のダメージを10％アップさせる。=If the wielder is Water-element, increases own Magic Crit rate and damage dealt by Magic Critical hits by 10% for 90 seconds after battle begins.
 装備者が風属性の場合、バトル開始後90秒間自分の魔法クリティカルと魔法攻撃クリティカル時のダメージを10％アップさせる。=If the wielder is Wind-element, increases own Magic Crit rate and damage dealt by Magic Critical hits by 10% for 90 seconds after battle begins.
@@ -350,8 +338,6 @@
 装備者が光属性の場合、バトル開始後90秒間自分の物理防御力と魔法防御力を20％アップさせる。=If the wielder is Light-element, increases own Physical DEF and Magic DEF by 20% for 90 seconds after battle begins.
 装備者が闇属性の場合、バトル開始後90秒間自分の物理防御力と魔法防御力を20％アップさせる。=If the wielder is Dark-element, increases own Physical DEF and Magic DEF by 20% for 90 seconds after battle begins.
 バトル開始後90秒間自分の物理攻撃力と物理クリティカルと物理攻撃クリティカル時のダメージを３％アップさせる。=For 90 seconds after battle begins, increases own Physical ATK, Physical Crit rate, and damage dealt by Physical Critical hits by 3%.
-バトル開始後90秒間自分の物理防御力と魔法防御力を３％アップさせる。=For 90 seconds after battle begins, increases own Physical DEF and Magic DEF by 3%.
-バトル開始後90秒間自分の物理防御力と魔法防御力を３％アップさせ、３％の物理ダメージカット効果と魔法ダメージカット効果を付与する。=For 90 seconds after battle begins, increases own Physical DEF and Magic DEF by 3%, and grants 3% Physical and Magic damage reduction.
 装備者が火属性の場合、バトル開始後90秒間自分の魔法攻撃力を40％アップさせる。=If the wielder is Fire-element, increases own Magic ATK by 40% for 90 seconds after battle begins.
 装備者が水属性の場合、バトル開始後90秒間自分の魔法攻撃力を40％アップさせる。=If the wielder is Water-element, increases own Magic ATK by 40% for 90 seconds after battle begins.
 装備者が風属性の場合、バトル開始後90秒間自分の魔法攻撃力を40％アップさせる。=If the wielder is Wind-element, increases own Magic ATK by 40% for 90 seconds after battle begins.
@@ -367,11 +353,6 @@
 バトル開始後90秒間自分の与える物理ダメージを６％アップさせる。=For 90 seconds after battle begins, increases own Physical damage dealt by 6%.
 バトル開始後90秒間自分の与える物理ダメージを９％アップさせる。=For 90 seconds after battle begins, increases own Physical damage dealt by 9%.
 バトル開始後90秒間自分の与える物理ダメージを12％アップさせる。=For 90 seconds after battle begins, increases own Physical damage dealt by 12%.
-バトル開始後90秒間自分の物理/魔法攻撃クリティカル時のダメージを４％アップさせる。=For 90 seconds after battle begins, increases damage dealt by own Physical and Magic Critical hits by 4%.
-バトル開始後90秒間自分の物理/魔法攻撃クリティカル時のダメージを５％アップさせる。=For 90 seconds after battle begins, increases damage dealt by own Physical and Magic Critical hits by 5%.
-バトル開始後90秒間自分の物理/魔法攻撃クリティカル時のダメージを６％アップさせる。=For 90 seconds after battle begins, increases damage dealt by own Physical and Magic Critical hits by 6%.
-バトル開始後90秒間自分の物理/魔法攻撃クリティカル時のダメージを９％アップさせる。=For 90 seconds after battle begins, increases damage dealt by own Physical and Magic Critical hits by 9%.
-バトル開始後90秒間自分の物理/魔法攻撃クリティカル時のダメージを12％アップさせる。=For 90 seconds after battle begins, increases damage dealt by own Physical and Magic Critical hits by 12%.
 火属性の味方が５キャラの場合、自分のユニオンバーストのダメージを３％アップさせる。=When there are 5 Fire-element allies, increases own Union Burst damage by 3%.
 火属性の味方が５キャラの場合、自分のユニオンバーストのダメージを４％アップさせる。=When there are 5 Fire-element allies, increases own Union Burst damage by 4%.
 火属性の味方が５キャラの場合、自分のユニオンバーストのダメージを５％アップさせる。=When there are 5 Fire-element allies, increases own Union Burst damage by 5%.
@@ -422,11 +403,6 @@
 闇属性の味方が５キャラの場合、自分のスキルのダメージを10％アップさせる。=When there are 5 Dark-element allies, increases own skill damage by 10%.
 闇属性の味方が５キャラの場合、自分のスキルのダメージを14％アップさせる。=When there are 5 Dark-element allies, increases own skill damage by 14%.
 闇属性の味方が５キャラの場合、自分のスキルのダメージを18％アップさせる。=When there are 5 Dark-element allies, increases own skill damage by 18%.
-バトル開始後90秒間自分のユニオンバーストのダメージを３％アップさせる。=For 90 seconds after battle begins, increases own Union Burst damage by 3%.
-バトル開始後90秒間自分のユニオンバーストのダメージを４％アップさせる。=For 90 seconds after battle begins, increases own Union Burst damage by 4%.
-バトル開始後90秒間自分のユニオンバーストのダメージを５％アップさせる。=For 90 seconds after battle begins, increases own Union Burst damage by 5%.
-バトル開始後90秒間自分のユニオンバーストのダメージを７％アップさせる。=For 90 seconds after battle begins, increases own Union Burst damage by 7%.
-バトル開始後90秒間自分のユニオンバーストのダメージを９％アップさせる。=For 90 seconds after battle begins, increases own Union Burst damage by 9%.
 火属性の味方が５キャラの場合、自分の物理/魔法攻撃クリティカル時のダメージを４％アップさせる。=When there are 5 Fire-element allies, increases damage dealt by own Physical and Magic Critical hits by 4%.
 火属性の味方が５キャラの場合、自分の物理/魔法攻撃クリティカル時のダメージを５％アップさせる。=When there are 5 Fire-element allies, increases damage dealt by own Physical and Magic Critical hits by 5%.
 火属性の味方が５キャラの場合、自分の物理/魔法攻撃クリティカル時のダメージを６％アップさせる。=When there are 5 Fire-element allies, increases damage dealt by own Physical and Magic Critical hits by 6%.
@@ -452,6 +428,11 @@
 闇属性の味方が５キャラの場合、自分の物理/魔法攻撃クリティカル時のダメージを６％アップさせる。=When there are 5 Dark allies, increases own damage on physical/magic attack critical hits by 6%.
 闇属性の味方が５キャラの場合、自分の物理/魔法攻撃クリティカル時のダメージを９％アップさせる。=When there are 5 Dark allies, increases own damage on physical/magic attack critical hits by 9%.
 闇属性の味方が５キャラの場合、自分の物理/魔法攻撃クリティカル時のダメージを12％アップさせる。=When there are 5 Dark allies, increases own damage on physical/magic attack critical hits by 12%.
+バトル開始後90秒間自分の魔法ダメージを４％アップさせる。=Increases own magic damage by 4% for 90 seconds after battle begins.
+バトル開始後90秒間自分の魔法ダメージを５％アップさせる。=Increases own magic damage by 5% for 90 seconds after battle begins.
+バトル開始後90秒間自分の魔法ダメージを６％アップさせる。=Increases own magic damage by 6% for 90 seconds after battle begins.
+バトル開始後90秒間自分の魔法ダメージを９％アップさせる。=Increases own magic damage by 9% for 90 seconds after battle begins.
+バトル開始後90秒間自分の魔法ダメージを12％アップさせる。=Increases own magic damage by 12% for 90 seconds after battle begins.
 最も近くの味方１キャラのＴＰを小回復する。=Restores a small amount of TP to the nearest ally.
 
 // --- Skill Effects (Whole-Popup Regex) ---
@@ -465,7 +446,7 @@ r:"^自分の物理攻撃力を(\d+)アップ$"=► Increases own P.ATK by $1.
 r:"^味方全体のＨＰを(\d+)回復$"=► Restores $1 HP to all allies.
 // mimi:sk=sk_3bdd6a587b39:106c4fe4217734fd
 r:"^敵単体に(\d+)の魔法ダメージ$"=► Deals $1 M.DMG to one enemy.
-// mimi:sk=sk_443e21a7a64e:316a93693d36e0c2
+// mimi:sk=sk_443e21a7a64e:b792a24f1c4352ea
 r:"^自分の魔法攻撃力を(\d+)アップ$"=► Increases own M.ATK by $1.
 // mimi:sk=sk_54a3de7fff3d:c2c0a0e4a36e7475
 r:"^自分の魔法攻撃力を(\d+)アップ自分の魔法防御力を(\d+)アップ$"=► Increases own M.ATK by $1.\n► Increases own M.DEF by $2.
@@ -595,7 +576,7 @@ r:"^味方全体のＴＰを(\d+)回復味方全体の物理攻撃力を(\d+)ア
 r:"^敵単体に(\d+)の物理ダメージ敵単体の物理防御力を(\d+)ダウン自分の物理攻撃力を(\d+)アップ$"=► Deals $1 P.DMG to 1 enemy.\n► Reduces 1 enemy's P.DEF by $2.\n► Increases own P.ATK by $3.
 // mimi:sk=sk_9a135a5bc5e5:3a46cb837a0d0391
 r:"^味方単体のＴＰを(\d+)回復範囲内の味方の魔法攻撃力を(\d+)アップ$"=► Restores 1 ally's TP by $1.\n► Increases M.ATK of allies in range by $2 (12s).
-// mimi:sk=sk_a8b124a0f23a:160a304a7f2471f1
+// mimi:sk=sk_a8b124a0f23a:d8e8b605d75bb931
 r:"^自分を飛行状態にする$"=► Grants self Flight.
 // mimi:sk=sk_6ef18a0ed33c:d00309067659f4a1
 r:"^範囲内の敵に(\d+)の魔法ダメージ味方全体のＨＰを(\d+)回復$"=► Deals $1 M.DMG to enemies in range.\n► Restores all allies' HP by $2.

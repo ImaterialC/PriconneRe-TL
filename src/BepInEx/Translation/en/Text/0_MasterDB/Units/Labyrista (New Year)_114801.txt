@@ -1,0 +1,28 @@
+// [mimi:managed] category=Units unit_id=114801 tables=skill_data,unit_data
+
+// --- unit_data.comment ---
+【魔法】後衛で輝ける初陽に騎士を重ねる『迷宮女王』。ＴＰを【迷宮女王の剣閃】に変換。研ぎ澄まされた魔力から放たれたＵＢは、世界ごと万物を両断する。=【Magic】The Queen Labyrinth, a first light of the New Year who shines from the back line with her knight at her side. Converts TP into [Queen Labyrinth's Sword Flash]. Her sharpened magic unleashes a Union Burst that cuts through all things—even the world itself.
+
+// --- skill_data.name ---
+ハツユメアーキテクチャ=Hatsuyume Architecture
+サンライズクラック=Sunrise Crack
+ヒートメディテート=Heat Meditate
+デスティニーコード=Destiny Code
+ニューイヤーズレガリア=New Year's Regalia
+ニューイヤーズレガリア+=New Year's Regalia+
+
+// --- skill_data.description ---
+目の前の敵１キャラに魔法特大ダメージを２回与え、魔法防御力を小ダウンさせる。【迷宮女王の剣閃】が10個以上の場合、この効果がもう一度発動し、さらに【迷宮女王の剣閃】を10個消費して味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせる。=Deals massive magic damage to one enemy in front twice and slightly reduces their magic defense. If there are 10 or more [Queen Labyrinth's Sword Flashes], this effect activates once more, then consumes 10 [Queen Labyrinth's Sword Flashes] to greatly increase all allies' magic attack, greatly increase their magic critical rate, and slightly increase their magic critical damage.
+目の前の敵１キャラに魔法大ダメージを２回与え、魔法防御力を小ダウンさせる。自分のＴＰをすべて消費し、自分に【迷宮女王の剣閃】（上限20）を１個付与する。消費したＴＰの量に応じて【迷宮女王の剣閃】の付与数が最大10倍まで増加する。=Deals heavy magic damage to one enemy in front twice and slightly reduces their magic defense. Consumes all of own TP and grants self 1 [Queen Labyrinth's Sword Flash] (max 20). The number of [Queen Labyrinth's Sword Flashes] granted increases by up to 10 times based on the amount of TP consumed.
+自分を中心とした範囲内の味方の魔法攻撃力と魔法クリティカルを短時間大アップさせる。これを５回行い、自分以外の対象の味方のＴＰを中回復させ、自分のダメージブーストを短時間中アップ、ＴＰを特大回復する。このスキルは構え中にダメージを受けると中断される。=Greatly increases the magic attack and magic critical rate of allies in range around self for a short time. Does this 5 times, moderately restores TP to allies in range other than self, moderately increases own damage boost for a short time, and greatly restores own TP. This skill is interrupted if self takes damage while charging.
+行動パターンが１周するたび発動する。短時間自分が敵から受ける行動不能を１回まで無効にし、自分に【受け太刀】（上限２）を１個付与する。【受け太刀】付与中に１回ダメージを受けると【受け太刀】を１個消費してダメージを無効化する。=Activates each time the action pattern completes one cycle. Briefly nullifies one instance of incapacitation inflicted by an enemy and grants self 1 [Parry] (max 2). While [Parry] is active, taking damage once consumes 1 [Parry] and nullifies that damage.
+
+// --- Skill Effects (Whole-Popup Regex) ---
+// mimi:sk=sk_e5b59af35ef6:8c5a896706a20691
+r:"^敵単体に(\d+)の魔法ダメージを２回与える敵単体の魔法防御力を(\d+)ダウン迷宮女王の剣閃が10個以上の場合、以下の効果が発動する敵単体に(\d+)の魔法ダメージを２回与える敵単体の魔法防御力を(\d+)ダウン迷宮女王の剣閃を10個消費する味方全体の魔法攻撃力を(\d+)アップ味方全体の魔法クリティカルを80アップ味方全体の魔法クリダメを4％アップ$"=► Deals $1 magic damage to one enemy twice.\n► Reduces one enemy's M.DEF by $2 (18s).\n\nIf there are 10 or more Queen Labyrinth's Sword Flash stacks:\n► Deals $3 magic damage to one enemy twice.\n► Reduces one enemy's M.DEF by $4 (18s).\n► Consumes 10 Queen Labyrinth's Sword Flash stacks.\n► Increases all allies' M.ATK by $5 (18s).\n► Increases all allies' M.CRIT by 80 (18s).\n► Increases all allies' magic critical damage by 4% (18s).
+// mimi:sk=sk_cf94940d23ab:4afac8808f86e21a
+r:"^敵単体に(\d+)の魔法ダメージを２回与える敵単体の魔法防御力を(\d+)ダウン自分のＴＰをすべて消費する自分に迷宮女王の剣閃を１個付与する$"=Cast time: 1.05s.\n► Deals $1 magic damage to one enemy twice.\n► Reduces one enemy's M.DEF by $2 (12s).\n► Consumes all own TP.\n► Grants self 1 Queen Labyrinth's Sword Flash.
+// mimi:sk=sk_0c7d6c7d35f4:6947d0bad5053bcc
+r:"^範囲内の味方の魔法攻撃力を５回(\d+)アップ範囲内の味方の魔法クリティカルを５回80アップ自分以外の範囲内の味方のＴＰを150回復自分にダメージブースト20％を付与（上限1000000）自分のＴＰを1000回復$"=► Increases allies in range's M.ATK by $1 5 times (6s, 300 range).\n► Increases allies in range's M.CRIT by 80 5 times (6s, 300 range).\n► Restores 150 TP to allies in range other than self (300 range).\n► Grants self a 20% damage boost (max 1,000,000) (3s).\n► Restores 1,000 TP to self.
+// mimi:sk=sk_b326685ba936:294162351a4cbce0
+r:"^自分の受ける行動不能を１回まで無効化する自分に受け太刀を１個付与する$"=► Nullifies up to 1 instance of incapacitation received by self (6s).\n► Grants self 1 Parry.
