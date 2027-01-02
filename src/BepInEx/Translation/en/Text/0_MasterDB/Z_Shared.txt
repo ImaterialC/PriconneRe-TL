@@ -55,15 +55,26 @@
 盾=Shield
 
 // --- talent_quest_battle_effect.effect_name ---
+火属性ボーナス特大アップ=Massive Fire Element Bonus Up
 ＴＰ上昇上限付与=TP Gain Cap
+物理防御力（ダウン不可）アップ=Physical Defense (Cannot Be Lowered) Up
+魔法防御力（ダウン不可）アップ=Magic Defense (Cannot Be Lowered) Up
+ＴＰダウンカット=TP Reduction Cut
 物理ダメージカット=Physical Damage Cut
+水属性ボーナス特大アップ=Massive Water Element Bonus Up
 魔法ダメージカット=Magic Damage Cut
+風属性ボーナス特大アップ=Massive Wind Element Bonus Up
+光属性ボーナス特大アップ=Massive Light Element Bonus Up
+闇属性ボーナス特大アップ=Massive Dark Element Bonus Up
 
 // --- talent_quest_battle_effect.description ---
+火属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。火属性以外の属性ボーナスを無効化する。=When 4 or more Fire-element characters are in the party, their elemental bonus is enhanced. Nullifies elemental bonuses other than Fire.
+すべてのモンスターが一度の行動で受けるダメージ値を減衰させる。ダメージ値が上昇するほど減衰率も上昇する。=Attenuates damage taken by all monsters from a single action. The higher the damage value, the greater the attenuation rate.
 バトル開始時、すべてのキャラのＴＰ上昇の上限値を150にする。=At the start of battle, caps all characters' TP Gain at 150.
 バトル開始時、すべてのモンスターの物理防御力を中アップさせる。この効果は物理防御力ダウンの影響を受けない。=At the start of battle, boosts all monsters' Physical Defense by a medium amount. This effect is not affected by Physical Defense reduction effects.
 バトル開始時、すべてのモンスターの魔法防御力を中アップさせる。この効果は魔法防御力ダウンの影響を受けない。=At the start of battle, boosts all monsters' Magic Defense by a medium amount. This effect is not affected by Magic Defense reduction effects.
 バトル開始時、すべてのキャラのＨＰ吸収を大ダウンさせる。=At the start of battle, decreases all characters' HP Drain by a large amount.
+バトル開始時、すべてのモンスターがＴＰダウン\n100％カット状態になる。=At the start of battle, all monsters gain 100% TP Reduction Cut.
 バトル開始時、すべてのモンスターの物理防御力を大アップさせる。この効果は物理防御力ダウンの影響を受けない。=At the start of battle, boosts all monsters' Physical Defense by a large amount. This effect is not affected by Physical Defense reduction effects.
 バトル開始時、すべてのモンスターの魔法防御力を大アップさせる。この効果は魔法防御力ダウンの影響を受けない。=At the start of battle, boosts all monsters' Magic Defense by a large amount. This effect is not affected by Magic Defense reduction effects.
 バトル開始時、すべてのキャラのＨＰ吸収を特大ダウンさせる。=At the start of battle, decreases all characters' HP Drain by a massive amount.
@@ -72,9 +83,14 @@
 バトル開始時、すべてのモンスターが物理ダメージ50％カット状態になる。=At the start of battle, all monsters gain 50% Physical Damage Cut.
 バトル開始時、すべてのモンスターの物理防御力を特大アップさせる。この効果は物理防御力ダウンの影響を受けない。=At the start of battle, boosts all monsters' Physical Defense by a massive amount. This effect is not affected by Physical Defense reduction effects.
 バトル開始時、すべてのモンスターの魔法防御力を特大アップさせる。この効果は魔法防御力ダウンの影響を受けない。=At the start of battle, boosts all monsters' Magic Defense by a massive amount. This effect is not affected by Magic Defense reduction effects.
+水属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。水属性以外の属性ボーナスを無効化する。=When 4 or more Water-element characters are in the party, their elemental bonus is enhanced. Nullifies elemental bonuses other than Water.
 バトル開始時、すべてのモンスターのＴＰを特大回復。=At the start of battle, restores a massive amount of TP to all monsters.
+バトル開始時、すべてのモンスターがＴＰダウン\n50％カット状態になる。=At the start of battle, all monsters gain 50% TP Reduction Cut.
 バトル開始時、すべてのモンスターが魔法ダメージ50％カット状態になる。=At the start of battle, all monsters gain 50% Magic Damage Cut.
+風属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。風属性以外の属性ボーナスを無効化する。=When 4 or more Wind-element characters are in the party, their elemental bonus is enhanced. Nullifies elemental bonuses other than Wind.
 バトル開始時、すべてのモンスターが魔法ダメージ100％カット状態になる。=At the start of battle, all monsters gain 100% Magic Damage Cut.
+光属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。光属性以外の属性ボーナスを無効化する。=When 4 or more Light-element characters are in the party, their elemental bonus is enhanced. Nullifies elemental bonuses other than Light.
+闇属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。闇属性以外の属性ボーナスを無効化する。=When 4 or more Dark-element characters are in the party, their elemental bonus is enhanced. Nullifies elemental bonuses other than Dark.
 
 // --- enemy_tag_setting.name ---
 アタッカー=Attacker
@@ -92,9 +108,11 @@
 
 // --- skill_data.name ---
 界雷=Boundary Lightning
+ダメージ減衰=Damage Attenuation
 ダメージカット=Damage Cut
 与ダメージアップ=Damage Dealt Up
 防御力アップ=Defense Up
+ＨＰ吸収ダウン=HP Drain Down
 
 // (global_master.db_20230330)
 エルフの弓術=Elven Archery

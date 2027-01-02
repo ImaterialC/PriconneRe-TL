@@ -1,4 +1,4 @@
-// [mimi:managed] category=Dimension tables=hunt_battle_effect,hunt_mission_data,hunt_quest_data,invasion_difficulty_effect,invasion_mission_data,invasion_quest_data,invasion_relic,invasion_relic_mark_effect,mirage_battle_effect,mirage_floor_quest_display,mirage_nemesis_area,mirage_nemesis_quest_display,zodiac_area_setting,zodiac_banner,zodiac_mission,zodiac_quest
+// [mimi:managed] category=Dimension tables=hunt_battle_effect,hunt_mission_data,hunt_quest_data,hunt_schedule,invasion_difficulty_effect,invasion_mission_data,invasion_quest_data,invasion_relic,invasion_relic_mark_effect,mirage_battle_effect,mirage_floor_quest_display,mirage_nemesis_area,mirage_nemesis_quest_display,zodiac_area_setting,zodiac_banner,zodiac_mission,zodiac_quest
 
 // --- invasion_quest_data ---
 １戦目=Battle 1
@@ -436,6 +436,9 @@
 
 バトル中、「バトル中継続魔法攻撃力アップ」効果が発動する。=During battle, activates the "Continuous Magic Attack Boost" effect.
 
+// --- hunt_schedule ---
+今回の達成数=This Round's Completions
+
 // --- hunt_quest_data ---
 ステージ1=Stage 1
 
@@ -461,6 +464,8 @@
 バトル開始時、すべてのキャラのＴＰ上昇を小ダウンさせる。=At the start of battle, decreases all characters' TP Gain by a small amount.
 
 バトル開始時、すべてのキャラのＴＰ上昇を中ダウンさせる。=At the start of battle, decreases all characters' TP Gain by a medium amount.
+
+バトル開始時、すべてのキャラのＴＰ上昇をダウンさせる。=At the start of battle, decreases all characters' TP Gain.
 
 // --- hunt_mission_data ---
 ★を累計3個獲得しよう=Collect a total of 3 ★
@@ -550,17 +555,17 @@
 
 暴風のランドソル ボスバトル（HELL-3）をクリアしよう=Clear Stormy Landosol Boss Battle (HELL-3)
 
-人馬弓カウス・メディア《R》を1個作成しよう=Craft 1 Centaur Bow Kaus Media 《R》
+人馬弓カウス・メディア《R》を1個作成しよう=Craft 1 Sagittarius Bow Caus Media 《R》
 
-人馬衣アルカブ《R》を1個作成しよう=Craft 1 Centaur Garb Arkab 《R》
+人馬衣アルカブ《R》を1個作成しよう=Craft 1 Sagittarius Garb Alkaid 《R》
 
-人馬環アルナスル《R》を1個作成しよう=Craft 1 Centaur Ring Alnasl 《R》
+人馬環アルナスル《R》を1個作成しよう=Craft 1 Sagittarius Ring Alnasl 《R》
 
-人馬弓カウス・メディアを1個作成しよう=Craft 1 Centaur Bow Kaus Media
+人馬弓カウス・メディアを1個作成しよう=Craft 1 Sagittarius Bow Caus Media
 
-人馬衣アルカブを1個作成しよう=Craft 1 Centaur Garb Arkab
+人馬衣アルカブを1個作成しよう=Craft 1 Sagittarius Garb Alkaid
 
-人馬環アルナスルを1個作成しよう=Craft 1 Centaur Ring Alnasl
+人馬環アルナスルを1個作成しよう=Craft 1 Sagittarius Ring Alnasl
 
 射手座のEX装備を1個以上装備して暴風のランドソルのクエストをクリアしよう=Clear a Stormy Landosol quest with 1 or more pieces of Sagittarius EX Equipment equipped
 
@@ -688,17 +693,17 @@
 
 劫火のオーエド ボスバトル（VH）をクリアしよう=Clear Infernal Oedo Boss Battle (VH)
 
-白羊杖ハマル《R》を1個作成しよう=Craft 1 Aries Staff Hamal《R》
+白羊杖ハマル《R》を1個作成しよう=Craft 1 Aries Staff Hamal (Replica)
 
-白羊蔽リリーボレア《R》を1個作成しよう=Craft 1 Aries Mantle Lilly Boreas《R》
+白羊蔽リリーボレア《R》を1個作成しよう=Craft 1 Aries Garb Lilyborea (Replica)
 
-白羊飾ボタイン《R》を1個作成しよう=Craft 1 Aries Accessory Botain《R》
+白羊飾ボタイン《R》を1個作成しよう=Craft 1 Aries Ornament Botain (Replica)
 
 白羊杖ハマルを1個作成しよう=Craft 1 Aries Staff Hamal
 
-白羊蔽リリーボレアを1個作成しよう=Craft 1 Aries Mantle Lilly Boreas
+白羊蔽リリーボレアを1個作成しよう=Craft 1 Aries Garb Lilyborea
 
-白羊飾ボタインを1個作成しよう=Craft 1 Aries Accessory Botain
+白羊飾ボタインを1個作成しよう=Craft 1 Aries Ornament Botain
 
 牡羊座のEX装備を1個以上装備して劫火のオーエドのクエストをクリアしよう=Equip at least 1 piece of Aries EX Equipment and clear an Infernal Oedo quest
 

@@ -322,7 +322,25 @@ RANK3のマイルショップを開く。=Opens a RANK 3 Mile Shop.
 
 最大1000マイルを入手する=Obtain up to 1,000 Miles.
 
+ダイスの表と裏\nどちらを適用するか選択できる=Choose whether to use the top or bottom face of the die.
+
 最大2000マイルを入手する=Obtain up to 2,000 Miles.
+
+【仲間】ダイスの表と裏どちらを適用するか選択できる=[Buddy] Choose whether to use the top or bottom face of the die.
+
+【仲間】ダイスの目を1回振りなおせる=[Buddy] Allows you to reroll the dice once.
+
+【仲間】出目の合計が7以上になるまでダイスを追加で振れる=[Buddy] Roll additional dice until the total reaches 7 or higher.
+
+【仲間】出たダイスの目が偶数だった場合、1マス分多く進める=[Buddy] If you roll an even number, move 1 extra space.
+
+【仲間】最大50％割引確定の\nショップを開く\n（1品100％割引あり）=[Buddy] Opens a shop with guaranteed discounts up to 50% (1 item is 100% off).
+
+【仲間】最大2000マイルを入手する=[Buddy] Obtain up to 2,000 Miles.
+
+【仲間】福引券を1枚入手する=[Buddy] Obtain 1 Raffle Ticket.
+
+【仲間】料理を1つ入手する=[Buddy] Obtain 1 Dish.
 
 【仲間】出たダイスの目が奇数だった場合、1マス分多く進める=[Buddy] If you roll an odd number, move 1 extra space.
 
@@ -502,6 +520,10 @@ RANK3のマイルショップを開く。=Opens a RANK 3 Mile Shop.
 r:"^出たダイスの目が([0-9,]+)だった場合、\\nライバルを([0-9,]+)ターン休みにできる$"=If you roll $1, you can make your rival skip $2 turn(s).
 // mimi:tr=2adeee4bc2bd3dc1:692ef6e46db98c97
 r:"^出目が([0-9,]+)のダイスを同時に振って\\nどちらか選択できる$"=Roll dice with faces $1 at the same time and choose which result to use.
+// mimi:tr=9c0dc6740a89232e:d4808f75da6f64d1
+r:"^出目の合計が([0-9,]+)以上になるまで\\nダイスを追加で振れる$"=Roll additional dice until the total reaches $1 or higher.
+// mimi:tr=11daf1f12e66ee67:5de9750e8b416302
+r:"^出たダイスの目が([0-9,]+)だった場合、\\n\+([0-9,]+)進める$"=If you roll $1, move +$2 extra space(s).
 // mimi:tr=e141dee5ddc7e4f1:eeada60f05827f63
 r:"^ダイスの目を([0-9,]+)回振りなおせる$"=Allows you to reroll the dice $1 time(s).
 // mimi:tr=f10f086ea436878d:c0e9759d9cfdc58a
@@ -512,3 +534,9 @@ r:"^料理を([0-9,]+)つ入手する$"=Obtain $1 Dish(es).
 // --- caravan_buddy.effect_description1 (template regex) ---
 // mimi:tr=37d93869f8b5fc87:33799c9d7b7b47da
 r:"^出たダイスの目が([0-9,]+)だった場合、ライバルを([0-9,]+)ターン休みにできる$"=If you roll $1, you can make your rival skip $2 turn(s).
+// mimi:tr=9b9d7f29644fe3ce:f213959bc9c4293e
+r:"^ダイスの目を([0-9,]+)回振りなおせる\\n（あと([0-9,]+)回）$"=Allows you to reroll the dice $1 time(s). ($2 remaining)
+
+// --- caravan_buddy.effect_description2 (template regex) ---
+// mimi:tr=d4ccb72ec6bd690e:54fcb2f7b1082d0e
+r:"^ダイスの目を([0-9,]+)回振りなおせる\\n振りなおせない場合、マイルを入手する$"=Allows you to reroll the dice $1 time(s). If you cannot reroll, obtain Miles instead.

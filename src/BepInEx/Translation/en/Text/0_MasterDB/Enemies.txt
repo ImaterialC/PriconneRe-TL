@@ -786,6 +786,8 @@ EX7環境効果_冬=EX7 Environment Effect - Winter
 
 【物理】星穹の神殿を守護する射手座の魔星獣。\n万象を射抜く一閃は、紫電煌めく神域の絶技。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・ＴＰ増加不可無効\n・全スキルダメージクリティカル確定=[Physical] The Star Beast of Sagittarius guarding the Temple of the Starry Vault. Its flash that pierces all creation is a divine technique crackling with purple lightning.\n\n[Special Effect]\n► Boosts own Physical/Magic Defense (cannot be lowered)\n► Immune to TP Down\n► Lowers TP Boost of all enemies\n► Lowers HP Absorb of all enemies\n► Immune to TP gain prevention\n► All skill damage is guaranteed to crit
 
+【物理】星穹の神殿を守護する射手座の魔星獣。\n万象を射抜く一閃は、紫電煌めく神域の絶技。\n\n【特殊効果】\n・全スキルダメージクリティカル確定\n・全スキルダメージＴＰ回復不可=[Physical] A Sagittarius Star Beast that guards the Celestial Temple. Its flash pierces all things—a divine art sparkling with violet lightning.\n\n[Special Effects]\n► All skill damage is guaranteed to be a critical hit\n► TP cannot be restored by skill damage
+
 ウェアオルカ=Wereorca
 
 【物理】鋭い眼つきで、獲物と波を探し求める海\nのハンター。魔力で無限に生み出す潮水は敵の刃\nと気力を鈍らせる。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理割合ダメージ\n・敵の数が少ないほど：ダメージアップ\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体にＴＰダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n・敵全体にＴＰ上昇ダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n【スキル２】\n・前から敵２体に物理ダメージ\n・前から敵２体に物理／魔法クリティカルダメー\n　ジダウン（必中）\n【残り時間30秒で発動】\n・自身に行動速度アップ\n・自身に物理攻撃力アップ\n・行動パターン変化=[Physical] A sharp-eyed hunter of the sea searching for prey and waves. The seawater it endlessly generates with magic dulls both enemy blades and willpower.\n\n[Special Effect]\n► Ignores Flying effect\n► Damage from all skills does not restore TP\n\n[Union Burst]\n► Removes barriers from all enemies\n► Deals proportional Physical damage to all enemies\n► Fewer enemies present: increases damage\n\n[Skill 1]\n► Deals Physical damage to all enemies\n► Lowers TP of all enemies (guaranteed)\n► Fewer enemies present: increases reduction amount\n► Lowers TP Boost of all enemies (guaranteed)\n► Fewer enemies present: increases reduction amount\n\n[Skill 2]\n► Deals Physical damage to the 2 frontmost enemies\n► Lowers Physical/Magic critical damage of the 2 frontmost enemies (guaranteed)\n\n[Activated with 30 Seconds Remaining]\n► Boosts own Action Speed\n► Boosts own Physical Attack\n► Changes action pattern
@@ -4976,6 +4978,8 @@ EX7環境効果_冬=EX7 Environment Effect - Winter
 
 フロストハウンドC=Frost Hound C
 
+サジタリウス本体=Sagittarius Body
+
 オブシダンワイバーンA=Obsidian Wyvern A
 
 オブシダンワイバーンB=Obsidian Wyvern B
@@ -6167,9 +6171,16 @@ TPダウン=TP Down
 
 【スキル４】\n・敵全体にバリア解除（必中）\n・敵全体に魔法割合ダメージ \n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＨＰ吸収ダウン（必中）\n・敵全体に物理／魔法クリダメダウン（必中）=[Skill 4]\n► Removes barriers from all enemies (sure hit)\n► Deals percentage-based magic damage to all enemies\n► Reduces HP recovery received by all enemies (sure hit)\n► Reduces HP Drain of all enemies (sure hit)\n► Reduces physical/magic critical damage dealt by all enemies (sure hit)
 
+【スキル３】\n・前から敵１体に魔法ダメージ=[Skill 3]\n► Deals magic damage to 1 enemy in front.
+【スキル５】\n・前から敵１体に魔法ダメージ=[Skill 5]\n► Deals magic damage to 1 enemy in front.
+
 【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身に魔法攻撃力アップ\n・このスキルで与えたダメージが高いほど：アップ量上昇=[Union Burst]\n► Deals physical damage to all enemies\n► Increases own Magic Attack\n► The more damage this skill deals, the greater the increase
 
 【スキル１】\n・前から敵３体に魔法ダメージ（召喚体無視）\n・前から敵３体に凍結（召喚体無視・必中）\n・自身の魔法攻撃力が高いほど：凍結時間アップ=[Skill 1]\n► Deals magic damage to the 3 frontmost enemies (ignores summoned units)\n► Freezes the 3 frontmost enemies (ignores summoned units; sure hit)\n► Freeze duration increases based on own Magic Attack
+
+【スキル１】\n・前から敵１体に物理ダメージ=[Skill 1]\n► Deals physical damage to the frontmost enemy
+【スキル２】\n・前から敵１体に物理ダメージ=[Skill 2]\n► Deals physical damage to the frontmost enemy
+【スキル３】\n・前から敵１体に物理ダメージ=[Skill 3]\n► Deals physical damage to the frontmost enemy
 
 【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲にスタン（必中）=[Union Burst]\n► Deals physical damage to the frontmost enemy and nearby enemies.\n► Inflicts Stun (Sure Hit) on the frontmost enemy and nearby enemies.
 
@@ -6195,9 +6206,22 @@ TPダウン=TP Down
 
 【スキル３】\n・前から敵５体に魔法ダメージ\n・前から敵５体に魔法防御力ダウン（必中）\n・前から敵５体に物理／魔法クリティカルダメー\n　ジダウン（必中）=[Skill 3]\n► Deals magic damage to the front 5 enemies.\n► Reduces the Magic DEF of the front 5 enemies (Sure Hit).\n► Reduces physical/magic critical damage of the front 5 enemies (Sure Hit).
 
-{disp_order%3D1}【ユニオンバースト】\n・周囲の敵全体に物理ダメージ\n・敵全体をノックバック（必中）\n・敵全体に物理ダメージ\n・敵全体を打ち上げる（必中）={disp_order%3D1}[Union Burst]\n► Deals physical damage to all nearby enemies\n► Knocks back all enemies (sure hit)\n► Deals physical damage to all enemies\n► Launches all enemies into the air (sure hit)
+【ユニオンバースト】\n・周囲の敵全体に物理ダメージ\n・敵全体をノックバック（必中）\n・敵全体に物理ダメージ\n・敵全体を打ち上げる（必中）=[Union Burst]\n► Deals physical damage to all nearby enemies\n► Knocks back all enemies (sure hit)\n► Deals physical damage to all enemies\n► Launches all enemies into the air (sure hit)
+{disp_order%3D1}【ユニオンバースト】\n・周囲の敵全体に物理ダメージ\n・敵全体をノックバック（必中）\n・敵全体に物理ダメージ\n・敵全体を打ち上げる（必中）=[Union Burst]\n► Deals physical damage to all nearby enemies\n► Knocks back all enemies (sure hit)\n► Deals physical damage to all enemies\n► Launches all enemies into the air (sure hit)
+
+【スキル１】\n・周囲の敵３体に物理ダメージ\n・周囲の敵３体に火傷（必中）=[Skill 1]\n► Deals physical damage to the 3 nearest enemies\n► Inflicts Burn on the 3 nearest enemies (sure hit)
+{disp_order%3D2}【スキル１】\n・周囲の敵３体に物理ダメージ\n・周囲の敵３体に火傷（必中）=[Skill 1]\n► Deals physical damage to the 3 nearest enemies\n► Inflicts Burn on the 3 nearest enemies (sure hit)
+
+【スキル２】\n・周囲の敵全体に魔法ダメージ\n・周囲の敵全体に行動速度、物理／魔法防御力ダウン（必中）=[Skill 2]\n► Deals magic damage to all nearby enemies\n► Reduces action speed and physical/magic defense of all nearby enemies (sure hit)
+{disp_order%3D3}【スキル２】\n・周囲の敵全体に魔法ダメージ\n・周囲の敵全体に行動速度、物理／魔法防御力ダウン（必中）=[Skill 2]\n► Deals magic damage to all nearby enemies\n► Reduces action speed and physical/magic defense of all nearby enemies (sure hit)
+
+【スキル３】\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・自身にＴＰダウン=[Skill 3]\n► Deals percentage-based magic damage to all enemies (ignores Flight effects)\n► Damage increases based on own Magic Attack\n► Reduces own TP
+{disp_order%3D4}【スキル３】\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・自身にＴＰダウン=[Skill 3]\n► Deals percentage-based magic damage to all enemies (ignores Flight effects)\n► Damage increases based on own Magic Attack\n► Reduces own TP
 
 【ＨＰ40％以下時発動】\n・自身に行動速度、物理攻撃力アップ\n・行動パターン変化=[Activates when HP is 40% or lower]\n► Increases own action speed and Physical Attack\n► Changes own action pattern
+
+【スキル５】\n・前から敵１体に物理ダメージ=[Skill 5]\n► Deals physical damage to the frontmost enemy
+{disp_order%3D5}【スキル５】\n・前から敵１体に物理ダメージ=[Skill 5]\n► Deals physical damage to the frontmost enemy
 
 【ユニオンバースト】\n・敵全体に物理ダメージ（飛行効果無視）\n・敵全体をノックバック（飛行効果無視・必中）\n・対象のＨＰが95％未満：スタン（飛行効果無視・必中）=[Union Burst]\n► Deals physical damage to all enemies (ignores Flight effects)\n► Knocks back all enemies (ignores Flight effects; sure hit)\n► If a target's HP is below 95%: Stuns the target (ignores Flight effects; sure hit)
 
@@ -6235,9 +6259,16 @@ TPダウン=TP Down
 
 【スキル１】\n・後ろから敵２体に物理ダメージ\n・後ろから敵２体に物理防御力ダウン（必中）\n・後ろから敵２体にＴＰダウン（必中）\n・後ろから敵２体にＴＰ上昇ダウン（必中）=[Skill 1]\n► Deals physical damage to the back 2 enemies.\n► Reduces the Physical DEF of the back 2 enemies (Sure Hit).\n► Reduces TP of the back 2 enemies (Sure Hit).\n► Reduces TP Gain of the back 2 enemies (Sure Hit).
 
-{disp_order%3D1}【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・敵全体に火傷（必中）\n・前から１番目の敵を中心に物理／魔法攻撃力ダウンフィールド={disp_order%3D1}[Union Burst]\n► Deals physical/magic damage to all enemies\n► Inflicts Burn on all enemies (sure hit)\n► Deploys a field centered on the frontmost enemy that reduces Physical and Magic Attack
+【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・敵全体に火傷（必中）\n・前から１番目の敵を中心に物理／魔法攻撃力ダウンフィールド=[Union Burst]\n► Deals physical/magic damage to all enemies\n► Inflicts Burn on all enemies (sure hit)\n► Deploys a field centered on the frontmost enemy that reduces Physical and Magic Attack
+{disp_order%3D1}【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・敵全体に火傷（必中）\n・前から１番目の敵を中心に物理／魔法攻撃力ダウンフィールド=[Union Burst]\n► Deals physical/magic damage to all enemies\n► Inflicts Burn on all enemies (sure hit)\n► Deploys a field centered on the frontmost enemy that reduces Physical and Magic Attack
+
+【スキル１】\n・前から敵２体に魔法ダメージ\n・前から敵２体に火傷（必中）=[Skill 1]\n► Deals magic damage to the 2 frontmost enemies\n► Inflicts Burn on the 2 frontmost enemies (sure hit)
+{disp_order%3D2}【スキル１】\n・前から敵２体に魔法ダメージ\n・前から敵２体に火傷（必中）=[Skill 1]\n► Deals magic damage to the 2 frontmost enemies\n► Inflicts Burn on the 2 frontmost enemies (sure hit)
 
 【バトル開始時発動】\n・自身に行動速度、魔法攻撃力アップ=[Activates at battle start]\n► Increases own action speed and Magic Attack
+
+【スキル４】\n・前から敵１体に物理／魔法ダメージ=[Skill 4]\n► Deals physical/magic damage to the frontmost enemy
+{disp_order%3D3}【スキル４】\n・前から敵１体に物理／魔法ダメージ=[Skill 4]\n► Deals physical/magic damage to the frontmost enemy
 
 【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法与ダメダウン（必中）=[Union Burst]\n► Deals magic damage to all enemies.\n► Reduces physical/magic damage dealt by all enemies (Sure Hit).
 
@@ -6248,6 +6279,8 @@ TPダウン=TP Down
 前方範囲内の敵すべてに物理大ダメージを与える。サレンのＨＰが低いほど、ダメージがアップする。=Deals heavy physical damage to all enemies in front. The lower Saren's HP, the more damage it deals.
 
 味方全体の魔法防御力を小アップさせる。=Slightly increases all allies' magic defense.
+
+最も近くの味方１キャラのＴＰを小回復する。=Restores a small amount of TP to the nearest ally.
 
 // (global_master.db_20230330)
 ノーブルガード=Noble Guard
